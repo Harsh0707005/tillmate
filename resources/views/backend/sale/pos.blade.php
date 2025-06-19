@@ -374,7 +374,7 @@
                                         $biller_id = $lims_biller_list[0]->id;
                                     }
                                     @endphp
-                                    <select required id="biller_id" name="biller_id" class="selectpicker form-control" data-live-search="true" data-live-search-style="begins" title="Select Biller...">
+                                    <select required id="biller_id" name="biller_id" class="selectpicker form-control" data-live-search="true" data-live-search-style="begins" title="Select Cashier...">
                                         @foreach($lims_biller_list as $biller)
                                         <option value="{{$biller->id}}" @if($biller->id == $biller_id) selected @endif>{{$biller->name . ' (' . $biller->company_name . ')'}}</option>
                                         @endforeach
@@ -2661,7 +2661,7 @@
             }
             else if(!biller_id){
                 $('#lims_productcodeSearch').val(temp_data.substring(0, temp_data.length - 1));
-                alert('Please select Biller!');
+                alert('Please select Cashier!');
             }
             @if(in_array('restaurant',explode(',',$general_setting->modules)))
             else if(!table_id && service_id == 1){

@@ -557,7 +557,7 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Biller',
-    'value' => 'Biller',
+    'value' => 'Cashier',
   ),
   93 => 
   array (
@@ -1577,13 +1577,13 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Biller List',
-    'value' => 'Biller List',
+    'value' => 'Cashier List',
   ),
   263 => 
   array (
     'locale' => 'en',
     'key' => 'Add Biller',
-    'value' => 'Add Biller',
+    'value' => 'Add Cashier',
   ),
   264 => 
   array (
@@ -1991,13 +1991,13 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Import Biller',
-    'value' => 'Import Biller',
+    'value' => 'Import Cashier',
   ),
   332 => 
   array (
     'locale' => 'en',
     'key' => 'Update Biller',
-    'value' => 'Update Biller',
+    'value' => 'Update Cashier',
   ),
   333 => 
   array (
@@ -2183,7 +2183,7 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Default Biller',
-    'value' => 'Default Biller',
+    'value' => 'Default Cashier',
   ),
   364 => 
   array (
@@ -6587,13 +6587,13 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Biller Report',
-    'value' => 'Biller Report',
+    'value' => 'Cashier Report',
   ),
   1098 => 
   array (
     'locale' => 'en',
     'key' => 'Choose Biller',
-    'value' => 'Choose Biller',
+    'value' => 'Choose Cashier',
   ),
   1099 => 
   array (
