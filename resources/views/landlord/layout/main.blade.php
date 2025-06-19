@@ -147,7 +147,7 @@
                 </ul>
             </li>
             <li><a href="{{route('payments.index')}}"><i class="dripicons-card"></i> {{trans('file.Payments')}}</a></li>
-            <li><a href="{{route('coupon.index')}}"><i class="dripicons-card"></i> {{trans('file.Coupon List')}}</a></li>
+            <li><a href="{{route('coupon.index')}}"><i class="dripicons-card"></i>Tenant Coupons</a></li>
             <li><a href="#package" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-archive"></i><span>{{trans('file.Package')}}</span><span></a>
                 <ul id="package" class="collapse list-unstyled ">
                     <li id="package-list-menu"><a href="{{route('packages.index')}}">{{trans('file.Package List')}}</a></li>
@@ -168,12 +168,12 @@
                     <li id="cms-social-menu"><a href="{{url('superadmin/social-section')}}">{{trans('file.Social Section')}}</a></li>
                 </ul>
             </li>
-            <li><a href="{{url('superadmin/support')}}"><i class="dripicons-ticket"></i> {{trans('file.Support Tickets')}}</a></li>
+            <li><a href="{{url('superadmin/support')}}"><i class="dripicons-ticket"></i>Support Portal</a></li>
             <li><a href="{{route('superadminGeneralSetting')}}"><i class="dripicons-gear"></i> {{trans('file.settings')}}</a></li>
             <li><a href="{{route('superadminMailSetting')}}"><i class="dripicons-mail"></i> {{trans('file.Mail Setting')}}</a></li>
-            <li><a href="{{url('superadmin/addon-list')}}"><i class="dripicons-flag"></i> {{trans('file.Addons')}}</a></li>
+            <!-- <li><a href="{{url('superadmin/addon-list')}}"><i class="dripicons-flag"></i> {{trans('file.Addons')}}</a></li> -->
             @if(Auth::user()->role_id != 5)
-            <li><a target="_blank" href="https://lion-coders.com/docs/saleprosaas/"> <i class="dripicons-information"></i><span>{{trans('file.Documentation')}}</span></a></li>
+            <li><a target="_blank" href="https://www.notion.so/20ce6c72156e808c9cedd32f40e11807?v=20ce6c72156e8007b29d000cf7e770cc"> <i class="dripicons-information"></i><span>{{trans('file.Documentation')}}</span></a></li>
             @endif
         </ul>
       </nav>
