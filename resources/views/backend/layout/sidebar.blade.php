@@ -84,16 +84,16 @@
                 @endif
                 @if($packing_slip_challan_active)
                 <li id="packing-list-menu"><a href="{{route('packingSlip.index')}}">{{__('db.Packing Slip List')}}</a></li>
-                <li id="challan-list-menu"><a href="{{route('challan.index')}}">{{__('db.Challan List')}}</a></li>
-                @endif
-                @if($delivery_permission_active)
+                <!-- <li id="challan-list-menu"><a href="{{route('challan.index')}}">{{__('db.Challan List')}}</a></li>
+                @endif -->
+                <!-- @if($delivery_permission_active)
                 <li id="delivery-menu"><a href="{{route('delivery.index')}}">{{__('db.Delivery List')}}</a></li>
-                @endif
+                @endif -->
                 @if($gift_card_permission_active)
-                <li id="gift-card-menu"><a href="{{route('gift_cards.index')}}">{{__('db.Gift Card List')}}</a> </li>
+                <li id="gift-card-menu"><a href="{{route('gift_cards.index')}}">Gift Cards</a> </li>
                 @endif
                 @if($coupon_permission_active)
-                <li id="coupon-menu"><a href="{{route('coupons.index')}}">{{__('db.Coupon List')}}</a> </li>
+                <li id="coupon-menu"><a href="{{route('coupons.index')}}">Coupons</a> </li>
                 @endif
                 <li id="courier-menu"><a href="{{route('couriers.index')}}">{{__('db.Courier List')}}</a> </li>
             </ul>
@@ -280,12 +280,12 @@
                 @endif
 
                 @if($biller_index_permission_active)
-                <li id="biller-list-menu"><a href="{{route('biller.index')}}">{{__('db.Biller List')}}</a></li>
+                <li id="biller-list-menu"><a href="{{route('biller.index')}}">Cashier List</a></li>
                 <?php
                     $biller_add_permission_active = $role_has_permissions_list->where('name', 'billers-add')->first();
                 ?>
                 @if($biller_add_permission_active)
-                <li id="biller-create-menu"><a href="{{route('biller.create')}}">{{__('db.Add Biller')}}</a></li>
+                <li id="biller-create-menu"><a href="{{route('biller.create')}}">Add Cashier</a></li>
                 @endif
                 @endif
 
@@ -406,7 +406,7 @@
                 {!! Form::close() !!}
                 </li>
                 @endif
-                <li id="challan-report-menu"><a href="{{route('report.challan')}}"> {{__('db.Challan Report')}}</a></li>
+                <!-- <li id="challan-report-menu"><a href="{{route('report.challan')}}"> {{__('db.Challan Report')}}</a></li> -->
                 @if($sale_report_chart_active)
                 <li id="sale-report-chart-menu">
                     {!! Form::open(['route' => 'report.saleChart', 'method' => 'post', 'id' => 'sale-report-chart-form']) !!}
@@ -442,11 +442,11 @@
                 <a id="customer-report-link" href="">{{__('db.Customer Report')}}</a>
                 </li>
                 @endif
-                @if($customer_report_active)
+                <!-- @if($customer_report_active)
                 <li id="customer-report-menu">
                     <a id="customer-group-report-link" href="">{{__('db.Customer Group Report')}}</a>
                 </li>
-                @endif
+                @endif -->
                 @if($due_report_active)
                 <li id="due-report-menu">
                     {!! Form::open(['route' => 'report.customerDueByDate', 'method' => 'post', 'id' => 'customer-due-report-form']) !!}
@@ -502,7 +502,7 @@
                 @endif
                 @if($biller_report_active)
                 <li id="biller-report-menu">
-                    <a id="biller-report-link" href="">{{__('db.Biller Report')}}</a>
+                    <a id="biller-report-link" href="">Cashier Report</a>
                 </li>
                 @endif
             </ul>
@@ -622,12 +622,12 @@
                     @if($warehouse_permission_active)
                     <li id="warehouse-menu"><a href="{{route('warehouse.index')}}">{{__('db.Warehouse')}}</a></li>
                     @endif
-                    @if(\Auth::user()->role_id <= 2)
+                    <!-- @if(\Auth::user()->role_id <= 2)
                     <li id="table-menu"><a href="{{route('tables.index')}}">{{__('db.Tables')}}</a></li>
-                    @endif
-                    @if($customer_group_permission_active)
+                    @endif -->
+                    <!-- @if($customer_group_permission_active)
                     <li id="customer-group-menu"><a href="{{route('customer_group.index')}}">{{__('db.Customer Group')}}</a></li>
-                    @endif
+                    @endif -->
                     @if($brand_permission_active)
                     <li id="brand-menu"><a href="{{route('brand.index')}}">{{__('db.Brand')}}</a></li>
                     @endif
