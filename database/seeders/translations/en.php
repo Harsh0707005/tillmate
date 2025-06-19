@@ -2387,13 +2387,13 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Payment Recieved',
-    'value' => 'Payment Received',
+    'value' => 'Sales Received',
   ),
   398 => 
   array (
     'locale' => 'en',
     'key' => 'Payment Sent',
-    'value' => 'Payment Sent',
+    'value' => 'Expenses Paid',
   ),
   399 => 
   array (
