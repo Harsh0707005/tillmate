@@ -23,7 +23,7 @@ return array (
   array (
     'locale' => 'de',
     'key' => 'revenue',
-    'value' => 'Einnahmen',
+    'value' => 'Gesamtumsatz',
   ),
   4 => 
   array (
@@ -155,7 +155,7 @@ return array (
   array (
     'locale' => 'de',
     'key' => 'profit',
-    'value' => 'profitieren',
+    'value' => 'Nettogewinn',
   ),
   26 => 
   array (
@@ -2681,13 +2681,13 @@ return array (
   array (
     'locale' => 'de',
     'key' => 'Sale Return',
-    'value' => 'Verkaufsrückgabe',
+    'value' => 'Rückverkäufe',
   ),
   447 => 
   array (
     'locale' => 'de',
     'key' => 'Purchase Return',
-    'value' => 'Kaufrückgabe',
+    'value' => 'Rücklagerbestand',
   ),
   448 => 
   array (

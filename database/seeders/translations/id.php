@@ -23,7 +23,7 @@ return array (
   array (
     'locale' => 'id',
     'key' => 'revenue',
-    'value' => 'pendapatan',
+    'value' => 'Total Penjualan',
   ),
   4 => 
   array (
@@ -155,7 +155,7 @@ return array (
   array (
     'locale' => 'id',
     'key' => 'profit',
-    'value' => 'laba',
+    'value' => 'Laba Bersih',
   ),
   26 => 
   array (
@@ -2681,13 +2681,13 @@ return array (
   array (
     'locale' => 'id',
     'key' => 'Sale Return',
-    'value' => 'Pengembalian Penjualan',
+    'value' => 'Penjualan Dikembalikan',
   ),
   447 => 
   array (
     'locale' => 'id',
     'key' => 'Purchase Return',
-    'value' => 'Pengembalian Pembelian',
+    'value' => 'Stok Dikembalikan',
   ),
   448 => 
   array (

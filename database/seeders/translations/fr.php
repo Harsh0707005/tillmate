@@ -23,7 +23,7 @@ return array (
   array (
     'locale' => 'fr',
     'key' => 'revenue',
-    'value' => 'revenu',
+    'value' => 'Ventes totales',
   ),
   4 => 
   array (
@@ -155,7 +155,7 @@ return array (
   array (
     'locale' => 'fr',
     'key' => 'profit',
-    'value' => 'profit',
+    'value' => 'Bénéfice net',
   ),
   26 => 
   array (
@@ -2681,13 +2681,13 @@ return array (
   array (
     'locale' => 'fr',
     'key' => 'Sale Return',
-    'value' => 'Retour de vente',
+    'value' => 'Ventes retournées',
   ),
   447 => 
   array (
     'locale' => 'fr',
     'key' => 'Purchase Return',
-    'value' => 'Retour d\'achat',
+    'value' => 'Stock retourné',
   ),
   448 => 
   array (

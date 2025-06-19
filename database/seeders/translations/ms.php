@@ -23,7 +23,7 @@ return array (
   array (
     'locale' => 'ms',
     'key' => 'revenue',
-    'value' => 'hasil',
+    'value' => 'Jumlah Jualan',
   ),
   4 => 
   array (
@@ -155,7 +155,7 @@ return array (
   array (
     'locale' => 'ms',
     'key' => 'profit',
-    'value' => 'keuntungan',
+    'value' => 'Keuntungan Bersih',
   ),
   26 => 
   array (
@@ -2681,13 +2681,13 @@ return array (
   array (
     'locale' => 'ms',
     'key' => 'Sale Return',
-    'value' => 'Pulangan Jualan',
+    'value' => 'Jualan Dipulangkan',
   ),
   447 => 
   array (
     'locale' => 'ms',
     'key' => 'Purchase Return',
-    'value' => 'Pulangan Belian',
+    'value' => 'Stok Dipulangkan',
   ),
   448 => 
   array (

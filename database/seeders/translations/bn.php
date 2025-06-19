@@ -23,7 +23,7 @@ return array (
   array (
     'locale' => 'bn',
     'key' => 'revenue',
-    'value' => 'রাজস্ব',
+    'value' => 'মোট বিক্রয়',
   ),
   4 => 
   array (
@@ -155,7 +155,7 @@ return array (
   array (
     'locale' => 'bn',
     'key' => 'profit',
-    'value' => 'লাভ',
+    'value' => 'নিট মুনাফা',
   ),
   26 => 
   array (

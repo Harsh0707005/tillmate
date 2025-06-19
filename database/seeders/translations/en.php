@@ -23,7 +23,7 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'revenue',
-    'value' => 'Revenue',
+    'value' => 'Total Sales',
   ),
   4 => 
   array (
@@ -155,7 +155,7 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'profit',
-    'value' => 'Profit',
+    'value' => 'Net Profit',
   ),
   26 => 
   array (
@@ -2681,13 +2681,13 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Sale Return',
-    'value' => 'Sale Return',
+    'value' => 'Returned Sales',
   ),
   447 => 
   array (
     'locale' => 'en',
     'key' => 'Purchase Return',
-    'value' => 'Purchase Return',
+    'value' => 'Returned Stock',
   ),
   448 => 
   array (
