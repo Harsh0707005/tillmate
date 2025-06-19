@@ -205,40 +205,42 @@
 
                         <div class="row">
                             @foreach($payment_gateways as $pg)
-                            <div class="col-md-12 mt-3 mb-3">
-                                <h4 class="d-flex justify-content-between">
-                                    {{$pg->name}} {{trans('file.Details')}}
+                                @if(strtolower($pg->name) === 'stripe')
+                                    <div class="col-md-12 mt-3 mb-3">
+                                        <h4 class="d-flex justify-content-between">
+                                            {{ \Illuminate\Support\Str::title($pg->name) }} {{ trans('file.Details') }}
 
-                                    <div class="custom-control custom-switch">
-                                        <input type="checkbox" @if($pg->active == 1) checked @endif class="activate custom-control-input" id="{{$pg->name}}">
-                                        <label class="custom-control-label" for="{{$pg->name}}">Activate {{$pg->name}}</label>
-                                        <input type="hidden" name="active[]" value="{{$pg->active}}">
+                                            <div class="custom-control custom-switch">
+                                                <input type="checkbox" @if($pg->active == 1) checked @endif class="activate custom-control-input" id="{{$pg->name}}">
+                                                <label class="custom-control-label" for="{{$pg->name}}">Activate {{$pg->name}}</label>
+                                                <input type="hidden" name="active[]" value="{{$pg->active}}">
+                                            </div>
+                                        </h4>
+                                        <hr>
+                                        <input type="hidden" name="pg_name[]" class="form-control" value="{{$pg->name}}" />
+                                        @php
+                                        $lines = explode(';',$pg->details);
+                                        $keys = explode(',', $lines[0]);
+                                        $vals = explode(',', $lines[1]);
+
+                                        $results = array_combine($keys, $vals);
+                                        @endphp
+                                        @foreach ($results as $key => $value)
+                                        <div class="form-group">
+                                            <label>{{$key}}</label>
+                                            @if($key == 'Mode')
+                                                <select name="{{$pg->name.'_'.str_replace(' ','_',$key)}}" class="selectpicker form-control">
+                                                    <option @if($value == 'sandbox') selected @endif value="sandbox">Sandbox</option>
+                                                    <option @if($value == 'live') selected @endif value="live">Live</option>
+                                                </select>
+                                            @else
+                                                <input type="text" name="{{$pg->name.'_'.str_replace(' ','_',$key)}}" class="form-control" value="{{$value}}" />
+                                            @endif
+
+                                        </div>
+                                        @endforeach
                                     </div>
-                                </h4>
-                                <hr>
-                                <input type="hidden" name="pg_name[]" class="form-control" value="{{$pg->name}}" />
-                                @php
-                                $lines = explode(';',$pg->details);
-                                $keys = explode(',', $lines[0]);
-                                $vals = explode(',', $lines[1]);
-
-                                $results = array_combine($keys, $vals);
-                                @endphp
-                                @foreach ($results as $key => $value)
-                                <div class="form-group">
-                                    <label>{{$key}}</label>
-                                    @if($key == 'Mode')
-                                        <select name="{{$pg->name.'_'.str_replace(' ','_',$key)}}" class="selectpicker form-control">
-                                            <option @if($value == 'sandbox') selected @endif value="sandbox">Sandbox</option>
-                                            <option @if($value == 'live') selected @endif value="live">Live</option>
-                                        </select>
-                                    @else
-                                        <input type="text" name="{{$pg->name.'_'.str_replace(' ','_',$key)}}" class="form-control" value="{{$value}}" />
-                                    @endif
-
-                                </div>
-                                @endforeach
-                            </div>
+                                @endif
                             @endforeach
                         </div>
                         <div class="form-group mt-3">
