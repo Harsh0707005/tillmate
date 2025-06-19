@@ -698,18 +698,18 @@
                                 <i class="fa fa-cube"></i> Pay <span id="grand-total-m"></span>
                             </button>
                             <div class="">
+                                @if(in_array("cash",$options))
+                                <div class="column-5">
+                                    <button style="background: #228003" type="button" class="btn btn-sm btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="cash-btn"><i class="fa fa-money"></i> {{__('db.Cash')}}</button>
+                                </div>
+                                @endif
                                 @if(in_array("card",$options))
                                 <div class="column-5">
                                     <button style="background: #0984e3" type="button" class="btn btn-sm btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="credit-card-btn"><i class="fa fa-credit-card"></i> {{__('db.Card')}}</button>
                                 </div>
                                 @endif
-                                @if(in_array("cash",$options))
                                 <div class="column-5">
-                                    <button style="background: #00cec9" type="button" class="btn btn-sm btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="cash-btn"><i class="fa fa-money"></i> {{__('db.Cash')}}</button>
-                                </div>
-                                @endif
-                                <div class="column-5">
-                                    <button style="background: #010429" type="button" class="btn btn-sm btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="multiple-payment-btn"><i class="fa fa-money"></i> {{__('db.Multiple Payment')}}</button>
+                                    <button style="background: #A9A9A9" type="button" class="btn btn-sm btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="multiple-payment-btn"><i class="fa fa-money"></i> Split Payment</button>
                                 </div>
                                 {{-- @if(in_array("paypal",$options) && $lims_pos_setting_data && (strlen($lims_pos_setting_data->paypal_live_api_username)>0) && (strlen($lims_pos_setting_data->paypal_live_api_password)>0) && (strlen($lims_pos_setting_data->paypal_live_api_secret)>0))
                                 <div class="column-5">
@@ -740,13 +740,13 @@
                         </div>
                     </div>
                     <div class="column-5">
-                        <button style="background-color: #e28d02" type="button" class="btn btn-sm btn-custom" id="draft-btn"><i class="dripicons-flag"></i> {{__('db.Draft')}}</button>
+                        <button style="background-color: #d9731a" type="button" class="btn btn-sm btn-custom" id="draft-btn"><i class="dripicons-flag"></i> {{__('db.Draft')}}</button>
                     </div>
                     <div class="column-5">
                         <button style="background-color: #d63031;" type="button" class="btn btn-sm btn-custom" id="cancel-btn" onclick="return confirmCancel()"><i class="fa fa-close"></i> {{__('db.Cancel')}}</button>
                     </div>
                     <div class="column-5">
-                        <button style="background-color: #ffc107;" type="button" class="btn btn-sm btn-custom" data-toggle="modal" data-target="#recentTransaction"><i class="dripicons-clock"></i> {{__('db.Recent Transaction')}}</button>
+                        <button style="background-color: #ffc107;" type="button" class="btn btn-sm btn-custom" data-toggle="modal" data-target="#recentTransaction"><i class="dripicons-clock"></i> Latest Transactions</button>
                     </div>
                     <?php
                         $fixed_methods = ['cash', 'card', 'cheque', 'gift_card', 'deposit', 'pesapal'];
