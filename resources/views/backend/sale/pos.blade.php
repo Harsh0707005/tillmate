@@ -721,21 +721,21 @@
                                     <button style="background-color: #fd7272" type="button" class="btn btn-sm btn-block btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="cheque-btn"><i class="fa fa-money"></i> {{__('db.Cheque')}}</button>
                                 </div>
                                 @endif
-                                @if(in_array("gift_card",$options))
+                                <!-- @if(in_array("gift_card",$options))
                                 <div class="column-5">
                                     <button style="background-color: #5f27cd" type="button" class="btn btn-sm btn-block btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="gift-card-btn"><i class="fa fa-credit-card-alt"></i> {{__('db.Gift Card')}}</button>
                                 </div>
-                                @endif
-                                @if(in_array("deposit",$options))
+                                @endif -->
+                                <!-- @if(in_array("deposit",$options))
                                 <div class="column-5">
                                     <button style="background-color: #b33771" type="button" class="btn btn-sm btn-block btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="deposit-btn"><i class="fa fa-university"></i> {{__('db.Deposit')}}</button>
                                 </div>
-                                @endif
-                                @if($lims_reward_point_setting_data && $lims_reward_point_setting_data->is_active)
+                                @endif -->
+                                <!-- @if($lims_reward_point_setting_data && $lims_reward_point_setting_data->is_active)
                                 <div class="column-5">
                                     <button style="background-color: #319398" type="button" class="btn btn-sm btn-block btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="point-btn"><i class="dripicons-rocket"></i> {{__('db.Points')}}</button>
                                 </div>
-                                @endif
+                                @endif -->
                             </div>
                         </div>
                     </div>
