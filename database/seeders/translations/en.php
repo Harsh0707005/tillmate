@@ -3497,7 +3497,7 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Recent Transaction',
-    'value' => 'Recent Transaction',
+    'value' => 'Recent Transactions',
   ),
   583 => 
   array (

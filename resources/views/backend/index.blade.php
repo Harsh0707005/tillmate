@@ -204,9 +204,9 @@
             <div class="col-md-7">
               <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                  <h4>{{__('db.Recent Transaction')}}</h4>
+                  <h4>Recent Transactions</h4>
                   <div class="right-column">
-                    <div class="badge badge-primary">{{__('db.latest')}} 5</div>
+                    <div class="badge badge-primary">Recent 5</div>
                   </div>
                 </div>
                 <ul class="nav nav-tabs" role="tablist">
@@ -234,7 +234,7 @@
                               <th>{{__('db.reference')}}</th>
                               <th>{{__('db.customer')}}</th>
                               <th>{{__('db.status')}}</th>
-                              <th>{{__('db.grand total')}}</th>
+                              <th>Total Sales ($)</th>
                             </tr>
                           </thead>
                           <tbody>
