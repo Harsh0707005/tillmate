@@ -161,7 +161,7 @@
                   <h4>{{__('db.Cash Flow')}}</h4>
                 </div>
                 <div class="card-body">
-                  <canvas id="cashFlow" data-color = "{{$color}}" data-color_rgba = "{{$color_rgba}}" data-recieved = "{{json_encode($payment_recieved)}}" data-sent = "{{json_encode($payment_sent)}}" data-month = "{{json_encode($month)}}" data-label1="{{__('db.Payment Recieved')}}" data-label2="{{__('db.Payment Sent')}}"></canvas>
+                  <canvas id="cashFlow" data-color = "{{$color}}" data-color_rgba = "{{$color_rgba}}" data-recieved = "{{json_encode($payment_recieved)}}" data-sent = "{{json_encode($payment_sent)}}" data-month = "{{json_encode($month)}}" data-label1="Sales Received" data-label2="Expenses Paid"></canvas>
                 </div>
               </div>
             </div>
