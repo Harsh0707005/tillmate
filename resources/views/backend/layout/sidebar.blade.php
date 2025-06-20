@@ -660,9 +660,9 @@
                     <li id="sms-setting-menu"><a href="{{route('setting.sms')}}">{{__('db.SMS Setting')}}</a></li>
                     @endif
 
-                    @if($payment_gateway_setting_permission_active)
+                    <!-- @if($payment_gateway_setting_permission_active)
                     <li id="payment-gateway-setting-menu"><a href="{{route('setting.gateway')}}">{{__('db.Payment Gateways')}}</a></li>
-                    @endif
+                    @endif -->
 
                     @if($pos_setting_permission_active)
                     <li id="pos-setting-menu"><a href="{{route('setting.pos')}}">POS {{__('db.settings')}}</a></li>
