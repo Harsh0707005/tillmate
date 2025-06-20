@@ -308,13 +308,12 @@ $(document).ready(function () {
             type: 'doughnut',
             data: {
                 labels: [
-                    label1,
                     label2,
                     label3
                 ],
                 datasets: [
                     {
-                        data: [purchase, revenue, expense],
+                        data: [revenue, expense],
                         borderWidth: [1, 1, 1],
                         backgroundColor: [
                             brandPrimary,
