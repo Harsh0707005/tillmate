@@ -558,6 +558,9 @@
     <div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
+                <button type="button" class="close position-absolute" data-bs-dismiss="modal" data-dismiss="modal" aria-label="Close" style="right: 15px; top: 15px; z-index: 10; font-size: 2.5rem; line-height: 1; padding: 0 0.5rem;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
                 <div class="modal-body" style="padding: 30px;">
                     <div class="col-md-8 offset-md-2">
                         <div class="text-center mb-3">
@@ -575,15 +578,15 @@
                                 <input type="hidden" name="package_id" value="1">
                                 <input type="hidden" name="subscription_type" value="monthly">
                                 <input type="hidden" name="price" value="">
-                                <input class="form-control" type="text" name="company_name"  placeholder="company name..." required>
+                                <input class="form-control" type="text" name="company_name"  placeholder="Company Name" required>
                             </div>
                             <div class="col-md-6">
-                                <input class="form-control" type="text" name="phone_number"  placeholder="contact number..." required>
+                                <input class="form-control" type="text" name="phone_number"  placeholder="Contact Number" required>
                             </div>
                             <div class="col-md-12">
                                 <div class="input-group mt-3">
-                                    <input class="form-control mt-0" type="email" name="email" id="email" placeholder="Email..." required>
-                                    <button type="button" id="send-otp-btn" class="btn btn-primary">Verify</button>
+                                    <input class="form-control mt-0" type="email" name="email" id="email" placeholder="Email" required>
+                                    <!-- <button type="button" id="send-otp-btn" class="btn btn-primary">Verify</button> -->
                                 </div>
                                 <small id="email-error" class="text-danger d-none"></small>
                             </div>
@@ -596,18 +599,18 @@
                                 <small id="otp-error" class="text-danger d-none">Invalid OTP</small>
                             </div>
                             <div class="col-md-4">
-                                <input class="form-control" type="text" name="name"  placeholder="username..." required>
+                                <input class="form-control" type="text" name="name"  placeholder="Username" required>
                             </div>
                             <div class="col-md-4">
-                                <input class="form-control" type="password" name="password" id="password" placeholder="password..." required>
+                                <input class="form-control" type="password" name="password" id="password" placeholder="Password" required>
                             </div>
                             <div class="col-md-4">
-                                <input class="form-control" type="password" name="confirm_password" id="confirm_password" placeholder="Confirm Password..." required>
+                                <input class="form-control" type="password" name="confirm_password" id="confirm_password" placeholder="Confirm Password" required>
                                 <small id="confirm-password-error" class="text-danger d-none">{{trans('file.Passwords do not match!')}}</small>
                             </div>
                             <div class="col-md-12">
                                 <div class="input-group mt-3">
-                                    <input class="form-control mt-0" type="text" name="tenant"  placeholder="subdomain..." aria-label="subdomain..." aria-describedby="basic-addon2" required>
+                                    <input class="form-control mt-0" type="text" name="tenant"  placeholder="Subdomain" aria-label="subdomain..." aria-describedby="basic-addon2" required>
                                 <span class="input-group-text" id="basic-addon2">{{'@'.env('CENTRAL_DOMAIN')}}</span>
                                 </div>
                             </div>
