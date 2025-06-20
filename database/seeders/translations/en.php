@@ -293,13 +293,13 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Sale',
-    'value' => 'Sale',
+    'value' => 'Sales',
   ),
   49 => 
   array (
     'locale' => 'en',
     'key' => 'Purchase',
-    'value' => 'Purchase',
+    'value' => 'Purchases',
   ),
   50 => 
   array (

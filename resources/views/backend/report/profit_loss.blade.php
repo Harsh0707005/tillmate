@@ -1,13 +1,76 @@
 @extends('backend.layout.main')
 @section('content')
+<style>
+    .report-section-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        letter-spacing: 1px;
+        color: #4a4a4a;
+        text-align: center;
+    }
+    .report-card {
+        border: none;
+        border-radius: 1rem;
+        box-shadow: 0 4px 24px rgba(44,62,80,0.08), 0 1.5px 4px rgba(44,62,80,0.03);
+        transition: box-shadow 0.2s;
+        margin-bottom: 2rem;
+    }
+    .report-card:hover {
+        box-shadow: 0 8px 32px rgba(44,62,80,0.16), 0 3px 8px rgba(44,62,80,0.06);
+    }
+    .report-card .card-body {
+        padding: 2rem 1.5rem 1.5rem 1.5rem;
+    }
+    .report-icon {
+        font-size: 2.2rem;
+        margin-bottom: 0.5rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        width: 3.5rem;
+        height: 3.5rem;
+        color: #fff;
+        padding: 0;
+    }
+    .icon-purchase { background: #6c63ff; }
+    .icon-sale { background: #00b894; }
+    .icon-sale-return { background: #fdcb6e; color: #fff; }
+    .icon-purchase-return { background: #0984e3; }
+    .icon-profit { background: #00b894; }
+    .icon-expense { background: #d63031; }
+    .icon-income { background: #00b894; }
+    .icon-payroll { background: #636e72; }
+    .report-metric-label {
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: #636e72;
+    }
+    .report-metric-value {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #222f3e;
+    }
+    .net-profit {
+        color: #00b894;
+    }
+    .net-loss {
+        color: #d63031;
+    }
+    @media (max-width: 767.98px) {
+        .report-card .card-body { padding: 1.2rem 0.7rem; }
+        .report-section-title { font-size: 1.2rem; }
+    }
+</style>
 <section>
-    <h3 class="text-center">{{__('db.Summary Report')}}</h3>
+    <div class="report-section-title">{{__('db.Summary Report')}}</div>
     {!! Form::open(['route' => 'report.profitLoss', 'method' => 'post']) !!}
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-md-6 offset-md-3 mt-4">
-                <div class="form-group">
-                    <label class="d-tc mt-2"><strong>{{__('db.Choose Your Date')}}</strong> &nbsp;</label>
+    <div class="container-fluid mb-4">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="form-group mb-0">
+                    <label class="d-tc mt-2"><strong>{{__('db.Choose Your Date')}}</strong></label>
                     <div class="d-tc">
                         <div class="input-group">
                             <input type="text" class="daterangepicker-field form-control" value="{{$start_date}} To {{$end_date}}" required />
@@ -24,245 +87,114 @@
     </div>
     {{Form::close()}}
     <div class="container-fluid">
-        <div class="row mt-4">
-            <div class="col-md-3">
-                <div class="card">
-                    <div class="card-body">
-                        <h3><i class="fa fa-heart"></i> {{__('db.Purchase')}}</h3>
-                        <hr>
-                        <div class="mt-3">
-                            <p class="mt-2">{{__('db.grand total')}} <span class="float-right"> {{number_format((float)$purchase[0]->grand_total, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Purchase')}} <span class="float-right">{{$total_purchase}}</span></p>
-                            <p class="mt-2">{{__('db.Paid')}} <span class="float-right">{{number_format((float)$purchase[0]->paid_amount, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Tax')}} <span class="float-right">{{number_format((float)$purchase[0]->tax, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Discount')}} <span class="float-right">{{number_format((float)$purchase[0]->discount, $general_setting->decimal, '.', '')}}</span></p>
-                        </div>
+        <div class="row">
+            <div class="col-md-6 col-lg-3">
+                <div class="card report-card">
+                    <div class="card-body text-center">
+                        <span class="report-icon icon-purchase"><i class="fa fa-heart"></i></span>
+                        <div class="report-metric-label">Purchases</div>
+                        <div class="report-metric-value">{{number_format((float)$purchase[0]->grand_total, $general_setting->decimal, '.', '')}}</div>
+                        <div class="small text-muted mt-2">{{__('db.Purchase')}}: {{$total_purchase}}</div>
+                        <div class="small text-muted">{{__('db.Paid')}}: {{number_format((float)$purchase[0]->paid_amount, $general_setting->decimal, '.', '')}}</div>
+                        <div class="small text-muted">{{__('db.Tax')}}: {{number_format((float)$purchase[0]->tax, $general_setting->decimal, '.', '')}}</div>
+                        <div class="small text-muted">{{__('db.Discount')}}: {{number_format((float)$purchase[0]->discount, $general_setting->decimal, '.', '')}}</div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-3">
-                <div class="card">
-                    <div class="card-body">
-
-                        <h3><i class="fa fa-shopping-cart"></i> {{__('db.Sale')}}</h3>
-                        <hr>
-                        <div class="mt-3">
-                            <p class="mt-2">{{__('db.grand total')}} <span class="float-right"> {{number_format((float)$sale[0]->grand_total, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Shipping Cost')}} <span class="float-right"> {{number_format((float)$sale[0]->shipping_cost, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Sale')}} <span class="float-right">{{$total_sale}}</span></p>
-                            <p class="mt-2">{{__('db.Paid')}} <span class="float-right">{{number_format((float)$sale[0]->paid_amount, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Tax')}} <span class="float-right">{{number_format((float)$sale[0]->tax, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Discount')}} <span class="float-right">{{number_format((float)$sale[0]->discount, $general_setting->decimal, '.', '')}}</span></p>
-                        </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card report-card">
+                    <div class="card-body text-center">
+                        <span class="report-icon icon-sale"><i class="fa fa-shopping-cart"></i></span>
+                        <div class="report-metric-label">Sales</div>
+                        <div class="report-metric-value">{{number_format((float)$sale[0]->grand_total, $general_setting->decimal, '.', '')}}</div>
+                        <div class="small text-muted mt-2">{{__('db.Sale')}}: {{$total_sale}}</div>
+                        <div class="small text-muted">{{__('db.Paid')}}: {{number_format((float)$sale[0]->paid_amount, $general_setting->decimal, '.', '')}}</div>
+                        <div class="small text-muted">{{__('db.Tax')}}: {{number_format((float)$sale[0]->tax, $general_setting->decimal, '.', '')}}</div>
+                        <div class="small text-muted">{{__('db.Discount')}}: {{number_format((float)$sale[0]->discount, $general_setting->decimal, '.', '')}}</div>
+                        <div class="small text-muted">{{__('db.Shipping Cost')}}: {{number_format((float)$sale[0]->shipping_cost, $general_setting->decimal, '.', '')}}</div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-3">
-                <div class="card">
-                    <div class="card-body">
-
-                        <h3><i class="fa fa-random "></i> {{__('db.Sale Return')}}</h3>
-                        <hr>
-                        <div class="mt-3">
-                            <p class="mt-2">{{__('db.grand total')}} <span class="float-right"> {{number_format((float)$return[0]->grand_total, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Return')}} <span class="float-right">{{$total_return}}</span></p>
-                            <p class="mt-2">{{__('db.Tax')}} <span class="float-right">{{number_format((float)$return[0]->tax, $general_setting->decimal, '.', '')}}</span></p>
-                        </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card report-card">
+                    <div class="card-body text-center">
+                        <span class="report-icon icon-sale-return"><i class="fa fa-undo"></i></span>
+                        <div class="report-metric-label">Returned Sales</div>
+                        <div class="report-metric-value">{{number_format((float)$return[0]->grand_total, $general_setting->decimal, '.', '')}}</div>
+                        <div class="small text-muted mt-2">Returns: {{$total_return}}</div>
+                        <div class="small text-muted">{{__('db.Tax')}}: {{number_format((float)$return[0]->tax, $general_setting->decimal, '.', '')}}</div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-3">
-                <div class="card">
-                    <div class="card-body">
-
-                        <h3><i class="fa fa-random "></i> {{__('db.Purchase Return')}}</h3>
-                        <hr>
-                        <div class="mt-3">
-                            <p class="mt-2">{{__('db.grand total')}} <span class="float-right"> {{number_format((float)$purchase_return[0]->grand_total, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Return')}} <span class="float-right">{{$total_purchase_return}}</span></p>
-                            <p class="mt-2">{{__('db.Tax')}} <span class="float-right">{{number_format((float)$purchase_return[0]->tax, $general_setting->decimal, '.', '')}}</span></p>
+            <div class="col-md-6 col-lg-3">
+                <div class="card report-card">
+                    <div class="card-body text-center">
+                        <span class="report-icon icon-purchase-return"><i class="fa fa-undo-alt dripicons-media-loop"></i></span>
+                        <div class="report-metric-label">Returned Stock</div>
+                        <div class="report-metric-value">{{number_format((float)$purchase_return[0]->grand_total, $general_setting->decimal, '.', '')}}</div>
+                        <div class="small text-muted mt-2">Returns: {{$total_purchase_return}}</div>
+                        <div class="small text-muted">{{__('db.Tax')}}: {{number_format((float)$purchase_return[0]->tax, $general_setting->decimal, '.', '')}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-lg-6 mx-auto">
+                <div class="card report-card">
+                    <div class="card-body text-center">
+                        <span class="report-icon icon-profit"><i class="fa fa-money-bill-wave fa-dollar"></i></span>
+                        <div class="report-metric-label">Net Profit / Loss</div>
+                        <div class="report-metric-value {{(($sale[0]->grand_total-$sale[0]->shipping_cost-$sale[0]->tax) - ($product_cost-$product_tax) - ($return[0]->grand_total-$return[0]->tax) + ($purchase_return[0]->grand_total-$purchase_return[0]->tax) - $expense + $income) >= 0 ? 'net-profit' : 'net-loss'}}">
+                            {{number_format((float)(($sale[0]->grand_total-$sale[0]->shipping_cost-$sale[0]->tax) - ($product_cost-$product_tax) - ($return[0]->grand_total-$return[0]->tax) + ($purchase_return[0]->grand_total-$purchase_return[0]->tax) - $expense + $income), $general_setting->decimal, '.', '')}}
+                        </div>
+                        <div class="small text-muted mt-2">
+                            ({{__('db.Sale')}} {{number_format((float)($sale[0]->grand_total), $general_setting->decimal, '.', '')}} - {{__('db.Shipping Cost')}} {{number_format((float)($sale[0]->shipping_cost), $general_setting->decimal, '.', '')}}) - {{__('db.Tax')}} {{number_format((float)($sale[0]->tax), $general_setting->decimal, '.', '')}}) - ({{__('db.Product Cost')}} {{number_format((float)($product_cost), $general_setting->decimal, '.', '')}} - {{__('db.Tax')}} {{number_format((float)($product_tax), $general_setting->decimal, '.', '')}}) - ("Returns" {{number_format((float)($return[0]->grand_total), $general_setting->decimal, '.', '')}} - {{__('db.Tax')}} {{number_format((float)($return[0]->tax), $general_setting->decimal, '.', '')}}) + ({{__('db.Purchase Return')}} {{number_format((float)($purchase_return[0]->grand_total), $general_setting->decimal, '.', '')}} - {{__('db.Tax')}} {{number_format((float)($purchase_return[0]->tax), $general_setting->decimal, '.', '')}}) - ({{__('db.Expense')}} {{number_format((float)($expense), $general_setting->decimal, '.', '')}}) + ({{__('db.Income')}} {{number_format((float)($income), $general_setting->decimal, '.', '')}})
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="row mt-2">
+        <div class="row">
             <div class="col-md-4">
-                <div class="card"> 
-                    <div class="card-body">
-
-                        <h3><i class="fa fa-money"></i> {{__('db.profit')}} / {{__('db.Loss')}}</h3>
-                        <hr>
-                        <div class="mt-3">
-                            <p class="mt-2">{{__('db.Sale')}} <span class="float-right">{{number_format((float)$sale[0]->grand_total, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Product Cost')}} <span class="float-right">- {{number_format((float)$product_cost, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.profit')}} <span class="float-right"> {{number_format((float)($sale[0]->grand_total - $product_cost), $general_setting->decimal, '.', '')}}</span></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card">
-                    <div class="card-body">
-
-                        <h3><i class="fa fa-money"></i> {{__('db.profit')}} / {{__('db.Loss')}}</h3>
-                        <hr>
-                        <div class="mt-3">
-                            <p class="mt-2">{{__('db.Sale')}} <span class="float-right">{{number_format((float)$sale[0]->grand_total, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Product Cost')}} <span class="float-right">- {{number_format((float)$product_cost, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Sale Return')}} <span class="float-right">- {{number_format((float)$return[0]->grand_total, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Purchase Return')}} <span class="float-right"> {{number_format((float)$purchase_return[0]->grand_total, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.profit')}} <span class="float-right"> {{number_format((float)($sale[0]->grand_total - $product_cost - $return[0]->grand_total + $purchase_return[0]->grand_total), $general_setting->decimal, '.', '')}}</span></p>
-                        </div>
+                <div class="card report-card">
+                    <div class="card-body text-center">
+                        <span class="report-icon icon-expense"><i class="fa fa-arrow-circle-down"></i></span>
+                        <div class="report-metric-label">Expenses</div>
+                        <div class="report-metric-value">{{number_format((float)$expense, $general_setting->decimal, '.', '')}}</div>
+                        <div class="small text-muted mt-2">{{__('db.Expense')}}: {{$total_expense}}</div>
                     </div>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card">
-                    <div class="card-body">
-
-                        <h3><i class="fa fa-money "></i> {{__('db.Net Profit')}} / {{__('db.Net Loss')}}</h3>
-                        <hr>
-                        <h4 class="text-center">{{number_format((float)(($sale[0]->grand_total-$sale[0]->shipping_cost-$sale[0]->tax) - ($product_cost-$product_tax) - ($return[0]->grand_total-$return[0]->tax) + ($purchase_return[0]->grand_total-$purchase_return[0]->tax) - $expense + $income), $general_setting->decimal, '.', '')}}</h4>
-                        <p class="text-center">
-                            ({{__('db.Sale')}} {{number_format((float)($sale[0]->grand_total), $general_setting->decimal, '.', '')}} - {{__('db.Shipping Cost')}} {{number_format((float)($sale[0]->shipping_cost), $general_setting->decimal, '.', '')}}) - {{__('db.Tax')}} {{number_format((float)($sale[0]->tax), $general_setting->decimal, '.', '')}}) - ({{__('db.Product Cost')}} {{number_format((float)($product_cost), $general_setting->decimal, '.', '')}} - {{__('db.Tax')}} {{number_format((float)($product_tax), $general_setting->decimal, '.', '')}}) - ({{__('db.Return')}} {{number_format((float)($return[0]->grand_total), $general_setting->decimal, '.', '')}} - {{__('db.Tax')}} {{number_format((float)($return[0]->tax), $general_setting->decimal, '.', '')}}) + ({{__('db.Purchase Return')}} {{number_format((float)($purchase_return[0]->grand_total), $general_setting->decimal, '.', '')}} - {{__('db.Tax')}} {{number_format((float)($purchase_return[0]->tax), $general_setting->decimal, '.', '')}}) - ({{__('db.Expense')}} {{number_format((float)($expense), $general_setting->decimal, '.', '')}}) + ({{__('db.Income')}} {{number_format((float)($income), $general_setting->decimal, '.', '')}})
-                        </p>
+                <div class="card report-card">
+                    <div class="card-body text-center">
+                        <span class="report-icon icon-income"><i class="fa fa-arrow-circle-up"></i></span>
+                        <div class="report-metric-label">Income</div>
+                        <div class="report-metric-value">{{number_format((float)$income, $general_setting->decimal, '.', '')}}</div>
+                        <div class="small text-muted mt-2">{{__('db.Income')}}: {{$total_income}}</div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="row mt-2">
-            <div class="col-md-3">
-                <div class="card">
-                    <div class="card-body">
-
-                        <h3><i class="fa fa-dollar"></i> {{__('db.Payment Recieved')}}</h3>
-                        <hr>
-                        <div class="mt-3">
-                            <p class="mt-2">{{__('db.Amount')}} <span class="float-right"> {{number_format((float)$payment_recieved, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Recieved')}} <span class="float-right">{{$payment_recieved_number}}</span></p>
-                            <p class="mt-2">Cash <span class="float-right">{{number_format((float)$cash_payment_sale, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">Cheque <span class="float-right">{{number_format((float)$cheque_payment_sale, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">Credit Card <span class="float-right">{{number_format((float)$credit_card_payment_sale, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">Gift Card <span class="float-right">{{number_format((float)$gift_card_payment_sale, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">Paypal <span class="float-right">{{number_format((float)$paypal_payment_sale, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">Deposit <span class="float-right">{{number_format((float)$deposit_payment_sale, $general_setting->decimal, '.', '')}}</span></p>
-                        </div>
+            <div class="col-md-4">
+                <div class="card report-card">
+                    <div class="card-body text-center">
+                        <span class="report-icon icon-payroll"><i class="fa fa-users"></i></span>
+                        <div class="report-metric-label">Payroll</div>
+                        <div class="report-metric-value">{{number_format((float)$payroll, $general_setting->decimal, '.', '')}}</div>
+                        <div class="small text-muted mt-2">{{__('db.Payroll')}}: {{$total_payroll}}</div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-3">
-                <div class="card">
-                    <div class="card-body">
-
-                        <h3><i class="fa fa-dollar"></i> {{__('db.Payment Sent')}}</h3>
-                        <hr>
-                        <div class="mt-3">
-                            <p class="mt-2">{{__('db.Amount')}} <span class="float-right"> {{number_format((float)$payment_sent, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Recieved')}} <span class="float-right">{{$payment_sent_number}}</span></p>
-                            <p class="mt-2">Cash <span class="float-right">{{number_format((float)$cash_payment_purchase, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">Cheque <span class="float-right">{{number_format((float)$cheque_payment_purchase, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">Credit Card <span class="float-right">{{number_format((float)$credit_card_payment_purchase, $general_setting->decimal, '.', '')}}</span></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="card">
-                    <div class="card-body">
-
-                        <h3><i class="fa fa-dollar"></i> {{__('db.Expense')}}</h3>
-                        <hr>
-                        <div class="mt-3">
-                            <p class="mt-2">{{__('db.Amount')}} <span class="float-right"> {{number_format((float)$expense, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Expense')}} <span class="float-right">{{$total_expense}}</span></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="card">
-                    <div class="card-body">
-
-                        <h3><i class="fa fa-dollar"></i> {{__('db.Income')}}</h3>
-                        <hr>
-                        <div class="mt-3">
-                            <p class="mt-2">{{__('db.Amount')}} <span class="float-right"> {{number_format((float)$income, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Income')}} <span class="float-right">{{$total_income}}</span></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="card">
-                    <div class="card-body">
-
-                        <h3><i class="fa fa-dollar"></i> {{__('db.Payroll')}}</h3>
-                        <hr>
-                        <div class="mt-3">
-                            <p class="mt-2">{{__('db.Amount')}} <span class="float-right"> {{number_format((float)$payroll, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Payroll')}} <span class="float-right">{{$total_payroll}}</span></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="row mt-2">
-            <div class="col-md-4 offset-md-4">
-                <div class="card">
-                    <div class="card-body">
-
-                        <h3><i class="fa fa-dollar"></i> {{__('db.Cash in Hand')}}</h3>
-                        <hr>
-                        <div class="mt-3">
-                            <p class="mt-2">{{__('db.Recieved')}} <span class="float-right"> {{number_format((float)($payment_recieved), $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Sent')}} <span class="float-right">- {{number_format((float)($payment_sent), $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Sale Return')}} <span class="float-right">- {{number_format((float)$return[0]->grand_total, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Purchase Return')}} <span class="float-right"> {{number_format((float)$purchase_return[0]->grand_total, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Expense')}} <span class="float-right">- {{number_format((float)$expense, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.Payroll')}} <span class="float-right">- {{number_format((float)$payroll, $general_setting->decimal, '.', '')}}</span></p>
-                            <p class="mt-2">{{__('db.In Hand')}} <span class="float-right">{{number_format((float)($payment_recieved - $payment_sent - $return[0]->grand_total + $purchase_return[0]->grand_total - $expense - $payroll), $general_setting->decimal, '.', '')}}</span></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="row mt-2">
-            @foreach($warehouse_name as $key => $name)
-                <div class="col-md-4">
-                    <div class="card">
-                        <div class="card-body">
-
-                            <h3><i class="fa fa-money"></i> {{$name}}</h3>
-                            <h4 class="text-center mt-3">{{number_format((float)($warehouse_sale[$key][0]->grand_total - $warehouse_purchase[$key][0]->grand_total - $warehouse_return[$key][0]->grand_total + $warehouse_purchase_return[$key][0]->grand_total), $general_setting->decimal, '.', '')}}</h4>
-                            <p class="text-center">
-                                {{__('db.Sale')}} {{number_format((float)($warehouse_sale[$key][0]->grand_total), $general_setting->decimal, '.', '')}} - {{__('db.Purchase')}} {{number_format((float)($warehouse_purchase[$key][0]->grand_total), $general_setting->decimal, '.', '')}} - {{__('db.Sale Return')}} {{number_format((float)($warehouse_return[$key][0]->grand_total), $general_setting->decimal, '.', '')}} + {{__('db.Purchase Return')}} {{number_format((float)($warehouse_purchase_return[$key][0]->grand_total), $general_setting->decimal, '.', '')}}
-                            </p>
-                            <hr style="border-color: rgba(0, 0, 0, 0.2);">
-                            <h4 class="text-center">{{number_format((float)(($warehouse_sale[$key][0]->grand_total - $warehouse_sale[$key][0]->tax) - ($warehouse_purchase[$key][0]->grand_total - $warehouse_purchase[$key][0]->tax) - ($warehouse_return[$key][0]->grand_total - $warehouse_return[$key][0]->tax) + ($warehouse_purchase_return[$key][0]->grand_total - $warehouse_purchase_return[$key][0]->tax) ), $general_setting->decimal, '.', '')}}</h4>
-                            <p class="text-center">
-                                {{__('db.Net Sale')}} {{number_format((float)($warehouse_sale[$key][0]->grand_total - $warehouse_sale[$key][0]->tax), $general_setting->decimal, '.', '')}} -  {{__('db.Net Purchase')}} {{number_format((float)($warehouse_purchase[$key][0]->grand_total - $warehouse_purchase[$key][0]->tax), $general_setting->decimal, '.', '')}} - {{__('db.Net Sale Return')}} {{number_format((float)($warehouse_return[$key][0]->grand_total - $warehouse_return[$key][0]->tax), $general_setting->decimal, '.', '')}} + {{__('db.Net Purchase Return')}} {{number_format((float)($warehouse_purchase_return[$key][0]->grand_total - $warehouse_purchase_return[$key][0]->tax), $general_setting->decimal, '.', '')}}
-                            </p>
-                            <hr style="border-color: rgba(0, 0, 0, 0.2);">
-                            <h4 class="text-center">{{number_format((float)$warehouse_expense[$key], $general_setting->decimal, '.', '')}}</h4>
-                            <p class="text-center">{{__('db.Expense')}}</p>
-                        </div>
-                    </div>
-                </div>
-            @endforeach
         </div>
     </div>
 </section>
-
 @endsection
 
 @push('scripts')
 <script type="text/javascript">
-
     $("ul#report").siblings('a').attr('aria-expanded','true');
     $("ul#report").addClass("show");
     $("ul#report #profit-loss-report-menu").addClass("active");
-
     $(".daterangepicker-field").daterangepicker({
       callback: function(startDate, endDate, period){
         var start_date = startDate.format('YYYY-MM-DD');
