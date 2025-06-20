@@ -98,7 +98,7 @@
           <div class="row">
             @if($revenue_profit_summary)
             <div class="col-md-12 form-group">
-              <div class="row">
+              <div class="row" style="justify-content: center;">
                 <!-- Count item widget-->
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
@@ -106,6 +106,24 @@
                     <div>
                         <div class="count-number revenue-data">{{number_format((float)$revenue,$general_setting->decimal, '.', '')}}</div>
                         <div class="name"><strong style="color: #733686">{{ __('db.revenue') }}</strong></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="wrapper count-title">
+                    <div class="icon"><i class="dripicons-wallet" style="color: #ff8952"></i></div>
+                    <div>
+                        <div class="count-number return-data">{{number_format((float)$expense,$general_setting->decimal, '.', '')}}</div>
+                        <div class="name"><strong style="color: #ff8952">Expenses</strong></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="wrapper count-title">
+                    <div class="icon"><i class="dripicons-trophy" style="color: #297ff9"></i></div>
+                    <div>
+                        <div class="count-number profit-data">{{number_format((float)$profit,$general_setting->decimal, '.', '')}}</div>
+                        <div class="name"><strong style="color: #297ff9">{{__('db.profit')}}</strong></div>
                     </div>
                   </div>
                 </div>
@@ -130,15 +148,6 @@
                   </div>
                 </div>
                 <!-- Count item widget-->
-                <div class="col-sm-3">
-                  <div class="wrapper count-title">
-                    <div class="icon"><i class="dripicons-trophy" style="color: #297ff9"></i></div>
-                    <div>
-                        <div class="count-number profit-data">{{number_format((float)$profit,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color: #297ff9">{{__('db.profit')}}</strong></div>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
             @endif
