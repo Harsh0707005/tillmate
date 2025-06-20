@@ -300,7 +300,7 @@
             <div class="col-md-5">
               <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                  <h4>{{__('db.Best Seller').' '.date('F')}}</h4>
+                  <h4>{{"Top Seller -".' '.date('F')}}</h4>
                   <div class="right-column">
                     <div class="badge badge-primary">{{__('db.top')}} 5</div>
                   </div>
@@ -323,7 +323,7 @@
             <div class="col-md-6">
               <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                  <h4>{{__('db.Best Seller').' '.date('Y'). '('.__('db.qty').')'}}</h4>
+                  <h4>{{"Top Products –".' '.date('Y'). " (by Qty)"}}</h4>
                   <div class="right-column">
                     <div class="badge badge-primary">{{__('db.top')}} 5</div>
                   </div>
@@ -346,7 +346,7 @@
             <div class="col-md-6">
               <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                  <h4>{{__('db.Best Seller') . ' ' . date('Y') . '(' . __('db.Price') . ')'}}</h4>
+                  <h4>{{"Top Products –" . ' ' . date('Y') . " (By Sales)"}}</h4>
                   <div class="right-column">
                     <div class="badge badge-primary">{{__('db.top')}} 5</div>
                   </div>
