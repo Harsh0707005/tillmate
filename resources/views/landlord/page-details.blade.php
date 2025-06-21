@@ -60,7 +60,7 @@
                     <div class="mobile-menu-icon d-lg-none"><i class="ti-menu"></i></div>
                     <div class="logo">
                         <a href="{{url('/')}}">
-                            <img class="lazy" src="{{url('public/landlord/images/logo', $general_setting->site_logo)}}" alt="Brand logo">
+                            <img class="lazy" src="{{url('public/landlord/images/logo', $general_setting->site_logo)}}" alt="Brand logo" width="180">
                         </a>
                     </div>
                 </div>

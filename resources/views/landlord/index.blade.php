@@ -58,12 +58,12 @@
     </div>
     @endif
 
-    @if(env('USER_VERIFIED')==1)
+    <!-- @if(env('USER_VERIFIED')==1)
     <div style="position:fixed;right:0;top:200px;z-index:99">
         <span id="light-theme" class="btn btn-light d-block"><i class="fa fa-sun-o"></i></span>
         <span id="dark-theme" class="btn btn-dark d-block"><i class="fa fa-moon-o"></i></span>
     </div>
-    @endif
+    @endif -->
 
     <header id="header-middle" class="header-middle">
 
@@ -73,7 +73,7 @@
                     <div class="mobile-menu-icon d-lg-none"><i class="ti-menu"></i></div>
                     <div class="logo">
                         <a href="{{url('/')}}">
-                            <img class="lazy" src="{{url('landlord/images/logo', $general_setting->site_logo)}}" alt="Brand logo">
+                            <img class="lazy" src="{{url('landlord/images/logo', $general_setting->site_logo)}}" alt="Brand logo" width="180">
                         </a>
                     </div>
                 </div>
@@ -482,46 +482,43 @@
     <section id="contact" class="grey-bg">
         <div class="container mb-5">
             <div class="row">
-                <div class="col-md-5">
+                <div class="col-md-6 offset-md-3 text-center">
                     <h3 class="heading mt-5">{{ __('file.Contact Us') }}</h3>
-                    <p class="lead contact-details"><i class="fa fa-phone"></i> {{$general_setting->phone}}</p>
-                    <p class="lead contact-details"><i class="fa fa-envelope"></i> {{$general_setting->email}}</p>
-                    <hr>
+                    <p class="lead mb-4">Get in touch with us for any questions or support</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="contact-item text-center">
+                                <i class="fa fa-phone fa-2x mb-3 text-primary"></i>
+                                <h5>{{ __('file.Phone') }}</h5>
+                                <p class="contact-details">{{$general_setting->phone}}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="contact-item text-center">
+                                <i class="fa fa-envelope fa-2x mb-3 text-primary"></i>
+                                <h5>{{ __('file.Email') }}</h5>
+                                <p class="contact-details">{{$general_setting->email}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr class="my-5">
+                    
                     <h3 class="heading">{{ __('file.Connect with Us') }}</h3>
-                    <ul class="footer-social p-0 pt-3 pb-3">
+                    <p class="lead mb-4">Follow us on social media for updates and news</p>
+                    
+                    <ul class="footer-social p-0 pt-3 pb-3 justify-content-center d-flex flex-wrap">
                         @foreach($socials as $social)
-                        <li>
-                            <a href="{{$social->link}}"><i class="{{$social->icon}}"></i></a>
+                        <li class="mx-3 mb-3">
+                            <a href="{{$social->link}}" class="social-link">
+                                <i class="{{$social->icon}} fa-2x"></i>
+                            </a>
                         </li>
                         @endforeach
                     </ul>
                 </div>
-                <div class="col-md-6 offset-md-1">
-                    <form action="{{route('contactForm')}}" method="POST"  class="form contact-form">
-                        @csrf
-                        <div class="row">
-                            <div class="col-md-6">
-                                <input class="form-control" type="text" name="name"  placeholder="name..." required>
-                            </div>
-                            <div class="col-md-6">
-                                <input class="form-control" type="text" name="phone"  placeholder="contact number..." required>
-                            </div>
-                            <div class="col-md-12">
-                                <input class="form-control" type="text" name="email"  placeholder="email..." required>
-                            </div>
-                            <div class="col-md-12">
-                                <textarea class="form-control" name="message"  placeholder="your message" required></textarea>
-                            </div>
-
-                            <div class="col-12 mt-3">
-                                <p id="contact-waiting-msg" class="mb-3"></p>
-                                <input id="contact-submit-btn" type="submit" class="button style2 d-block w-100" value="{{trans('file.submit')}}">
-                            </div>
-                        </div>
-                    </form>
-                </div>
             </div>
-
         </div>
     </section>
 
