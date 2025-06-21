@@ -13,35 +13,63 @@ $(document).ready(function () {
         brandPrimary = CASHFLOW.data('color');
         brandPrimaryRgba = CASHFLOW.data('color_rgba');
         var sent = CASHFLOW.data('sent');
+        var purchase = CASHFLOW.data('purchase');
+        var returns = CASHFLOW.data('returns');
         var month = CASHFLOW.data('month');
         var label1 = CASHFLOW.data('label1');
         var label2 = CASHFLOW.data('label2');
+        var label3 = CASHFLOW.data('label3');
+        var label4 = CASHFLOW.data('label4');
         var cashFlow_chart = new Chart(CASHFLOW, {
             type: 'line',
             data: {
                 labels: month,
                 datasets: [
+                    // Temporarily removed Sales Received dataset
+                    // {
+                    //     label: label1,
+                    //     fill: true,
+                    //     lineTension: 0.3,
+                    //     backgroundColor: 'transparent',
+                    //     borderColor: "#2C4E80",
+                    //     borderCapStyle: 'butt',
+                    //     borderDash: [],
+                    //     borderDashOffset: 0.0,
+                    //     borderJoinStyle: 'miter',
+                    //     borderWidth: 3,
+                    //     pointBorderColor: "#2C4E80",
+                    //     pointBackgroundColor: "#fff",
+                    //     pointBorderWidth: 5,
+                    //     pointHoverRadius: 5,
+                    //     pointHoverBackgroundColor: "#2C4E80",
+                    //     pointHoverBorderColor: "rgba(44, 78, 128,1)",
+                    //     pointHoverBorderWidth: 2,
+                    //     pointRadius: 1,
+                    //     pointHitRadius: 10,
+                    //     data: recieved,
+                    //     spanGaps: false
+                    // },
                     {
-                        label: label1,
+                        label: label3,
                         fill: true,
                         lineTension: 0.3,
                         backgroundColor: 'transparent',
-                        borderColor: "#2C4E80",
+                        borderColor: "rgba(128, 0, 128, 1)",
                         borderCapStyle: 'butt',
                         borderDash: [],
                         borderDashOffset: 0.0,
                         borderJoinStyle: 'miter',
                         borderWidth: 3,
-                        pointBorderColor: "#2C4E80",
+                        pointBorderColor: "#800080",
                         pointBackgroundColor: "#fff",
                         pointBorderWidth: 5,
                         pointHoverRadius: 5,
-                        pointHoverBackgroundColor: "#2C4E80",
-                        pointHoverBorderColor: "rgba(44, 78, 128,1)",
+                        pointHoverBackgroundColor: "#800080",
+                        pointHoverBorderColor: "rgba(128, 0, 128, 1)",
                         pointHoverBorderWidth: 2,
                         pointRadius: 1,
                         pointHitRadius: 10,
-                        data: recieved,
+                        data: purchase,
                         spanGaps: false
                     },
                     {
@@ -65,6 +93,29 @@ $(document).ready(function () {
                         pointRadius: 1,
                         pointHitRadius: 10,
                         data: sent,
+                        spanGaps: false
+                    },
+                    {
+                        label: label4,
+                        fill: true,
+                        lineTension: 0.3,
+                        backgroundColor: 'transparent',
+                        borderColor: "rgba(220, 53, 69, 1)",
+                        borderCapStyle: 'butt',
+                        borderDash: [],
+                        borderDashOffset: 0.0,
+                        borderJoinStyle: 'miter',
+                        borderWidth: 3,
+                        pointBorderColor: "#dc3545",
+                        pointBackgroundColor: "#fff",
+                        pointBorderWidth: 5,
+                        pointHoverRadius: 5,
+                        pointHoverBackgroundColor: "#dc3545",
+                        pointHoverBorderColor: "rgba(220, 53, 69, 1)",
+                        pointHoverBorderWidth: 2,
+                        pointRadius: 1,
+                        pointHitRadius: 10,
+                        data: returns,
                         spanGaps: false
                     }
                 ]

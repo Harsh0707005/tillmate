@@ -235,6 +235,7 @@ class HomeController extends Controller
 
             $payment_recieved[] = number_format((float)($recieved_amount + $purchase_return_amount), config('decimal'), '.', '');
             $payment_sent[] = number_format((float)$sent_amount, config('decimal'), '.', '');
+            $returns_data[] = number_format((float)$return_amount, config('decimal'), '.', '');
             $month[] = date("F", strtotime($start_date));
             $start = strtotime("+1 month", $start);
         }
@@ -268,7 +269,7 @@ class HomeController extends Controller
         else {
             $versionUpgradeData = [];
         }
-        return view('backend.index', compact('revenue', 'purchase', 'expense', 'return', 'purchase_return', 'profit', 'payment_recieved', 'payment_sent', 'month', 'yearly_sale_amount', 'yearly_purchase_amount', 'versionUpgradeData'));
+        return view('backend.index', compact('revenue', 'purchase', 'expense', 'return', 'purchase_return', 'profit', 'payment_recieved', 'payment_sent', 'returns_data', 'month', 'yearly_sale_amount', 'yearly_purchase_amount', 'versionUpgradeData'));
     }
 
     public function newVersionReleasePage()

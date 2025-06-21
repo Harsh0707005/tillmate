@@ -1,6 +1,113 @@
 @extends('backend.layout.main')
 @section('content')
 
+<style>
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.text-purple {
+    color: #800080 !important;
+}
+
+.chart-container {
+    position: relative;
+    margin: auto;
+}
+
+.line-chart-example {
+    transition: all 0.3s ease;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.line-chart-example:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+}
+
+.card-header.bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    border-bottom: none;
+}
+
+.badge.badge-light {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.rounded.bg-light {
+    transition: all 0.3s ease;
+    border: 1px solid #e9ecef;
+}
+
+.rounded.bg-light:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-color: #dee2e6;
+}
+
+.text-center.p-3.rounded.bg-light i {
+    transition: all 0.3s ease;
+}
+
+.text-center.p-3.rounded.bg-light:hover i {
+    transform: scale(1.1);
+}
+
+/* Report Icon Styles from Profit/Loss Report */
+.report-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    width: 3.5rem;
+    height: 3.5rem;
+    color: #fff;
+    padding: 0;
+}
+
+.report-icon i {
+    font-size: 2.2rem;
+}
+
+.icon-purchase { background: #6c63ff; }
+.icon-sale { background: #00b894; }
+.icon-sale-return { background: #fdcb6e; color: #fff; }
+.icon-purchase-return { background: #0984e3; }
+.icon-profit { background: #00b894; }
+.icon-expense { background: #d63031; }
+.icon-income { background: #00b894; }
+.icon-payroll { background: #636e72; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chart-container {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.row.mt-4 > div {
+    animation: fadeInUp 0.6s ease-out;
+    animation-delay: calc(var(--animation-order) * 0.1s);
+}
+
+.row.mt-4 > div:nth-child(1) { --animation-order: 1; }
+.row.mt-4 > div:nth-child(2) { --animation-order: 2; }
+.row.mt-4 > div:nth-child(3) { --animation-order: 3; }
+</style>
+
 <x-success-message key="message" />
 <x-error-message key="not_permitted" />
 
@@ -156,12 +263,50 @@
             @endphp
             @if($cash_flow)
             <div class="col-md-7 mt-4">
-              <div class="card line-chart-example">
-                <div class="card-header d-flex align-items-center">
-                  <h4>{{__('db.Cash Flow')}}</h4>
+              <div class="card line-chart-example shadow-sm border-0">
+                <div class="card-header d-flex align-items-center justify-content-between bg-gradient-primary text-white border-0">
+                  <div class="d-flex align-items-center">
+                    <i class="fa fa-chart-line mr-2" style="font-size: 1.5rem;"></i>
+                    <h4 class="mb-0 font-weight-bold">Cash Flow Breakdown</h4>
+                  </div>
+                  <div class="badge badge-light text-primary px-3 py-2">
+                    <i class="fa fa-calendar mr-1"></i>
+                    Last 6 Months
+                  </div>
                 </div>
-                <div class="card-body">
-                  <canvas id="cashFlow" data-color = "{{$color}}" data-color_rgba = "{{$color_rgba}}" data-recieved = "{{json_encode($payment_recieved)}}" data-sent = "{{json_encode($payment_sent)}}" data-month = "{{json_encode($month)}}" data-label1="Sales Received" data-label2="Expenses Paid"></canvas>
+                <div class="card-body p-4">
+                  <div class="chart-container position-relative" style="height: 350px;">
+                    <canvas id="cashFlow" data-color = "{{$color}}" data-color_rgba = "{{$color_rgba}}" data-recieved = "{{json_encode($payment_recieved)}}" data-sent = "{{json_encode($payment_sent)}}" data-month = "{{json_encode($month)}}" data-purchase = "{{json_encode($yearly_purchase_amount)}}" data-returns = "{{json_encode($returns_data)}}" data-label1="Sales Received" data-label2="Business Expenses" data-label3="Inventory Purchases" data-label4="Customer Refunds"></canvas>
+                  </div>
+                  <div class="row mt-4">
+                    <div class="col-md-4">
+                      <div class="text-center p-3 rounded bg-light">
+                        <span class="report-icon icon-purchase" style="margin-bottom: 0.5rem;">
+                          <i class="fa fa-shopping-basket"></i>
+                        </span>
+                        <h6 class="mt-2 mb-1 text-muted">Inventory Purchases</h6>
+                        <small class="text-purple font-weight-bold">Purple Line</small>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="text-center p-3 rounded bg-light">
+                        <span class="report-icon icon-expense" style="margin-bottom: 0.5rem;">
+                          <i class="fa fa-arrow-circle-down"></i>
+                        </span>
+                        <h6 class="mt-2 mb-1 text-muted">Business Expenses</h6>
+                        <small class="text-secondary font-weight-bold">Gray Line</small>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="text-center p-3 rounded bg-light">
+                        <span class="report-icon icon-sale-return" style="margin-bottom: 0.5rem;">
+                          <i class="fa fa-undo"></i>
+                        </span>
+                        <h6 class="mt-2 mb-1 text-muted">Customer Refunds</h6>
+                        <small class="text-danger font-weight-bold">Red Line</small>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
