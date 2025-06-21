@@ -471,7 +471,7 @@
                 </div>
                 @endforeach
                 <div class="col-md-6 offset-md-3 text-center mt-3 mb-5">
-                    <a href="{{url('blog')}}" class="button style1">{{ __('file.All Blogs') }}</a>
+                    <a href="{{url('blog')}}" class="button style1">See All</a>
                 </div>
             </div>
         </div>
