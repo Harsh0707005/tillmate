@@ -177,6 +177,7 @@
                                             <li class="change-theme-color" data-color="#ff749f"> <span style="background-color:#ff749f;"></span> #ff749f</li>
                                             <li class="change-theme-color" data-color="#f8008c"> <span style="background-color:#f8008c;"></span> #f8008c</li>
                                             <li class="change-theme-color" data-color="#6453f7"> <span style="background-color:#6453f7;"></span> #6453f7</li>
+                                            <li class="change-theme-color" data-color="#081124"> <span style="background-color:#081124;"></span> #081124</li>
                                         </ul>
                                     </div>
                                     <input type="hidden" name="theme_color" class="form-control" value="{{$lims_general_setting_data->theme_color}}" required />
