@@ -187,9 +187,6 @@
                     @if($module_description)
                         <h2 class="heading">{{$module_description->heading}}</h2>
                         {!! $module_description->sub_heading !!}
-                    <!-- @else
-                        <h2 class="heading">One App, all the features</h2>
-                        <p class="lead mb-5">SalePro is packed with all the features you will need to seamlessly run your business</p> -->
                     @endif
                 </div>
                 @foreach($modules as $module)
