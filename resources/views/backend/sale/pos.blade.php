@@ -289,9 +289,9 @@
                 <div id="collapseProducts" class="">
                     <div class="d-flex justify-content-between product-btns">
 
-                        <button class="btn btn-block btn-primary mt-0 ml-1 mr-1" id="category-filter">{{__('db.category')}}</button>
+                        <!-- <button class="btn btn-block btn-primary mt-0 ml-1 mr-1" id="category-filter">{{__('db.category')}}</button>
 
-                        <button class="btn btn-block btn-info mt-0 ml-1 mr-1" id="brand-filter">{{__('db.Brand')}}</button>
+                        <button class="btn btn-block btn-info mt-0 ml-1 mr-1" id="brand-filter">{{__('db.Brand')}}</button> -->
 
                         <button class="btn btn-block btn-danger mt-0 ml-1 mr-1" id="featured-filter">{{__('db.Featured')}}</button>
                     </div>
@@ -3816,13 +3816,13 @@
                     var productDiscount = parseFloat($('#discount').text().replace('$', ''));
 
                     if(flag == true)
-                        $('#discount').text('$' + (productDiscount+data[2]));
+                        $('#discount').text(productDiscount+data[2]);
                     else if(flag == false)
-                        $('#discount').text('$' + (productDiscount-data[2]*qty));
+                        $('#discount').text(productDiscount-data[2]*qty);
                     else if(flag == 'input')
-                        $('#discount').text('$' + (productDiscount-data[2]*previousqty+data[2]*qty));
+                        $('#discount').text(productDiscount-data[2]*previousqty+data[2]*qty);
                     else
-                        $('#discount').text('$' + (productDiscount-data[2]));
+                        $('#discount').text(productDiscount-data[2]);
                 }
             });
 
