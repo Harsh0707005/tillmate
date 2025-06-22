@@ -255,7 +255,7 @@
             <?php
             $index_permission_active = $role_has_permissions_list->where('name', 'quotes-index')->first();
             ?>
-            @if($index_permission_active)
+            <!-- @if($index_permission_active)
             <li><a href="#quotation" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-document"></i><span>{{__('db.Quotation')}}</span><span></a>
             <ul id="quotation" class="collapse list-unstyled ">
                 <li id="quotation-list-menu"><a href="{{route('quotations.index')}}">{{__('db.Quotation List')}}</a></li>
@@ -267,7 +267,7 @@
                 @endif
             </ul>
             </li>
-            @endif
+            @endif -->
             <?php
             $index_permission_active = $role_has_permissions_list->where('name', 'transfers-index')->first();
             ?>

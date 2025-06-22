@@ -770,11 +770,11 @@ nav.navbar .badge.notification-number {
                       <i class="fa fa-truck mr-2"></i>{{__('db.Purchase')}}
                     </a>
                   </li>
-                  <li class="nav-item">
+                  <!-- <li class="nav-item">
                     <a class="nav-link" href="#quotation-latest" role="tab" data-toggle="tab">
                       <i class="fa fa-file-invoice mr-2"></i>{{__('db.Quotation')}}
                     </a>
-                  </li>
+                  </li> -->
                   <li class="nav-item">
                     <a class="nav-link" href="#payment-latest" role="tab" data-toggle="tab">
                       <i class="fa fa-credit-card mr-2"></i>{{__('db.Payment')}}
