@@ -41,7 +41,7 @@
                 @csrf
               <div class="form-group-material">
                 <input id="register-username" type="text" name="name" required class="input-material">
-                <label for="register-username" class="label-material">{{__('db.UserName')}} *</label>
+                <label for="register-username" class="label-material">Username *</label>
                 @if ($errors->has('name'))
                     <p>
                         <strong>{{ $errors->first('name') }}</strong>

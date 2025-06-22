@@ -70,7 +70,7 @@
                                 </div>
                                 <div id="user-input" class="mt-4">
                                     <div class="form-group">
-                                        <label>{{__('db.UserName')}} *</label>
+                                        <label>Username *</label>
                                         <input type="text" name="name" required class="form-control">
                                         @if($errors->has('name'))
                                        <span>

@@ -171,7 +171,7 @@
                             @endforeach
                             <div class="col-md-6 user-input">
                                 <div class="form-group">
-                                    <label>{{__('db.UserName')}} *</label>
+                                    <label>Username *</label>
                                     <input type="text" name="name" class="form-control">
                                     @if($errors->has('name'))
                                    <span>

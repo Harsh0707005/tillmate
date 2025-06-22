@@ -59,7 +59,7 @@
               @csrf
               <div class="form-group-material">
                 <input id="login-username" type="text" name="name" required class="input-material" value="">
-                <label for="login-username" class="label-material">{{__('db.UserName')}}</label>
+                <label for="login-username" class="label-material">Username</label>
                 @if(session()->has('error'))
                     <p>
                         <strong>{{ session()->get('error') }}</strong>

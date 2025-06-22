@@ -16,7 +16,7 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label><strong>{{__('db.UserName')}} *</strong> </label>
+                                        <label><strong>Username *</strong> </label>
                                         <input type="text" name="name" required class="form-control">
                                         @if($errors->has('name'))
                                        <small>

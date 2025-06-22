@@ -29,7 +29,7 @@
             <thead>
                 <tr>
                     <th class="not-exported"></th>
-                    <th>{{__('db.UserName')}}</th>
+                    <th>Username</th>
                     <th>{{__('db.Email')}}</th>
                     <th>{{__('db.Company Name')}}</th>
                     <th>{{__('db.Phone Number')}}</th>

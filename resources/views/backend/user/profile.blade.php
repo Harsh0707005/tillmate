@@ -20,7 +20,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label>{{__('db.UserName')}} *</strong> </label>
+                                    <label>Username *</strong> </label>
                                     <input type="text" name="name" value="{{$lims_user_data->name}}" required class="form-control" />
                                     @if($errors->has('name'))
                                     <span>
