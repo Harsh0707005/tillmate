@@ -674,7 +674,7 @@ nav.navbar .badge.notification-number {
                     <canvas id="cashFlow" data-color = "{{$color}}" data-color_rgba = "{{$color_rgba}}" data-recieved = "{{json_encode($payment_recieved)}}" data-sent = "{{json_encode($payment_sent)}}" data-month = "{{json_encode($month)}}" data-purchase = "{{json_encode($yearly_purchase_amount)}}" data-returns = "{{json_encode($returns_data)}}" data-label1="Sales Received" data-label2="Business Expenses" data-label3="Inventory Purchases" data-label4="Customer Refunds"></canvas>
                   </div>
                   <div class="row mt-4">
-                    <div class="col-md-4">
+                    <!-- <div class="col-md-4">
                       <div class="text-center p-4 rounded bg-light" style="border-radius: 15px; transition: all 0.3s ease;">
                         <span class="report-icon icon-purchase" style="margin-bottom: 0.8rem;">
                           <i class="fa fa-shopping-basket"></i>
@@ -700,7 +700,7 @@ nav.navbar .badge.notification-number {
                         <h6 class="mt-3 mb-2 text-muted" style="font-weight: 600;">Customer Refunds</h6>
                         <small class="text-danger font-weight-bold" style="font-size: 0.9rem;">Red</small>
                       </div>
-                    </div>
+                    </div> -->
                   </div>
                 </div>
               </div>

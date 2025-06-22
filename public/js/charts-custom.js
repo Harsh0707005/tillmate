@@ -122,7 +122,10 @@ $(document).ready(function () {
             },
             options: {
                 legend: {
-                    display: false
+                    labels: {
+                        usePointStyle: true,
+                        pointStyle: 'circle'
+                    }
                 }
             }
         });
