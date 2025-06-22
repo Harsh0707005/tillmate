@@ -285,7 +285,7 @@
                           <i class="fa fa-shopping-basket"></i>
                         </span>
                         <h6 class="mt-2 mb-1 text-muted">Inventory Purchases</h6>
-                        <small class="text-purple font-weight-bold">Purple Line</small>
+                        <small class="text-purple font-weight-bold">Purple</small>
                       </div>
                     </div>
                     <div class="col-md-4">
@@ -294,7 +294,7 @@
                           <i class="fa fa-arrow-circle-down"></i>
                         </span>
                         <h6 class="mt-2 mb-1 text-muted">Business Expenses</h6>
-                        <small class="text-secondary font-weight-bold">Gray Line</small>
+                        <small class="text-secondary font-weight-bold">Grey</small>
                       </div>
                     </div>
                     <div class="col-md-4">
@@ -303,7 +303,7 @@
                           <i class="fa fa-undo"></i>
                         </span>
                         <h6 class="mt-2 mb-1 text-muted">Customer Refunds</h6>
-                        <small class="text-danger font-weight-bold">Red Line</small>
+                        <small class="text-danger font-weight-bold">Red</small>
                       </div>
                     </div>
                   </div>

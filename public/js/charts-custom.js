@@ -119,6 +119,11 @@ $(document).ready(function () {
                         spanGaps: false
                     }
                 ]
+            },
+            options: {
+                legend: {
+                    display: false
+                }
             }
         });
     };
