@@ -11,7 +11,7 @@ class InvoiceSettingsSeeder extends Seeder
     public function run()
     {
         $baseData = [
-            'prefix'              => 'salepro',
+            'prefix'              => 'tillmate',
             'number_of_digit'     => 4,
             'numbering_type'      => 'datewise',
             'start_number'        => 1000,
