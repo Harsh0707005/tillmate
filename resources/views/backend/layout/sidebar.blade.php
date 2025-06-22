@@ -596,10 +596,10 @@
                     @if ($invoice_setting_permission_active)
                         <li id="invoice-menu"><a href="{{route('settings.invoice.index')}}">{{__('db.Invoice Settings')}}</a></li>
                     @endif
-                    @if(\Auth::user()->role_id <= 2)
+                    <!-- @if(\Auth::user()->role_id <= 2)
                     <li id="role-menu"><a href="{{route('role.index')}}">{{__('db.Role Permission')}}</a></li>
                     <li><a href="{{route('smstemplates.index')}}">{{__('db.SMS Template')}}</a></li>
-                    @endif
+                    @endif -->
                     @if($custom_field_permission_active)
                     <li id="custom-field-list-menu"><a href="{{route('custom-fields.index')}}">{{__('db.Custom Field List')}}</a></li>
                     @endif
@@ -641,9 +641,9 @@
                     <li id="tax-menu"><a href="{{route('tax.index')}}">{{__('db.Tax')}}</a></li>
                     @endif
                     <li id="user-menu"><a href="{{route('user.profile', ['id' => Auth::id()])}}">{{__('db.User Profile')}}</a></li>
-                    @if($create_sms_permission_active)
+                    <!-- @if($create_sms_permission_active)
                     <li id="create-sms-menu"><a href="{{route('setting.createSms')}}">{{__('db.Create SMS')}}</a></li>
-                    @endif
+                    @endif -->
                     @if($backup_database_permission_active)
                     <li><a href="{{route('setting.backup')}}">{{__('db.Backup Database')}}</a></li>
                     @endif
@@ -656,9 +656,9 @@
                     @if($reward_point_setting_permission_active)
                     <li id="reward-point-setting-menu"><a href="{{route('setting.rewardPoint')}}">{{__('db.Reward Point Setting')}}</a></li>
                     @endif
-                    @if($sms_setting_permission_active)
+                    <!-- @if($sms_setting_permission_active)
                     <li id="sms-setting-menu"><a href="{{route('setting.sms')}}">{{__('db.SMS Setting')}}</a></li>
-                    @endif
+                    @endif -->
 
                     <!-- @if($payment_gateway_setting_permission_active)
                     <li id="payment-gateway-setting-menu"><a href="{{route('setting.gateway')}}">{{__('db.Payment Gateways')}}</a></li>
