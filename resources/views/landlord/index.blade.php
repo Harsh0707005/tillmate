@@ -108,14 +108,14 @@
 
                 <div class="col-lg-3 col-5" style="text-align:right">
                     <ul class="offset-menu-wrapper p-0 d-none d-lg-flex d-xl-flex">
-                        <li class="has-dropdown">
+                        <!-- <li class="has-dropdown">
                             <i class="fa fa-globe" aria-hidden="true"></i> {{$present_lang->name}}
                             <div class="dropdown">
                                 @foreach($languages as $language)
                                 <a href="{{url('switch-landing-page-language/'.$language->id)}}">{{$language->name}}</a>
                                 @endforeach
                             </div>
-                        </li>
+                        </li> -->
 
                         <li>
                             <a class="button style2" href="#packages">{{trans('file.Try Now')}}</a>
