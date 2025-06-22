@@ -478,42 +478,38 @@
 
     <section id="contact" class="grey-bg">
         <div class="container mb-5">
-            <div class="row">
-                <div class="col-md-6 offset-md-3 text-center">
-                    <h3 class="heading mt-5">{{ __('file.Contact Us') }}</h3>
-                    <p class="lead mb-4">Get in touch with us for any questions or support</p>
+            <div class="row align-items-center min-vh-25">
+                <div class="col-md-12 text-center">
+                    <h3 class="heading mb-4">{{ __('file.Contact Us') }}</h3>
                     
-                    <div class="row">
-                        <div class="col-md-6 mb-4">
-                            <div class="contact-item text-center">
-                                <i class="fa fa-phone fa-2x mb-3 text-primary"></i>
-                                <h5>{{ __('file.Phone') }}</h5>
-                                <p class="contact-details">{{$general_setting->phone}}</p>
+                    <div class="row align-items-center justify-content-center">
+                        <div class="col-md-3">
+                            <div class="contact-item text-center d-flex align-items-center justify-content-center">
+                                <i class="fa fa-phone fa-lg text-primary"></i>
+                                <span class="ml-2">&nbsp;&nbsp;&nbsp;{{$general_setting->phone}}</span>
                             </div>
                         </div>
-                        <div class="col-md-6 mb-4">
-                            <div class="contact-item text-center">
-                                <i class="fa fa-envelope fa-2x mb-3 text-primary"></i>
-                                <h5>{{ __('file.Email') }}</h5>
-                                <p class="contact-details">{{$general_setting->email}}</p>
+                        <div class="col-md-3">
+                            <div class="contact-item text-center d-flex align-items-center justify-content-center">
+                                <i class="fa fa-envelope fa-lg text-primary"></i>
+                                <span class="ml-2">&nbsp;&nbsp;&nbsp;{{$general_setting->email}}</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="contact-item text-center d-flex align-items-center justify-content-center">
+                                <span class="text-muted">{{ __('file.Connect with Us') }}:</span>
+                                <ul class="footer-social p-0 m-0 d-inline-flex list-unstyled ml-2">
+                                    @foreach($socials as $social)
+                                    <li class="mx-2">
+                                        <a href="{{$social->link}}" class="social-link">
+                                            <i class="{{$social->icon}}"></i>
+                                        </a>
+                                    </li>
+                                    @endforeach
+                                </ul>
                             </div>
                         </div>
                     </div>
-                    
-                    <hr class="my-5">
-                    
-                    <h3 class="heading">{{ __('file.Connect with Us') }}</h3>
-                    <p class="lead mb-4">Follow us on social media for updates and news</p>
-                    
-                    <ul class="footer-social p-0 pt-3 pb-3 justify-content-center d-flex flex-wrap">
-                        @foreach($socials as $social)
-                        <li class="mx-3 mb-3">
-                            <a href="{{$social->link}}" class="social-link">
-                                <i class="{{$social->icon}} fa-2x"></i>
-                            </a>
-                        </li>
-                        @endforeach
-                    </ul>
                 </div>
             </div>
         </div>
