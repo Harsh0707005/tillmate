@@ -640,17 +640,15 @@ nav.navbar .badge.notification-number {
                   </div>
                 </div>
                 <!-- Count item widget-->
-                <!-- <div class="col-sm-3">
+                <div class="col-sm-3">
                   <div class="wrapper count-title">
-                    <div class="icon">
-                      <i class="fa fa-exchange-alt" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
-                    </div>
+                  <i class="fa fa-undo-alt dripicons-media-loop" style="font-size: 2.5em; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
                     <div>
                         <div class="count-number purchase_return-data" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{number_format((float)$purchase_return,$general_setting->decimal, '.', '')}}</div>
                         <div class="name"><strong style="color: #4facfe">{{__('db.Purchase Return')}}</strong></div>
                     </div>
                   </div>
-                </div> -->
+                </div>
                 <!-- Count item widget-->
               </div>
             </div>
