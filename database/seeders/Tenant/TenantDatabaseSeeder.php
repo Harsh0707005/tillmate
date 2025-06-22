@@ -1452,8 +1452,8 @@ class TenantDatabaseSeeder extends Seeder
             DB::table('currencies')->insert([
                 [
                     'id' => 1,
-                    'name' => 'US Dollar',
-                    'code' => 'USD',
+                    'name' => 'Jamaican Dollar',
+                    'code' => 'JMD',
                     'exchange_rate' => 1.0,
                     'is_active' => 1,
                 ]
@@ -1764,7 +1764,7 @@ class TenantDatabaseSeeder extends Seeder
                 ],
                 [
                     'id' => 6,
-                    'name' => 'Microsoft – Surface Laptop 4 13.5” Touch-Screen – AMD Ryzen 5',
+                    'name' => 'Microsoft – Surface Laptop 4 13.5" Touch-Screen – AMD Ryzen 5',
                     'code' => '24005329',
                     'type' => 'standard',
                     'barcode_symbology' => 'C128',
@@ -1846,7 +1846,7 @@ class TenantDatabaseSeeder extends Seeder
                 ],
                 [
                     'id' => 8,
-                    'name' => 'HP Victus 16-e00244AX GTX 1650 Gaming Laptop 16.1” FHD 144Hz',
+                    'name' => 'HP Victus 16-e00244AX GTX 1650 Gaming Laptop 16.1" FHD 144Hz',
                     'code' => '81526930',
                     'type' => 'standard',
                     'barcode_symbology' => 'C128',
@@ -1969,7 +1969,7 @@ class TenantDatabaseSeeder extends Seeder
                 ],
                 [
                     'id' => 14,
-                    'name' => 'Sony Bravia 55X90J 4K Ultra HD 55″ 140 Screen Google Smart LED TV',
+                    'name' => 'Sony Bravia 55X90J 4K Ultra HD 55" 140 Screen Google Smart LED TV',
                     'code' => '16530612',
                     'type' => 'standard',
                     'barcode_symbology' => 'C128',
@@ -2010,7 +2010,7 @@ class TenantDatabaseSeeder extends Seeder
                 ],
                 [
                     'id' => 15,
-                    'name' => 'Samsung 43AU7000 4K Ultra HD 43″ 109 Screen Smart LED TV',
+                    'name' => 'Samsung 43AU7000 4K Ultra HD 43" 109 Screen Smart LED TV',
                     'code' => '73189124',
                     'type' => 'standard',
                     'barcode_symbology' => 'C128',
@@ -3874,8 +3874,8 @@ class TenantDatabaseSeeder extends Seeder
             DB::table('taxes')->insert([
                 [
                     'id' => 1,
-                    'name' => 'VAT 10%',
-                    'rate' => 10.0,
+                    'name' => 'GCT 15%',
+                    'rate' => 15.0,
                     'is_active' => 1,
                 ]
             ]);
