@@ -867,12 +867,6 @@
         @yield('body')
 
     </div>
-
-    <footer class="main-footer">
-        <div class="container-fluid">
-            <p>&copy; {{$general_settings->site_title ?? "no title"}} | {{ __('Developed by')}} <a href="https://lion-coders.com" class="external">{{ __('LionCoders')}}</a></p>
-        </div>
-    </footer>
 </div>
 
 <script src="{{ asset('vendor/translation/js/app.js') }}"></script>

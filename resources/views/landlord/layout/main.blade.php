@@ -274,7 +274,7 @@
           @yield('content')
       </div>
 
-      <footer class="main-footer">
+      <!-- <footer class="main-footer">
         <div class="container-fluid">
           <div class="row">
             <div class="col-sm-12">
@@ -282,7 +282,7 @@
             </div>
           </div>
         </div>
-      </footer>
+      </footer> -->
     </div>
     @if(!config('database.connections.saleprosaas_landlord'))
         <script type="text/javascript" src="<?php echo asset('vendor/jquery/jquery.min.js') ?>"></script>

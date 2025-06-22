@@ -76,7 +76,6 @@
               <button type="submit" class="btn btn-primary btn-block">{{trans('file.LogIn')}}</button>
             </form>
             <!-- <br> -->
-            <p>{{trans('file.Developed By')}} <span class="external">{{$general_setting->developed_by}}</span></p>
           </div>
         </div>
       </div>

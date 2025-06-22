@@ -5,7 +5,7 @@
     <!-- Metas -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="author" content="{{$general_setting->developed_by}}" />
+    <!-- <meta name="author" content="{{$general_setting->developed_by}}" /> -->
     <meta name="csrf-token" content="CmSeExxpkZmScDB9ArBZKMGKAyzPqnxEriplXWrS">
 
     <!-- Document Title -->

@@ -88,9 +88,6 @@
               <a href="{{url('register')}}" class="signup register-section">{{__('db.Register')}}</a>
             </p>
           </div>
-          <div class="copyrights text-center">
-            <p>{{__('db.Developed By')}} <span class="external">{{$general_setting->developed_by}}</span></p>
-          </div>
         </div>
       </div>
 
