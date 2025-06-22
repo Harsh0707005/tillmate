@@ -2,8 +2,25 @@
 @section('content')
 
 <style>
+/* Enhanced Dashboard Styling */
 .bg-gradient-primary {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.bg-gradient-success {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.bg-gradient-warning {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.bg-gradient-info {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.bg-gradient-danger {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
 }
 
 .text-purple {
@@ -17,34 +34,41 @@
 
 .line-chart-example {
     transition: all 0.3s ease;
-    border-radius: 15px;
+    border-radius: 20px;
     overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: none;
 }
 
 .line-chart-example:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15) !important;
 }
 
 .card-header.bg-gradient-primary {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
     border-bottom: none;
+    border-radius: 20px 20px 0 0 !important;
 }
 
 .badge.badge-light {
-    background: rgba(255,255,255,0.9);
+    background: rgba(255,255,255,0.95);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 25px;
+    font-weight: 600;
 }
 
 .rounded.bg-light {
     transition: all 0.3s ease;
     border: 1px solid #e9ecef;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #ffffff, #f8f9fa) !important;
 }
 
 .rounded.bg-light:hover {
     transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
     border-color: #dee2e6;
 }
 
@@ -56,37 +80,211 @@
     transform: scale(1.1);
 }
 
-/* Report Icon Styles from Profit/Loss Report */
+/* Enhanced Report Icon Styles */
 .report-icon {
-    font-size: 1.8rem;
-    margin-bottom: 0.5rem;
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    width: 3.5rem;
-    height: 3.5rem;
+    width: 4rem;
+    height: 4rem;
     color: #fff;
     padding: 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.report-icon:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
 }
 
 .report-icon i {
-    font-size: 2.2rem;
+    font-size: 2.5rem;
 }
 
-.icon-purchase { background: #6c63ff; }
-.icon-sale { background: #00b894; }
-.icon-sale-return { background: #fdcb6e; color: #fff; }
-.icon-purchase-return { background: #0984e3; }
-.icon-profit { background: #00b894; }
-.icon-expense { background: #d63031; }
-.icon-income { background: #00b894; }
-.icon-payroll { background: #636e72; }
+.icon-purchase { 
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+}
+.icon-sale { 
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); 
+}
+.icon-sale-return { 
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); 
+    color: #fff; 
+}
+.icon-purchase-return { 
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); 
+}
+.icon-profit { 
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); 
+}
+.icon-expense { 
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); 
+}
+.icon-income { 
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); 
+}
+.icon-payroll { 
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+}
 
+/* Enhanced Dashboard Counts */
+.dashboard-counts {
+    margin-top: 2rem;
+}
+
+.wrapper.count-title {
+    background: linear-gradient(145deg, #ffffff, #f8f9fa);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    border: 1px solid rgba(255,255,255,0.8);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.wrapper.count-title::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+}
+
+.wrapper.count-title:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.wrapper.count-title .icon {
+    margin-bottom: 1rem;
+}
+
+.wrapper.count-title .icon i {
+    font-size: 3rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.wrapper.count-title .count-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.wrapper.count-title .name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #6c757d;
+}
+
+/* Enhanced Cards */
+.card {
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+.card-header {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    padding: 1.5rem;
+    font-weight: 600;
+}
+
+/* Enhanced Buttons */
+.btn {
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn-info {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+}
+
+/* Enhanced Tables */
+.table {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: none;
+    font-weight: 600;
+    color: #495057;
+}
+
+.table tbody tr {
+    transition: all 0.3s ease;
+}
+
+.table tbody tr:hover {
+    background: linear-gradient(145deg, #f8f9fa, #ffffff);
+    transform: scale(1.01);
+}
+
+/* Enhanced Badges */
+.badge {
+    border-radius: 15px;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+}
+
+.badge-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.badge-success {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.badge-danger {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.badge-warning {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+/* Enhanced Animations */
 @keyframes fadeInUp {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(30px);
     }
     to {
         opacity: 1;
@@ -94,18 +292,192 @@
     }
 }
 
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
 .chart-container {
-    animation: fadeInUp 0.6s ease-out;
+    animation: fadeInUp 0.8s ease-out;
 }
 
-.row.mt-4 > div {
-    animation: fadeInUp 0.6s ease-out;
-    animation-delay: calc(var(--animation-order) * 0.1s);
+.row.mt-4 > div:nth-child(1) { 
+    animation: slideInLeft 0.8s ease-out; 
+}
+.row.mt-4 > div:nth-child(2) { 
+    animation: slideInRight 0.8s ease-out; 
 }
 
-.row.mt-4 > div:nth-child(1) { --animation-order: 1; }
-.row.mt-4 > div:nth-child(2) { --animation-order: 2; }
-.row.mt-4 > div:nth-child(3) { --animation-order: 3; }
+.dashboard-counts .col-sm-3:nth-child(1) { animation: fadeInUp 0.6s ease-out; }
+.dashboard-counts .col-sm-3:nth-child(2) { animation: fadeInUp 0.8s ease-out; }
+.dashboard-counts .col-sm-3:nth-child(3) { animation: fadeInUp 1.0s ease-out; }
+.dashboard-counts .col-sm-3:nth-child(4) { animation: fadeInUp 1.2s ease-out; }
+.dashboard-counts .col-sm-3:nth-child(5) { animation: fadeInUp 1.4s ease-out; }
+
+/* Enhanced Welcome Section */
+.brand-text h3 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    font-size: 2.2rem;
+}
+
+.brand-text h3 span {
+    color: #667eea;
+    font-weight: 800;
+}
+
+/* Enhanced Alert */
+.alert {
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+    color: #856404;
+}
+
+/* Enhanced Filter Toggle */
+.filter-toggle {
+    background: linear-gradient(145deg, #ffffff, #f8f9fa);
+    border-radius: 25px;
+    padding: 0.5rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.filter-toggle .btn {
+    border-radius: 20px;
+    margin: 0 0.25rem;
+}
+
+/* Enhanced Dropdown */
+.dropdown-menu {
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    padding: 0.5rem;
+}
+
+.dropdown-menu .btn {
+    border-radius: 10px;
+    margin: 0.25rem 0;
+    transition: all 0.3s ease;
+}
+
+.dropdown-menu .btn:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    transform: translateX(5px);
+}
+
+/* Enhanced Nav Tabs */
+.nav-tabs {
+    border-bottom: 2px solid #e9ecef;
+    border-radius: 15px 15px 0 0;
+}
+
+.nav-tabs .nav-link {
+    border-radius: 15px 15px 0 0;
+    border: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.nav-tabs .nav-link.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+}
+
+.nav-tabs .nav-link:hover {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: none;
+}
+
+/* Enhanced Responsive Design */
+@media (max-width: 768px) {
+    .wrapper.count-title {
+        margin-bottom: 1rem;
+    }
+    
+    .brand-text h3 {
+        font-size: 1.8rem;
+    }
+    
+    .report-icon {
+        width: 3rem;
+        height: 3rem;
+    }
+    
+    .report-icon i {
+        font-size: 2rem;
+    }
+}
+
+/* Glassmorphism Effect */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Enhanced Loading States */
+.loading-shimmer {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Fix Notification Badge Circle */
+nav.navbar .badge.notification-number {
+    border-radius: 50% !important;
+    min-width: 20px !important;
+    height: 20px !important;
+    width: auto !important;
+    padding: 0.25em 0.6em !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    position: absolute !important;
+    top: 7px !important;
+    right: 0 !important;
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%) !important;
+    color: white !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15) !important;
+}
 </style>
 
 <x-success-message key="message" />
@@ -149,6 +521,10 @@
           <div class="col-md-12">
             <div class="brand-text float-left mt-4">
                 <h3>{{__('db.welcome')}} <span>{{Auth::user()->name}}</span></h3>
+                <p class="text-muted mb-0" style="font-size: 1.1rem; margin-top: 0.5rem;">
+                  <i class="fa fa-calendar-alt mr-2"></i>
+                  {{date('l, F j, Y')}}
+                </p>
             </div>
             @if(in_array('restaurant',explode(',',cache()->get('general_setting')->modules)))
               @if(Auth::user()->role_id > 2 && isset(Auth::user()->service_staff))
@@ -164,6 +540,7 @@
             @if(in_array('restaurant',explode(',',cache()->get('general_setting')->modules)))
             <a href="{{route('kitchen.dashboard')}}">
               <div class="alert alert-warning alert-dismissible text-center mb-2">
+                <i class="fa fa-bell mr-2"></i>
                 <strong>{{$cooked}} {{__('db.Orders to serve')}}</strong>
               </div>
             </a>
@@ -175,7 +552,7 @@
             @if($revenue_profit_summary)
             <div class="filter-toggle btn-group d-inline-block">
               @if (\Auth::user()->role_id <= 2)
-              <select name="warehouse_id" class="selectpicker" id="warehouse_btn" data-live-search="true" data-live-search-style="begins" >
+              <select name="warehouse_id" class="selectpicker" id="warehouse_btn" data-live-search="true" data-live-search-style="begins" style="border-radius: 20px; border: 1px solid #e9ecef; padding: 0.5rem 1rem;">
                   <option value="0">{{__('db.All Warehouse')}}</option>
                   @foreach($lims_warehouse_list as $warehouse)
                       <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
@@ -184,14 +561,23 @@
               @endif
 
               <div class="dropdown d-inline">
-                <button type="button" class="btn btn-defualt dropdown-toggle" data-toggle="dropdown">
-                {{__('db.Date Range')}}
+                <button type="button" class="btn btn-info dropdown-toggle" data-toggle="dropdown" style="border-radius: 20px; margin-left: 0.5rem;">
+                  <i class="fa fa-calendar mr-2"></i>
+                  {{__('db.Date Range')}}
                 </button>
                 <div class="dropdown-menu">
-                  <button class="btn btn-default date-btn w-100" style="border:none" data-start_date="{{date('Y-m-d')}}" data-end_date="{{date('Y-m-d')}}">{{__('db.Today')}}</button>
-                  <button class="btn btn-default date-btn w-100" style="border:none" data-start_date="{{date('Y-m-d', strtotime(' -7 day'))}}" data-end_date="{{date('Y-m-d')}}">{{__('db.Last 7 Days')}}</button>
-                  <button class="btn btn-default date-btn w-100 active" style="border:none" data-start_date="{{date('Y').'-'.date('m').'-'.'01'}}" data-end_date="{{date('Y-m-d')}}">{{__('db.This Month')}}</button>
-                  <button class="btn btn-default date-btn w-100" style="border:none" data-start_date="{{date('Y').'-01'.'-01'}}" data-end_date="{{date('Y').'-12'.'-31'}}">{{__('db.This Year')}}</button>
+                  <button class="btn btn-default date-btn w-100" style="border:none; border-radius: 10px; margin: 0.25rem 0;" data-start_date="{{date('Y-m-d')}}" data-end_date="{{date('Y-m-d')}}">
+                    <i class="fa fa-calendar-day mr-2"></i>{{__('db.Today')}}
+                  </button>
+                  <button class="btn btn-default date-btn w-100" style="border:none; border-radius: 10px; margin: 0.25rem 0;" data-start_date="{{date('Y-m-d', strtotime(' -7 day'))}}" data-end_date="{{date('Y-m-d')}}">
+                    <i class="fa fa-calendar-week mr-2"></i>{{__('db.Last 7 Days')}}
+                  </button>
+                  <button class="btn btn-default date-btn w-100 active" style="border:none; border-radius: 10px; margin: 0.25rem 0;" data-start_date="{{date('Y').'-'.date('m').'-'.'01'}}" data-end_date="{{date('Y-m-d')}}">
+                    <i class="fa fa-calendar-alt mr-2"></i>{{__('db.This Month')}}
+                  </button>
+                  <button class="btn btn-default date-btn w-100" style="border:none; border-radius: 10px; margin: 0.25rem 0;" data-start_date="{{date('Y').'-01'.'-01'}}" data-end_date="{{date('Y').'-12'.'-31'}}">
+                    <i class="fa fa-calendar mr-2"></i>{{__('db.This Year')}}
+                  </button>
                 </div>
               </div>
             </div>
@@ -209,51 +595,61 @@
                 <!-- Count item widget-->
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
-                    <div class="icon"><i class="dripicons-graph-bar" style="color: #2C4E80"></i></div>
+                    <div class="icon">
+                      <i class="fa fa-shopping-cart" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                    </div>
                     <div>
-                        <div class="count-number revenue-data">{{number_format((float)$revenue,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color: #2C4E80">{{ __('db.revenue') }}</strong></div>
+                        <div class="count-number revenue-data" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{number_format((float)$revenue,$general_setting->decimal, '.', '')}}</div>
+                        <div class="name"><strong style="color: #11998e">{{ __('db.revenue') }}</strong></div>
                     </div>
                   </div>
                 </div>
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
-                    <div class="icon"><i class="dripicons-wallet" style="color: #9E9E9E"></i></div>
+                    <div class="icon">
+                      <i class="fa fa-arrow-circle-down" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                    </div>
                     <div>
-                        <div class="count-number return-data">{{number_format((float)$expense,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color: #9E9E9E">Expenses</strong></div>
+                        <div class="count-number return-data" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{number_format((float)$expense,$general_setting->decimal, '.', '')}}</div>
+                        <div class="name"><strong style="color: #fa709a">Expenses</strong></div>
                     </div>
                   </div>
                 </div>
                 <div class="col-sm-3">
-                  <div class="wrapper count-title">
-                    <div class="icon"><i class="dripicons-trophy" style="color: #388E3C"></i></div>
+                  <div class="wrapper count-title" style="display">
+                  <!-- <div class="icon"> -->
+                        <i class="fa fa-money-bill-wave fa-dollar" style="font-size: 2.5em; margin-top: 8px;"></i>
+                    <!-- </div> -->
                     <div>
-                        <div class="count-number profit-data">{{number_format((float)$profit,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color: #388E3C">{{__('db.profit')}}</strong></div>
+                        <div class="count-number profit-data" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{number_format((float)$profit,$general_setting->decimal, '.', '')}}</div>
+                        <div class="name"><strong style="color: #667eea">{{__('db.profit')}}</strong></div>
                     </div>
                   </div>
                 </div>
                 <!-- Count item widget-->
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
-                    <div class="icon"><i class="dripicons-return" style="color: #B71C1C"></i></div>
+                    <div class="icon">
+                      <i class="fa fa-undo" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                    </div>
                     <div>
-                        <div class="count-number return-data">{{number_format((float)$return,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color: #B71C1C">{{__('db.Sale Return')}}</strong></div>
+                        <div class="count-number return-data" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{number_format((float)$return,$general_setting->decimal, '.', '')}}</div>
+                        <div class="name"><strong style="color: #f093fb">{{__('db.Sale Return')}}</strong></div>
                     </div>
                   </div>
                 </div>
                 <!-- Count item widget-->
-                <div class="col-sm-3">
+                <!-- <div class="col-sm-3">
                   <div class="wrapper count-title">
-                    <div class="icon"><i class="dripicons-media-loop" style="color: #B71C1C"></i></div>
+                    <div class="icon">
+                      <i class="fa fa-exchange-alt" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                    </div>
                     <div>
-                        <div class="count-number purchase_return-data">{{number_format((float)$purchase_return,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color: #B71C1C">{{__('db.Purchase Return')}}</strong></div>
+                        <div class="count-number purchase_return-data" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{number_format((float)$purchase_return,$general_setting->decimal, '.', '')}}</div>
+                        <div class="name"><strong style="color: #4facfe">{{__('db.Purchase Return')}}</strong></div>
                     </div>
                   </div>
-                </div>
+                </div> -->
                 <!-- Count item widget-->
               </div>
             </div>
@@ -280,30 +676,30 @@
                   </div>
                   <div class="row mt-4">
                     <div class="col-md-4">
-                      <div class="text-center p-3 rounded bg-light">
-                        <span class="report-icon icon-purchase" style="margin-bottom: 0.5rem;">
+                      <div class="text-center p-4 rounded bg-light" style="border-radius: 15px; transition: all 0.3s ease;">
+                        <span class="report-icon icon-purchase" style="margin-bottom: 0.8rem;">
                           <i class="fa fa-shopping-basket"></i>
                         </span>
-                        <h6 class="mt-2 mb-1 text-muted">Inventory Purchases</h6>
-                        <small class="text-purple font-weight-bold">Purple</small>
+                        <h6 class="mt-3 mb-2 text-muted" style="font-weight: 600;">Inventory Purchases</h6>
+                        <small class="text-purple font-weight-bold" style="font-size: 0.9rem;">Purple</small>
                       </div>
                     </div>
                     <div class="col-md-4">
-                      <div class="text-center p-3 rounded bg-light">
-                        <span class="report-icon icon-expense" style="margin-bottom: 0.5rem;">
+                      <div class="text-center p-4 rounded bg-light" style="border-radius: 15px; transition: all 0.3s ease;">
+                        <span class="report-icon icon-expense" style="margin-bottom: 0.8rem;">
                           <i class="fa fa-arrow-circle-down"></i>
                         </span>
-                        <h6 class="mt-2 mb-1 text-muted">Business Expenses</h6>
-                        <small class="text-secondary font-weight-bold">Grey</small>
+                        <h6 class="mt-3 mb-2 text-muted" style="font-weight: 600;">Business Expenses</h6>
+                        <small class="text-secondary font-weight-bold" style="font-size: 0.9rem;">Grey</small>
                       </div>
                     </div>
                     <div class="col-md-4">
-                      <div class="text-center p-3 rounded bg-light">
-                        <span class="report-icon icon-sale-return" style="margin-bottom: 0.5rem;">
+                      <div class="text-center p-4 rounded bg-light" style="border-radius: 15px; transition: all 0.3s ease;">
+                        <span class="report-icon icon-sale-return" style="margin-bottom: 0.8rem;">
                           <i class="fa fa-undo"></i>
                         </span>
-                        <h6 class="mt-2 mb-1 text-muted">Customer Refunds</h6>
-                        <small class="text-danger font-weight-bold">Red</small>
+                        <h6 class="mt-3 mb-2 text-muted" style="font-weight: 600;">Customer Refunds</h6>
+                        <small class="text-danger font-weight-bold" style="font-size: 0.9rem;">Red</small>
                       </div>
                     </div>
                   </div>
@@ -337,10 +733,13 @@
             @if($yearly_report)
             <div class="col-md-12">
               <div class="card">
-                <div class="card-header d-flex align-items-center">
-                  <h4>{{__('db.yearly report')}}</h4>
+                <div class="card-header d-flex align-items-center" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                  <h4 style="margin: 0; font-weight: 700; color: #495057;">
+                    <i class="fa fa-chart-area mr-2" style="color: #667eea;"></i>
+                    {{__('db.yearly report')}}
+                  </h4>
                 </div>
-                <div class="card-body">
+                <div class="card-body" style="padding: 2rem;">
                   <canvas id="saleChart" data-sale_chart_value = "{{json_encode($yearly_sale_amount)}}" data-purchase_chart_value = "{{json_encode($yearly_purchase_amount)}}" data-label1="{{__('db.Purchased Amount')}}" data-label2="{{__('db.Sold Amount')}}"></canvas>
                 </div>
               </div>
@@ -348,24 +747,38 @@
             @endif
             <div class="col-md-7">
               <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                  <h4>Recent Transactions</h4>
+                <div class="card-header d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                  <h4 style="margin: 0; font-weight: 700; color: #495057;">
+                    <i class="fa fa-clock mr-2" style="color: #667eea;"></i>
+                    Recent Transactions
+                  </h4>
                   <div class="right-column">
-                    <div class="badge badge-primary">Recent 5</div>
+                    <div class="badge badge-primary" style="border-radius: 15px; padding: 0.5rem 1rem; font-size: 0.9rem;">
+                      <i class="fa fa-star mr-1"></i>
+                      Recent 5
+                    </div>
                   </div>
                 </div>
-                <ul class="nav nav-tabs" role="tablist">
+                <ul class="nav nav-tabs" role="tablist" style="padding: 0 1.5rem; margin-top: 1rem;">
                   <li class="nav-item">
-                    <a class="nav-link active" href="#sale-latest" role="tab" data-toggle="tab">{{__('db.Sale')}}</a>
+                    <a class="nav-link active" href="#sale-latest" role="tab" data-toggle="tab">
+                      <i class="fa fa-shopping-cart mr-2"></i>{{__('db.Sale')}}
+                    </a>
                   </li>
                   <li class="nav-item">
-                    <a class="nav-link" href="#purchase-latest" role="tab" data-toggle="tab">{{__('db.Purchase')}}</a>
+                    <a class="nav-link" href="#purchase-latest" role="tab" data-toggle="tab">
+                      <i class="fa fa-truck mr-2"></i>{{__('db.Purchase')}}
+                    </a>
                   </li>
                   <li class="nav-item">
-                    <a class="nav-link" href="#quotation-latest" role="tab" data-toggle="tab">{{__('db.Quotation')}}</a>
+                    <a class="nav-link" href="#quotation-latest" role="tab" data-toggle="tab">
+                      <i class="fa fa-file-invoice mr-2"></i>{{__('db.Quotation')}}
+                    </a>
                   </li>
                   <li class="nav-item">
-                    <a class="nav-link" href="#payment-latest" role="tab" data-toggle="tab">{{__('db.Payment')}}</a>
+                    <a class="nav-link" href="#payment-latest" role="tab" data-toggle="tab">
+                      <i class="fa fa-credit-card mr-2"></i>{{__('db.Payment')}}
+                    </a>
                   </li>
                 </ul>
 
@@ -444,18 +857,28 @@
             </div>
             <div class="col-md-5">
               <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                  <h4>{{"Top Seller -".' '.date('F')}}</h4>
+                <div class="card-header d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                  <h4 style="margin: 0; font-weight: 700; color: #495057;">
+                    <i class="fa fa-crown mr-2" style="color: #ffd700;"></i>
+                    {{"Top Seller -".' '.date('F')}}
+                  </h4>
                   <div class="right-column">
-                    <div class="badge badge-primary">{{__('db.top')}} 5</div>
+                    <div class="badge badge-primary" style="border-radius: 15px; padding: 0.5rem 1rem; font-size: 0.9rem;">
+                      <i class="fa fa-trophy mr-1"></i>
+                      {{__('db.top')}} 5
+                    </div>
                   </div>
                 </div>
                 <div class="table-responsive">
                     <table id="monthly-best-selling-qty" class="table">
                       <thead>
                         <tr>
-                          <th>{{__('db.Product Details')}}</th>
-                          <th>{{__('db.qty')}}</th>
+                          <th style="border-top: none; font-weight: 600; color: #495057;">
+                            <i class="fa fa-box mr-2"></i>{{__('db.Product Details')}}
+                          </th>
+                          <th style="border-top: none; font-weight: 600; color: #495057; text-align: center;">
+                            <i class="fa fa-sort-numeric-up mr-2"></i>{{__('db.qty')}}
+                          </th>
                         </tr>
                       </thead>
                       <tbody>
@@ -467,18 +890,28 @@
             </div>
             <div class="col-md-6">
               <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                  <h4>{{"Top Products –".' '.date('Y'). " (by Qty)"}}</h4>
+                <div class="card-header d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                  <h4 style="margin: 0; font-weight: 700; color: #495057;">
+                    <i class="fa fa-chart-bar mr-2" style="color: #667eea;"></i>
+                    {{"Top Products –".' '.date('Y'). " (by Qty)"}}
+                  </h4>
                   <div class="right-column">
-                    <div class="badge badge-primary">{{__('db.top')}} 5</div>
+                    <div class="badge badge-primary" style="border-radius: 15px; padding: 0.5rem 1rem; font-size: 0.9rem;">
+                      <i class="fa fa-medal mr-1"></i>
+                      {{__('db.top')}} 5
+                    </div>
                   </div>
                 </div>
                 <div class="table-responsive">
                     <table id="yearly-best-selling-qty" class="table">
                       <thead>
                         <tr>
-                          <th>{{__('db.Product Details')}}</th>
-                          <th>{{__('db.qty')}}</th>
+                          <th style="border-top: none; font-weight: 600; color: #495057;">
+                            <i class="fa fa-box mr-2"></i>{{__('db.Product Details')}}
+                          </th>
+                          <th style="border-top: none; font-weight: 600; color: #495057; text-align: center;">
+                            <i class="fa fa-sort-numeric-up mr-2"></i>{{__('db.qty')}}
+                          </th>
                         </tr>
                       </thead>
                       <tbody>
@@ -490,18 +923,28 @@
             </div>
             <div class="col-md-6">
               <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                  <h4>{{"Top Products –" . ' ' . date('Y') . " (By Sales)"}}</h4>
+                <div class="card-header d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                  <h4 style="margin: 0; font-weight: 700; color: #495057;">
+                    <i class="fa fa-dollar-sign mr-2" style="color: #28a745;"></i>
+                    {{"Top Products –" . ' ' . date('Y') . " (By Sales)"}}
+                  </h4>
                   <div class="right-column">
-                    <div class="badge badge-primary">{{__('db.top')}} 5</div>
+                    <div class="badge badge-primary" style="border-radius: 15px; padding: 0.5rem 1rem; font-size: 0.9rem;">
+                      <i class="fa fa-star mr-1"></i>
+                      {{__('db.top')}} 5
+                    </div>
                   </div>
                 </div>
                 <div class="table-responsive">
                     <table id="yearly-best-selling-price" class="table">
                       <thead>
                         <tr>
-                          <th>{{__('db.Product Details')}}</th>
-                          <th>{{__('db.grand total')}}</th>
+                          <th style="border-top: none; font-weight: 600; color: #495057;">
+                            <i class="fa fa-box mr-2"></i>{{__('db.Product Details')}}
+                          </th>
+                          <th style="border-top: none; font-weight: 600; color: #495057; text-align: center;">
+                            <i class="fa fa-dollar-sign mr-2"></i>{{__('db.grand total')}}
+                          </th>
                         </tr>
                       </thead>
                       <tbody>
