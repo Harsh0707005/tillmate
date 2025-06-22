@@ -139,7 +139,7 @@
 .wrapper.count-title {
     background: linear-gradient(145deg, #ffffff, #f8f9fa);
     border-radius: 20px;
-    padding: 2rem 1.5rem;
+    padding: 1.5rem 1rem;
     text-align: center;
     box-shadow: 0 8px 25px rgba(0,0,0,0.08);
     border: 1px solid rgba(255,255,255,0.8);
@@ -164,11 +164,11 @@
 }
 
 .wrapper.count-title .icon {
-    margin-bottom: 1rem;
+    margin-bottom: 0.8rem;
 }
 
 .wrapper.count-title .icon i {
-    font-size: 3rem;
+    font-size: 2.5rem;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -177,9 +177,9 @@
 }
 
 .wrapper.count-title .count-number {
-    font-size: 2.5rem;
+    font-size: 2rem;
     font-weight: 700;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.4rem;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -187,7 +187,7 @@
 }
 
 .wrapper.count-title .name {
-    font-size: 1.1rem;
+    font-size: 1rem;
     font-weight: 600;
     color: #6c757d;
 }
