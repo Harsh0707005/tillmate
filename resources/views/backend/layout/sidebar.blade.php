@@ -1,3 +1,124 @@
+<style>
+/* Sidebar Revamp */
+#side-main-menu {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    border-radius: 1.5rem 0 0 1.5rem;
+    box-shadow: 2px 0 24px rgba(44,62,80,0.08);
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+#side-main-menu li {
+    margin-bottom: 0.5rem;
+    border-radius: 0.75rem;
+    transition: background 0.2s, box-shadow 0.2s, color 0.2s;
+    position: relative;
+}
+#side-main-menu li a {
+    display: flex;
+    align-items: center;
+    padding: 0.85rem 1.2rem;
+    border-radius: 0.75rem;
+    color: #fff;
+    font-weight: 500;
+    font-size: 1.08rem;
+    letter-spacing: 0.01em;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    box-shadow: none;
+}
+#side-main-menu li a i {
+    font-size: 1.4em;
+    margin-right: 1rem;
+    color: #fff;
+    transition: color 0.2s;
+}
+#side-main-menu li a span {
+    flex: 1;
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+#side-main-menu li.active > a,
+#side-main-menu li a:hover,
+#side-main-menu li a:focus {
+    background: linear-gradient(90deg, #38ef7d 0%, #11998e 100%);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(46,204,113,0.08);
+}
+#side-main-menu li.active > a i,
+#side-main-menu li a:hover i,
+#side-main-menu li a:focus i {
+    color: #38ef7d;
+}
+#side-main-menu ul.collapse {
+    background: rgba(255,255,255,0.07) !important;
+    border-radius: 0.75rem;
+    margin: 0.2rem 0 0.5rem 0.5rem;
+    padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+    box-shadow: none;
+    border: none !important;
+    transition: all 0.3s ease !important;
+}
+#side-main-menu ul.collapsing {
+    background: rgba(255,255,255,0.07) !important;
+    border-radius: 0.75rem;
+    margin: 0.2rem 0 0.5rem 0.5rem;
+    padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+    box-shadow: none;
+    border: none !important;
+    overflow: hidden;
+    font-size: 1rem !important;
+}
+#side-main-menu ul.collapse li a {
+    color: #e0e0e0;
+    font-size: 1rem !important;
+    font-weight: 400;
+    padding: 0.6rem 1rem;
+    border-radius: 0.5rem;
+    transition: background 0.2s, color 0.2s !important;
+}
+#side-main-menu ul.collapsing li a {
+    color: #e0e0e0;
+    font-size: 1rem !important;
+    font-weight: 400;
+    padding: 0.6rem 1rem;
+    border-radius: 0.5rem;
+    transition: background 0.2s, color 0.2s !important;
+}
+#side-main-menu ul.collapse li a:hover,
+#side-main-menu ul.collapse li.active > a {
+    background: linear-gradient(90deg, #764ba2 0%, #667eea 100%);
+    color: #fff;
+}
+#side-main-menu li a[aria-expanded="true"] {
+    background: linear-gradient(90deg, #38ef7d 0%, #11998e 100%);
+    color: #fff;
+}
+#side-main-menu li a[aria-expanded="true"] i {
+    color: #38ef7d;
+}
+#side-main-menu li a:active {
+    background: linear-gradient(90deg, #38ef7d 0%, #11998e 100%);
+    color: #fff;
+}
+#side-main-menu li a:active i {
+    color: #38ef7d;
+}
+@media (max-width: 991.98px) {
+    #side-main-menu {
+        border-radius: 0;
+        min-height: auto;
+        padding: 0.5rem 0.2rem;
+    }
+    #side-main-menu li a {
+        font-size: 1rem;
+        padding: 0.7rem 0.8rem;
+    }
+}
+</style>
         <ul id="side-main-menu" class="side-menu list-unstyled d-print-none">
             <li><a href="{{url('/dashboard')}}"> <i class="dripicons-meter"></i><span>{{__('db.dashboard')}}</span></a></li>
 
