@@ -9,13 +9,13 @@
     <meta name="csrf-token" content="CmSeExxpkZmScDB9ArBZKMGKAyzPqnxEriplXWrS">
     <link rel="icon" type="image/png" href="{{url('landlord/images/logo', $general_setting->site_logo)}}" />
     <!-- Document Title -->
-    <title>{{$general_setting->meta_title ?? 'SalePro SAAS'}}</title>
+    <title>Tillmate</title>
     <!-- Links -->
-    <meta name="description" content="{{$general_setting->meta_description ?? 'Buy SalePro inventory management & POS SAAS php script'}}" />
+    <meta name="description" content="Tillmate" />
     <meta property="og:url" content="{{url()->full()}}" />
-    <meta property="og:title" content="{{$general_setting->og_title ?? 'SalePro SAAS'}}" />
-    <meta property="og:description" content="{{$general_setting->og_description ?? 'Buy SalePro inventory management & POS SAAS php script'}}" />
-    <meta property="og:image" content="{{url('/landlord/images/og-image')}}/{{$general_setting->og_image ?? 'saleprosaas.jpg'}}" />
+    <meta property="og:title" content="Tillmate" />
+    <meta property="og:description" content="Tillmate" />
+    <meta property="og:image" content="{{url('/landlord/images/og-image')}}/tillmate-icon.png" />
 
     <!-- Bootstrap CSS -->
     <link href="{{url('/')}}/landlord/css/bootstrap.min.css" rel="stylesheet">
@@ -52,11 +52,11 @@
     @endif
     <!--Header-->
     <!--Header Area starts-->
-    @if(!env('USER_VERIFIED'))
+    <!-- @if(!env('USER_VERIFIED'))
     <div class="notice">
         <a target="_blank" href="https://lion-coders.com/software/salepro-saas">Buy Salepro SAAS with full source code</a>
     </div>
-    @endif
+    @endif -->
 
     <!-- @if(env('USER_VERIFIED')==1)
     <div style="position:fixed;right:0;top:200px;z-index:99">
@@ -187,9 +187,9 @@
                     @if($module_description)
                         <h2 class="heading">{{$module_description->heading}}</h2>
                         {!! $module_description->sub_heading !!}
-                    @else
+                    <!-- @else
                         <h2 class="heading">One App, all the features</h2>
-                        <p class="lead mb-5">SalePro is packed with all the features you will need to seamlessly run your business</p>
+                        <p class="lead mb-5">SalePro is packed with all the features you will need to seamlessly run your business</p> -->
                     @endif
                 </div>
                 @foreach($modules as $module)
@@ -525,12 +525,12 @@
     <!-- Footer section Starts-->
     <div class="footer-wrapper">
         <div class="container">
-            @if(!env('USER_VERIFIED'))
+            <!-- @if(!env('USER_VERIFIED'))
             <div class="mt-5 mb-5 cta">
                 <h3 class="h1 mb-5">Start your software subscription business</h3>
                 <a class="button lg style2" href="https://lion-coders.com/software/salepro-saas-pos-inventory-saas-php-script">Get SalePro SAAS</a>
             </div>
-            @endif
+            @endif -->
             <hr>
             <div class="d-flex justify-content-between mt-5">
                 <div class="footer-links">
@@ -564,9 +564,9 @@
                             @if($tenant_signup_description)
                                 <h2 class="heading">{{$tenant_signup_description->heading}}</h2>
                                 <p class="lead mb-3">{{$tenant_signup_description->sub_heading}}</p>
-                            @else
+                            <!-- @else
                                 <h2 class="heading">Sign Up</h2>
-                                <p class="lead mb-3">SalePro is packed with all the features you'll need to seamlessly run your business</p>
+                                <p class="lead mb-3">SalePro is packed with all the features you'll need to seamlessly run your business</p> -->
                             @endif
                         </div>
                         <form action="{{route('tenant.checkout')}}" method="POST"  class="form row customer-signup-form">
