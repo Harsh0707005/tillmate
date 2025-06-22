@@ -173,6 +173,7 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    padding-top: 5px;
 }
 
 .wrapper.count-title .count-number {
@@ -713,8 +714,11 @@ nav.navbar .badge.notification-number {
             @if($monthly_summary)
             <div class="col-md-5 mt-4">
               <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                  <h4>Sales vs Expenses</h4>
+                <div class="card-header d-flex align-items-center justify-content-between bg-gradient-primary text-white border-0">
+                  <div class="d-flex align-items-center">
+                    <i class="fa fa-chart-pie mr-2" style="font-size: 1.5rem;"></i>
+                    <h4 class="mb-0 font-weight-bold">Sales vs Expenses</h4>
+                  </div>
                 </div>
                 <div class="pie-chart mb-2">
                     <canvas id="transactionChart" data-color = "{{$color}}" data-color_rgba = "{{$color_rgba}}" data-revenue={{$revenue}} data-expense={{$expense}} data-label2="{{__('db.revenue')}}" data-label3="{{__('db.Expense')}}" width="100" height="95"> </canvas>
@@ -733,11 +737,11 @@ nav.navbar .badge.notification-number {
             @if($yearly_report)
             <div class="col-md-12">
               <div class="card">
-                <div class="card-header d-flex align-items-center" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
-                  <h4 style="margin: 0; font-weight: 700; color: #495057;">
-                    <i class="fa fa-chart-area mr-2" style="color: #667eea;"></i>
-                    {{__('db.yearly report')}}
-                  </h4>
+                <div class="card-header d-flex align-items-center justify-content-between bg-gradient-primary text-white border-0">
+                  <div class="d-flex align-items-center">
+                    <i class="fa fa-chart-area mr-2" style="font-size: 1.5rem; color: #fff;"></i>
+                    <h4 class="mb-0 font-weight-bold">{{__('db.yearly report')}}</h4>
+                  </div>
                 </div>
                 <div class="card-body" style="padding: 2rem;">
                   <canvas id="saleChart" data-sale_chart_value = "{{json_encode($yearly_sale_amount)}}" data-purchase_chart_value = "{{json_encode($yearly_purchase_amount)}}" data-label1="{{__('db.Purchased Amount')}}" data-label2="{{__('db.Sold Amount')}}"></canvas>
@@ -747,16 +751,14 @@ nav.navbar .badge.notification-number {
             @endif
             <div class="col-md-7">
               <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
-                  <h4 style="margin: 0; font-weight: 700; color: #495057;">
-                    <i class="fa fa-clock mr-2" style="color: #667eea;"></i>
-                    Recent Transactions
-                  </h4>
-                  <div class="right-column">
-                    <div class="badge badge-primary" style="border-radius: 15px; padding: 0.5rem 1rem; font-size: 0.9rem;">
-                      <i class="fa fa-star mr-1"></i>
-                      Recent 5
-                    </div>
+                <div class="card-header d-flex align-items-center justify-content-between bg-gradient-primary text-white border-0">
+                  <div class="d-flex align-items-center">
+                    <i class="fa fa-clock mr-2" style="font-size: 1.5rem;"></i>
+                    <h4 class="mb-0 font-weight-bold">Recent Transactions</h4>
+                  </div>
+                  <div class="badge badge-light text-primary px-3 py-2">
+                    <i class="fa fa-star mr-1"></i>
+                    Recent 5
                   </div>
                 </div>
                 <ul class="nav nav-tabs" role="tablist" style="padding: 0 1.5rem; margin-top: 1rem;">
@@ -857,16 +859,14 @@ nav.navbar .badge.notification-number {
             </div>
             <div class="col-md-5">
               <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
-                  <h4 style="margin: 0; font-weight: 700; color: #495057;">
-                    <i class="fa fa-crown mr-2" style="color: #ffd700;"></i>
-                    {{"Top Seller -".' '.date('F')}}
-                  </h4>
-                  <div class="right-column">
-                    <div class="badge badge-primary" style="border-radius: 15px; padding: 0.5rem 1rem; font-size: 0.9rem;">
-                      <i class="fa fa-trophy mr-1"></i>
-                      {{__('db.top')}} 5
-                    </div>
+                <div class="card-header d-flex align-items-center justify-content-between bg-gradient-primary text-white border-0">
+                  <div class="d-flex align-items-center">
+                    <i class="fa fa-crown mr-2" style="font-size: 1.5rem; color: #ffd700;"></i>
+                    <h4 class="mb-0 font-weight-bold">Top Seller - {{date('F')}}</h4>
+                  </div>
+                  <div class="badge badge-light text-primary px-3 py-2">
+                    <i class="fa fa-trophy mr-1"></i>
+                    {{__('db.top')}} 5
                   </div>
                 </div>
                 <div class="table-responsive">
@@ -890,16 +890,14 @@ nav.navbar .badge.notification-number {
             </div>
             <div class="col-md-6">
               <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
-                  <h4 style="margin: 0; font-weight: 700; color: #495057;">
-                    <i class="fa fa-chart-bar mr-2" style="color: #667eea;"></i>
-                    {{"Top Products –".' '.date('Y'). " (by Qty)"}}
-                  </h4>
-                  <div class="right-column">
-                    <div class="badge badge-primary" style="border-radius: 15px; padding: 0.5rem 1rem; font-size: 0.9rem;">
-                      <i class="fa fa-medal mr-1"></i>
-                      {{__('db.top')}} 5
-                    </div>
+                <div class="card-header d-flex align-items-center justify-content-between bg-gradient-primary text-white border-0">
+                  <div class="d-flex align-items-center">
+                    <i class="fa fa-chart-bar mr-2" style="font-size: 1.5rem;"></i>
+                    <h4 class="mb-0 font-weight-bold">Top Products – {{date('Y')}} (by Qty)</h4>
+                  </div>
+                  <div class="badge badge-light text-primary px-3 py-2">
+                    <i class="fa fa-medal mr-1"></i>
+                    {{__('db.top')}} 5
                   </div>
                 </div>
                 <div class="table-responsive">
@@ -923,16 +921,14 @@ nav.navbar .badge.notification-number {
             </div>
             <div class="col-md-6">
               <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
-                  <h4 style="margin: 0; font-weight: 700; color: #495057;">
-                    <i class="fa fa-dollar-sign mr-2" style="color: #28a745;"></i>
-                    {{"Top Products –" . ' ' . date('Y') . " (By Sales)"}}
-                  </h4>
-                  <div class="right-column">
-                    <div class="badge badge-primary" style="border-radius: 15px; padding: 0.5rem 1rem; font-size: 0.9rem;">
-                      <i class="fa fa-star mr-1"></i>
-                      {{__('db.top')}} 5
-                    </div>
+                <div class="card-header d-flex align-items-center justify-content-between bg-gradient-primary text-white border-0">
+                  <div class="d-flex align-items-center">
+                    <i class="fa fa-dollar-sign mr-2" style="font-size: 1.5rem; color: #28a745;"></i>
+                    <h4 class="mb-0 font-weight-bold">Top Products – {{date('Y')}} (By Sales)</h4>
+                  </div>
+                  <div class="badge badge-light text-primary px-3 py-2">
+                    <i class="fa fa-star mr-1"></i>
+                    {{__('db.top')}} 5
                   </div>
                 </div>
                 <div class="table-responsive">
