@@ -419,7 +419,7 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Warehouse',
-    'value' => 'Warehouse',
+    'value' => 'Location',
   ),
   70 => 
   array (
@@ -1175,7 +1175,7 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Choose Warehouse',
-    'value' => 'Choose Warehouse',
+    'value' => 'Choose Location',
   ),
   196 => 
   array (
@@ -1619,7 +1619,7 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Warehouse Stock Chart',
-    'value' => 'Warehouse Stock Chart',
+    'value' => 'Location Stock Chart',
   ),
   270 => 
   array (
@@ -2111,13 +2111,13 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Import Warehouse',
-    'value' => 'Import Warehouse',
+    'value' => 'Import Location',
   ),
   352 => 
   array (
     'locale' => 'en',
     'key' => 'Update Warehouse',
-    'value' => 'Update Warehouse',
+    'value' => 'Update Location',
   ),
   353 => 
   array (
@@ -2189,7 +2189,7 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Default Warehouse',
-    'value' => 'Default Warehouse',
+    'value' => 'Default Location',
   ),
   365 => 
   array (
@@ -2333,13 +2333,13 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'From Warehouse',
-    'value' => 'From Warehouse',
+    'value' => 'From Location',
   ),
   389 => 
   array (
     'locale' => 'en',
     'key' => 'To Warehouse',
-    'value' => 'To Warehouse',
+    'value' => 'To Location',
   ),
   390 => 
   array (
@@ -2351,13 +2351,13 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Add Warehouse',
-    'value' => 'Add Warehouse',
+    'value' => 'Add Location',
   ),
   392 => 
   array (
     'locale' => 'en',
     'key' => 'All Warehouse',
-    'value' => 'All Warehouse',
+    'value' => 'All Locations',
   ),
   393 => 
   array (
@@ -3035,7 +3035,7 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Warehouse Report',
-    'value' => 'Warehouse Report',
+    'value' => 'Location Report',
   ),
   506 => 
   array (
@@ -3089,13 +3089,13 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Warehouse Quantity',
-    'value' => 'Warehouse Quantity',
+    'value' => 'Location Quantity',
   ),
   515 => 
   array (
     'locale' => 'en',
     'key' => 'Warehouse quantity of product variants',
-    'value' => 'Warehouse quantity of product variants',
+    'value' => 'Location quantity of product variants',
   ),
   516 => 
   array (
@@ -3346,8 +3346,8 @@ return array (
   557 => 
   array (
     'locale' => 'en',
-    'key' => 'This product has different price for different warehouse',
-    'value' => 'This product has different price for different warehouse',
+    'key' => 'This product has different price for different Location',
+    'value' => 'This product has different price for different Location',
   ),
   558 => 
   array (
@@ -4043,7 +4043,7 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Number of Warehouses',
-    'value' => 'Number of Warehouses',
+    'value' => 'Number of Locations',
   ),
   674 => 
   array (
@@ -5062,8 +5062,8 @@ return array (
   843 => 
   array (
     'locale' => 'en',
-    'key' => 'Please select Default Customer Group\\/ Default Warehouse\\/ Default Biller\\/ Equivalent POS Sell Status in Order Sync Settings',
-    'value' => 'Please select Default Customer Group\\/ Default Warehouse\\/ Default Biller\\/ Equivalent POS Sell Status in Order Sync Settings',
+    'key' => 'Please select Default Customer Group\\/ Default Location\\/ Default Biller\\/ Equivalent POS Sell Status in Order Sync Settings',
+    'value' => 'Please select Default Customer Group\\/ Default Location\\/ Default Biller\\/ Equivalent POS Sell Status in Order Sync Settings',
   ),
   844 => 
   array (
@@ -6287,7 +6287,7 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Warehouse Wise',
-    'value' => 'Warehouse Wise',
+    'value' => 'Location Wise',
   ),
   1048 => 
   array (
@@ -7109,7 +7109,7 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Select warehouse',
-    'value' => 'Select warehouse',
+    'value' => 'Select Location',
   ),
   1185 => 
   array (
@@ -7133,7 +7133,7 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Warehouse Stock',
-    'value' => 'Warehouse Stock',
+    'value' => 'Location Stock',
   ),
   1189 => 
   array (
@@ -7277,7 +7277,7 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Type WareHouse Name',
-    'value' => 'Type WareHouse Name',
+    'value' => 'Type Location Name',
   ),
   1213 => 
   array (
@@ -8261,7 +8261,7 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Warehouse imported successfully',
-    'value' => 'Warehouse imported successfully',
+    'value' => 'Location imported successfully',
   ),
   1377 => 
   array (
@@ -8399,7 +8399,7 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Show Warehouse Info',
-    'value' => 'Show Warehouse Info',
+    'value' => 'Show Location Info',
   ),
   1400 => 
   array (
