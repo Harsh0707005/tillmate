@@ -557,9 +557,6 @@
                             @if($tenant_signup_description)
                                 <h2 class="heading">{{$tenant_signup_description->heading}}</h2>
                                 <p class="lead mb-3">{{$tenant_signup_description->sub_heading}}</p>
-                            <!-- @else
-                                <h2 class="heading">Sign Up</h2>
-                                <p class="lead mb-3">SalePro is packed with all the features you'll need to seamlessly run your business</p> -->
                             @endif
                         </div>
                         <form action="{{route('tenant.checkout')}}" method="POST"  class="form row customer-signup-form">
@@ -612,7 +609,7 @@
                             @endif
                             <div class="col-12 mt-3">
                                 <p id="waiting-msg" class="text-danger mb-3"></p>
-                                <input id="submit-btn" type="submit" class="button lg style2 d-block w-100" value="{{trans('file.submit')}}">
+                                <input id="submit-btn" type="submit" class="button lg style2 d-block w-100" value="Submit">
                             </div>
                         </form>
                     </div>
