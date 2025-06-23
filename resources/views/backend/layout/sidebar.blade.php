@@ -800,5 +800,5 @@
                     @endif
                 </ul>
             </li>
-            <li><a target="_blank" href="https://www.notion.so/20ce6c72156e808c9cedd32f40e11807?v=20ce6c72156e8007b29d000cf7e770cc"> <i class="dripicons-information"></i><span>{{trans('file.Documentation')}}</span></a></li>
+            <li><a target="_blank" href="https://www.notion.so/20ce6c72156e808c9cedd32f40e11807?v=20ce6c72156e8007b29d000cf7e770cc"> <i class="dripicons-information"></i><span>Help Center</span></a></li>
         </ul>
