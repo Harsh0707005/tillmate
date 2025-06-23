@@ -1,4 +1,4 @@
-<style>
+<!-- <style>
 /* Sidebar Revamp */
 #side-main-menu {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -118,7 +118,7 @@
         padding: 0.7rem 0.8rem;
     }
 }
-</style>
+</style> -->
         <ul id="side-main-menu" class="side-menu list-unstyled d-print-none">
             <li><a href="{{url('/dashboard')}}"> <i class="dripicons-meter"></i><span>{{__('db.dashboard')}}</span></a></li>
 
