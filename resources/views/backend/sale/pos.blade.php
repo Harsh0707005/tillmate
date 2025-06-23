@@ -95,6 +95,93 @@
         #print-layout td,#print-layout th {padding: 5px 0;}
         #print-layout .hidden-print {display: none !important;}
     }
+
+    /* Payment Modal Modern Layout (no color change) */
+    #add-payment .modal-content {
+        border-radius: 0.7rem;
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.10);
+        border: none;
+    }
+    #add-payment .modal-header {
+        border-bottom: none;
+        border-radius: 0.7rem 0.7rem 0 0;
+        padding-bottom: 0.5rem;
+    }
+    #add-payment .modal-title {
+        font-weight: 600;
+        font-size: 1.3rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    #add-payment .modal-body {
+        background: #f8fafd;
+        border-radius: 0 0 0.7rem 0.7rem;
+        padding: 2rem 1.5rem 1.5rem 1.5rem;
+    }
+    #add-payment .form-control, #add-payment .selectpicker {
+        border-radius: 0.4rem;
+        border: 1px solid #e0e7ef;
+        font-size: 1rem;
+        box-shadow: none;
+    }
+    #add-payment label {
+        font-weight: 500;
+        margin-bottom: 0.3rem;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+    #add-payment .add-more-row .btn-info {
+        border-radius: 0.4rem;
+        font-weight: 600;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    #add-payment .col-md-2.bg-info {
+        border-radius: 0.5rem;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        min-height: 340px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    #add-payment .col-md-2.bg-info h2 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 0.2rem;
+        color: #fff;
+        letter-spacing: 0.5px;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+    #add-payment .col-md-2.bg-info p {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 1.2rem;
+        color: #fff;
+        background: rgba(255,255,255,0.10);
+        border-radius: 0.3rem;
+        padding: 0.3rem 0.7rem;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    }
+    #add-payment .btn-primary {
+        font-weight: 600;
+        border-radius: 0.4rem;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    #add-payment textarea.form-control {
+        min-height: 60px;
+        resize: vertical;
+    }
+    #add-payment .modal-header .close span {
+        font-size: 1.5rem;
+    }
+    @media (max-width: 767px) {
+        #add-payment .modal-body { padding: 1rem 0.5rem; }
+        #add-payment .col-md-2.bg-info { min-height: 220px; }
+    }
 </style>
 @endpush
 @section('content')
@@ -775,8 +862,8 @@
                 <div id="add-payment" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
                     <div role="document" class="modal-dialog">
                         <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 id="exampleModalLabel" class="modal-title">Complete Payment</h5>
+                            <div class="modal-header align-items-center">
+                                <h5 id="exampleModalLabel" class="modal-title"><i class="fa fa-credit-card mr-2"></i> Complete Payment</h5>
                                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
                             </div>
                             <div class="modal-body">
@@ -784,12 +871,12 @@
                                     <div class="col-md-10" id="payment-select-row">
                                         <div class="row">
                                             <div class="col-md-3 col-6 mt-1 paying-amount-container">
-                                                <label>{{__('db.Paying Amount')}} *</label>
+                                                <label><i class="fa fa-money-bill-wave mr-1"></i> {{__('db.Paying Amount')}} *</label>
                                                 <input type="text" name="paid_amount[]" value="0" class="form-control paid_amount numkey" step="any">
                                             </div>
                                             <div class="col-md-3 col-6 mt-1">
                                                 <input type="hidden" name="paid_by_id[]">
-                                                <label>{{__('db.Paid By')}}</label>
+                                                <label><i class="fa fa-wallet mr-1"></i> {{__('db.Paid By')}}</label>
                                                 <select name="paid_by_id_select[]" class="form-control selectpicker">
                                                     @if(in_array("cash",$options))
                                                     <option value="1">Cash</option>
@@ -812,7 +899,7 @@
                                                 </select>
                                             </div>
                                             <div class="col-md-3 col-6 mt-1 cash-received-container">
-                                                <label id="received-paying">{{__('db.Cash Received')}} *</label>
+                                                <label id="received-paying"><i class="fa fa-hand-holding-usd mr-1"></i> {{__('db.Cash Received')}} *</label>
                                                 <input type="text" name="paying_amount[]" class="form-control paying_amount numkey" required step="any">
                                             </div>
                                         </div>
@@ -820,51 +907,35 @@
                                             <div class="col-md-12 text-center"><button class="btn btn-info add-more">+ {{__('db.Add More Payment')}}</button></div>
                                         </div>
                                         <div class="row">
-                                            <!-- <div class="col-md-12 mt-1"> -->
-                                                <!-- <label>{{__('db.Payment Receiver')}}</label> -->
-                                                <!-- <input type="text" name="payment_receiver" class="form-control"> -->
-                                            <!-- </div> -->
                                             <div class="form-group col-md-12">
-                                                <label>Notes</label>
+                                                <label><i class="fa fa-sticky-note mr-1"></i> Notes</label>
                                                 <textarea id="payment_note" rows="2" class="form-control" name="payment_note"></textarea>
                                             </div>
-                                            <!-- <div class="form-group col-md-12"> -->
-                                                <!-- <label>{{__('db.Payment Note')}}</label> -->
-                                                <!-- <textarea id="payment_note" rows="2" class="form-control" name="payment_note"></textarea> -->
-                                            <!-- </div> -->
-                                            <!-- <div class="col-md-6 form-group"> -->
-                                                <!-- <label>{{__('db.Sale Note')}}</label> -->
-                                                <!-- <textarea rows="3" class="form-control" name="sale_note"></textarea> -->
-                                            <!-- </div> -->
-                                            <!-- <div class="col-md-6 form-group"> -->
-                                                <!-- <label>{{__('db.Staff Note')}}</label> -->
-                                                <!-- <textarea rows="3" class="form-control" name="staff_note"></textarea> -->
-                                            <!-- </div> -->
                                         </div>
                                     </div>
-                                    <div class="col-md-2 p-2 bg-info text-light pt-4 pb-4">
-                                        <div class="mt-4">
-                                            <h2>Total Payable</h2>
+                                    <div class="col-md-2 p-2 bg-info text-light pt-4 pb-4 d-flex flex-column align-items-center justify-content-center">
+                                        <div class="mt-4 text-center">
+                                            <h2><i class="fa fa-cash-register mr-1"></i> Total Payable</h2>
                                             <p class="total_payable text-light">$0.00</p>
                                         </div>
-                                        <div class="mt-4">
-                                            <h2>Total Paying</h2>
+                                        <div class="mt-4 text-center">
+                                            <h2><i class="fa fa-money-check-alt mr-1"></i> Total Paying</h2>
                                             <p class="total_paying text-light">$0.00</p>
                                         </div>
-                                        <div class="mt-4">
-                                            <h2>Change</h2>
+                                        <div class="mt-4 text-center">
+                                            <h2><i class="fa fa-exchange-alt mr-1"></i> Change</h2>
                                             <p class="change text-light">$0.00</p>
                                         </div>
-                                        <div class="mt-4">
-                                            <h2>Due</h2>
+                                        <div class="mt-4 text-center">
+                                            <h2><i class="fa fa-hourglass-end mr-1"></i> Due</h2>
                                             <p class="due text-light">$0.00</p>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-8">
-                                        <div class="mt-3">
-                                            <button id="submit-btn" type="button" class="btn btn-primary">Confirm Payment</button>
+                                        <div class="mt-3 text-center">
+                                            <button id="submit-btn" type="button" class="btn btn-primary btn-lg px-5 py-2"><i class="fa fa-check-circle mr-2"></i> Confirm Payment</button>
                                         </div>
                                     </div>
                                 </div>
