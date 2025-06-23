@@ -256,110 +256,111 @@
     </section>
     @endif
 
-    <section id="packages"class="grey-bg">
+    <section id="packages" class="grey-bg">
         <div class="container">
             <div class="col-md-6 offset-md-3 text-center mb-5">
-                <h2 class="heading">{{trans('file.Pricing Plans')}}</h2>
-
+                <h2 class="heading">{{ trans('file.Pricing Plans') }}</h2>
                 <ul class="nav nav-tabs pricing-tab" id="pricingTab" role="tablist">
                     <li class="nav-item" role="presentation">
-                      <button class="nav-link active" id="monthly-tab" data-bs-toggle="tab" data-bs-target="#monthly-tab-pane" type="button" role="tab" aria-controls="monthly-tab-pane" aria-selected="true">{{ trans('file.Monthly') }}</button>
+                        <button class="nav-link active" id="monthly-tab" data-bs-toggle="tab" data-bs-target="#monthly-tab-pane" type="button" role="tab" aria-controls="monthly-tab-pane" aria-selected="true">{{ trans('file.Monthly') }}</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                      <button class="nav-link" id="yearly-tab" data-bs-toggle="tab" data-bs-target="#yearly-tab-pane" type="button" role="tab" aria-controls="yearly-tab-pane" aria-selected="false">{{ trans('file.Yearly') }} <span class="badge">Save 20%</span>
-                      </button>
+                        <button class="nav-link" id="yearly-tab" data-bs-toggle="tab" data-bs-target="#yearly-tab-pane" type="button" role="tab" aria-controls="yearly-tab-pane" aria-selected="false">{{ trans('file.Yearly') }} <span class="badge">Save 20%</span></button>
                     </li>
                 </ul>
-
             </div>
             <div class="d-none d-lg-flex d-xl-flex justify-content-between mb-5">
                 <div class="col" style="min-width: 300px;">
                     <div class="pricing">
                         <div class="sticker">
                             <div class="pricing-header">
-                                <span class="h3">{{trans('file.Plan')}}</span>
+                                <span class="h3">{{ trans('file.Plan') }}</span>
                             </div>
                             <div class="price">
-                                <span class="h4">{{trans('file.Price')}}</span>
+                                <span class="h4">{{ trans('file.Price') }}</span>
                             </div>
                         </div>
                         <div class="pricing-details">
-                            <p>{{trans('file.Free Trial')}}</p>
+                            <p>{{ trans('file.Free Trial') }}</p>
                             @foreach ($all_features as $feature)
-                            <p>{{ $feature['name'] }}</p>
+                                @if($feature['name'] !== 'Product Delivery' && $feature['name'] !== 'Manufacturing')
+                                    <p>
+                                        @php
+                                            $name = $feature['name'];
+                                            $name = str_replace('Number of ', '', $name);
+                                            $name = str_replace('Report', 'Reports', $name);
+                                            $name = str_replace('Accounting', 'Accounts', $name);
+                                        @endphp
+                                        {{ $name }}
+                                    </p>
+                                @endif
                             @endforeach
-                            <p>{{trans('file.Number of Warehouses')}}</p>
-                            <p>{{trans('file.Number of Products')}}</p>
-                            <p>{{trans('file.Number of Invoices')}}</p>
-                            <p>{{trans('file.Number of User Account')}}</p>
-                            <p>{{trans('file.Number of Employees')}}</p>
+                            <p>{{ __('Warehouses') }}</p>
+                            <p>{{ __('Products') }}</p>
+                            <p>{{ __('Invoices') }}</p>
+                            <p>{{ __('Users') }}</p>
+                            <p>{{ __('Employees') }}</p>
                         </div>
                     </div>
                 </div>
                 @foreach($packages as $package)
-                <?php
-                    $package_features = json_decode($package->features);
-                ?>
+                <?php $package_features = json_decode($package->features); ?>
                 <div class="col">
                     <div class="pricing">
                         <div class="sticker">
                             <div class="pricing-header">
-                                <span class="h3">{{$package->name}}</span>
+                                <span class="h3">{{ $package->name }}</span>
                             </div>
                             <div class="price">
                                 <div>
-                                    <span class="h4"><span class="currency-code">{{$general_setting->currency}}</span> <span class="package-price" data-monthly="{{$package->monthly_fee}}" data-yearly="{{$package->yearly_fee}}">{{$package->monthly_fee}}/month</span></span><br>
+                                    <span class="h4"><span class="currency-code">$</span> <span class="package-price" data-monthly="{{ $package->monthly_fee }}" data-yearly="{{ $package->yearly_fee }}">{{ $package->monthly_fee }}/month</span></span><br>
                                     @if($general_setting->disable_frontend_signup)
-                                    <a class="button style2 mt-2" href="{{url('/')}}#contact">{{trans('file.Contact')}}</a>
+                                        <a class="button style2 mt-2" href="{{ url('/') }}#contact">{{ trans('file.Contact') }}</a>
                                     @else
-                                    <button  data-bs-toggle="modal" data-bs-target="#signupModal" data-free="{{$package->is_free_trial}}" data-package_id="{{$package->id}}" class="button style2 signup-btn mt-2">Sign Up</button>
+                                        <button data-bs-toggle="modal" data-bs-target="#signupModal" data-free="{{ $package->is_free_trial }}" data-package_id="{{ $package->id }}" class="button style2 signup-btn mt-2">Sign Up</button>
                                     @endif
                                 </div>
                             </div>
                         </div>
                         <div class="pricing-details">
                             @if($package->is_free_trial)
-                                <p>{{$general_setting->free_trial_limit}} days</p>
+                                <p>{{ $general_setting->free_trial_limit }} days</p>
                             @else
                                 <p>N/A</p>
                             @endif
-
                             @foreach ($all_features as $key => $feature)
-                                @if(in_array($key, $package_features))
-                                    <p><i class="ti-check"></i></p>
-                                @else
-                                    <p><i class="ti-close"></i></p>
+                                @if($feature['name'] !== 'Product Delivery' && $feature['name'] !== 'Manufacturing')
+                                    @if(in_array($key, $package_features))
+                                        <p><i class="ti-check"></i></p>
+                                    @else
+                                        <p><i class="ti-close"></i></p>
+                                    @endif
                                 @endif
                             @endforeach
-
                             @if($package->number_of_warehouse)
-                                <p>{{$package->number_of_warehouse}}</p>
+                                <p>{{ $package->number_of_warehouse }}</p>
                             @else
-                                <p>{{trans('file.Unlimited')}}</p>
+                                <p>{{ trans('file.Unlimited') }}</p>
                             @endif
-
                             @if($package->number_of_product)
-                                <p>{{$package->number_of_product}}</p>
+                                <p>{{ $package->number_of_product }}</p>
                             @else
-                                <p>{{trans('file.Unlimited')}}</p>
+                                <p>{{ trans('file.Unlimited') }}</p>
                             @endif
-
                             @if($package->number_of_invoice)
-                                <p>{{$package->number_of_invoice}}</p>
+                                <p>{{ $package->number_of_invoice }}</p>
                             @else
-                                <p>{{trans('file.Unlimited')}}</p>
+                                <p>{{ trans('file.Unlimited') }}</p>
                             @endif
-
                             @if($package->number_of_user_account)
-                                <p>{{$package->number_of_user_account}}</p>
+                                <p>{{ $package->number_of_user_account }}</p>
                             @else
-                                <p>{{trans('file.Unlimited')}}</p>
+                                <p>{{ trans('file.Unlimited') }}</p>
                             @endif
-
                             @if($package->number_of_employee)
-                                <p>{{$package->number_of_employee}}</p>
+                                <p>{{ $package->number_of_employee }}</p>
                             @else
-                                <p>{{trans('file.Unlimited')}}</p>
+                                <p>{{ trans('file.Unlimited') }}</p>
                             @endif
                         </div>
                     </div>
@@ -368,80 +369,84 @@
             </div>
 
             @foreach($packages as $package)
-            <?php
-                $package_features = json_decode($package->features);
-            ?>
+            <?php $package_features = json_decode($package->features); ?>
             <div class="pricing-m d-block d-lg-none d-xl-none mb-5">
                 <div class="d-flex justify-content-between">
                     <div class="pricing-header">
-                        <span class="h3">{{$package->name}}</span>
+                        <span class="h3">{{ $package->name }}</span>
                     </div>
                     <div class="price">
-                        <span class="h4"><span class="currency-code">{{$general_setting->currency}}</span> <span class="package-price" data-monthly="{{$package->monthly_fee}}" data-yearly="{{$package->yearly_fee}}">{{$package->monthly_fee}}/month</span></span>
+                        <span class="h4"><span class="currency-code">$</span> <span class="package-price" data-monthly="{{ $package->monthly_fee }}" data-yearly="{{ $package->yearly_fee }}">{{ $package->monthly_fee }}/month</span></span>
                     </div>
                 </div>
                 <div class="price">
                     @if($general_setting->disable_frontend_signup)
-                    <a class="button style2 mt-2" href="{{url('/')}}#contact">{{trans('file.Contact')}}</a>
+                        <a class="button style2 mt-2" href="{{ url('/') }}#contact">{{ trans('file.Contact') }}</a>
                     @else
-                    <button  data-bs-toggle="modal" data-bs-target="#signupModal" data-free="{{$package->is_free_trial}}" data-package_id="{{$package->id}}" class="button style2 d-block w-100 signup-btn mt-2">Sign Up</button>
+                        <button data-bs-toggle="modal" data-bs-target="#signupModal" data-free="{{ $package->is_free_trial }}" data-package_id="{{ $package->id }}" class="button style2 d-block w-100 signup-btn mt-2">Sign Up</button>
                     @endif
                 </div>
                 <div class="d-flex justify-content-between">
                     <div class="pricing-details">
-                        <p>{{trans('file.Free Trial')}}</p>
+                        <p>{{ trans('file.Free Trial') }}</p>
                         @foreach ($all_features as $feature)
-                        <p>{{ $feature['name'] }}</p>
+                            @if($feature['name'] !== 'Product Delivery' && $feature['name'] !== 'Manufacturing')
+                                <p>
+                                    @php
+                                        $name = $feature['name'];
+                                        $name = str_replace('Number of ', '', $name);
+                                        $name = str_replace('Report', 'Reports', $name);
+                                        $name = str_replace('Accounting', 'Accounts', $name);
+                                    @endphp
+                                    {{ $name }}
+                                </p>
+                            @endif
                         @endforeach
-                        <p>{{trans('file.Number of Warehouses')}}</p>
-                        <p>{{trans('file.Number of Products')}}</p>
-                        <p>{{trans('file.Number of Invoices')}}</p>
-                        <p>{{trans('file.Number of User Account')}}</p>
-                        <p>{{trans('file.Number of Employees')}}</p>
+                        <p>{{ __('Warehouses') }}</p>
+                        <p>{{ __('Products') }}</p>
+                        <p>{{ __('Invoices') }}</p>
+                        <p>{{ __('Users') }}</p>
+                        <p>{{ __('Employees') }}</p>
                     </div>
                     <div class="pricing-details">
                         @if($package->is_free_trial)
-                            <p>{{$general_setting->free_trial_limit}} days</p>
+                            <p>{{ $general_setting->free_trial_limit }} days</p>
                         @else
                             <p>N/A</p>
                         @endif
-
                         @foreach ($all_features as $key => $feature)
-                            @if(in_array($key, $package_features))
-                                <p><i class="ti-check"></i></p>
-                            @else
-                                <p><i class="ti-close"></i></p>
+                            @if($feature['name'] !== 'Product Delivery' && $feature['name'] !== 'Manufacturing')
+                                @if(in_array($key, $package_features))
+                                    <p><i class="ti-check"></i></p>
+                                @else
+                                    <p><i class="ti-close"></i></p>
+                                @endif
                             @endif
                         @endforeach
-
                         @if($package->number_of_warehouse)
-                            <p>{{$package->number_of_warehouse}}</p>
+                            <p>{{ $package->number_of_warehouse }}</p>
                         @else
-                            <p>{{trans('file.Unlimited')}}</p>
+                            <p>{{ trans('file.Unlimited') }}</p>
                         @endif
-
                         @if($package->number_of_product)
-                            <p>{{$package->number_of_product}}</p>
+                            <p>{{ $package->number_of_product }}</p>
                         @else
-                            <p>{{trans('file.Unlimited')}}</p>
+                            <p>{{ trans('file.Unlimited') }}</p>
                         @endif
-
                         @if($package->number_of_invoice)
-                            <p>{{$package->number_of_invoice}}</p>
+                            <p>{{ $package->number_of_invoice }}</p>
                         @else
-                            <p>{{trans('file.Unlimited')}}</p>
+                            <p>{{ trans('file.Unlimited') }}</p>
                         @endif
-
                         @if($package->number_of_user_account)
-                            <p>{{$package->number_of_user_account}}</p>
+                            <p>{{ $package->number_of_user_account }}</p>
                         @else
-                            <p>{{trans('file.Unlimited')}}</p>
+                            <p>{{ trans('file.Unlimited') }}</p>
                         @endif
-
                         @if($package->number_of_employee)
-                            <p>{{$package->number_of_employee}}</p>
+                            <p>{{ $package->number_of_employee }}</p>
                         @else
-                            <p>{{trans('file.Unlimited')}}</p>
+                            <p>{{ trans('file.Unlimited') }}</p>
                         @endif
                     </div>
                 </div>
