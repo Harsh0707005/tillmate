@@ -687,7 +687,7 @@
                                     <th class="col-sm-5 col-6">{{__('db.product')}}</th>
                                     <th class="col-sm-2">{{__('db.Price')}}</th>
                                     <th class="col-sm-3">{{__('db.Quantity')}}</th>
-                                    <th class="col-sm-2">{{__('db.Subtotal')}}</th>
+                                    <th class="col-sm-2">Subtotal</th>
                                 </tr>
                             </thead>
                             <tbody id="tbody-id">
