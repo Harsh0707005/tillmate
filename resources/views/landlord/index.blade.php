@@ -290,8 +290,11 @@
                                             $name = str_replace('Number of ', '', $name);
                                             $name = str_replace('Report', 'Reports', $name);
                                             $name = str_replace('Accounting', 'Accounts', $name);
+                                            // Prevent line break for Stock Count and Adjustment
+                                            if (trim($name) === 'Stock Count') $name = '<span style="white-space:nowrap">Stock&nbsp;Count</span>';
+                                            if (trim($name) === 'Adjustment') $name = '<span style="white-space:nowrap">Adjustment</span>';
                                         @endphp
-                                        {{ $name }}
+                                        {!! $name !!}
                                     </p>
                                 @endif
                             @endforeach
@@ -397,8 +400,11 @@
                                         $name = str_replace('Number of ', '', $name);
                                         $name = str_replace('Report', 'Reports', $name);
                                         $name = str_replace('Accounting', 'Accounts', $name);
+                                        // Prevent line break for Stock Count and Adjustment
+                                        if (trim($name) === 'Stock Count') $name = '<span style="white-space:nowrap">Stock&nbsp;Count</span>';
+                                        if (trim($name) === 'Adjustment') $name = '<span style="white-space:nowrap">Adjustment</span>';
                                     @endphp
-                                    {{ $name }}
+                                    {!! $name !!}
                                 </p>
                             @endif
                         @endforeach
