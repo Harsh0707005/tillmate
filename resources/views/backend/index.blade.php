@@ -139,7 +139,7 @@
 .wrapper.count-title {
     background: linear-gradient(145deg, #ffffff, #f8f9fa);
     border-radius: 20px;
-    padding: 1.5rem 1rem;
+    padding: 0.75rem 0.5rem;
     text-align: center;
     box-shadow: 0 8px 25px rgba(0,0,0,0.08);
     border: 1px solid rgba(255,255,255,0.8);
@@ -180,7 +180,7 @@
     font-size: 2rem;
     font-weight: 700;
     margin-bottom: 0.4rem;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: black;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -334,12 +334,12 @@
 
 /* Enhanced Welcome Section */
 .brand-text h3 {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    font-weight: 700;
-    font-size: 2.2rem;
+    color: #0D141D !important;
+    background: unset !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: unset !important;
+    font-size: 1.3rem !important;
+    font-weight: 500 !important;
 }
 
 .brand-text h3 span {
@@ -479,6 +479,43 @@ nav.navbar .badge.notification-number {
     font-weight: 600 !important;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15) !important;
 }
+
+/* Dashboard Numbers, Welcome User */
+.count-number {
+    color: #000 !important;
+}
+.dashboard-counts .col-sm-3:nth-child(1) .name strong { color: #11998e !important; }
+.dashboard-counts .col-sm-3:nth-child(2) .name strong { color: #6c757d !important; }
+.dashboard-counts .col-sm-3:nth-child(3) .name strong { color: #11998e !important; }
+.dashboard-counts .col-sm-3:nth-child(4) .name strong { color: #fa709a !important; }
+.dashboard-counts .col-sm-3:nth-child(5) .name strong { color: #fa709a !important; }
+/* Solid Icon Colors */
+.icon-sale, .fa-shopping-cart, .fa-money-bill-wave, .fa-dollar-sign {
+    color: #11998e !important;
+    background: unset !important;
+}
+.icon-profit {
+    color: #11998e !important;
+    background: unset !important;
+}
+.icon-expense, .fa-arrow-circle-down, .fa-credit-card, .fa-payroll {
+    color: #6c757d !important;
+    background: unset !important;
+}
+.icon-purchase, .fa-truck, .fa-box {
+    color: #733686 !important;
+    background: unset !important;
+}
+.icon-sale-return, .icon-purchase-return, .fa-undo, .fa-undo-alt, .dripicons-media-loop {
+    color: #fa709a !important;
+    background: unset !important;
+}
+/* Remove gradients from icons */
+.wrapper.count-title .icon i, .fa-shopping-cart, .fa-arrow-circle-down, .fa-money-bill-wave, .fa-undo, .fa-undo-alt, .fa-truck, .fa-box, .fa-credit-card, .fa-dollar-sign {
+    background: unset !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: unset !important;
+}
 </style>
 
 <x-success-message key="message" />
@@ -521,8 +558,8 @@ nav.navbar .badge.notification-number {
           @endif
           <div class="col-md-12">
             <div class="brand-text float-left mt-4">
-                <h3>{{__('db.welcome')}} <span>{{Auth::user()->name}}</span></h3>
-                <p class="text-muted mb-0" style="font-size: 1.1rem; margin-top: 0.5rem;">
+                <h3>{{__('db.welcome')}} <span style="color:#0D141D; font-weight:700;">{{Auth::user()->name}}</span></h3>
+                <p class="text-muted mb-0" style="font-size: 1.1rem; margin-top: 0.5rem; color:#0D141D;">
                   <i class="fa fa-calendar-alt mr-2"></i>
                   {{date('l, F j, Y')}}
                 </p>
@@ -597,33 +634,31 @@ nav.navbar .badge.notification-number {
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
                     <div class="icon">
-                      <i class="fa fa-shopping-cart" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                      <i class="fa fa-shopping-cart" style="color:#11998e;"></i>
                     </div>
                     <div>
-                        <div class="count-number revenue-data" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{number_format((float)$revenue,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color: #11998e">Sales</strong></div>
+                        <div class="count-number revenue-data" style="color:#0D141D;">{{number_format((float)$revenue,$general_setting->decimal, '.', '')}}</div>
+                        <div class="name"><strong style="color:#0D141D">Sales</strong></div>
                     </div>
                   </div>
                 </div>
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
                     <div class="icon">
-                      <i class="fa fa-arrow-circle-down" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                      <i class="fa fa-arrow-circle-down" style="color:#6c757d;"></i>
                     </div>
                     <div>
-                        <div class="count-number return-data" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{number_format((float)$expense,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color: #fa709a">Expenses</strong></div>
+                        <div class="count-number return-data" style="color:#0D141D;">{{number_format((float)$expense,$general_setting->decimal, '.', '')}}</div>
+                        <div class="name"><strong style="color:#0D141D">Expenses</strong></div>
                     </div>
                   </div>
                 </div>
                 <div class="col-sm-3">
-                  <div class="wrapper count-title" style="display">
-                  <!-- <div class="icon"> -->
-                        <i class="fa fa-money-bill-wave fa-dollar" style="font-size: 2.5em; margin-top: 8px;"></i>
-                    <!-- </div> -->
+                  <div class="wrapper count-title">
+                    <i class="fa fa-money-bill-wave fa-dollar" style="font-size: 2.5em; margin-top: 8px; color:#11998e;"></i>
                     <div>
-                        <div class="count-number profit-data" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{number_format((float)$profit,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color: #667eea">{{__('db.profit')}}</strong></div>
+                        <div class="count-number profit-data" style="color:#0D141D;">{{number_format((float)$profit,$general_setting->decimal, '.', '')}}</div>
+                        <div class="name"><strong style="color:#0D141D">Net Profit</strong></div>
                     </div>
                   </div>
                 </div>
@@ -631,21 +666,21 @@ nav.navbar .badge.notification-number {
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
                     <div class="icon">
-                      <i class="fa fa-undo" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                      <i class="fa fa-undo" style="color:#fa709a;"></i>
                     </div>
                     <div>
-                        <div class="count-number return-data" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{number_format((float)$return,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color: #f093fb">{{__('db.Sale Return')}}</strong></div>
+                        <div class="count-number return-data" style="color:#0D141D;">{{number_format((float)$return,$general_setting->decimal, '.', '')}}</div>
+                        <div class="name"><strong style="color:#0D141D;">Returns</strong></div>
                     </div>
                   </div>
                 </div>
                 <!-- Count item widget-->
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
-                  <i class="fa fa-undo-alt dripicons-media-loop" style="font-size: 2.5em; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                    <i class="fa fa-undo-alt dripicons-media-loop" style="font-size: 2.5em; color:#fa709a;"></i>
                     <div>
-                        <div class="count-number purchase_return-data" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{number_format((float)$purchase_return,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color: #4facfe">{{__('db.Purchase Return')}}</strong></div>
+                        <div class="count-number purchase_return-data" style="color:#0D141D;">{{number_format((float)$purchase_return,$general_setting->decimal, '.', '')}}</div>
+                        <div class="name"><strong style="color:#0D141D;">Purchase Returns</strong></div>
                     </div>
                   </div>
                 </div>
@@ -661,7 +696,7 @@ nav.navbar .badge.notification-number {
               <div class="card line-chart-example shadow-sm border-0">
                 <div class="card-header d-flex align-items-center justify-content-between bg-gradient-primary text-white border-0">
                   <div class="d-flex align-items-center">
-                    <i class="fa fa-chart-line mr-2" style="font-size: 1.5rem;"></i>
+                    <i class="fa fa-chart-line mr-2" style="font-size: 1.5rem; color:#11998e;"></i>
                     <h4 class="mb-0 font-weight-bold">Cash Flow Breakdown</h4>
                   </div>
                   <div class="badge badge-light text-primary px-3 py-2">
@@ -762,12 +797,12 @@ nav.navbar .badge.notification-number {
                 <ul class="nav nav-tabs" role="tablist" style="padding: 0 1.5rem; margin-top: 1rem;">
                   <li class="nav-item">
                     <a class="nav-link active" href="#sale-latest" role="tab" data-toggle="tab">
-                      <i class="fa fa-shopping-cart mr-2"></i>{{__('db.Sale')}}
+                      <i class="fa fa-shopping-cart mr-2"></i>Sales
                     </a>
                   </li>
                   <li class="nav-item">
                     <a class="nav-link" href="#purchase-latest" role="tab" data-toggle="tab">
-                      <i class="fa fa-truck mr-2"></i>{{__('db.Purchase')}}
+                      <i class="fa fa-truck mr-2"></i>Purchases
                     </a>
                   </li>
                   <!-- <li class="nav-item">
@@ -777,7 +812,7 @@ nav.navbar .badge.notification-number {
                   </li> -->
                   <li class="nav-item">
                     <a class="nav-link" href="#payment-latest" role="tab" data-toggle="tab">
-                      <i class="fa fa-credit-card mr-2"></i>{{__('db.Payment')}}
+                      <i class="fa fa-credit-card mr-2"></i>Payments
                     </a>
                   </li>
                 </ul>
@@ -792,7 +827,7 @@ nav.navbar .badge.notification-number {
                               <th>{{__('db.reference')}}</th>
                               <th>{{__('db.customer')}}</th>
                               <th>{{__('db.status')}}</th>
-                              <th>Total Sales ($)</th>
+                              <th>Sales ($)</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -810,7 +845,7 @@ nav.navbar .badge.notification-number {
                               <th>{{__('db.reference')}}</th>
                               <th>{{__('db.Supplier')}}</th>
                               <th>{{__('db.status')}}</th>
-                              <th>{{__('db.grand total')}}</th>
+                              <th>Purchases ($)</th>
                             </tr>
                           </thead>
                           <tbody>
