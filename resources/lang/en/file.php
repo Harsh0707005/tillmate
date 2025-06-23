@@ -678,7 +678,7 @@ return [
 	"Free Trial" => "Free Trial",
 	"Monthly Fee" => "Monthly Fee",
 	"Yearly Fee" => "Yearly Fee",
-	"Number of Warehouses" => "Number of Warehouses",
+	"Number of Warehouses" => "Number of Locations",
 	"Number of Invoices" => "Number of Invoices",
 	"Number of User Account" => "Number of User Account",
 	"Number of Employees" => "Number of Employees",
