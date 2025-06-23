@@ -228,34 +228,10 @@ $(document).ready(function () {
                     {
                         label: label2,
                         backgroundColor: [
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)'
+                            '#11998e', '#11998e', '#11998e', '#11998e', '#11998e', '#11998e', '#11998e', '#11998e', '#11998e', '#11998e', '#11998e', '#11998e', '#11998e'
                         ],
                         borderColor: [
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)',
-                            'rgba(255, 137, 82, 1)'
+                            '#11998e', '#11998e', '#11998e', '#11998e', '#11998e', '#11998e', '#11998e', '#11998e', '#11998e', '#11998e', '#11998e', '#11998e', '#11998e'
                         ],
                         borderWidth: 1,
                         data: [ yearly_sale_amount[0], yearly_sale_amount[1],
@@ -329,21 +305,20 @@ $(document).ready(function () {
                         data: [price, cost, price-cost],
                         borderWidth: [1, 1, 1],
                         backgroundColor: [
-                            brandPrimary,
+                            '#11998e',
                             "#ff8952",
                             "#858c85"
                         ],
                         hoverBackgroundColor: [
-                            brandPrimaryRgba,
+                            'rgba(17, 153, 142, 0.8)',
                             "rgba(255, 137, 82, 0.8)",
                             "rgb(133, 140, 133, 0.8)"
                         ],
                         hoverBorderWidth: [4, 4, 4],
                         hoverBorderColor: [
-                            brandPrimaryRgba,
+                            'rgba(17, 153, 142, 0.8)',
                             "rgba(255, 137, 82, 0.8)",
                             "rgb(133, 140, 133, 0.8)",
-                            
                         ],
                     }]
             },
@@ -367,28 +342,25 @@ $(document).ready(function () {
             type: 'doughnut',
             data: {
                 labels: [
-                    label2,
-                    label3
+                    label2, // Sales
+                    label3  // Expenses
                 ],
                 datasets: [
                     {
                         data: [revenue, expense],
                         borderWidth: [1, 1, 1],
                         backgroundColor: [
-                            "#2C4E80",
-                            "#9E9E9E",
-                            
+                            '#11998e', // Sales - green
+                            '#9E9E9E', // Expenses - grey
                         ],
                         hoverBackgroundColor: [
-                            "rgba(44, 78, 128, 0.8)",
-                            "rgb(158, 158, 158, 0.8)",
-                            
+                            'rgba(17, 153, 142, 0.8)', // Sales - green
+                            'rgb(158, 158, 158, 0.8)', // Expenses - grey
                         ],
-                       hoverBorderWidth: [4, 4, 4],
-                       hoverBorderColor: [
-                            "rgba(44, 78, 128, 0.8)",
-                            "rgb(158, 158, 158, 0.8)",
-                            
+                        hoverBorderWidth: [4, 4, 4],
+                        hoverBorderColor: [
+                            'rgba(17, 153, 142, 0.8)',
+                            'rgb(158, 158, 158, 0.8)',
                         ],
                     }]
             }
