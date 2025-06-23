@@ -303,6 +303,9 @@
                             <p>{{ __('Invoices') }}</p>
                             <p>{{ __('Users') }}</p>
                             <p>{{ __('Employees') }}</p>
+                            <p>Ticket-based support (email/web)</p>
+                            <p>WhatsApp Support</p>
+                            <p>Priority Support</p>
                         </div>
                     </div>
                 </div>
@@ -365,6 +368,17 @@
                             @else
                                 <p>{{ trans('file.Unlimited') }}</p>
                             @endif
+                            <p><i class="ti-check"></i></p>
+                            @if(stripos(strtolower($package->name), 'pro') !== false || stripos(strtolower($package->name), 'max') !== false)
+                                <p><i class="ti-check"></i></p>
+                            @else
+                                <p><i class="ti-close"></i></p>
+                            @endif
+                            @if(stripos(strtolower($package->name), 'max') !== false)
+                                <p><i class="ti-check"></i></p>
+                            @else
+                                <p><i class="ti-close"></i></p>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -413,6 +427,9 @@
                         <p>{{ __('Invoices') }}</p>
                         <p>{{ __('Users') }}</p>
                         <p>{{ __('Employees') }}</p>
+                        <p>Ticket-based support (email/web)</p>
+                        <p>WhatsApp Support</p>
+                        <p>Priority Support</p>
                     </div>
                     <div class="pricing-details">
                         @if($package->is_free_trial)
@@ -453,6 +470,17 @@
                             <p>{{ $package->number_of_employee }}</p>
                         @else
                             <p>{{ trans('file.Unlimited') }}</p>
+                        @endif
+                        <p><i class="ti-check"></i></p>
+                        @if(stripos(strtolower($package->name), 'pro') !== false || stripos(strtolower($package->name), 'max') !== false)
+                            <p><i class="ti-check"></i></p>
+                        @else
+                            <p><i class="ti-close"></i></p>
+                        @endif
+                        @if(stripos(strtolower($package->name), 'max') !== false)
+                            <p><i class="ti-check"></i></p>
+                        @else
+                            <p><i class="ti-close"></i></p>
                         @endif
                     </div>
                 </div>
