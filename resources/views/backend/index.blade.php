@@ -957,6 +957,15 @@ nav.navbar .badge.notification-number {
 
 @push('scripts')
 <script type="text/javascript">
+    // Helper to format numbers with commas and decimals
+    function formatPriceWithCommas(value, decimals) {
+        if (isNaN(value) || value === null || value === undefined) return '0';
+        return parseFloat(value).toLocaleString('en-US', {
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals
+        });
+    }
+
     $(document).ready(function(){
       $.ajax({
         url: '{{url("/yearly-best-selling-price")}}',
@@ -969,7 +978,7 @@ nav.navbar .badge.notification-number {
                 var images = item.product_images.split(',');
               else
                 var images = ['zummXD2dvAtI.png'];
-              $('#yearly-best-selling-price').find('tbody').append('<tr><td><div class="d-flex align-items-center"><img src="'+url+'/'+images[0]+'" width="30" height="25" class="ml-3 mr-3"> '+item.product_name+' ['+item.product_code+']</div></td><td>'+item.total_price+'</td></tr>');
+              $('#yearly-best-selling-price').find('tbody').append('<tr><td><div class="d-flex align-items-center"><img src="'+url+'/'+images[0]+'" width="30" height="25" class="ml-3 mr-3"> '+item.product_name+' ['+item.product_code+']</div></td><td>$'+formatPriceWithCommas(item.total_price, {{$general_setting->decimal}})+'</td></tr>');
             })
         }
       });
@@ -1026,7 +1035,7 @@ nav.navbar .badge.notification-number {
               } else {
                 var status = '<div class="badge badge-warning">{{__("db.Draft")}}</div>';
               }
-              $('#recent-sale').find('tbody').append('<tr><td>'+sale_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>'+item.grand_total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")+'</td></tr>');
+              $('#recent-sale').find('tbody').append('<tr><td>'+sale_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>$'+formatPriceWithCommas(item.grand_total, {{$general_setting->decimal}})+'</td></tr>');
             })
         }
       });
@@ -1052,7 +1061,7 @@ nav.navbar .badge.notification-number {
               else {
                 var status = '<div class="badge badge-warning">{{__("db.Ordered")}}</div>';
               }
-              $('#recent-purchase').find('tbody').append('<tr><td>'+payment_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>'+item.grand_total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")+'</td></tr>');
+              $('#recent-purchase').find('tbody').append('<tr><td>'+payment_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>$'+formatPriceWithCommas(item.grand_total, {{$general_setting->decimal}})+'</td></tr>');
             })
         }
       });
@@ -1072,7 +1081,7 @@ nav.navbar .badge.notification-number {
               else if(item.quotation_status == 2) {
                 var status = '<div class="badge badge-danger">{{__("db.Sent")}}</div>';
               }
-              $('#recent-quotation').find('tbody').append('<tr><td>'+quotation_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>'+item.grand_total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")+'</td></tr>');
+              $('#recent-quotation').find('tbody').append('<tr><td>'+quotation_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>$'+formatPriceWithCommas(item.grand_total, {{$general_setting->decimal}})+'</td></tr>');
             })
         }
       });
@@ -1086,7 +1095,7 @@ nav.navbar .badge.notification-number {
         success: function(data) {
             data.forEach(function(item){
               var payment_date = dateFormat(item.created_at.split('T')[0], '{{$general_setting->date_format}}')
-              $('#recent-payment').find('tbody').append('<tr><td>'+payment_date+'</td><td>'+item.payment_reference+'</td><td>'+item.amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")+'</td><td>'+item.paying_method+'</td></tr>');
+              $('#recent-payment').find('tbody').append('<tr><td>'+payment_date+'</td><td>'+item.payment_reference+'</td><td>$'+formatPriceWithCommas(item.amount, {{$general_setting->decimal}})+'</td><td>'+item.paying_method+'</td></tr>');
             })
         }
       });
@@ -1161,20 +1170,30 @@ nav.navbar .badge.notification-number {
 
     function dashboardFilter(data){
         $('.revenue-data').hide();
-        $('.revenue-data').html(parseFloat(data[0]).toFixed({{$general_setting->decimal}}));
+        $('.revenue-data').html('$'+formatPriceWithCommas(parseFloat(data[0]), {{$general_setting->decimal}}));
         $('.revenue-data').show(500);
 
         $('.return-data').hide();
-        $('.return-data').html(parseFloat(data[1]).toFixed({{$general_setting->decimal}}));
+        $('.return-data').html('$'+formatPriceWithCommas(parseFloat(data[1]), {{$general_setting->decimal}}));
         $('.return-data').show(500);
 
         $('.profit-data').hide();
-        $('.profit-data').html(parseFloat(data[2]).toFixed({{$general_setting->decimal}}));
+        $('.profit-data').html('$'+formatPriceWithCommas(parseFloat(data[2]), {{$general_setting->decimal}}));
         $('.profit-data').show(500);
 
         $('.purchase_return-data').hide();
-        $('.purchase_return-data').html(parseFloat(data[3]).toFixed({{$general_setting->decimal}}));
+        $('.purchase_return-data').html('$'+formatPriceWithCommas(parseFloat(data[3]), {{$general_setting->decimal}}));
         $('.purchase_return-data').show(500);
     }
+
+    $(document).ready(function(){
+        // Format static PHP-rendered values with commas and $ on page load
+        $('.revenue-data, .profit-data, .return-data, .purchase_return-data').each(function(){
+            var val = $(this).text().replace(/,/g, '');
+            if(!isNaN(val) && val !== '') {
+                $(this).text('$'+formatPriceWithCommas(parseFloat(val), {{$general_setting->decimal}}));
+            }
+        });
+    });
 </script>
 @endpush
