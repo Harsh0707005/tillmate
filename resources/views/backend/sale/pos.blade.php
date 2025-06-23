@@ -2067,8 +2067,8 @@
 
                     const currentPrice = parseFloat(newRow.find('.product-price').text().replace('$', '')) || 0;
                     const newPrice = currentPrice + totalToppingPrice;
-                    newRow.find('.product-price').text('$' + newPrice.toFixed({{$general_setting->decimal}}));
-                    newRow.find('.sub-total').text('$' + newPrice.toFixed({{$general_setting->decimal}}));
+                    newRow.find('.product-price').text('$' + formatPriceWithCommas(newPrice, {{$general_setting->decimal}}));
+                    newRow.find('.sub-total').text('$' + formatPriceWithCommas(newPrice, {{$general_setting->decimal}}));
 
                     // Remove used item from array
                     productSale.splice(matchedIndex, 1);
@@ -2146,8 +2146,8 @@
                         // Update the total price
                         const currentPrice = parseFloat(newRow.find('.product-price').text().replace('$', '')) || 0;
                         const newPrice = currentPrice + totalAdditionalPrice;
-                        newRow.find('.product-price').text('$' + newPrice.toFixed({{$general_setting->decimal}}));
-                        newRow.find('.sub-total').text('$' + newPrice.toFixed({{$general_setting->decimal}}));
+                        newRow.find('.product-price').text('$' + formatPriceWithCommas(newPrice, {{$general_setting->decimal}}));
+                        newRow.find('.sub-total').text('$' + formatPriceWithCommas(newPrice, {{$general_setting->decimal}}));
                         newRow.find('.topping-price').val(totalAdditionalPrice.toFixed({{$general_setting->decimal}}));
                     }
 
@@ -3761,8 +3761,8 @@
                     else if(value['type'] == 'fixed'){
                         if(parseFloat($('input[name="grand_total"]').val()) >= value['minimum_amount']) {
                             $('input[name="grand_total"]').val($('input[name="grand_total"]').val() - (value['amount'] * currency['exchange_rate']));
-                            $('#grand-total').text('$' + parseFloat($('input[name="grand_total"]').val()).toFixed({{$general_setting->decimal}}));
-                            $('#grand-total-m').text('$' + parseFloat($('input[name="grand_total"]').val()).toFixed({{$general_setting->decimal}}));
+                            $('#grand-total').text('$' + formatPriceWithCommas(parseFloat($('input[name="grand_total"]').val()), {{$general_setting->decimal}}));
+                            $('#grand-total-m').text('$' + formatPriceWithCommas(parseFloat($('input[name="grand_total"]').val()), {{$general_setting->decimal}}));
                             if(!$('input[name="coupon_active"]').val())
                                 alert('Congratulation! You got '+(value['amount'] * currency['exchange_rate'])+' '+currency['code']+' discount');
                             $(".coupon-check").prop("disabled",true);
@@ -3771,7 +3771,7 @@
                             $("#coupon-modal").modal('hide');
                             $('input[name="coupon_id"]').val(value['id']);
                             $('input[name="coupon_discount"]').val(value['amount'] * currency['exchange_rate']);
-                            $('#coupon-text').text('$' + parseFloat(value['amount'] * currency['exchange_rate']).toFixed({{$general_setting->decimal}}));
+                            $('#coupon-text').text('$' + formatPriceWithCommas(parseFloat(value['amount'] * currency['exchange_rate']), {{$general_setting->decimal}}));
                         }
                         else
                             alert('Grand Total is not sufficient for discount! Required '+value['minimum_amount']+' '+currency['code']);
@@ -3781,8 +3781,8 @@
                         var coupon_discount = grand_total * (value['amount'] / 100);
                         grand_total = grand_total - coupon_discount;
                         $('input[name="grand_total"]').val(grand_total);
-                        $('#grand-total').text('$' + parseFloat(grand_total).toFixed({{$general_setting->decimal}}));
-                        $('#grand-total-m').text('$' + parseFloat(grand_total).toFixed({{$general_setting->decimal}}));
+                        $('#grand-total').text('$' + formatPriceWithCommas(parseFloat(grand_total), {{$general_setting->decimal}}));
+                        $('#grand-total-m').text('$' + formatPriceWithCommas(parseFloat(grand_total), {{$general_setting->decimal}}));
                         if(!$('input[name="coupon_active"]').val())
                                 alert('Congratulation! You got '+value['amount']+'% discount');
                         $(".coupon-check").prop("disabled",true);
@@ -3791,7 +3791,7 @@
                         $("#coupon-modal").modal('hide');
                         $('input[name="coupon_id"]').val(value['id']);
                         $('input[name="coupon_discount"]').val(coupon_discount);
-                        $('#coupon-text').text('$' + parseFloat(coupon_discount).toFixed({{$general_setting->decimal}}));
+                        $('#coupon-text').text('$' + formatPriceWithCommas(parseFloat(coupon_discount), {{$general_setting->decimal}}));
                     }
                 }
             });
@@ -3905,8 +3905,8 @@
         $('table.order-list tbody tr:nth-child(' + (rowindex + 1) + ')').find('.tax-rate').val(tax_rate[rowindex].toFixed({{$general_setting->decimal}}));
         $('table.order-list tbody tr:nth-child(' + (rowindex + 1) + ')').find('.net_unit_price').val(net_unit_price.toFixed({{$general_setting->decimal}}));
         $('table.order-list tbody tr:nth-child(' + (rowindex + 1) + ')').find('.tax-value').val(tax.toFixed({{$general_setting->decimal}}));
-        $('table.order-list tbody tr:nth-child(' + (rowindex + 1) + ')').find('.product-price').text('$' + sub_total_unit.toFixed({{$general_setting->decimal}}));
-        $('table.order-list tbody tr:nth-child(' + (rowindex + 1) + ')').find('.sub-total').text('$' + (sub_total+topping_price).toFixed({{$general_setting->decimal}}));
+        $('table.order-list tbody tr:nth-child(' + (rowindex + 1) + ')').find('.product-price').text('$' + formatPriceWithCommas(sub_total_unit, {{$general_setting->decimal}}));
+        $('table.order-list tbody tr:nth-child(' + (rowindex + 1) + ')').find('.sub-total').text('$' + formatPriceWithCommas(sub_total+topping_price, {{$general_setting->decimal}}));
         $('table.order-list tbody tr:nth-child(' + (rowindex + 1) + ')').find('.subtotal-value').val((sub_total+topping_price).toFixed({{$general_setting->decimal}}));
 
         calculateTotal();
@@ -3943,7 +3943,7 @@
         //Sum of subtotal
         var total = 0;
         $(".sub-total").each(function() {
-            total += parseFloat($(this).text().replace('$', ''));
+            total += unformatPrice($(this).text());
         });
         $('input[name="total_price"]').val(total.toFixed({{$general_setting->decimal}}));
 
@@ -3974,7 +3974,7 @@
         else
             var order_discount = parseFloat(subtotal * (order_discount_value / 100));
 
-        $("#discount").text('$' + order_discount_value.toFixed({{$general_setting->decimal}}));
+        $("#discount").text('$' + formatPriceWithCommas(order_discount_value, {{$general_setting->decimal}}));
         $('input[name="order_discount"]').val(order_discount);
         $('input[name="order_discount_type"]').val(order_discount_type);
         if(!currencyChange)
@@ -4001,13 +4001,13 @@
 
         $('#item').text(item);
         $('input[name="item"]').val($('table.order-list tbody tr:last').index() + 1);
-        $('#subtotal').text('$' + subtotal.toFixed({{$general_setting->decimal}}));
-        $('#tax').text('$' + order_tax.toFixed({{$general_setting->decimal}}));
+        $('#subtotal').text('$' + formatPriceWithCommas(subtotal, {{$general_setting->decimal}}));
+        $('#tax').text('$' + formatPriceWithCommas(order_tax, {{$general_setting->decimal}}));
         $('input[name="order_tax"]').val(order_tax.toFixed({{$general_setting->decimal}}));
-        $('#shipping-cost').text('$' + shipping_cost.toFixed({{$general_setting->decimal}}));
+        $('#shipping-cost').text('$' + formatPriceWithCommas(shipping_cost, {{$general_setting->decimal}}));
         $('input[name="shipping_cost"]').val(shipping_cost);
-        $('#grand-total').text('$' + grand_total.toFixed({{$general_setting->decimal}}));
-        $('#grand-total-m').text('$' + grand_total.toFixed({{$general_setting->decimal}}));
+        $('#grand-total').text('$' + formatPriceWithCommas(grand_total, {{$general_setting->decimal}}));
+        $('#grand-total-m').text('$' + formatPriceWithCommas(grand_total, {{$general_setting->decimal}}));
         $('input[name="grand_total"]').val(grand_total.toFixed({{$general_setting->decimal}}));
         currencyChange = false;
     }
@@ -4171,6 +4171,19 @@
 
     @endif
 
+    // Helper to format numbers with commas and decimals
+    function formatPriceWithCommas(value, decimals) {
+        if (isNaN(value) || value === null || value === undefined) return '0';
+        return parseFloat(value).toLocaleString('en-US', {
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals
+        });
+    }
+    // Helper to remove commas and $ from price string and return float
+    function unformatPrice(str) {
+        if (!str) return 0;
+        return parseFloat(str.replace(/[$,]/g, '')) || 0;
+    }
 
 </script>
 
