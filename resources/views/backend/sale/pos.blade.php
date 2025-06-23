@@ -716,11 +716,11 @@
                                     <button style="background-color: #213170" type="button" class="btn btn-sm btn-block btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="paypal-btn"><i class="fa fa-paypal"></i> {{__('db.PayPal')}}</button>
                                 </div>
                                 @endif --}}
-                                @if(in_array("cheque",$options))
+                                <!-- @if(in_array("cheque",$options))
                                 <div class="column-5">
                                     <button style="background-color: #fd7272" type="button" class="btn btn-sm btn-block btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="cheque-btn"><i class="fa fa-money"></i> {{__('db.Cheque')}}</button>
                                 </div>
-                                @endif
+                                @endif -->
                                 <!-- @if(in_array("gift_card",$options))
                                 <div class="column-5">
                                     <button style="background-color: #5f27cd" type="button" class="btn btn-sm btn-block btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="gift-card-btn"><i class="fa fa-credit-card-alt"></i> {{__('db.Gift Card')}}</button>
@@ -755,7 +755,7 @@
                         $payment_methods = array_diff($payment_methods, $fixed_methods);
                         $payment_methods = array_values($payment_methods);
                     ?>
-                    @if (count($payment_methods))
+                    <!-- @if (count($payment_methods))
                         <div class="column-5">
                             <div class="btn-group" role="group">
                                 <button id="btn-more" type="button" class="btn btn-sm btn-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -768,7 +768,7 @@
                                 </div>
                             </div>
                         </div>
-                    @endif
+                    @endif -->
                 </div>
 
                 <!-- payment modal -->
