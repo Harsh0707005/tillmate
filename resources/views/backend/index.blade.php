@@ -601,7 +601,7 @@ nav.navbar .badge.notification-number {
                     </div>
                     <div>
                         <div class="count-number revenue-data" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{number_format((float)$revenue,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color: #11998e">{{ __('db.revenue') }}</strong></div>
+                        <div class="name"><strong style="color: #11998e">Sales</strong></div>
                     </div>
                   </div>
                 </div>
@@ -719,7 +719,7 @@ nav.navbar .badge.notification-number {
                   </div>
                 </div>
                 <div class="pie-chart mb-2">
-                    <canvas id="transactionChart" data-color = "{{$color}}" data-color_rgba = "{{$color_rgba}}" data-revenue={{$revenue}} data-expense={{$expense}} data-label2="{{__('db.revenue')}}" data-label3="{{__('db.Expense')}}" width="100" height="95"> </canvas>
+                    <canvas id="transactionChart" data-color = "{{$color}}" data-color_rgba = "{{$color_rgba}}" data-revenue={{$revenue}} data-expense={{$expense}} data-label2="Sales" data-label3="{{__('db.Expense')}}" width="100" height="95"> </canvas>
                 </div>
               </div>
             </div>
