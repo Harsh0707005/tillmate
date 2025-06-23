@@ -776,7 +776,7 @@
                     <div role="document" class="modal-dialog">
                         <div class="modal-content">
                             <div class="modal-header">
-                                <h5 id="exampleModalLabel" class="modal-title">{{__('db.Finalize Sale')}}</h5>
+                                <h5 id="exampleModalLabel" class="modal-title">Complete Payment</h5>
                                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
                             </div>
                             <div class="modal-body">
@@ -860,7 +860,7 @@
                                 <div class="row">
                                     <div class="col-md-8">
                                         <div class="mt-3">
-                                            <button id="submit-btn" type="button" class="btn btn-primary">{{__('db.submit')}}</button>
+                                            <button id="submit-btn" type="button" class="btn btn-primary">Confirm Payment</button>
                                         </div>
                                     </div>
                                 </div>
