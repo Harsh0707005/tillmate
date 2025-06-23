@@ -1026,10 +1026,19 @@ nav.navbar .badge.notification-number {
     // Helper to format numbers with commas and decimals
     function formatPriceWithCommas(value, decimals) {
         if (isNaN(value) || value === null || value === undefined) return '0';
-        return parseFloat(value).toLocaleString('en-US', {
-            minimumFractionDigits: decimals,
-            maximumFractionDigits: decimals
-        });
+        var num = parseFloat(value);
+        // If the value is an integer, show no decimals
+        if (Number.isInteger(num)) {
+            return num.toLocaleString('en-US', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            });
+        } else {
+            return num.toLocaleString('en-US', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+        }
     }
 
     $(document).ready(function(){
