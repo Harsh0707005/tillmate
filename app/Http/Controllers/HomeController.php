@@ -176,7 +176,11 @@ class HomeController extends Controller
             $purchase_return = ReturnPurchase::whereDate('created_at', '>=' , $start_date)->where('user_id', Auth::id())->whereDate('created_at', '<=' , $end_date)->sum('grand_total');
             $expense = Expense::whereDate('created_at', '>=' , $start_date)->where('user_id', Auth::id())->whereDate('created_at', '<=' , $end_date)->sum('amount');
             $income = Income::whereDate('created_at', '>=' , $start_date)->where('user_id', Auth::id())->whereDate('created_at', '<=' , $end_date)->sum('amount');
-            $purchase = Purchase::whereDate('created_at', '>=' , $start_date)->where('user_id', Auth::id())->whereDate('created_at', '<=' , $end_date)->sum('grand_total');
+            $purchase = Purchase::whereDate('created_at', '>=', $start_date)
+                ->where('user_id', Auth::id())
+                ->whereDate('created_at', '<=', $end_date)
+                ->sum('grand_total');
+            $purchase = $purchase - $purchase_return;
             $revenue = $revenue - $return + $income;
             $profit = $revenue + $purchase_return - $product_cost - $expense;
             $payroll = Payroll::whereDate('created_at', '>=', $start_date)->where('user_id', Auth::id())->whereDate('created_at', '<=', $end_date)->sum('amount');
@@ -203,7 +207,11 @@ class HomeController extends Controller
             $income = Income::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum('amount');
             $return = Returns::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum('grand_total');
             $purchase_return = ReturnPurchase::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum('grand_total');
-            $purchase = Purchase::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum('grand_total');
+            $purchase = Purchase::whereDate('created_at', '>=', $start_date)
+                ->where('user_id', Auth::id())
+                ->whereDate('created_at', '<=', $end_date)
+                ->sum('grand_total');
+            $purchase = $purchase - $purchase_return;
             $revenue = $revenue - $return + $income;
             $profit = $revenue + $purchase_return - $product_cost - $expense;
             $payroll = Payroll::whereDate('created_at', '>=', $start_date)->whereDate('created_at', '<=', $end_date)->sum('amount');
@@ -470,7 +478,11 @@ class HomeController extends Controller
             $purchase_return = ReturnPurchase::whereDate('created_at', '>=' , $start_date)->where('user_id', Auth::id())->whereDate('created_at', '<=' , $end_date)->sum('grand_total');
             $expense = Expense::whereDate('created_at', '>=' , $start_date)->where('user_id', Auth::id())->whereDate('created_at', '<=' , $end_date)->sum('amount');
             $income = Income::whereDate('created_at', '>=' , $start_date)->where('user_id', Auth::id())->whereDate('created_at', '<=' , $end_date)->sum('amount');
-            $purchase = Purchase::whereDate('created_at', '>=' , $start_date)->where('user_id', Auth::id())->whereDate('created_at', '<=' , $end_date)->sum('grand_total');
+            $purchase = Purchase::whereDate('created_at', '>=', $start_date)
+                ->where('user_id', Auth::id())
+                ->whereDate('created_at', '<=', $end_date)
+                ->sum('grand_total');
+            $purchase = $purchase - $purchase_return;
             $revenue = $revenue - $return + $income;
             $profit = $revenue + $purchase_return - $product_cost - $expense;
             $payroll = Payroll::whereDate('created_at', '>=', $start_date)->where('user_id', Auth::id())->whereDate('created_at', '<=', $end_date)->sum('amount');
@@ -511,7 +523,11 @@ class HomeController extends Controller
                 $revenue = Sale::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum(DB::raw('grand_total - shipping_cost'));
                 $return = Returns::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum('grand_total');
                 $purchase_return = ReturnPurchase::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum('grand_total');
-                $purchase = Purchase::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum('grand_total');
+                $purchase = Purchase::whereDate('created_at', '>=', $start_date)
+                    ->where('user_id', Auth::id())
+                    ->whereDate('created_at', '<=', $end_date)
+                    ->sum('grand_total');
+                $purchase = $purchase - $purchase_return;
                 $payroll = Payroll::whereDate('created_at', '>=', $start_date)->whereDate('created_at', '<=', $end_date)->sum('amount');
                 \Log::info('Dashboard Payroll Value: ' . $payroll);
                 $stock_count = Product_Warehouse::sum('qty');
@@ -538,6 +554,7 @@ class HomeController extends Controller
                     ->whereDate('created_at', '>=', $start_date)
                     ->whereDate('created_at', '<=', $end_date)
                     ->sum('grand_total');
+                $purchase = $purchase - $purchase_return;
 
                 $payroll = Payroll::where('warehouse_id', $warehouse_id)
                     ->whereDate('created_at', '>=', $start_date)
