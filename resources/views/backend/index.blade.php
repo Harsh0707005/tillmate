@@ -651,7 +651,7 @@ nav.navbar .badge.notification-number {
                       <i class="fa fa-arrow-circle-down" style="color:#6c757d;"></i>
                     </div>
                     <div>
-                        <div class="count-number return-data" style="color:#0D141D;">{{number_format((float)$expense,$general_setting->decimal, '.', '')}}</div>
+                        <div class="count-number expense-data" style="color:#0D141D;">{{number_format((float)$expense,$general_setting->decimal, '.', '')}}</div>
                         <div class="name"><strong style="color:#6c757d">Expenses</strong></div>
                     </div>
                   </div>
@@ -1270,7 +1270,7 @@ nav.navbar .badge.notification-number {
 
     $(document).ready(function(){
         // Format static PHP-rendered values with commas and $ on page load
-        $('.revenue-data, .profit-data, .salesreturn-data, .purchasereturn-data, .purchases-data, .payroll-data').each(function(){
+        $('.revenue-data, .profit-data, .salesreturn-data, .purchasereturn-data, .purchases-data, .payroll-data, .expense-data').each(function(){
             var val = $(this).text().replace(/,/g, '').replace('$','');
             if(!isNaN(val) && val !== '') {
                 $(this).text('$'+formatPriceWithCommas(parseFloat(val), {{$general_setting->decimal}}));
