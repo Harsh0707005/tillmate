@@ -820,22 +820,26 @@
                                             <div class="col-md-12 text-center"><button class="btn btn-info add-more">+ {{__('db.Add More Payment')}}</button></div>
                                         </div>
                                         <div class="row">
-                                            <div class="col-md-12 mt-1">
-                                                <label>{{__('db.Payment Receiver')}}</label>
-                                                <input type="text" name="payment_receiver" class="form-control">
-                                            </div>
+                                            <!-- <div class="col-md-12 mt-1"> -->
+                                                <!-- <label>{{__('db.Payment Receiver')}}</label> -->
+                                                <!-- <input type="text" name="payment_receiver" class="form-control"> -->
+                                            <!-- </div> -->
                                             <div class="form-group col-md-12">
-                                                <label>{{__('db.Payment Note')}}</label>
+                                                <label>Notes</label>
                                                 <textarea id="payment_note" rows="2" class="form-control" name="payment_note"></textarea>
                                             </div>
-                                            <div class="col-md-6 form-group">
-                                                <label>{{__('db.Sale Note')}}</label>
-                                                <textarea rows="3" class="form-control" name="sale_note"></textarea>
-                                            </div>
-                                            <div class="col-md-6 form-group">
-                                                <label>{{__('db.Staff Note')}}</label>
-                                                <textarea rows="3" class="form-control" name="staff_note"></textarea>
-                                            </div>
+                                            <!-- <div class="form-group col-md-12"> -->
+                                                <!-- <label>{{__('db.Payment Note')}}</label> -->
+                                                <!-- <textarea id="payment_note" rows="2" class="form-control" name="payment_note"></textarea> -->
+                                            <!-- </div> -->
+                                            <!-- <div class="col-md-6 form-group"> -->
+                                                <!-- <label>{{__('db.Sale Note')}}</label> -->
+                                                <!-- <textarea rows="3" class="form-control" name="sale_note"></textarea> -->
+                                            <!-- </div> -->
+                                            <!-- <div class="col-md-6 form-group"> -->
+                                                <!-- <label>{{__('db.Staff Note')}}</label> -->
+                                                <!-- <textarea rows="3" class="form-control" name="staff_note"></textarea> -->
+                                            <!-- </div> -->
                                         </div>
                                     </div>
                                     <div class="col-md-2 p-2 bg-info text-light pt-4 pb-4">
