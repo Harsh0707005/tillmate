@@ -179,6 +179,8 @@ class HomeController extends Controller
             $purchase = Purchase::whereDate('created_at', '>=' , $start_date)->where('user_id', Auth::id())->whereDate('created_at', '<=' , $end_date)->sum('grand_total');
             $revenue = $revenue - $return + $income;
             $profit = $revenue + $purchase_return - $product_cost - $expense;
+            $payroll = Payroll::whereDate('created_at', '>=', $start_date)->where('user_id', Auth::id())->whereDate('created_at', '<=', $end_date)->sum('amount');
+            $stock_count = Product_Warehouse::sum('qty');
         }
         else
         {
@@ -204,6 +206,8 @@ class HomeController extends Controller
             $purchase = Purchase::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum('grand_total');
             $revenue = $revenue - $return + $income;
             $profit = $revenue + $purchase_return - $product_cost - $expense;
+            $payroll = Payroll::whereDate('created_at', '>=', $start_date)->whereDate('created_at', '<=', $end_date)->sum('amount');
+            $stock_count = Product_Warehouse::sum('qty');
         }
 
         //cash flow of last 6 months
@@ -269,7 +273,7 @@ class HomeController extends Controller
         else {
             $versionUpgradeData = [];
         }
-        return view('backend.index', compact('revenue', 'purchase', 'expense', 'return', 'purchase_return', 'profit', 'payment_recieved', 'payment_sent', 'returns_data', 'month', 'yearly_sale_amount', 'yearly_purchase_amount', 'versionUpgradeData'));
+        return view('backend.index', compact('revenue', 'purchase', 'expense', 'return', 'purchase_return', 'profit', 'payment_recieved', 'payment_sent', 'returns_data', 'month', 'yearly_sale_amount', 'yearly_purchase_amount', 'versionUpgradeData', 'payroll', 'stock_count'));
     }
 
     public function newVersionReleasePage()
@@ -469,6 +473,13 @@ class HomeController extends Controller
             $purchase = Purchase::whereDate('created_at', '>=' , $start_date)->where('user_id', Auth::id())->whereDate('created_at', '<=' , $end_date)->sum('grand_total');
             $revenue = $revenue - $return + $income;
             $profit = $revenue + $purchase_return - $product_cost - $expense;
+            $payroll = Payroll::whereDate('created_at', '>=', $start_date)->where('user_id', Auth::id())->whereDate('created_at', '<=', $end_date)->sum('amount');
+            \Log::info('Dashboard Payroll Value: ' . $payroll);
+            if ($warehouse_id && $warehouse_id != 0) {
+                $stock_count = Product_Warehouse::where('warehouse_id', $warehouse_id)->sum('qty');
+            } else {
+                $stock_count = Product_Warehouse::sum('qty');
+            }
         }
         else {
             config()->set('database.connections.mysql.strict', false);
@@ -500,6 +511,10 @@ class HomeController extends Controller
                 $revenue = Sale::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum(DB::raw('grand_total - shipping_cost'));
                 $return = Returns::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum('grand_total');
                 $purchase_return = ReturnPurchase::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum('grand_total');
+                $purchase = Purchase::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum('grand_total');
+                $payroll = Payroll::whereDate('created_at', '>=', $start_date)->whereDate('created_at', '<=', $end_date)->sum('amount');
+                \Log::info('Dashboard Payroll Value: ' . $payroll);
+                $stock_count = Product_Warehouse::sum('qty');
             }
 
             else {
@@ -518,6 +533,19 @@ class HomeController extends Controller
                                 ->whereDate('created_at', '>=' , $start_date)
                                 ->whereDate('created_at', '<=' , $end_date)
                                 ->sum('grand_total');
+
+                $purchase = Purchase::where('warehouse_id', $warehouse_id)
+                    ->whereDate('created_at', '>=', $start_date)
+                    ->whereDate('created_at', '<=', $end_date)
+                    ->sum('grand_total');
+
+                $payroll = Payroll::where('warehouse_id', $warehouse_id)
+                    ->whereDate('created_at', '>=', $start_date)
+                    ->whereDate('created_at', '<=', $end_date)
+                    ->sum('amount');
+                \Log::info('Dashboard Payroll Value: ' . $payroll);
+
+                $stock_count = Product_Warehouse::where('warehouse_id', $warehouse_id)->sum('qty');
             }
 
             $expense = Expense::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum('amount');
@@ -529,6 +557,9 @@ class HomeController extends Controller
             $data[1] = $return;
             $data[2] = $profit;
             $data[3] = $purchase_return;
+            $data[4] = $purchase;
+            $data[5] = $payroll;
+            $data[6] = $stock_count;
         }
         return $data;
     }

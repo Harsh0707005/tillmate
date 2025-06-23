@@ -484,34 +484,26 @@ nav.navbar .badge.notification-number {
 .count-number {
     color: #000 !important;
 }
-.dashboard-counts .col-sm-3:nth-child(1) .name strong { color: #11998e !important; }
+/* .dashboard-counts .col-sm-3:nth-child(1) .name strong { color: #11998e !important; }
 .dashboard-counts .col-sm-3:nth-child(2) .name strong { color: #6c757d !important; }
 .dashboard-counts .col-sm-3:nth-child(3) .name strong { color: #11998e !important; }
 .dashboard-counts .col-sm-3:nth-child(4) .name strong { color: #fa709a !important; }
-.dashboard-counts .col-sm-3:nth-child(5) .name strong { color: #fa709a !important; }
-/* Solid Icon Colors */
-.icon-sale, .fa-shopping-cart, .fa-money-bill-wave, .fa-dollar-sign {
-    color: #11998e !important;
-    background: unset !important;
+.dashboard-counts .col-sm-3:nth-child(5) .name strong { color: #fa709a !important; } */
+/* Solid Icon Colors (Custom Mapping) */
+.fa-shopping-cart, .fa-money-bill-wave, .fa-dollar-sign, .icon-sale, .icon-profit {
+    color: #11998e !important; /* Green for Sales/Net Profit */
 }
-.icon-profit {
-    color: #11998e !important;
-    background: unset !important;
+.fa-arrow-circle-down, .fa-users-cog, .icon-expense, .icon-payroll {
+    color: #6c757d !important; /* Grey for Expenses/Payroll */
 }
-.icon-expense, .fa-arrow-circle-down, .fa-credit-card, .fa-payroll {
-    color: #6c757d !important;
-    background: unset !important;
+.fa-truck, .fa-boxes, .icon-purchase, .icon-stockcount {
+    color: #733686 !important; /* Purple for Purchases/Stock Count */
 }
-.icon-purchase, .fa-truck, .fa-box {
-    color: #733686 !important;
-    background: unset !important;
-}
-.icon-sale-return, .icon-purchase-return, .fa-undo, .fa-undo-alt, .dripicons-media-loop {
-    color: #fa709a !important;
-    background: unset !important;
+.fa-undo, .fa-undo-alt, .dripicons-media-loop, .icon-sale-return, .icon-purchase-return {
+    color: #fa709a !important; /* Red for Returns */
 }
 /* Remove gradients from icons */
-.wrapper.count-title .icon i, .fa-shopping-cart, .fa-arrow-circle-down, .fa-money-bill-wave, .fa-undo, .fa-undo-alt, .fa-truck, .fa-box, .fa-credit-card, .fa-dollar-sign {
+.wrapper.count-title .icon i, .fa-shopping-cart, .fa-arrow-circle-down, .fa-money-bill-wave, .fa-undo, .fa-undo-alt, .fa-truck, .fa-box, .fa-credit-card, .fa-dollar-sign, .fa-users-cog, .fa-boxes {
     background: unset !important;
     -webkit-background-clip: unset !important;
     -webkit-text-fill-color: unset !important;
@@ -630,7 +622,7 @@ nav.navbar .badge.notification-number {
             @if($revenue_profit_summary)
             <div class="col-md-12 form-group">
               <div class="row" style="justify-content: center;">
-                <!-- Count item widget-->
+                <!-- Row 1 -->
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
                     <div class="icon">
@@ -638,7 +630,18 @@ nav.navbar .badge.notification-number {
                     </div>
                     <div>
                         <div class="count-number revenue-data" style="color:#0D141D;">{{number_format((float)$revenue,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color:#0D141D">Sales</strong></div>
+                        <div class="name"><strong style="color:#11998e">Sales</strong></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="wrapper count-title">
+                    <div class="icon">
+                      <i class="fa fa-truck" style="color:#733686;"></i>
+                    </div>
+                    <div>
+                        <div class="count-number purchases-data" style="color:#0D141D;">{{ number_format((float)$purchase, $general_setting->decimal, '.', '') }}</div>
+                        <div class="name"><strong style="color:#733686">Purchases</strong></div>
                     </div>
                   </div>
                 </div>
@@ -649,7 +652,7 @@ nav.navbar .badge.notification-number {
                     </div>
                     <div>
                         <div class="count-number return-data" style="color:#0D141D;">{{number_format((float)$expense,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color:#0D141D">Expenses</strong></div>
+                        <div class="name"><strong style="color:#6c757d">Expenses</strong></div>
                     </div>
                   </div>
                 </div>
@@ -658,33 +661,61 @@ nav.navbar .badge.notification-number {
                     <i class="fa fa-money-bill-wave fa-dollar" style="font-size: 2.5em; margin-top: 8px; color:#11998e;"></i>
                     <div>
                         <div class="count-number profit-data" style="color:#0D141D;">{{number_format((float)$profit,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color:#0D141D">Net Profit</strong></div>
+                        <div class="name"><strong style="color:#11998e">Net Profit</strong></div>
                     </div>
                   </div>
                 </div>
-                <!-- Count item widget-->
+              </div>
+              <div class="row mt-2" style="justify-content: center;">
+
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
                     <div class="icon">
                       <i class="fa fa-undo" style="color:#fa709a;"></i>
                     </div>
                     <div>
-                        <div class="count-number return-data" style="color:#0D141D;">{{number_format((float)$return,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color:#0D141D;">Returns</strong></div>
+                        <div class="count-number salesreturn-data" style="color:#0D141D;">{{number_format((float)$return,$general_setting->decimal, '.', '')}}</div>
+                        <div class="name"><strong style="color:#fa709a;">Returned Sales</strong></div>
                     </div>
                   </div>
                 </div>
-                <!-- Count item widget-->
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
                     <i class="fa fa-undo-alt dripicons-media-loop" style="font-size: 2.5em; color:#fa709a;"></i>
                     <div>
-                        <div class="count-number purchase_return-data" style="color:#0D141D;">{{number_format((float)$purchase_return,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color:#0D141D;">Purchase Returns</strong></div>
+                        <div class="count-number purchasereturn-data" style="color:#0D141D;">{{number_format((float)$purchase_return,$general_setting->decimal, '.', '')}}</div>
+                        <div class="name"><strong style="color:#fa709a;">Returned Stock</strong></div>
                     </div>
                   </div>
                 </div>
-                <!-- Count item widget-->
+                <div class="col-sm-3">
+                  <div class="wrapper count-title">
+                    <div class="icon">
+                      <!-- Custom SVG for Stock Count -->
+                      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#733686" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-top: 10px;">
+                        <rect x="3" y="13" width="7" height="7" fill="#733686" opacity="0.2"/>
+                        <rect x="14" y="13" width="7" height="7" fill="#733686" opacity="0.2"/>
+                        <rect x="8.5" y="4" width="7" height="7" fill="#733686" opacity="0.2"/>
+                        <rect x="3" y="13" width="7" height="7" stroke="#733686"/>
+                        <rect x="14" y="13" width="7" height="7" stroke="#733686"/>
+                        <rect x="8.5" y="4" width="7" height="7" stroke="#733686"/>
+                      </svg>
+                    </div>
+                    <div>
+                        <div class="count-number stockcount-data" style="color:#0D141D;">{{ number_format((float)$stock_count, 0, '.', '') }}</div>
+                        <div class="name"><strong style="color:#733686">Stock Count</strong></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="wrapper count-title">
+                  <i class="fa fa-users" style="margin-top: 10px;color:#6c757d"></i>
+                    <div>
+                        <div class="count-number payroll-data" style="color:#0D141D;">{{ number_format((float)$payroll, $general_setting->decimal, '.', '') }}</div>
+                        <div class="name"><strong style="color:#6c757d">Payroll</strong></div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
             @endif
@@ -1208,25 +1239,47 @@ nav.navbar .badge.notification-number {
         $('.revenue-data').html('$'+formatPriceWithCommas(parseFloat(data[0]), {{$general_setting->decimal}}));
         $('.revenue-data').show(500);
 
-        $('.return-data').hide();
-        $('.return-data').html('$'+formatPriceWithCommas(parseFloat(data[1]), {{$general_setting->decimal}}));
-        $('.return-data').show(500);
+        $('.salesreturn-data').hide();
+        $('.salesreturn-data').html('$'+formatPriceWithCommas(parseFloat(data[1]), {{$general_setting->decimal}}));
+        $('.salesreturn-data').show(500);
 
         $('.profit-data').hide();
         $('.profit-data').html('$'+formatPriceWithCommas(parseFloat(data[2]), {{$general_setting->decimal}}));
         $('.profit-data').show(500);
 
-        $('.purchase_return-data').hide();
-        $('.purchase_return-data').html('$'+formatPriceWithCommas(parseFloat(data[3]), {{$general_setting->decimal}}));
-        $('.purchase_return-data').show(500);
+        $('.purchasereturn-data').hide();
+        $('.purchasereturn-data').html('$'+formatPriceWithCommas(parseFloat(data[3]), {{$general_setting->decimal}}));
+        $('.purchasereturn-data').show(500);
+
+        $('.purchases-data').hide();
+        $('.purchases-data').html('$'+formatPriceWithCommas(parseFloat(data[4]), {{$general_setting->decimal}}));
+        $('.purchases-data').show(500);
+
+        $('.payroll-data').hide();
+        $('.payroll-data').html('$'+formatPriceWithCommas(parseFloat(data[5]), {{$general_setting->decimal}}));
+        $('.payroll-data').show(500);
+
+        $('.stockcount-data').hide();
+        $('.stockcount-data').html(formatPriceWithCommas(parseFloat(data[6]), 0));
+        $('.stockcount-data').show(500);
+
+        $('.return-data').hide();
+        $('.return-data').html('$'+formatPriceWithCommas(parseFloat(data[1]), {{$general_setting->decimal}}));
+        $('.return-data').show(500);
     }
 
     $(document).ready(function(){
         // Format static PHP-rendered values with commas and $ on page load
-        $('.revenue-data, .profit-data, .return-data, .purchase_return-data').each(function(){
-            var val = $(this).text().replace(/,/g, '');
+        $('.revenue-data, .profit-data, .salesreturn-data, .purchasereturn-data, .purchases-data, .payroll-data').each(function(){
+            var val = $(this).text().replace(/,/g, '').replace('$','');
             if(!isNaN(val) && val !== '') {
                 $(this).text('$'+formatPriceWithCommas(parseFloat(val), {{$general_setting->decimal}}));
+            }
+        });
+        $('.stockcount-data').each(function(){
+            var val = $(this).text().replace(/,/g, '');
+            if(!isNaN(val) && val !== '') {
+                $(this).text(formatPriceWithCommas(parseFloat(val), 0));
             }
         });
     });
