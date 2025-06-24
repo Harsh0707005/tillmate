@@ -808,7 +808,7 @@ nav.navbar .badge.notification-number {
                   </div>
                 </div>
                 <div class="card-body" style="padding: 2rem;">
-                  <canvas id="saleChart" data-sale_chart_value = "{{json_encode($yearly_sale_amount)}}" data-purchase_chart_value = "{{json_encode($yearly_purchase_amount)}}" data-label1="{{__('db.Purchased Amount')}}" data-label2="{{__('db.Sold Amount')}}"></canvas>
+                  <canvas id="saleChart" data-sale_chart_value = "{{json_encode($yearly_sale_amount)}}" data-purchase_chart_value = "{{json_encode($yearly_purchase_amount)}}" data-label1="Purchased" data-label2="Sold"></canvas>
                 </div>
               </div>
             </div>
