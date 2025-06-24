@@ -42,7 +42,12 @@
     @endif
 
     <style>
-
+    @media (max-width: 767px) {
+        .logo img {
+            width: 300px !important;
+            height: auto !important;
+        }
+    }
     </style>
 </head>
 
@@ -73,7 +78,7 @@
                     <div class="mobile-menu-icon d-lg-none"><i class="ti-menu"></i></div>
                     <div class="logo">
                         <a href="{{url('/')}}">
-                            <img class="lazy" src="{{url('landlord/images/logo', $general_setting->site_logo)}}" alt="Brand logo" width="180">
+                            <img class="lazy" src="landlord/images/logo/tillmate.png" alt="Brand logo" width="160">
                         </a>
                     </div>
                 </div>
