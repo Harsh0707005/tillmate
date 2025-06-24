@@ -182,7 +182,7 @@ class HomeController extends Controller
                 ->sum('grand_total');
             $purchase = $purchase - $purchase_return;
             $revenue = $revenue - $return + $income;
-            $profit = $revenue + $purchase_return - $product_cost - $expense;
+            $profit = $revenue - $product_cost - $expense;
             $payroll = Payroll::whereDate('created_at', '>=', $start_date)->where('user_id', Auth::id())->whereDate('created_at', '<=', $end_date)->sum('amount');
             $stock_count = Product_Warehouse::sum('qty');
         }
@@ -213,7 +213,7 @@ class HomeController extends Controller
                 ->sum('grand_total');
             $purchase = $purchase - $purchase_return;
             $revenue = $revenue - $return + $income;
-            $profit = $revenue + $purchase_return - $product_cost - $expense;
+            $profit = $revenue - $product_cost - $expense;
             $payroll = Payroll::whereDate('created_at', '>=', $start_date)->whereDate('created_at', '<=', $end_date)->sum('amount');
             $stock_count = Product_Warehouse::sum('qty');
         }
@@ -484,7 +484,7 @@ class HomeController extends Controller
                 ->sum('grand_total');
             $purchase = $purchase - $purchase_return;
             $revenue = $revenue - $return + $income;
-            $profit = $revenue + $purchase_return - $product_cost - $expense;
+            $profit = $revenue - $product_cost - $expense;
             $payroll = Payroll::whereDate('created_at', '>=', $start_date)->where('user_id', Auth::id())->whereDate('created_at', '<=', $end_date)->sum('amount');
             \Log::info('Dashboard Payroll Value: ' . $payroll);
             if ($warehouse_id && $warehouse_id != 0) {
@@ -568,7 +568,7 @@ class HomeController extends Controller
             $expense = Expense::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum('amount');
             $income = Income::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum('amount');
             $revenue = $revenue - $return + $income;
-            $profit = $revenue + $purchase_return - $product_cost - $expense;
+            $profit = $revenue - $product_cost - $expense;
 
             $data[0] = $revenue;
             $data[1] = $return;
@@ -584,99 +584,33 @@ class HomeController extends Controller
     public function calculateAverageCOGS($product_sale_data)
     {
         $product_cost = 0;
-        foreach ($product_sale_data as $key => $product_sale) {
-            $product_data = Product::select('type', 'product_list', 'variant_list', 'qty_list')->find($product_sale->product_id);
-            if($product_data && $product_data->type == 'combo') {
-                $product_list = explode(",", $product_data->product_list);
-                if($product_data->variant_list)
-                    $variant_list = explode(",", $product_data->variant_list);
-                else
-                    $variant_list = [];
-                $qty_list = explode(",", $product_data->qty_list);
+        foreach ($product_sale_data as $product_sale) {
+            $sold_qty = $product_sale->sold_qty - $product_sale->return_qty;
+            if ($sold_qty > 0) {
+                $product_purchases = ProductPurchase::where('product_id', $product_sale->product_id)
+                    ->orderBy('created_at', 'asc')
+                    ->get();
 
-                foreach ($product_list as $index => $product_id) {
-                    if(count($variant_list) && $variant_list[$index]) {
-                        $product_purchase_data = ProductPurchase::where([
-                            ['product_id', $product_id],
-                            ['variant_id', $variant_list[$index] ]
-                        ])
-                        ->select('recieved', 'purchase_unit_id', 'total')
-                        ->get();
+                $cost_for_sold_qty = 0;
+                $remaining_sold_qty = $sold_qty;
+
+                foreach ($product_purchases as $purchase) {
+                    if ($remaining_sold_qty <= 0) {
+                        break;
                     }
-                    else {
-                        $product_purchase_data = ProductPurchase::where('product_id', $product_id)
-                        ->select('recieved', 'purchase_unit_id', 'total')
-                        ->get();
-                    }
-                    $total_received_qty = 0;
-                    $total_purchased_amount = 0;
-                    $sold_qty = ($product_sale->sold_qty - $product_sale->return_qty) * $qty_list[$index];
-                    $units = Unit::select('id', 'operator', 'operation_value')->get();
-                    foreach ($product_purchase_data as $key => $product_purchase) {
-                        $purchase_unit_data = $units->where('id',$product_purchase->purchase_unit_id)->first();
-                        if($purchase_unit_data->operator == '*')
-                            $total_received_qty += $product_purchase->recieved * $purchase_unit_data->operation_value;
-                        else
-                            $total_received_qty += $product_purchase->recieved / $purchase_unit_data->operation_value;
-                        $total_purchased_amount += $product_purchase->total;
-                    }
-                    if($total_received_qty)
-                        $averageCost = $total_purchased_amount / $total_received_qty;
-                    else
-                        $averageCost = 0;
-                    $product_cost += $sold_qty * $averageCost;
-                }
-            }
-            else {
-                if($product_sale->product_batch_id) {
-                    $product_purchase_data = ProductPurchase::where([
-                        ['product_id', $product_sale->product_id],
-                        ['product_batch_id', $product_sale->product_batch_id]
-                    ])
-                    ->select('recieved', 'purchase_unit_id', 'total')
-                    ->get();
-                }
-                elseif($product_sale->variant_id) {
-                    $product_purchase_data = ProductPurchase::where([
-                        ['product_id', $product_sale->product_id],
-                        ['variant_id', $product_sale->variant_id]
-                    ])
-                    ->select('recieved', 'purchase_unit_id', 'total')
-                    ->get();
-                }
-                else {
-                    $product_purchase_data = ProductPurchase::where('product_id', $product_sale->product_id)
-                    ->select('recieved', 'purchase_unit_id', 'total')
-                    ->get();
-                }
-                $total_received_qty = 0;
-                $total_purchased_amount = 0;
-                $units = Unit::select('id', 'operator', 'operation_value')->get();
-                if($product_sale->sale_unit_id) {
-                    $sale_unit_data = $units->where('id', $product_sale->sale_unit_id)->first();
-                    if($sale_unit_data->operator == '*')
-                        $sold_qty = ($product_sale->sold_qty - $product_sale->return_qty) * $sale_unit_data->operation_value;
-                    else
-                        $sold_qty = ($product_sale->sold_qty - $product_sale->return_qty) / $sale_unit_data->operation_value;
-                }
-                else {
-                    $sold_qty = ($product_sale->sold_qty - $product_sale->return_qty);
-                }
-                foreach ($product_purchase_data as $key => $product_purchase) {
-                    $purchase_unit_data = $units->where('id', $product_purchase->purchase_unit_id)->first();
-                    if($purchase_unit_data) {
-                        if($purchase_unit_data->operator == '*')
-                            $total_received_qty += $product_purchase->recieved * $purchase_unit_data->operation_value;
-                        else
-                            $total_received_qty += $product_purchase->recieved / $purchase_unit_data->operation_value;
-                        $total_purchased_amount += $product_purchase->total;
+
+                    $purchased_qty = $purchase->qty;
+                    $net_unit_cost = $purchase->net_unit_cost;
+
+                    if ($remaining_sold_qty >= $purchased_qty) {
+                        $cost_for_sold_qty += $purchased_qty * $net_unit_cost;
+                        $remaining_sold_qty -= $purchased_qty;
+                    } else {
+                        $cost_for_sold_qty += $remaining_sold_qty * $net_unit_cost;
+                        $remaining_sold_qty = 0;
                     }
                 }
-                if($total_received_qty)
-                    $averageCost = $total_purchased_amount / $total_received_qty;
-                else
-                    $averageCost = 0;
-                $product_cost += $sold_qty * $averageCost;
+                $product_cost += $cost_for_sold_qty;
             }
         }
         return $product_cost;
