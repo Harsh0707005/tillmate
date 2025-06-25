@@ -637,22 +637,20 @@ nav.navbar .badge.notification-number {
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
                     <div class="icon">
-                      <i class="fa fa-truck" style="color:#733686;"></i>
-                    </div>
-                    <div>
-                        <div class="count-number purchases-data" style="color:#0D141D;">{{ number_format((float)$purchase, $general_setting->decimal, '.', '') }}</div>
-                        <div class="name"><strong style="color:#733686">Purchases</strong></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-sm-3">
-                  <div class="wrapper count-title">
-                    <div class="icon">
                       <i class="fa fa-arrow-circle-down" style="color:#6c757d;"></i>
                     </div>
                     <div>
                         <div class="count-number expense-data" style="color:#0D141D;">{{number_format((float)$expense,$general_setting->decimal, '.', '')}}</div>
                         <div class="name"><strong style="color:#6c757d">Expenses</strong></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="wrapper count-title">
+                  <i class="fa fa-users" style="margin-top: 10px;color:#6c757d"></i>
+                    <div>
+                        <div class="count-number payroll-data" style="color:#0D141D;">{{ number_format((float)$payroll, $general_setting->decimal, '.', '') }}</div>
+                        <div class="name"><strong style="color:#6c757d">Payroll</strong></div>
                     </div>
                   </div>
                 </div>
@@ -667,15 +665,14 @@ nav.navbar .badge.notification-number {
                 </div>
               </div>
               <div class="row mt-2" style="justify-content: center;">
-
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
                     <div class="icon">
-                      <i class="fa fa-undo" style="color:#fa709a;"></i>
+                      <i class="fa fa-truck" style="color:#733686;"></i>
                     </div>
                     <div>
-                        <div class="count-number salesreturn-data" style="color:#0D141D;">{{number_format((float)$return,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color:#fa709a;">Returned Sales</strong></div>
+                        <div class="count-number purchases-data" style="color:#0D141D;">{{ number_format((float)$purchase, $general_setting->decimal, '.', '') }}</div>
+                        <div class="name"><strong style="color:#733686">Purchases</strong></div>
                     </div>
                   </div>
                 </div>
@@ -685,6 +682,17 @@ nav.navbar .badge.notification-number {
                     <div>
                         <div class="count-number purchasereturn-data" style="color:#0D141D;">{{number_format((float)$purchase_return,$general_setting->decimal, '.', '')}}</div>
                         <div class="name"><strong style="color:#fa709a;">Returned Stock</strong></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="wrapper count-title">
+                    <div class="icon">
+                      <i class="fa fa-undo" style="color:#fa709a;"></i>
+                    </div>
+                    <div>
+                        <div class="count-number salesreturn-data" style="color:#0D141D;">{{number_format((float)$return,$general_setting->decimal, '.', '')}}</div>
+                        <div class="name"><strong style="color:#fa709a;">Returned Sales</strong></div>
                     </div>
                   </div>
                 </div>
@@ -704,15 +712,6 @@ nav.navbar .badge.notification-number {
                     <div>
                         <div class="count-number stockcount-data" style="color:#0D141D;">{{ number_format((float)$stock_count, 0, '.', '') }}</div>
                         <div class="name"><strong style="color:#733686">Stock Count</strong></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-sm-3">
-                  <div class="wrapper count-title">
-                  <i class="fa fa-users" style="margin-top: 10px;color:#6c757d"></i>
-                    <div>
-                        <div class="count-number payroll-data" style="color:#0D141D;">{{ number_format((float)$payroll, $general_setting->decimal, '.', '') }}</div>
-                        <div class="name"><strong style="color:#6c757d">Payroll</strong></div>
                     </div>
                   </div>
                 </div>
