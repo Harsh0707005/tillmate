@@ -487,13 +487,13 @@ a.button.style3:hover {
     font-size: 40px;
     margin-top: 100px;
     color: #B4C5FF;
-    background: linear-gradient(45deg, #3c2d83, #c33c65, #786AFF, #B4C5FF);
-    background-size: auto;
+    /* background: linear-gradient(45deg, #3c2d83, #c33c65, #786AFF, #B4C5FF); */
+    /* background-size: auto;
     background-clip: border-box;
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    background-size: 200% 100%;
+    background-size: 200% 100%; */
 }
 
 

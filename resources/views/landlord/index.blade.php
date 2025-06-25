@@ -48,6 +48,28 @@
             height: auto !important;
         }
     }
+    
+    /* Background color white */
+    body {
+        background-color: white !important;
+    }
+    
+    /* Menu hover color white */
+    .main-menu ul li a:hover,
+    .main-menu ul li a:focus {
+        color: white !important;
+    }
+    
+    /* Hero section text color */
+    .hero-text .sub-heading {
+        color: #0d141d !important;
+    }
+    
+    /* Make Tillmate bold in hero section */
+    .hero-text .heading strong,
+    .hero-text .heading b {
+        font-weight: bold !important;
+    }
     </style>
 </head>
 
@@ -140,8 +162,8 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-8 offset-md-2 text-center hero-text mb-5">
-                    <h1 class="heading">{{$hero->heading}}</h1>
-                    <h2 class="sub-heading light h5 mb-5">{{$hero->sub_heading}}</h2>
+                    <h1 class="heading" style="color: #0d141d !important;">{{$hero->heading}}</h1>
+                    <h2 class="sub-heading light h5 mb-5"><strong style="font-weight:700;">Tillmate</strong> is the all-in-one POS and inventory system built for small businesses. Sell, track stock, and manage staff all from your phone, tablet, or computer.</h2>
                     <a href="#packages" class="button lg style2">{{$hero->button_text}}</a>
                 </div>
             </div>
