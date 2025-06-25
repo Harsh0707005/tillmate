@@ -349,7 +349,7 @@
             </li>
             @endif
             <li class="nav-item">
-              <a rel="nofollow" title="{{ __('db.language') }}" data-toggle="tooltip" class="nav-link dropdown-item"><i class="dripicons-web"></i></a>
+              <!-- <a rel="nofollow" title="{{ __('db.language') }}" data-toggle="tooltip" class="nav-link dropdown-item"><i class="dripicons-web"></i></a> -->
               <ul class="right-sidebar">
                 @foreach ($languages as $language)
                 <li>
