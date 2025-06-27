@@ -549,9 +549,9 @@ nav.navbar .badge.notification-number {
           @endif
           <div class="col-md-12">
             <div class="brand-text float-left mt-4">
-                <h3>{{__('db.welcome')}} <span style="color:#0D141D; font-weight:700;">{{Auth::user()->name}}</span></h3>
-                <p class="text-muted mb-0" style="font-size: 1.1rem; margin-top: 0.5rem; color:#0D141D;">
-                  <i class="fa fa-calendar-alt mr-2"></i>
+                <h3 style="text-transform: capitalize;">{{__('db.welcome')}}, <span style="color:#0D141D; font-weight:700;">{{Auth::user()->name}}!</span></h3>
+                <p class="text-muted mb-0" style="text-transform: capitalize; font-size: 1.1rem; margin-top: 0.5rem; color:#0D141D;">
+                  <!-- <i class="fa fa-calendar-alt mr-2"></i> -->
                   {{date('l, F j, Y')}}
                 </p>
             </div>
