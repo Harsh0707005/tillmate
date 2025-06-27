@@ -639,7 +639,7 @@
                             <div class="col-md-12">
                                 <div class="input-group mt-3">
                                     <input class="form-control mt-0" type="email" name="email" id="email" placeholder="Email" required>
-                                    <!-- <button type="button" id="send-otp-btn" class="btn btn-primary">Verify</button> -->
+                                    <button type="button" id="send-otp-btn" class="btn btn-primary">Verify</button>
                                 </div>
                                 <small id="email-error" class="text-danger d-none"></small>
                             </div>

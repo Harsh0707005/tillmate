@@ -723,7 +723,7 @@ nav.navbar .badge.notification-number {
             @if($cash_flow)
             <div class="col-md-7 mt-4">
               <div class="card line-chart-example shadow-sm border-0">
-                <div class="card-header d-flex align-items-center justify-content-between bg-gradient-primary text-white border-0">
+                <div class="card-header d-flex align-items-center justify-content-between text-white border-0" style="background: #fff !important; color: #0d141d !important;">
                   <div class="d-flex align-items-center">
                     <i class="fa fa-chart-line mr-2" style="font-size: 1.5rem; color:#11998e;"></i>
                     <h4 class="mb-0 font-weight-bold">Cash Flow Breakdown</h4>
@@ -776,7 +776,7 @@ nav.navbar .badge.notification-number {
             @if($monthly_summary)
             <div class="col-md-5 mt-4">
               <div class="card">
-                <div class="card-header d-flex align-items-center justify-content-between bg-gradient-primary text-white border-0">
+                <div class="card-header d-flex align-items-center justify-content-between text-white border-0" style="background: #fff !important; color: #0d141d !important;">
                   <div class="d-flex align-items-center">
                     <i class="fa fa-chart-pie mr-2" style="font-size: 1.5rem;"></i>
                     <h4 class="mb-0 font-weight-bold">Sales vs Expenses</h4>
@@ -799,7 +799,7 @@ nav.navbar .badge.notification-number {
             @if($yearly_report)
             <div class="col-md-12">
               <div class="card">
-                <div class="card-header d-flex align-items-center justify-content-between bg-gradient-primary text-white border-0">
+                <div class="card-header d-flex align-items-center justify-content-between text-white border-0" style="background: #fff !important; color: #0d141d !important;">
                   <div class="d-flex align-items-center">
                     <i class="fa fa-chart-area mr-2" style="font-size: 1.5rem; color: #fff;"></i>
                     <h4 class="mb-0 font-weight-bold">{{__('db.yearly report')}}</h4>
@@ -813,7 +813,7 @@ nav.navbar .badge.notification-number {
             @endif
             <div class="col-md-7">
               <div class="card">
-                <div class="card-header d-flex align-items-center justify-content-between bg-gradient-primary text-white border-0">
+                <div class="card-header d-flex align-items-center justify-content-between text-white border-0" style="background: #fff !important; color: #0d141d !important;">
                   <div class="d-flex align-items-center">
                     <i class="fa fa-clock mr-2" style="font-size: 1.5rem;"></i>
                     <h4 class="mb-0 font-weight-bold">Recent Transactions</h4>
@@ -921,7 +921,7 @@ nav.navbar .badge.notification-number {
             </div>
             <div class="col-md-5">
               <div class="card">
-                <div class="card-header d-flex align-items-center justify-content-between bg-gradient-primary text-white border-0">
+                <div class="card-header d-flex align-items-center justify-content-between text-white border-0" style="background: #fff !important; color: #0d141d !important;">
                   <div class="d-flex align-items-center">
                     <i class="fa fa-crown mr-2" style="font-size: 1.5rem; color: #ffd700;"></i>
                     <h4 class="mb-0 font-weight-bold">Top Seller - {{date('F')}}</h4>
@@ -952,7 +952,7 @@ nav.navbar .badge.notification-number {
             </div>
             <div class="col-md-6">
               <div class="card">
-                <div class="card-header d-flex align-items-center justify-content-between bg-gradient-primary text-white border-0">
+                <div class="card-header d-flex align-items-center justify-content-between text-white border-0" style="background: #fff !important; color: #0d141d !important;">
                   <div class="d-flex align-items-center">
                     <i class="fa fa-chart-bar mr-2" style="font-size: 1.5rem;"></i>
                     <h4 class="mb-0 font-weight-bold">Top Products – {{date('Y')}} (by Qty)</h4>
@@ -983,7 +983,7 @@ nav.navbar .badge.notification-number {
             </div>
             <div class="col-md-6">
               <div class="card">
-                <div class="card-header d-flex align-items-center justify-content-between bg-gradient-primary text-white border-0">
+                <div class="card-header d-flex align-items-center justify-content-between text-white border-0" style="background: #fff !important; color: #0d141d !important;">
                   <div class="d-flex align-items-center">
                     <i class="fa fa-dollar-sign mr-2" style="font-size: 1.5rem; color: #28a745;"></i>
                     <h4 class="mb-0 font-weight-bold">Top Products – {{date('Y')}} (By Sales)</h4>
