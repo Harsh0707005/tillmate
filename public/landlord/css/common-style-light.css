@@ -458,11 +458,12 @@ a.button.style3:hover {
 }
 
 .hero {
-    background-color: #fff9f3;
-    background-image: url("../images/bg_light.jpg");
-    background-size: cover;
+    background-color: white;
+    /* background-color: #fff9f3; */
+    /* background-image: url("../images/bg_light.jpg"); */
+    /* background-size: cover;
     background-position: top center;
-    background-repeat: no-repeat;
+    background-repeat: no-repeat; */
     overflow: hidden;
     min-height: 900px;
     padding-bottom: 150px;
