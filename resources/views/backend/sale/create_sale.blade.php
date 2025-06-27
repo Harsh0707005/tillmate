@@ -1070,7 +1070,7 @@
                         </div>
                         @endif
                         <div class="column-5">
-                            <button style="background-color: #e28d02" type="button" class="btn btn-sm btn-custom" id="draft-btn"><i class="dripicons-flag"></i> {{__('db.Draft')}}</button>
+                            <button style="background-color: #e28d02" type="button" class="btn btn-sm btn-custom" id="draft-btn"><i class="dripicons-flag"></i>&nbsp;Hold</button>
                         </div>
                         @if(in_array("cheque",$options))
                         <div class="column-5">

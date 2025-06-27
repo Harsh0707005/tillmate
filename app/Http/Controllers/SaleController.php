@@ -369,7 +369,7 @@ class SaleController extends Controller
                     $sale_status = __('db.Pending');
                 }
                 elseif($sale->sale_status == 3){
-                    $nestedData['sale_status'] = '<div class="badge badge-warning">'.__('db.Draft').'</div>';
+                    $nestedData['sale_status'] = '<div class="badge badge-warning">Hold</div>';
                     $sale_status = __('db.Draft');
                 }
                 elseif($sale->sale_status == 4){

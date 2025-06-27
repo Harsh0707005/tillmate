@@ -1106,7 +1106,7 @@ nav.navbar .badge.notification-number {
               } else if(item.sale_status == 2) {
                 var status = '<div class="badge badge-danger">{{__("db.Pending")}}</div>';
               } else {
-                var status = '<div class="badge badge-warning">{{__("db.Draft")}}</div>';
+                var status = '<div class="badge badge-warning">Hold</div>';
               }
               $('#recent-sale').find('tbody').append('<tr><td>'+sale_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>$'+formatPriceWithCommas(item.grand_total, {{$general_setting->decimal}})+'</td></tr>');
             })
@@ -1132,7 +1132,7 @@ nav.navbar .badge.notification-number {
                 var status = '<div class="badge badge-danger">{{__("db.Pending")}}</div>';
               }
               else {
-                var status = '<div class="badge badge-warning">{{__("db.Ordered")}}</div>';
+                var status = '<div class="badge badge-warning">Hold</div>';
               }
               $('#recent-purchase').find('tbody').append('<tr><td>'+payment_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>$'+formatPriceWithCommas(item.grand_total, {{$general_setting->decimal}})+'</td></tr>');
             })

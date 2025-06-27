@@ -716,7 +716,7 @@
                         </div>
                     </div>
                     <div class="column-5">
-                        <button style="background-color: #e28d02" type="button" class="btn btn-sm btn-custom" id="draft-btn"><i class="dripicons-flag"></i> {{__('db.Draft')}}</button>
+                        <button style="background-color: #e28d02" type="button" class="btn btn-sm btn-custom" id="draft-btn"><i class="dripicons-flag"></i>&nbsp;Hold</button>
                     </div>
                     <div class="column-5">
                         <button style="background-color: #d63031;" type="button" class="btn btn-sm btn-custom" id="cancel-btn" onclick="return confirmCancel()"><i class="fa fa-close"></i> {{__('db.Cancel')}}</button>
@@ -1077,7 +1077,7 @@
                                         <a class="nav-link active" href="#sale-latest" role="tab" data-toggle="tab">{{__('db.Sale')}}</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" href="#draft-latest" role="tab" data-toggle="tab">{{__('db.Draft')}}</a>
+                                        <a class="nav-link" href="#draft-latest" role="tab" data-toggle="tab">Hold</a>
                                     </li>
                                 </ul>
                                 <div class="tab-content">

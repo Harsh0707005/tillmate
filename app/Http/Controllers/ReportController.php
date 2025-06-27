@@ -2374,7 +2374,7 @@ class ReportController extends Controller
                     $sale_status = __('db.Pending');
                 }
                 else{
-                    $nestedData['sale_status'] = '<div class="badge badge-warning">'.__('db.Draft').'</div>';
+                    $nestedData['sale_status'] = '<div class="badge badge-warning">Hold</div>';
                     $sale_status = __('db.Draft');
                 }
                 $data[] = $nestedData;
@@ -2493,7 +2493,7 @@ class ReportController extends Controller
                     $status = __('db.Pending');
                 }
                 else{
-                    $nestedData['status'] = '<div class="badge badge-warning">'.__('db.Draft').'</div>';
+                    $nestedData['status'] = '<div class="badge badge-warning">Hold</div>';
                     $status = __('db.Draft');
                 }
                 $data[] = $nestedData;
@@ -2929,7 +2929,7 @@ class ReportController extends Controller
                     $sale_status = __('db.Pending');
                 }
                 else{
-                    $nestedData['sale_status'] = '<div class="badge badge-warning">'.__('db.Draft').'</div>';
+                    $nestedData['sale_status'] = '<div class="badge badge-warning">Hold</div>';
                     $sale_status = __('db.Draft');
                 }
                 $data[] = $nestedData;
@@ -3236,7 +3236,7 @@ class ReportController extends Controller
                     $sale_status = __('db.Pending');
                 }
                 else{
-                    $nestedData['sale_status'] = '<div class="badge badge-warning">'.__('db.Draft').'</div>';
+                    $nestedData['sale_status'] = '<div class="badge badge-warning">Hold</div>';
                     $sale_status = __('db.Draft');
                 }
                 $data[] = $nestedData;
@@ -3356,7 +3356,7 @@ class ReportController extends Controller
                     $status = __('db.Pending');
                 }
                 else{
-                    $nestedData['status'] = '<div class="badge badge-warning">'.__('db.Draft').'</div>';
+                    $nestedData['status'] = '<div class="badge badge-warning">Hold</div>';
                     $status = __('db.Draft');
                 }
                 $data[] = $nestedData;
@@ -3982,7 +3982,7 @@ class ReportController extends Controller
                     $sale_status = __('db.Pending');
                 }
                 else{
-                    $nestedData['sale_status'] = '<div class="badge badge-warning">'.__('db.Draft').'</div>';
+                    $nestedData['sale_status'] = '<div class="badge badge-warning">Hold</div>';
                     $sale_status = __('db.Draft');
                 }
                 $data[] = $nestedData;
@@ -4415,7 +4415,7 @@ class ReportController extends Controller
                     $sale_status = __('db.Pending');
                 }
                 else{
-                    $nestedData['sale_status'] = '<div class="badge badge-warning">'.__('db.Draft').'</div>';
+                    $nestedData['sale_status'] = '<div class="badge badge-warning">Hold</div>';
                     $sale_status = __('db.Draft');
                 }
                 $data[] = $nestedData;
@@ -4885,7 +4885,7 @@ class ReportController extends Controller
                     $status = __('db.Pending');
                 }
                 else{
-                    $nestedData['status'] = '<div class="badge badge-warning">'.__('db.Draft').'</div>';
+                    $nestedData['status'] = '<div class="badge badge-warning">Hold</div>';
                     $status = __('db.Draft');
                 }
                 $data[] = $nestedData;
