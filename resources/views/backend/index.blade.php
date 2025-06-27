@@ -783,7 +783,7 @@ nav.navbar .badge.notification-number {
                   </div>
                 </div>
                 <div class="pie-chart mb-2">
-                    <canvas id="transactionChart" data-color = "{{$color}}" data-color_rgba = "{{$color_rgba}}" data-revenue={{$revenue}} data-expense={{$expense + $payroll + $purchase}} data-label2="Sales" data-label3="Business Expenses" width="100" height="95"> </canvas>
+                    <canvas id="transactionChart" data-color = "{{$color}}" data-color_rgba = "{{$color_rgba}}" data-revenue="{{$revenue}}" data-expense="{{$expense + $payroll}}" data-purchase="{{$purchase}}" data-label2="Sales" data-label3="Business Expenses" data-label4="Purchases" width="100" height="95"> </canvas>
                 </div>
               </div>
             </div>
