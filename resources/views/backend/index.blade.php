@@ -177,7 +177,7 @@
 }
 
 .wrapper.count-title .count-number {
-    font-size: 1.5rem;
+    font-size: 1.1rem;
     margin-bottom: 0.4rem;
     background: black;
     -webkit-background-clip: text;
