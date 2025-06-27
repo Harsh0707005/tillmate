@@ -243,7 +243,7 @@ class HomeController extends Controller
                 $expense_amount = Expense::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum('amount');
                 $payroll_amount = Payroll::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum('amount');
             }
-            $sent_amount = $sent_amount + $return_amount + $expense_amount + $payroll_amount;
+            $sent_amount = $expense_amount + $payroll_amount;
 
             $payment_recieved[] = number_format((float)($recieved_amount + $purchase_return_amount), config('decimal'), '.', '');
             $payment_sent[] = number_format((float)$sent_amount, config('decimal'), '.', '');
