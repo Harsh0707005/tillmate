@@ -146,6 +146,13 @@
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
 }
 
 .wrapper.count-title::before {
