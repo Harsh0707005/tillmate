@@ -32,7 +32,7 @@
                                     </span>
                                     @endif
                                 </div>
-                                <div class="col-md-4 mt-4">
+                                <!-- <div class="col-md-4 mt-4">
                                     <div class="form-group">
                                         @if($lims_general_setting_data->is_rtl)
                                         <input type="checkbox" name="is_rtl" value="1" checked>
@@ -43,7 +43,8 @@
                                         <label>{{__('db.RTL Layout')}}</label>
 
                                     </div>
-                                </div>
+                                </div> -->
+                                <input type="checkbox" name="is_rtl" value="1" hidden/>
                                 @if(config('database.connections.saleprosaas_landlord'))
                                     <div class="col-md-4 mt-4">
                                         <div class="form-group">
