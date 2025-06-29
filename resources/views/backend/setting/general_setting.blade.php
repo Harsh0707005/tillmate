@@ -236,6 +236,7 @@
                                         <input type="text" name="developed_by" class="form-control" value="{{$lims_general_setting_data->developed_by}}">
                                     </div>
                                 </div> -->
+                                <input type="hidden" name="developed_by" class="form-control" value="..." readonly>
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label>{{__('db.Expiry Duration Type')}}</label>
