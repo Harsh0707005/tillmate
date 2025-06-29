@@ -178,10 +178,11 @@
   <div id="loader"></div>
   <!-- Side Navbar -->
   <nav class="side-navbar shrink d-print-none">
-    <span class="brand-big">
+    <span class="brand-big" style="padding-top: 20px;">
       <a href="{{url('/dashboard') }}">
       @if($general_setting->site_logo)
-      <img src="{{url('logo', $general_setting->site_logo)}}" width="115">
+      <img src="{{url('logo', $general_setting->site_logo)}}" width="130" style="display: block; float: left;">
+<div class="clearfix"></div>
       @else
         <h1 class="d-inline">{{$general_setting->site_title}}</h1>      
       @endif
