@@ -182,8 +182,8 @@ class HomeController extends Controller
                 ->sum('grand_total');
             $purchase = $purchase - $purchase_return;
             $revenue = $revenue - $return + $income;
-            $profit = $revenue - $product_cost - $expense;
             $payroll = Payroll::whereDate('created_at', '>=', $start_date)->where('user_id', Auth::id())->whereDate('created_at', '<=', $end_date)->sum('amount');
+            $profit = $revenue - $product_cost - $expense - $payroll;
             $stock_count = Product_Warehouse::sum('qty');
         }
         else
@@ -213,8 +213,8 @@ class HomeController extends Controller
                 ->sum('grand_total');
             $purchase = $purchase - $purchase_return;
             $revenue = $revenue - $return + $income;
-            $profit = $revenue - $product_cost - $expense;
             $payroll = Payroll::whereDate('created_at', '>=', $start_date)->whereDate('created_at', '<=', $end_date)->sum('amount');
+            $profit = $revenue - $product_cost - $expense - $payroll;
             $stock_count = Product_Warehouse::sum('qty');
         }
 
@@ -484,8 +484,8 @@ class HomeController extends Controller
                 ->sum('grand_total');
             $purchase = $purchase - $purchase_return;
             $revenue = $revenue - $return + $income;
-            $profit = $revenue - $product_cost - $expense;
             $payroll = Payroll::whereDate('created_at', '>=', $start_date)->where('user_id', Auth::id())->whereDate('created_at', '<=', $end_date)->sum('amount');
+            $profit = $revenue - $product_cost - $expense - $payroll;
             \Log::info('Dashboard Payroll Value: ' . $payroll);
             if ($warehouse_id && $warehouse_id != 0) {
                 $stock_count = Product_Warehouse::where('warehouse_id', $warehouse_id)->sum('qty');
