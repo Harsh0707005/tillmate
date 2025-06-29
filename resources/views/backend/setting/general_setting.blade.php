@@ -124,7 +124,7 @@
                                         @endif
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-4" hidden>
                                     <div class="form-group">
                                         <label>{{__('db.Currency')}} *</label>
                                         <select name="currency" class="form-control" required>
