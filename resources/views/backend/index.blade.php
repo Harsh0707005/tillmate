@@ -1015,20 +1015,13 @@ nav.navbar .badge.notification-number {
 <script type="text/javascript">
     // Helper to format numbers with commas and decimals
     function formatPriceWithCommas(value, decimals) {
-        if (isNaN(value) || value === null || value === undefined) return '0';
+        if (isNaN(value) || value === null || value === undefined) return '$0';
         var num = parseFloat(value);
-        // If the value is an integer, show no decimals
-        if (Number.isInteger(num)) {
-            return num.toLocaleString('en-US', {
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 0
-            });
-        } else {
-            return num.toLocaleString('en-US', {
-                minimumFractionDigits: decimals,
-                maximumFractionDigits: decimals
-            });
-        }
+        var absNum = Math.abs(num);
+        var formatted = Number.isInteger(absNum)
+            ? absNum.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })
+            : absNum.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+        return (num < 0 ? '-' : '') + '$' + formatted;
     }
 
     $(document).ready(function(){
@@ -1043,7 +1036,7 @@ nav.navbar .badge.notification-number {
                 var images = item.product_images.split(',');
               else
                 var images = ['zummXD2dvAtI.png'];
-              $('#yearly-best-selling-price').find('tbody').append('<tr><td><div class="d-flex align-items-center"><img src="'+url+'/'+images[0]+'" width="30" height="25" class="ml-3 mr-3"> '+item.product_name+' ['+item.product_code+']</div></td><td>$'+formatPriceWithCommas(item.total_price, {{$general_setting->decimal}})+'</td></tr>');
+              $('#yearly-best-selling-price').find('tbody').append('<tr><td><div class="d-flex align-items-center"><img src="'+url+'/'+images[0]+'" width="30" height="25" class="ml-3 mr-3"> '+item.product_name+' ['+item.product_code+']</div></td><td>'+formatPriceWithCommas(item.total_price, {{$general_setting->decimal}})+'</td></tr>');
             })
         }
       });
@@ -1100,7 +1093,7 @@ nav.navbar .badge.notification-number {
               } else {
                 var status = '<div class="badge badge-warning">Hold</div>';
               }
-              $('#recent-sale').find('tbody').append('<tr><td>'+sale_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>$'+formatPriceWithCommas(item.grand_total, {{$general_setting->decimal}})+'</td></tr>');
+              $('#recent-sale').find('tbody').append('<tr><td>'+sale_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>'+formatPriceWithCommas(item.grand_total, {{$general_setting->decimal}})+'</td></tr>');
             })
         }
       });
@@ -1126,7 +1119,7 @@ nav.navbar .badge.notification-number {
               else {
                 var status = '<div class="badge badge-warning">Hold</div>';
               }
-              $('#recent-purchase').find('tbody').append('<tr><td>'+payment_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>$'+formatPriceWithCommas(item.grand_total, {{$general_setting->decimal}})+'</td></tr>');
+              $('#recent-purchase').find('tbody').append('<tr><td>'+payment_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>'+formatPriceWithCommas(item.grand_total, {{$general_setting->decimal}})+'</td></tr>');
             })
         }
       });
@@ -1146,7 +1139,7 @@ nav.navbar .badge.notification-number {
               else if(item.quotation_status == 2) {
                 var status = '<div class="badge badge-danger">{{__("db.Sent")}}</div>';
               }
-              $('#recent-quotation').find('tbody').append('<tr><td>'+quotation_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>$'+formatPriceWithCommas(item.grand_total, {{$general_setting->decimal}})+'</td></tr>');
+              $('#recent-quotation').find('tbody').append('<tr><td>'+quotation_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>'+formatPriceWithCommas(item.grand_total, {{$general_setting->decimal}})+'</td></tr>');
             })
         }
       });
@@ -1160,7 +1153,7 @@ nav.navbar .badge.notification-number {
         success: function(data) {
             data.forEach(function(item){
               var payment_date = dateFormat(item.created_at.split('T')[0], '{{$general_setting->date_format}}')
-              $('#recent-payment').find('tbody').append('<tr><td>'+payment_date+'</td><td>'+item.payment_reference+'</td><td>$'+formatPriceWithCommas(item.amount, {{$general_setting->decimal}})+'</td><td>'+item.paying_method+'</td></tr>');
+              $('#recent-payment').find('tbody').append('<tr><td>'+payment_date+'</td><td>'+item.payment_reference+'</td><td>'+formatPriceWithCommas(item.amount, {{$general_setting->decimal}})+'</td><td>'+item.paying_method+'</td></tr>');
             })
         }
       });
@@ -1235,27 +1228,27 @@ nav.navbar .badge.notification-number {
 
     function dashboardFilter(data){
         $('.revenue-data').hide();
-        $('.revenue-data').html('$'+formatPriceWithCommas(parseFloat(data[0]), {{$general_setting->decimal}}));
+        $('.revenue-data').html(formatPriceWithCommas(parseFloat(data[0]), {{$general_setting->decimal}}));
         $('.revenue-data').show(500);
 
         $('.salesreturn-data').hide();
-        $('.salesreturn-data').html('$'+formatPriceWithCommas(parseFloat(data[1]), {{$general_setting->decimal}}));
+        $('.salesreturn-data').html(formatPriceWithCommas(parseFloat(data[1]), {{$general_setting->decimal}}));
         $('.salesreturn-data').show(500);
 
         $('.profit-data').hide();
-        $('.profit-data').html('$'+formatPriceWithCommas(parseFloat(data[2]), {{$general_setting->decimal}}));
+        $('.profit-data').html(formatPriceWithCommas(parseFloat(data[2]), {{$general_setting->decimal}}));
         $('.profit-data').show(500);
 
         $('.purchasereturn-data').hide();
-        $('.purchasereturn-data').html('$'+formatPriceWithCommas(parseFloat(data[3]), {{$general_setting->decimal}}));
+        $('.purchasereturn-data').html(formatPriceWithCommas(parseFloat(data[3]), {{$general_setting->decimal}}));
         $('.purchasereturn-data').show(500);
 
         $('.purchases-data').hide();
-        $('.purchases-data').html('$'+formatPriceWithCommas(parseFloat(data[4]), {{$general_setting->decimal}}));
+        $('.purchases-data').html(formatPriceWithCommas(parseFloat(data[4]), {{$general_setting->decimal}}));
         $('.purchases-data').show(500);
 
         $('.payroll-data').hide();
-        $('.payroll-data').html('$'+formatPriceWithCommas(parseFloat(data[5]), {{$general_setting->decimal}}));
+        $('.payroll-data').html(formatPriceWithCommas(parseFloat(data[5]), {{$general_setting->decimal}}));
         $('.payroll-data').show(500);
 
         $('.stockcount-data').hide();
@@ -1263,7 +1256,7 @@ nav.navbar .badge.notification-number {
         $('.stockcount-data').show(500);
 
         $('.return-data').hide();
-        $('.return-data').html('$'+formatPriceWithCommas(parseFloat(data[1]), {{$general_setting->decimal}}));
+        $('.return-data').html(formatPriceWithCommas(parseFloat(data[1]), {{$general_setting->decimal}}));
         $('.return-data').show(500);
     }
 
@@ -1272,7 +1265,7 @@ nav.navbar .badge.notification-number {
         $('.revenue-data, .profit-data, .salesreturn-data, .purchasereturn-data, .purchases-data, .payroll-data, .expense-data').each(function(){
             var val = $(this).text().replace(/,/g, '').replace('$','');
             if(!isNaN(val) && val !== '') {
-                $(this).text('$'+formatPriceWithCommas(parseFloat(val), {{$general_setting->decimal}}));
+                $(this).text(formatPriceWithCommas(parseFloat(val), {{$general_setting->decimal}}));
             }
         });
         $('.stockcount-data').each(function(){
