@@ -254,7 +254,7 @@
                                         <input type="number" class="form-control" name="expiry_value" value="{{ $lims_general_setting_data->expiry_value ?? '0' }}">
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <!-- <div class="col-md-6">
                                     <div class="form-group mb-3">
                                         <label for="app_key">App Key</label>
                                         <div class="input-group">
@@ -264,7 +264,8 @@
                                             @endif
                                         </div>
                                     </div>
-                                </div>
+                                </div> -->
+                                <input type="hidden" id="app_key" name="app_key" class="form-control" value="{{ $lims_general_setting_data->app_key }}" readonly>
                                 <div class="col-md-6">
                                     <div id="qrcode"></div>
                                 </div>
