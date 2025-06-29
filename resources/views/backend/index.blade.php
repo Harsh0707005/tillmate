@@ -1014,14 +1014,14 @@ nav.navbar .badge.notification-number {
 @push('scripts')
 <script type="text/javascript">
     // Helper to format numbers with commas and decimals
-    function formatPriceWithCommas(value, decimals) {
-        if (isNaN(value) || value === null || value === undefined) return '$0';
+    function formatPriceWithCommas(value, decimals, showCurrency = true) {
+        if (isNaN(value) || value === null || value === undefined) return showCurrency ? '$0' : '0';
         var num = parseFloat(value);
         var absNum = Math.abs(num);
         var formatted = Number.isInteger(absNum)
             ? absNum.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })
             : absNum.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-        return (num < 0 ? '-' : '') + '$' + formatted;
+        return (num < 0 ? '-' : '') + (showCurrency ? '$' : '') + formatted;
     }
 
     $(document).ready(function(){
@@ -1252,7 +1252,7 @@ nav.navbar .badge.notification-number {
         $('.payroll-data').show(500);
 
         $('.stockcount-data').hide();
-        $('.stockcount-data').html(formatPriceWithCommas(parseFloat(data[6]), 0));
+        $('.stockcount-data').html(formatPriceWithCommas(parseFloat(data[6]), 0, false));
         $('.stockcount-data').show(500);
 
         $('.return-data').hide();
@@ -1271,7 +1271,7 @@ nav.navbar .badge.notification-number {
         $('.stockcount-data').each(function(){
             var val = $(this).text().replace(/,/g, '');
             if(!isNaN(val) && val !== '') {
-                $(this).text(formatPriceWithCommas(parseFloat(val), 0));
+                $(this).text(formatPriceWithCommas(parseFloat(val), 0, false));
             }
         });
     });
