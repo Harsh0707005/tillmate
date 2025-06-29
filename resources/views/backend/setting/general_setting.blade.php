@@ -44,7 +44,7 @@
 
                                     </div>
                                 </div> -->
-                                <input type="checkbox" name="is_rtl" value="1" hidden/>
+                                <!-- <input type="checkbox" name="is_rtl" value="1" hidden/>
                                 @if(config('database.connections.saleprosaas_landlord'))
                                     <div class="col-md-4 mt-4">
                                         <div class="form-group">
@@ -58,7 +58,7 @@
 
                                         </div>
                                     </div>
-                                @endif
+                                @endif -->
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label>{{__('db.Company Name')}}</label>
