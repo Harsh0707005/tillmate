@@ -472,7 +472,7 @@ a.button.style3:hover {
     background-position: top center;
     background-repeat: no-repeat;
     overflow: hidden;
-    min-height: 900px;
+    /* min-height: 900px; */
     padding-bottom: 150px;
 }
 
@@ -1131,7 +1131,7 @@ ul.pricing-tab {
     }
 
     .hero {
-        min-height: 80vw;
+        /* min-height: 80vw; */
         padding: 70px 0 30px;
     }
 
@@ -1288,9 +1288,9 @@ ul.pricing-tab {
         max-width: 100px;
     }
 
-    .hero-img {
+    /* .hero-img {
         display: none
-    }
+    } */
 
     .offset-menu-wrapper .button {
         padding: 10px
