@@ -965,5 +965,15 @@
         })
     </script>
     @endif
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('p').forEach(function(p) {
+                if (p.textContent.includes('Stock Count and Adjustment')) {
+                    p.textContent = p.textContent.replace(' and Adjustment', '');
+                }
+            });
+        });
+    </script>
 </body>
 </html>
