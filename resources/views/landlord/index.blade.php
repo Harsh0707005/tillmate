@@ -344,7 +344,7 @@
                             <p>{{ __('Invoices') }}</p>
                             <p>{{ __('Users') }}</p>
                             <p>{{ __('Employees') }}</p>
-                            <p>Ticket-based support (email/web)</p>
+                            <p>Ticketing Support</p>
                             <p>WhatsApp Support</p>
                             <p>Priority Support</p>
                         </div>
@@ -468,7 +468,7 @@
                         <p>{{ __('Invoices') }}</p>
                         <p>{{ __('Users') }}</p>
                         <p>{{ __('Employees') }}</p>
-                        <p>Ticket-based support (email/web)</p>
+                        <p>Ticketing Support</p>
                         <p>WhatsApp Support</p>
                         <p>Priority Support</p>
                     </div>
