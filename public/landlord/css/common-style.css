@@ -500,9 +500,9 @@ a.button.style3:hover {
     width: 500px;
 }
 
-.hero-img {
+/* .hero-img {
     padding-bottom: 150px;
-}
+} */
 
 .hero-img img {
     box-shadow: 0 5px 15px rgba(44, 44, 44, 0.3);
