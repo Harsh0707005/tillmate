@@ -322,7 +322,7 @@
                             </div>
                         </div>
                         <div class="pricing-details">
-                            <p>{{ trans('file.Free Trial') }}</p>
+                            <p>Tilly AI</p>
                             @foreach ($all_features as $feature)
                                 @if($feature['name'] !== 'Product Delivery' && $feature['name'] !== 'Manufacturing')
                                     <p>
