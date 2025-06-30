@@ -688,6 +688,12 @@
                             </div>
                             @endif
                             <div class="col-12 mt-3">
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="termsCheck" required>
+                                    <label class="form-check-label" for="termsCheck">
+                                        I agree to the <a href="{{ url('page/terms') }}" target="_blank">Terms of Service</a> and <a href="{{ url('page/privacy') }}" target="_blank">Privacy Policy</a>
+                                    </label>
+                                </div>
                                 <p id="waiting-msg" class="text-danger mb-3"></p>
                                 <input id="submit-btn" type="submit" class="button lg style2 d-block w-100" value="Submit">
                             </div>
