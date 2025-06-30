@@ -339,7 +339,7 @@
                                     </p>
                                 @endif
                             @endforeach
-                            <p>{{ __('Warehouses') }}</p>
+                            <p>Locations</p>
                             <p>{{ __('Products') }}</p>
                             <p>{{ __('Invoices') }}</p>
                             <p>{{ __('Users') }}</p>
