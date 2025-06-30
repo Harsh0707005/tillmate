@@ -170,6 +170,9 @@
         </div>
     </section>
     <section class="hero-img" style="padding-bottom:150px; margin-top:0;">
+    <div class="col-md-6 offset-md-3 text-center mb-5">
+                    <h2 class="heading">How it Works</h2>
+                </div>
         <div style="position:relative; width:90%; max-width:900px; margin:0 auto; padding-top:56.25%; margin-top:0;">
             <iframe src="https://www.youtube.com/embed/N8zYDqaP1oE?si=u0LZ2dlgflH06uSe&autoplay=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen
                 style="box-shadow: 0 5px 15px rgba(44, 44, 44, 0.3); position:absolute; top:0; left:0; width:100%; height:100%; max-width:900px; max-height:506px; border-radius:8px; z-index:9;"
