@@ -272,7 +272,7 @@
                         <h2 class="heading">{{$faq_description->heading}}</h2>
                         <p class="lead">{{$faq_description->sub_heading}}</p>
                     @else
-                        <h2 class="heading">Frequently Asked Questions</h2>
+                        <h2 class="heading">Frequently A3ed Questions</h2>
                         <p class="lead">Have questions? we have answered common ones below.</p>
                     @endif
                 </div>
@@ -657,14 +657,6 @@
                                 </div>
                                 <small id="email-error" class="text-danger d-none"></small>
                             </div>
-                            <!-- OTP Input Field -->
-                            <div class="col-md-12 d-none" id="otp-section">
-                                <div class="input-group mt-3">
-                                    <input class="form-control mt-0" type="text" name="otp" id="otp" placeholder="Enter OTP">
-                                    <button type="button" id="verify-otp-btn" class="btn btn-success">Verify OTP</button>
-                                </div>
-                                <small id="otp-error" class="text-danger d-none">Invalid OTP</small>
-                            </div>
                             <div class="col-md-4">
                                 <input class="form-control" type="text" name="name"  placeholder="Username" required>
                             </div>
@@ -784,81 +776,6 @@
                 })
             })
 
-            var verified = false;
-            // Send OTP
-            $('#send-otp-btn').click(function () {
-                var email = $('#email').val().trim();
-                var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-                if (!emailPattern.test(email)) {
-                    $('#email-error').removeClass('d-none').text('Please enter a valid email');
-                    return;
-                }
-
-                $('#email-error').addClass('d-none');
-                $(this).prop('disabled', true).text('Sending...');
-
-                $.ajax({
-                    url: "{{ route('send.otp') }}", // Route to send OTP
-                    type: 'POST',
-                    data: {
-                        email: email,
-                        _token: '{{ csrf_token() }}'
-                    },
-                    success: function (response) {
-                        if (response.success) {
-                            $('#send-otp-btn').text('OTP Sent');
-                            $('#otp-section').removeClass('d-none'); // Show OTP input
-                        }
-                        else {
-                            $('#email-error').removeClass('d-none').text('Contact with Admin');
-                            $('#send-otp-btn').prop('disabled', false).text('Verify');
-                        }
-                    },
-                    error: function (xhr) {
-                        $('#email-error').removeClass('d-none').text('Contact with Admin');
-                        $('#send-otp-btn').prop('disabled', false).text('Verify');
-                    }
-                });
-            });
-
-            // Verify OTP
-            $('#verify-otp-btn').click(function () {
-                var otp = $('#otp').val();
-                var email = $('#email').val();
-
-                if (otp == '') {
-                    $('#otp-error').removeClass('d-none').text('Please enter OTP');
-                    return;
-                }
-
-                $('#otp-error').addClass('d-none');
-                $(this).prop('disabled', true).text('Verifying...');
-
-                $.ajax({
-                    url: "{{ route('verify.otp') }}", // Route to verify OTP
-                    type: 'POST',
-                    data: {
-                        email: email,
-                        otp: otp,
-                        _token: '{{ csrf_token() }}'
-                    },
-                    success: function (response) {
-                        if (response.success) {
-                            $('#verify-otp-btn').text('Verified').prop('disabled', true);
-                            verified = true; // Set verification flag
-                        } else {
-                            $('#otp-error').removeClass('d-none').text('Invalid OTP');
-                            $('#verify-otp-btn').prop('disabled', false).text('Verify OTP');
-                        }
-                    }
-                });
-            });
-
-            $('#email').on('input', function() {
-                $('#email-error').addClass('d-none');
-            });
-
             $('input[name=tenant]').on('input', function () {
                 var tenant = $(this).val();
                 var letters = /^[a-zA-Z0-9]+$/;
@@ -873,22 +790,82 @@
                 $('#confirm-password-error').addClass('d-none');
             });
 
-            $(document).on('submit', '.customer-signup-form', function(e) {
+            $(document).on('submit', '.customer-signup-form', async function(e) {
+                e.preventDefault();
                 var password = $('#password').val();
                 var confirmPassword = $('#confirm_password').val();
-
-                if (!verified) {
-                    $('#email-error').removeClass('d-none').text('Please verify your email before submitting.');
-                    e.preventDefault();
-                }
-                else if (password !== confirmPassword) {
+                if (password !== confirmPassword) {
                     $('#confirm-password-error').removeClass('d-none');
-                    e.preventDefault();
+                    return;
                 }
-                else {
-                    $('#submit-btn').prop('disabled', true);
-                    $('p#waiting-msg').text('Please wait. It will take some few seconds. System will redirect you to the tenant url automatically.');
+                $('#submit-btn').prop('disabled', true);
+                $('p#waiting-msg').text('Processing payment, please wait...');
+
+                // Stripe integration
+                const stripe = Stripe('pk_test_51JOjsSHnzt8j4GULQOknhYz5QSs5ymHslgz3W6Qger0oMkFAMZ96AIpuTuoKzSwx1sThl3vIWfXYqGaEDBTy6H1600xAfBrwiw');
+                let formData = $(this).serializeArray();
+                let data = {};
+                formData.forEach(function(item) { data[item.name] = item.value; });
+                let price = data.price || 0;
+                // Convert price to cents (Stripe expects amount in cents)
+                let amount = Math.round(parseFloat(price) * 100);
+                let paymentIntentClientSecret;
+                try {
+                    let resp = await fetch('https://us-central1-upercart-fd922.cloudfunctions.net/createPaymentIntent', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ amount: amount, currency: 'usd' })
+                    });
+                    let result = await resp.json();
+                    paymentIntentClientSecret = result.clientSecret;
+                } catch (err) {
+                    $('p#waiting-msg').text('Failed to initiate payment.');
+                    $('#submit-btn').prop('disabled', false);
+                    return;
                 }
+                // Show Stripe Card Element
+                let stripeModal = $(
+                    '<div id="stripe-modal" style="position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.5);z-index:9999;display:flex;align-items:center;justify-content:center;">' +
+                    '<div style="background:#fff;padding:32px;border-radius:8px;max-width:400px;width:100%">' +
+                    '<h4>Enter Card Details</h4>' +
+                    '<form id="stripe-card-form"><div id="card-element"></div><button type="submit" class="btn btn-primary mt-3 w-100">Pay</button></form>' +
+                    '<div id="stripe-card-errors" class="text-danger mt-2"></div>' +
+                    '</div></div>'
+                );
+                $('body').append(stripeModal);
+                const elements = stripe.elements();
+                const card = elements.create('card');
+                card.mount('#card-element');
+                $('#stripe-card-form').on('submit', async function(ev) {
+                    ev.preventDefault();
+                    $('#stripe-card-errors').text('');
+                    const {paymentIntent, error} = await stripe.confirmCardPayment(paymentIntentClientSecret, {
+                        payment_method: {
+                            card: card,
+                        }
+                    });
+                    if (error) {
+                        $('#stripe-card-errors').text(error.message);
+                        return;
+                    }
+                    if (paymentIntent && paymentIntent.status === 'succeeded') {
+                        $('#stripe-modal').remove();
+                        $('p#waiting-msg').text('Payment successful! Creating your account...');
+                        // Submit the original form data to the backend for account creation
+                        $.ajax({
+                            url: $('.customer-signup-form').attr('action'),
+                            method: 'POST',
+                            data: $('.customer-signup-form').serialize(),
+                            success: function(resp) {
+                                window.location.href = resp.redirect_url || '/';
+                            },
+                            error: function(xhr) {
+                                $('p#waiting-msg').text('Account creation failed. Please contact support.');
+                                $('#submit-btn').prop('disabled', false);
+                            }
+                        });
+                    }
+                });
             });
 
             $('a#custom-domain-details').click(function(e) {
