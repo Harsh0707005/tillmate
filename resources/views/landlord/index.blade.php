@@ -373,7 +373,7 @@
                             @if($package->is_free_trial)
                                 <p>{{ $general_setting->free_trial_limit }} days</p>
                             @else
-                                <p>N/A</p>
+                                <p><i class="ti-check"></i></p>
                             @endif
                             @foreach ($all_features as $key => $feature)
                                 @if($feature['name'] !== 'Product Delivery' && $feature['name'] !== 'Manufacturing')
@@ -476,7 +476,7 @@
                         @if($package->is_free_trial)
                             <p>{{ $general_setting->free_trial_limit }} days</p>
                         @else
-                            <p>N/A</p>
+                            <p><i class="ti-check"></i></p>
                         @endif
                         @foreach ($all_features as $key => $feature)
                             @if($feature['name'] !== 'Product Delivery' && $feature['name'] !== 'Manufacturing')
