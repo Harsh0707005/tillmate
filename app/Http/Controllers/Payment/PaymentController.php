@@ -20,24 +20,17 @@ class PaymentController extends Controller
 
     public function tenantCheckout(Request $request)
     {
-        if (!env('USER_VERIFIED')) {
-            return redirect()->back()->with('not_permitted', 'This feature is disable for demo!');
+        // Always create tenant after frontend payment (custom Stripe handled on frontend)
+        $this->createTenant($request);
+        $redirectUrl = 'https://' . $request->tenant . '.' . env('CENTRAL_DOMAIN');
+        if ($request->ajax() || $request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'redirect_url' => $redirectUrl
+            ]);
+        } else {
+            return \Redirect::to($redirectUrl);
         }
-        // Check if email is verified
-        if (!session()->has('verified_email') || session('verified_email') !== $request->email) {
-            return redirect()->back()->with('not_permitted', 'Please verify your email before proceeding!');
-        }
-        Session::forget('verified_email');
-
-        $package = Package::select('is_free_trial', 'monthly_fee', 'yearly_fee')->find($request->package_id);
-        $payment_gateways = DB::table('external_services')->where('type', 'payment')->where('active', true)->get();
-        $search = 'Terms';
-        $terms_and_condition_page = Page::select('slug')->where('title', 'LIKE', "%{$search}%")->first();
-        if ($package->is_free_trial || $package->monthly_fee == 0 || $package->yearly_fee == 0) {
-            $this->createTenant($request);
-            return \Redirect::to('https://' . $request->tenant . '.' . env('CENTRAL_DOMAIN'));
-        } else
-            return view('payment.tenant_checkout', compact('request', 'payment_gateways', 'terms_and_condition_page'));
     }
 
     public function paymentProcees(Request $request)
