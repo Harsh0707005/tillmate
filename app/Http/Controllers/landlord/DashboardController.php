@@ -85,12 +85,22 @@ class DashboardController extends Controller
         // Average Sale Value
         $averageSaleValue = DB::table('payments')->avg('amount');
 
+        // Tenant Metrics
+        $totalTenants = DB::table('tenants')->count();
+        $activeTenants = DB::table('tenants')->where(DB::raw("JSON_UNQUOTE(JSON_EXTRACT(data, '$.expiry_date'))"), '>=', $now->toDateString())->count();
+        $expiredTenants = $totalTenants - $activeTenants;
+        $newSignupsThisWeek = DB::table('tenants')->where('created_at', '>=', $now->startOfWeek())->count();
+
         return view('landlord.data_metrics', compact(
             'totalRevenueMTD',
             'totalRevenueYTD',
             'revenueByPlan',
             'couponsUsed',
-            'averageSaleValue'
+            'averageSaleValue',
+            'totalTenants',
+            'activeTenants',
+            'expiredTenants',
+            'newSignupsThisWeek'
         ));
     }
 

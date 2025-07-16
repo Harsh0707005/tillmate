@@ -6,7 +6,7 @@
         <h1>Data Metrics</h1>
 
         <div class="row">
-            <div class="col-md-6">
+            <div class="col-md-4">
                 <div class="card">
                     <div class="card-header">
                         <h5 class="card-title">Financial</h5>
@@ -19,7 +19,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-6">
+            <div class="col-md-4">
                 <div class="card">
                     <div class="card-header">
                         <h5 class="card-title">Revenue by Plan Tier</h5>
@@ -33,6 +33,19 @@
                                 </li>
                             @endforeach
                         </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Tenants</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Total Tenants:</strong> {{ $totalTenants }}</p>
+                        <p><strong>Active Tenants:</strong> {{ $activeTenants }}</p>
+                        <p><strong>Expired/Suspended Accounts:</strong> {{ $expiredTenants }}</p>
+                        <p><strong>New Signups This Week:</strong> {{ $newSignupsThisWeek }}</p>
                     </div>
                 </div>
             </div>
