@@ -59,7 +59,39 @@ class DashboardController extends Controller
 
     public function dataMetrics()
     {
-        return view('landlord.data_metrics');
+        $now = now();
+
+        // Total Revenue (MTD/YTD)
+        $totalRevenueMTD = DB::table('payments')
+            ->whereYear('created_at', $now->year)
+            ->whereMonth('created_at', $now->month)
+            ->sum('amount');
+
+        $totalRevenueYTD = DB::table('payments')
+            ->whereYear('created_at', $now->year)
+            ->sum('amount');
+
+        // Revenue by Plan Tier
+        $revenueByPlan = DB::table('packages')
+            ->leftJoin('tenants', 'packages.id', '=', DB::raw("JSON_UNQUOTE(JSON_EXTRACT(tenants.data, '$.package_id'))"))
+            ->leftJoin('payments', 'tenants.id', '=', 'payments.tenant_id')
+            ->select('packages.name', DB::raw('SUM(payments.amount) as total_revenue'))
+            ->groupBy('packages.name')
+            ->get();
+
+        // Coupons Used
+        $couponsUsed = DB::table('coupons')->sum('used');
+
+        // Average Sale Value
+        $averageSaleValue = DB::table('payments')->avg('amount');
+
+        return view('landlord.data_metrics', compact(
+            'totalRevenueMTD',
+            'totalRevenueYTD',
+            'revenueByPlan',
+            'couponsUsed',
+            'averageSaleValue'
+        ));
     }
 
     public function newVersionReleasePage()
