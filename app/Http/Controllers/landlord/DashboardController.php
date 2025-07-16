@@ -91,6 +91,13 @@ class DashboardController extends Controller
         $expiredTenants = $totalTenants - $activeTenants;
         $newSignupsThisWeek = DB::table('tenants')->where('created_at', '>=', $now->startOfWeek())->count();
 
+        $salesTrend = DB::table('payments')
+            ->select(DB::raw('DATE(created_at) as date'), DB::raw('SUM(amount) as total_sales'))
+            ->where('created_at', '>=', $now->copy()->subDays(6))
+            ->groupBy('date')
+            ->orderBy('date', 'asc')
+            ->pluck('total_sales', 'date');
+
         return view('landlord.data_metrics', compact(
             'totalRevenueMTD',
             'totalRevenueYTD',
@@ -100,7 +107,8 @@ class DashboardController extends Controller
             'totalTenants',
             'activeTenants',
             'expiredTenants',
-            'newSignupsThisWeek'
+            'newSignupsThisWeek',
+            'salesTrend'
         ));
     }
 
