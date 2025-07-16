@@ -57,6 +57,11 @@ class DashboardController extends Controller
         'subscription_value', 'received_amount', 'versionUpgradeData'));
     }
 
+    public function dataMetrics()
+    {
+        return view('landlord.data_metrics');
+    }
+
     public function newVersionReleasePage()
     {
 		// Below line is deprecated, this code is needed for the client version 1.5.1 and below

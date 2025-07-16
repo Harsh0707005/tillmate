@@ -104,6 +104,7 @@ Route::controller(landlord\LanguageController::class)->group(function () {
 Route::group(['prefix' => 'superadmin', 'middleware' => ['superadminauth']], function() {
     Route::controller(landlord\DashboardController::class)->group(function () {
         Route::get('dashboard', 'index')->name('superadmin.dashboard');
+        Route::get('data-metrics', 'dataMetrics')->name('superadmin.datametrics');
         Route::get('new-release', 'newVersionReleasePage')->name('saas-new-release');
         Route::post('version-upgrade', 'versionUpgrade')->name('saas-version-upgrade');
     });

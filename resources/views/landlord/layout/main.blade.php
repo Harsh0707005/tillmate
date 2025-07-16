@@ -141,7 +141,7 @@
         <ul id="side-main-menu" class="side-menu list-unstyled">
             <li><a href="{{route('superadmin.dashboard')}}"> <i class="dripicons-meter"></i><span>{{ __('file.dashboard') }}</span></a></li>
             <li><a target="_blank" href="{{url('/')}}"> <i class="dripicons-monitor"></i><span>Frontend</span></a></li>
-            <li><a href="#client" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-list"></i><span>{{trans('file.Client')}}</span><span></a>
+            <li><a href="#client" aria-expanded="faalse" data-toggle="collapse"> <i class="dripicons-list"></i><span>{{trans('file.Client')}}</span><span></a>
                 <ul id="client" class="collapse list-unstyled ">
                     <li id="client-list-menu"><a href="{{route('clients.index')}}">{{trans('file.Client List')}}</a></li>
                 </ul>
@@ -174,6 +174,7 @@
             <!-- <li><a href="{{url('superadmin/addon-list')}}"><i class="dripicons-flag"></i> {{trans('file.Addons')}}</a></li> -->
             @if(Auth::user()->role_id != 5)
             <li><a target="_blank" href="https://www.notion.so/20ce6c72156e808c9cedd32f40e11807?v=20ce6c72156e8007b29d000cf7e770cc"> <i class="dripicons-information"></i><span>Help Center</span></a></li>
+            <li><a href="{{route('superadmin.datametrics')}}"><i class="dripicons-graph-bar"></i>Data Metrics</a></li>
             @endif
         </ul>
       </nav>
