@@ -27,49 +27,31 @@ class DashboardController extends Controller
 
     public function index()
     {
-
-        $versionUpgradeData = [];
         $versionUpgradeData = $this->versionUpgradeInfo;
 
         $tenants = Tenant::all();
-        $active_tenants = $tenants->where('expiry_date', '>=', date('Y-m-d'));
+        $active_tenants = $tenants->where('expiry_date', '>=', now()->toDateString());
         $packages = DB::table('packages')->where('is_active', 1)->get();
-        $package_count = count($packages);
+        $package_count = $packages->count();
         $received_amount = DB::table('payments')->sum('amount');
 
         $subscription_value = 0;
         foreach ($tenants as $tenant) {
-            if(isset($tenant->package_id) && isset($tenant->subscription_type)) {
-                $package_id = $tenant->package_id;
-                $subscription_type = $tenant->subscription_type;
-                $package = $packages->where('id',$package_id)->first();
-                if($package) {
-                    if($subscription_type == 'monthly') {
-                        $subscription_value += $package->monthly_fee;
-                    }
-                    elseif($subscription_type == 'yearly') {
-                        $subscription_value += $package->yearly_fee;
-                    }
+            if (isset($tenant->package_id, $tenant->subscription_type)) {
+                $package = $packages->firstWhere('id', $tenant->package_id);
+                if ($package) {
+                    $subscription_value += ($tenant->subscription_type == 'yearly') ? $package->yearly_fee : $package->monthly_fee;
                 }
             }
         }
-        return view('landlord.dashboard',compact('tenants', 'active_tenants', 'package_count',
-        'subscription_value', 'received_amount', 'versionUpgradeData'));
-    }
 
-    public function dataMetrics()
-    {
         $now = now();
 
-        // Total Revenue (MTD/YTD)
-        $totalRevenueMTD = DB::table('payments')
-            ->whereYear('created_at', $now->year)
-            ->whereMonth('created_at', $now->month)
-            ->sum('amount');
-
-        $totalRevenueYTD = DB::table('payments')
-            ->whereYear('created_at', $now->year)
-            ->sum('amount');
+        // Financial Metrics
+        $totalRevenueMTD = DB::table('payments')->whereYear('created_at', $now->year)->whereMonth('created_at', $now->month)->sum('amount');
+        $totalRevenueYTD = DB::table('payments')->whereYear('created_at', $now->year)->sum('amount');
+        $couponsUsed = DB::table('coupons')->sum('used');
+        $averageSaleValue = DB::table('payments')->avg('amount');
 
         // Revenue by Plan Tier
         $revenueByPlan = DB::table('packages')
@@ -79,18 +61,13 @@ class DashboardController extends Controller
             ->groupBy('packages.name')
             ->get();
 
-        // Coupons Used
-        $couponsUsed = DB::table('coupons')->sum('used');
-
-        // Average Sale Value
-        $averageSaleValue = DB::table('payments')->avg('amount');
-
         // Tenant Metrics
-        $totalTenants = DB::table('tenants')->count();
-        $activeTenants = DB::table('tenants')->where(DB::raw("JSON_UNQUOTE(JSON_EXTRACT(data, '$.expiry_date'))"), '>=', $now->toDateString())->count();
+        $totalTenants = $tenants->count();
+        $activeTenants = $active_tenants->count();
         $expiredTenants = $totalTenants - $activeTenants;
         $newSignupsThisWeek = DB::table('tenants')->where('created_at', '>=', $now->startOfWeek())->count();
 
+        // Sales Trend (Last 7 Days)
         $salesTrend = DB::table('payments')
             ->select(DB::raw('DATE(created_at) as date'), DB::raw('SUM(amount) as total_sales'))
             ->where('created_at', '>=', $now->copy()->subDays(6))
@@ -98,19 +75,41 @@ class DashboardController extends Controller
             ->orderBy('date', 'asc')
             ->pluck('total_sales', 'date');
 
-        return view('landlord.data_metrics', compact(
-            'totalRevenueMTD',
-            'totalRevenueYTD',
-            'revenueByPlan',
-            'couponsUsed',
-            'averageSaleValue',
-            'totalTenants',
-            'activeTenants',
-            'expiredTenants',
-            'newSignupsThisWeek',
-            'salesTrend'
+        // Sales Activity Metrics
+        $totalSalesToday = 0;
+        $totalTransactionsToday = 0;
+        $tenantSalesThisWeek = [];
+
+        // Exclude the 'mainul' system tenant from sales calculations
+        $tenantsForSales = $tenants->where('id', '!=', 'mainul');
+
+        tenancy()->runForMultiple($tenantsForSales->pluck('id')->toArray(), function ($tenant) use (&$totalSalesToday, &$totalTransactionsToday, &$tenantSalesThisWeek) {
+            $today = now()->toDateString();
+            $startOfWeek = now()->startOfWeek();
+
+            $totalSalesToday += DB::table('sales')->whereDate('created_at', $today)->sum('grand_total');
+            $totalTransactionsToday += DB::table('sales')->whereDate('created_at', $today)->count();
+
+            $salesThisWeek = DB::table('sales')->where('created_at', '>=', $startOfWeek)->sum('grand_total');
+            $tenantSalesThisWeek[] = ['name' => $tenant->id, 'total_sales' => $salesThisWeek];
+        });
+
+        $averageSalePerTenantThisWeek = count($tenantSalesThisWeek) > 0 ? array_sum(array_column($tenantSalesThisWeek, 'total_sales')) / count($tenantSalesThisWeek) : 0;
+
+        usort($tenantSalesThisWeek, function ($a, $b) {
+            return $b['total_sales'] <=> $a['total_sales'];
+        });
+
+        $top3Tenants = array_slice($tenantSalesThisWeek, 0, 3);
+
+        return view('landlord.dashboard', compact(
+            'tenants', 'active_tenants', 'package_count', 'subscription_value', 'received_amount', 'versionUpgradeData',
+            'totalRevenueMTD', 'totalRevenueYTD', 'revenueByPlan', 'couponsUsed', 'averageSaleValue',
+            'totalTenants', 'activeTenants', 'expiredTenants', 'newSignupsThisWeek', 'salesTrend',
+            'totalSalesToday', 'totalTransactionsToday', 'averageSalePerTenantThisWeek', 'top3Tenants'
         ));
     }
+
 
     public function newVersionReleasePage()
     {

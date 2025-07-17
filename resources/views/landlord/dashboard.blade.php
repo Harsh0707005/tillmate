@@ -1,22 +1,34 @@
 @extends('landlord.layout.main')
+
 @push('custom-css')
 <style>
+    .card {
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .card-header {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-bottom: none;
+        border-radius: 15px 15px 0 0 !important;
+        font-weight: 600;
+    }
+    .card-title {
+        color: #495057;
+    }
     .count-title .icon {
-        font-size: 36px;
-        margin-right: 20px
+        font-size: 2.5rem;
     }
     .count-title .count-number {
-        font-size: 22px;
-        font-weight: 400
-    }
-    .count-title .count-number span {
-        color: #999;
-        font-size: 16px;
+        font-size: 1.5rem;
+        font-weight: 600;
     }
 </style>
 @endpush
-
-
 
 @section('content')
 <!-- Alert Section for version upgrade-->
@@ -30,62 +42,156 @@
         </div>
     @endif
 @endif
-<div class="container-fluid">
-    <div class="row mt-5">
-        <div class="col-sm-3">
-            <div class="wrapper count-title">
-                <div class="icon"><i class="dripicons-graph-bar" style="color: #733686"></i></div>
-                <div>
-                    <div class="count-number"><span>{{$general_setting->currency}}</span> {{number_format($subscription_value, 2)}}</div>
-                    <div class="name"><strong style="color: #733686">{{ __('file.Subscription value') }}</strong></div>
+
+<section class="dashboard-counts">
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Financial -->
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Financial</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Total Revenue (MTD):</strong> {{$general_setting->currency}} {{ number_format($totalRevenueMTD, 2) }}</p>
+                        <p><strong>Total Revenue (YTD):</strong> {{$general_setting->currency}} {{ number_format($totalRevenueYTD, 2) }}</p>
+                        <p><strong>Coupons Used:</strong> {{ $couponsUsed }}</p>
+                        <p><strong>Average Sale Value:</strong> {{$general_setting->currency}} {{ number_format($averageSaleValue, 2) }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tenants -->
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Tenants</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Total Tenants:</strong> {{ $totalTenants }}</p>
+                        <p><strong>Active Tenants:</strong> {{ $activeTenants }}</p>
+                        <p><strong>Expired/Suspended Accounts:</strong> {{ $expiredTenants }}</p>
+                        <p><strong>New Signups This Week:</strong> {{ $newSignupsThisWeek }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revenue by Plan Tier -->
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Revenue by Plan Tier</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="revenueByPlanChart"></canvas>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="col-sm-3">
-            <div class="wrapper count-title">
-                <div class="icon"><i class="dripicons-card" style="color: #5fc64a"></i></div>
-                <div>
-                    <div class="count-number"><span>{{$general_setting->currency}}</span> {{number_format($received_amount, 2)}}</div>
-                    <div class="name"><strong style="color: #5fc64a">{{ __('file.Received Amount') }}</strong></div>
+
+        <div class="row mt-4">
+            <!-- Sales Activity -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Sales Activity</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Total Sales Today:</strong> {{$general_setting->currency}} {{ number_format($totalSalesToday, 2) }}</p>
+                        <p><strong>Total Transactions Today:</strong> {{ $totalTransactionsToday }}</p>
+                        <p><strong>Average Sales per Tenant (This Week):</strong> {{$general_setting->currency}} {{ number_format($averageSalePerTenantThisWeek, 2) }}</p>
+                        <hr>
+                        <h6>Top 3 Performing Tenants (by Sales)</h6>
+                        <ul class="list-group list-group-flush">
+                            @forelse($top3Tenants as $tenant)
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    {{ $tenant['name'] }}
+                                    <span class="badge badge-primary badge-pill">{{$general_setting->currency}} {{ number_format($tenant['total_sales'], 2) }}</span>
+                                </li>
+                            @empty
+                                <li class="list-group-item">No sales data available for this week.</li>
+                            @endforelse
+                        </ul>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="col-sm-3">
-            <div class="wrapper count-title">
-                <div class="icon"><i class="dripicons-user" style="color: #00c689"></i></div>
-                <div>
-                    <div class="count-number">{{count($tenants)}}({{count($active_tenants)}} <span>{{ __('file.Active') }}</span>)</div>
-                    <div class="name"><strong style="color: #00c689">{{ __('file.Total Clients') }}</strong></div>
-                </div>
-            </div>
-        </div>
-        <div class="col-sm-3">
-            <div class="wrapper count-title">
-                <div class="icon"><i class="dripicons-archive" style="color: #ff8952"></i></div>
-                <div>
-                    <div class="count-number">{{$package_count}}</div>
-                    <div class="name"><strong style="color: #ff8952">{{ __('file.Packages') }}</strong></div>
+
+            <!-- Sales Trend Chart -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Sales Trend (Last 7 Days)</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="salesTrendChart"></canvas>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-    <div class="row mt-5">
-        <div class="col-sm-12">
-            <div class="card">
-                <div class="card-header d-flex align-items-center">
-                    <h4>{{trans('file.Send message to tenants')}}</h4>
-                </div>
-                <div class="card-body">
-                    <label>Select client</label>
-                    <!-- <select name="tenants" multiple>
-                        @foreach($tenants as $tenant)
-                        <option value="{{$tenant->id}}">{{$tenant->id}}</option>
-                        @endforeach
-                    </select> -->
-                    <p>This feature is coming soon...</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+</section>
 @endsection
+
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Revenue by Plan Tier Chart
+        const revenueByPlanCtx = document.getElementById('revenueByPlanChart').getContext('2d');
+        const revenueByPlanData = @json($revenueByPlan);
+        new Chart(revenueByPlanCtx, {
+            type: 'pie',
+            data: {
+                labels: revenueByPlanData.map(item => item.name),
+                datasets: [{
+                    label: 'Revenue',
+                    data: revenueByPlanData.map(item => item.total_revenue),
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(255, 206, 86, 0.7)',
+                        'rgba(75, 192, 192, 0.7)',
+                        'rgba(153, 102, 255, 0.7)',
+                        'rgba(255, 159, 64, 0.7)'
+                    ],
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+        // Sales Trend Chart
+        const salesTrendCtx = document.getElementById('salesTrendChart').getContext('2d');
+        const salesTrendData = @json($salesTrend);
+        const salesLabels = Object.keys(salesTrendData).map(date => new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+        const salesValues = Object.values(salesTrendData);
+
+        new Chart(salesTrendCtx, {
+            type: 'line',
+            data: {
+                labels: salesLabels,
+                datasets: [{
+                    label: 'Total Sales',
+                    data: salesValues,
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    fill: true,
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    });
+</script>
+@endpush
+

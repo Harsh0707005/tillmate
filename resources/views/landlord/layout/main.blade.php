@@ -174,7 +174,6 @@
             <!-- <li><a href="{{url('superadmin/addon-list')}}"><i class="dripicons-flag"></i> {{trans('file.Addons')}}</a></li> -->
             @if(Auth::user()->role_id != 5)
             <li><a target="_blank" href="https://www.notion.so/20ce6c72156e808c9cedd32f40e11807?v=20ce6c72156e8007b29d000cf7e770cc"> <i class="dripicons-information"></i><span>Help Center</span></a></li>
-            <li><a href="{{route('superadmin.datametrics')}}"><i class="dripicons-graph-bar"></i>Data Metrics</a></li>
             @endif
         </ul>
       </nav>
