@@ -67,23 +67,20 @@ class DashboardController extends Controller
         $expiredTenants = $totalTenants - $activeTenants;
         $newSignupsThisWeek = DB::table('tenants')->where('created_at', '>=', $now->startOfWeek())->count();
 
-        // Sales Trend (Last 7 Days)
-        $salesTrend = DB::table('payments')
-            ->select(DB::raw('DATE(created_at) as date'), DB::raw('SUM(amount) as total_sales'))
-            ->where('created_at', '>=', $now->copy()->subDays(6))
-            ->groupBy('date')
-            ->orderBy('date', 'asc')
-            ->pluck('total_sales', 'date');
+        // Sales Trend (Last 7 Days) - This will be calculated within the tenant loop.
+        $salesTrend = [];
 
         // Sales Activity Metrics
         $totalSalesToday = 0;
         $totalTransactionsToday = 0;
         $tenantSalesThisWeek = [];
+        $topCategories = [];
+        $topBrands = [];
 
         // Exclude the 'mainul' system tenant from sales calculations
         $tenantsForSales = $tenants->where('id', '!=', 'mainul');
 
-        tenancy()->runForMultiple($tenantsForSales->pluck('id')->toArray(), function ($tenant) use (&$totalSalesToday, &$totalTransactionsToday, &$tenantSalesThisWeek) {
+        tenancy()->runForMultiple($tenantsForSales->pluck('id')->toArray(), function ($tenant) use (&$totalSalesToday, &$totalTransactionsToday, &$tenantSalesThisWeek, &$topCategories, &$topBrands, &$salesTrend) {
             $today = now()->toDateString();
             $startOfWeek = now()->startOfWeek();
 
@@ -92,6 +89,53 @@ class DashboardController extends Controller
 
             $salesThisWeek = DB::table('sales')->where('created_at', '>=', $startOfWeek)->sum('grand_total');
             $tenantSalesThisWeek[] = ['name' => $tenant->id, 'total_sales' => $salesThisWeek];
+
+            // Top Product Categories
+            $categoriesData = DB::table('product_sales')
+                ->join('products', 'product_sales.product_id', '=', 'products.id')
+                ->join('categories', 'products.category_id', '=', 'categories.id')
+                ->select('categories.name', DB::raw('SUM(product_sales.total) as total_revenue'))
+                ->groupBy('categories.name')
+                ->get();
+
+            foreach ($categoriesData as $data) {
+                if (isset($topCategories[$data->name])) {
+                    $topCategories[$data->name] += $data->total_revenue;
+                } else {
+                    $topCategories[$data->name] = $data->total_revenue;
+                }
+            }
+
+            // Top Brands
+            $brandsData = DB::table('product_sales')
+                ->join('products', 'product_sales.product_id', '=', 'products.id')
+                ->join('brands', 'products.brand_id', '=', 'brands.id')
+                ->select('brands.title', DB::raw('SUM(product_sales.total) as total_revenue'))
+                ->groupBy('brands.title')
+                ->get();
+
+            foreach ($brandsData as $data) {
+                if (isset($topBrands[$data->title])) {
+                    $topBrands[$data->title] += $data->total_revenue;
+                } else {
+                    $topBrands[$data->title] = $data->total_revenue;
+                }
+            }
+
+            // Sales Trend Data
+            $dailySales = DB::table('sales')
+                ->select(DB::raw('DATE(created_at) as date'), DB::raw('SUM(grand_total) as total_sales'))
+                ->where('created_at', '>=', now()->copy()->subDays(6))
+                ->groupBy('date')
+                ->get();
+
+            foreach ($dailySales as $sale) {
+                if (isset($salesTrend[$sale->date])) {
+                    $salesTrend[$sale->date] += $sale->total_sales;
+                } else {
+                    $salesTrend[$sale->date] = $sale->total_sales;
+                }
+            }
         });
 
         $averageSalePerTenantThisWeek = count($tenantSalesThisWeek) > 0 ? array_sum(array_column($tenantSalesThisWeek, 'total_sales')) / count($tenantSalesThisWeek) : 0;
@@ -102,11 +146,28 @@ class DashboardController extends Controller
 
         $top3Tenants = array_slice($tenantSalesThisWeek, 0, 3);
 
+    // Finalize Sales Trend Data
+    $period = \Carbon\CarbonPeriod::create(now()->subDays(6), now());
+    $dailyTotals = [];
+    foreach ($period as $date) {
+        $formattedDate = $date->toDateString();
+        $dailyTotals[$formattedDate] = $salesTrend[$formattedDate] ?? 0;
+    }
+    ksort($dailyTotals);
+    $salesTrend = $dailyTotals;
+
+        arsort($topCategories);
+        arsort($topBrands);
+
+        $topCategories = array_slice($topCategories, 0, 5, true);
+        $topBrands = array_slice($topBrands, 0, 5, true);
+
         return view('landlord.dashboard', compact(
             'tenants', 'active_tenants', 'package_count', 'subscription_value', 'received_amount', 'versionUpgradeData',
             'totalRevenueMTD', 'totalRevenueYTD', 'revenueByPlan', 'couponsUsed', 'averageSaleValue',
             'totalTenants', 'activeTenants', 'expiredTenants', 'newSignupsThisWeek', 'salesTrend',
-            'totalSalesToday', 'totalTransactionsToday', 'averageSalePerTenantThisWeek', 'top3Tenants'
+            'totalSalesToday', 'totalTransactionsToday', 'averageSalePerTenantThisWeek', 'top3Tenants',
+            'topCategories', 'topBrands'
         ));
     }
 

@@ -116,8 +116,44 @@
                 </div>
             </div>
 
-            <!-- Sales Trend Chart -->
+            <!-- Insights -->
             <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Insights</h5>
+                    </div>
+                    <div class="card-body">
+                        <h6>Top 5 Product Categories (by Revenue)</h6>
+                        <ul class="list-group list-group-flush">
+                            @forelse($topCategories as $category => $revenue)
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    {{ $category }}
+                                    <span class="badge badge-primary badge-pill">{{$general_setting->currency}} {{ number_format($revenue, 2) }}</span>
+                                </li>
+                            @empty
+                                <li class="list-group-item">No category data available.</li>
+                            @endforelse
+                        </ul>
+                        <hr>
+                        <h6>Top 5 Brands (by Revenue)</h6>
+                        <ul class="list-group list-group-flush">
+                            @forelse($topBrands as $brand => $revenue)
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    {{ $brand }}
+                                    <span class="badge badge-info badge-pill">{{$general_setting->currency}} {{ number_format($revenue, 2) }}</span>
+                                </li>
+                            @empty
+                                <li class="list-group-item">No brand data available.</li>
+                            @endforelse
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <!-- Sales Trend Chart -->
+            <div class="col-md-12">
                 <div class="card">
                     <div class="card-header">
                         <h5 class="card-title">Sales Trend (Last 7 Days)</h5>
