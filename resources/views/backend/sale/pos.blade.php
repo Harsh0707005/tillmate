@@ -903,6 +903,14 @@
                                                 <input type="text" name="paying_amount[]" class="form-control paying_amount numkey" required step="any">
                                             </div>
                                         </div>
+                                        <!-- QR Code for Cash Payment -->
+                                        <div class="row" id="cash-qr-row" style="display:none;">
+                                            <div class="col-12 text-center">
+                                                <label><i class="fa fa-qrcode mr-1"></i> Scan to Pay (Cash)</label>
+                                                <br>
+                                                <img id="cash-qr-img" src="" alt="Cash Payment QR" style="max-width:180px; margin: 0 auto; display:block;"/>
+                                            </div>
+                                        </div>
                                         <div class="row add-more-row mt-2">
                                             <div class="col-md-12 text-center"><button class="btn btn-info add-more">+ {{__('db.Add More Payment')}}</button></div>
                                         </div>
@@ -1524,6 +1532,36 @@
 
 
 @push('scripts')
+<script>
+$(document).ready(function(){
+    // Show QR code when cash is selected in payment modal
+    $('select[name="paid_by_id_select[]"]').on('change', function() {
+        var val = $(this).val();
+        if(val == '1') { // Cash
+            $('#cash-qr-row').show();
+            // Set the QR code image src (customize URL here)
+            var qrUrl = '/public/qr-cash.php?url=' + encodeURIComponent('https://google.com');
+            $('#cash-qr-img').attr('src', qrUrl);
+        } else {
+            $('#cash-qr-row').hide();
+            $('#cash-qr-img').attr('src', '');
+        }
+    });
+    // Also trigger on modal open (in case cash is pre-selected)
+    $('#add-payment').on('shown.bs.modal', function(){
+        var val = $('select[name="paid_by_id_select[]"]').val();
+        if(val == '1') {
+            $('#cash-qr-row').show();
+            var qrUrl = '/public/qr-cash.php?url=' + encodeURIComponent('https://google.com');
+            $('#cash-qr-img').attr('src', qrUrl);
+        } else {
+            $('#cash-qr-row').hide();
+            $('#cash-qr-img').attr('src', '');
+        }
+    });
+});
+</script>
+
 <script src="https://unpkg.com/html5-qrcode"></script>
 <script>
     const closeScannerBtn = document.getElementById("closeScannerBtn");
