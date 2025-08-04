@@ -802,7 +802,8 @@
                 $('p#waiting-msg').text('Processing payment, please wait...');
 
                 // Stripe integration
-                const stripe = Stripe('pk_live_51JOjsSHnzt8j4GUL9h7rZkz9t9DOLa0XJQ8nd27Zg93ypzzEZYiXHyostQW71oiHQiOSCQjyzA0DCedUjbce1aAk00lKQJqufD');
+                // const stripe = Stripe('pk_live_51JOjsSHnzt8j4GUL9h7rZkz9t9DOLa0XJQ8nd27Zg93ypzzEZYiXHyostQW71oiHQiOSCQjyzA0DCedUjbce1aAk00lKQJqufD');
+                const stripe = Stripe('pk_test_51JOjsSHnzt8j4GULQOknhYz5QSs5ymHslgz3W6Qger0oMkFAMZ96AIpuTuoKzSwx1sThl3vIWfXYqGaEDBTy6H1600xAfBrwiw');
                 let formData = $(this).serializeArray();
                 let data = {};
                 formData.forEach(function(item) { data[item.name] = item.value; });
@@ -811,7 +812,7 @@
                 let amount = Math.round(parseFloat(price) * 100);
                 let paymentIntentClientSecret;
                 try {
-                    let resp = await fetch('https://us-central1-upercart-fd922.cloudfunctions.net/createPaymentIntent', {
+                    let resp = await fetch('https://us-central1-upercart-fd922.cloudfunctions.net/createPaymentIntentTillmate', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ amount: amount, currency: 'usd' })
