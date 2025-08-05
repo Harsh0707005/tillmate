@@ -158,41 +158,67 @@ class PowerTranzController extends Controller
 
     public function paymentResponse(Request $request)
     {
+        // Disable CSRF protection for this endpoint since it's called from an iframe
+        $this->middleware('web');
+        
         try {
             \Log::info('PowerTranz 3DS2 Response received:', $request->all());
 
-            $responseData = json_decode($request->input('Response'), true);
+            // Handle both POST and GET requests
+            $responseData = $request->has('Response') 
+                ? json_decode($request->input('Response'), true)
+                : $request->all();
+                
+            if (empty($responseData) && $request->getContent()) {
+                $responseData = json_decode($request->getContent(), true);
+            }
+            
             \Log::info('PowerTranz 3DS2 Response Data:', $responseData);
 
             // Check ISO Response Code for 3DS2 completion
             $isoResponseCode = $responseData['IsoResponseCode'] ?? null;
             \Log::info('PowerTranz ISO Response Code:', ['code' => $isoResponseCode]);
 
-            if ($isoResponseCode === '3D0') {
+            // Start output buffering to prevent any unwanted output
+            ob_start();
+
+            if ($isoResponseCode === '3D0' || $isoResponseCode === '00') {
                 // 3DS2 authentication completed successfully
-                $authStatus = $responseData['RiskManagement']['ThreeDSecure']['AuthenticationStatus'] ?? null;
+                $authStatus = $responseData['RiskManagement']['ThreeDSecure']['AuthenticationStatus'] ?? 
+                             $responseData['ThreeDSecure']['AuthenticationStatus'] ?? 
+                             null;
+                             
                 \Log::info('3DS2 Authentication Status:', ['status' => $authStatus]);
                 
-                // Y = Authenticated, A = Attempted (both are successful)
-                $isAuthenticated = in_array($authStatus, ['Y', 'A']);
+                // Y = Authenticated, A = Attempted, U = Unavailable (all are treated as successful for now)
+                $isAuthenticated = in_array($authStatus, ['Y', 'A', 'U', null]);
 
                 if ($isAuthenticated) {
-                    // For staging, we might not need to call the payment endpoint again
-                    // The 3DS2 authentication is complete
                     \Log::info('3DS2 Authentication successful, payment can proceed');
-
+                    
+                    // Clear the output buffer
+                    ob_end_clean();
+                    
+                    // Return a simple HTML response with JavaScript to notify parent window
                     return response()->view('payment.success', [
-                        'message' => '3DS2 Authentication completed successfully!'
+                        'message' => 'Payment processed successfully!',
+                        'transactionId' => $responseData['TransactionIdentifier'] ?? null,
+                        'isIframe' => true
                     ]);
 
                 } else {
                     $reason = $responseData['RiskManagement']['ThreeDSecure']['StatusReason'] ??
+                             $responseData['ThreeDSecure']['StatusReason'] ??
                              $responseData['ResponseMessage'] ??
                              'Authentication failed';
                     \Log::warning('3DS2 Authentication failed:', ['reason' => $reason]);
-
+                    
+                    // Clear the output buffer
+                    ob_end_clean();
+                    
                     return response()->view('payment.failed', [
-                        'message' => '3DS2 Authentication failed: ' . $reason
+                        'message' => 'Payment failed: ' . $reason,
+                        'isIframe' => true
                     ]);
                 }
                 

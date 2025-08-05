@@ -20,5 +20,7 @@ class VerifyCsrfToken extends Middleware
      */
     protected $except = [
         'ssl_payment_success',
+        'powertranz/payment-response',
+        'powertranz/payment-response/*',
     ];
 }
