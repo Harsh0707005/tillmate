@@ -3,7 +3,7 @@
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
-use App\Http\Controllers\DemoAutoUpdateController;
+// use App\Http\Controllers\DemoAutoUpdateController; // Commented out - controller missing
 use App\Http\Controllers\Api\RegisterController;
 use App\Http\Controllers\Api\LoginController;
 use App\Http\Controllers\Api\HomeController;
@@ -56,11 +56,11 @@ if(config('database.connections.saleprosaas_landlord')) {
     $middleware[] = PreventAccessFromCentralDomains::class;
 }
 
-Route::controller(DemoAutoUpdateController::class)->group(function () {
-    Route::get('fetch-data-general', 'fetchDataGeneral')->name('fetch-data-general');
-    Route::get('fetch-data-upgrade', 'fetchDataForAutoUpgrade')->name('data-read');
-    Route::get('fetch-data-bugs', 'fetchDataForBugs')->name('fetch-data-bugs');
-});
+// Route::controller(DemoAutoUpdateController::class)->group(function () {
+//     Route::get('fetch-data-general', 'fetchDataGeneral')->name('fetch-data-general');
+//     Route::get('fetch-data-upgrade', 'fetchDataForAutoUpgrade')->name('data-read');
+//     Route::get('fetch-data-bugs', 'fetchDataForBugs')->name('fetch-data-bugs');
+// }); // Commented out - controller missing
 
 Route::group(['middleware' => $middleware], function () {
     Route::post('/check', [LoginController::class, 'checkLicense']);

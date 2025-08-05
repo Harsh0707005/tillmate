@@ -906,7 +906,7 @@
                                         <!-- QR Code for Cash Payment -->
                                         <div class="row" id="cash-qr-row" style="display:none;">
                                             <div class="col-12 text-center">
-                                                <label><i class="fa fa-qrcode mr-1"></i> Scan to Pay (Cash)</label>
+                                                <label><i class="fa fa-qrcode mr-1"></i> Scan to Pay with PowerTranz</label>
                                                 <br>
                                                 <img id="cash-qr-img" src="" alt="Cash Payment QR" style="max-width:180px; margin: 0 auto; display:block;"/>
                                             </div>
@@ -1539,8 +1539,15 @@ $(document).ready(function(){
         var val = $(this).val();
         if(val == '1') { // Cash
             $('#cash-qr-row').show();
-            // Set the QR code image src (customize URL here)
-            var qrUrl = '/public/qr-cash.php?url=' + encodeURIComponent('https://google.com');
+            // Get payment amount and generate QR with PowerTranz payment link
+            var amount = $('#grand-total').text() || $('input[name="grand_total"]').val() || '0';
+            var orderId = 'POS-' + Date.now();
+            var description = 'POS Cash Payment';
+            var qrUrl = '/public/qr-cash.php?' + $.param({
+                amount: amount,
+                order_id: orderId,
+                description: description
+            });
             $('#cash-qr-img').attr('src', qrUrl);
         } else {
             $('#cash-qr-row').hide();
@@ -1552,7 +1559,15 @@ $(document).ready(function(){
         var val = $('select[name="paid_by_id_select[]"]').val();
         if(val == '1') {
             $('#cash-qr-row').show();
-            var qrUrl = '/public/qr-cash.php?url=' + encodeURIComponent('https://google.com');
+            // Get payment amount and generate QR with PowerTranz payment link
+            var amount = $('#grand-total').text() || $('input[name="grand_total"]').val() || '0';
+            var orderId = 'POS-' + Date.now();
+            var description = 'POS Cash Payment';
+            var qrUrl = '/public/qr-cash.php?' + $.param({
+                amount: amount,
+                order_id: orderId,
+                description: description
+            });
             $('#cash-qr-img').attr('src', qrUrl);
         } else {
             $('#cash-qr-row').hide();
