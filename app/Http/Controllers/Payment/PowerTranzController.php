@@ -18,8 +18,8 @@ class PowerTranzController extends Controller
             'powerTranzPassword' => env('POWERTRANZ_PASSWORD', 'vqdFsvqtUFgNeqaAFzjeyYbMMrzQyOjhYXha8GoBdnWAX8MPAZU2OS'), // TODO: Replace with actual merchant password
             'merchantResponseUrl' => url('/powertranz/payment-response'),
             'hostedPage' => [
-                'pageSet' => 'PTZ/TEST',
-                'pageName' => 'TEST'
+                'pageSet' => 'PTZ/TEST2',
+                'pageName' => 'TEST2'
             ]
         ];
     }
