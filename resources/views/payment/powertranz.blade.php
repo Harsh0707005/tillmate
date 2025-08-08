@@ -94,6 +94,71 @@
             border: 1px solid #f5c6cb;
             color: #721c24;
         }
+
+        /* Mobile enhancements */
+        @media (max-width: 576px) {
+            body {
+                padding: 12px 0;
+            }
+            .payment-container {
+                margin: 0 12px;
+                border-radius: 12px;
+                box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+            }
+            .payment-header {
+                padding: 18px;
+            }
+            .payment-header h2 {
+                font-size: 20px;
+                line-height: 1.2;
+                margin-bottom: 6px;
+            }
+            .payment-header p {
+                font-size: 12px;
+                margin: 0;
+            }
+            .payment-body {
+                padding: 18px;
+            }
+            .amount-display {
+                padding: 14px;
+                margin-bottom: 18px;
+                border-left-width: 4px;
+            }
+            .amount-display h4 {
+                font-size: 14px;
+                margin-bottom: 6px;
+            }
+            .amount-display h2 {
+                font-size: 22px;
+            }
+            .amount-display p {
+                font-size: 12px;
+            }
+            .form-label {
+                font-size: 12px;
+                margin-bottom: 4px;
+            }
+            .form-control {
+                font-size: 16px; /* prevent iOS zoom */
+                padding: 10px 12px;
+            }
+            .btn-pay {
+                font-size: 16px;
+                padding: 12px 16px;
+            }
+            .status-message {
+                padding: 12px;
+                margin-bottom: 14px;
+                font-size: 14px;
+            }
+            .iframe-container {
+                margin-top: 18px;
+            }
+            #payment-iframe {
+                height: 420px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -118,12 +183,12 @@
             <div id="status-message"></div>
 
             <form id="payment-form">
-                <div class="row">
-                    <div class="col-md-6">
+                <div class="row g-2">
+                    <div class="col-12 col-md-6">
                         <label for="firstName" class="form-label">First Name *</label>
                         <input type="text" class="form-control" id="firstName" name="firstName" required>
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-12 col-md-6">
                         <label for="lastName" class="form-label">Last Name *</label>
                         <input type="text" class="form-control" id="lastName" name="lastName" required>
                     </div>
@@ -144,12 +209,12 @@
                     <input type="text" class="form-control" id="address" name="address" required>
                 </div>
                 
-                <div class="row">
-                    <div class="col-md-8">
+                <div class="row g-2">
+                    <div class="col-8 col-md-8">
                         <label for="city" class="form-label">City *</label>
                         <input type="text" class="form-control" id="city" name="city" required>
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-4 col-md-4">
                         <label for="postalCode" class="form-label">Postal Code *</label>
                         <input type="text" class="form-control" id="postalCode" name="postalCode" required>
                     </div>
@@ -168,7 +233,7 @@
                     </div>
                     <p class="mt-3">Processing your payment...</p>
                 </div>
-                <iframe id="payment-iframe" src="" width="100%" height="500" frameborder="0" style="display: none;"></iframe>
+                <iframe id="payment-iframe" src="" width="100%" height="540" frameborder="0" style="display: none; border: 0; border-radius: 10px;"></iframe>
             </div>
         </div>
     </div>
