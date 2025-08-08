@@ -194,6 +194,11 @@
         console.log('Debug - Subdomain received in query parameter:', subdomainFromUrl);
         console.log('Debug - All query parameters:', Object.fromEntries(urlParams.entries()));
 
+        function safeClose() {
+            try { window.open('', '_self'); } catch (e) {}
+            try { window.close(); } catch (e) {}
+        }
+
         function showStatus(message, isError = false) {
             statusMessage.innerHTML = `<div class="status-message ${isError ? 'status-error' : 'status-success'}">${message}</div>`;
         }
@@ -286,9 +291,7 @@
                     // Direct success (no 3DS2 required)
                     showStatus('✅ Payment processed successfully!');
                     await notifyTenant('completed', orderId, subdomainFromUrl);
-                    setTimeout(() => {
-                        window.close();
-                    }, 3000);
+                    setTimeout(() => { safeClose(); }, 5000);
                     
                 } else {
                     // Unexpected response
@@ -303,21 +306,13 @@
                         showStatus('✅ 3DS2 Authentication completed successfully!');
                         const txId = event.data.transactionId || null;
                         await notifyTenant('completed', orderId, subdomainFromUrl);
-                        setTimeout(() => {
-                            window.close();
-                        }, 3000);
+                        setTimeout(() => { safeClose(); }, 5000);
                     } else if (event.data === 'payment_failed' || (event.data && event.data.type === 'payment_complete' && event.data.status === 'failed')) {
                         showStatus('❌ 3DS2 Authentication failed. Please try again.', true);
                         const txId = event.data.transactionId || null;
                         await notifyTenant('failed', orderId, subdomainFromUrl);
-                        // Reset form
-                        setTimeout(() => {
-                            iframeContainer.style.display = 'none';
-                            paymentForm.style.display = 'block';
-                            payButton.disabled = false;
-                            buttonText.textContent = 'Proceed to Payment';
-                            buttonSpinner.style.display = 'none';
-                        }, 3000);
+                    // After failure, close the payment page after 5 seconds
+                    setTimeout(() => { safeClose(); }, 5000);
                     }
                 });
                 
