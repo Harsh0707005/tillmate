@@ -258,11 +258,20 @@ class PowerTranzController extends Controller
         $amount = $request->get('amount', '0');
         $orderId = $request->get('order_id', '');
         $description = $request->get('description', 'POS Payment');
+        $subdomain = $request->get('subdomain', '');
+        
+        // Log the received subdomain
+        \Log::info('PowerTranz Payment Page - Subdomain received:', [
+            'subdomain' => $subdomain,
+            'order_id' => $orderId,
+            'amount' => $amount,
+            'description' => $description
+        ]);
         
         // Clean and parse the amount - remove currency symbols and convert to float
         $amount = preg_replace('/[^0-9.]/', '', $amount); // Remove non-numeric characters except decimal point
         $amount = floatval($amount); // Convert to float
         
-        return view('payment.powertranz', compact('amount', 'orderId', 'description'));
+        return view('payment.powertranz', compact('amount', 'orderId', 'description', 'subdomain'));
     }
 }

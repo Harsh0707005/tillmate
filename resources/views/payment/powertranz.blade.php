@@ -110,6 +110,9 @@
                 @if($description)
                 <p class="text-muted mt-2">{{ $description }}</p>
                 @endif
+                @if(isset($subdomain) && $subdomain)
+                <p class="text-muted mt-2"><small>Subdomain: {{ $subdomain }}</small></p>
+                @endif
             </div>
 
             <div id="status-message"></div>
@@ -182,12 +185,40 @@
         const paymentIframe = document.getElementById('payment-iframe');
         const statusMessage = document.getElementById('status-message');
 
+        // const orderId = @json($orderId);
+        
+        // Log subdomain from query parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const subdomainFromUrl = urlParams.get('subdomain');
+        const orderId = urlParams.get('order_id');
+        console.log('Debug - Subdomain received in query parameter:', subdomainFromUrl);
+        console.log('Debug - All query parameters:', Object.fromEntries(urlParams.entries()));
+
         function showStatus(message, isError = false) {
             statusMessage.innerHTML = `<div class="status-message ${isError ? 'status-error' : 'status-success'}">${message}</div>`;
         }
 
         function hideStatus() {
             statusMessage.innerHTML = '';
+        }
+
+        async function notifyTenant(status, orderId, subdomain) {
+            try {
+                const res = await fetch(`https://${subdomain}.tillmatepos.com/powertranz-transaction-update`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        order_id: orderId,
+                        status: status
+                    })
+                })
+                const json = await res.json();
+                console.log('Tenant status update response:', json);
+            } catch (e) {
+                console.log('Tenant status update failed:', e);
+            }
         }
 
         paymentForm.addEventListener('submit', async (e) => {
@@ -254,6 +285,7 @@
                 } else if (result.status === 'success') {
                     // Direct success (no 3DS2 required)
                     showStatus('✅ Payment processed successfully!');
+                    await notifyTenant('completed', orderId, subdomainFromUrl);
                     setTimeout(() => {
                         window.close();
                     }, 3000);
@@ -264,16 +296,20 @@
                 }
 
                 // Listen for 3DS2 completion messages from iframe
-                window.addEventListener('message', (event) => {
+                window.addEventListener('message', async (event) => {
                     console.log('Received message:', event.data);
                     
-                    if (event.data === 'payment_success') {
+                    if (event.data === 'payment_success' || (event.data && event.data.type === 'payment_complete' && event.data.status === 'success')) {
                         showStatus('✅ 3DS2 Authentication completed successfully!');
+                        const txId = event.data.transactionId || null;
+                        await notifyTenant('completed', orderId, subdomainFromUrl);
                         setTimeout(() => {
                             window.close();
                         }, 3000);
-                    } else if (event.data === 'payment_failed') {
+                    } else if (event.data === 'payment_failed' || (event.data && event.data.type === 'payment_complete' && event.data.status === 'failed')) {
                         showStatus('❌ 3DS2 Authentication failed. Please try again.', true);
+                        const txId = event.data.transactionId || null;
+                        await notifyTenant('failed', orderId, subdomainFromUrl);
                         // Reset form
                         setTimeout(() => {
                             iframeContainer.style.display = 'none';
@@ -303,6 +339,7 @@
 
             } catch (error) {
                 console.error('Payment error:', error);
+                await notifyTenant('failed', order_id, subdomainFromUrl);
                 showStatus('❌ ' + error.message, true);
                 
                 payButton.disabled = false;

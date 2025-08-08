@@ -651,4 +651,148 @@ class HomeController extends Controller
     {
         return response()->json('success');
     }
+
+    public function getDatabaseCount()
+    {
+        try {
+            // Get all tables in the current database
+            $tables = DB::select('SHOW TABLES');
+            $tableColumn = 'Tables_in_' . DB::getDatabaseName();
+            
+            $totalEntries = 0;
+            $tableCounts = [];
+            
+            foreach ($tables as $table) {
+                $tableName = $table->$tableColumn;
+                $count = DB::table($tableName)->count();
+                $totalEntries += $count;
+                $tableCounts[$tableName] = $count;
+            }
+            
+            return response()->json([
+                'success' => true,
+                'total_entries' => $totalEntries,
+                'table_counts' => $tableCounts,
+                'database_name' => DB::getDatabaseName()
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'error' => $e->getMessage()
+            ]);
+        }
+    }
+
+    public function createPowerTranzTransaction(Request $request)
+    {
+        try {
+            // Get parameters from request or use defaults
+            $orderId = $request->input('order_id', 'order123');
+            $amount = (float) $request->input('amount', 60.00);
+            $description = $request->input('description', 'POS Payment');
+            
+            // Check if transaction already exists
+            $existingTransaction = \App\Models\TenantPowerTranzTransaction::where('order_id', $orderId)->first();
+            
+            if ($existingTransaction) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Transaction already exists',
+                    'transaction' => $existingTransaction
+                ]);
+            }
+
+            // Create new PowerTranz transaction
+            $transaction = \App\Models\TenantPowerTranzTransaction::create([
+                'order_id' => $orderId,
+                'amount' => $amount,
+                'status' => 'pending'
+            ]);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'PowerTranz transaction created successfully',
+                'transaction' => $transaction
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'error' => $e->getMessage()
+            ]);
+        }
+    }
+
+    public function getPowerTranzTransactionStatus($order_id)
+    {
+        try {
+            // Find the transaction by order_id
+            $transaction = \App\Models\TenantPowerTranzTransaction::where('order_id', $order_id)->first();
+            
+            if (!$transaction) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Transaction not found',
+                    'order_id' => $order_id
+                ], 404);
+            }
+
+            return response()->json([
+                'success' => true,
+                'transaction' => [
+                    'id' => $transaction->id,
+                    'order_id' => $transaction->order_id,
+                    'amount' => $transaction->amount,
+                    'status' => $transaction->status,
+                    'created_at' => $transaction->created_at,
+                    'updated_at' => $transaction->updated_at
+                ]
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function updatePowerTranzTransactionStatus(Request $request)
+    {
+        try {
+            $validated = $request->validate([
+                'order_id' => 'required|string',
+                'status' => 'required|string|in:pending,completed,failed',
+                'transaction_id' => 'nullable|string',
+            ]);
+
+            $transaction = \App\Models\TenantPowerTranzTransaction::where('order_id', $validated['order_id'])->first();
+            if (!$transaction) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Transaction not found',
+                ], 404);
+            }
+
+            $transaction->status = $validated['status'];
+            if (!empty($validated['transaction_id']) && \Schema::hasColumn($transaction->getTable(), 'transaction_id')) {
+                $transaction->transaction_id = $validated['transaction_id'];
+            }
+            $transaction->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Transaction status updated',
+                'transaction' => $transaction,
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json([
+                'success' => false,
+                'errors' => $e->errors(),
+            ], 422);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'error' => $e->getMessage(),
+            ], 500);
+        }
+    }
 }

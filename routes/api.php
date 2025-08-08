@@ -50,7 +50,11 @@ use Illuminate\Support\Facades\Route;
 | is assigned the "api" middleware group. Enjoy building your API!
 |
 */
-$middleware = ['api'];
+$middleware = [
+    'api',
+    \App\Http\Middleware\Cors::class,
+    \App\Http\Middleware\CheckSmsBalance::class,
+];
 if(config('database.connections.saleprosaas_landlord')) {
     $middleware[] = InitializeTenancyByDomain::class;
     $middleware[] = PreventAccessFromCentralDomains::class;
@@ -61,6 +65,15 @@ if(config('database.connections.saleprosaas_landlord')) {
 //     Route::get('fetch-data-upgrade', 'fetchDataForAutoUpgrade')->name('data-read');
 //     Route::get('fetch-data-bugs', 'fetchDataForBugs')->name('fetch-data-bugs');
 // }); // Commented out - controller missing
+
+// Public route for CORS preflight requests
+Route::options('/powertranz-transaction-update-status', function () {
+    return response()->json([], 200, [
+        'Access-Control-Allow-Origin' => '*',
+        'Access-Control-Allow-Methods' => 'POST, OPTIONS',
+        'Access-Control-Allow-Headers' => 'Content-Type, X-Requested-With, X-CSRF-TOKEN',
+    ]);
+});
 
 Route::group(['middleware' => $middleware], function () {
     Route::post('/check', [LoginController::class, 'checkLicense']);

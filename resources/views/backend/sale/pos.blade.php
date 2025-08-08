@@ -1534,21 +1534,115 @@
 @push('scripts')
 <script>
 $(document).ready(function(){
+    // Log tenant name and database to console
+    console.log('Tenant: {{ $subdomain }}.tillmatepos.com');
+    console.log('Database: {{ env("DB_PREFIX") }}{{ $subdomain }}');
+    
+    // Get and log database entry count
+    $.ajax({
+        url: '/database-count',
+        type: 'GET',
+        success: function(response) {
+            if (response.success) {
+                console.log('Total Database Entries:', response.total_entries);
+                console.log('Database Name:', response.database_name);
+                console.log('Table Counts:', response.table_counts);
+            } else {
+                console.log('Error getting database count:', response.error);
+            }
+        },
+        error: function(xhr, status, error) {
+            console.log('Failed to get database count:', error);
+        }
+    });
+    
+    // Note: PowerTranz transaction will be created when QR code is generated
+    
+    // Function to start polling for transaction status
+    function startPolling(orderId) {
+        var pollInterval = setInterval(function() {
+            $.ajax({
+                url: '/powertranz-transaction-status/' + orderId,
+                type: 'GET',
+                success: function(statusResponse) {
+                    if (statusResponse.success) {
+                        console.log('Polling - Transaction Status:', statusResponse.transaction.status, '| Order ID:', statusResponse.transaction.order_id, '| Amount:', statusResponse.transaction.amount);
+                    } else {
+                        console.log('Polling - Error getting transaction status:', statusResponse.message);
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.log('Polling - Failed to get transaction status:', error);
+                }
+            });
+        }, 2000); // Poll every 2 seconds
+        
+        // Stop polling after 30 seconds (15 calls)
+        setTimeout(function() {
+            clearInterval(pollInterval);
+            console.log('Polling stopped after 30 seconds');
+        }, 120000);
+    }
+    
     // Show QR code when cash is selected in payment modal
     $('select[name="paid_by_id_select[]"]').on('change', function() {
         var val = $(this).val();
         if(val == '1') { // Cash
             $('#cash-qr-row').show();
             // Get payment amount and generate QR with PowerTranz payment link
-            var amount = $('#grand-total').text() || $('input[name="grand_total"]').val() || '0';
+            var amountText = $('#grand-total').text();
+            var amountInput = $('input[name="grand_total"]').val();
+            var amount = amountText || amountInput || '0';
+            
+            // Clean the amount - remove currency symbols and extra spaces
+            amount = amount.toString().replace(/[^\d.-]/g, '');
+            if (!amount || amount === '0' || amount === '') {
+                amount = '60.00'; // Default amount if none found
+            }
+            
+            console.log('Debug - Amount from grand-total text:', amountText);
+            console.log('Debug - Amount from grand-total input:', amountInput);
+            console.log('Debug - Final cleaned amount being sent:', amount);
             var orderId = 'POS-' + Date.now();
             var description = 'POS Cash Payment';
+            var subdomain = '{{ $subdomain ?? "" }}';
+            console.log('Debug - Subdomain being sent (change event):', subdomain);
             var qrUrl = '/public/qr-cash.php?' + $.param({
                 amount: amount,
                 order_id: orderId,
-                description: description
+                description: description,
+                subdomain: subdomain
             });
+            console.log('Debug - QR URL generated (change event):', qrUrl);
             $('#cash-qr-img').attr('src', qrUrl);
+            
+            // Create PowerTranz transaction for QR code generation
+            $.ajax({
+                url: '/create-powertranz-transaction',
+                type: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: {
+                    order_id: orderId,
+                    amount: amount,
+                    description: description
+                },
+                success: function(response) {
+                    if (response.success) {
+                        console.log('QR PowerTranz Transaction Created:', response.message);
+                        console.log('QR Transaction Details:', response.transaction);
+                        
+                        // Start polling for transaction status
+                        startPolling(orderId);
+                    } else {
+                        console.log('Error creating QR PowerTranz transaction:', response.error);
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.log('Failed to create QR PowerTranz transaction:', error);
+                }
+            });
         } else {
             $('#cash-qr-row').hide();
             $('#cash-qr-img').attr('src', '');
@@ -1560,15 +1654,59 @@ $(document).ready(function(){
         if(val == '1') {
             $('#cash-qr-row').show();
             // Get payment amount and generate QR with PowerTranz payment link
-            var amount = $('#grand-total').text() || $('input[name="grand_total"]').val() || '0';
+            var amountText = $('#grand-total').text();
+            var amountInput = $('input[name="grand_total"]').val();
+            var amount = amountText || amountInput || '0';
+            
+            // Clean the amount - remove currency symbols and extra spaces
+            amount = amount.toString().replace(/[^\d.-]/g, '');
+            if (!amount || amount === '0' || amount === '') {
+                amount = '60.00'; // Default amount if none found
+            }
+            
+            console.log('Debug - Amount from grand-total text:', amountText);
+            console.log('Debug - Amount from grand-total input:', amountInput);
+            console.log('Debug - Final cleaned amount being sent:', amount);
             var orderId = 'POS-' + Date.now();
             var description = 'POS Cash Payment';
+            var subdomain = '{{ $subdomain ?? "" }}';
+            console.log('Debug - Subdomain being sent (modal open):', subdomain);
             var qrUrl = '/public/qr-cash.php?' + $.param({
                 amount: amount,
                 order_id: orderId,
-                description: description
+                description: description,
+                subdomain: subdomain
             });
+            console.log('Debug - QR URL generated (modal open):', qrUrl);
             $('#cash-qr-img').attr('src', qrUrl);
+            
+            // Create PowerTranz transaction for QR code generation
+            $.ajax({
+                url: '/create-powertranz-transaction',
+                type: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: {
+                    order_id: orderId,
+                    amount: amount,
+                    description: description
+                },
+                success: function(response) {
+                    if (response.success) {
+                        console.log('QR PowerTranz Transaction Created:', response.message);
+                        console.log('QR Transaction Details:', response.transaction);
+                        
+                        // Start polling for transaction status
+                        startPolling(orderId);
+                    } else {
+                        console.log('Error creating QR PowerTranz transaction:', response.error);
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.log('Failed to create QR PowerTranz transaction:', error);
+                }
+            });
         } else {
             $('#cash-qr-row').hide();
             $('#cash-qr-img').attr('src', '');

@@ -6,13 +6,18 @@ require_once __DIR__ . '/js/phpqrcode/qrlib.php';
 $amount = isset($_GET['amount']) ? $_GET['amount'] : '0';
 $orderId = isset($_GET['order_id']) ? $_GET['order_id'] : 'POS-' . time();
 $description = isset($_GET['description']) ? $_GET['description'] : 'POS Payment';
+$subdomain = isset($_GET['subdomain']) ? $_GET['subdomain'] : 'tillmatepos';
+
+// Log the received parameters for debugging
+error_log("QR Code Generation - Amount: $amount, Order ID: $orderId, Description: $description, Subdomain: $subdomain");
 
 // Build PowerTranz payment URL using main domain
 $baseUrl = 'https://tillmatepos.com';
 $url = $baseUrl . '/powertranz/payment?' . http_build_query([
     'amount' => $amount,
     'order_id' => $orderId,
-    'description' => $description
+    'description' => $description,
+    'subdomain' => $subdomain
 ]);
 
 // Output QR code as PNG
