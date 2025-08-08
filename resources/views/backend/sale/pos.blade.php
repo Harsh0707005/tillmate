@@ -1808,6 +1808,18 @@ $(document).ready(function(){
         $('#qr-retry-btn').off('click').on('click', function() {
             regenerateQr(cleanedAmount);
         });
+
+        // When QR modal closes, clear QR image, statuses, countdown and stop all timers
+        $('#qr-payment-modal').off('hidden.bs.modal').on('hidden.bs.modal', function() {
+            clearQrTimers();
+            $('#qr-payment-img').attr('src', '');
+            $('#qr-order-id').text('');
+            $('#qr-status').html('');
+            $('#qr-timer').text('');
+            $('#qr-retry-btn').hide();
+            $('#qr-display-section').hide();
+            $('#qr-confirm-section').show();
+        });
     });
 });
 </script>
