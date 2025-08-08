@@ -1738,7 +1738,7 @@ $(document).ready(function(){
             // Proceed to generate QR
             var amount = cleanedAmount;
             var orderId = 'POS-' + Date.now();
-            var description = 'POS QR Payment';
+            // var description = 'POS QR Payment';
             var subdomain = '{{ $subdomain ?? "" }}';
 
             // Show QR section
@@ -1755,14 +1755,15 @@ $(document).ready(function(){
                 url: '/create-powertranz-transaction',
                 type: 'POST',
                 headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
-                data: { order_id: orderId, amount: amount, description: description },
+                // data: { order_id: orderId, amount: amount, description: description },
+                data: { order_id: orderId, amount: amount },
                 success: function(response) {
                     if (response.success) {
                         // After successful initiate, generate fresh QR
                         var qrUrl = '/public/qr-cash.php?' + $.param({
                             amount: amount,
                             order_id: orderId,
-                            description: description,
+                            // description: description,
                             subdomain: subdomain
                         });
                         $('#qr-payment-img').attr('src', qrUrl);
@@ -1787,7 +1788,7 @@ $(document).ready(function(){
         function regenerateQr(amountValue) {
             var amount = amountValue;
             var orderId = 'POS-' + Date.now();
-            var description = 'POS QR Payment';
+            // var description = f 'POS QR Payment';
             var subdomain = '{{ $subdomain ?? "" }}';
 
             // Clear any current polling & QR
@@ -1802,13 +1803,14 @@ $(document).ready(function(){
                 url: '/create-powertranz-transaction',
                 type: 'POST',
                 headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
-                data: { order_id: orderId, amount: amount, description: description },
+                // data: { order_id: orderId, amount: amount, description: description },
+                data: { order_id: orderId, amount: amount },
                 success: function(response) {
                     if (response.success) {
                         var qrUrl = '/public/qr-cash.php?' + $.param({
                             amount: amount,
                             order_id: orderId,
-                            description: description,
+                            // description: description,
                             subdomain: subdomain
                         });
                         $('#qr-payment-img').attr('src', qrUrl);

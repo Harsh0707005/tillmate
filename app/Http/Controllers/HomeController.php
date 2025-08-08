@@ -689,7 +689,7 @@ class HomeController extends Controller
             // Get parameters from request or use defaults
             $orderId = $request->input('order_id', 'order123');
             $amount = (float) $request->input('amount', 60.00);
-            $description = $request->input('description', 'POS Payment');
+            $description = $request->input('description', 'Card Payment');
             
             // Check if transaction already exists
             $existingTransaction = \App\Models\TenantPowerTranzTransaction::where('order_id', $orderId)->first();

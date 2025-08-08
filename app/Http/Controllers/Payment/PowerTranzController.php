@@ -257,7 +257,7 @@ class PowerTranzController extends Controller
     {
         $amount = $request->get('amount', '0');
         $orderId = $request->get('order_id', '');
-        $description = $request->get('description', 'POS Payment');
+        $description = $request->get('description', 'Card Payment');
         $subdomain = $request->get('subdomain', '');
         
         // Log the received subdomain
