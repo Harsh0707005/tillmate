@@ -1798,7 +1798,6 @@ $(document).ready(function(){
             $('#qr-status').html('<span class="text-info"><i class="fa fa-spinner fa-spin mr-1"></i> Awaiting Payment...</span>');
             $('#qr-retry-btn').hide();
             $('#qr-timer').text('');
-
             $.ajax({
                 url: '/create-powertranz-transaction',
                 type: 'POST',

@@ -50,9 +50,13 @@ class PowerTranzController extends Controller
                 'phone' => 'required|string'
             ]);
 
+            $rawAmount = (float) $request->amount;
+            $displayAmount = number_format($rawAmount, 2, '.', '');
+
             $transactionRequest = [
                 'TransactionIdentifier' => strtoupper($this->generateGuid()),
-                'TotalAmount' => (int) round($request->amount * 100), // Convert to cents and ensure it's an integer
+                // For hosted page display, pass amount as decimal string to avoid 129999.0 rendering
+                'TotalAmount' => $displayAmount,
                 'CurrencyCode' => '388', // JMD currency code
                 'ThreeDSecure' => true,
                 'OrderIdentifier' => 'order-' . time(),
@@ -268,9 +272,20 @@ class PowerTranzController extends Controller
             'description' => $description
         ]);
         
-        // Clean and parse the amount - remove currency symbols and convert to float
-        $amount = preg_replace('/[^0-9.]/', '', $amount); // Remove non-numeric characters except decimal point
-        $amount = floatval($amount); // Convert to float
+        // Clean and robustly parse amount with support for comma/period decimals
+        $amountStr = str_replace(' ', '', (string) $amount);
+        // If there's no dot but there is a comma, treat comma as decimal
+        if (strpos($amountStr, '.') === false && strpos($amountStr, ',') !== false) {
+            $amountStr = str_replace(',', '.', $amountStr);
+        } else {
+            // Otherwise remove any thousands commas
+            $amountStr = str_replace(',', '', $amountStr);
+        }
+        // Remove any remaining invalid characters except the last decimal dot
+        $amountStr = preg_replace('/[^0-9.]/', '', $amountStr);
+        // If multiple dots remain, keep only the last one as decimal separator
+        $amountStr = preg_replace('/\.(?=.*\.)/', '', $amountStr);
+        $amount = floatval($amountStr);
         
         return view('payment.powertranz', compact('amount', 'orderId', 'description', 'subdomain'));
     }
