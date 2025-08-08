@@ -977,6 +977,11 @@
                                     <div id="qr-timer" class="mt-2 text-muted" style="font-size: 12px;"></div>
                                     <button type="button" id="qr-retry-btn" class="btn btn-warning mt-2" style="display:none;"><i class="fa fa-refresh mr-1"></i> Retry</button>
                                 </div>
+                                <!-- Empty amount section -->
+                                <div id="qr-empty-section" class="text-center" style="display:none;">
+                                    <p class="mb-3">Nothing found to pay.</p>
+                                    <button type="button" class="btn btn-secondary" id="qr-empty-close-btn">Close</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1704,12 +1709,27 @@ $(document).ready(function(){
         // Prepare confirmation modal
         var amountText = $('#grand-total').text() || $('input[name="grand_total"]').val() || '0';
         var cleanedAmount = amountText.toString().replace(/[^\d.-]/g, '');
-        if (!cleanedAmount || cleanedAmount === '0') {
+        if (!cleanedAmount || cleanedAmount === '' || isNaN(parseFloat(cleanedAmount))) {
             cleanedAmount = '0.00';
         }
+
+        // Handle zero amount -> show empty section
+        if (parseFloat(cleanedAmount) <= 0) {
+            $('#qr-display-section').hide();
+            $('#qr-confirm-section').hide();
+            $('#qr-empty-section').show();
+            $('#qr-payment-modal').modal('show');
+            // close button on empty
+            $('#qr-empty-close-btn').off('click').on('click', function() {
+                $('#qr-payment-modal').modal('hide');
+            });
+            return;
+        }
+
         // Display in confirm section
         $('#qr-confirm-amount').text(amountText);
         $('#qr-display-section').hide();
+        $('#qr-empty-section').hide();
         $('#qr-confirm-section').show();
         $('#qr-payment-modal').modal('show');
 
