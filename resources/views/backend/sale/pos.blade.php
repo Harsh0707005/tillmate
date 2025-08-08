@@ -974,6 +974,7 @@
                                     <img id="qr-payment-img" src="" alt="QR Payment" style="max-width:220px; margin: 0 auto; display:block;"/>
                                     <p class="mt-3 text-muted" id="qr-order-id" style="font-size: 12px;"></p>
                                     <div id="qr-status" class="mt-2"></div>
+                                    <div id="qr-timer" class="mt-2 text-muted" style="font-size: 12px;"></div>
                                     <button type="button" id="qr-retry-btn" class="btn btn-warning mt-2" style="display:none;"><i class="fa fa-refresh mr-1"></i> Retry</button>
                                 </div>
                             </div>
@@ -1587,22 +1588,56 @@ $(document).ready(function(){
     
     // Note: PowerTranz transaction will be created when QR code is generated
     
+    // Configurable QR/poll timeout duration in seconds
+    var QR_TIMEOUT_SECONDS = 60; // adjust as needed or read from settings
+
     // Track active QR polling so retry can cancel it
     var qrPollInterval = null;
     var qrPollStopTimer = null;
     var lastQrOrderId = null;
+    var qrCountdownTimer = null;
+    var qrTimeLeft = QR_TIMEOUT_SECONDS;
+
+    function clearQrTimers() {
+        if (qrPollInterval) { clearInterval(qrPollInterval); qrPollInterval = null; }
+        if (qrPollStopTimer) { clearTimeout(qrPollStopTimer); qrPollStopTimer = null; }
+        if (qrCountdownTimer) { clearInterval(qrCountdownTimer); qrCountdownTimer = null; }
+    }
+
+    // Clear only polling-related timers, keep countdown running
+    function clearPollingTimers() {
+        if (qrPollInterval) { clearInterval(qrPollInterval); qrPollInterval = null; }
+        if (qrPollStopTimer) { clearTimeout(qrPollStopTimer); qrPollStopTimer = null; }
+    }
+
+    function startQrCountdown(onExpire) {
+        qrTimeLeft = QR_TIMEOUT_SECONDS;
+        if (qrCountdownTimer) { clearInterval(qrCountdownTimer); }
+
+        function formatTime(sec) {
+            var m = Math.floor(sec / 60);
+            var s = sec % 60;
+            return (m < 10 ? '0' + m : '' + m) + ':' + (s < 10 ? '0' + s : '' + s);
+        }
+
+        $('#qr-timer').text('QR expires in ' + formatTime(qrTimeLeft));
+        qrCountdownTimer = setInterval(function() {
+            qrTimeLeft -= 1;
+            if (qrTimeLeft <= 0) {
+                clearInterval(qrCountdownTimer);
+                qrCountdownTimer = null;
+                $('#qr-timer').text('Expired');
+                if (typeof onExpire === 'function') onExpire();
+                return;
+            }
+            $('#qr-timer').text('QR expires in ' + formatTime(qrTimeLeft));
+        }, 1000);
+    }
 
     // Function to start polling for transaction status
     function startPolling(orderId) {
-        // Cancel any previous polling
-        if (qrPollInterval) {
-            clearInterval(qrPollInterval);
-            qrPollInterval = null;
-        }
-        if (qrPollStopTimer) {
-            clearTimeout(qrPollStopTimer);
-            qrPollStopTimer = null;
-        }
+        // Cancel any previous polling but DO NOT stop countdown
+        clearPollingTimers();
 
         lastQrOrderId = orderId;
 
@@ -1657,14 +1692,11 @@ $(document).ready(function(){
             });
         }, 2000); // Poll every 2 seconds
         
-        // Stop polling after 30 seconds (15 calls)
+        // Tie polling lifetime to the same timeout as the QR countdown
         qrPollStopTimer = setTimeout(function() {
-            if (qrPollInterval) {
-                clearInterval(qrPollInterval);
-                qrPollInterval = null;
-            }
-            console.log('Polling stopped after 30 seconds');
-        }, 120000);
+            if (qrPollInterval) { clearInterval(qrPollInterval); qrPollInterval = null; }
+            console.log('Polling stopped by timeout');
+        }, QR_TIMEOUT_SECONDS * 1000);
     }
     
     // QR Payment separate flow
@@ -1696,6 +1728,7 @@ $(document).ready(function(){
             $('#qr-order-id').text('Order: ' + orderId);
             $('#qr-status').html('<span class="text-info"><i class="fa fa-spinner fa-spin mr-1"></i> Awaiting Payment...</span>');
             $('#qr-retry-btn').hide();
+            $('#qr-timer').text('');
 
             // Create PowerTranz transaction for polling
             $.ajax({
@@ -1713,6 +1746,8 @@ $(document).ready(function(){
                             subdomain: subdomain
                         });
                         $('#qr-payment-img').attr('src', qrUrl);
+                        // Start countdown and on expire regenerate
+                        startQrCountdown(function() { regenerateQr(cleanedAmount); });
                         startPolling(orderId);
                     } else {
                         console.log('Error creating QR PowerTranz transaction:', response.error);
@@ -1728,19 +1763,20 @@ $(document).ready(function(){
             $('#qr-payment-modal').modal('hide');
         });
 
-        // Retry: clear current QR, regenerate a fresh one, initiate PTZ and restart polling
-        $('#qr-retry-btn').off('click').on('click', function() {
-            var amount = cleanedAmount;
+        // Helper to regenerate QR with a new order ID
+        function regenerateQr(amountValue) {
+            var amount = amountValue;
             var orderId = 'POS-' + Date.now();
             var description = 'POS QR Payment';
             var subdomain = '{{ $subdomain ?? "" }}';
+
             // Clear any current polling & QR
-            if (qrPollInterval) { clearInterval(qrPollInterval); qrPollInterval = null; }
-            if (qrPollStopTimer) { clearTimeout(qrPollStopTimer); qrPollStopTimer = null; }
+            clearQrTimers();
             $('#qr-payment-img').attr('src', '');
             $('#qr-order-id').text('Order: ' + orderId);
             $('#qr-status').html('<span class="text-info"><i class="fa fa-spinner fa-spin mr-1"></i> Awaiting Payment...</span>');
             $('#qr-retry-btn').hide();
+            $('#qr-timer').text('');
 
             $.ajax({
                 url: '/create-powertranz-transaction',
@@ -1756,6 +1792,7 @@ $(document).ready(function(){
                             subdomain: subdomain
                         });
                         $('#qr-payment-img').attr('src', qrUrl);
+                        startQrCountdown(function() { regenerateQr(amountValue); });
                         startPolling(orderId);
                     } else {
                         console.log('Error creating QR PowerTranz transaction:', response.error);
@@ -1765,6 +1802,11 @@ $(document).ready(function(){
                     console.log('Failed to create QR PowerTranz transaction:', error);
                 }
             });
+        }
+
+        // Retry: clear current QR, regenerate a fresh one, initiate PTZ and restart polling
+        $('#qr-retry-btn').off('click').on('click', function() {
+            regenerateQr(cleanedAmount);
         });
     });
 });
