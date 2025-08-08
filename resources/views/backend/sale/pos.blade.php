@@ -790,6 +790,12 @@
                                     <button style="background: #4CAF50" type="button" class="btn btn-sm btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="cash-btn"><i class="fa fa-money"></i> {{__('db.Cash')}}</button>
                                 </div>
                                 @endif
+                                <!-- QR Payment button (separate flow) -->
+                                <div class="column-5">
+                                    <button style="background: #6A1B9A" type="button" class="btn btn-sm btn-custom payment-btn" id="qr-payment-btn">
+                                        <i class="fa fa-qrcode"></i> QR Payment
+                                    </button>
+                                </div>
                                 @if(in_array("card",$options))
                                 <div class="column-5">
                                     <button style="background: #2196F3" type="button" class="btn btn-sm btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="credit-card-btn"><i class="fa fa-credit-card"></i> {{__('db.Card')}}</button>
@@ -903,14 +909,6 @@
                                                 <input type="text" name="paying_amount[]" class="form-control paying_amount numkey" required step="any">
                                             </div>
                                         </div>
-                                        <!-- QR Code for Cash Payment -->
-                                        <div class="row" id="cash-qr-row" style="display:none;">
-                                            <div class="col-12 text-center">
-                                                <label><i class="fa fa-qrcode mr-1"></i> Scan to Pay with PowerTranz</label>
-                                                <br>
-                                                <img id="cash-qr-img" src="" alt="Cash Payment QR" style="max-width:180px; margin: 0 auto; display:block;"/>
-                                            </div>
-                                        </div>
                                         <div class="row add-more-row mt-2">
                                             <div class="col-md-12 text-center"><button class="btn btn-info add-more">+ {{__('db.Add More Payment')}}</button></div>
                                         </div>
@@ -946,6 +944,37 @@
                                             <button id="submit-btn" type="button" class="btn btn-primary btn-lg px-5 py-2"><i class="fa fa-check-circle mr-2"></i> Confirm Payment</button>
                                         </div>
                                     </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QR Payment Modal -->
+                <div id="qr-payment-modal" tabindex="-1" role="dialog" aria-labelledby="qrPaymentLabel" aria-hidden="true" class="modal fade text-left">
+                    <div role="document" class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header align-items-center">
+                                <h5 id="qrPaymentLabel" class="modal-title"><i class="fa fa-qrcode mr-2"></i> QR Payment</h5>
+                                <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+                            </div>
+                            <div class="modal-body">
+                                <!-- Confirm section -->
+                                <div id="qr-confirm-section" class="text-center">
+                                    <p class="mb-3">Proceed with QR payment for amount</p>
+                                    <h3 class="mb-4"><span id="qr-confirm-amount">$0.00</span></h3>
+                                    <div>
+                                        <button type="button" class="btn btn-success" id="qr-confirm-yes"><i class="fa fa-check mr-1"></i> Yes</button>
+                                        <button type="button" class="btn btn-secondary ml-2" id="qr-confirm-no"><i class="fa fa-times mr-1"></i> No</button>
+                                    </div>
+                                </div>
+                                <!-- QR display section -->
+                                <div id="qr-display-section" class="text-center" style="display:none;">
+                                    <label class="mb-2"><i class="fa fa-qrcode mr-1"></i> Scan to Pay with PowerTranz</label>
+                                    <img id="qr-payment-img" src="" alt="QR Payment" style="max-width:220px; margin: 0 auto; display:block;"/>
+                                    <p class="mt-3 text-muted" id="qr-order-id" style="font-size: 12px;"></p>
+                                    <div id="qr-status" class="mt-2"></div>
+                                    <button type="button" id="qr-retry-btn" class="btn btn-warning mt-2" style="display:none;"><i class="fa fa-refresh mr-1"></i> Retry</button>
                                 </div>
                             </div>
                         </div>
@@ -1558,15 +1587,66 @@ $(document).ready(function(){
     
     // Note: PowerTranz transaction will be created when QR code is generated
     
+    // Track active QR polling so retry can cancel it
+    var qrPollInterval = null;
+    var qrPollStopTimer = null;
+    var lastQrOrderId = null;
+
     // Function to start polling for transaction status
     function startPolling(orderId) {
-        var pollInterval = setInterval(function() {
+        // Cancel any previous polling
+        if (qrPollInterval) {
+            clearInterval(qrPollInterval);
+            qrPollInterval = null;
+        }
+        if (qrPollStopTimer) {
+            clearTimeout(qrPollStopTimer);
+            qrPollStopTimer = null;
+        }
+
+        lastQrOrderId = orderId;
+
+        qrPollInterval = setInterval(function() {
             $.ajax({
                 url: '/powertranz-transaction-status/' + orderId,
                 type: 'GET',
                 success: function(statusResponse) {
                     if (statusResponse.success) {
                         console.log('Polling - Transaction Status:', statusResponse.transaction.status, '| Order ID:', statusResponse.transaction.order_id, '| Amount:', statusResponse.transaction.amount);
+
+                        // Handle UI for QR flow if modal is open
+                        var isQrVisible = $('#qr-display-section').is(':visible');
+                        if (isQrVisible) {
+                            var $status = $('#qr-status');
+                            var $retry = $('#qr-retry-btn');
+                            if (statusResponse.transaction.status === 'completed') {
+                                // Success tick and continue sale
+                                $status.html('<span class="text-success"><i class="fa fa-check-circle mr-1"></i> Payment Completed</span>');
+                                $retry.hide();
+                                // Stop polling and finalize sale
+                                if (qrPollInterval) {
+                                    clearInterval(qrPollInterval);
+                                    qrPollInterval = null;
+                                }
+                                if (qrPollStopTimer) {
+                                    clearTimeout(qrPollStopTimer);
+                                    qrPollStopTimer = null;
+                                }
+                                // Optionally auto-close QR modal and submit sale
+                                setTimeout(function() {
+                                    $('#qr-payment-modal').modal('hide');
+                                    // Trigger existing submit flow
+                                    $('.payment-form').submit();
+                                }, 1200);
+                            } else if (statusResponse.transaction.status === 'failed' || statusResponse.transaction.status === 'declined' || statusResponse.transaction.status === 'error') {
+                                $status.html('<span class="text-danger"><i class="fa fa-times-circle mr-1"></i> Payment Failed</span>');
+                                $retry.show();
+                            } else {
+                                // pending/in-progress
+                                $status.html('<span class="text-info"><i class="fa fa-spinner fa-spin mr-1"></i> Awaiting Payment...</span>');
+                                $retry.hide();
+                            }
+                        }
                     } else {
                         console.log('Polling - Error getting transaction status:', statusResponse.message);
                     }
@@ -1578,62 +1658,61 @@ $(document).ready(function(){
         }, 2000); // Poll every 2 seconds
         
         // Stop polling after 30 seconds (15 calls)
-        setTimeout(function() {
-            clearInterval(pollInterval);
+        qrPollStopTimer = setTimeout(function() {
+            if (qrPollInterval) {
+                clearInterval(qrPollInterval);
+                qrPollInterval = null;
+            }
             console.log('Polling stopped after 30 seconds');
         }, 120000);
     }
     
-    // Show QR code when cash is selected in payment modal
-    $('select[name="paid_by_id_select[]"]').on('change', function() {
-        var val = $(this).val();
-        if(val == '1') { // Cash
-            $('#cash-qr-row').show();
-            // Get payment amount and generate QR with PowerTranz payment link
-            var amountText = $('#grand-total').text();
-            var amountInput = $('input[name="grand_total"]').val();
-            var amount = amountText || amountInput || '0';
-            
-            // Clean the amount - remove currency symbols and extra spaces
-            amount = amount.toString().replace(/[^\d.-]/g, '');
-            if (!amount || amount === '0' || amount === '') {
-                amount = '60.00'; // Default amount if none found
-            }
-            
-            console.log('Debug - Amount from grand-total text:', amountText);
-            console.log('Debug - Amount from grand-total input:', amountInput);
-            console.log('Debug - Final cleaned amount being sent:', amount);
+    // QR Payment separate flow
+    $('#qr-payment-btn').on('click', function() {
+        // Prepare confirmation modal
+        var amountText = $('#grand-total').text() || $('input[name="grand_total"]').val() || '0';
+        var cleanedAmount = amountText.toString().replace(/[^\d.-]/g, '');
+        if (!cleanedAmount || cleanedAmount === '0') {
+            cleanedAmount = '0.00';
+        }
+        // Display in confirm section
+        $('#qr-confirm-amount').text(amountText);
+        $('#qr-display-section').hide();
+        $('#qr-confirm-section').show();
+        $('#qr-payment-modal').modal('show');
+
+        // Wire up confirm buttons
+        $('#qr-confirm-yes').off('click').on('click', function() {
+            // Proceed to generate QR
+            var amount = cleanedAmount;
             var orderId = 'POS-' + Date.now();
-            var description = 'POS Cash Payment';
+            var description = 'POS QR Payment';
             var subdomain = '{{ $subdomain ?? "" }}';
-            console.log('Debug - Subdomain being sent (change event):', subdomain);
-            var qrUrl = '/public/qr-cash.php?' + $.param({
-                amount: amount,
-                order_id: orderId,
-                description: description,
-                subdomain: subdomain
-            });
-            console.log('Debug - QR URL generated (change event):', qrUrl);
-            $('#cash-qr-img').attr('src', qrUrl);
-            
-            // Create PowerTranz transaction for QR code generation
+
+            // Show QR section
+            $('#qr-display-section').show();
+            $('#qr-confirm-section').hide();
+            $('#qr-payment-img').attr('src', ''); // clear existing QR first
+            $('#qr-order-id').text('Order: ' + orderId);
+            $('#qr-status').html('<span class="text-info"><i class="fa fa-spinner fa-spin mr-1"></i> Awaiting Payment...</span>');
+            $('#qr-retry-btn').hide();
+
+            // Create PowerTranz transaction for polling
             $.ajax({
                 url: '/create-powertranz-transaction',
                 type: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                data: {
-                    order_id: orderId,
-                    amount: amount,
-                    description: description
-                },
+                headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                data: { order_id: orderId, amount: amount, description: description },
                 success: function(response) {
                     if (response.success) {
-                        console.log('QR PowerTranz Transaction Created:', response.message);
-                        console.log('QR Transaction Details:', response.transaction);
-                        
-                        // Start polling for transaction status
+                        // After successful initiate, generate fresh QR
+                        var qrUrl = '/public/qr-cash.php?' + $.param({
+                            amount: amount,
+                            order_id: orderId,
+                            description: description,
+                            subdomain: subdomain
+                        });
+                        $('#qr-payment-img').attr('src', qrUrl);
                         startPolling(orderId);
                     } else {
                         console.log('Error creating QR PowerTranz transaction:', response.error);
@@ -1643,61 +1722,40 @@ $(document).ready(function(){
                     console.log('Failed to create QR PowerTranz transaction:', error);
                 }
             });
-        } else {
-            $('#cash-qr-row').hide();
-            $('#cash-qr-img').attr('src', '');
-        }
-    });
-    // Also trigger on modal open (in case cash is pre-selected)
-    $('#add-payment').on('shown.bs.modal', function(){
-        var val = $('select[name="paid_by_id_select[]"]').val();
-        if(val == '1') {
-            $('#cash-qr-row').show();
-            // Get payment amount and generate QR with PowerTranz payment link
-            var amountText = $('#grand-total').text();
-            var amountInput = $('input[name="grand_total"]').val();
-            var amount = amountText || amountInput || '0';
-            
-            // Clean the amount - remove currency symbols and extra spaces
-            amount = amount.toString().replace(/[^\d.-]/g, '');
-            if (!amount || amount === '0' || amount === '') {
-                amount = '60.00'; // Default amount if none found
-            }
-            
-            console.log('Debug - Amount from grand-total text:', amountText);
-            console.log('Debug - Amount from grand-total input:', amountInput);
-            console.log('Debug - Final cleaned amount being sent:', amount);
+        });
+
+        $('#qr-confirm-no').off('click').on('click', function() {
+            $('#qr-payment-modal').modal('hide');
+        });
+
+        // Retry: clear current QR, regenerate a fresh one, initiate PTZ and restart polling
+        $('#qr-retry-btn').off('click').on('click', function() {
+            var amount = cleanedAmount;
             var orderId = 'POS-' + Date.now();
-            var description = 'POS Cash Payment';
+            var description = 'POS QR Payment';
             var subdomain = '{{ $subdomain ?? "" }}';
-            console.log('Debug - Subdomain being sent (modal open):', subdomain);
-            var qrUrl = '/public/qr-cash.php?' + $.param({
-                amount: amount,
-                order_id: orderId,
-                description: description,
-                subdomain: subdomain
-            });
-            console.log('Debug - QR URL generated (modal open):', qrUrl);
-            $('#cash-qr-img').attr('src', qrUrl);
-            
-            // Create PowerTranz transaction for QR code generation
+            // Clear any current polling & QR
+            if (qrPollInterval) { clearInterval(qrPollInterval); qrPollInterval = null; }
+            if (qrPollStopTimer) { clearTimeout(qrPollStopTimer); qrPollStopTimer = null; }
+            $('#qr-payment-img').attr('src', '');
+            $('#qr-order-id').text('Order: ' + orderId);
+            $('#qr-status').html('<span class="text-info"><i class="fa fa-spinner fa-spin mr-1"></i> Awaiting Payment...</span>');
+            $('#qr-retry-btn').hide();
+
             $.ajax({
                 url: '/create-powertranz-transaction',
                 type: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                data: {
-                    order_id: orderId,
-                    amount: amount,
-                    description: description
-                },
+                headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                data: { order_id: orderId, amount: amount, description: description },
                 success: function(response) {
                     if (response.success) {
-                        console.log('QR PowerTranz Transaction Created:', response.message);
-                        console.log('QR Transaction Details:', response.transaction);
-                        
-                        // Start polling for transaction status
+                        var qrUrl = '/public/qr-cash.php?' + $.param({
+                            amount: amount,
+                            order_id: orderId,
+                            description: description,
+                            subdomain: subdomain
+                        });
+                        $('#qr-payment-img').attr('src', qrUrl);
                         startPolling(orderId);
                     } else {
                         console.log('Error creating QR PowerTranz transaction:', response.error);
@@ -1707,10 +1765,7 @@ $(document).ready(function(){
                     console.log('Failed to create QR PowerTranz transaction:', error);
                 }
             });
-        } else {
-            $('#cash-qr-row').hide();
-            $('#cash-qr-img').attr('src', '');
-        }
+        });
     });
 });
 </script>
