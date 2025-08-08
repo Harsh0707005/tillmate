@@ -1594,7 +1594,7 @@ $(document).ready(function(){
     // Note: PowerTranz transaction will be created when QR code is generated
     
     // Configurable QR/poll timeout duration in seconds
-    var QR_TIMEOUT_SECONDS = 60; // adjust as needed or read from settings
+    var QR_TIMEOUT_SECONDS = 180; // 3 minutes
 
     // Track active QR polling so retry can cancel it
     var qrPollInterval = null;
