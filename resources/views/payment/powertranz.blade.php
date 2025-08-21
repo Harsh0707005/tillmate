@@ -335,6 +335,13 @@
                 if (result.status === '3ds2_required' && result.isoResponseCode === 'SP4') {
                     showStatus('3DS2 Authentication Required - Loading secure payment form...');
                     
+                    // Store order ID for later use
+                    const powerTranzOrderId = result.orderId;
+                    console.log('PowerTranz Order ID:', powerTranzOrderId);
+                    
+                    // Note: SpiToken expires in 5 minutes - user must complete 3DS2 quickly
+                    console.log('⚠️ SpiToken expires in 5 minutes - complete 3DS2 authentication quickly');
+                    
                     // Show iframe container
                     iframeContainer.style.display = 'block';
                     paymentForm.style.display = 'none';
@@ -399,7 +406,7 @@
 
             } catch (error) {
                 console.error('Payment error:', error);
-                await notifyTenant('failed', order_id, subdomainFromUrl);
+                await notifyTenant('failed', orderId, subdomainFromUrl);
                 showStatus('❌ ' + error.message, true);
                 
                 payButton.disabled = false;
