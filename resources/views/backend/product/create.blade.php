@@ -1686,6 +1686,12 @@
                               else if(response.responseJSON.errors.code) {
                                   $("#code-error").text(response.responseJSON.errors.code);
                               }
+                              // re-enable submit button on error
+                              $('#submit-btn').prop('disabled', false).html('{{__("db.add_product")}}');
+                            },
+                            complete:function(){
+                                // if not redirected, ensure button is reset
+                                $('#submit-btn').prop('disabled', false).html('{{__("db.add_product")}}');
                             },
                         });
                     }
@@ -1739,6 +1745,8 @@
                   console.log(error, 'hi');
               }
             }
+            // re-enable submit button on any dropzone error
+            $('#submit-btn').prop('disabled', false).html('{{__("db.add_product")}}');
         },
         successmultiple: function (file, response) {
             location.href = '../products';

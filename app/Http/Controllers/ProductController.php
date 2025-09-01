@@ -287,7 +287,27 @@ class ProductController extends Controller
                 else
                     $tax_method = __('db.Inclusive');
 
-                $nestedData['product'] = array( '[ "'.$product->type.'"', ' "'.$product->name.'"', ' "'.$product->code.'"', ' "'.$nestedData['brand'].'"', ' "'.$nestedData['category'].'"', ' "'.$nestedData['unit'].'"', ' "'.$product->cost.'"', ' "'.$product->price.'"', ' "'.$tax.'"', ' "'.$tax_method.'"', ' "'.$product->alert_quantity.'"', ' "'.preg_replace('/\s+/S', " ", $product->product_details).'"', ' "'.$product->id.'"', ' "'.$product->product_list.'"', ' "'.$product->variant_list.'"', ' "'.$product->qty_list.'"', ' "'.$product->price_list.'"', ' "'.$nestedData['qty'].'"', ' "'.$product->image.'"', ' "'.$product->is_variant.'"]'
+                $nestedData['product'] = array(
+                    $product->type,
+                    $product->name,
+                    $product->code,
+                    $nestedData['brand'],
+                    $nestedData['category'],
+                    $nestedData['unit'],
+                    $product->cost,
+                    $product->price,
+                    $tax,
+                    $tax_method,
+                    $product->alert_quantity,
+                    preg_replace('/\s+/S', " ", $product->product_details),
+                    $product->id,
+                    $product->product_list,
+                    $product->variant_list,
+                    $product->qty_list,
+                    $product->price_list,
+                    $nestedData['qty'],
+                    $product->image,
+                    $product->is_variant
                 );
                 //$nestedData['imagedata'] = DNS1D::getBarcodePNG($product->code, $product->barcode_symbology);
                 $data[] = $nestedData;
@@ -1894,8 +1914,45 @@ class ProductController extends Controller
 
     public function deleteBySelection(Request $request)
     {
+        // Log the deletion request for debugging
+        \Log::info('Product deletion request received', [
+            'method' => 'deleteBySelection',
+            'request_data' => $request->all(),
+            'product_ids' => $request['productIdArray'] ?? [],
+            'user_id' => auth()->id(),
+            'timestamp' => now()
+        ]);
+        
         $product_id = $request['productIdArray'];
-        foreach ($product_id as $id) {
+        
+        // Validate product IDs
+        if (empty($product_id) || !is_array($product_id)) {
+            \Log::error('Invalid product ID array received', [
+                'product_ids' => $product_id,
+                'type' => gettype($product_id)
+            ]);
+            return 'Error: Invalid product selection!';
+        }
+        
+        // Filter out empty or invalid IDs
+        $valid_product_ids = array_filter($product_id, function($id) {
+            return !empty($id) && is_numeric($id);
+        });
+        
+        if (empty($valid_product_ids)) {
+            \Log::error('No valid product IDs found after filtering', [
+                'original_ids' => $product_id,
+                'valid_ids' => $valid_product_ids
+            ]);
+            return 'Error: No valid products selected for deletion!';
+        }
+        
+        \Log::info('Processing deletion for valid product IDs', [
+            'original_ids' => $product_id,
+            'valid_ids' => $valid_product_ids
+        ]);
+        
+        foreach ($valid_product_ids as $id) {
             $lims_product_data = Product::findOrFail($id);
             $lims_product_data->is_active = false;
             $lims_product_data->save();
@@ -1909,7 +1966,14 @@ class ProductController extends Controller
         }
         $this->cacheForget('product_list');
         $this->cacheForget('product_list_with_variant');
-        return 'Product deleted successfully!';
+        
+        $deleted_count = count($valid_product_ids);
+        \Log::info('Product deletion completed successfully', [
+            'deleted_count' => $deleted_count,
+            'deleted_ids' => $valid_product_ids
+        ]);
+        
+        return $deleted_count . ' product(s) deleted successfully!';
     }
 
     public function destroy($id)

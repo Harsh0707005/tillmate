@@ -454,6 +454,8 @@
                 $(row).addClass('product-link');
                 $(row).attr('data-product', data['product']);
                 $(row).attr('data-imagedata', data['imagedata']);
+                // store numeric product id explicitly to avoid parsing issues
+                $(row).data('productId', data['id']);
             },
             "columns": columns,
             'language': {
@@ -584,11 +586,22 @@
                             product_id.length = 0;
                             $(':checkbox:checked').each(function(i){
                                 if(i){
-                                    var product_data = $(this).closest('tr').data('product');
-                                    if(product_data)
-                                        product_id[i-1] = product_data[12];
+                                    var $row = $(this).closest('tr');
+                                    var explicitId = $row.data('productId');
+                                    if(explicitId !== undefined && explicitId !== null) {
+                                        product_id.push(parseInt(explicitId));
+                                    } else {
+                                        var product_data = $row.data('product');
+                                        if(product_data && product_data[12] !== undefined) {
+                                            var fallbackId = parseInt(product_data[12]);
+                                            if(!isNaN(fallbackId)) product_id.push(fallbackId);
+                                        }
+                                    }
                                 }
                             });
+                            // ensure only valid numeric ids are sent
+                            product_id = product_id.filter(function(v){ return typeof v === 'number' && !isNaN(v); });
+                            console.log('Final product_id array before deletion:', product_id);
                             if(product_id.length && confirmDelete()) {
                                 $.ajax({
                                     type:'POST',
