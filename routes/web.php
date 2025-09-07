@@ -46,6 +46,8 @@ Route::post('payment/{payment_method}/pay/cancel', 'Payment\PaymentController@pa
 Route::get('/powertranz/payment', 'Payment\PowerTranzController@showPaymentPage')->name('powertranz.payment');
 Route::post('/powertranz/initiate-payment', 'Payment\PowerTranzController@initiatePayment')->name('powertranz.initiate');
 Route::post('/powertranz/payment-response', 'Payment\PowerTranzController@paymentResponse')->name('powertranz.response');
+Route::get('/powertranz/config', 'Payment\PowerTranzController@getConfig')->name('powertranz.config');
+Route::get('/powertranz/validate-settings', 'Payment\PowerTranzController@validateSettings')->name('powertranz.validate');
 
 // Paystack
 Route::get('/payment/paystack/pay/callback', 'Payment\PaymentController@handleGatewayCallback')->name('payment.pay.callback');

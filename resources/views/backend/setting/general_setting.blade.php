@@ -333,6 +333,44 @@
                                     </div>
                                 @endif
                             </div>
+                            
+                            <!-- PowerTranz Settings Section -->
+                            <div class="row mt-4">
+                                <div class="col-md-12">
+                                    <h5 class="mb-3">PowerTranz Payment Gateway Settings</h5>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>PowerTranz ID</label>
+                                        <input type="text" name="powertranz_id" class="form-control" value="@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_id}}@endif" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>PowerTranz Password</label>
+                                        <input type="password" name="powertranz_password" class="form-control" value="@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_password}}@endif" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Hosted Page</label>
+                                        <input type="text" name="powertranz_hosted_page" class="form-control" value="@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_hosted_page}}@endif" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Page Name</label>
+                                        <input type="text" name="powertranz_page_name" class="form-control" value="@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_page_name}}@endif" />
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label>PowerTranz Details</label>
+                                        <textarea name="powertranz_details" class="form-control" rows="3">@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_details}}@endif</textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            
                             <div class="form-group">
                                 <input type="submit" value="{{__('db.submit')}}" class="btn btn-primary">
                             </div>

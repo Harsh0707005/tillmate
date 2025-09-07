@@ -277,6 +277,11 @@ class SettingController extends Controller
         $general_setting->expiry_type = $data['expiry_type'];
         $general_setting->expiry_value = $data['expiry_value'];
         $general_setting->app_key = $data['app_key'];
+        $general_setting->powertranz_id = $data['powertranz_id'];
+        $general_setting->powertranz_password = $data['powertranz_password'];
+        $general_setting->powertranz_hosted_page = $data['powertranz_hosted_page'];
+        $general_setting->powertranz_page_name = $data['powertranz_page_name'];
+        $general_setting->powertranz_details = $data['powertranz_details'];
 
         $logo = $request->site_logo;
         if ($logo) {
@@ -289,6 +294,7 @@ class SettingController extends Controller
         }
         $general_setting->save();
         cache()->forget('general_setting');
+        cache()->forget('powertranz_config'); // Clear PowerTranz config cache when settings are updated
 
         return redirect()->back()->with('message', __('db.Data updated successfully'));
     }

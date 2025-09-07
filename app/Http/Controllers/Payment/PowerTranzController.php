@@ -5,9 +5,12 @@ namespace App\Http\Controllers\Payment;
 use App\Http\Controllers\Controller;
 use App\Models\PowerTranzTransaction;
 use App\Models\TenantPowerTranzTransaction;
+use App\Models\GeneralSetting;
+use App\Models\landlord\Tenant;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
+use Stancl\Tenancy\Facades\Tenancy;
 
 class PowerTranzController extends Controller
 {
@@ -15,15 +18,45 @@ class PowerTranzController extends Controller
 
     public function __construct()
     {
-        $this->config = [
-            'powerTranzId' => '88806118',
-            'powerTranzPassword' => env('POWERTRANZ_PASSWORD', 'vqdFsvqtUFgNeqaAFzjeyYbMMrzQyOjhYXha8GoBdnWAX8MPAZU2OS'), // TODO: Replace with actual merchant password
-            'merchantResponseUrl' => url('/powertranz/payment-response'),
-            'hostedPage' => [
-                'pageSet' => 'PTZ/TEST2',
-                'pageName' => 'TEST2'
-            ]
-        ];
+        // Do not pre-load configuration here. It will be loaded per-request within tenant context.
+    }
+
+    private function loadPowerTranzConfig()
+    {
+        try {
+            $generalSetting = GeneralSetting::latest()->first();
+            
+            if (!$generalSetting) {
+                throw new \Exception('General settings not found');
+            }
+
+            // Validate required PowerTranz settings
+            if (empty($generalSetting->powertranz_id) || empty($generalSetting->powertranz_password)) {
+                throw new \Exception('PowerTranz credentials not configured. Please configure PowerTranz settings in General Settings.');
+            }
+
+            $this->config = [
+                'powerTranzId' => $generalSetting->powertranz_id,
+                'powerTranzPassword' => $generalSetting->powertranz_password,
+                'merchantResponseUrl' => url('/powertranz/payment-response'),
+                'hostedPage' => [
+                    'pageSet' => $generalSetting->powertranz_hosted_page ?: 'PTZ/TEST2',
+                    'pageName' => $generalSetting->powertranz_page_name ?: 'TEST2'
+                ],
+                'details' => $generalSetting->powertranz_details
+            ];
+
+            \Log::info('PowerTranz config loaded from database:', [
+                'powerTranzId' => $this->config['powerTranzId'],
+                'hostedPage' => $this->config['hostedPage'],
+                'hasDetails' => !empty($this->config['details']),
+                'merchantResponseUrl' => $this->config['merchantResponseUrl']
+            ]);
+
+        } catch (\Exception $e) {
+            \Log::error('Failed to load PowerTranz config from database:', ['error' => $e->getMessage()]);
+            throw $e;
+        }
     }
 
     private function generateTransactionId()
@@ -39,6 +72,34 @@ class PowerTranzController extends Controller
     public function initiatePayment(Request $request)
     {
         try {
+            // Initialize tenant context based on subdomain, if provided
+            $subdomain = $request->input('subdomain');
+            $initializedTenant = false;
+            if ($subdomain) {
+                $tenant = Tenant::whereHas('domains', function($q) use ($subdomain) {
+                    $q->where('domain', 'like', $subdomain . '.%');
+                })->first();
+
+                if ($tenant) {
+                    Tenancy::initialize($tenant);
+                    $initializedTenant = true;
+                }
+            }
+
+            // Refresh config in case settings were updated (now in tenant context if initialized)
+            $this->loadPowerTranzConfig();
+            // Ensure the response URL carries subdomain for callback routing
+            if (!empty($subdomain)) {
+                $this->config['merchantResponseUrl'] = url('/powertranz/payment-response') . '?subdomain=' . $subdomain;
+            }
+            
+            // Validate PowerTranz configuration
+            if (empty($this->config['powerTranzId']) || empty($this->config['powerTranzPassword'])) {
+                return response()->json([
+                    'error' => 'PowerTranz credentials not configured. Please configure PowerTranz settings in General Settings.'
+                ], 400);
+            }
+
             $request->validate([
                 'amount' => 'required|numeric',
                 'currency' => 'string',
@@ -192,19 +253,30 @@ class PowerTranzController extends Controller
                 throw new \Exception($errorMessage);
             }
 
-            return response()->json([
+            $responseJson = [
                 'status' => 'success',
                 'redirectData' => $responseData['RedirectData'] ?? null,
                 'spiToken' => $responseData['SpiToken'] ?? null,
                 'transactionId' => $transactionRequest['TransactionIdentifier'],
                 'orderId' => $orderIdentifier,
                 'isoResponseCode' => $responseData['IsoResponseCode'] ?? null
-            ]);
+            ];
+
+            return response()->json($responseJson);
 
         } catch (\Exception $e) {
             return response()->json([
                 'error' => $e->getMessage()
             ], 500);
+        } finally {
+            // End tenant context if it was initialized here
+            try {
+                if (tenant()) {
+                    Tenancy::end();
+                }
+            } catch (\Throwable $t) {
+                // ignore
+            }
         }
     }
 
@@ -312,6 +384,23 @@ class PowerTranzController extends Controller
         $this->middleware('web');
         
         try {
+            // Initialize tenant based on subdomain passed via query (or body)
+            $subdomain = $request->query('subdomain') ?: $request->input('subdomain');
+            $initializedTenant = false;
+            if ($subdomain) {
+                $tenant = \App\Models\landlord\Tenant::whereHas('domains', function($q) use ($subdomain) {
+                    $q->where('domain', 'like', $subdomain . '.%');
+                })->first();
+
+                if ($tenant) {
+                    Tenancy::initialize($tenant);
+                    $initializedTenant = true;
+                }
+            }
+
+            // Refresh config in case settings were updated (now in tenant context if initialized)
+            $this->loadPowerTranzConfig();
+            
             \Log::info('PowerTranz 3DS2 Response received:', $request->all());
 
             // Handle both POST and GET requests
@@ -479,6 +568,15 @@ class PowerTranzController extends Controller
                 'message' => 'Error processing payment response: ' . $e->getMessage(),
                 'isIframe' => true
             ]);
+        } finally {
+            // End tenant context if initialized here
+            try {
+                if (tenant()) {
+                    Tenancy::end();
+                }
+            } catch (\Throwable $t) {
+                // ignore
+            }
         }
     }
 
@@ -513,5 +611,66 @@ class PowerTranzController extends Controller
         $amount = floatval($amountStr);
         
         return view('payment.powertranz', compact('amount', 'orderId', 'description', 'subdomain'));
+    }
+
+    /**
+     * Get the current PowerTranz configuration (for debugging/admin purposes)
+     */
+    public function getConfig()
+    {
+        return response()->json(['message' => 'Not available'], 404);
+    }
+
+    /**
+     * Validate PowerTranz settings from database
+     */
+    public function validateSettings()
+    {
+        try {
+            $generalSetting = GeneralSetting::latest()->first();
+            
+            if (!$generalSetting) {
+                return response()->json([
+                    'valid' => false,
+                    'error' => 'General settings not found'
+                ], 404);
+            }
+
+            $errors = [];
+            
+            if (empty($generalSetting->powertranz_id)) {
+                $errors[] = 'PowerTranz ID is required';
+            }
+            
+            if (empty($generalSetting->powertranz_password)) {
+                $errors[] = 'PowerTranz Password is required';
+            }
+            
+            if (empty($generalSetting->powertranz_hosted_page)) {
+                $errors[] = 'Hosted Page is required';
+            }
+            
+            if (empty($generalSetting->powertranz_page_name)) {
+                $errors[] = 'Page Name is required';
+            }
+
+            if (!empty($errors)) {
+                return response()->json([
+                    'valid' => false,
+                    'errors' => $errors
+                ], 400);
+            }
+
+            return response()->json([
+                'valid' => true,
+                'message' => 'PowerTranz settings are properly configured'
+            ]);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'valid' => false,
+                'error' => 'Error validating settings: ' . $e->getMessage()
+            ], 500);
+        }
     }
 }

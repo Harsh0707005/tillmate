@@ -20,6 +20,16 @@
     .pos-page [class*=col-] {padding: 0 10px}
     .pos-page #myTable [class*=col-] {padding: .5rem}
     .pos-page #myTable tr th {background: #f5f6f7;color:#5e5873}
+    /* Disabled QR Payment button styles */
+    #qr-payment-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed !important;
+        background: #6c757d !important;
+    }
+    #qr-payment-btn:disabled:hover {
+        background: #6c757d !important;
+        transform: none !important;
+    }
     .product-btns{margin:5px -5px}
     .edit-product{white-space: break-spaces;font-size:13px;font-weight:500;text-align:left;padding:0 0!important}
     .edit-product i{color:#00cec9}
@@ -792,9 +802,15 @@
                                 @endif
                                 <!-- QR Payment button (separate flow) -->
                                 <div class="column-5">
-                                    <button style="background: #6A1B9A" type="button" class="btn btn-sm btn-custom payment-btn" id="qr-payment-btn">
-                                        <i class="fa fa-qrcode"></i> QR Payment
-                                    </button>
+                                    @if($powertranz_config['is_configured'])
+                                        <button style="background: #6A1B9A" type="button" class="btn btn-sm btn-custom payment-btn" id="qr-payment-btn">
+                                            <i class="fa fa-qrcode"></i> QR Payment
+                                        </button>
+                                    @else
+                                        <button style="background: #6c757d; opacity: 0.6; cursor: pointer;" type="button" class="btn btn-sm btn-custom payment-btn" id="qr-payment-btn" title="Click to configure PowerTranz settings in General Settings">
+                                            <i class="fa fa-qrcode"></i> QR Payment
+                                        </button>
+                                    @endif
                                 </div>
                                 @if(in_array("card",$options))
                                 <div class="column-5">
@@ -862,6 +878,45 @@
                             </div>
                         </div>
                     @endif -->
+                </div>
+
+                <!-- PowerTranz Configuration Modal -->
+                <div id="powertranz-config-modal" tabindex="-1" role="dialog" aria-labelledby="powertranzConfigModalLabel" aria-hidden="true" class="modal fade text-left">
+                    <div role="document" class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="powertranzConfigModalLabel">
+                                    <i class="fa fa-cog"></i> PowerTranz Configuration Required
+                                </h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="alert alert-info">
+                                    <i class="fa fa-info-circle"></i> 
+                                    <strong>QR Payment is not available</strong> because PowerTranz payment gateway is not configured.
+                                </div>
+                                <p><strong>Please configure the following PowerTranz settings in General Settings:</strong></p>
+                                <ul class="list-unstyled">
+                                    <li><i class="fa fa-check-circle text-muted"></i> PowerTranz ID</li>
+                                    <li><i class="fa fa-check-circle text-muted"></i> PowerTranz Password</li>
+                                    <li><i class="fa fa-check-circle text-muted"></i> Hosted Page PageSet</li>
+                                    <li><i class="fa fa-check-circle text-muted"></i> Page Name</li>
+                                    <li><i class="fa fa-check-circle text-muted"></i> Additional Details</li>
+                                </ul>
+                                <p class="text-muted">Once configured, the QR Payment option will be enabled for processing payments.</p>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                                    <i class="fa fa-times"></i> Cancel
+                                </button>
+                                <a href="{{ route('setting.general') }}" target="_blank" class="btn btn-primary">
+                                    <i class="fa fa-cog"></i> Go to General Settings
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- payment modal -->
@@ -1706,6 +1761,13 @@ $(document).ready(function(){
     
     // QR Payment separate flow
     $('#qr-payment-btn').on('click', function() {
+        // Check if PowerTranz is configured
+        @if(!$powertranz_config['is_configured'])
+            // Show PowerTranz configuration modal
+            $('#powertranz-config-modal').modal('show');
+            return false;
+        @endif
+        
         // Prepare confirmation modal
         var amountText = $('#grand-total').text() || $('input[name="grand_total"]').val() || '0';
         var cleanedAmount = amountText.toString().replace(/[^\d.-]/g, '');

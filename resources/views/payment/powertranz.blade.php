@@ -310,7 +310,8 @@
                 phone: formData.get('phone'),
                 address: formData.get('address'),
                 city: formData.get('city'),
-                postalCode: formData.get('postalCode')
+                postalCode: formData.get('postalCode'),
+                subdomain: subdomainFromUrl || '{{ $subdomain ?? '' }}'
             };
 
             try {

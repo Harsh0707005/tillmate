@@ -1633,7 +1633,20 @@ class SaleController extends Controller
             $numberOfInvoice = Sale::count();
             $custom_fields = CustomField::where('belongs_to', 'sale')->get();
 
-            $variables = ['currency_list','role','all_permission', 'lims_customer_list', 'lims_customer_group_all', 'lims_warehouse_list', 'lims_reward_point_setting_data', 'lims_tax_list', 'lims_biller_list', 'lims_pos_setting_data', 'options', 'lims_brand_list', 'lims_category_list', 'lims_table_list', 'lims_coupon_list', 'flag', 'numberOfInvoice', 'custom_fields'];
+            // Get PowerTranz configuration for QR payment button
+            $powertranz_config = Cache::remember('powertranz_config', 60*60*24*30, function () {
+                $setting = GeneralSetting::latest()->first();
+                return [
+                    'is_configured' => !empty($setting->powertranz_id) && !empty($setting->powertranz_password),
+                    'powertranz_id' => $setting->powertranz_id ?? null,
+                    'powertranz_password' => !empty($setting->powertranz_password),
+                    'powertranz_hosted_page' => $setting->powertranz_hosted_page ?? null,
+                    'powertranz_page_name' => $setting->powertranz_page_name ?? null,
+                    'powertranz_details' => $setting->powertranz_details ?? null
+                ];
+            });
+
+            $variables = ['currency_list','role','all_permission', 'lims_customer_list', 'lims_customer_group_all', 'lims_warehouse_list', 'lims_reward_point_setting_data', 'lims_tax_list', 'lims_biller_list', 'lims_pos_setting_data', 'options', 'lims_brand_list', 'lims_category_list', 'lims_table_list', 'lims_coupon_list', 'flag', 'numberOfInvoice', 'custom_fields', 'powertranz_config'];
 
             if(!empty($id)){
                 $lims_sale_data = Sale::find($id);
