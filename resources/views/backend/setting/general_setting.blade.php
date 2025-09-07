@@ -333,7 +333,6 @@
                                     </div>
                                 @endif
                             </div>
-                            
                             <!-- PowerTranz Settings Section -->
                             <div class="row mt-4">
                                 <div class="col-md-12">
@@ -353,8 +352,14 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Hosted Page</label>
-                                        <input type="text" name="powertranz_hosted_page" class="form-control" value="@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_hosted_page}}@endif" />
+                                        <label>Hosted Page PageSet</label>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text">PTZ/</span>
+                                            </div>
+                                            <input type="text" name="powertranz_hosted_page" class="form-control" value="@if($lims_general_setting_data && $lims_general_setting_data->powertranz_hosted_page){{ str_replace('PTZ/', '', $lims_general_setting_data->powertranz_hosted_page) }}@endif" placeholder="TEST2" />
+                                        </div>
+                                        <small class="form-text text-muted">Full PageSet will be: PTZ/[your_input]</small>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -464,6 +469,17 @@
         let code = Math.floor(100000 + Math.random() * 900000); // generates a 6-digit number
         $("#app_key").val(code);
     }
+
+    // Handle PTZ/ prefix for PowerTranz hosted page
+    $('form').on('submit', function() {
+        var hostedPageInput = $('input[name="powertranz_hosted_page"]');
+        var hostedPageValue = hostedPageInput.val().trim();
+        
+        // Only add PTZ/ prefix if there's a value and it doesn't already start with PTZ/
+        if (hostedPageValue && !hostedPageValue.startsWith('PTZ/')) {
+            hostedPageInput.val('PTZ/' + hostedPageValue);
+        }
+    });
 
     @if(!empty($lims_general_setting_data->app_key))
     var installUrl = "{{ $installUrl }}?app_key={{ $lims_general_setting_data->app_key }}";
