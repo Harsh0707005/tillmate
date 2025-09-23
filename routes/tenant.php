@@ -59,6 +59,7 @@ use App\Http\Controllers\ChallanController;
 use App\Http\Controllers\BarcodeController;
 use App\Http\Controllers\InvoiceSettingController;
 use App\Http\Controllers\LabelsController;
+use App\Http\Controllers\WalletController;
 
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
@@ -115,6 +116,8 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
         });
 
         Route::group(['middleware' => ['common', 'auth', 'active']], function() {
+            Route::get('wallet', [WalletController::class, 'index'])->name('wallet.index');
+            Route::post('wallet/create-payment-intent', [WalletController::class, 'createPaymentIntent'])->name('wallet.createPaymentIntent');
 
             Route::get('/languages', [LanguageController::class, 'index'])->name('languages');
             Route::post('/languages/create', [LanguageController::class, 'store']);

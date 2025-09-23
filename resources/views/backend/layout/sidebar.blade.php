@@ -165,6 +165,7 @@
             </ul>
             </li>
             @endif
+            <li><a href="{{ route('wallet.index') }}"> <i class="dripicons-wallet"></i><span>Wallet</span></a></li>
             <?php
                 $index_permission_active = $role_has_permissions_list->where('name', 'purchases-index')->first();
             ?>
@@ -176,7 +177,7 @@
                 $add_permission_active = $role_has_permissions_list->where('name', 'purchases-add')->first();
                 ?>
                 @if($add_permission_active)
-                <li id="purchase-create-menu"><a href="{{route('purchases.create')}}">{{__('db.Add Purchase')}}</a></li>
+                <li id="purchase-create-menu"><a href="{{route('purchases.create')}}">{{ __('db.Add Purchase') }}</a></li>
                 <li id="purchase-import-menu"><a href="{{url('purchases/purchase_by_csv')}}">{{__('db.Import Purchase By CSV')}}</a></li>
                 @endif
             </ul>
