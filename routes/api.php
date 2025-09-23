@@ -50,6 +50,9 @@ use Illuminate\Support\Facades\Route;
 | is assigned the "api" middleware group. Enjoy building your API!
 |
 */
+$webhookMiddleware = ['api', \App\Http\Middleware\Cors::class];
+// Public Stripe webhook (no tenancy middleware)
+Route::post('/stripe/webhook', \App\Http\Controllers\StripeWebhookController::class)->middleware($webhookMiddleware);
 $middleware = [
     'api',
     \App\Http\Middleware\Cors::class,

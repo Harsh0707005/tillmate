@@ -72,6 +72,15 @@ class WalletController extends Controller
                 'body' => json_encode([
                     'amount' => $amountInCents,
                     'currency' => $currency,
+                    // Pass metadata for reconciliation on webhook
+                    'metadata' => [
+                        'tenant_id' => $tenantId,
+                        'wallet_id' => (string) $wallet->id,
+                        'wallet_transaction_id' => (string) $transaction->id,
+                        'reference' => $reference,
+                        'amount' => number_format($amount, 2, '.', ''),
+                        'currency' => strtoupper($currency),
+                    ],
                 ]),
                 'timeout' => 15,
             ]);
@@ -80,6 +89,18 @@ class WalletController extends Controller
             if (!$clientSecret) {
                 return response()->json(['message' => 'Failed to obtain client secret'], 500);
             }
+            // Derive PaymentIntent ID from client secret (format: pi_XXX_secret_YYY)
+            $paymentIntentId = null;
+            if (preg_match('/^(pi_[^_]+)_secret_/i', $clientSecret, $m)) {
+                $paymentIntentId = $m[1];
+            }
+            // Persist PI id for webhook reconciliation
+            $txMeta = (array) ($transaction->meta ?? []);
+            if ($paymentIntentId) {
+                $txMeta['payment_intent_id'] = $paymentIntentId;
+            }
+            $transaction->meta = $txMeta;
+            $transaction->save();
         } catch (\Throwable $e) {
             Log::error('Wallet createPaymentIntent failed', ['error' => $e->getMessage()]);
             return response()->json(['message' => 'Payment initialization failed'], 500);
