@@ -40,6 +40,13 @@ class BatchController extends Controller
                 return;
             }
             $batch->status = 'processing';
+            // Recalculate total from linked non-hold transactions (still pending)
+            $recomputed = TillmateToPpnTransaction::on('saleprosaas_landlord')
+                ->where('batch_id', $batch->id)
+                ->where('isHoldTransaction', false)
+                ->where('status', 'pending')
+                ->sum('amount');
+            $batch->total = round((float) $recomputed, 2);
             $batch->save();
 
             TillmateToPpnTransaction::on('saleprosaas_landlord')
@@ -84,12 +91,20 @@ class BatchController extends Controller
                 }
             }
 
-            // Mark all transactions in this batch as completed (both non-hold and any accidental hold)
+            // Mark all transactions in this batch as completed (non-hold only should be present)
             TillmateToPpnTransaction::on('saleprosaas_landlord')
                 ->where('batch_id', $batch->id)
+                ->where('isHoldTransaction', false)
                 ->whereIn('status', ['pending', 'processing'])
                 ->update(['status' => 'completed']);
 
+            // Recompute total to reflect completion (should become 0)
+            $remaining = TillmateToPpnTransaction::on('saleprosaas_landlord')
+                ->where('batch_id', $batch->id)
+                ->where('isHoldTransaction', false)
+                ->whereIn('status', ['pending', 'processing'])
+                ->sum('amount');
+            $batch->total = round((float) $remaining, 2);
             $batch->status = 'completed';
             $batch->save();
         });
