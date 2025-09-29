@@ -17,15 +17,22 @@ class Wallet extends Model
         'tenant_id',
         'balance',
         'currency',
+        'ppn_hold',
     ];
 
     protected $casts = [
         'balance' => 'decimal:2',
+        'ppn_hold' => 'decimal:2',
     ];
 
     public function transactions(): HasMany
     {
         return $this->hasMany(WalletTransaction::class, 'wallet_id');
+    }
+
+    public function ppnTransactions(): HasMany
+    {
+        return $this->hasMany(TillmateToPpnTransaction::class, 'wallet_id');
     }
 }
 

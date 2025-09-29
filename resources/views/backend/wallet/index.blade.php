@@ -13,6 +13,38 @@
                             <span class="text-muted" style="font-size: 0.85em;">{{ $wallet->currency }}</span>
                         @endif
                     </h3>
+                    @if($wallet)
+                    <div class="mt-3">
+                        <div class="d-flex align-items-center">
+                            <div class="mr-4 text-center">
+                                <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center" style="width:44px;height:44px;">1</div>
+                                <div class="mt-2 small text-muted">Tillmate Received</div>
+                                <div class="font-weight-bold">{{ number_format((float) ($stripeCompleted ?? 0), 2) }} {{ $wallet->currency }}</div>
+                            </div>
+                            <div class="flex-fill" style="height:2px;background:linear-gradient(90deg,#ccc,#999);"></div>
+                            <div class="mx-4 text-center">
+                                <div class="rounded-circle bg-warning text-white d-inline-flex align-items-center justify-content-center" style="width:44px;height:44px;">2</div>
+                                <div class="mt-2 small text-muted">Processing PPN Transactions</div>
+                                <div class="font-weight-bold">{{ number_format((float) ($ppnPendingNonHold ?? 0), 2) }} {{ $wallet->currency }}</div>
+                                <div class="small text-muted">Processing: {{ number_format((float) ($ppnProcessingNonHold ?? 0), 2) }}</div>
+                            </div>
+                            <div class="flex-fill" style="height:2px;background:linear-gradient(90deg,#ccc,#999);"></div>
+                            <div class="mx-4 text-center">
+                                <div class="rounded-circle bg-secondary text-white d-inline-flex align-items-center justify-content-center" style="width:44px;height:44px;">3</div>
+                                <div class="mt-2 small text-muted">PPN Hold</div>
+                                <div class="font-weight-bold">{{ number_format((float) ($wallet->ppn_hold ?? 0), 2) }} {{ $wallet->currency }}</div>
+                                <div class="small text-muted">Hold Pending: {{ number_format((float) ($ppnPendingHold ?? 0), 2) }}</div>
+                            </div>
+                            <div class="flex-fill" style="height:2px;background:linear-gradient(90deg,#ccc,#999);"></div>
+                            <div class="ml-4 text-center">
+                                <div class="rounded-circle bg-success text-white d-inline-flex align-items-center justify-content-center" style="width:44px;height:44px;">4</div>
+                                <div class="mt-2 small text-muted">Available</div>
+                                <div class="font-weight-bold">{{ number_format((float) ($wallet->balance ?? 0), 2) }} {{ $wallet->currency }}</div>
+                            </div>
+                        </div>
+                        <div class="mt-2 small text-muted">Stripe Pending: {{ number_format((float) ($stripePending ?? 0), 2) }} {{ $wallet->currency }}</div>
+                    </div>
+                    @endif
                 </div>
                 <button id="btn-add-to-wallet" class="btn btn-primary">Add to Wallet</button>
             </div>
@@ -21,7 +53,41 @@
 
 	<section>
 		<div class="card">
-			<div class="card-header"><strong>Transactions</strong></div>
+			<div class="card-header"><strong>Money Journey Timeline</strong></div>
+			<div class="card-body">
+				<ul class="timeline list-unstyled">
+					<li class="mb-3">
+						<strong>Stripe Payment</strong>
+						<div class="small text-muted">Pending: {{ number_format((float) ($stripePending ?? 0), 2) }} | Completed: {{ number_format((float) ($stripeCompleted ?? 0), 2) }}</div>
+					</li>
+					<li class="mb-3">
+                    <strong>PPN Transactions</strong>
+						<div class="small text-muted">Pending: {{ number_format((float) ($ppnPendingNonHold ?? 0), 2) }} | Processing: {{ number_format((float) ($ppnProcessingNonHold ?? 0), 2) }}</div>
+						@if(isset($currentBatch) && $currentBatch)
+						<div class="small text-muted">Current Batch #{{ $currentBatch->id }} — Total: {{ number_format((float) $currentBatch->total, 2) }}</div>
+						@endif
+					</li>
+					<li class="mb-3">
+						<strong>PPN Hold</strong>
+						<div class="small text-muted">Hold: {{ number_format((float) ($wallet->ppn_hold ?? 0), 2) }} | Hold Pending: {{ number_format((float) ($ppnPendingHold ?? 0), 2) }}</div>
+					</li>
+					<li>
+						<strong>Available</strong>
+						<div class="small text-muted">Balance: {{ number_format((float) ($wallet->balance ?? 0), 2) }}</div>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="mt-4">
+		<div class="card">
+			<div class="card-header d-flex justify-content-between align-items-center">
+				<strong>PPN Transactions</strong>
+				@if(isset($currentBatch) && $currentBatch)
+					<span class="text-muted" style="font-size: 0.9em;">Current Batch: #{{ $currentBatch->id }} ({{ ucfirst($currentBatch->status) }}) — Total: {{ number_format((float) $currentBatch->total, 2) }} {{ $wallet->currency ?? 'USD' }}</span>
+				@endif
+			</div>
 			<div class="card-body p-0">
 				<div class="table-responsive">
 					<table class="table table-striped mb-0">
@@ -31,23 +97,62 @@
 								<th>Type</th>
 								<th>Status</th>
 								<th>Amount</th>
-								<th>Reference</th>
-								<th>Description</th>
+								<th>Currency</th>
+								<th>Batch</th>
+								<th></th>
 							</tr>
 						</thead>
 						<tbody>
-							@forelse($transactions as $tx)
+							@forelse(($ppnTransactions ?? collect()) as $ptx)
 								<tr>
-									<td>{{ $tx->created_at?->format('Y-m-d H:i') }}</td>
-									<td>{{ ucfirst($tx->type) }}</td>
-									<td><span class="badge badge-{{ $tx->status === 'completed' ? 'success' : ($tx->status === 'pending' ? 'warning' : 'secondary') }}">{{ ucfirst($tx->status) }}</span></td>
-									<td>{{ number_format((float) $tx->amount, 2) }} {{ $tx->currency }}</td>
-									<td>{{ $tx->reference ?? '-' }}</td>
-									<td>{{ $tx->description ?? '-' }}</td>
+									<td>{{ $ptx->created_at?->format('Y-m-d H:i') }}</td>
+									<td>{{ $ptx->isHoldTransaction ? 'Hold' : 'Non-Hold' }}</td>
+									<td><span class="badge badge-{{ $ptx->status === 'completed' ? 'success' : ($ptx->status === 'pending' ? 'warning' : ($ptx->status === 'processing' ? 'primary' : 'secondary')) }}">{{ ucfirst($ptx->status) }}</span></td>
+									<td>{{ number_format((float) $ptx->amount, 2) }}</td>
+									<td>{{ $ptx->currency }}</td>
+									<td>
+										@if($ptx->isHoldTransaction)
+											<span class="text-muted">N/A</span>
+										@else
+											{{ $ptx->batch_id ? ('#'.$ptx->batch_id) : '-' }}
+										@endif
+									</td>
+									<td>
+										<button class="btn btn-link p-0" type="button" data-toggle="collapse" data-target="#ppn-stage-{{ $ptx->id }}" aria-expanded="false" aria-controls="ppn-stage-{{ $ptx->id }}">
+											View Journey
+										</button>
+									</td>
+								</tr>
+								<tr class="collapse" id="ppn-stage-{{ $ptx->id }}">
+									<td colspan="7" class="bg-light">
+										<div class="d-flex align-items-center py-3">
+											@php
+												$stages = ['pending' => 1, 'processing' => 2, 'completed' => 3];
+												$current = $stages[$ptx->status] ?? 1;
+											@endphp
+											<div class="text-center mr-4">
+												<div class="rounded-circle d-inline-flex align-items-center justify-content-center {{ $current >= 1 ? 'bg-primary text-white' : 'bg-secondary text-white-50' }}" style="width:36px;height:36px;">1</div>
+												<div class="small mt-1">Pending</div>
+											</div>
+											<div class="flex-fill" style="height:2px;background: {{ $current >= 2 ? '#007bff' : '#ccc' }};"></div>
+											<div class="text-center mx-4">
+												<div class="rounded-circle d-inline-flex align-items-center justify-content-center {{ $current >= 2 ? 'bg-primary text-white' : 'bg-secondary text-white-50' }}" style="width:36px;height:36px;">2</div>
+												<div class="small mt-1">Processing</div>
+											</div>
+											<div class="flex-fill" style="height:2px;background: {{ $current >= 3 ? '#28a745' : '#ccc' }};"></div>
+											<div class="text-center ml-4">
+												<div class="rounded-circle d-inline-flex align-items-center justify-content-center {{ $current >= 3 ? 'bg-success text-white' : 'bg-secondary text-white-50' }}" style="width:36px;height:36px;">3</div>
+												<div class="small mt-1">Completed</div>
+											</div>
+										</div>
+										@if(!$ptx->isHoldTransaction && $ptx->batch)
+										<div class="small text-muted pb-3">Batch #{{ $ptx->batch->id }} — {{ ucfirst($ptx->batch->status) }} | Batch Total: {{ number_format((float) $ptx->batch->total, 2) }} {{ $wallet->currency ?? 'USD' }}</div>
+										@endif
+									</td>
 								</tr>
 							@empty
 								<tr>
-									<td colspan="6" class="text-center text-muted p-4">No transactions yet.</td>
+									<td colspan="7" class="text-center text-muted p-4">No PPN transactions yet.</td>
 								</tr>
 							@endforelse
 						</tbody>

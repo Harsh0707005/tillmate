@@ -147,6 +147,7 @@
                 </ul>
             </li>
             <li><a href="{{route('payments.index')}}"><i class="dripicons-card"></i> {{trans('file.Payments')}}</a></li>
+            <li><a href="{{ route('superadmin.batches.index') }}"><i class="dripicons-archive"></i> Batches</a></li>
             <li><a href="{{route('coupon.index')}}"><i class="dripicons-card"></i>Tenant Coupons</a></li>
             <li><a href="#package" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-archive"></i><span>{{trans('file.Package')}}</span><span></a>
                 <ul id="package" class="collapse list-unstyled ">

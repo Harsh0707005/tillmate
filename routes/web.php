@@ -125,6 +125,12 @@ Route::group(['prefix' => 'superadmin', 'middleware' => ['superadminauth']], fun
     Route::controller(Auth\SuperAdminLoginController::class)->group(function () {
         Route::post('logout', 'logout')->name('superadmin.logout');
     });
+    // Batches routes
+    Route::controller(landlord\BatchController::class)->group(function () {
+        Route::get('batches', 'index')->name('superadmin.batches.index');
+        Route::post('batches/{batchId}/processing', 'markProcessing')->name('superadmin.batches.markProcessing');
+        Route::post('batches/{batchId}/completed', 'markCompleted')->name('superadmin.batches.markCompleted');
+    });
     //setting routes
     Route::controller(SettingController::class)->group(function () {
         Route::get('general-setting', 'superadminGeneralSetting')->name('superadminGeneralSetting');

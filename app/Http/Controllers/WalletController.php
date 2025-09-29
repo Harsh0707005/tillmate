@@ -4,7 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\landlord\Wallet;
 use App\Models\landlord\WalletTransaction;
+use App\Models\landlord\Batch;
+use App\Models\landlord\TillmateToPpnTransaction;
 use Illuminate\Http\Request;
+use App\Services\WalletFundingService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -20,16 +23,71 @@ class WalletController extends Controller
 			}])
 			->first();
 
+		$ppnPendingNonHold = 0;
+		$ppnPendingHold = 0;
+		$ppnProcessingNonHold = 0;
+		$stripePending = 0;
+		$stripeCompleted = 0;
+		$ppnTransactions = collect();
+		$currentBatch = null;
+		if ($wallet) {
+			$ppnPendingNonHold = (float) TillmateToPpnTransaction::where('wallet_id', $wallet->id)
+				->where('tenant_id', $tenantId)
+				->where('isHoldTransaction', false)
+				->where('status', 'pending')
+				->sum('amount');
+
+			$ppnPendingHold = (float) TillmateToPpnTransaction::where('wallet_id', $wallet->id)
+				->where('tenant_id', $tenantId)
+				->where('isHoldTransaction', true)
+				->where('status', 'pending')
+				->sum('amount');
+
+			$ppnProcessingNonHold = (float) TillmateToPpnTransaction::where('wallet_id', $wallet->id)
+				->where('tenant_id', $tenantId)
+				->where('isHoldTransaction', false)
+				->where('status', 'processing')
+				->sum('amount');
+
+			$stripePending = (float) WalletTransaction::where('wallet_id', $wallet->id)
+				->where('tenant_id', $tenantId)
+				->where('status', 'pending')
+				->sum('amount');
+
+			$stripeCompleted = (float) WalletTransaction::where('wallet_id', $wallet->id)
+				->where('tenant_id', $tenantId)
+				->where('status', 'completed')
+				->sum('amount');
+
+			$ppnTransactions = TillmateToPpnTransaction::where('tenant_id', $tenantId)
+				->where('wallet_id', $wallet->id)
+				->with('batch')
+				->latest('id')
+				->take(20)
+				->get();
+		}
+
+		$currentBatch = Batch::where('status', 'pending')
+			->orderBy('id', 'asc')
+			->first();
+
         $stripePublicKey = 'pk_test_51S7fFPRrKFSsR8bjhYNdeqDUJccpWFwD6ip4lGc98H2cHlrTRzgj1BG4nbbWZ4MUEOAi4IzYoDtfWPnooXcQhUJt007PUDpspM';
 
 		return view('backend.wallet.index', [
 			'wallet' => $wallet,
 			'transactions' => $wallet ? $wallet->transactions : collect(),
+			'ppnPendingNonHold' => $ppnPendingNonHold,
+			'ppnPendingHold' => $ppnPendingHold,
+			'ppnProcessingNonHold' => $ppnProcessingNonHold,
+			'stripePending' => $stripePending,
+			'stripeCompleted' => $stripeCompleted,
+			'ppnTransactions' => $ppnTransactions,
+			'currentBatch' => $currentBatch,
 			'stripePublicKey' => $stripePublicKey,
 		]);
 	}
 
-	public function createPaymentIntent(Request $request)
+    public function createPaymentIntent(Request $request, WalletFundingService $fundingService)
 	{
 		$request->validate([
 			'amount' => ['required', 'numeric', 'min:0.5'],
@@ -48,7 +106,7 @@ class WalletController extends Controller
 
 		$reference = 'WT-' . Str::upper(Str::random(10));
 
-		$transaction = new WalletTransaction([
+        $transaction = new WalletTransaction([
 			'tenant_id' => $tenantId,
 			'wallet_id' => $wallet->id,
 			'amount' => $amount,
@@ -60,6 +118,13 @@ class WalletController extends Controller
 			'initiated_by' => Auth::user()->id ?? null,
 		]);
 		$transaction->save();
+
+        // Apply business logic for merchant adding funds to PPN system
+        try {
+            $fundingService->addFunds($tenantId, $wallet->id, $amount, strtoupper($currency));
+        } catch (\Throwable $e) {
+            Log::error('WalletFundingService failed', ['error' => $e->getMessage()]);
+        }
 
         // Create PaymentIntent via Cloud Function (hardcoded URL)
         $amountInCents = (int) round($amount * 100);

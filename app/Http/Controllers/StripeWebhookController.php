@@ -75,21 +75,14 @@ class StripeWebhookController extends Controller
                     return response()->json(['received' => true]);
                 }
 
-                // Mark transaction completed and credit wallet
+                // Mark transaction completed. DO NOT credit wallet here.
                 $tx->status = 'completed';
                 $tx->meta = array_merge((array) ($tx->meta ?? []), [
                     'stripe_payment_intent_id' => $object->id ?? null,
                     'stripe_charge_id' => ($object->latest_charge ?? null),
                 ]);
                 $tx->save();
-
-                $wallet = Wallet::where('id', (int) $walletId)
-                    ->where('tenant_id', (string) $tenantId)
-                    ->first();
-                if ($wallet) {
-                    $wallet->balance = ($wallet->balance ?? 0) + (float) $tx->amount;
-                    $wallet->save();
-                }
+                // Wallet balance will be updated only when non-hold PPN batch is completed.
             } else if (!$tx) {
                 Log::warning('Stripe webhook could not match transaction', [
                     'pi' => $piId,
