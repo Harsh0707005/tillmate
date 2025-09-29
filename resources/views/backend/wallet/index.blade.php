@@ -125,28 +125,38 @@
 								</tr>
 								<tr class="collapse" id="ppn-stage-{{ $ptx->id }}">
 									<td colspan="7" class="bg-light">
-										<div class="d-flex align-items-center py-3">
-											@php
-												$stages = ['pending' => 1, 'processing' => 2, 'completed' => 3];
-												$current = $stages[$ptx->status] ?? 1;
-											@endphp
-											<div class="text-center mr-4">
-												<div class="rounded-circle d-inline-flex align-items-center justify-content-center {{ $current >= 1 ? 'bg-primary text-white' : 'bg-secondary text-white-50' }}" style="width:36px;height:36px;">1</div>
-												<div class="small mt-1">Pending</div>
+										@if($ptx->status === 'cancelled')
+											<div class="py-3 d-flex align-items-center">
+												<div class="text-center mr-4">
+													<div class="rounded-circle d-inline-flex align-items-center justify-content-center bg-danger text-white" style="width:36px;height:36px;">!</div>
+													<div class="small mt-1">Cancelled</div>
+												</div>
+												<div class="small text-muted">This transaction was cancelled.@if(!$ptx->isHoldTransaction) Any batch linkage has been removed.@endif</div>
 											</div>
-											<div class="flex-fill" style="height:2px;background: {{ $current >= 2 ? '#007bff' : '#ccc' }};"></div>
-											<div class="text-center mx-4">
-												<div class="rounded-circle d-inline-flex align-items-center justify-content-center {{ $current >= 2 ? 'bg-primary text-white' : 'bg-secondary text-white-50' }}" style="width:36px;height:36px;">2</div>
-												<div class="small mt-1">Processing</div>
+										@else
+											<div class="d-flex align-items-center py-3">
+												@php
+													$stages = ['pending' => 1, 'processing' => 2, 'completed' => 3];
+													$current = $stages[$ptx->status] ?? 1;
+												@endphp
+												<div class="text-center mr-4">
+													<div class="rounded-circle d-inline-flex align-items-center justify-content-center {{ $current >= 1 ? 'bg-primary text-white' : 'bg-secondary text-white-50' }}" style="width:36px;height:36px;">1</div>
+													<div class="small mt-1">Pending</div>
+												</div>
+												<div class="flex-fill" style="height:2px;background: {{ $current >= 2 ? '#007bff' : '#ccc' }};"></div>
+												<div class="text-center mx-4">
+													<div class="rounded-circle d-inline-flex align-items-center justify-content-center {{ $current >= 2 ? 'bg-primary text-white' : 'bg-secondary text-white-50' }}" style="width:36px;height:36px;">2</div>
+													<div class="small mt-1">Processing</div>
+												</div>
+												<div class="flex-fill" style="height:2px;background: {{ $current >= 3 ? '#28a745' : '#ccc' }};"></div>
+												<div class="text-center ml-4">
+													<div class="rounded-circle d-inline-flex align-items-center justify-content-center {{ $current >= 3 ? 'bg-success text-white' : 'bg-secondary text-white-50' }}" style="width:36px;height:36px;">3</div>
+													<div class="small mt-1">Completed</div>
+												</div>
 											</div>
-											<div class="flex-fill" style="height:2px;background: {{ $current >= 3 ? '#28a745' : '#ccc' }};"></div>
-											<div class="text-center ml-4">
-												<div class="rounded-circle d-inline-flex align-items-center justify-content-center {{ $current >= 3 ? 'bg-success text-white' : 'bg-secondary text-white-50' }}" style="width:36px;height:36px;">3</div>
-												<div class="small mt-1">Completed</div>
-											</div>
-										</div>
-										@if(!$ptx->isHoldTransaction && $ptx->batch)
-										<div class="small text-muted pb-3">Batch #{{ $ptx->batch->id }} — {{ ucfirst($ptx->batch->status) }} | Batch Total: {{ number_format((float) $ptx->batch->total, 2) }} {{ $wallet->currency ?? 'USD' }}</div>
+											@if(!$ptx->isHoldTransaction && $ptx->batch)
+											<div class="small text-muted pb-3">Batch #{{ $ptx->batch->id }} — {{ ucfirst($ptx->batch->status) }} | Batch Total: {{ number_format((float) $ptx->batch->total, 2) }} {{ $wallet->currency ?? 'USD' }}</div>
+											@endif
 										@endif
 									</td>
 								</tr>
