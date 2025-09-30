@@ -1,0 +1,80 @@
+<?php
+
+namespace App\Services;
+
+use GuzzleHttp\Client;
+
+class PpnApiClient
+{
+    private Client $http;
+    private string $username;
+    private string $password;
+    private string $baseUrl;
+
+    public function __construct()
+    {
+        $env = config('ppn.environment', 'development');
+        $creds = config("ppn.$env");
+        $this->username = (string) ($creds['username'] ?? '');
+        $this->password = (string) ($creds['password'] ?? '');
+        $envBase = (string) ($creds['base_url'] ?? '');
+        $fallbackBase = (string) config('ppn.base_url', '');
+        $this->baseUrl = rtrim($envBase ?: $fallbackBase, '/');
+        $this->http = new Client(['timeout' => 20]);
+    }
+
+    public function topup(array $payload): array
+    {
+        return $this->postJson('/topup', $payload);
+    }
+
+    public function giftcard(array $payload): array
+    {
+        $env = config('ppn.environment', 'development');
+        $path = (string) (config("ppn.$env.endpoints.giftcard_order") ?? '/transaction/giftcard/order');
+        return $this->postJson($path, $payload);
+    }
+
+    public function listSkus(): array
+    {
+        $env = config('ppn.environment', 'development');
+        $path = (string) (config("ppn.$env.endpoints.skus") ?? '/catalog/skus');
+        $url = $this->baseUrl . $path;
+        $resp = $this->http->get($url, [
+            'auth' => [$this->username, $this->password],
+            'headers' => [ 'Accept' => 'application/json' ],
+        ]);
+        $status = $resp->getStatusCode();
+        $data = json_decode((string) $resp->getBody(), true) ?: [];
+        return [ 'status' => $status, 'data' => $data ];
+    }
+
+    public function listGiftcardSkus(): array
+    {
+        $env = config('ppn.environment', 'development');
+        $path = (string) (config("ppn.$env.endpoints.giftcard_skus") ?? '/catalog/skus/giftcards');
+        $url = $this->baseUrl . $path;
+        $resp = $this->http->get($url, [
+            'auth' => [$this->username, $this->password],
+            'headers' => [ 'Accept' => 'application/json' ],
+        ]);
+        $status = $resp->getStatusCode();
+        $data = json_decode((string) $resp->getBody(), true) ?: [];
+        return [ 'status' => $status, 'data' => $data ];
+    }
+
+    private function postJson(string $path, array $payload): array
+    {
+        $url = $this->baseUrl ? ($this->baseUrl . $path) : $path;
+        $resp = $this->http->post($url, [
+            'auth' => [$this->username, $this->password],
+            'headers' => [ 'Accept' => 'application/json', 'Content-Type' => 'application/json' ],
+            'json' => $payload,
+        ]);
+        $status = $resp->getStatusCode();
+        $data = json_decode((string) $resp->getBody(), true) ?: [];
+        return [ 'status' => $status, 'data' => $data ];
+    }
+}
+
+

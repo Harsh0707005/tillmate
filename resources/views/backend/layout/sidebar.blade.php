@@ -166,6 +166,7 @@
             </li>
             @endif
             <li><a href="{{ route('wallet.index') }}"> <i class="dripicons-wallet"></i><span>Wallet</span></a></li>
+            <li><a href="{{ route('ppn.index') }}"> <i class="dripicons-rocket"></i><span>PPN Portal</span></a></li>
             <?php
                 $index_permission_active = $role_has_permissions_list->where('name', 'purchases-index')->first();
             ?>

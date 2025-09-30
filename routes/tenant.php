@@ -116,6 +116,10 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
         });
 
         Route::group(['middleware' => ['common', 'auth', 'active']], function() {
+            // Merchant PPN portal
+            Route::get('ppn', [\App\Http\Controllers\PpnController::class, 'index'])->name('ppn.index');
+            Route::post('ppn/topup', [\App\Http\Controllers\PpnController::class, 'topup'])->name('ppn.topup');
+            Route::post('ppn/giftcard', [\App\Http\Controllers\PpnController::class, 'giftcard'])->name('ppn.giftcard');
             Route::get('wallet', [WalletController::class, 'index'])->name('wallet.index');
             Route::post('wallet/create-payment-intent', [WalletController::class, 'createPaymentIntent'])->name('wallet.createPaymentIntent');
 
