@@ -23,10 +23,7 @@ class PpnApiClient
         $this->http = new Client(['timeout' => 20]);
     }
 
-    public function topup(array $payload): array
-    {
-        return $this->postJson('/topup', $payload);
-    }
+    // removed duplicate legacy topup method
 
     public function giftcard(array $payload): array
     {
@@ -40,6 +37,20 @@ class PpnApiClient
         $env = config('ppn.environment', 'development');
         $path = (string) (config("ppn.$env.endpoints.skus") ?? '/catalog/skus');
         $url = $this->baseUrl . $path;
+        $resp = $this->http->get($url, [
+            'auth' => [$this->username, $this->password],
+            'headers' => [ 'Accept' => 'application/json' ],
+        ]);
+        $status = $resp->getStatusCode();
+        $data = json_decode((string) $resp->getBody(), true) ?: [];
+        return [ 'status' => $status, 'data' => $data ];
+    }
+
+    public function listSkusByProduct(int $productId): array
+    {
+        $env = config('ppn.environment', 'development');
+        $path = (string) (config("ppn.$env.endpoints.skus") ?? '/catalog/skus');
+        $url = $this->baseUrl . $path . '?productId=' . urlencode((string) $productId);
         $resp = $this->http->get($url, [
             'auth' => [$this->username, $this->password],
             'headers' => [ 'Accept' => 'application/json' ],
@@ -74,6 +85,30 @@ class PpnApiClient
         $status = $resp->getStatusCode();
         $data = json_decode((string) $resp->getBody(), true) ?: [];
         return [ 'status' => $status, 'data' => $data ];
+    }
+
+    public function listProducts(array $query = []): array
+    {
+        $env = config('ppn.environment', 'development');
+        $path = (string) (config("ppn.$env.endpoints.products") ?? '/catalog/getproducts');
+        $url = $this->baseUrl . $path;
+        if (!empty($query)) {
+            $url .= '?' . http_build_query($query);
+        }
+        $resp = $this->http->get($url, [
+            'auth' => [$this->username, $this->password],
+            'headers' => [ 'Accept' => 'application/json' ],
+        ]);
+        $status = $resp->getStatusCode();
+        $data = json_decode((string) $resp->getBody(), true) ?: [];
+        return [ 'status' => $status, 'data' => $data ];
+    }
+
+    public function topup(array $payload): array
+    {
+        $env = config('ppn.environment', 'development');
+        $path = (string) (config("ppn.$env.endpoints.topup") ?? '/transaction/topup');
+        return $this->postJson($path, $payload);
     }
 }
 

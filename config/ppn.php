@@ -11,6 +11,8 @@ return [
             'skus' => env('PPN_ENDPOINT_SKUS', '/catalog/skus'),
             'giftcard_skus' => env('PPN_ENDPOINT_GIFTCARD_SKUS', '/catalog/skus/giftcards'),
             'giftcard_order' => env('PPN_ENDPOINT_GIFTCARD_ORDER', '/transaction/giftcard/order'),
+            'products' => env('PPN_ENDPOINT_PRODUCTS', '/catalog/getproducts'),
+            'topup' => env('PPN_ENDPOINT_TOPUP', '/transaction/topup'),
         ],
     ],
 
@@ -22,6 +24,8 @@ return [
             'skus' => env('PPN_ENDPOINT_SKUS', '/catalog/skus'),
             'giftcard_skus' => env('PPN_ENDPOINT_GIFTCARD_SKUS', '/catalog/skus/giftcards'),
             'giftcard_order' => env('PPN_ENDPOINT_GIFTCARD_ORDER', '/transaction/giftcard/order'),
+            'products' => env('PPN_ENDPOINT_PRODUCTS', '/catalog/getproducts'),
+            'topup' => env('PPN_ENDPOINT_TOPUP', '/transaction/topup'),
         ],
     ],
 

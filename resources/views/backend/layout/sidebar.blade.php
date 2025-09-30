@@ -166,7 +166,13 @@
             </li>
             @endif
             <li><a href="{{ route('wallet.index') }}"> <i class="dripicons-wallet"></i><span>Wallet</span></a></li>
-            <li><a href="{{ route('ppn.index') }}"> <i class="dripicons-rocket"></i><span>PPN Portal</span></a></li>
+            <li>
+                <a href="#ppn-portal" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-rocket"></i><span>PPN Portal</span></a>
+                <ul id="ppn-portal" class="collapse list-unstyled ">
+                    <li><a href="{{ route('ppn.giftcards') }}">Gift Cards</a></li>
+                    <li><a href="{{ route('ppn.topups') }}">Mobile Topups</a></li>
+                </ul>
+            </li>
             <?php
                 $index_permission_active = $role_has_permissions_list->where('name', 'purchases-index')->first();
             ?>

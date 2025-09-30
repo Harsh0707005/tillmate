@@ -142,6 +142,62 @@
             </div>
         </div>
     </div>
+
+    <div class="card mt-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <strong>Mobile Topup Products</strong>
+            <span class="text-muted small">Category: RTR (categoryId=2)</span>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-striped mb-0">
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Name</th>
+                            <th>Country</th>
+                            <th>Operator</th>
+                            <th>Buy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse(($products ?? []) as $p)
+                            <tr>
+                                <td>{{ $p['productId'] ?? '-' }}</td>
+                                <td>{{ $p['productName'] ?? '-' }}</td>
+                                <td>{{ $p['countryCode'] ?? '-' }}</td>
+                                <td>{{ $p['operatorName'] ?? '-' }}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary" type="button" data-toggle="collapse" data-target="#skus-{{ $p['productId'] }}" aria-expanded="false" aria-controls="skus-{{ $p['productId'] }}">View SKUs</button>
+                                </td>
+                            </tr>
+                            <tr class="collapse" id="skus-{{ $p['productId'] }}">
+                                <td colspan="5" class="bg-light">
+                                    @php
+                                        // We reuse the already fetched catalog SKUs list passed indirectly; for brevity, make a lazy client-side call ideally
+                                    @endphp
+                                    <form method="POST" action="{{ route('ppn.topup.submit') }}" class="form-inline mb-2">
+                                        @csrf
+                                        <input type="hidden" name="productId" value="{{ $p['productId'] ?? '' }}">
+                                        <input type="number" step="1" min="1" name="skuId" class="form-control form-control-sm mr-2" placeholder="SKU ID" required>
+                                        <input type="text" name="mobile" class="form-control form-control-sm mr-2" placeholder="Mobile (intl format)" required>
+                                        <input type="number" step="0.01" min="0.01" name="amount" class="form-control form-control-sm mr-2" placeholder="Amount" required>
+                                        <button type="submit" class="btn btn-sm btn-primary">Topup with SKU</button>
+                                        <span class="small text-muted ml-2">Tip: Use the product SKUs endpoint to see min/max and codes.</span>
+                                    </form>
+                                    <div class="small text-muted">Use the Products row to identify Product ID, then fetch SKUs by product in the system.</div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="5" class="text-center text-muted p-4">No products found.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 </div>
 @endsection
 
