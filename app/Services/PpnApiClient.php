@@ -110,6 +110,20 @@ class PpnApiClient
         $path = (string) (config("ppn.$env.endpoints.topup") ?? '/transaction/topup');
         return $this->postJson($path, $payload);
     }
+
+    public function simActivate(array $payload): array
+    {
+        $env = config('ppn.environment', 'development');
+        $path = (string) (config("ppn.$env.endpoints.sim_activate") ?? '/transaction/sim/activate');
+        return $this->postJson($path, $payload);
+    }
+
+    public function simPortIn(array $payload): array
+    {
+        $env = config('ppn.environment', 'development');
+        $path = (string) (config("ppn.$env.endpoints.sim_portin") ?? '/transaction/sim/portin');
+        return $this->postJson($path, $payload);
+    }
 }
 
 

@@ -171,6 +171,7 @@
                 <ul id="ppn-portal" class="collapse list-unstyled ">
                     <li><a href="{{ route('ppn.giftcards') }}">Gift Cards</a></li>
                     <li><a href="{{ route('ppn.topups') }}">Mobile Topups</a></li>
+                    <li><a href="{{ route('ppn.sims') }}">SIM</a></li>
                 </ul>
             </li>
             <?php

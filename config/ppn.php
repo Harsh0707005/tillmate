@@ -13,6 +13,8 @@ return [
             'giftcard_order' => env('PPN_ENDPOINT_GIFTCARD_ORDER', '/transaction/giftcard/order'),
             'products' => env('PPN_ENDPOINT_PRODUCTS', '/catalog/getproducts'),
             'topup' => env('PPN_ENDPOINT_TOPUP', '/transaction/topup'),
+            'sim_activate' => env('PPN_ENDPOINT_SIM_ACTIVATE', '/transaction/sim/activate'),
+            'sim_portin' => env('PPN_ENDPOINT_SIM_PORTIN', '/transaction/sim/portin'),
         ],
     ],
 
@@ -26,6 +28,8 @@ return [
             'giftcard_order' => env('PPN_ENDPOINT_GIFTCARD_ORDER', '/transaction/giftcard/order'),
             'products' => env('PPN_ENDPOINT_PRODUCTS', '/catalog/getproducts'),
             'topup' => env('PPN_ENDPOINT_TOPUP', '/transaction/topup'),
+            'sim_activate' => env('PPN_ENDPOINT_SIM_ACTIVATE', '/transaction/sim/activate'),
+            'sim_portin' => env('PPN_ENDPOINT_SIM_PORTIN', '/transaction/sim/portin'),
         ],
     ],
 

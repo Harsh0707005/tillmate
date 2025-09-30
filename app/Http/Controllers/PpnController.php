@@ -48,6 +48,142 @@ class PpnController extends Controller
         return view('backend.ppn.topups', compact('products'));
     }
 
+    public function sims(PpnApiClient $api)
+    {
+        $products = [];
+        try {
+            $respP = $api->listProducts(['categoryId' => 5]);
+            if (($respP['status'] ?? 0) === 200) {
+                $dataP = $respP['data'] ?? [];
+                if (($dataP['responseCode'] ?? null) === '000') {
+                    $products = $dataP['payLoad'] ?? [];
+                }
+            }
+        } catch (\Throwable $e) {
+            $products = [];
+        }
+        return view('backend.ppn.sims', compact('products'));
+    }
+
+    public function simActivateSubmit(Request $request, PpnApiClient $api)
+    {
+        $data = $request->validate([
+            'productId' => ['required','integer','min:1'],
+            'simNumber' => ['required','string','min:1'],
+            'zipCode' => ['required','integer'],
+            'language' => ['nullable','string','max:10'],
+            'email' => ['nullable','email','max:255'],
+            'numberOfPlanMonths' => ['nullable','integer','min:0'],
+        ]);
+
+        $skuId = null;
+        try {
+            $respSkus = $api->listSkusByProduct((int) $data['productId']);
+            if (($respSkus['status'] ?? 0) === 200 && (($respSkus['data']['responseCode'] ?? null) === '000')) {
+                $arr = $respSkus['data']['payLoad'] ?? [];
+                if (isset($arr[0]['skuId'])) { $skuId = (int) $arr[0]['skuId']; }
+            }
+        } catch (\Throwable $e) {}
+        if (!$skuId) {
+            return back()->withErrors(['productId' => 'Unable to resolve SKU for selected product.'])->withInput();
+        }
+
+        $payload = [
+            'skuId' => $skuId,
+            'simNumber' => (string) $data['simNumber'],
+            'zipCode' => (int) $data['zipCode'],
+            'language' => (string) ($data['language'] ?? ''),
+            'email' => (string) ($data['email'] ?? ''),
+            'correlationId' => 'SIM-' . uniqid(),
+            'numberOfPlanMonths' => (int) ($data['numberOfPlanMonths'] ?? 0),
+        ];
+
+        $resp = $api->simActivate($payload);
+        $ok = (($resp['status'] ?? 0) === 200) && (($resp['data']['responseCode'] ?? null) === '000');
+        if ($ok) {
+            return back()->with('message', 'SIM activated successfully.')->with('ppn_resp', $resp['data'] ?? $resp);
+        }
+        $msg = $resp['data']['responseMessage'] ?? 'SIM activation failed.';
+        return back()->withErrors(['api' => $msg])->with('ppn_resp', $resp['data'] ?? $resp)->withInput();
+    }
+
+    public function simPortInSubmit(Request $request, PpnApiClient $api)
+    {
+        $data = $request->validate([
+            'productId' => ['required','integer','min:1'],
+            'skuId' => ['nullable','integer','min:1'],
+            'simNumber' => ['required','string','min:1'],
+            'zipCode' => ['required','integer'],
+            'language' => ['nullable','string','max:10'],
+            'email' => ['nullable','email','max:255'],
+            'numberOfPlanMonths' => ['nullable','integer','min:0'],
+            'areaCode' => ['nullable','string','max:3'],
+            'imei' => ['nullable','string','max:32'],
+            'operatorCode' => ['nullable','string','max:50'],
+            'mobileNumber' => ['nullable','string','max:32'],
+            'accountNumber' => ['nullable','string','max:100'],
+            'passwordPin' => ['nullable','string','max:20'],
+            'firstName' => ['nullable','string','max:100'],
+            'lastName' => ['nullable','string','max:100'],
+            'address' => ['nullable','string','max:255'],
+            'city' => ['nullable','string','max:100'],
+            'state' => ['nullable','string','max:100'],
+            'accountHolderZip' => ['nullable','string','max:20'],
+            'equipmentType' => ['nullable','string','max:50'],
+            'streetNumber' => ['nullable','string','max:50'],
+            'streetName' => ['nullable','string','max:100'],
+            'contactNumber' => ['nullable','string','max:32'],
+        ]);
+
+        $skuId = $data['skuId'] ?? null;
+        try {
+            if (!$skuId) {
+                $respSkus = $api->listSkusByProduct((int) $data['productId']);
+                if (($respSkus['status'] ?? 0) === 200 && (($respSkus['data']['responseCode'] ?? null) === '000')) {
+                    $arr = $respSkus['data']['payLoad'] ?? [];
+                    if (isset($arr[0]['skuId'])) { $skuId = (int) $arr[0]['skuId']; }
+                }
+            }
+        } catch (\Throwable $e) {}
+        if (!$skuId) {
+            return back()->withErrors(['productId' => 'Unable to resolve SKU for selected product.'])->withInput();
+        }
+
+        $payload = [
+            'skuId' => $skuId,
+            'simNumber' => (string) $data['simNumber'],
+            'zipCode' => (int) $data['zipCode'],
+            'language' => (string) ($data['language'] ?? ''),
+            'email' => (string) ($data['email'] ?? ''),
+            'correlationId' => 'PORT-' . uniqid(),
+            'numberOfPlanMonths' => (int) ($data['numberOfPlanMonths'] ?? 0),
+            'areaCode' => (string) ($data['areaCode'] ?? ''),
+            'imei' => (string) ($data['imei'] ?? ''),
+            'operatorCode' => (string) ($data['operatorCode'] ?? ''),
+            'mobileNumber' => (string) ($data['mobileNumber'] ?? ''),
+            'accountNumber' => (string) ($data['accountNumber'] ?? ''),
+            'passwordPin' => (string) ($data['passwordPin'] ?? ''),
+            'firstName' => (string) ($data['firstName'] ?? ''),
+            'lastName' => (string) ($data['lastName'] ?? ''),
+            'address' => (string) ($data['address'] ?? ''),
+            'city' => (string) ($data['city'] ?? ''),
+            'state' => (string) ($data['state'] ?? ''),
+            'accountHolderZip' => (string) ($data['accountHolderZip'] ?? ''),
+            'equipmentType' => (string) ($data['equipmentType'] ?? ''),
+            'streetNumber' => (string) ($data['streetNumber'] ?? ''),
+            'streetName' => (string) ($data['streetName'] ?? ''),
+            'contactNumber' => (string) ($data['contactNumber'] ?? ''),
+        ];
+
+        $resp = $api->simPortIn($payload);
+        $ok = (($resp['status'] ?? 0) === 200) && (($resp['data']['responseCode'] ?? null) === '000');
+        if ($ok) {
+            return back()->with('message', 'SIM port-in submitted successfully.')->with('ppn_resp', $resp['data'] ?? $resp);
+        }
+        $msg = $resp['data']['responseMessage'] ?? 'SIM port-in failed.';
+        return back()->withErrors(['api' => $msg])->with('ppn_resp', $resp['data'] ?? $resp)->withInput();
+    }
+
     public function giftcard(Request $request, PpnApiClient $api)
     {
         $data = $request->validate([
