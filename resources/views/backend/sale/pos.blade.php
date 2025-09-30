@@ -9,10 +9,10 @@
     .sub-total{font-weight:500;}
     .pos-page .container-fluid {padding: 0 15px}
     .pos-page .side-navbar {top: 0}
-    section.pos-section {padding: 10px 0}
+    section.pos-section {padding: 15px 0}
     .pos-page .table-fixed {margin-bottom: 0}
     .pos-text {line-height: 1.8}
-    .pos-page section header {padding: 0 0 5px}
+    .pos-page section header {padding: 0 0 10px}
     .pos .bootstrap-select button {padding-right: 21px !important}
     .pos .bootstrap-select.form-control:not([class*=col-]) {width: 100px}
     .pos-page .order-list .btn {padding: 2px 5px}
@@ -20,6 +20,13 @@
     .pos-page [class*=col-] {padding: 0 10px}
     .pos-page #myTable [class*=col-] {padding: .5rem}
     .pos-page #myTable tr th {background: #f5f6f7;color:#5e5873}
+    /* PPN Section Styling */
+    .ppn-section {max-height: 80vh; overflow-y: auto;}
+    .ppn-section .card {border: 1px solid #e9ecef; border-radius: 8px;}
+    .ppn-section .card-header {background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-bottom: 2px solid #dee2e6;}
+    .ppn-section .nav-tabs .nav-link {border: none; border-bottom: 2px solid transparent; color: #6c757d;}
+    .ppn-section .nav-tabs .nav-link.active {border-bottom: 2px solid #007bff; color: #007bff; font-weight: 500;}
+    .ppn-section .nav-tabs .nav-link:hover {border-bottom: 2px solid #007bff;}
     /* Disabled QR Payment button styles */
     #qr-payment-btn:disabled {
         opacity: 0.6;
@@ -75,6 +82,12 @@
         .more-options{margin-top: 0;}
         .transaction-list {height: 35vh;}
         .filter-window{position:fixed;}
+        .ppn-section .card-body .form-inline .form-control {margin-bottom: 8px; width: 120px;}
+        .ppn-section .card-body .form-inline .btn {margin-bottom: 8px; margin-top: 5px;}
+        .ppn-section .table-responsive {font-size: 12px;}
+        .ppn-section .card-body {padding: 1rem;}
+        .ppn-section .tab-content {padding-top: 1rem;}
+        .ppn-section .card-header {padding: 1rem 1.25rem;}
     }
 
     @media print {
@@ -391,12 +404,76 @@
                         <button class="btn btn-block btn-info mt-0 ml-1 mr-1" id="brand-filter">{{__('db.Brand')}}</button> -->
 
                         <button class="btn btn-block btn-danger mt-0 ml-1 mr-1" id="featured-filter">{{__('db.Featured')}}</button>
+                        <button class="btn btn-block btn-warning mt-0 ml-1 mr-1" id="ppn-filter">Top ups & Gift Cards</button>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12 table-container main mt-2" data-cat="" data-brand="">
                         <div class="product-grid">
 
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PPN Portal Section -->
+                <div class="row mt-4 ppn-section d-none">
+                    <div class="col-12">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-light">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0 text-primary">Top ups & Gift Cards</h5>
+                                    <button class="btn btn-sm btn-outline-secondary" id="ppn-back-btn">← Back to Products</button>
+                                </div>
+                            </div>
+                            <div class="card-body p-3">
+                                <!-- PPN Tabs -->
+                                <ul class="nav nav-tabs mb-3" id="ppnTabs" role="tablist">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" id="giftcards-tab" data-toggle="tab" href="#giftcards" role="tab">Gift Cards</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="topups-tab" data-toggle="tab" href="#topups" role="tab">Mobile Topups</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="sims-tab" data-toggle="tab" href="#sims" role="tab">SIM</a>
+                                    </li>
+                                </ul>
+                                <div class="tab-content" id="ppnTabContent" style="max-height: 60vh; overflow-y: auto;">
+                                    <div class="tab-pane fade show active" id="giftcards" role="tabpanel">
+                                        <div class="ppn-loading text-center py-4">
+                                            <div class="spinner-border text-primary" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <p class="mt-2">Loading Gift Cards...</p>
+                                        </div>
+                                        <div class="ppn-giftcards-content d-none">
+                                            <!-- Gift Cards will be loaded here -->
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="topups" role="tabpanel">
+                                        <div class="ppn-loading text-center py-4">
+                                            <div class="spinner-border text-primary" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <p class="mt-2">Loading Mobile Topups...</p>
+                                        </div>
+                                        <div class="ppn-topups-content d-none">
+                                            <!-- Mobile Topups will be loaded here -->
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="sims" role="tabpanel">
+                                        <div class="ppn-loading text-center py-4">
+                                            <div class="spinner-border text-primary" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <p class="mt-2">Loading SIM Services...</p>
+                                        </div>
+                                        <div class="ppn-sims-content d-none">
+                                            <!-- SIM Services will be loaded here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -2135,6 +2212,222 @@ $(document).ready(function(){
             $('.category').hide();
         }
     });
+
+    ///ppn button
+    $('#ppn-filter').on('click', function(e){
+        $(".table-container").removeClass('featured').removeClass('category').removeClass('brand');
+        $('.ppn-section').removeClass('d-none');
+        $('.table-container').addClass('d-none');
+
+        // Load PPN content via AJAX
+        loadPpnContent();
+
+        if(isMobile == true){
+            e.stopPropagation();
+            $('.filter-window').show('slide', {direction: 'right'}, 'fast');
+        }
+    });
+
+    $('#ppn-back-btn').on('click', function(e){
+        $('.ppn-section').addClass('d-none');
+        $('.table-container').removeClass('d-none');
+        $('.table-container').removeClass('featured').removeClass('category').removeClass('brand');
+
+        if(isMobile == true){
+            $('.filter-window').hide('slide', {direction: 'right'}, 'fast');
+        }
+    });
+
+    function loadPpnContent() {
+        // Load Gift Cards
+        $.get('{{ route("ppn.giftcards") }}').then(function(response) {
+            $('.ppn-giftcards-content').html($(response).find('.ppn-giftcards-content').html() || response);
+            $('.ppn-giftcards-content').removeClass('d-none');
+            $('.ppn-loading').addClass('d-none');
+        });
+
+        // Load Mobile Topups
+        $.get('{{ route("ppn.topups") }}').then(function(response) {
+            $('.ppn-topups-content').html($(response).find('.ppn-topups-content').html() || response);
+            $('.ppn-topups-content').removeClass('d-none');
+        });
+
+        // Load SIM Services
+        $.get('{{ route("ppn.sims") }}').then(function(response) {
+            $('.ppn-sims-content').html($(response).find('.ppn-sims-content').html() || response);
+            $('.ppn-sims-content').removeClass('d-none');
+        });
+    }
+
+    // Handle PPN form submissions
+    $(document).on('submit', '.ppn-section form', function(e) {
+        e.preventDefault();
+        var $form = $(this);
+        var $btn = $form.find('button[type="submit"]');
+        var originalText = $btn.text();
+
+        $btn.prop('disabled', true).text('Processing...');
+
+        $.ajax({
+            url: $form.attr('action'),
+            method: $form.attr('method'),
+            data: $form.serialize(),
+            success: function(response) {
+                console.log('PPN Response (Success):', response);
+                
+                if (response.success) {
+                    // Show success popup with PPN response details
+                    showPpnResultModal('Success', response.message, response.ppn_resp);
+                    // Reload PPN content to show updated data
+                    loadPpnContent();
+                    // Reset form
+                    $form[0].reset();
+                } else {
+                    // Handle unexpected response format
+                    alert('Unexpected response format');
+                }
+                
+                $btn.prop('disabled', false).text(originalText);
+            },
+            error: function(xhr) {
+                console.log('PPN Response (Error):', xhr.responseText);
+                console.log('PPN Error Status:', xhr.status);
+                console.log('PPN Error ResponseJSON:', xhr.responseJSON);
+                
+                var errorMessage = 'An error occurred';
+                if (xhr.responseJSON && xhr.responseJSON.errors) {
+                    errorMessage = Object.values(xhr.responseJSON.errors).join('\n');
+                } else if (xhr.responseText) {
+                    try {
+                        var parsed = JSON.parse(xhr.responseText);
+                        if (parsed.errors) {
+                            errorMessage = Object.values(parsed.errors).join('\n');
+                        } else if (parsed.message) {
+                            errorMessage = parsed.message;
+                        }
+                    } catch (e) {
+                        errorMessage = 'Server error occurred';
+                    }
+                }
+                
+                alert('Error: ' + errorMessage);
+                $btn.prop('disabled', false).text(originalText);
+            }
+        });
+    });
+
+    // Function to show PPN result modal
+    function showPpnResultModal(title, message, ppnResponse) {
+        var modalHtml = `
+            <div class="modal fade" id="ppnResultModal" tabindex="-1" role="dialog">
+                <div class="modal-dialog modal-lg" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header bg-success text-white">
+                            <h5 class="modal-title">
+                                <i class="fa fa-check-circle mr-2"></i>${title}
+                            </h5>
+                            <button type="button" class="close text-white" data-dismiss="modal">
+                                <span>&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="alert alert-success">
+                                <strong>${message}</strong>
+                            </div>
+                            ${ppnResponse ? formatPpnResponse(ppnResponse) : ''}
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-success" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        // Remove existing modal if any
+        $('#ppnResultModal').remove();
+        
+        // Add modal to body and show
+        $('body').append(modalHtml);
+        $('#ppnResultModal').modal('show');
+        
+        // Remove modal from DOM when hidden
+        $('#ppnResultModal').on('hidden.bs.modal', function() {
+            $(this).remove();
+        });
+    }
+
+    // Function to format PPN API response for display
+    function formatPpnResponse(response) {
+        if (!response || !response.payLoad) return '';
+        
+        var payload = response.payLoad;
+        var html = '<div class="card mt-3"><div class="card-header"><h6>Transaction Details</h6></div><div class="card-body">';
+        
+        // Basic transaction info
+        if (payload.transactionId) {
+            html += '<p><strong>Transaction ID:</strong> ' + payload.transactionId + '</p>';
+        }
+        if (payload.transactionDate) {
+            html += '<p><strong>Transaction Date:</strong> ' + payload.transactionDate + '</p>';
+        }
+        if (payload.faceValue) {
+            html += '<p><strong>Face Value:</strong> $' + parseFloat(payload.faceValue).toFixed(2) + '</p>';
+        }
+        
+        // Product info
+        if (payload.product) {
+            html += '<hr><h6>Product Information</h6>';
+            if (payload.product.skuId) {
+                html += '<p><strong>SKU ID:</strong> ' + payload.product.skuId + '</p>';
+            }
+            if (payload.product.productName) {
+                html += '<p><strong>Product Name:</strong> ' + payload.product.productName + '</p>';
+            }
+        }
+        
+        // Gift card details
+        if (payload.giftCardDetail) {
+            html += '<hr><h6>Gift Card Details</h6>';
+            if (payload.giftCardDetail.cardNumber) {
+                html += '<p><strong>Card Number:</strong> ' + payload.giftCardDetail.cardNumber + '</p>';
+            }
+            if (payload.giftCardDetail.pin) {
+                html += '<p><strong>PIN:</strong> ' + payload.giftCardDetail.pin + '</p>';
+            }
+            if (payload.giftCardDetail.expirationDate) {
+                html += '<p><strong>Expiration Date:</strong> ' + payload.giftCardDetail.expirationDate + '</p>';
+            }
+            if (payload.giftCardDetail.certificateLink) {
+                html += '<p><strong>Certificate:</strong> <a href="' + payload.giftCardDetail.certificateLink + '" target="_blank">Download Certificate</a></p>';
+            }
+        }
+        
+        // Topup details
+        if (payload.topupDetail) {
+            html += '<hr><h6>Topup Details</h6>';
+            if (payload.topupDetail.operatorTransactionId) {
+                html += '<p><strong>Operator Transaction ID:</strong> ' + payload.topupDetail.operatorTransactionId + '</p>';
+            }
+            if (payload.topupDetail.localCurrencyAmount) {
+                html += '<p><strong>Local Currency Amount:</strong> ' + payload.topupDetail.localCurrencyAmount + '</p>';
+            }
+        }
+        
+        // SIM details
+        if (payload.simInfo) {
+            html += '<hr><h6>SIM Information</h6>';
+            if (payload.simInfo.simNumber) {
+                html += '<p><strong>SIM Number:</strong> ' + payload.simInfo.simNumber + '</p>';
+            }
+            if (payload.simInfo.mobileNumber) {
+                html += '<p><strong>Mobile Number:</strong> ' + payload.simInfo.mobileNumber + '</p>';
+            }
+        }
+        
+        html += '</div></div>';
+        return html;
+    }
 
     //close button on filter-window
     $(document).on('click','.btn-close', function(e){

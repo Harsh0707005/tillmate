@@ -5,12 +5,13 @@
         $product = $pl['product'] ?? [];
         $gift = $pl['giftCardDetail'] ?? [];
         $top = $pl['topupDetail'] ?? [];
+        $sim = $pl['simInfo'] ?? [];
     @endphp
     <div id="ppn-result-modal" tabindex="-1" role="dialog" aria-labelledby="ppnResultLabel" aria-hidden="true" class="modal fade text-left">
-        <div role="document" class="modal-dialog">
+        <div role="document" class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 id="ppnResultLabel" class="modal-title">PPN Result</h5>
+                    <h5 id="ppnResultLabel" class="modal-title">PPN Transaction Result</h5>
                     <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
                 </div>
                 <div class="modal-body">
@@ -56,7 +57,7 @@
                         <div class="col-md-12 mb-2">
                             <div class="text-muted small">Certificate Link</div>
                             @if(!empty($gift['certificateLink']))
-                                <a href="{{ $gift['certificateLink'] }}" target="_blank">{{ $gift['certificateLink'] }}</a>
+                                <a href="{{ $gift['certificateLink'] }}" target="_blank" class="btn btn-sm btn-outline-primary">View Certificate</a>
                             @else
                                 <div class="font-weight-bold">-</div>
                             @endif
@@ -79,6 +80,29 @@
                         <div class="col-md-12 mb-2">
                             <div class="text-muted small">Operator Transaction ID</div>
                             <div class="font-weight-bold">{{ $top['operatorTransactionId'] ?? '-' }}</div>
+                        </div>
+                    </div>
+                    @endif
+
+                    @if(!empty($sim))
+                    <hr>
+                    <h6 class="mb-3">SIM Details</h6>
+                    <div class="row">
+                        <div class="col-md-6 mb-2">
+                            <div class="text-muted small">SIM Number</div>
+                            <div class="font-weight-bold">{{ $sim['simNumber'] ?? '-' }}</div>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <div class="text-muted small">Language</div>
+                            <div class="font-weight-bold">{{ $sim['language'] ?? '-' }}</div>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <div class="text-muted small">Zip Code</div>
+                            <div class="font-weight-bold">{{ $sim['zipCode'] ?? '-' }}</div>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <div class="text-muted small">Mobile Number</div>
+                            <div class="font-weight-bold">{{ $sim['mobileNumber'] ?? '-' }}</div>
                         </div>
                     </div>
                     @endif

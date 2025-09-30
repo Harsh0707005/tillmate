@@ -85,6 +85,9 @@ class PpnController extends Controller
             }
         } catch (\Throwable $e) {}
         if (!$skuId) {
+            if ($request->ajax()) {
+                return response()->json(['errors' => ['productId' => 'Unable to resolve SKU for selected product.']], 400);
+            }
             return back()->withErrors(['productId' => 'Unable to resolve SKU for selected product.'])->withInput();
         }
 
@@ -101,9 +104,19 @@ class PpnController extends Controller
         $resp = $api->simActivate($payload);
         $ok = (($resp['status'] ?? 0) === 200) && (($resp['data']['responseCode'] ?? null) === '000');
         if ($ok) {
+            if ($request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'SIM activated successfully.',
+                    'ppn_resp' => $resp['data'] ?? $resp
+                ]);
+            }
             return back()->with('message', 'SIM activated successfully.')->with('ppn_resp', $resp['data'] ?? $resp);
         }
         $msg = $resp['data']['responseMessage'] ?? 'SIM activation failed.';
+        if ($request->ajax()) {
+            return response()->json(['errors' => ['api' => $msg]], 400);
+        }
         return back()->withErrors(['api' => $msg])->with('ppn_resp', $resp['data'] ?? $resp)->withInput();
     }
 
@@ -146,6 +159,9 @@ class PpnController extends Controller
             }
         } catch (\Throwable $e) {}
         if (!$skuId) {
+            if ($request->ajax()) {
+                return response()->json(['errors' => ['productId' => 'Unable to resolve SKU for selected product.']], 400);
+            }
             return back()->withErrors(['productId' => 'Unable to resolve SKU for selected product.'])->withInput();
         }
 
@@ -178,9 +194,19 @@ class PpnController extends Controller
         $resp = $api->simPortIn($payload);
         $ok = (($resp['status'] ?? 0) === 200) && (($resp['data']['responseCode'] ?? null) === '000');
         if ($ok) {
+            if ($request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'SIM port-in submitted successfully.',
+                    'ppn_resp' => $resp['data'] ?? $resp
+                ]);
+            }
             return back()->with('message', 'SIM port-in submitted successfully.')->with('ppn_resp', $resp['data'] ?? $resp);
         }
         $msg = $resp['data']['responseMessage'] ?? 'SIM port-in failed.';
+        if ($request->ajax()) {
+            return response()->json(['errors' => ['api' => $msg]], 400);
+        }
         return back()->withErrors(['api' => $msg])->with('ppn_resp', $resp['data'] ?? $resp)->withInput();
     }
 
@@ -200,6 +226,9 @@ class PpnController extends Controller
         $amount = (float) $data['amount'];
 
         if ((float) $wallet->balance < $amount) {
+            if ($request->ajax()) {
+                return response()->json(['errors' => ['amount' => 'Insufficient wallet balance.']], 400);
+            }
             return back()->withErrors(['amount' => 'Insufficient wallet balance.'])->withInput();
         }
 
@@ -223,9 +252,15 @@ class PpnController extends Controller
             // ignore and fallback to API-side validation
         }
         if ($skuMin !== null && $amount < $skuMin) {
+            if ($request->ajax()) {
+                return response()->json(['errors' => ['amount' => 'Amount must be at least ' . number_format($skuMin, 2)]], 400);
+            }
             return back()->withErrors(['amount' => 'Amount must be at least ' . number_format($skuMin, 2)])->withInput();
         }
         if ($skuMax !== null && $amount > $skuMax) {
+            if ($request->ajax()) {
+                return response()->json(['errors' => ['amount' => 'Amount must be at most ' . number_format($skuMax, 2)]], 400);
+            }
             return back()->withErrors(['amount' => 'Amount must be at most ' . number_format($skuMax, 2)])->withInput();
         }
 
@@ -251,10 +286,21 @@ class PpnController extends Controller
                 $wallet->balance = round(((float) $wallet->balance) - $amount, 2);
                 $wallet->save();
             });
+            
+            if ($request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Gift card order placed successfully.',
+                    'ppn_resp' => $resp['data'] ?? $resp
+                ]);
+            }
             return back()->with('message', 'Gift card order placed successfully.')->with('ppn_resp', $resp['data'] ?? $resp);
         }
 
         $msg = $resp['data']['responseMessage'] ?? 'Gift card order failed.';
+        if ($request->ajax()) {
+            return response()->json(['errors' => ['api' => $msg]], 400);
+        }
         return back()->withErrors(['api' => $msg])->with('ppn_resp', $resp['data'] ?? $resp)->withInput();
     }
 
@@ -274,6 +320,9 @@ class PpnController extends Controller
         $wallet = Wallet::where('tenant_id', $tenantId)->firstOrFail();
         $amount = (float) $data['amount'];
         if ((float) $wallet->balance < $amount) {
+            if ($request->ajax()) {
+                return response()->json(['errors' => ['amount' => 'Insufficient wallet balance.']], 400);
+            }
             return back()->withErrors(['amount' => 'Insufficient wallet balance.'])->withInput();
         }
 
@@ -300,6 +349,9 @@ class PpnController extends Controller
             }
         } catch (\Throwable $e) {}
         if (!$skuId) {
+            if ($request->ajax()) {
+                return response()->json(['errors' => ['productId' => 'Unable to resolve SKU for selected product.']], 400);
+            }
             return back()->withErrors(['productId' => 'Unable to resolve SKU for selected product.'])->withInput();
         }
 
@@ -307,9 +359,15 @@ class PpnController extends Controller
 
         // Validate amount against SKU min/max
         if (!is_null($skuMin) && $amount < (float) $skuMin) {
+            if ($request->ajax()) {
+                return response()->json(['errors' => ['amount' => 'Amount must be at least ' . number_format((float) $skuMin, 2)]], 400);
+            }
             return back()->withErrors(['amount' => 'Amount must be at least ' . number_format((float) $skuMin, 2)])->withInput();
         }
         if (!is_null($skuMax) && $amount > (float) $skuMax) {
+            if ($request->ajax()) {
+                return response()->json(['errors' => ['amount' => 'Amount must be at most ' . number_format((float) $skuMax, 2)]], 400);
+            }
             return back()->withErrors(['amount' => 'Amount must be at most ' . number_format((float) $skuMax, 2)])->withInput();
         }
 
@@ -336,9 +394,20 @@ class PpnController extends Controller
                 $wallet->balance = round(((float) $wallet->balance) - $amount, 2);
                 $wallet->save();
             });
+            
+            if ($request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Topup placed successfully.',
+                    'ppn_resp' => $resp['data'] ?? $resp
+                ]);
+            }
             return back()->with('message', 'Topup placed successfully.')->with('ppn_resp', $resp['data'] ?? $resp);
         }
         $msg = $resp['data']['responseMessage'] ?? 'Topup failed.';
+        if ($request->ajax()) {
+            return response()->json(['errors' => ['api' => $msg]], 400);
+        }
         return back()->withErrors(['api' => $msg])->with('ppn_resp', $resp['data'] ?? $resp)->withInput();
     }
 }
