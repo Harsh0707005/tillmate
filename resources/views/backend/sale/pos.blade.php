@@ -2155,6 +2155,10 @@ $(document).ready(function(){
     ///category button
     $('#category-filter').on('click', function(e){
         e.stopPropagation();
+        // Ensure PPN section is hidden and table container is shown
+        $('.ppn-section').addClass('d-none');
+        $('.table-container').removeClass('d-none');
+        
         $('.filter-window').show('slide', {direction: 'right'}, 'fast');
         $('.category').show();
         $('.brand').hide();
@@ -2179,6 +2183,10 @@ $(document).ready(function(){
     ///brand button
     $('#brand-filter').on('click', function(e){
         e.stopPropagation();
+        // Ensure PPN section is hidden and table container is shown
+        $('.ppn-section').addClass('d-none');
+        $('.table-container').removeClass('d-none');
+        
         $('.filter-window').show('slide', {direction: 'right'}, 'fast');
         $('.brand').show();
         $('.category').hide();
@@ -2202,6 +2210,10 @@ $(document).ready(function(){
 
     ///featured button
     $('#featured-filter').on('click', function(e){
+        // Ensure PPN section is hidden and table container is shown
+        $('.ppn-section').addClass('d-none');
+        $('.table-container').removeClass('d-none');
+        
         $(".table-container").removeClass('category').removeClass('brand').addClass('featured');
 
         $.get('{{ url("sales/getproducts") }}/' + warehouse_id + '/featured/1', function(response) {
@@ -2239,6 +2251,11 @@ $(document).ready(function(){
         $('.ppn-section').addClass('d-none');
         $('.table-container').removeClass('d-none');
         $('.table-container').removeClass('featured').removeClass('category').removeClass('brand');
+        
+        // Reset to show all products (default state)
+        $.get('{{ url("sales/getproducts") }}/' + warehouse_id, function(response) {
+            populateProduct(response);
+        });
 
         if(isMobile == true){
             $('.filter-window').hide('slide', {direction: 'right'}, 'fast');
