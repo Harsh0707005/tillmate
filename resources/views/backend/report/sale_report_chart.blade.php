@@ -56,8 +56,8 @@
             {!! Form::close() !!}
         </div>
         <?php 
-            $color = '#733686';
-            $color_rgba = 'rgba(115, 54, 134, 0.8)';
+            $color = '#19202a';
+            $color_rgba = 'rgba(25, 32, 42, 0.8)';
         ?>
         <div class="col-md-12">
             <div class="card-body">

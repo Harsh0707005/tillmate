@@ -24,7 +24,7 @@
 }
 
 .text-purple {
-    color: #800080 !important;
+    color: #19202a !important;
 }
 
 .chart-container {
@@ -503,7 +503,7 @@ nav.navbar .badge.notification-number {
     color: #6c757d !important; /* Grey for Expenses/Payroll */
 }
 .fa-truck, .fa-boxes, .icon-purchase, .icon-stockcount {
-    color: #733686 !important; /* Purple for Purchases/Stock Count */
+    color: #19202a !important; /* Dark theme for Purchases/Stock Count */
 }
 .fa-undo, .fa-undo-alt, .dripicons-media-loop, .icon-sale-return, .icon-purchase-return {
     color: #fa709a !important; /* Red for Returns */
@@ -521,8 +521,8 @@ nav.navbar .badge.notification-number {
 
       @php
         if($general_setting->theme == 'default.css') {
-          $color = '#733686';
-          $color_rgba = 'rgba(115, 54, 134, 0.8)';
+          $color = '#19202a';
+          $color_rgba = 'rgba(25, 32, 42, 0.8)';
         }
         elseif($general_setting->theme == 'green.css') {
             $color = '#2ecc71';
@@ -678,7 +678,7 @@ nav.navbar .badge.notification-number {
                     </div>
                     <div>
                         <div class="count-number purchases-data" style="color:#0D141D;">{{ number_format((float)$purchase, $general_setting->decimal, '.', '') }}</div>
-                        <div class="name"><strong style="color:#733686">Purchases</strong></div>
+                        <div class="name"><strong style="color:#19202a">Purchases</strong></div>
                     </div>
                   </div>
                 </div>
@@ -709,7 +709,7 @@ nav.navbar .badge.notification-number {
                     </div>
                     <div>
                         <div class="count-number stockcount-data" style="color:#0D141D;">{{ number_format((float)$stock_count, 0, '.', '') }}</div>
-                        <div class="name"><strong style="color:#733686">Stock Count</strong></div>
+                        <div class="name"><strong style="color:#19202a">Stock Count</strong></div>
                     </div>
                   </div>
                 </div>

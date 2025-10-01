@@ -569,7 +569,7 @@
                     <div class="col-12 pl-0 pr-0">
                         <div class="search-box form-group mb-2">
                             <div class="input-group pos">
-                                <input style="border: 1px solid #7c5cc4;" type="text" name="product_code_name" id="lims_productcodeSearch" placeholder="Scan/Search product by name/code" class="form-control" />
+                                <input style="border: 1px solid #19202a;" type="text" name="product_code_name" id="lims_productcodeSearch" placeholder="Scan/Search product by name/code" class="form-control" />
                                 <button type="button" class="btn btn-primary" onclick="barcode()"><i class="fa fa-barcode"></i></button>
                             </div>
                         </div>

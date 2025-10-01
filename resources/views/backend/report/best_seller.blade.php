@@ -16,8 +16,8 @@
             <div class="card-body">
             	@php
             		if($general_setting->theme == 'default.css'){
-            			$color = '#733686';
-                        $color_rgba = 'rgba(115, 54, 134, 0.8)';
+            			$color = '#19202a';
+                        $color_rgba = 'rgba(25, 32, 42, 0.8)';
             		}
             		elseif($general_setting->theme == 'green.css'){
                         $color = '#2ecc71';

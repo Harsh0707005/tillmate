@@ -35,7 +35,7 @@
             opacity: 0.8;
         }
         .fa-hover i {
-            color: #7c5cc4;
+            color: #19202a;
             display: block;
             font-size: 20px;
         }
