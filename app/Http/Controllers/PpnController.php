@@ -107,7 +107,7 @@ class PpnController extends Controller
             if ($request->ajax()) {
                 return response()->json([
                     'success' => true,
-                    'message' => 'SIM activated successfully.',
+                    'message' => 'SIM activation added to cart successfully.',
                     'ppn_resp' => $resp['data'] ?? $resp
                 ]);
             }
@@ -197,7 +197,7 @@ class PpnController extends Controller
             if ($request->ajax()) {
                 return response()->json([
                     'success' => true,
-                    'message' => 'SIM port-in submitted successfully.',
+                    'message' => 'SIM port-in added to cart successfully.',
                     'ppn_resp' => $resp['data'] ?? $resp
                 ]);
             }
@@ -278,19 +278,11 @@ class PpnController extends Controller
         $resp = $api->giftcard($payload);
         $ok = (($resp['status'] ?? 0) === 200) && (($resp['data']['responseCode'] ?? null) === '000');
         if ($ok) {
-            DB::connection('saleprosaas_landlord')->transaction(function () use ($wallet, $amount) {
-                $wallet->refresh();
-                if ((float) $wallet->balance < $amount) {
-                    abort(400, 'Insufficient wallet balance.');
-                }
-                $wallet->balance = round(((float) $wallet->balance) - $amount, 2);
-                $wallet->save();
-            });
-            
+            // Don't deduct from wallet immediately - let it go through normal payment flow
             if ($request->ajax()) {
                 return response()->json([
                     'success' => true,
-                    'message' => 'Gift card order placed successfully.',
+                    'message' => 'Gift card added to cart successfully.',
                     'ppn_resp' => $resp['data'] ?? $resp
                 ]);
             }
@@ -386,19 +378,11 @@ class PpnController extends Controller
         $resp = $api->topup($payload);
         $ok = (($resp['status'] ?? 0) === 200) && (($resp['data']['responseCode'] ?? null) === '000');
         if ($ok) {
-            DB::connection('saleprosaas_landlord')->transaction(function () use ($wallet, $amount) {
-                $wallet->refresh();
-                if ((float) $wallet->balance < $amount) {
-                    abort(400, 'Insufficient wallet balance.');
-                }
-                $wallet->balance = round(((float) $wallet->balance) - $amount, 2);
-                $wallet->save();
-            });
-            
+            // Don't deduct from wallet immediately - let it go through normal payment flow
             if ($request->ajax()) {
                 return response()->json([
                     'success' => true,
-                    'message' => 'Topup placed successfully.',
+                    'message' => 'Mobile topup added to cart successfully.',
                     'ppn_resp' => $resp['data'] ?? $resp
                 ]);
             }

@@ -27,6 +27,13 @@
     .ppn-section .nav-tabs .nav-link {border: none; border-bottom: 2px solid transparent; color: #6c757d;}
     .ppn-section .nav-tabs .nav-link.active {border-bottom: 2px solid #007bff; color: #007bff; font-weight: 500;}
     .ppn-section .nav-tabs .nav-link:hover {border-bottom: 2px solid #007bff;}
+    
+    /* PPN Cart Item Styling */
+    .ppn-cart-item {background-color: #f8f9fa; border-left: 4px solid #007bff;}
+    .ppn-cart-item .product-title {padding-left: 15px;}
+    .ppn-cart-item .qty {background-color: #e9ecef !important; color: #6c757d;}
+    .ppn-cart-item .ibtnDel {background-color: #dc3545; border-color: #dc3545;}
+    .ppn-cart-item .ibtnDel:hover {background-color: #c82333; border-color: #bd2130;}
     /* Disabled QR Payment button styles */
     #qr-payment-btn:disabled {
         opacity: 0.6;
@@ -2276,8 +2283,12 @@ $(document).ready(function(){
                 console.log('PPN Response (Success):', response);
                 
                 if (response.success) {
+                    // Add PPN item to cart instead of processing immediately
+                    addPpnItemToCart(response.ppn_resp, $form);
+                    
                     // Show success popup with PPN response details
                     showPpnResultModal('Success', response.message, response.ppn_resp);
+                    
                     // Reload PPN content to show updated data
                     loadPpnContent();
                     // Reset form
@@ -2355,6 +2366,149 @@ $(document).ready(function(){
         $('#ppnResultModal').on('hidden.bs.modal', function() {
             $(this).remove();
         });
+    }
+
+    // Function to add PPN item to cart
+    function addPpnItemToCart(ppnResponse, $form) {
+        if (!ppnResponse || !ppnResponse.payLoad) return;
+        
+        var payload = ppnResponse.payLoad;
+        var formData = $form.serializeArray();
+        var formObj = {};
+        formData.forEach(function(item) {
+            formObj[item.name] = item.value;
+        });
+        
+        // Determine PPN item type and create appropriate cart item
+        var ppnItem = createPpnCartItem(payload, formObj);
+        
+        // Add to cart using the existing addNewProduct structure
+        addPpnProductToCart(ppnItem);
+    }
+
+    // Function to create PPN cart item structure
+    function createPpnCartItem(payload, formData) {
+        var itemType = 'PPN';
+        var productName = 'PPN Service';
+        var productCode = 'PPN-' + (payload.transactionId || Date.now());
+        var amount = parseFloat(payload.faceValue || payload.invoiceAmount || 0);
+        
+        // Determine specific type and details
+        if (payload.giftCardDetail) {
+            itemType = 'Gift Card';
+            productName = 'Gift Card - ' + (payload.product?.productName || 'Digital Gift Card');
+        } else if (payload.topupDetail) {
+            itemType = 'Mobile Topup';
+            productName = 'Mobile Topup - ' + (payload.product?.productName || 'Mobile Recharge');
+        } else if (payload.simInfo) {
+            itemType = 'SIM Service';
+            productName = 'SIM Service - ' + (payload.product?.productName || 'SIM Activation');
+        }
+        
+        return {
+            type: itemType,
+            name: productName,
+            code: productCode,
+            amount: amount,
+            transactionId: payload.transactionId,
+            transactionDate: payload.transactionDate,
+            productDetails: payload.product,
+            giftCardDetails: payload.giftCardDetail,
+            topupDetails: payload.topupDetail,
+            simDetails: payload.simInfo,
+            formData: formData
+        };
+    }
+
+    // Function to add PPN product to cart (similar to addNewProduct)
+    function addPpnProductToCart(ppnItem) {
+        var newRow = $("<tr class='ppn-cart-item'>");
+        var cols = '';
+        
+        // Product title with PPN-specific styling
+        cols += '<td class="col-sm-5 col-6 product-title">';
+        cols += '<strong style="color: #007bff;">' + ppnItem.name + '</strong><br>';
+        cols += '<span style="font-size: 12px; color: #6c757d;">' + ppnItem.code + '</span><br>';
+        cols += '<small style="color: #28a745;">✓ ' + ppnItem.type + ' Ready</small>';
+        cols += '</td>';
+        
+        // Price column
+        cols += '<td class="col-sm-2 product-price d-none d-md-block">$' + ppnItem.amount.toFixed(2) + '</td>';
+        
+        // Quantity column (fixed at 1 for PPN items)
+        cols += '<td class="col-sm-3">';
+        cols += '<div class="input-group">';
+        cols += '<span class="input-group-btn">';
+        cols += '<button type="button" class="ibtnDel btn btn-danger btn-sm mr-3"><i class="dripicons-cross"></i></button>';
+        cols += '</span>';
+        cols += '<input type="text" name="qty[]" class="form-control qty" value="1" readonly style="background-color: #f8f9fa;">';
+        cols += '</div>';
+        cols += '</td>';
+        
+        // Subtotal column
+        cols += '<td class="col-sm-2 sub-total">$' + ppnItem.amount.toFixed(2) + '</td>';
+        
+        // Hidden fields for PPN item
+        cols += '<input type="hidden" class="product-code" name="product_code[]" value="' + ppnItem.code + '"/>';
+        cols += '<input type="hidden" class="product-id" name="product_id[]" value="0"/>'; // PPN items don't have product_id
+        cols += '<input type="hidden" class="product_price" value="' + ppnItem.amount + '"/>';
+        cols += '<input type="hidden" class="sale-unit" name="sale_unit[]" value="piece"/>';
+        cols += '<input type="hidden" class="net_unit_price" name="net_unit_price[]" value="' + ppnItem.amount + '"/>';
+        cols += '<input type="hidden" class="discount-value" name="discount[]" value="0"/>';
+        cols += '<input type="hidden" class="tax-rate" name="tax_rate[]" value="0"/>';
+        cols += '<input type="hidden" class="tax-value" name="tax[]" value="0"/>';
+        cols += '<input type="hidden" class="tax-name" value="No Tax"/>';
+        cols += '<input type="hidden" class="tax-method" value="1"/>';
+        cols += '<input type="hidden" class="sale-unit-operator" value="*"/>';
+        cols += '<input type="hidden" class="sale-unit-operation-value" value="1"/>';
+        cols += '<input type="hidden" class="subtotal-value" name="subtotal[]" value="' + ppnItem.amount + '"/>';
+        cols += '<input type="hidden" class="imei-number" name="imei_number[]" value=""/>';
+        
+        // PPN-specific hidden fields
+        cols += '<input type="hidden" class="ppn-type" name="ppn_type[]" value="' + ppnItem.type + '"/>';
+        cols += '<input type="hidden" class="ppn-transaction-id" name="ppn_transaction_id[]" value="' + (ppnItem.transactionId || '') + '"/>';
+        cols += '<input type="hidden" class="ppn-response" name="ppn_response[]" value="' + encodeURIComponent(JSON.stringify(ppnItem)) + '"/>';
+        
+        newRow.append(cols);
+        $("table.order-list tbody").prepend(newRow);
+        
+        // Update cart arrays for calculations
+        rowindex = newRow.index();
+        product_price.splice(rowindex, 0, ppnItem.amount);
+        wholesale_price.splice(rowindex, 0, 0);
+        cost.splice(rowindex, 0, 0);
+        product_discount.splice(rowindex, 0, 0);
+        tax_rate.splice(rowindex, 0, 0);
+        tax_name.splice(rowindex, 0, 'No Tax');
+        tax_method.splice(rowindex, 0, 1);
+        unit_name.splice(rowindex, 0, 'piece');
+        unit_operator.splice(rowindex, 0, '*');
+        unit_operation_value.splice(rowindex, 0, 1);
+        is_imei.splice(rowindex, 0, false);
+        is_variant.splice(rowindex, 0, false);
+        
+        // Calculate totals
+        calculateTotal();
+        
+        // Show success message
+        showCartNotification(ppnItem.type + ' added to cart successfully!');
+    }
+
+    // Function to show cart notification
+    function showCartNotification(message) {
+        var notification = $('<div class="alert alert-success alert-dismissible" style="position: fixed; top: 20px; right: 20px; z-index: 9999;">' +
+            '<button type="button" class="close" data-dismiss="alert">&times;</button>' +
+            '<strong>' + message + '</strong>' +
+            '</div>');
+        
+        $('body').append(notification);
+        
+        // Auto-remove after 3 seconds
+        setTimeout(function() {
+            notification.fadeOut(function() {
+                notification.remove();
+            });
+        }, 3000);
     }
 
     // Function to format PPN API response for display
