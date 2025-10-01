@@ -13,24 +13,8 @@
         </div>
         <div class="card-body p-3">
             <div class="text-muted mb-2" style="font-size:12px;">Type to search. Results will appear below.</div>
-            <div class="table-responsive">
-                <table class="table table-sm mb-0">
-                    <thead>
-                        <tr>
-                            <th style="padding: 12px 8px;">Product ID</th>
-                            <th style="padding: 12px 8px;">Name</th>
-                            <th style="padding: 12px 8px;">Country</th>
-                            <th style="padding: 12px 8px;">Operator</th>
-                            <th style="padding: 12px 8px;">Topup</th>
-                        </tr>
-                    </thead>
-                    <tbody id="topups-tbody">
-                        <tr class="no-results">
-                            <td colspan="5" class="text-center text-muted p-3">Start typing to see results.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+            <div id="topups-grid" class="row"></div>
+            <div id="topups-empty" class="text-center text-muted p-3">Start typing to see results.</div>
         </div>
     </div>
 
@@ -43,11 +27,14 @@
         function toStr(v){ return (v===undefined||v===null)?'':String(v); }
 
         function renderTopups(items){
-            var $tb = $('#topups-tbody');
+            var $grid = $('#topups-grid');
+            var $empty = $('#topups-empty');
             if(!items || !items.length){
-                $tb.html('<tr class="no-results"><td colspan="5" class="text-center text-muted p-3">No products found.</td></tr>');
+                $grid.html('');
+                $empty.text('No products found.').show();
                 return;
             }
+            $empty.hide();
             var rows = items.map(function(p){
                 var id = toStr(p.productId);
                 var name = toStr(p.productName);
@@ -55,31 +42,33 @@
                 var operator = toStr(p.operatorName);
 
                 var formHtml = ''+
-                    '<form method="POST" action="{{ route('ppn.topup.submit') }}" class="form-inline">'+
+                    '<form method="POST" action="{{ route('ppn.topup.submit') }}" class="form-inline d-flex flex-wrap align-items-center">'+
                         '@csrf'.replace('@csrf','<?php echo csrf_field(); ?>')+
                         '<input type="hidden" name="productId" value="'+id+'">'+
-                        '<input type="text" name="mobile" class="form-control form-control-sm mr-1" placeholder="Mobile (no +)" required>'+ 
-                        '<input type="number" step="0.01" min="0.01" name="amount" class="form-control form-control-sm mr-1" placeholder="Amount" required>'+ 
-                        '<button type="submit" class="btn btn-sm btn-primary">Topup</button>'+ 
+                        '<input type="text" name="mobile" class="form-control form-control-sm mr-2 mb-2" placeholder="Mobile (no +)" required>'+ 
+                        '<input type="number" step="0.01" min="0.01" name="amount" class="form-control form-control-sm mr-2 mb-2" placeholder="Amount" required>'+ 
+                        '<button type="submit" class="btn btn-sm btn-primary mb-2">Topup</button>'+ 
                     '</form>';
 
-                return '<tr style="height:50px;">'
-                    + '<td style="padding:12px 8px;vertical-align:middle;">'+id+'</td>'
-                    + '<td style="padding:12px 8px;vertical-align:middle;" class="small">'+$('<div>').text(name).html()+'</td>'
-                    + '<td style="padding:12px 8px;vertical-align:middle;">'+country+'</td>'
-                    + '<td style="padding:12px 8px;vertical-align:middle;">'+operator+'</td>'
-                    + '<td>'+formHtml+'</td>'
-                    + '</tr>';
+                var safeName = $('<div>').text(name).html();
+                return ''+
+                '<div class="col-6 mb-3">'
+                  + '<div class="card h-100 shadow-sm">'
+                    + '<div class="card-body" style="padding:10px;">'
+                      + '<div class="text-muted" style="font-size:12px;">ID: '+id+'</div>'
+                      + '<h6 class="mb-1">'+safeName+'</h6>'
+                      + '<div class="text-secondary" style="font-size:12px;">'+operator+' • '+country+'</div>'
+                      + '<div class="mt-3">'+formHtml+'</div>'
+                    + '</div>'
+                  + '</div>'
+                + '</div>';
             }).join('');
-            $tb.html(rows);
+            $grid.html(rows);
         }
 
         function doFilter(q){
             q = (q||'').toLowerCase();
-            if(!q){
-                $('#topups-tbody').html('<tr class="no-results"><td colspan="5" class="text-center text-muted p-3">Start typing to see results.</td></tr>');
-                return;
-            }
+            if(!q){ $('#topups-grid').html(''); $('#topups-empty').text('Start typing to see results.').show(); return; }
             var filtered = TOPUP_PRODUCTS.filter(function(p){
                 var id = toStr(p.productId).toLowerCase();
                 var name = toStr(p.productName).toLowerCase();

@@ -13,27 +13,8 @@
         </div>
         <div class="card-body p-3">
             <div class="text-muted mb-2" style="font-size:12px;">Type to search. Results will appear below.</div>
-            <div class="table-responsive">
-                <table class="table table-sm mb-0">
-                    <thead>
-                        <tr>
-                            <th style="padding: 12px 8px;">SKU</th>
-                            <th style="padding: 12px 8px;">Name</th>
-                            <th style="padding: 12px 8px;">Country</th>
-                            <th style="padding: 12px 8px;">Operator</th>
-                            <th style="padding: 12px 8px;">Min</th>
-                            <th style="padding: 12px 8px;">Max</th>
-                            <th style="padding: 12px 8px;">Currency</th>
-                            <th style="padding: 12px 8px;">Buy</th>
-                        </tr>
-                    </thead>
-                    <tbody id="giftcards-tbody">
-                        <tr class="no-results">
-                            <td colspan="8" class="text-center text-muted p-3">Start typing to see results.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+            <div id="giftcards-grid" class="row"></div>
+            <div id="giftcards-empty" class="text-center text-muted p-3">Start typing to see results.</div>
         </div>
     </div>
 
@@ -48,11 +29,14 @@
         function fmt2(v){ return num(v).toFixed(2); }
 
         function renderGiftcards(items){
-            var $tb = $('#giftcards-tbody');
+            var $grid = $('#giftcards-grid');
+            var $empty = $('#giftcards-empty');
             if(!items || !items.length){
-                $tb.html('<tr class="no-results"><td colspan="8" class="text-center text-muted p-3">No SKUs found.</td></tr>');
+                $grid.html('');
+                $empty.text('No SKUs found.').show();
                 return;
             }
+            $empty.hide();
             var rows = items.map(function(it){
                 var skuId = toStr(it.skuId);
                 var skuName = toStr(it.skuName);
@@ -64,39 +48,46 @@
                 var fixed = (num(minVal) > 0 && Math.abs(num(minVal) - num(maxVal)) < 0.00001);
 
                 var buyHtml = ''+
-                    '<form method="POST" action="{{ route('ppn.giftcard') }}" class="form-inline">'+
+                    '<form method="POST" action="{{ route('ppn.giftcard') }}" class="d-flex flex-column w-100" style="width:100%;">'+
                         '@csrf'.replace('@csrf','<?php echo csrf_field(); ?>')+
                         '<input type="hidden" name="skuId" value="'+skuId+'">'+
                         (fixed
                           ? ('<input type="hidden" name="amount" value="'+fmt2(minVal)+'">'+
-                             '<span class="badge badge-info mr-1">Fixed: '+fmt2(minVal)+' '+curr+'</span>')
-                          : ('<input type="number" step="0.01" min="0.01" name="amount" class="form-control form-control-sm mr-1" placeholder="Amount" required>'+
-                             '<span class="badge badge-secondary mr-1">Min '+fmt2(minVal)+' '+curr+' • Max '+fmt2(maxVal)+' '+curr+'</span>')
+                             '<span class="badge badge-info mb-2">Fixed: '+fmt2(minVal)+' '+curr+'</span>')
+                          : ('<input type="number" step="0.01" min="0.01" name="amount" class="form-control form-control-sm mb-2 w-100" placeholder="Amount" required>'+
+                             '<span class="badge badge-secondary mb-2">Min '+fmt2(minVal)+' '+curr+' • Max '+fmt2(maxVal)+' '+curr+'</span>')
                         )+
-                        '<input type="email" name="recipient" class="form-control form-control-sm mr-1" placeholder="Recipient email" required>'+
-                        '<button type="submit" class="btn btn-sm btn-primary">Buy</button>'+
+                        '<input type="email" name="recipient" class="form-control form-control-sm mb-2 w-100" placeholder="Recipient email" required>'+
+                        '<button type="submit" class="btn btn-sm btn-primary w-100">Buy</button>'+
                     '</form>';
 
-                return '<tr style="height:50px;">'
-                    + '<td style="padding:12px 8px;vertical-align:middle;">'+skuId+'</td>'
-                    + '<td style="padding:12px 8px;vertical-align:middle;" class="small">'+$('<div>').text(skuName).html()+'</td>'
-                    + '<td style="padding:12px 8px;vertical-align:middle;">'+country+'</td>'
-                    + '<td style="padding:12px 8px;vertical-align:middle;">'+operator+'</td>'
-                    + '<td style="padding:12px 8px;vertical-align:middle;">'+fmt2(minVal)+'</td>'
-                    + '<td style="padding:12px 8px;vertical-align:middle;">'+fmt2(maxVal)+'</td>'
-                    + '<td style="padding:12px 8px;vertical-align:middle;">'+curr+'</td>'
-                    + '<td>'+buyHtml+'</td>'
-                    + '</tr>';
+                var safeName = $('<div>').text(skuName).html();
+                return ''+
+                  '<div class="col-6 mb-3">'
+                    + '<div class="card h-100 shadow-sm">'
+                      + '<div class="card-body" style="padding:10px;">'
+                        + '<div class="d-flex justify-content-between align-items-start">'
+                          + '<div>'
+                            + '<div class="text-muted" style="font-size:12px;">SKU: '+skuId+'</div>'
+                            + '<h6 class="mb-1">'+safeName+'</h6>'
+                            + '<div class="text-secondary" style="font-size:12px;">'+operator+' • '+country+'</div>'
+                          + '</div>'
+                        + '</div>'
+                        + '<div class="my-2">'
+                          + '<span class="badge badge-light mr-2">Min '+fmt2(minVal)+' '+curr+'</span>'
+                          + '<span class="badge badge-light">Max '+fmt2(maxVal)+' '+curr+'</span>'
+                        + '</div>'
+                        + buyHtml
+                      + '</div>'
+                    + '</div>'
+                  + '</div>';
             }).join('');
-            $tb.html(rows);
+            $grid.html(rows);
         }
 
         function doFilter(q){
             q = (q||'').toLowerCase();
-            if(!q){
-                $('#giftcards-tbody').html('<tr class="no-results"><td colspan="8" class="text-center text-muted p-3">Start typing to see results.</td></tr>');
-                return;
-            }
+            if(!q){ $('#giftcards-grid').html(''); $('#giftcards-empty').text('Start typing to see results.').show(); return; }
             var filtered = GIFT_SKUS.filter(function(it){
                 var skuId = toStr(it.skuId);
                 var name = toStr(it.skuName).toLowerCase();
