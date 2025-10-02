@@ -63,6 +63,7 @@ use App\Models\Currency;
 use App\Models\InvoiceSchema;
 use App\Models\InvoiceSetting;
 use App\Models\PackingSlip;
+use App\Models\PpnTransaction;
 use App\Models\SaleWarrantyGuarantee;
 use App\Models\SmsTemplate;
 use App\Services\SmsService;
@@ -914,6 +915,28 @@ class SaleController extends Controller
                     $product_sale['imei_number'] = 'PPN_' . $ppn_type . '_' . ($data['ppn_transaction_id'][$i] ?? 'unknown');
                     
                     Product_Sale::create($product_sale);
+                    
+                    // Store PPN transaction details
+                    $ppn_response = isset($data['ppn_response'][$i]) && !empty($data['ppn_response'][$i]) ? json_decode($data['ppn_response'][$i], true) : [];
+                    
+                    $ppn_transaction = [
+                        'sale_id' => $lims_sale_data->id,
+                        'merchant_id' => Auth::user()->id,
+                        'ppn_type' => $ppn_type,
+                        'transaction_id' => $data['ppn_transaction_id'][$i] ?? 'unknown',
+                        'product_name' => $ppn_response['name'] ?? $ppn_type,
+                        'product_code' => $ppn_response['code'] ?? 'PPN-' . ($data['ppn_transaction_id'][$i] ?? 'unknown'),
+                        'amount' => $data['net_unit_price'][$i] ?? 0,
+                        'currency' => 'USD', // You can make this dynamic based on your system
+                        'ppn_response' => $ppn_response,
+                        'gift_card_details' => $ppn_response['giftCardDetails'] ?? null,
+                        'topup_details' => $ppn_response['topupDetails'] ?? null,
+                        'sim_details' => $ppn_response['simDetails'] ?? null,
+                        'status' => 'completed',
+                        'transaction_date' => now(),
+                    ];
+                    
+                    PpnTransaction::create($ppn_transaction);
                 }
             }
             

@@ -126,6 +126,12 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
             Route::post('ppn/topup', [\App\Http\Controllers\PpnController::class, 'topup'])->name('ppn.topup');
             Route::post('ppn/giftcard', [\App\Http\Controllers\PpnController::class, 'giftcard'])->name('ppn.giftcard');
             Route::post('ppn/topup/submit', [\App\Http\Controllers\PpnController::class, 'topupSubmit'])->name('ppn.topup.submit');
+            
+            // PPN Portal - Transaction History
+            Route::get('ppn/portal', [\App\Http\Controllers\PpnPortalController::class, 'index'])->name('ppn.portal');
+            Route::get('ppn/portal/transaction/{id}', [\App\Http\Controllers\PpnPortalController::class, 'show'])->name('ppn.portal.show');
+            Route::get('ppn/portal/transactions', [\App\Http\Controllers\PpnPortalController::class, 'getTransactions'])->name('ppn.portal.transactions');
+            
             Route::get('wallet', [WalletController::class, 'index'])->name('wallet.index');
             Route::post('wallet/create-payment-intent', [WalletController::class, 'createPaymentIntent'])->name('wallet.createPaymentIntent');
 

@@ -169,9 +169,12 @@
             <li>
                 <a href="#ppn-portal" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-rocket"></i><span>PPN Portal</span></a>
                 <ul id="ppn-portal" class="collapse list-unstyled ">
+                    {{-- Temporarily hidden
                     <li><a href="{{ route('ppn.giftcards') }}">Gift Cards</a></li>
                     <li><a href="{{ route('ppn.topups') }}">Mobile Topups</a></li>
                     <li><a href="{{ route('ppn.sims') }}">SIM</a></li>
+                    --}}
+                    <li><a href="{{ route('ppn.portal') }}"><i class="fa fa-history"></i> Transaction History</a></li>
                 </ul>
             </li>
             <?php
