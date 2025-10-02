@@ -722,7 +722,7 @@ class SaleController extends Controller
             $mail_data['paid_amount'] = $lims_sale_data->paid_amount;
 
             $product_id = $data['product_id'];
-            $product_batch_id = $data['product_batch_id'];
+            $product_batch_id = $data['product_batch_id'] ?? [];
             $imei_number = $data['imei_number'];
             $product_code = $data['product_code'];
             $qty = $data['qty'];
@@ -735,6 +735,11 @@ class SaleController extends Controller
             $product_sale = [];
 
             foreach ($product_id as $i => $id) {
+                // Skip PPN items (gift cards/topups) which have product_id = 0
+                if($id == 0) {
+                    continue;
+                }
+                
                 $lims_product_data = Product::where('id', $id)->first();
                 // DB::rollback();
                 $product_sale['variant_id'] = null;
@@ -790,7 +795,7 @@ class SaleController extends Controller
                         $lims_product_variant_data = ProductVariant::select('id', 'variant_id', 'qty')->FindExactProductWithCode($id, $product_code[$i])->first();
                         $product_sale['variant_id'] = $lims_product_variant_data->variant_id;
                     }
-                    if($lims_product_data->is_batch && $product_batch_id[$i]) {
+                    if($lims_product_data->is_batch && isset($product_batch_id[$i]) && $product_batch_id[$i]) {
                         $product_sale['product_batch_id'] = $product_batch_id[$i];
                     }
 
@@ -808,7 +813,7 @@ class SaleController extends Controller
                             $lims_product_variant_data->save();
                             $lims_product_warehouse_data = Product_Warehouse::FindProductWithVariant($id, $lims_product_variant_data->variant_id, $data['warehouse_id'])->first();
                         }
-                        elseif($product_batch_id[$i]) {
+                        elseif(isset($product_batch_id[$i]) && $product_batch_id[$i]) {
                             $lims_product_warehouse_data = Product_Warehouse::where([
                                 ['product_batch_id', $product_batch_id[$i] ],
                                 ['warehouse_id', $data['warehouse_id'] ]
@@ -884,6 +889,34 @@ class SaleController extends Controller
 
                 Product_Sale::create($product_sale);
             }
+            
+            // Process PPN items (gift cards/topups) separately
+            if(isset($data['ppn_type']) && is_array($data['ppn_type'])) {
+                // Get a default sale unit ID (usually the first one or 'piece')
+                $default_sale_unit = DB::table('units')->where('unit_name', 'piece')->first();
+                $default_sale_unit_id = $default_sale_unit ? $default_sale_unit->id : 1;
+                
+                foreach($data['ppn_type'] as $i => $ppn_type) {
+                    $product_sale = [];
+                    $product_sale['sale_id'] = $lims_sale_data->id;
+                    $product_sale['product_id'] = 0; // PPN items don't have a real product ID
+                    $product_sale['variant_id'] = null;
+                    $product_sale['product_batch_id'] = null;
+                    $product_sale['qty'] = 1; // PPN items are always quantity 1
+                    $product_sale['sale_unit_id'] = $default_sale_unit_id; // Use default unit
+                    $product_sale['net_unit_price'] = $data['net_unit_price'][$i] ?? 0;
+                    $product_sale['discount'] = $data['discount'][$i] ?? 0;
+                    $product_sale['tax_rate'] = $data['tax_rate'][$i] ?? 0;
+                    $product_sale['tax'] = $data['tax'][$i] ?? 0;
+                    $product_sale['total'] = $data['subtotal'][$i] ?? 0;
+                    
+                    // Store PPN data in imei_number field
+                    $product_sale['imei_number'] = 'PPN_' . $ppn_type . '_' . ($data['ppn_transaction_id'][$i] ?? 'unknown');
+                    
+                    Product_Sale::create($product_sale);
+                }
+            }
+            
             if($data['sale_status'] == 3)
                 $message = 'Sale successfully added to draft';
             else
@@ -2450,7 +2483,7 @@ class SaleController extends Controller
         $data['created_at'] = date("Y-m-d", strtotime(str_replace("/", "-", $data['created_at']))) . ' '. date("H:i:s");
         $product_id = $data['product_id'];
         $imei_number = $data['imei_number'];
-        $product_batch_id = $data['product_batch_id'];
+        $product_batch_id = $data['product_batch_id'] ?? [];
         $product_code = $data['product_code'];
         if(!empty($data['product_variant_id']))
             $product_variant_id = $data['product_variant_id'];
@@ -2645,7 +2678,7 @@ class SaleController extends Controller
                         $lims_product_variant_data->qty -= $new_product_qty;
                         $lims_product_variant_data->save();
                     }
-                    elseif($product_batch_id[$key]) {
+                    elseif(isset($product_batch_id[$key]) && $product_batch_id[$key]) {
                         $lims_product_warehouse_data = Product_Warehouse::where([
                             ['product_id', $pro_id],
                             ['product_batch_id', $product_batch_id[$key] ],
@@ -2708,7 +2741,7 @@ class SaleController extends Controller
             } else {
                 $product_sale['imei_number'] = null;
             }
-            $product_sale['product_batch_id'] = $product_batch_id[$key];
+            $product_sale['product_batch_id'] = isset($product_batch_id[$key]) ? $product_batch_id[$key] : null;
             $product_sale['qty'] = $mail_data['qty'][$key] = $qty[$key];
             $product_sale['sale_unit_id'] = $sale_unit_id;
             $product_sale['net_unit_price'] = $net_unit_price[$key];
@@ -2813,7 +2846,11 @@ class SaleController extends Controller
             DB::beginTransaction();
 
 
-            $lims_sale_data = Sale::find($id);
+            $lims_sale_data = Sale::with(['customer', 'biller', 'warehouse'])->find($id);
+            
+            if (!$lims_sale_data) {
+                return redirect()->back()->with('not_permitted', 'Sale not found');
+            }
 
             $lims_product_sale_data = Product_Sale::where('sale_id', $id)->get();
             if(cache()->has('biller_list'))
@@ -2823,6 +2860,11 @@ class SaleController extends Controller
             else{
                 $lims_biller_data = Biller::find($lims_sale_data->biller_id);
             }
+            
+            // Fallback to sale relationship if biller not found
+            if (!$lims_biller_data && $lims_sale_data->biller) {
+                $lims_biller_data = $lims_sale_data->biller;
+            }
 
             if(cache()->has('warehouse_list'))
             {
@@ -2831,6 +2873,11 @@ class SaleController extends Controller
             else{
                 $lims_warehouse_data = Warehouse::find($lims_sale_data->warehouse_id);
             }
+            
+            // Fallback to sale relationship if warehouse not found
+            if (!$lims_warehouse_data && $lims_sale_data->warehouse) {
+                $lims_warehouse_data = $lims_sale_data->warehouse;
+            }
 
             if(cache()->has('customer_list'))
             {
@@ -2838,6 +2885,11 @@ class SaleController extends Controller
             }
             else{
                 $lims_customer_data = Customer::find($lims_sale_data->customer_id);
+            }
+            
+            // Fallback to sale relationship if customer not found
+            if (!$lims_customer_data && $lims_sale_data->customer) {
+                $lims_customer_data = $lims_sale_data->customer;
             }
 
             $lims_payment_data = Payment::where('sale_id', $id)->get();
@@ -2963,26 +3015,27 @@ class SaleController extends Controller
 
             //new invoice view file(dev:maynuddin)
             $invoice_settings = InvoiceSetting::active_setting();
+            $general_setting = DB::table('general_settings')->first();
             if($invoice_settings->size == 'a4') {
-                    return view('backend.setting.invoice_setting.a4', compact('invoice_settings','lims_sale_data', 'currency_code', 'lims_product_sale_data', 'lims_biller_data', 'lims_warehouse_data', 'lims_customer_data', 'lims_payment_data', 'numberInWords', 'paid_by_info', 'sale_custom_fields', 'customer_custom_fields', 'product_custom_fields', 'qrText', 'totalDue', 'lims_bill_by'));
+                    return view('backend.setting.invoice_setting.a4', compact('invoice_settings','general_setting','lims_sale_data', 'currency_code', 'lims_product_sale_data', 'lims_biller_data', 'lims_warehouse_data', 'lims_customer_data', 'lims_payment_data', 'numberInWords', 'paid_by_info', 'sale_custom_fields', 'customer_custom_fields', 'product_custom_fields', 'qrText', 'totalDue', 'lims_bill_by'));
             }elseif($invoice_settings->size == '58mm'){
-                return view('backend.setting.invoice_setting.58mm', compact('invoice_settings','lims_sale_data', 'currency_code', 'lims_product_sale_data', 'lims_biller_data', 'lims_warehouse_data', 'lims_customer_data', 'lims_payment_data', 'numberInWords', 'sale_custom_fields', 'customer_custom_fields', 'product_custom_fields', 'qrText', 'totalDue', 'lims_bill_by'));
+                return view('backend.setting.invoice_setting.58mm', compact('invoice_settings','general_setting','lims_sale_data', 'currency_code', 'lims_product_sale_data', 'lims_biller_data', 'lims_warehouse_data', 'lims_customer_data', 'lims_payment_data', 'numberInWords', 'sale_custom_fields', 'customer_custom_fields', 'product_custom_fields', 'qrText', 'totalDue', 'lims_bill_by'));
             }elseif($invoice_settings->size == '80mm'){
-                return view('backend.setting.invoice_setting.80mm', compact('invoice_settings','lims_sale_data', 'currency_code', 'lims_product_sale_data', 'lims_biller_data', 'lims_warehouse_data', 'lims_customer_data', 'lims_payment_data', 'numberInWords', 'sale_custom_fields', 'customer_custom_fields', 'product_custom_fields', 'qrText', 'totalDue', 'lims_bill_by'));
+                return view('backend.setting.invoice_setting.80mm', compact('invoice_settings','general_setting','lims_sale_data', 'currency_code', 'lims_product_sale_data', 'lims_biller_data', 'lims_warehouse_data', 'lims_customer_data', 'lims_payment_data', 'numberInWords', 'sale_custom_fields', 'customer_custom_fields', 'product_custom_fields', 'qrText', 'totalDue', 'lims_bill_by'));
             }
 
             // old invoice code
             elseif($lims_pos_setting_data->invoice_option == 'A4') {
-                return view('backend.sale.a4_invoice', compact('lims_sale_data', 'currency_code', 'lims_product_sale_data', 'lims_biller_data', 'lims_warehouse_data', 'lims_customer_data', 'lims_payment_data', 'numberInWords', 'paid_by_info', 'sale_custom_fields', 'customer_custom_fields', 'product_custom_fields', 'qrText', 'totalDue', 'lims_bill_by'));
+                return view('backend.sale.a4_invoice', compact('general_setting','lims_sale_data', 'currency_code', 'lims_product_sale_data', 'lims_biller_data', 'lims_warehouse_data', 'lims_customer_data', 'lims_payment_data', 'numberInWords', 'paid_by_info', 'sale_custom_fields', 'customer_custom_fields', 'product_custom_fields', 'qrText', 'totalDue', 'lims_bill_by'));
             }
             elseif($lims_sale_data->sale_type == 'online'){
-                return view('backend.sale.a4_invoice', compact('lims_sale_data', 'currency_code', 'lims_product_sale_data', 'lims_biller_data', 'lims_warehouse_data', 'lims_customer_data', 'lims_payment_data', 'numberInWords', 'paid_by_info', 'sale_custom_fields', 'customer_custom_fields', 'product_custom_fields', 'qrText', 'totalDue', 'lims_bill_by'));
+                return view('backend.sale.a4_invoice', compact('general_setting','lims_sale_data', 'currency_code', 'lims_product_sale_data', 'lims_biller_data', 'lims_warehouse_data', 'lims_customer_data', 'lims_payment_data', 'numberInWords', 'paid_by_info', 'sale_custom_fields', 'customer_custom_fields', 'product_custom_fields', 'qrText', 'totalDue', 'lims_bill_by'));
             }
             elseif($lims_pos_setting_data->invoice_option == 'thermal' && $lims_pos_setting_data->thermal_invoice_size == '58'){
-                return view('backend.sale.invoice58', compact('lims_sale_data', 'currency_code', 'lims_product_sale_data', 'lims_biller_data', 'lims_warehouse_data', 'lims_customer_data', 'lims_payment_data', 'numberInWords', 'sale_custom_fields', 'customer_custom_fields', 'product_custom_fields', 'qrText', 'totalDue', 'lims_bill_by'));
+                return view('backend.sale.invoice58', compact('general_setting','lims_sale_data', 'currency_code', 'lims_product_sale_data', 'lims_biller_data', 'lims_warehouse_data', 'lims_customer_data', 'lims_payment_data', 'numberInWords', 'sale_custom_fields', 'customer_custom_fields', 'product_custom_fields', 'qrText', 'totalDue', 'lims_bill_by'));
             }
             else{
-                return view('backend.sale.invoice', compact('lims_sale_data', 'currency_code', 'lims_product_sale_data', 'lims_biller_data', 'lims_warehouse_data', 'lims_customer_data', 'lims_payment_data', 'numberInWords', 'sale_custom_fields', 'customer_custom_fields', 'product_custom_fields', 'qrText', 'totalDue', 'lims_bill_by'));
+                return view('backend.sale.invoice', compact('general_setting','lims_sale_data', 'currency_code', 'lims_product_sale_data', 'lims_biller_data', 'lims_warehouse_data', 'lims_customer_data', 'lims_payment_data', 'numberInWords', 'sale_custom_fields', 'customer_custom_fields', 'product_custom_fields', 'qrText', 'totalDue', 'lims_bill_by'));
             }
             DB::commit();
         }catch(\Throwable $e){

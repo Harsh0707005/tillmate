@@ -6,7 +6,7 @@
 
 <head>
     <link rel="icon" type="image/png" href="{{ url('logo', $general_setting->site_logo) }}" />
-    <title>{{ $lims_sale_data->customer->name . '_Sale_' . $lims_sale_data->reference_no }}</title>
+    <title>{{ ($lims_sale_data->customer ? $lims_sale_data->customer->name : 'Customer') . '_Sale_' . $lims_sale_data->reference_no }}</title>
     @php
         $primary_color =
             isset($show->active_primary_color) &&
@@ -69,12 +69,12 @@
         <tr>
             <td colspan="2" style="padding:9px 0;width:40%">
                 @if (isset($show->show_warehouse_info) && $show->show_warehouse_info == 1)
-                    <h1 style="margin:0">{{ $lims_biller_data->company_name }}</h1>
+                    <h1 style="margin:0">{{ $lims_biller_data ? $lims_biller_data->company_name : 'Company Name' }}</h1>
                     <div>
-                        <span>{{ __('db.Address') }}:</span>&nbsp;&nbsp;<span>{{ $lims_warehouse_data->address }}</span>
+                        <span>{{ __('db.Address') }}:</span>&nbsp;&nbsp;<span>{{ $lims_warehouse_data ? $lims_warehouse_data->address : '' }}</span>
                     </div>
                     <div>
-                        <span>{{ __('db.Phone') }}:</span>&nbsp;&nbsp;<span>{{ $lims_warehouse_data->phone }}</span>
+                        <span>{{ __('db.Phone') }}:</span>&nbsp;&nbsp;<span>{{ $lims_warehouse_data ? $lims_warehouse_data->phone : '' }}</span>
                     </div>
                     {{-- @if ($general_setting->vat_registration_number)
                     <div>
@@ -146,7 +146,7 @@
                         Bill To
                     </h2>
                     <div style="margin-top: 10px;margin-left: 10px">
-                        <span>{{ __('db.customer') }}: {{ $lims_customer_data->name }}</span>
+                        <span>{{ __('db.customer') }}: {{ $lims_customer_data ? $lims_customer_data->name : 'Customer' }}</span>
                     </div>
                     {{-- <div style="margin-left: 10px">
                         <span>VAT Number:</span>&nbsp;&nbsp;<span>{{$lims_customer_data->tax_no}}</span>
@@ -159,16 +159,16 @@
                                 {{ $lims_sale_data->shipping_city }}, {{ $lims_sale_data->shipping_country }},
                                 {{ $lims_sale_data->shipping_zip }}</span>
                         @else
-                            <span>{{ $lims_customer_data->address }}</span>
+                            <span>{{ $lims_customer_data ? $lims_customer_data->address : '' }}</span>
                         @endif
                     </div>
-                    @if (isset($lims_customer_data->phone_number) || isset($lims_sale_data->shipping_phone))
+                    @if ((isset($lims_customer_data->phone_number) && $lims_customer_data->phone_number) || isset($lims_sale_data->shipping_phone))
                         <div style="margin-bottom: 10px;margin-left: 10px">
                             <span>Phone:</span>&nbsp;&nbsp;
                             @if ($lims_sale_data->sale_type == 'online')
-                                <span>{{ $lims_sale_data->shipping_phone }}
+                                <span>{{ $lims_sale_data->shipping_phone }}</span>
                                 @else
-                                    <span>{{ $lims_customer_data->phone_number }}</span>
+                                    <span>{{ $lims_customer_data ? $lims_customer_data->phone_number : '' }}</span>
                             @endif
                         </div>
                     @endif
@@ -212,7 +212,7 @@
 
             if ($product_sale_data->variant_id) {
                 $variant = \App\Models\Variant::select('name')->find($product_sale_data->variant_id);
-                $variant_name = $variant->name;
+                $variant_name = $variant ? $variant->name : '';
             } else {
                 $variant_name = '';
             }
@@ -245,7 +245,7 @@
                     {{ $key + 1 }}</td>
                 <td style="border:1px solid #222;padding:1px 3px;font-size: 15px;line-height: 1.2;">
 
-                    {!! $lims_product_data->name !!}
+                    {!! $lims_product_data ? $lims_product_data->name : 'Product' !!}
 
                     @if (!empty($topping_names))
                         <br><small>({{ implode(', ', $topping_names) }})</small>
