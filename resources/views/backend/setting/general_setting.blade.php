@@ -186,7 +186,7 @@
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label>{{__('db.date Format')}} *</label>
+                                        <label>Date Format *</label>
                                         @if($lims_general_setting_data)
                                         <input type="hidden" name="date_format_hidden" value="{{$lims_general_setting_data->date_format}}">
                                         @endif
