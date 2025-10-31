@@ -772,7 +772,7 @@
                                 <input style="border: 1px solid #19202a;" type="text" name="product_code_name" id="lims_productcodeSearch" placeholder="Scan/Search product by name/code" class="form-control" />
                                 <button type="button" class="btn btn-primary" onclick="barcode()"><i class="fa fa-barcode"></i></button>
                             </div>
-                        </div>
+                        </div>rem
                     </div>
                     <div class="table-responsive transaction-list">
                         <table id="myTable" class="table table-hover table-striped order-list table-fixed">
@@ -901,9 +901,6 @@
                                     <button style="background: #2196F3" type="button" class="btn btn-sm btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="credit-card-btn"><i class="fa fa-credit-card"></i> {{__('db.Card')}}</button>
                                 </div>
                                 @endif
-                                <div class="column-5">
-                                    <button style="background: #3E3E3E" type="button" class="btn btn-sm btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="multiple-payment-btn"><i class="fa fa-money"></i> Split Payment</button>
-                                </div>
                                 {{-- @if(in_array("paypal",$options) && $lims_pos_setting_data && (strlen($lims_pos_setting_data->paypal_live_api_username)>0) && (strlen($lims_pos_setting_data->paypal_live_api_password)>0) && (strlen($lims_pos_setting_data->paypal_live_api_secret)>0))
                                 <div class="column-5">
                                     <button style="background-color: #213170" type="button" class="btn btn-sm btn-block btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="paypal-btn"><i class="fa fa-paypal"></i> {{__('db.PayPal')}}</button>
@@ -4196,10 +4193,6 @@ $(document).ready(function(){
         appendRemoveElement('moneipoint');
     });
 
-    $("#multiple-payment-btn").on("click",function() {
-        appendRemoveElement('multiplepay');
-    });
-
     $("#deposit-btn").on("click",function() {
         appendRemoveElement('deposit');
     });
@@ -4217,7 +4210,6 @@ $(document).ready(function(){
     }
 
     function appendRemoveElement(className, payOption = false){
-        ismultiplepayment = 0;
         $('.remove-element').remove();
         $('.selectpicker').selectpicker('refresh');
         $('select[name="paid_by_id_select[]"]').parent().parent().addClass('d-none');
@@ -4318,15 +4310,6 @@ $(document).ready(function(){
             $('select[name="paid_by_id_select[]"]').val(7);
             pointCalculation();
         }
-        else if (className == 'multiplepay') {
-            ismultiplepayment = 1;
-            $('select[name="paid_by_id_select[]"]').val(1);
-            $('select[name="paid_by_id_select[]"]').parent().parent().removeClass('d-none');
-            $('.paid_amount').parent().removeClass('d-none');
-            $('.paying_amount').parent().removeClass('col-md-12 d-none').addClass('col-md-3');
-            $('.paying_amount').removeClass('cash_paying_amount')
-            $('.add-more').parent().removeClass('d-none');
-        }
         $("#payment-select-row .row:eq(0)").append(appendElement);
 
     }
@@ -4425,18 +4408,12 @@ $(document).ready(function(){
     $(document).on("change", '#add-payment select[name="gift_card_id_select"]', function() {
         var balance = gift_card_amount[$(this).val()] - gift_card_expense[$(this).val()];
         $('#add-payment input[name="gift_card_id"]').val($(this).val());
-        if (ismultiplepayment == 0) {
-            if($('input[name="paid_amount[]"]').val() > balance){
-                $('#submit-btn').prop('disabled',true);
-                alert('Amount exceeds card balance! Gift Card balance: '+ balance);
-            }else{
-                $('#submit-btn').prop('disabled',false);
-            }
+        if($('input[name="paid_amount[]"]').val() > balance){
+            $('#submit-btn').prop('disabled',true);
+            alert('Amount exceeds card balance! Gift Card balance: '+ balance);
         }else{
-            // $(this).parent().parent().siblings('.paying-amount-container').children('.paid_amount').val(balance);
-            updateChange();
+            $('#submit-btn').prop('disabled',false);
         }
-
     });
 
     function change(paying_amount, paid_amount) {
