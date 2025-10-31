@@ -84,26 +84,8 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label>{{__('db.Sale and Quotation without stock')}} *</label><br>
-                                        @if($lims_general_setting_data->without_stock == 'yes')
-                                        <label class="radio-inline">
-                                            <input type="radio" name="without_stock" value="yes" checked> {{__('db.Yes')}}
-                                        </label>
-                                        <label class="radio-inline">
-                                          <input type="radio" name="without_stock" value="no"> {{__('db.No')}}
-                                        </label>
-                                        @else
-                                        <label class="radio-inline">
-                                            <input type="radio" name="without_stock" value="yes"> {{__('db.Yes')}}
-                                        </label>
-                                        <label class="radio-inline">
-                                          <input type="radio" name="without_stock" value="no" checked> {{__('db.No')}}
-                                        </label>
-                                        @endif
-                                    </div>
-                                </div>
+                                <!-- Sale and Quotation without Stock - Hidden, always no -->
+                                <input type="hidden" name="without_stock" value="no">
                                 <!-- Packing Slip - Hidden, always disabled -->
                                 <input type="hidden" name="is_packing_slip" value="0">
                                 <div class="col-md-4" hidden>
