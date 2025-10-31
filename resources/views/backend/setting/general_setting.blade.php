@@ -124,7 +124,7 @@
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label>{{__('db.Digits after deciaml point')}}*</label>
+                                        <label>Digits after decimal point*</label>
                                         <input class="form-control" type="number" name="decimal" value="@if($lims_general_setting_data){{$lims_general_setting_data->decimal}}@endif" max="6" min="0">
                                     </div>
                                 </div>
