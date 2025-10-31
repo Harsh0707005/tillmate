@@ -170,18 +170,8 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label>{{__('db.Invoice Format')}} *</label>
-                                        @if($lims_general_setting_data)
-                                        <input type="hidden" name="invoice_format_hidden" value="{{$lims_general_setting_data->invoice_format}}">
-                                        @endif
-                                        <select name="invoice_format" class="selectpicker form-control" required>
-                                            <option value="standard">Standard</option>
-                                            <option value="gst">Indian GST</option>
-                                        </select>
-                                    </div>
-                                </div>
+                                <!-- Invoice Format - Hidden, always standard -->
+                                <input type="hidden" name="invoice_format" value="standard">
                                 <div id="state" class="col-md-4 d-none">
                                     <div class="form-group">
                                         <label>{{__('db.State')}} *</label>
@@ -378,25 +368,10 @@
     $("ul#setting").addClass("show");
     $("ul#setting #general-setting-menu").addClass("active");
 
-    $("select[name=invoice_format]").on("change", function (argument) {
-        if($(this).val() == 'standard') {
-            $("#state").addClass('d-none');
-            $("input[name=state]").prop("required", false);
-        }
-        else if($(this).val() == 'gst') {
-            $("#state").removeClass('d-none');
-            $("input[name=state]").prop("required", true);
-        }
-    })
     if($("input[name='timezone_hidden']").val()){
         $('select[name=timezone]').val($("input[name='timezone_hidden']").val());
         $('select[name=staff_access]').val($("input[name='staff_access_hidden']").val());
         $('select[name=date_format]').val($("input[name='date_format_hidden']").val());
-        $('select[name=invoice_format]').val($("input[name='invoice_format_hidden']").val());
-        if($("input[name='invoice_format_hidden']").val() == 'gst') {
-            $('select[name=state]').val($("input[name='state_hidden']").val());
-            $("#state").removeClass('d-none');
-        }
         $('.selectpicker').selectpicker('refresh');
     }
 
