@@ -104,26 +104,8 @@
                                         @endif
                                     </div>
                                 </div>
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label>{{__('db.Packing Slip to manage orders/sales')}} *</label><br>
-                                        @if($lims_general_setting_data->is_packing_slip)
-                                        <label class="radio-inline">
-                                            <input type="radio" name="is_packing_slip" value="1" checked> {{__('db.Enable')}}
-                                        </label>
-                                        <label class="radio-inline">
-                                          <input type="radio" name="is_packing_slip" value="0"> {{__('db.Disable')}}
-                                        </label>
-                                        @else
-                                        <label class="radio-inline">
-                                            <input type="radio" name="is_packing_slip" value="1"> {{__('db.Enable')}}
-                                        </label>
-                                        <label class="radio-inline">
-                                          <input type="radio" name="is_packing_slip" value="0" checked> {{__('db.Disable')}}
-                                        </label>
-                                        @endif
-                                    </div>
-                                </div>
+                                <!-- Packing Slip - Hidden, always disabled -->
+                                <input type="hidden" name="is_packing_slip" value="0">
                                 <div class="col-md-4" hidden>
                                     <div class="form-group">
                                         <label>{{__('db.Currency')}} *</label>
