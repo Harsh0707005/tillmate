@@ -67,7 +67,7 @@
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label>Tax Registration Number (TRN)</label>
+                                        <label>Tax Number</label>
                                         <input type="text" name="vat_registration_number" class="form-control" value="@if($lims_general_setting_data){{$lims_general_setting_data->vat_registration_number}}@endif" />
                                     </div>
                                 </div>
