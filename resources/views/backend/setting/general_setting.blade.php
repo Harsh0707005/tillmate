@@ -1,5 +1,36 @@
 @extends('backend.layout.main') @section('content')
 
+@push('styles')
+<style>
+    .integration-item > div {
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        border: 2px solid #e9ecef !important;
+    }
+    .integration-item > div:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 8px 25px rgba(33, 150, 243, 0.15) !important;
+        border-color: #2196F3 !important;
+    }
+    .integration-item:hover .integration-glow {
+        opacity: 1 !important;
+    }
+    .integration-item > div::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #2196F3 0%, #21CBF3 100%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    .integration-item > div:hover::before {
+        opacity: 1;
+    }
+</style>
+@endpush
+
 <x-success-message key="message" />
 <x-error-message key="not_permitted" />
 
@@ -287,45 +318,50 @@
                                     </div>
                                 @endif
                             </div>
-                            <!-- PowerTranz Settings Section -->
+                            
+                            <!-- Integrations Section -->
                             <div class="row mt-4">
                                 <div class="col-md-12">
-                                    <h5 class="mb-3">PowerTranz Payment Gateway Settings</h5>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>PowerTranz ID</label>
-                                        <input type="text" name="powertranz_id" class="form-control" value="@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_id}}@endif" />
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>PowerTranz Password</label>
-                                        <input type="password" name="powertranz_password" class="form-control" value="@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_password}}@endif" />
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Hosted Page PageSet</label>
-                                        <div class="input-group">
-                                            <div class="input-group-prepend">
-                                                <span class="input-group-text">PTZ/</span>
+                                    <h5 class="mb-3"><i class="fa fa-plug mr-2"></i>Integrations</h5>
+                                    <div class="d-flex align-items-center flex-wrap">
+                                        <div class="integration-item mr-3 mb-3" style="cursor: pointer;" data-toggle="modal" data-target="#powertranz-integration-modal">
+                                            <div class="text-center p-4 border rounded" style="
+                                                border-radius: 16px !important;
+                                                background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+                                                border: 2px solid #e9ecef !important;
+                                                box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+                                                transition: all 0.3s ease;
+                                                min-width: 150px;
+                                                position: relative;
+                                                overflow: hidden;
+                                            ">
+                                                <div style="position: relative; z-index: 2;">
+                                                    <div style="
+                                                        background: white;
+                                                        border-radius: 12px;
+                                                        padding: 15px;
+                                                        margin-bottom: 12px;
+                                                        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+                                                    ">
+                                                        <img src="{{ url('/images/integrations/powertranz.png') }}" alt="PowerTranz" 
+                                                             style="max-width: 120px; height: auto; display: block; margin: 0 auto;">
+                                                    </div>
+                                                    <p class="mb-1" style="font-weight: 600; font-size: 15px; color: #2c3e50;">PowerTranz</p>
+                                                    <p class="mb-0" style="font-size: 11px; color: #6c757d;">Payment Gateway</p>
+                                                </div>
+                                                <div style="
+                                                    position: absolute;
+                                                    top: -50%;
+                                                    right: -50%;
+                                                    width: 200%;
+                                                    height: 200%;
+                                                    background: radial-gradient(circle, rgba(33,150,243,0.05) 0%, transparent 70%);
+                                                    opacity: 0;
+                                                    transition: opacity 0.3s ease;
+                                                    pointer-events: none;
+                                                " class="integration-glow"></div>
                                             </div>
-                                            <input type="text" name="powertranz_hosted_page" class="form-control" value="@if($lims_general_setting_data && $lims_general_setting_data->powertranz_hosted_page){{ str_replace('PTZ/', '', $lims_general_setting_data->powertranz_hosted_page) }}@endif" placeholder="TEST2" />
                                         </div>
-                                        <small class="form-text text-muted">Full PageSet will be: PTZ/[your_input]</small>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Page Name</label>
-                                        <input type="text" name="powertranz_page_name" class="form-control" value="@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_page_name}}@endif" />
-                                    </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        <label>PowerTranz Details</label>
-                                        <textarea name="powertranz_details" class="form-control" rows="3">@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_details}}@endif</textarea>
                                     </div>
                                 </div>
                             </div>
@@ -340,6 +376,86 @@
         </div>
     </div>
 </section>
+
+<!-- PowerTranz Integration Modal -->
+<div id="powertranz-integration-modal" tabindex="-1" role="dialog" aria-labelledby="powertranzModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="powertranzModalLabel">
+                    <i class="fa fa-credit-card mr-2"></i> PowerTranz Payment Gateway Configuration
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            {!! Form::open(['route' => 'setting.generalStore', 'files' => true, 'method' => 'post', 'id' => 'powertranz-form']) !!}
+            <div class="modal-body">
+                <p class="text-muted mb-3">Configure your PowerTranz payment gateway settings below:</p>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>PowerTranz ID</label>
+                            <input type="text" name="powertranz_id" class="form-control" value="@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_id}}@endif" />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>PowerTranz Password</label>
+                            <input type="password" name="powertranz_password" class="form-control" value="@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_password}}@endif" />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Hosted Page PageSet</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">PTZ/</span>
+                                </div>
+                                <input type="text" name="powertranz_hosted_page" class="form-control" value="@if($lims_general_setting_data && $lims_general_setting_data->powertranz_hosted_page){{ str_replace('PTZ/', '', $lims_general_setting_data->powertranz_hosted_page) }}@endif" placeholder="TEST2" />
+                            </div>
+                            <small class="form-text text-muted">Full PageSet will be: PTZ/[your_input]</small>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Page Name</label>
+                            <input type="text" name="powertranz_page_name" class="form-control" value="@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_page_name}}@endif" />
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label>PowerTranz Details</label>
+                            <textarea name="powertranz_details" class="form-control" rows="3">@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_details}}@endif</textarea>
+                        </div>
+                    </div>
+                </div>
+                <!-- Copy all other hidden fields from main form -->
+                <input type="hidden" name="site_title" value="@if($lims_general_setting_data){{$lims_general_setting_data->site_title}}@endif">
+                <input type="hidden" name="company_name" value="@if($lims_general_setting_data){{$lims_general_setting_data->company_name}}@endif">
+                <input type="hidden" name="vat_registration_number" value="@if($lims_general_setting_data){{$lims_general_setting_data->vat_registration_number}}@endif">
+                <input type="hidden" name="timezone" value="@if($lims_general_setting_data){{env('APP_TIMEZONE')}}@endif">
+                <input type="hidden" name="without_stock" value="no">
+                <input type="hidden" name="is_packing_slip" value="0">
+                <input type="hidden" name="currency" id="modal_currency" value="@if($lims_general_setting_data){{$lims_general_setting_data->currency}}@endif">
+                <input type="hidden" name="currency_position" id="modal_currency_position" value="@if($lims_general_setting_data){{$lims_general_setting_data->currency_position}}@endif">
+                <input type="hidden" name="decimal" value="@if($lims_general_setting_data){{$lims_general_setting_data->decimal}}@endif">
+                <input type="hidden" name="staff_access" value="@if($lims_general_setting_data){{$lims_general_setting_data->staff_access}}@endif">
+                <input type="hidden" name="invoice_format" value="standard">
+                <input type="hidden" name="date_format" value="@if($lims_general_setting_data){{$lims_general_setting_data->date_format}}@endif">
+                <input type="hidden" name="developed_by" value="@if($lims_general_setting_data){{$lims_general_setting_data->developed_by}}@endif">
+                <input type="hidden" name="expiry_type" value="@if($lims_general_setting_data){{$lims_general_setting_data->expiry_type}}@endif">
+                <input type="hidden" name="expiry_value" value="@if($lims_general_setting_data){{$lims_general_setting_data->expiry_value}}@endif">
+                <input type="hidden" name="app_key" value="@if($lims_general_setting_data){{$lims_general_setting_data->app_key}}@endif">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Settings</button>
+            </div>
+            {!! Form::close() !!}
+        </div>
+    </div>
+</div>
 
 @endsection
 
@@ -412,6 +528,65 @@
     // Handle PTZ/ prefix for PowerTranz hosted page
     $('form').on('submit', function() {
         var hostedPageInput = $('input[name="powertranz_hosted_page"]');
+        var hostedPageValue = hostedPageInput.val().trim();
+        
+        // Only add PTZ/ prefix if there's a value and it doesn't already start with PTZ/
+        if (hostedPageValue && !hostedPageValue.startsWith('PTZ/')) {
+            hostedPageInput.val('PTZ/' + hostedPageValue);
+        }
+    });
+
+    // Copy form values to modal form when modal is shown
+    $('#powertranz-integration-modal').on('show.bs.modal', function() {
+        var mainForm = $('form[route="setting.generalStore"]').first();
+        var modalForm = $('#powertranz-form');
+        
+        // Copy select values
+        if ($('select[name="timezone"]').length) {
+            modalForm.find('input[name="timezone"]').val($('select[name="timezone"]').val());
+        }
+        if ($('select[name="staff_access"]').length) {
+            modalForm.find('input[name="staff_access"]').val($('select[name="staff_access"]').val());
+        }
+        if ($('select[name="date_format"]').length) {
+            modalForm.find('input[name="date_format"]').val($('select[name="date_format"]').val());
+        }
+        if ($('select[name="expiry_type"]').length) {
+            modalForm.find('input[name="expiry_type"]').val($('select[name="expiry_type"]').val());
+        }
+        if ($('input[name="expiry_value"]').length && modalForm.find('input[name="expiry_value"]').length) {
+            modalForm.find('input[name="expiry_value"]').val($('input[name="expiry_value"]').val());
+        }
+        
+        // Copy text inputs
+        if ($('input[name="site_title"]').length) {
+            modalForm.find('input[name="site_title"]').val($('input[name="site_title"]').val());
+        }
+        if ($('input[name="company_name"]').length) {
+            modalForm.find('input[name="company_name"]').val($('input[name="company_name"]').val());
+        }
+        if ($('input[name="vat_registration_number"]').length) {
+            modalForm.find('input[name="vat_registration_number"]').val($('input[name="vat_registration_number"]').val());
+        }
+        if ($('input[name="decimal"]').length) {
+            modalForm.find('input[name="decimal"]').val($('input[name="decimal"]').val());
+        }
+        
+        // Copy currency select value
+        if ($('select[name="currency"]').length) {
+            modalForm.find('input[name="currency"]').val($('select[name="currency"]').val());
+        }
+        
+        // Copy currency position (radio button)
+        var currencyPosition = $('input[name="currency_position"]:checked').val();
+        if (currencyPosition) {
+            modalForm.find('input[name="currency_position"]').val(currencyPosition);
+        }
+    });
+
+    // Handle modal form submission
+    $('#powertranz-form').on('submit', function(e) {
+        var hostedPageInput = $(this).find('input[name="powertranz_hosted_page"]');
         var hostedPageValue = hostedPageInput.val().trim();
         
         // Only add PTZ/ prefix if there's a value and it doesn't already start with PTZ/
