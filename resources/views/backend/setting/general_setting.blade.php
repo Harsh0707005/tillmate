@@ -239,6 +239,29 @@
                                         <input type="number" class="form-control" name="expiry_value" value="{{ $lims_general_setting_data->expiry_value ?? '0' }}">
                                     </div>
                                 </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Default Tax Rate (%)</label>
+                                        <input type="number" step="0.01" class="form-control" name="default_tax_rate" value="{{ $lims_general_setting_data->default_tax_rate ?? '0' }}" placeholder="0.00">
+                                        <small class="form-text text-muted">This tax will be applied to all POS transactions</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Default Discount Type</label>
+                                        <select name="default_discount_type" class="form-control">
+                                            <option value="Flat" {{ (isset($lims_general_setting_data->default_discount_type) && $lims_general_setting_data->default_discount_type == 'Flat') ? 'selected' : '' }}>Flat</option>
+                                            <option value="Percentage" {{ (isset($lims_general_setting_data->default_discount_type) && $lims_general_setting_data->default_discount_type == 'Percentage') ? 'selected' : '' }}>Percentage</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Default Discount Value</label>
+                                        <input type="number" step="0.01" class="form-control" name="default_discount_value" value="{{ $lims_general_setting_data->default_discount_value ?? '0' }}" placeholder="0.00">
+                                        <small class="form-text text-muted">This discount will be applied to all POS transactions</small>
+                                    </div>
+                                </div>
                                 <!-- <div class="col-md-6">
                                     <div class="form-group mb-3">
                                         <label for="app_key">App Key</label>
@@ -447,6 +470,9 @@
                 <input type="hidden" name="expiry_type" value="@if($lims_general_setting_data){{$lims_general_setting_data->expiry_type}}@endif">
                 <input type="hidden" name="expiry_value" value="@if($lims_general_setting_data){{$lims_general_setting_data->expiry_value}}@endif">
                 <input type="hidden" name="app_key" value="@if($lims_general_setting_data){{$lims_general_setting_data->app_key}}@endif">
+                <input type="hidden" name="default_tax_rate" id="modal_default_tax_rate" value="@if($lims_general_setting_data){{$lims_general_setting_data->default_tax_rate ?? '0'}}@endif">
+                <input type="hidden" name="default_discount_type" id="modal_default_discount_type" value="@if($lims_general_setting_data){{$lims_general_setting_data->default_discount_type ?? 'Flat'}}@endif">
+                <input type="hidden" name="default_discount_value" id="modal_default_discount_value" value="@if($lims_general_setting_data){{$lims_general_setting_data->default_discount_value ?? '0'}}@endif">
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
@@ -581,6 +607,17 @@
         var currencyPosition = $('input[name="currency_position"]:checked').val();
         if (currencyPosition) {
             modalForm.find('input[name="currency_position"]').val(currencyPosition);
+        }
+        
+        // Copy tax and discount values
+        if ($('input[name="default_tax_rate"]').length) {
+            modalForm.find('input[name="default_tax_rate"]').val($('input[name="default_tax_rate"]').val());
+        }
+        if ($('select[name="default_discount_type"]').length) {
+            modalForm.find('input[name="default_discount_type"]').val($('select[name="default_discount_type"]').val());
+        }
+        if ($('input[name="default_discount_value"]').length) {
+            modalForm.find('input[name="default_discount_value"]').val($('input[name="default_discount_value"]').val());
         }
     });
 

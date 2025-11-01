@@ -881,7 +881,7 @@
                             </div>
                             <div class="col" style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; border-right: 1px solid #dee2e6; padding: 3px;">
                                 <div style="text-align: center; margin-bottom: 1px;">
-                                    <strong class="totals-title">{{__('db.Tax')}} <button type="button" class="btn btn-link btn-sm" data-toggle="modal" data-target="#order-tax" style="padding: 0; vertical-align: baseline;"><i class="dripicons-document-edit"></i></button></strong>
+                                    <strong class="totals-title">{{__('db.Tax')}}</strong>
                                 </div>
                                 <div style="text-align: center;">
                                     <strong id="tax">${{number_format(0, $general_setting->decimal, '.', '')}}</strong>
@@ -889,7 +889,7 @@
                             </div>
                             <div class="col" style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 3px;">
                                 <div style="text-align: center; margin-bottom: 1px;">
-                                    <strong class="totals-title">{{__('db.Discount')}} <button type="button" class="btn btn-link btn-sm" data-toggle="modal" data-target="#order-discount-modal" style="padding: 0; vertical-align: baseline;"> <i class="dripicons-document-edit"></i></button></strong>
+                                    <strong class="totals-title">{{__('db.Discount')}}</strong>
                                 </div>
                                 <div style="text-align: center;">
                                     <strong id="discount">${{number_format(0, $general_setting->decimal, '.', '')}}</strong>
@@ -2231,6 +2231,28 @@ $(document).ready(function(){
             populateRecentDraft(data);
         });
         processDraftData();
+
+        // Apply default Tax & Discount from General Settings on POS load
+        var defaultTaxRate = parseFloat('{{ $general_setting->default_tax_rate ?? 0 }}') || 0;
+        var defaultDiscountType = '{{ $general_setting->default_discount_type ?? 'Flat' }}';
+        var defaultDiscountValue = parseFloat('{{ $general_setting->default_discount_value ?? 0 }}') || 0;
+
+        // Ensure tax select has the default option and select it
+        var $taxSelect = $('#order-tax-rate-select');
+        if ($taxSelect.length) {
+            if ($taxSelect.find('option[value="' + defaultTaxRate + '"]').length === 0) {
+                $taxSelect.append('<option value="' + defaultTaxRate + '">Default Tax (' + defaultTaxRate + '%)</option>');
+            }
+            $taxSelect.val(defaultTaxRate);
+        }
+        // Set discount type and value
+        var $discountType = $('#order-discount-type');
+        var $discountValue = $('#order-discount-val');
+        if ($discountType.length) { $discountType.val(defaultDiscountType); }
+        if ($discountValue.length) { $discountValue.val(defaultDiscountValue); }
+
+        // Recalculate totals to reflect defaults immediately
+        calculateGrandTotal();
 
     })
 
@@ -4755,7 +4777,9 @@ $(document).ready(function(){
                             $("#coupon-modal").modal('hide');
                             $('input[name="coupon_id"]').val(value['id']);
                             $('input[name="coupon_discount"]').val(value['amount'] * currency['exchange_rate']);
-                            $('#coupon-text').text('$' + formatPriceWithCommas(parseFloat(value['amount'] * currency['exchange_rate']), {{$general_setting->decimal}}));
+                            $("#discount").text('$' + formatPriceWithCommas(order_discount, {{$general_setting->decimal}}));
+                            $('input[name="order_discount"]').val(order_discount);
+                            $('input[name="order_discount_type"]').val(order_discount_type);
                         }
                         else
                             alert('Grand Total is not sufficient for discount! Required '+value['minimum_amount']+' '+currency['code']);
@@ -4775,7 +4799,7 @@ $(document).ready(function(){
                         $("#coupon-modal").modal('hide');
                         $('input[name="coupon_id"]').val(value['id']);
                         $('input[name="coupon_discount"]').val(coupon_discount);
-                        $('#coupon-text').text('$' + formatPriceWithCommas(parseFloat(coupon_discount), {{$general_setting->decimal}}));
+                        $("#discount").text('$' + formatPriceWithCommas(parseFloat(coupon_discount), {{$general_setting->decimal}}));
                     }
                 }
             });
@@ -4936,8 +4960,11 @@ $(document).ready(function(){
 
     function calculateGrandTotal() {
         var item = $('table.order-list tbody tr:last').index();
+        var defaultTaxRatePOS = parseFloat('{{ $general_setting->default_tax_rate ?? 0 }}') || 0;
+        var defaultDiscountTypePOS = '{{ $general_setting->default_discount_type ?? 'Flat' }}';
+        var defaultDiscountValuePOS = parseFloat('{{ $general_setting->default_discount_value ?? 0 }}') || 0;
         if (item == -1) {
-            $('#order-discount-val').val(0);
+            // No items: don't force reset user-configured defaults; leave as-is
         }
         var total_qty = parseFloat($('input[name="total_qty"]').val());
         var subtotal = parseFloat($('input[name="total_price"]').val());
@@ -4945,20 +4972,42 @@ $(document).ready(function(){
         var order_discount_type = $('select[name="order_discount_type_select"]').val();
         var order_discount_value = parseFloat($('input[name="order_discount_value"]').val());
 
+        // If discount not set and we have items, apply defaults from settings
+        if (item > -1) {
+            if (!order_discount_type) {
+                $('select[name="order_discount_type_select"]').val(defaultDiscountTypePOS);
+                order_discount_type = defaultDiscountTypePOS;
+            }
+            if (!order_discount_value || isNaN(order_discount_value)) {
+                $('input[name="order_discount_value"]').val(defaultDiscountValuePOS);
+                order_discount_value = defaultDiscountValuePOS;
+            }
+            // Ensure tax reflects default too if current is NaN
+            if (isNaN(order_tax)) {
+                $('#order-tax-rate-select').val(defaultTaxRatePOS);
+                order_tax = defaultTaxRatePOS;
+            }
+        }
+
         if (!order_discount_value)
             order_discount_value = {{number_format(0, $general_setting->decimal, '.', '')}};
 
+        // 1) Calculate tax on subtotal first
+        var preDiscountTax = (subtotal) * (order_tax / 100);
+        // 2) Calculate discount on (subtotal + tax)
+        var discountBase = subtotal + preDiscountTax;
+        var order_discount = 0;
         if(order_discount_type == 'Flat') {
             if(!currencyChange) {
-                var order_discount = parseFloat(order_discount_value);
+                order_discount = parseFloat(order_discount_value || 0);
+            } else {
+                order_discount = parseFloat((order_discount_value || 0) * currency['exchange_rate']);
             }
-            else
-                var order_discount = parseFloat(order_discount_value*currency['exchange_rate']);
+        } else { // Percentage
+            order_discount = parseFloat(discountBase * ((order_discount_value || 0) / 100));
         }
-        else
-            var order_discount = parseFloat(subtotal * (order_discount_value / 100));
-
-        $("#discount").text('$' + formatPriceWithCommas(order_discount_value, {{$general_setting->decimal}}));
+ 
+        $("#discount").text('$' + formatPriceWithCommas(order_discount, {{$general_setting->decimal}}));
         $('input[name="order_discount"]').val(order_discount);
         $('input[name="order_discount_type"]').val(order_discount_type);
         if(!currencyChange)
@@ -4967,10 +5016,11 @@ $(document).ready(function(){
             var shipping_cost = parseFloat($('input[name="shipping_cost"]').val() * currency['exchange_rate']);
         if (!shipping_cost)
             shipping_cost = {{number_format(0, $general_setting->decimal, '.', '')}};
-
+ 
         item = ++item + '(' + total_qty + ')';
-        order_tax = (subtotal - order_discount) * (order_tax / 100);
-        var grand_total = (subtotal + order_tax + shipping_cost) - order_discount;
+        // Use tax computed on subtotal (preDiscountTax)
+        order_tax = preDiscountTax;
+        var grand_total = (subtotal + preDiscountTax + shipping_cost) - order_discount;
         $('input[name="grand_total"]').val(grand_total.toFixed({{$general_setting->decimal}}));
 
         if($("#coupon-code").val() != '')

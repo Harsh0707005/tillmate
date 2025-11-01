@@ -273,15 +273,18 @@ class SettingController extends Controller
         $general_setting->date_format = $data['date_format'];
         $general_setting->developed_by = $data['developed_by'];
         $general_setting->invoice_format = $data['invoice_format'];
-        $general_setting->state = $data['state'];
+        $general_setting->state = $data['state'] ?? null;
         $general_setting->expiry_type = $data['expiry_type'];
         $general_setting->expiry_value = $data['expiry_value'];
         $general_setting->app_key = $data['app_key'];
-        $general_setting->powertranz_id = $data['powertranz_id'];
-        $general_setting->powertranz_password = $data['powertranz_password'];
-        $general_setting->powertranz_hosted_page = $data['powertranz_hosted_page'];
-        $general_setting->powertranz_page_name = $data['powertranz_page_name'];
-        $general_setting->powertranz_details = $data['powertranz_details'];
+        $general_setting->powertranz_id = $data['powertranz_id'] ?? null;
+        $general_setting->powertranz_password = $data['powertranz_password'] ?? null;
+        $general_setting->powertranz_hosted_page = $data['powertranz_hosted_page'] ?? null;
+        $general_setting->powertranz_page_name = $data['powertranz_page_name'] ?? null;
+        $general_setting->powertranz_details = $data['powertranz_details'] ?? null;
+        $general_setting->default_tax_rate = $data['default_tax_rate'] ?? 0;
+        $general_setting->default_discount_type = $data['default_discount_type'] ?? 'Flat';
+        $general_setting->default_discount_value = $data['default_discount_value'] ?? 0;
 
         $logo = $request->site_logo;
         if ($logo) {
