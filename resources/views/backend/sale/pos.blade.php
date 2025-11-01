@@ -20,6 +20,10 @@
     .pos-page [class*=col-] {padding: 0 10px}
     .pos-page #myTable [class*=col-] {padding: .5rem}
     .pos-page #myTable tr th {background: #f5f6f7;color:#5e5873}
+    /* Reduce spacing in payment section */
+    .payment-amount {margin: 0 !important; padding: 0 !important;}
+    .payment-options {padding: 0 !important; margin-top: 0 !important;}
+    .totals {margin-bottom: 0 !important;}
     /* PPN Section Styling */
     .ppn-section {max-height: 80vh; overflow-y: auto;}
     .ppn-section .card {border: 1px solid #e9ecef; border-radius: 8px;}
@@ -79,8 +83,8 @@
         section.pos-section {padding: 0 5px}
         nav.navbar{margin: 0 -10px}
         .pos-form{padding:0 0 !important}
-        .payment-options {padding: 5px 0}
-        .payment-options .column-5{margin:5px 0;}
+        .payment-options {padding: 3px 0 !important}
+        .payment-options .column-5{margin:3px 0;}
         .payment-options .btn-sm{font-size:12px;}
         .more-payment-options, .more-payment-options .btn-group{width:100%}
         .more-payment-options.column-5{padding:0 5px;}
@@ -212,6 +216,9 @@
         #add-payment .modal-body { padding: 1rem 0.5rem; }
         #add-payment .col-md-2.bg-info { min-height: 220px; }
     }
+    /* Ensure grand total sits flush with payment options */
+    .payment-amount { margin-bottom: 0 !important; }
+    .payment-options { margin-top: 0 !important; }
 </style>
 @endpush
 @section('content')
@@ -772,7 +779,7 @@
                                 <input style="border: 1px solid #19202a;" type="text" name="product_code_name" id="lims_productcodeSearch" placeholder="Scan/Search product by name/code" class="form-control" />
                                 <button type="button" class="btn btn-primary" onclick="barcode()"><i class="fa fa-barcode"></i></button>
                             </div>
-                        </div>rem
+                        </div>
                     </div>
                     <div class="table-responsive transaction-list">
                         <table id="myTable" class="table table-hover table-striped order-list table-fixed">
@@ -846,32 +853,59 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-12 totals" style="background-color:#f5f6f7;border-top: 2px solid #ebe9f1;padding-bottom: 7px;padding-top: 7px;">
-                        <div class="row">
-                            <div class="col-sm-4 col-6">
-                                <strong class="totals-title">{{__('db.Items')}}</strong><strong id="item">0 (0)</strong>
+                    <div class="col-12 totals" style="background-color:#f5f6f7;border-top: 2px solid #ebe9f1;padding-bottom: 3px;padding-top: 5px;font-size: calc(1em - 3px);margin-bottom: 0;">
+                        <div class="row" style="display: flex; flex-wrap: nowrap;">
+                            <div class="col" style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; border-right: 1px solid #dee2e6; padding: 3px;">
+                                <div style="text-align: center; margin-bottom: 1px;">
+                                    <strong class="totals-title">{{__('db.Items')}}</strong>
+                                </div>
+                                <div style="text-align: center;">
+                                    <strong id="item">0 (0)</strong>
+                                </div>
                             </div>
-                            <div class="col-sm-4 col-6">
-                                <strong class="totals-title">{{__('db.Total')}}</strong><strong id="subtotal">${{number_format(0, $general_setting->decimal, '.', '')}}</strong>
+                            <div class="col" style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; border-right: 1px solid #dee2e6; padding: 3px;">
+                                <div style="text-align: center; margin-bottom: 1px;">
+                                    <strong class="totals-title">{{__('db.Total')}}</strong>
+                                </div>
+                                <div style="text-align: center;">
+                                    <strong id="subtotal">${{number_format(0, $general_setting->decimal, '.', '')}}</strong>
+                                </div>
                             </div>
-                            <div class="col-sm-4 col-6">
-                                <strong class="totals-title">{{__('db.Discount')}} <button type="button" class="btn btn-link btn-sm" data-toggle="modal" data-target="#order-discount-modal"> <i class="dripicons-document-edit"></i></button></strong><strong id="discount">${{number_format(0, $general_setting->decimal, '.', '')}}</strong>
+                            <div class="col" style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; border-right: 1px solid #dee2e6; padding: 3px;">
+                                <div style="text-align: center; margin-bottom: 1px;">
+                                    <strong class="totals-title">{{__('db.Coupon')}} <button type="button" class="btn btn-link btn-sm" data-toggle="modal" data-target="#coupon-modal" style="padding: 0; vertical-align: baseline;"><i class="dripicons-document-edit"></i></button></strong>
+                                </div>
+                                <div style="text-align: center;">
+                                    <strong id="coupon-text">${{number_format(0, $general_setting->decimal, '.', '')}}</strong>
+                                </div>
                             </div>
-                            <div class="col-sm-4 col-6">
-                                <strong class="totals-title">{{__('db.Coupon')}} <button type="button" class="btn btn-link btn-sm" data-toggle="modal" data-target="#coupon-modal"><i class="dripicons-document-edit"></i></button></strong><strong id="coupon-text">${{number_format(0, $general_setting->decimal, '.', '')}}</strong>
+                            <div class="col" style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; border-right: 1px solid #dee2e6; padding: 3px;">
+                                <div style="text-align: center; margin-bottom: 1px;">
+                                    <strong class="totals-title">{{__('db.Tax')}} <button type="button" class="btn btn-link btn-sm" data-toggle="modal" data-target="#order-tax" style="padding: 0; vertical-align: baseline;"><i class="dripicons-document-edit"></i></button></strong>
+                                </div>
+                                <div style="text-align: center;">
+                                    <strong id="tax">${{number_format(0, $general_setting->decimal, '.', '')}}</strong>
+                                </div>
                             </div>
-                            <div class="col-sm-4 col-6">
-                                <strong class="totals-title">{{__('db.Tax')}} <button type="button" class="btn btn-link btn-sm" data-toggle="modal" data-target="#order-tax"><i class="dripicons-document-edit"></i></button></strong><strong id="tax">${{number_format(0, $general_setting->decimal, '.', '')}}</strong>
-                            </div>
-                            <div class="col-sm-4 col-6">
-                                <strong class="totals-title">{{__('db.Shipping')}} <button type="button" class="btn btn-link btn-sm" data-toggle="modal" data-target="#shipping-cost-modal"><i class="dripicons-document-edit"></i></button></strong><strong id="shipping-cost">${{number_format(0, $general_setting->decimal, '.', '')}}</strong>
+                            <div class="col" style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 3px;">
+                                <div style="text-align: center; margin-bottom: 1px;">
+                                    <strong class="totals-title">{{__('db.Discount')}} <button type="button" class="btn btn-link btn-sm" data-toggle="modal" data-target="#order-discount-modal" style="padding: 0; vertical-align: baseline;"> <i class="dripicons-document-edit"></i></button></strong>
+                                </div>
+                                <div style="text-align: center;">
+                                    <strong id="discount">${{number_format(0, $general_setting->decimal, '.', '')}}</strong>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="payment-amount d-none d-md-block">
-                    <h2>{{__('db.grand total')}} <span id="grand-total">${{number_format(0, $general_setting->decimal, '.', '')}}</span></h2>
+                <div class="payment-amount d-none d-md-block" style="margin: 5px 0 3px 0; padding: 0;">
+                    <h2 style="margin: 0; padding: 0;">{{__('db.grand total')}} <span id="grand-total">${{number_format(0, $general_setting->decimal, '.', '')}}</span></h2>
                 </div>
+                <style>
+                    /* Ensure grand total sits flush with payment options */
+                    .payment-amount { margin-bottom: 0 !important; }
+                    .payment-options { margin-top: 0 !important; }
+                </style>
                 <div class="payment-options">
                     <div class="column-5 more-payment-options">
                         <div class="btn-group dropup">
@@ -884,22 +918,18 @@
                                     <button style="background: #4CAF50" type="button" class="btn btn-sm btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="cash-btn"><i class="fa fa-money"></i> {{__('db.Cash')}}</button>
                                 </div>
                                 @endif
-                                <!-- QR Payment button (separate flow) -->
+                                <!-- Unified Card/QR button -->
                                 <div class="column-5">
-                                    @if($powertranz_config['is_configured'])
-                                        <button style="background: #6A1B9A" type="button" class="btn btn-sm btn-custom payment-btn" id="qr-payment-btn">
-                                            <i class="fa fa-qrcode"></i> QR Payment
-                                        </button>
-                                    @else
-                                        <button style="background: #6c757d; opacity: 0.6; cursor: pointer;" type="button" class="btn btn-sm btn-custom payment-btn" id="qr-payment-btn" title="Click to configure PowerTranz settings in General Settings">
-                                            <i class="fa fa-qrcode"></i> QR Payment
-                                        </button>
-                                    @endif
+                                    <button style="background: #2196F3" type="button" class="btn btn-sm btn-custom" id="card-qr-btn"><i class="fa fa-credit-card"></i> Card/QR</button>
                                 </div>
+                                <!-- Hidden buttons to preserve existing flows -->
                                 @if(in_array("card",$options))
-                                <div class="column-5">
-                                    <button style="background: #2196F3" type="button" class="btn btn-sm btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="credit-card-btn"><i class="fa fa-credit-card"></i> {{__('db.Card')}}</button>
-                                </div>
+                                <button style="display:none;" type="button" class="btn btn-sm btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="credit-card-btn"></button>
+                                @endif
+                                @if($powertranz_config['is_configured'])
+                                <button style="display:none;" type="button" class="btn btn-sm btn-custom payment-btn" id="qr-payment-btn"></button>
+                                @else
+                                <button style="display:none;" type="button" class="btn btn-sm btn-custom payment-btn" id="qr-payment-btn" title="Click to configure PowerTranz settings in General Settings"></button>
                                 @endif
                                 {{-- @if(in_array("paypal",$options) && $lims_pos_setting_data && (strlen($lims_pos_setting_data->paypal_live_api_username)>0) && (strlen($lims_pos_setting_data->paypal_live_api_password)>0) && (strlen($lims_pos_setting_data->paypal_live_api_secret)>0))
                                 <div class="column-5">
@@ -1082,6 +1112,61 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card/QR selection modal -->
+                <div id="card-qr-modal" tabindex="-1" role="dialog" aria-labelledby="cardQrLabel" aria-hidden="true" class="modal fade text-left">
+                    <div role="document" class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header align-items-center">
+                                <h5 id="cardQrLabel" class="modal-title"><i class="fa fa-credit-card mr-2"></i> Choose Payment Method</h5>
+                                <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+                            </div>
+                            <div class="modal-body text-center py-5">
+                                <div class="d-flex justify-content-around align-items-center">
+                                    <button type="button" class="btn" id="choose-card" style="
+                                        background: linear-gradient(135deg, #64B5F6 0%, #42A5F5 100%);
+                                        border: none;
+                                        border-radius: 20px;
+                                        min-width: 180px;
+                                        padding: 30px 25px;
+                                        color: white;
+                                        font-size: 16px;
+                                        font-weight: 500;
+                                        box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+                                        transition: all 0.3s ease;
+                                    ">
+                                        <i class="fa fa-credit-card fa-3x mb-3" style="display: block;"></i>
+                                        Credit Card
+                                    </button>
+                                    <button type="button" class="btn ml-4" id="choose-qr" style="
+                                        background: linear-gradient(135deg, #BA68C8 0%, #9C27B0 100%);
+                                        border: none;
+                                        border-radius: 20px;
+                                        min-width: 180px;
+                                        padding: 30px 25px;
+                                        color: white;
+                                        font-size: 16px;
+                                        font-weight: 500;
+                                        box-shadow: 0 4px 15px rgba(156, 39, 176, 0.3);
+                                        transition: all 0.3s ease;
+                                    ">
+                                        <i class="fa fa-qrcode fa-3x mb-3" style="display: block;"></i>
+                                        QR Payment
+                                    </button>
+                                </div>
+                            </div>
+                            <style>
+                                #choose-card:hover, #choose-qr:hover {
+                                    transform: translateY(-3px);
+                                    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2) !important;
+                                }
+                                #choose-card:active, #choose-qr:active {
+                                    transform: translateY(-1px);
+                                }
+                            </style>
                         </div>
                     </div>
                 </div>
@@ -4903,7 +4988,6 @@ $(document).ready(function(){
         $('#subtotal').text('$' + formatPriceWithCommas(subtotal, {{$general_setting->decimal}}));
         $('#tax').text('$' + formatPriceWithCommas(order_tax, {{$general_setting->decimal}}));
         $('input[name="order_tax"]').val(order_tax.toFixed({{$general_setting->decimal}}));
-        $('#shipping-cost').text('$' + formatPriceWithCommas(shipping_cost, {{$general_setting->decimal}}));
         $('input[name="shipping_cost"]').val(shipping_cost);
         $('#grand-total').text('$' + formatPriceWithCommas(grand_total, {{$general_setting->decimal}}));
         $('#grand-total-m').text('$' + formatPriceWithCommas(grand_total, {{$general_setting->decimal}}));
@@ -5083,6 +5167,26 @@ $(document).ready(function(){
         if (!str) return 0;
         return parseFloat(str.replace(/[$,]/g, '')) || 0;
     }
+
+    // Unified Card/QR flow
+    $('#card-qr-btn').on('click', function() {
+        var audio = $("#mysoundclip2")[0];
+        audio.play();
+        $('.paid_amount').val($("#grand-total").text());
+        $('.paying_amount').val($("#grand-total").text());
+        $('.qc').data('initial', 1);
+        $('#card-qr-modal').modal('show');
+    });
+    $(document).on('click', '#choose-card', function() {
+        $('#card-qr-modal').modal('hide');
+        // Trigger existing card flow
+        $('#credit-card-btn').trigger('click');
+    });
+    $(document).on('click', '#choose-qr', function() {
+        $('#card-qr-modal').modal('hide');
+        // Trigger existing QR flow (handles config checks internally)
+        $('#qr-payment-btn').trigger('click');
+    });
 
 </script>
 
