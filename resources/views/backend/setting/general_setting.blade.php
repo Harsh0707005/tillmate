@@ -366,10 +366,10 @@
                                                         margin-bottom: 12px;
                                                         box-shadow: 0 2px 8px rgba(0,0,0,0.05);
                                                     ">
-                                                        <img src="{{ url('/images/integrations/powertranz.png') }}" alt="PowerTranz" 
+                                                        <img src="{{ url('/images/integrations/powertranz.png') }}" alt="Powertranz" 
                                                              style="max-width: 120px; height: auto; display: block; margin: 0 auto;">
                                                     </div>
-                                                    <p class="mb-1" style="font-weight: 600; font-size: 15px; color: #2c3e50;">PowerTranz</p>
+                                                    <p class="mb-1" style="font-weight: 600; font-size: 15px; color: #2c3e50;">Powertranz</p>
                                                     <p class="mb-0" style="font-size: 11px; color: #6c757d;">Payment Gateway</p>
                                                 </div>
                                                 <div style="
@@ -406,7 +406,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="powertranzModalLabel">
-                    <i class="fa fa-credit-card mr-2"></i> PowerTranz Payment Gateway Configuration
+                    <i class="fa fa-credit-card mr-2"></i> Powertranz Payment Gateway Configuration
                 </h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
@@ -414,17 +414,17 @@
             </div>
             {!! Form::open(['route' => 'setting.generalStore', 'files' => true, 'method' => 'post', 'id' => 'powertranz-form']) !!}
             <div class="modal-body">
-                <p class="text-muted mb-3">Configure your PowerTranz payment gateway settings below:</p>
+                <p class="text-muted mb-3">Configure your Powertranz payment gateway settings below:</p>
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>PowerTranz ID</label>
+                            <label>Powertranz ID</label>
                             <input type="text" name="powertranz_id" class="form-control" value="@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_id}}@endif" />
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>PowerTranz Password</label>
+                            <label>Powertranz Password</label>
                             <input type="password" name="powertranz_password" class="form-control" value="@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_password}}@endif" />
                         </div>
                     </div>
@@ -448,7 +448,7 @@
                     </div>
                     <div class="col-md-12">
                         <div class="form-group">
-                            <label>PowerTranz Details</label>
+                            <label>Powertranz Details</label>
                             <textarea name="powertranz_details" class="form-control" rows="3">@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_details}}@endif</textarea>
                         </div>
                     </div>
