@@ -1139,7 +1139,7 @@ return array (
   array (
     'locale' => 'en',
     'key' => 'Expense',
-    'value' => 'Expense',
+    'value' => 'Expenses',
   ),
   190 => 
   array (
