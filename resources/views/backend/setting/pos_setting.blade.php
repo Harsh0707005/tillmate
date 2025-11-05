@@ -82,9 +82,9 @@
                                     @if($lims_pos_setting_data && $lims_pos_setting_data->send_sms)
                                     <input class="mt-2" type="checkbox" name="send_sms" value="1" checked>
                                     @else
-                                    <input class="mt-2" type="checkbox" name="send_sms" value="1">
+                                    <input class="mt-2 hidden" type="checkbox" name="send_sms" value="1">
                                     @endif
-                                    <label class="mt-2">{{__('db.Send SMS After Sale')}}</label>
+                                    <label class="mt-2 hidden">{{__('db.Send SMS After Sale')}}</label>
                                 </div>
                             </div>
                             <hr>
