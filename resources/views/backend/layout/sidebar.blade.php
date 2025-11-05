@@ -368,15 +368,15 @@
                 @if($index_employee_active)
                 <li id="employee-menu"><a href="{{route('employees.index')}}">{{__('db.Employee')}}</a></li>
                 @endif
-                @if($attendance_active)
+                <!-- @if($attendance_active)
                 <li id="attendance-menu"><a href="{{route('attendance.index')}}">{{__('db.Attendance')}}</a></li>
-                @endif
+                @endif -->
                 @if($payroll_active)
                 <li id="payroll-menu"><a href="{{route('payroll.index')}}">{{__('db.Payroll')}}</a></li>
                 @endif
-                @if($holiday_active)
+                <!-- @if($holiday_active)
                 <li id="holiday-menu"><a href="{{route('holidays.index')}}">{{__('db.Holiday')}}</a></li>
-                @endif
+                @endif -->
             </ul>
             </li>
             @endif
