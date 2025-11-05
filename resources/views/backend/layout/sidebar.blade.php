@@ -736,23 +736,12 @@
                     <li id="role-menu"><a href="{{route('role.index')}}">{{__('db.Role Permission')}}</a></li>
                     <li><a href="{{route('smstemplates.index')}}">{{__('db.SMS Template')}}</a></li>
                     @endif -->
-                    @if($custom_field_permission_active)
-                    <li id="custom-field-list-menu"><a href="{{route('custom-fields.index')}}">{{__('db.Custom Field List')}}</a></li>
-                    @endif
-                    @if($discount_plan_permission_active)
+                    <!-- @if($discount_plan_permission_active)
                     <li id="discount-plan-list-menu"><a href="{{route('discount-plans.index')}}">{{__('db.Discount Plan')}}</a></li>
-                    @endif
-                    @if($discount_permission_active)
-                    <li id="discount-list-menu"><a href="{{route('discounts.index')}}">{{__('db.Discount')}}</a></li>
-                    @endif
+                    @endif -->
                     @if($all_notification_permission_active)
                     <li id="notification-list-menu">
                         <a href="{{route('notifications.index')}}">{{__('db.All Notification')}}</a>
-                    </li>
-                    @endif
-                    @if($send_notification_permission_active)
-                    <li id="notification-menu">
-                    <a href="" id="send-notification">{{__('db.Send Notification')}}</a>
                     </li>
                     @endif
                     @if($warehouse_permission_active)
@@ -789,9 +778,6 @@
                     @if($mail_setting_permission_active)
                     <li id="mail-setting-menu"><a href="{{route('setting.mail')}}">{{__('db.Mail Setting')}}</a></li>
                     @endif
-                    @if($reward_point_setting_permission_active)
-                    <li id="reward-point-setting-menu"><a href="{{route('setting.rewardPoint')}}">{{__('db.Reward Point Setting')}}</a></li>
-                    @endif
                     <!-- @if($sms_setting_permission_active)
                     <li id="sms-setting-menu"><a href="{{route('setting.sms')}}">{{__('db.SMS Setting')}}</a></li>
                     @endif -->
@@ -802,12 +788,6 @@
 
                     @if($pos_setting_permission_active)
                     <li id="pos-setting-menu"><a href="{{route('setting.pos')}}">POS {{__('db.settings')}}</a></li>
-                    @endif
-                    @if($hrm_setting_permission_active)
-                    <li id="hrm-setting-menu"><a href="{{route('setting.hrm')}}"> {{__('db.HRM Setting')}}</a></li>
-                    @endif
-                    @if ($barcode_setting_active)
-                    <li id="barcode-setting-menu"><a href="{{route('barcodes.index')}}"> {{__('db.Barcode Settings')}}</a></li>
                     @endif
 
                     @if ($language_setting_active)
