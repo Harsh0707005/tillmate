@@ -8509,4 +8509,743 @@ return array (
     'key' => 'Served By',
     'value' => 'Served By',
   ),
+
+  1418 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Top ups & Gift Cards',
+    'value' => 'Top ups & Gift Cards',
+  ),
+  1419 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Back to Products',
+    'value' => 'Back to Products',
+  ),
+  1420 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Gift Cards',
+    'value' => 'Gift Cards',
+  ),
+  1421 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Mobile Topups',
+    'value' => 'Mobile Topups',
+  ),
+  1422 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'SIM',
+    'value' => 'SIM',
+  ),
+  1423 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Loading Gift Cards',
+    'value' => 'Loading Gift Cards',
+  ),
+  1424 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Loading Mobile Topups',
+    'value' => 'Loading Mobile Topups',
+  ),
+  1425 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Loading SIM Services',
+    'value' => 'Loading SIM Services',
+  ),
+  1426 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'PowerTranz Configuration Required',
+    'value' => 'PowerTranz Configuration Required',
+  ),
+  1427 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'QR Payment is not available',
+    'value' => 'QR Payment is not available',
+  ),
+  1428 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'because PowerTranz payment gateway is not configured',
+    'value' => 'because PowerTranz payment gateway is not configured',
+  ),
+  1429 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Please configure the following PowerTranz settings in General Settings',
+    'value' => 'Please configure the following PowerTranz settings in General Settings',
+  ),
+  1430 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'PowerTranz ID',
+    'value' => 'PowerTranz ID',
+  ),
+  1431 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'PowerTranz Password',
+    'value' => 'PowerTranz Password',
+  ),
+  1432 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Hosted Page PageSet',
+    'value' => 'Hosted Page PageSet',
+  ),
+  1433 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Additional Details',
+    'value' => 'Additional Details',
+  ),
+  1434 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Once configured, the QR Payment option will be enabled for processing payments',
+    'value' => 'Once configured, the QR Payment option will be enabled for processing payments',
+  ),
+  1435 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Go to General Settings',
+    'value' => 'Go to General Settings',
+  ),
+  1436 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Choose Payment Method',
+    'value' => 'Choose Payment Method',
+  ),
+  1437 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'QR Payment',
+    'value' => 'QR Payment',
+  ),
+  1438 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Proceed with QR payment for amount',
+    'value' => 'Proceed with QR payment for amount',
+  ),
+  1439 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Scan to Pay with PowerTranz',
+    'value' => 'Scan to Pay with PowerTranz',
+  ),
+  1440 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Retry',
+    'value' => 'Retry',
+  ),
+  1441 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Nothing found to pay',
+    'value' => 'Nothing found to pay',
+  ),
+  1442 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Close',
+    'value' => 'Close',
+  ),
+  1443 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'QR expires in',
+    'value' => 'QR expires in',
+  ),
+  1444 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Expired',
+    'value' => 'Expired',
+  ),
+  1445 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Payment Completed',
+    'value' => 'Payment Completed',
+  ),
+  1446 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Payment Failed',
+    'value' => 'Payment Failed',
+  ),
+  1447 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Awaiting Payment',
+    'value' => 'Awaiting Payment',
+  ),
+  1448 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Unexpected response format',
+    'value' => 'Unexpected response format',
+  ),
+  1449 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Error',
+    'value' => 'Error',
+  ),
+  1450 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'PPN Service',
+    'value' => 'PPN Service',
+  ),
+  1451 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Digital Gift Card',
+    'value' => 'Digital Gift Card',
+  ),
+  1452 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Mobile Topup',
+    'value' => 'Mobile Topup',
+  ),
+  1453 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Mobile Recharge',
+    'value' => 'Mobile Recharge',
+  ),
+  1454 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'SIM Service',
+    'value' => 'SIM Service',
+  ),
+  1455 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'SIM Activation',
+    'value' => 'SIM Activation',
+  ),
+  1456 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Ready',
+    'value' => 'Ready',
+  ),
+  1457 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'added to cart successfully',
+    'value' => 'added to cart successfully',
+  ),
+  1458 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Success',
+    'value' => 'Success',
+  ),
+  1459 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Transaction Details',
+    'value' => 'Transaction Details',
+  ),
+  1460 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Transaction ID',
+    'value' => 'Transaction ID',
+  ),
+  1461 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Transaction Date',
+    'value' => 'Transaction Date',
+  ),
+  1462 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Face Value',
+    'value' => 'Face Value',
+  ),
+  1463 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Product Information',
+    'value' => 'Product Information',
+  ),
+  1464 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'SKU ID',
+    'value' => 'SKU ID',
+  ),
+  1465 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Gift Card Details',
+    'value' => 'Gift Card Details',
+  ),
+  1466 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'PIN',
+    'value' => 'PIN',
+  ),
+  1467 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Expiration Date',
+    'value' => 'Expiration Date',
+  ),
+  1468 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Certificate',
+    'value' => 'Certificate',
+  ),
+  1469 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Download Certificate',
+    'value' => 'Download Certificate',
+  ),
+  1470 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Topup Details',
+    'value' => 'Topup Details',
+  ),
+  1471 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Operator Transaction ID',
+    'value' => 'Operator Transaction ID',
+  ),
+  1472 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Local Currency Amount',
+    'value' => 'Local Currency Amount',
+  ),
+  1473 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'SIM Information',
+    'value' => 'SIM Information',
+  ),
+  1474 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'SIM Number',
+    'value' => 'SIM Number',
+  ),
+  1475 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Mobile Number',
+    'value' => 'Mobile Number',
+  ),
+  1476 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Default Tax',
+    'value' => 'Cukai Lalai',
+  ),
+  1418 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Top ups & Gift Cards',
+    'value' => 'Isi semula & Kad Hadiah',
+  ),
+  1419 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Back to Products',
+    'value' => 'Kembali ke Produk',
+  ),
+  1420 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Gift Cards',
+    'value' => 'Kad Hadiah',
+  ),
+  1421 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Mobile Topups',
+    'value' => 'Isi semula Mudah Alih',
+  ),
+  1422 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'SIM',
+    'value' => 'SIM',
+  ),
+  1423 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Loading Gift Cards',
+    'value' => 'Memuatkan Kad Hadiah',
+  ),
+  1424 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Loading Mobile Topups',
+    'value' => 'Memuatkan Isi semula Mudah Alih',
+  ),
+  1425 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Loading SIM Services',
+    'value' => 'Memuatkan Perkhidmatan SIM',
+  ),
+  1426 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'PowerTranz Configuration Required',
+    'value' => 'Konfigurasi PowerTranz Diperlukan',
+  ),
+  1427 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'QR Payment is not available',
+    'value' => 'Pembayaran QR tidak tersedia',
+  ),
+  1428 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'because PowerTranz payment gateway is not configured',
+    'value' => 'kerana pintu gerbang pembayaran PowerTranz tidak dikonfigurasi',
+  ),
+  1429 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Please configure the following PowerTranz settings in General Settings',
+    'value' => 'Sila konfigurasi tetapan PowerTranz berikut dalam Tetapan Umum',
+  ),
+  1430 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'PowerTranz ID',
+    'value' => 'ID PowerTranz',
+  ),
+  1431 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'PowerTranz Password',
+    'value' => 'Kata Laluan PowerTranz',
+  ),
+  1432 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Hosted Page PageSet',
+    'value' => 'PageSet Halaman Dihoskan',
+  ),
+  1433 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Page Name',
+    'value' => 'Nama Halaman',
+  ),
+  1434 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Additional Details',
+    'value' => 'Butiran Tambahan',
+  ),
+  1435 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Once configured, the QR Payment option will be enabled for processing payments',
+    'value' => 'Setelah dikonfigurasi, pilihan Pembayaran QR akan diaktifkan untuk memproses pembayaran',
+  ),
+  1436 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Go to General Settings',
+    'value' => 'Pergi ke Tetapan Umum',
+  ),
+  1437 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Choose Payment Method',
+    'value' => 'Pilih Kaedah Pembayaran',
+  ),
+  1438 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Credit Card',
+    'value' => 'Kad Kredit',
+  ),
+  1439 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'QR Payment',
+    'value' => 'Pembayaran QR',
+  ),
+  1440 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Proceed with QR payment for amount',
+    'value' => 'Teruskan dengan pembayaran QR untuk jumlah',
+  ),
+  1441 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Scan to Pay with PowerTranz',
+    'value' => 'Imbas untuk Membayar dengan PowerTranz',
+  ),
+  1442 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Retry',
+    'value' => 'Cuba Semula',
+  ),
+  1443 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Nothing found to pay',
+    'value' => 'Tiada yang dijumpai untuk dibayar',
+  ),
+  1444 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Close',
+    'value' => 'Tutup',
+  ),
+  1445 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'QR expires in',
+    'value' => 'QR tamat tempoh dalam',
+  ),
+  1446 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Expired',
+    'value' => 'Tamat Tempoh',
+  ),
+  1447 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Payment Completed',
+    'value' => 'Pembayaran Selesai',
+  ),
+  1448 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Payment Failed',
+    'value' => 'Pembayaran Gagal',
+  ),
+  1449 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Awaiting Payment',
+    'value' => 'Menunggu Pembayaran',
+  ),
+  1450 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Order',
+    'value' => 'Pesanan',
+  ),
+  1451 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Processing',
+    'value' => 'Memproses',
+  ),
+  1452 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Unexpected response format',
+    'value' => 'Format respons yang tidak dijangka',
+  ),
+  1453 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Error',
+    'value' => 'Ralat',
+  ),
+  1454 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'PPN Service',
+    'value' => 'Perkhidmatan PPN',
+  ),
+  1455 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Digital Gift Card',
+    'value' => 'Kad Hadiah Digital',
+  ),
+  1456 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Mobile Topup',
+    'value' => 'Isi semula Mudah Alih',
+  ),
+  1457 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Mobile Recharge',
+    'value' => 'Isi semula Mudah Alih',
+  ),
+  1458 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'SIM Service',
+    'value' => 'Perkhidmatan SIM',
+  ),
+  1459 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'SIM Activation',
+    'value' => 'Pengaktifan SIM',
+  ),
+  1460 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Ready',
+    'value' => 'Sedia',
+  ),
+  1461 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'added to cart successfully',
+    'value' => 'ditambah ke troli dengan jayanya',
+  ),
+  1462 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Success',
+    'value' => 'Berjaya',
+  ),
+  1463 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Transaction Details',
+    'value' => 'Butiran Transaksi',
+  ),
+  1464 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Transaction ID',
+    'value' => 'ID Transaksi',
+  ),
+  1465 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Transaction Date',
+    'value' => 'Tarikh Transaksi',
+  ),
+  1466 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Face Value',
+    'value' => 'Nilai Muka',
+  ),
+  1467 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Product Information',
+    'value' => 'Maklumat Produk',
+  ),
+  1468 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'SKU ID',
+    'value' => 'ID SKU',
+  ),
+  1469 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Product Name',
+    'value' => 'Nama Produk',
+  ),
+  1470 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Gift Card Details',
+    'value' => 'Butiran Kad Hadiah',
+  ),
+  1471 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Card Number',
+    'value' => 'Nombor Kad',
+  ),
+  1472 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'PIN',
+    'value' => 'PIN',
+  ),
+  1473 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Expiration Date',
+    'value' => 'Tarikh Luput',
+  ),
+  1474 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Certificate',
+    'value' => 'Sijil',
+  ),
+  1475 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Download Certificate',
+    'value' => 'Muat turun Sijil',
+  ),
+  1476 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Topup Details',
+    'value' => 'Butiran Isi semula',
+  ),
+  1477 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Operator Transaction ID',
+    'value' => 'ID Transaksi Pengendali',
+  ),
+  1478 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Local Currency Amount',
+    'value' => 'Jumlah Mata Wang Tempatan',
+  ),
+  1479 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'SIM Information',
+    'value' => 'Maklumat SIM',
+  ),
+  1480 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'SIM Number',
+    'value' => 'Nombor SIM',
+  ),
+  1481 => 
+  array (
+    'locale' => 'ms',
+    'key' => 'Mobile Number',
+    'value' => 'Nombor Mudah Alih',
+  ),
 );

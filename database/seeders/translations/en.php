@@ -8515,4 +8515,406 @@ return array (
     'key' => 'Served By',
     'value' => 'Served By',
   ),
+  1419 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Top ups & Gift Cards',
+    'value' => 'Top ups & Gift Cards',
+  ),
+  1420 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Back to Products',
+    'value' => 'Back to Products',
+  ),
+  1421 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Gift Cards',
+    'value' => 'Gift Cards',
+  ),
+  1422 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Mobile Topups',
+    'value' => 'Mobile Topups',
+  ),
+  1423 => 
+  array (
+    'locale' => 'en',
+    'key' => 'SIM',
+    'value' => 'SIM',
+  ),
+  1424 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Loading Gift Cards',
+    'value' => 'Loading Gift Cards',
+  ),
+  1425 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Loading Mobile Topups',
+    'value' => 'Loading Mobile Topups',
+  ),
+  1426 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Loading SIM Services',
+    'value' => 'Loading SIM Services',
+  ),
+  1427 => 
+  array (
+    'locale' => 'en',
+    'key' => 'PowerTranz Configuration Required',
+    'value' => 'PowerTranz Configuration Required',
+  ),
+  1428 => 
+  array (
+    'locale' => 'en',
+    'key' => 'QR Payment is not available',
+    'value' => 'QR Payment is not available',
+  ),
+  1429 => 
+  array (
+    'locale' => 'en',
+    'key' => 'because PowerTranz payment gateway is not configured',
+    'value' => 'because PowerTranz payment gateway is not configured',
+  ),
+  1430 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Please configure the following PowerTranz settings in General Settings',
+    'value' => 'Please configure the following PowerTranz settings in General Settings',
+  ),
+  1431 => 
+  array (
+    'locale' => 'en',
+    'key' => 'PowerTranz ID',
+    'value' => 'PowerTranz ID',
+  ),
+  1432 => 
+  array (
+    'locale' => 'en',
+    'key' => 'PowerTranz Password',
+    'value' => 'PowerTranz Password',
+  ),
+  1433 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Hosted Page PageSet',
+    'value' => 'Hosted Page PageSet',
+  ),
+  1434 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Page Name',
+    'value' => 'Page Name',
+  ),
+  1435 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Additional Details',
+    'value' => 'Additional Details',
+  ),
+  1436 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Once configured, the QR Payment option will be enabled for processing payments',
+    'value' => 'Once configured, the QR Payment option will be enabled for processing payments',
+  ),
+  1437 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Go to General Settings',
+    'value' => 'Go to General Settings',
+  ),
+  1438 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Choose Payment Method',
+    'value' => 'Choose Payment Method',
+  ),
+  1439 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Credit Card',
+    'value' => 'Credit Card',
+  ),
+  1440 => 
+  array (
+    'locale' => 'en',
+    'key' => 'QR Payment',
+    'value' => 'QR Payment',
+  ),
+  1441 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Proceed with QR payment for amount',
+    'value' => 'Proceed with QR payment for amount',
+  ),
+  1442 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Yes',
+    'value' => 'Yes',
+  ),
+  1443 => 
+  array (
+    'locale' => 'en',
+    'key' => 'No',
+    'value' => 'No',
+  ),
+  1444 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Scan to Pay with PowerTranz',
+    'value' => 'Scan to Pay with PowerTranz',
+  ),
+  1445 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Retry',
+    'value' => 'Retry',
+  ),
+  1446 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Nothing found to pay',
+    'value' => 'Nothing found to pay',
+  ),
+  1447 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Close',
+    'value' => 'Close',
+  ),
+  1448 => 
+  array (
+    'locale' => 'en',
+    'key' => 'QR expires in',
+    'value' => 'QR expires in',
+  ),
+  1449 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Expired',
+    'value' => 'Expired',
+  ),
+  1450 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Payment Completed',
+    'value' => 'Payment Completed',
+  ),
+  1451 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Payment Failed',
+    'value' => 'Payment Failed',
+  ),
+  1452 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Awaiting Payment',
+    'value' => 'Awaiting Payment',
+  ),
+  1453 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Order',
+    'value' => 'Order',
+  ),
+  1454 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Processing',
+    'value' => 'Processing',
+  ),
+  1455 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Unexpected response format',
+    'value' => 'Unexpected response format',
+  ),
+  1456 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Error',
+    'value' => 'Error',
+  ),
+  1457 => 
+  array (
+    'locale' => 'en',
+    'key' => 'PPN Service',
+    'value' => 'PPN Service',
+  ),
+  1458 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Digital Gift Card',
+    'value' => 'Digital Gift Card',
+  ),
+  1459 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Mobile Topup',
+    'value' => 'Mobile Topup',
+  ),
+  1460 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Mobile Recharge',
+    'value' => 'Mobile Recharge',
+  ),
+  1461 => 
+  array (
+    'locale' => 'en',
+    'key' => 'SIM Service',
+    'value' => 'SIM Service',
+  ),
+  1462 => 
+  array (
+    'locale' => 'en',
+    'key' => 'SIM Activation',
+    'value' => 'SIM Activation',
+  ),
+  1463 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Ready',
+    'value' => 'Ready',
+  ),
+  1464 => 
+  array (
+    'locale' => 'en',
+    'key' => 'added to cart successfully',
+    'value' => 'added to cart successfully',
+  ),
+  1465 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Success',
+    'value' => 'Success',
+  ),
+  1466 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Transaction Details',
+    'value' => 'Transaction Details',
+  ),
+  1467 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Transaction ID',
+    'value' => 'Transaction ID',
+  ),
+  1468 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Transaction Date',
+    'value' => 'Transaction Date',
+  ),
+  1469 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Face Value',
+    'value' => 'Face Value',
+  ),
+  1470 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Product Information',
+    'value' => 'Product Information',
+  ),
+  1471 => 
+  array (
+    'locale' => 'en',
+    'key' => 'SKU ID',
+    'value' => 'SKU ID',
+  ),
+  1472 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Product Name',
+    'value' => 'Product Name',
+  ),
+  1473 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Gift Card Details',
+    'value' => 'Gift Card Details',
+  ),
+  1474 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Card Number',
+    'value' => 'Card Number',
+  ),
+  1475 => 
+  array (
+    'locale' => 'en',
+    'key' => 'PIN',
+    'value' => 'PIN',
+  ),
+  1476 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Expiration Date',
+    'value' => 'Expiration Date',
+  ),
+  1477 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Certificate',
+    'value' => 'Certificate',
+  ),
+  1478 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Download Certificate',
+    'value' => 'Download Certificate',
+  ),
+  1479 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Topup Details',
+    'value' => 'Topup Details',
+  ),
+  1480 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Operator Transaction ID',
+    'value' => 'Operator Transaction ID',
+  ),
+  1481 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Local Currency Amount',
+    'value' => 'Local Currency Amount',
+  ),
+  1482 => 
+  array (
+    'locale' => 'en',
+    'key' => 'SIM Information',
+    'value' => 'SIM Information',
+  ),
+  1483 => 
+  array (
+    'locale' => 'en',
+    'key' => 'SIM Number',
+    'value' => 'SIM Number',
+  ),
+  1484 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Mobile Number',
+    'value' => 'Mobile Number',
+  ),
+  1485 => 
+  array (
+    'locale' => 'en',
+    'key' => 'Default Tax',
+    'value' => 'Default Tax',
+  ),
 );

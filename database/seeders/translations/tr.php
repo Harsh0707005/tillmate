@@ -8527,4 +8527,388 @@ return array (
     'key' => 'Served By',
     'value' => 'Served By',
   ),
+  1418 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Top ups & Gift Cards',
+    'value' => 'Yüklemeler ve Hediye Kartları',
+  ),
+  1419 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Back to Products',
+    'value' => 'Ürünlere Dön',
+  ),
+  1420 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Gift Cards',
+    'value' => 'Hediye Kartları',
+  ),
+  1421 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Mobile Topups',
+    'value' => 'Mobil Yüklemeler',
+  ),
+  1422 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'SIM',
+    'value' => 'SIM',
+  ),
+  1423 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Loading Gift Cards',
+    'value' => 'Hediye Kartları Yükleniyor',
+  ),
+  1424 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Loading Mobile Topups',
+    'value' => 'Mobil Yüklemeler Yükleniyor',
+  ),
+  1425 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Loading SIM Services',
+    'value' => 'SIM Hizmetleri Yükleniyor',
+  ),
+  1426 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'PowerTranz Configuration Required',
+    'value' => 'PowerTranz Yapılandırması Gerekli',
+  ),
+  1427 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'QR Payment is not available',
+    'value' => 'QR Ödeme mevcut değil',
+  ),
+  1428 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'because PowerTranz payment gateway is not configured',
+    'value' => 'çünkü PowerTranz ödeme ağ geçidi yapılandırılmamış',
+  ),
+  1429 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Please configure the following PowerTranz settings in General Settings',
+    'value' => 'Lütfen Genel Ayarlar\'daki aşağıdaki PowerTranz ayarlarını yapılandırın',
+  ),
+  1430 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'PowerTranz ID',
+    'value' => 'PowerTranz ID',
+  ),
+  1431 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'PowerTranz Password',
+    'value' => 'PowerTranz Şifresi',
+  ),
+  1432 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Hosted Page PageSet',
+    'value' => 'Barındırılan Sayfa PageSet',
+  ),
+  1433 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Page Name',
+    'value' => 'Sayfa Adı',
+  ),
+  1434 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Additional Details',
+    'value' => 'Ek Detaylar',
+  ),
+  1435 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Once configured, the QR Payment option will be enabled for processing payments',
+    'value' => 'Yapılandırıldıktan sonra, QR Ödeme seçeneği ödemeleri işlemek için etkinleştirilecektir',
+  ),
+  1436 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Go to General Settings',
+    'value' => 'Genel Ayarlar\'a Git',
+  ),
+  1437 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Choose Payment Method',
+    'value' => 'Ödeme Yöntemi Seç',
+  ),
+  1438 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Credit Card',
+    'value' => 'Kredi Kartı',
+  ),
+  1439 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'QR Payment',
+    'value' => 'QR Ödeme',
+  ),
+  1440 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Proceed with QR payment for amount',
+    'value' => 'Tutar için QR ödemesi ile devam et',
+  ),
+  1441 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Scan to Pay with PowerTranz',
+    'value' => 'PowerTranz ile Ödemek için Tara',
+  ),
+  1442 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Retry',
+    'value' => 'Tekrar Dene',
+  ),
+  1443 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Nothing found to pay',
+    'value' => 'Ödenecek bir şey bulunamadı',
+  ),
+  1444 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Close',
+    'value' => 'Kapat',
+  ),
+  1445 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'QR expires in',
+    'value' => 'QR şu sürede sona eriyor',
+  ),
+  1446 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Expired',
+    'value' => 'Süresi Doldu',
+  ),
+  1447 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Payment Completed',
+    'value' => 'Ödeme Tamamlandı',
+  ),
+  1448 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Payment Failed',
+    'value' => 'Ödeme Başarısız',
+  ),
+  1449 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Awaiting Payment',
+    'value' => 'Ödeme Bekleniyor',
+  ),
+  1450 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Order',
+    'value' => 'Sipariş',
+  ),
+  1451 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Processing',
+    'value' => 'İşleniyor',
+  ),
+  1452 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Unexpected response format',
+    'value' => 'Beklenmeyen yanıt formatı',
+  ),
+  1453 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Error',
+    'value' => 'Hata',
+  ),
+  1454 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'PPN Service',
+    'value' => 'PPN Hizmeti',
+  ),
+  1455 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Digital Gift Card',
+    'value' => 'Dijital Hediye Kartı',
+  ),
+  1456 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Mobile Topup',
+    'value' => 'Mobil Yükleme',
+  ),
+  1457 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Mobile Recharge',
+    'value' => 'Mobil Yükleme',
+  ),
+  1458 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'SIM Service',
+    'value' => 'SIM Hizmeti',
+  ),
+  1459 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'SIM Activation',
+    'value' => 'SIM Aktivasyonu',
+  ),
+  1460 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Ready',
+    'value' => 'Hazır',
+  ),
+  1461 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'added to cart successfully',
+    'value' => 'sepete başarıyla eklendi',
+  ),
+  1462 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Success',
+    'value' => 'Başarılı',
+  ),
+  1463 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Transaction Details',
+    'value' => 'İşlem Detayları',
+  ),
+  1464 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Transaction ID',
+    'value' => 'İşlem ID',
+  ),
+  1465 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Transaction Date',
+    'value' => 'İşlem Tarihi',
+  ),
+  1466 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Face Value',
+    'value' => 'Nominal Değer',
+  ),
+  1467 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Product Information',
+    'value' => 'Ürün Bilgileri',
+  ),
+  1468 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'SKU ID',
+    'value' => 'SKU ID',
+  ),
+  1469 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Product Name',
+    'value' => 'Ürün Adı',
+  ),
+  1470 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Gift Card Details',
+    'value' => 'Hediye Kartı Detayları',
+  ),
+  1471 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Card Number',
+    'value' => 'Kart Numarası',
+  ),
+  1472 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'PIN',
+    'value' => 'PIN',
+  ),
+  1473 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Expiration Date',
+    'value' => 'Son Kullanma Tarihi',
+  ),
+  1474 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Certificate',
+    'value' => 'Sertifika',
+  ),
+  1475 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Download Certificate',
+    'value' => 'Sertifikayı İndir',
+  ),
+  1476 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Topup Details',
+    'value' => 'Yükleme Detayları',
+  ),
+  1477 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Operator Transaction ID',
+    'value' => 'Operatör İşlem ID',
+  ),
+  1478 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Local Currency Amount',
+    'value' => 'Yerel Para Birimi Tutarı',
+  ),
+  1479 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'SIM Information',
+    'value' => 'SIM Bilgileri',
+  ),
+  1480 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'SIM Number',
+    'value' => 'SIM Numarası',
+  ),
+  1481 => 
+  array (
+    'locale' => 'tr',
+    'key' => 'Mobile Number',
+    'value' => 'Mobil Numara',
+  ),
 );

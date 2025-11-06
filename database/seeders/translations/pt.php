@@ -8509,4 +8509,388 @@ return array (
     'key' => 'Served By',
     'value' => 'Served By',
   ),
+  1418 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Top ups & Gift Cards',
+    'value' => 'Recargas e Cartões Presente',
+  ),
+  1419 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Back to Products',
+    'value' => 'Voltar aos Produtos',
+  ),
+  1420 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Gift Cards',
+    'value' => 'Cartões Presente',
+  ),
+  1421 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Mobile Topups',
+    'value' => 'Recargas Móveis',
+  ),
+  1422 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'SIM',
+    'value' => 'SIM',
+  ),
+  1423 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Loading Gift Cards',
+    'value' => 'Carregando Cartões Presente',
+  ),
+  1424 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Loading Mobile Topups',
+    'value' => 'Carregando Recargas Móveis',
+  ),
+  1425 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Loading SIM Services',
+    'value' => 'Carregando Serviços SIM',
+  ),
+  1426 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'PowerTranz Configuration Required',
+    'value' => 'Configuração PowerTranz Necessária',
+  ),
+  1427 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'QR Payment is not available',
+    'value' => 'Pagamento QR não está disponível',
+  ),
+  1428 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'because PowerTranz payment gateway is not configured',
+    'value' => 'porque o gateway de pagamento PowerTranz não está configurado',
+  ),
+  1429 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Please configure the following PowerTranz settings in General Settings',
+    'value' => 'Por favor configure as seguintes configurações PowerTranz em Configurações Gerais',
+  ),
+  1430 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'PowerTranz ID',
+    'value' => 'ID PowerTranz',
+  ),
+  1431 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'PowerTranz Password',
+    'value' => 'Senha PowerTranz',
+  ),
+  1432 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Hosted Page PageSet',
+    'value' => 'PageSet de Página Hospedada',
+  ),
+  1433 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Page Name',
+    'value' => 'Nome da Página',
+  ),
+  1434 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Additional Details',
+    'value' => 'Detalhes Adicionais',
+  ),
+  1435 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Once configured, the QR Payment option will be enabled for processing payments',
+    'value' => 'Uma vez configurado, a opção de Pagamento QR será habilitada para processar pagamentos',
+  ),
+  1436 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Go to General Settings',
+    'value' => 'Ir para Configurações Gerais',
+  ),
+  1437 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Choose Payment Method',
+    'value' => 'Escolher Método de Pagamento',
+  ),
+  1438 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Credit Card',
+    'value' => 'Cartão de Crédito',
+  ),
+  1439 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'QR Payment',
+    'value' => 'Pagamento QR',
+  ),
+  1440 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Proceed with QR payment for amount',
+    'value' => 'Prosseguir com pagamento QR pelo valor',
+  ),
+  1441 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Scan to Pay with PowerTranz',
+    'value' => 'Escanear para Pagar com PowerTranz',
+  ),
+  1442 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Retry',
+    'value' => 'Tentar Novamente',
+  ),
+  1443 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Nothing found to pay',
+    'value' => 'Nada encontrado para pagar',
+  ),
+  1444 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Close',
+    'value' => 'Fechar',
+  ),
+  1445 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'QR expires in',
+    'value' => 'QR expira em',
+  ),
+  1446 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Expired',
+    'value' => 'Expirado',
+  ),
+  1447 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Payment Completed',
+    'value' => 'Pagamento Concluído',
+  ),
+  1448 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Payment Failed',
+    'value' => 'Pagamento Falhou',
+  ),
+  1449 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Awaiting Payment',
+    'value' => 'Aguardando Pagamento',
+  ),
+  1450 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Order',
+    'value' => 'Pedido',
+  ),
+  1451 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Processing',
+    'value' => 'Processando',
+  ),
+  1452 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Unexpected response format',
+    'value' => 'Formato de resposta inesperado',
+  ),
+  1453 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Error',
+    'value' => 'Erro',
+  ),
+  1454 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'PPN Service',
+    'value' => 'Serviço PPN',
+  ),
+  1455 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Digital Gift Card',
+    'value' => 'Cartão Presente Digital',
+  ),
+  1456 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Mobile Topup',
+    'value' => 'Recarga Móvel',
+  ),
+  1457 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Mobile Recharge',
+    'value' => 'Recarga Móvel',
+  ),
+  1458 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'SIM Service',
+    'value' => 'Serviço SIM',
+  ),
+  1459 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'SIM Activation',
+    'value' => 'Ativação SIM',
+  ),
+  1460 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Ready',
+    'value' => 'Pronto',
+  ),
+  1461 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'added to cart successfully',
+    'value' => 'adicionado ao carrinho com sucesso',
+  ),
+  1462 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Success',
+    'value' => 'Sucesso',
+  ),
+  1463 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Transaction Details',
+    'value' => 'Detalhes da Transação',
+  ),
+  1464 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Transaction ID',
+    'value' => 'ID da Transação',
+  ),
+  1465 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Transaction Date',
+    'value' => 'Data da Transação',
+  ),
+  1466 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Face Value',
+    'value' => 'Valor Nominal',
+  ),
+  1467 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Product Information',
+    'value' => 'Informações do Produto',
+  ),
+  1468 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'SKU ID',
+    'value' => 'ID SKU',
+  ),
+  1469 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Product Name',
+    'value' => 'Nome do Produto',
+  ),
+  1470 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Gift Card Details',
+    'value' => 'Detalhes do Cartão Presente',
+  ),
+  1471 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Card Number',
+    'value' => 'Número do Cartão',
+  ),
+  1472 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'PIN',
+    'value' => 'PIN',
+  ),
+  1473 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Expiration Date',
+    'value' => 'Data de Expiração',
+  ),
+  1474 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Certificate',
+    'value' => 'Certificado',
+  ),
+  1475 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Download Certificate',
+    'value' => 'Baixar Certificado',
+  ),
+  1476 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Topup Details',
+    'value' => 'Detalhes da Recarga',
+  ),
+  1477 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Operator Transaction ID',
+    'value' => 'ID de Transação do Operador',
+  ),
+  1478 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Local Currency Amount',
+    'value' => 'Valor em Moeda Local',
+  ),
+  1479 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'SIM Information',
+    'value' => 'Informações SIM',
+  ),
+  1480 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'SIM Number',
+    'value' => 'Número SIM',
+  ),
+  1481 => 
+  array (
+    'locale' => 'pt',
+    'key' => 'Mobile Number',
+    'value' => 'Número Móvel',
+  ),
 );

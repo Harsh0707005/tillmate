@@ -41,10 +41,11 @@ class TranslationsTableSeeder extends Seeder
                 if (!isset($existingMap[$lookupKey])) {
                     $insertData[] = [
                         'locale' => $row['locale'],
+                        'group' => 'db',
                         'key' => $row['key'],
                         'value' => $row['value'],
-                        'created_at' => null,
-                        'updated_at' => null,
+                        'created_at' => now(),
+                        'updated_at' => now(),
                     ];
                 }
             }

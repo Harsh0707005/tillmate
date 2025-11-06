@@ -8515,4 +8515,743 @@ return array (
     'key' => 'Served By',
     'value' => 'Served By',
   ),
+
+  1419 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Top ups & Gift Cards',
+    'value' => 'Top ups & Gift Cards',
+  ),
+  1420 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Back to Products',
+    'value' => 'Back to Products',
+  ),
+  1421 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Gift Cards',
+    'value' => 'Gift Cards',
+  ),
+  1422 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Mobile Topups',
+    'value' => 'Mobile Topups',
+  ),
+  1423 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'SIM',
+    'value' => 'SIM',
+  ),
+  1424 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Loading Gift Cards',
+    'value' => 'Loading Gift Cards',
+  ),
+  1425 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Loading Mobile Topups',
+    'value' => 'Loading Mobile Topups',
+  ),
+  1426 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Loading SIM Services',
+    'value' => 'Loading SIM Services',
+  ),
+  1427 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'PowerTranz Configuration Required',
+    'value' => 'PowerTranz Configuration Required',
+  ),
+  1428 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'QR Payment is not available',
+    'value' => 'QR Payment is not available',
+  ),
+  1429 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'because PowerTranz payment gateway is not configured',
+    'value' => 'because PowerTranz payment gateway is not configured',
+  ),
+  1430 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Please configure the following PowerTranz settings in General Settings',
+    'value' => 'Please configure the following PowerTranz settings in General Settings',
+  ),
+  1431 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'PowerTranz ID',
+    'value' => 'PowerTranz ID',
+  ),
+  1432 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'PowerTranz Password',
+    'value' => 'PowerTranz Password',
+  ),
+  1433 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Hosted Page PageSet',
+    'value' => 'Hosted Page PageSet',
+  ),
+  1434 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Additional Details',
+    'value' => 'Additional Details',
+  ),
+  1435 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Once configured, the QR Payment option will be enabled for processing payments',
+    'value' => 'Once configured, the QR Payment option will be enabled for processing payments',
+  ),
+  1436 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Go to General Settings',
+    'value' => 'Go to General Settings',
+  ),
+  1437 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Choose Payment Method',
+    'value' => 'Choose Payment Method',
+  ),
+  1438 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'QR Payment',
+    'value' => 'QR Payment',
+  ),
+  1439 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Proceed with QR payment for amount',
+    'value' => 'Proceed with QR payment for amount',
+  ),
+  1440 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Scan to Pay with PowerTranz',
+    'value' => 'Scan to Pay with PowerTranz',
+  ),
+  1441 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Retry',
+    'value' => 'Retry',
+  ),
+  1442 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Nothing found to pay',
+    'value' => 'Nothing found to pay',
+  ),
+  1443 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Close',
+    'value' => 'Close',
+  ),
+  1444 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'QR expires in',
+    'value' => 'QR expires in',
+  ),
+  1445 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Expired',
+    'value' => 'Expired',
+  ),
+  1446 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Payment Completed',
+    'value' => 'Payment Completed',
+  ),
+  1447 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Payment Failed',
+    'value' => 'Payment Failed',
+  ),
+  1448 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Awaiting Payment',
+    'value' => 'Awaiting Payment',
+  ),
+  1449 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Unexpected response format',
+    'value' => 'Unexpected response format',
+  ),
+  1450 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Error',
+    'value' => 'Error',
+  ),
+  1451 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'PPN Service',
+    'value' => 'PPN Service',
+  ),
+  1452 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Digital Gift Card',
+    'value' => 'Digital Gift Card',
+  ),
+  1453 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Mobile Topup',
+    'value' => 'Mobile Topup',
+  ),
+  1454 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Mobile Recharge',
+    'value' => 'Mobile Recharge',
+  ),
+  1455 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'SIM Service',
+    'value' => 'SIM Service',
+  ),
+  1456 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'SIM Activation',
+    'value' => 'SIM Activation',
+  ),
+  1457 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Ready',
+    'value' => 'Ready',
+  ),
+  1458 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'added to cart successfully',
+    'value' => 'added to cart successfully',
+  ),
+  1459 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Success',
+    'value' => 'Success',
+  ),
+  1460 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Transaction Details',
+    'value' => 'Transaction Details',
+  ),
+  1461 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Transaction ID',
+    'value' => 'Transaction ID',
+  ),
+  1462 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Transaction Date',
+    'value' => 'Transaction Date',
+  ),
+  1463 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Face Value',
+    'value' => 'Face Value',
+  ),
+  1464 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Product Information',
+    'value' => 'Product Information',
+  ),
+  1465 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'SKU ID',
+    'value' => 'SKU ID',
+  ),
+  1466 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Gift Card Details',
+    'value' => 'Gift Card Details',
+  ),
+  1467 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'PIN',
+    'value' => 'PIN',
+  ),
+  1468 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Expiration Date',
+    'value' => 'Expiration Date',
+  ),
+  1469 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Certificate',
+    'value' => 'Certificate',
+  ),
+  1470 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Download Certificate',
+    'value' => 'Download Certificate',
+  ),
+  1471 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Topup Details',
+    'value' => 'Topup Details',
+  ),
+  1472 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Operator Transaction ID',
+    'value' => 'Operator Transaction ID',
+  ),
+  1473 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Local Currency Amount',
+    'value' => 'Local Currency Amount',
+  ),
+  1474 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'SIM Information',
+    'value' => 'SIM Information',
+  ),
+  1475 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'SIM Number',
+    'value' => 'SIM Number',
+  ),
+  1476 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Mobile Number',
+    'value' => 'Mobile Number',
+  ),
+  1477 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Default Tax',
+    'value' => 'Данък по подразбиране',
+  ),
+  1418 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Top ups & Gift Cards',
+    'value' => 'Попълвания и Ваучери',
+  ),
+  1419 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Back to Products',
+    'value' => 'Обратно към Продукти',
+  ),
+  1420 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Gift Cards',
+    'value' => 'Ваучери',
+  ),
+  1421 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Mobile Topups',
+    'value' => 'Мобилни Попълвания',
+  ),
+  1422 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'SIM',
+    'value' => 'SIM',
+  ),
+  1423 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Loading Gift Cards',
+    'value' => 'Зареждане на Ваучери',
+  ),
+  1424 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Loading Mobile Topups',
+    'value' => 'Зареждане на Мобилни Попълвания',
+  ),
+  1425 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Loading SIM Services',
+    'value' => 'Зареждане на SIM Услуги',
+  ),
+  1426 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'PowerTranz Configuration Required',
+    'value' => 'Изисква се Конфигурация на PowerTranz',
+  ),
+  1427 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'QR Payment is not available',
+    'value' => 'QR Плащане не е налично',
+  ),
+  1428 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'because PowerTranz payment gateway is not configured',
+    'value' => 'защото шлюзът за плащане PowerTranz не е конфигуриран',
+  ),
+  1429 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Please configure the following PowerTranz settings in General Settings',
+    'value' => 'Моля, конфигурирайте следните настройки на PowerTranz в Общи Настройки',
+  ),
+  1430 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'PowerTranz ID',
+    'value' => 'PowerTranz ID',
+  ),
+  1431 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'PowerTranz Password',
+    'value' => 'PowerTranz Парола',
+  ),
+  1432 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Hosted Page PageSet',
+    'value' => 'PageSet на Хостирана Страница',
+  ),
+  1433 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Page Name',
+    'value' => 'Име на Страница',
+  ),
+  1434 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Additional Details',
+    'value' => 'Допълнителни Детайли',
+  ),
+  1435 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Once configured, the QR Payment option will be enabled for processing payments',
+    'value' => 'След конфигуриране, опцията за QR Плащане ще бъде активирана за обработка на плащания',
+  ),
+  1436 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Go to General Settings',
+    'value' => 'Отидете към Общи Настройки',
+  ),
+  1437 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Choose Payment Method',
+    'value' => 'Изберете Метод на Плащане',
+  ),
+  1438 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Credit Card',
+    'value' => 'Кредитна Карта',
+  ),
+  1439 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'QR Payment',
+    'value' => 'QR Плащане',
+  ),
+  1440 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Proceed with QR payment for amount',
+    'value' => 'Продължете с QR плащане за сумата',
+  ),
+  1441 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Scan to Pay with PowerTranz',
+    'value' => 'Сканирайте за Плащане с PowerTranz',
+  ),
+  1442 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Retry',
+    'value' => 'Опитайте Отново',
+  ),
+  1443 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Nothing found to pay',
+    'value' => 'Нищо не е намерено за плащане',
+  ),
+  1444 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Close',
+    'value' => 'Затвори',
+  ),
+  1445 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'QR expires in',
+    'value' => 'QR изтича след',
+  ),
+  1446 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Expired',
+    'value' => 'Изтекла',
+  ),
+  1447 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Payment Completed',
+    'value' => 'Плащането Завършено',
+  ),
+  1448 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Payment Failed',
+    'value' => 'Плащането Неуспешно',
+  ),
+  1449 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Awaiting Payment',
+    'value' => 'Очакване на Плащане',
+  ),
+  1450 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Order',
+    'value' => 'Поръчка',
+  ),
+  1451 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Processing',
+    'value' => 'Обработване',
+  ),
+  1452 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Unexpected response format',
+    'value' => 'Неочакван формат на отговор',
+  ),
+  1453 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Error',
+    'value' => 'Грешка',
+  ),
+  1454 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'PPN Service',
+    'value' => 'PPN Услуга',
+  ),
+  1455 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Digital Gift Card',
+    'value' => 'Цифров Ваучер',
+  ),
+  1456 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Mobile Topup',
+    'value' => 'Мобилно Попълване',
+  ),
+  1457 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Mobile Recharge',
+    'value' => 'Мобилно Попълване',
+  ),
+  1458 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'SIM Service',
+    'value' => 'SIM Услуга',
+  ),
+  1459 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'SIM Activation',
+    'value' => 'SIM Активация',
+  ),
+  1460 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Ready',
+    'value' => 'Готово',
+  ),
+  1461 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'added to cart successfully',
+    'value' => 'успешно добавено в количката',
+  ),
+  1462 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Success',
+    'value' => 'Успех',
+  ),
+  1463 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Transaction Details',
+    'value' => 'Детайли на Транзакцията',
+  ),
+  1464 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Transaction ID',
+    'value' => 'ID на Транзакцията',
+  ),
+  1465 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Transaction Date',
+    'value' => 'Дата на Транзакцията',
+  ),
+  1466 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Face Value',
+    'value' => 'Номинална Стойност',
+  ),
+  1467 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Product Information',
+    'value' => 'Информация за Продукта',
+  ),
+  1468 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'SKU ID',
+    'value' => 'SKU ID',
+  ),
+  1469 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Product Name',
+    'value' => 'Име на Продукта',
+  ),
+  1470 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Gift Card Details',
+    'value' => 'Детайли на Ваучера',
+  ),
+  1471 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Card Number',
+    'value' => 'Номер на Карта',
+  ),
+  1472 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'PIN',
+    'value' => 'PIN',
+  ),
+  1473 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Expiration Date',
+    'value' => 'Дата на Изтичане',
+  ),
+  1474 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Certificate',
+    'value' => 'Сертификат',
+  ),
+  1475 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Download Certificate',
+    'value' => 'Изтегли Сертификат',
+  ),
+  1476 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Topup Details',
+    'value' => 'Детайли на Попълването',
+  ),
+  1477 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Operator Transaction ID',
+    'value' => 'ID на Транзакцията на Оператора',
+  ),
+  1478 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Local Currency Amount',
+    'value' => 'Сума в Локална Валута',
+  ),
+  1479 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'SIM Information',
+    'value' => 'Информация за SIM',
+  ),
+  1480 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'SIM Number',
+    'value' => 'SIM Номер',
+  ),
+  1481 => 
+  array (
+    'locale' => 'bg',
+    'key' => 'Mobile Number',
+    'value' => 'Мобилен Номер',
+  ),
 );

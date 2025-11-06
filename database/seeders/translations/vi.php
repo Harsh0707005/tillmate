@@ -8509,4 +8509,743 @@ return array (
     'key' => 'Served By',
     'value' => 'Served By',
   ),
+
+  1418 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Top ups & Gift Cards',
+    'value' => 'Top ups & Gift Cards',
+  ),
+  1419 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Back to Products',
+    'value' => 'Back to Products',
+  ),
+  1420 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Gift Cards',
+    'value' => 'Gift Cards',
+  ),
+  1421 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Mobile Topups',
+    'value' => 'Mobile Topups',
+  ),
+  1422 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'SIM',
+    'value' => 'SIM',
+  ),
+  1423 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Loading Gift Cards',
+    'value' => 'Loading Gift Cards',
+  ),
+  1424 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Loading Mobile Topups',
+    'value' => 'Loading Mobile Topups',
+  ),
+  1425 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Loading SIM Services',
+    'value' => 'Loading SIM Services',
+  ),
+  1426 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'PowerTranz Configuration Required',
+    'value' => 'PowerTranz Configuration Required',
+  ),
+  1427 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'QR Payment is not available',
+    'value' => 'QR Payment is not available',
+  ),
+  1428 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'because PowerTranz payment gateway is not configured',
+    'value' => 'because PowerTranz payment gateway is not configured',
+  ),
+  1429 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Please configure the following PowerTranz settings in General Settings',
+    'value' => 'Please configure the following PowerTranz settings in General Settings',
+  ),
+  1430 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'PowerTranz ID',
+    'value' => 'PowerTranz ID',
+  ),
+  1431 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'PowerTranz Password',
+    'value' => 'PowerTranz Password',
+  ),
+  1432 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Hosted Page PageSet',
+    'value' => 'Hosted Page PageSet',
+  ),
+  1433 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Additional Details',
+    'value' => 'Additional Details',
+  ),
+  1434 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Once configured, the QR Payment option will be enabled for processing payments',
+    'value' => 'Once configured, the QR Payment option will be enabled for processing payments',
+  ),
+  1435 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Go to General Settings',
+    'value' => 'Go to General Settings',
+  ),
+  1436 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Choose Payment Method',
+    'value' => 'Choose Payment Method',
+  ),
+  1437 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'QR Payment',
+    'value' => 'QR Payment',
+  ),
+  1438 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Proceed with QR payment for amount',
+    'value' => 'Proceed with QR payment for amount',
+  ),
+  1439 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Scan to Pay with PowerTranz',
+    'value' => 'Scan to Pay with PowerTranz',
+  ),
+  1440 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Retry',
+    'value' => 'Retry',
+  ),
+  1441 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Nothing found to pay',
+    'value' => 'Nothing found to pay',
+  ),
+  1442 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Close',
+    'value' => 'Close',
+  ),
+  1443 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'QR expires in',
+    'value' => 'QR expires in',
+  ),
+  1444 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Expired',
+    'value' => 'Expired',
+  ),
+  1445 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Payment Completed',
+    'value' => 'Payment Completed',
+  ),
+  1446 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Payment Failed',
+    'value' => 'Payment Failed',
+  ),
+  1447 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Awaiting Payment',
+    'value' => 'Awaiting Payment',
+  ),
+  1448 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Unexpected response format',
+    'value' => 'Unexpected response format',
+  ),
+  1449 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Error',
+    'value' => 'Error',
+  ),
+  1450 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'PPN Service',
+    'value' => 'PPN Service',
+  ),
+  1451 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Digital Gift Card',
+    'value' => 'Digital Gift Card',
+  ),
+  1452 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Mobile Topup',
+    'value' => 'Mobile Topup',
+  ),
+  1453 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Mobile Recharge',
+    'value' => 'Mobile Recharge',
+  ),
+  1454 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'SIM Service',
+    'value' => 'SIM Service',
+  ),
+  1455 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'SIM Activation',
+    'value' => 'SIM Activation',
+  ),
+  1456 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Ready',
+    'value' => 'Ready',
+  ),
+  1457 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'added to cart successfully',
+    'value' => 'added to cart successfully',
+  ),
+  1458 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Success',
+    'value' => 'Success',
+  ),
+  1459 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Transaction Details',
+    'value' => 'Transaction Details',
+  ),
+  1460 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Transaction ID',
+    'value' => 'Transaction ID',
+  ),
+  1461 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Transaction Date',
+    'value' => 'Transaction Date',
+  ),
+  1462 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Face Value',
+    'value' => 'Face Value',
+  ),
+  1463 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Product Information',
+    'value' => 'Product Information',
+  ),
+  1464 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'SKU ID',
+    'value' => 'SKU ID',
+  ),
+  1465 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Gift Card Details',
+    'value' => 'Gift Card Details',
+  ),
+  1466 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'PIN',
+    'value' => 'PIN',
+  ),
+  1467 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Expiration Date',
+    'value' => 'Expiration Date',
+  ),
+  1468 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Certificate',
+    'value' => 'Certificate',
+  ),
+  1469 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Download Certificate',
+    'value' => 'Download Certificate',
+  ),
+  1470 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Topup Details',
+    'value' => 'Topup Details',
+  ),
+  1471 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Operator Transaction ID',
+    'value' => 'Operator Transaction ID',
+  ),
+  1472 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Local Currency Amount',
+    'value' => 'Local Currency Amount',
+  ),
+  1473 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'SIM Information',
+    'value' => 'SIM Information',
+  ),
+  1474 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'SIM Number',
+    'value' => 'SIM Number',
+  ),
+  1475 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Mobile Number',
+    'value' => 'Mobile Number',
+  ),
+  1476 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Default Tax',
+    'value' => 'Thuế Mặc định',
+  ),
+  1418 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Top ups & Gift Cards',
+    'value' => 'Nạp tiền & Thẻ Quà tặng',
+  ),
+  1419 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Back to Products',
+    'value' => 'Quay lại Sản phẩm',
+  ),
+  1420 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Gift Cards',
+    'value' => 'Thẻ Quà tặng',
+  ),
+  1421 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Mobile Topups',
+    'value' => 'Nạp tiền Điện thoại',
+  ),
+  1422 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'SIM',
+    'value' => 'SIM',
+  ),
+  1423 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Loading Gift Cards',
+    'value' => 'Đang tải Thẻ Quà tặng',
+  ),
+  1424 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Loading Mobile Topups',
+    'value' => 'Đang tải Nạp tiền Điện thoại',
+  ),
+  1425 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Loading SIM Services',
+    'value' => 'Đang tải Dịch vụ SIM',
+  ),
+  1426 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'PowerTranz Configuration Required',
+    'value' => 'Yêu cầu Cấu hình PowerTranz',
+  ),
+  1427 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'QR Payment is not available',
+    'value' => 'Thanh toán QR không khả dụng',
+  ),
+  1428 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'because PowerTranz payment gateway is not configured',
+    'value' => 'vì cổng thanh toán PowerTranz chưa được cấu hình',
+  ),
+  1429 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Please configure the following PowerTranz settings in General Settings',
+    'value' => 'Vui lòng cấu hình các cài đặt PowerTranz sau trong Cài đặt Chung',
+  ),
+  1430 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'PowerTranz ID',
+    'value' => 'ID PowerTranz',
+  ),
+  1431 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'PowerTranz Password',
+    'value' => 'Mật khẩu PowerTranz',
+  ),
+  1432 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Hosted Page PageSet',
+    'value' => 'PageSet Trang được Lưu trữ',
+  ),
+  1433 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Page Name',
+    'value' => 'Tên Trang',
+  ),
+  1434 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Additional Details',
+    'value' => 'Chi tiết Bổ sung',
+  ),
+  1435 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Once configured, the QR Payment option will be enabled for processing payments',
+    'value' => 'Sau khi cấu hình, tùy chọn Thanh toán QR sẽ được bật để xử lý thanh toán',
+  ),
+  1436 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Go to General Settings',
+    'value' => 'Đi đến Cài đặt Chung',
+  ),
+  1437 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Choose Payment Method',
+    'value' => 'Chọn Phương thức Thanh toán',
+  ),
+  1438 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Credit Card',
+    'value' => 'Thẻ Tín dụng',
+  ),
+  1439 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'QR Payment',
+    'value' => 'Thanh toán QR',
+  ),
+  1440 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Proceed with QR payment for amount',
+    'value' => 'Tiếp tục với thanh toán QR cho số tiền',
+  ),
+  1441 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Scan to Pay with PowerTranz',
+    'value' => 'Quét để Thanh toán bằng PowerTranz',
+  ),
+  1442 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Retry',
+    'value' => 'Thử lại',
+  ),
+  1443 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Nothing found to pay',
+    'value' => 'Không tìm thấy gì để thanh toán',
+  ),
+  1444 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Close',
+    'value' => 'Đóng',
+  ),
+  1445 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'QR expires in',
+    'value' => 'QR hết hạn trong',
+  ),
+  1446 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Expired',
+    'value' => 'Hết hạn',
+  ),
+  1447 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Payment Completed',
+    'value' => 'Thanh toán Hoàn tất',
+  ),
+  1448 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Payment Failed',
+    'value' => 'Thanh toán Thất bại',
+  ),
+  1449 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Awaiting Payment',
+    'value' => 'Đang chờ Thanh toán',
+  ),
+  1450 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Order',
+    'value' => 'Đơn hàng',
+  ),
+  1451 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Processing',
+    'value' => 'Đang xử lý',
+  ),
+  1452 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Unexpected response format',
+    'value' => 'Định dạng phản hồi không mong đợi',
+  ),
+  1453 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Error',
+    'value' => 'Lỗi',
+  ),
+  1454 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'PPN Service',
+    'value' => 'Dịch vụ PPN',
+  ),
+  1455 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Digital Gift Card',
+    'value' => 'Thẻ Quà tặng Kỹ thuật số',
+  ),
+  1456 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Mobile Topup',
+    'value' => 'Nạp tiền Điện thoại',
+  ),
+  1457 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Mobile Recharge',
+    'value' => 'Nạp tiền Điện thoại',
+  ),
+  1458 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'SIM Service',
+    'value' => 'Dịch vụ SIM',
+  ),
+  1459 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'SIM Activation',
+    'value' => 'Kích hoạt SIM',
+  ),
+  1460 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Ready',
+    'value' => 'Sẵn sàng',
+  ),
+  1461 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'added to cart successfully',
+    'value' => 'đã thêm vào giỏ hàng thành công',
+  ),
+  1462 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Success',
+    'value' => 'Thành công',
+  ),
+  1463 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Transaction Details',
+    'value' => 'Chi tiết Giao dịch',
+  ),
+  1464 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Transaction ID',
+    'value' => 'ID Giao dịch',
+  ),
+  1465 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Transaction Date',
+    'value' => 'Ngày Giao dịch',
+  ),
+  1466 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Face Value',
+    'value' => 'Mệnh giá',
+  ),
+  1467 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Product Information',
+    'value' => 'Thông tin Sản phẩm',
+  ),
+  1468 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'SKU ID',
+    'value' => 'ID SKU',
+  ),
+  1469 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Product Name',
+    'value' => 'Tên Sản phẩm',
+  ),
+  1470 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Gift Card Details',
+    'value' => 'Chi tiết Thẻ Quà tặng',
+  ),
+  1471 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Card Number',
+    'value' => 'Số Thẻ',
+  ),
+  1472 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'PIN',
+    'value' => 'PIN',
+  ),
+  1473 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Expiration Date',
+    'value' => 'Ngày Hết hạn',
+  ),
+  1474 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Certificate',
+    'value' => 'Chứng chỉ',
+  ),
+  1475 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Download Certificate',
+    'value' => 'Tải xuống Chứng chỉ',
+  ),
+  1476 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Topup Details',
+    'value' => 'Chi tiết Nạp tiền',
+  ),
+  1477 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Operator Transaction ID',
+    'value' => 'ID Giao dịch Nhà mạng',
+  ),
+  1478 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Local Currency Amount',
+    'value' => 'Số tiền Đồng tiền Địa phương',
+  ),
+  1479 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'SIM Information',
+    'value' => 'Thông tin SIM',
+  ),
+  1480 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'SIM Number',
+    'value' => 'Số SIM',
+  ),
+  1481 => 
+  array (
+    'locale' => 'vi',
+    'key' => 'Mobile Number',
+    'value' => 'Số Điện thoại',
+  ),
 );

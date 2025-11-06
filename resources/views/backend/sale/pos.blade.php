@@ -418,7 +418,7 @@
                         <button class="btn btn-block btn-info mt-0 ml-1 mr-1" id="brand-filter">{{__('db.Brand')}}</button> -->
 
                         <button class="btn btn-block btn-danger mt-0 ml-1 mr-1" id="featured-filter">{{__('db.Featured')}}</button>
-                        <button class="btn btn-block btn-warning mt-0 ml-1 mr-1" id="ppn-filter">Top ups & Gift Cards</button>
+                        <button class="btn btn-block btn-warning mt-0 ml-1 mr-1" id="ppn-filter">{{__('db.Top ups & Gift Cards')}}</button>
                     </div>
                 </div>
                 <div class="row">
@@ -435,21 +435,21 @@
                         <div class="card shadow-sm">
                             <div class="card-header bg-light">
                                 <div class="d-flex justify-content-between align-items-center">
-                                    <h5 class="mb-0 text-primary">Top ups & Gift Cards</h5>
-                                    <button class="btn btn-sm btn-outline-secondary" id="ppn-back-btn">← Back to Products</button>
+                                    <h5 class="mb-0 text-primary">{{__('db.Top ups & Gift Cards')}}</h5>
+                                    <button class="btn btn-sm btn-outline-secondary" id="ppn-back-btn">← {{__('db.Back to Products')}}</button>
                                 </div>
                             </div>
                             <div class="card-body p-3">
                                 <!-- PPN Tabs -->
                                 <ul class="nav nav-tabs mb-3" id="ppnTabs" role="tablist">
                                     <li class="nav-item">
-                                        <a class="nav-link active" id="giftcards-tab" data-toggle="tab" href="#giftcards" role="tab">Gift Cards</a>
+                                        <a class="nav-link active" id="giftcards-tab" data-toggle="tab" href="#giftcards" role="tab">{{__('db.Gift Cards')}}</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" id="topups-tab" data-toggle="tab" href="#topups" role="tab">Mobile Topups</a>
+                                        <a class="nav-link" id="topups-tab" data-toggle="tab" href="#topups" role="tab">{{__('db.Mobile Topups')}}</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" id="sims-tab" data-toggle="tab" href="#sims" role="tab">SIM</a>
+                                        <a class="nav-link" id="sims-tab" data-toggle="tab" href="#sims" role="tab">{{__('db.SIM')}}</a>
                                     </li>
                                 </ul>
                                 <div class="tab-content" id="ppnTabContent" style="max-height: 60vh; overflow-y: auto;">
@@ -458,7 +458,7 @@
                                             <div class="spinner-border text-primary" role="status">
                                                 <span class="sr-only">Loading...</span>
                                             </div>
-                                            <p class="mt-2">Loading Gift Cards...</p>
+                                            <p class="mt-2">{{__('db.Loading Gift Cards')}}...</p>
                                         </div>
                                         <div class="ppn-giftcards-content d-none">
                                             <!-- Gift Cards will be loaded here -->
@@ -469,7 +469,7 @@
                                             <div class="spinner-border text-primary" role="status">
                                                 <span class="sr-only">Loading...</span>
                                             </div>
-                                            <p class="mt-2">Loading Mobile Topups...</p>
+                                            <p class="mt-2">{{__('db.Loading Mobile Topups')}}...</p>
                                         </div>
                                         <div class="ppn-topups-content d-none">
                                             <!-- Mobile Topups will be loaded here -->
@@ -480,7 +480,7 @@
                                             <div class="spinner-border text-primary" role="status">
                                                 <span class="sr-only">Loading...</span>
                                             </div>
-                                            <p class="mt-2">Loading SIM Services...</p>
+                                            <p class="mt-2">{{__('db.Loading SIM Services')}}...</p>
                                         </div>
                                         <div class="ppn-sims-content d-none">
                                             <!-- SIM Services will be loaded here -->
@@ -997,7 +997,7 @@
                         <div class="modal-content">
                             <div class="modal-header">
                                 <h5 class="modal-title" id="powertranzConfigModalLabel">
-                                    <i class="fa fa-cog"></i> PowerTranz Configuration Required
+                                    <i class="fa fa-cog"></i> {{__('db.PowerTranz Configuration Required')}}
                                 </h5>
                                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                     <span aria-hidden="true">&times;</span>
@@ -1006,24 +1006,24 @@
                             <div class="modal-body">
                                 <div class="alert alert-info">
                                     <i class="fa fa-info-circle"></i> 
-                                    <strong>QR Payment is not available</strong> because PowerTranz payment gateway is not configured.
+                                    <strong>{{__('db.QR Payment is not available')}}</strong> {{__('db.because PowerTranz payment gateway is not configured')}}.
                                 </div>
-                                <p><strong>Please configure the following PowerTranz settings in General Settings:</strong></p>
+                                <p><strong>{{__('db.Please configure the following PowerTranz settings in General Settings')}}:</strong></p>
                                 <ul class="list-unstyled">
-                                    <li><i class="fa fa-check-circle text-muted"></i> PowerTranz ID</li>
-                                    <li><i class="fa fa-check-circle text-muted"></i> PowerTranz Password</li>
-                                    <li><i class="fa fa-check-circle text-muted"></i> Hosted Page PageSet</li>
-                                    <li><i class="fa fa-check-circle text-muted"></i> Page Name</li>
-                                    <li><i class="fa fa-check-circle text-muted"></i> Additional Details</li>
+                                    <li><i class="fa fa-check-circle text-muted"></i> {{__('db.PowerTranz ID')}}</li>
+                                    <li><i class="fa fa-check-circle text-muted"></i> {{__('db.PowerTranz Password')}}</li>
+                                    <li><i class="fa fa-check-circle text-muted"></i> {{__('db.Hosted Page PageSet')}}</li>
+                                    <li><i class="fa fa-check-circle text-muted"></i> {{__('db.Page Name')}}</li>
+                                    <li><i class="fa fa-check-circle text-muted"></i> {{__('db.Additional Details')}}</li>
                                 </ul>
-                                <p class="text-muted">Once configured, the QR Payment option will be enabled for processing payments.</p>
+                                <p class="text-muted">{{__('db.Once configured, the QR Payment option will be enabled for processing payments')}}.</p>
                             </div>
                             <div class="modal-footer">
                                 <button type="button" class="btn btn-secondary" data-dismiss="modal">
-                                    <i class="fa fa-times"></i> Cancel
+                                    <i class="fa fa-times"></i> {{__('db.Cancel')}}
                                 </button>
                                 <a href="{{ route('setting.general') }}" target="_blank" class="btn btn-primary">
-                                    <i class="fa fa-cog"></i> Go to General Settings
+                                    <i class="fa fa-cog"></i> {{__('db.Go to General Settings')}}
                                 </a>
                             </div>
                         </div>
@@ -1121,7 +1121,7 @@
                     <div role="document" class="modal-dialog">
                         <div class="modal-content">
                             <div class="modal-header align-items-center">
-                                <h5 id="cardQrLabel" class="modal-title"><i class="fa fa-credit-card mr-2"></i> Choose Payment Method</h5>
+                                <h5 id="cardQrLabel" class="modal-title"><i class="fa fa-credit-card mr-2"></i> {{__('db.Choose Payment Method')}}</h5>
                                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
                             </div>
                             <div class="modal-body text-center py-5">
@@ -1139,7 +1139,7 @@
                                         transition: all 0.3s ease;
                                     ">
                                         <i class="fa fa-credit-card fa-3x mb-3" style="display: block;"></i>
-                                        Credit Card
+                                        {{__('db.Credit Card')}}
                                     </button>
                                     <button type="button" class="btn ml-4" id="choose-qr" style="
                                         background: linear-gradient(135deg, #BA68C8 0%, #9C27B0 100%);
@@ -1154,7 +1154,7 @@
                                         transition: all 0.3s ease;
                                     ">
                                         <i class="fa fa-qrcode fa-3x mb-3" style="display: block;"></i>
-                                        QR Payment
+                                        {{__('db.QR Payment')}}
                                     </button>
                                 </div>
                             </div>
@@ -1176,32 +1176,32 @@
                     <div role="document" class="modal-dialog">
                         <div class="modal-content">
                             <div class="modal-header align-items-center">
-                                <h5 id="qrPaymentLabel" class="modal-title"><i class="fa fa-qrcode mr-2"></i> QR Payment</h5>
+                                <h5 id="qrPaymentLabel" class="modal-title"><i class="fa fa-qrcode mr-2"></i> {{__('db.QR Payment')}}</h5>
                                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
                             </div>
                             <div class="modal-body">
                                 <!-- Confirm section -->
                                 <div id="qr-confirm-section" class="text-center">
-                                    <p class="mb-3">Proceed with QR payment for amount</p>
+                                    <p class="mb-3">{{__('db.Proceed with QR payment for amount')}}</p>
                                     <h3 class="mb-4"><span id="qr-confirm-amount">$0.00</span></h3>
                                     <div>
-                                        <button type="button" class="btn btn-success" id="qr-confirm-yes"><i class="fa fa-check mr-1"></i> Yes</button>
-                                        <button type="button" class="btn btn-secondary ml-2" id="qr-confirm-no"><i class="fa fa-times mr-1"></i> No</button>
+                                        <button type="button" class="btn btn-success" id="qr-confirm-yes"><i class="fa fa-check mr-1"></i> {{__('db.Yes')}}</button>
+                                        <button type="button" class="btn btn-secondary ml-2" id="qr-confirm-no"><i class="fa fa-times mr-1"></i> {{__('db.No')}}</button>
                                     </div>
                                 </div>
                                 <!-- QR display section -->
                                 <div id="qr-display-section" class="text-center" style="display:none;">
-                                    <label class="mb-2"><i class="fa fa-qrcode mr-1"></i> Scan to Pay with PowerTranz</label>
+                                    <label class="mb-2"><i class="fa fa-qrcode mr-1"></i> {{__('db.Scan to Pay with PowerTranz')}}</label>
                                     <img id="qr-payment-img" src="" alt="QR Payment" style="max-width:220px; margin: 0 auto; display:block;"/>
                                     <p class="mt-3 text-muted" id="qr-order-id" style="font-size: 12px;"></p>
                                     <div id="qr-status" class="mt-2"></div>
                                     <div id="qr-timer" class="mt-2 text-muted" style="font-size: 12px;"></div>
-                                    <button type="button" id="qr-retry-btn" class="btn btn-warning mt-2" style="display:none;"><i class="fa fa-refresh mr-1"></i> Retry</button>
+                                    <button type="button" id="qr-retry-btn" class="btn btn-warning mt-2" style="display:none;"><i class="fa fa-refresh mr-1"></i> {{__('db.Retry')}}</button>
                                 </div>
                                 <!-- Empty amount section -->
                                 <div id="qr-empty-section" class="text-center" style="display:none;">
-                                    <p class="mb-3">Nothing found to pay.</p>
-                                    <button type="button" class="btn btn-secondary" id="qr-empty-close-btn">Close</button>
+                                    <p class="mb-3">{{__('db.Nothing found to pay')}}.</p>
+                                    <button type="button" class="btn btn-secondary" id="qr-empty-close-btn">{{__('db.Close')}}</button>
                                 </div>
                             </div>
                         </div>
@@ -1789,6 +1789,50 @@
 
 @push('scripts')
 <script>
+// Translation variables for JavaScript
+var translations = {
+    'QR expires in': '{{__('db.QR expires in')}}',
+    'Expired': '{{__('db.Expired')}}',
+    'Payment Completed': '{{__('db.Payment Completed')}}',
+    'Payment Failed': '{{__('db.Payment Failed')}}',
+    'Awaiting Payment': '{{__('db.Awaiting Payment')}}',
+    'Order': '{{__('db.Order')}}',
+    'Processing': '{{__('db.Processing')}}',
+    'Unexpected response format': '{{__('db.Unexpected response format')}}',
+    'Error': '{{__('db.Error')}}',
+    'PPN Service': '{{__('db.PPN Service')}}',
+    'Gift Card': '{{__('db.Gift Card')}}',
+    'Digital Gift Card': '{{__('db.Digital Gift Card')}}',
+    'Mobile Topup': '{{__('db.Mobile Topup')}}',
+    'Mobile Recharge': '{{__('db.Mobile Recharge')}}',
+    'SIM Service': '{{__('db.SIM Service')}}',
+    'SIM Activation': '{{__('db.SIM Activation')}}',
+    'Ready': '{{__('db.Ready')}}',
+    'added to cart successfully': '{{__('db.added to cart successfully')}}',
+    'Success': '{{__('db.Success')}}',
+    'Close': '{{__('db.Close')}}',
+    'Transaction Details': '{{__('db.Transaction Details')}}',
+    'Transaction ID': '{{__('db.Transaction ID')}}',
+    'Transaction Date': '{{__('db.Transaction Date')}}',
+    'Face Value': '{{__('db.Face Value')}}',
+    'Product Information': '{{__('db.Product Information')}}',
+    'SKU ID': '{{__('db.SKU ID')}}',
+    'Product Name': '{{__('db.Product Name')}}',
+    'Gift Card Details': '{{__('db.Gift Card Details')}}',
+    'Card Number': '{{__('db.Card Number')}}',
+    'PIN': '{{__('db.PIN')}}',
+    'Expiration Date': '{{__('db.Expiration Date')}}',
+    'Certificate': '{{__('db.Certificate')}}',
+    'Download Certificate': '{{__('db.Download Certificate')}}',
+    'Topup Details': '{{__('db.Topup Details')}}',
+    'Operator Transaction ID': '{{__('db.Operator Transaction ID')}}',
+    'Local Currency Amount': '{{__('db.Local Currency Amount')}}',
+    'SIM Information': '{{__('db.SIM Information')}}',
+    'SIM Number': '{{__('db.SIM Number')}}',
+    'Mobile Number': '{{__('db.Mobile Number')}}',
+    'Default Tax': '{{__('db.Default Tax')}}'
+};
+
 $(document).ready(function(){
     // Log tenant name and database to console
     console.log('Tenant: {{ $subdomain }}.tillmatepos.com');
@@ -1846,17 +1890,17 @@ $(document).ready(function(){
             return (m < 10 ? '0' + m : '' + m) + ':' + (s < 10 ? '0' + s : '' + s);
         }
 
-        $('#qr-timer').text('QR expires in ' + formatTime(qrTimeLeft));
+        $('#qr-timer').text(translations['QR expires in'] + ' ' + formatTime(qrTimeLeft));
         qrCountdownTimer = setInterval(function() {
             qrTimeLeft -= 1;
             if (qrTimeLeft <= 0) {
                 clearInterval(qrCountdownTimer);
                 qrCountdownTimer = null;
-                $('#qr-timer').text('Expired');
+                $('#qr-timer').text(translations['Expired']);
                 if (typeof onExpire === 'function') onExpire();
                 return;
             }
-            $('#qr-timer').text('QR expires in ' + formatTime(qrTimeLeft));
+            $('#qr-timer').text(translations['QR expires in'] + ' ' + formatTime(qrTimeLeft));
         }, 1000);
     }
 
@@ -1882,7 +1926,7 @@ $(document).ready(function(){
                             var $retry = $('#qr-retry-btn');
                             if (statusResponse.transaction.status === 'completed') {
                                 // Success tick and continue sale
-                                $status.html('<span class="text-success"><i class="fa fa-check-circle mr-1"></i> Payment Completed</span>');
+                                $status.html('<span class="text-success"><i class="fa fa-check-circle mr-1"></i> ' + translations['Payment Completed'] + '</span>');
                                 $retry.hide();
                                 // Stop polling and finalize sale
                                 if (qrPollInterval) {
@@ -1900,11 +1944,11 @@ $(document).ready(function(){
                                     $('.payment-form').submit();
                                 }, 1200);
                             } else if (statusResponse.transaction.status === 'failed' || statusResponse.transaction.status === 'declined' || statusResponse.transaction.status === 'error') {
-                                $status.html('<span class="text-danger"><i class="fa fa-times-circle mr-1"></i> Payment Failed</span>');
+                                $status.html('<span class="text-danger"><i class="fa fa-times-circle mr-1"></i> ' + translations['Payment Failed'] + '</span>');
                                 $retry.show();
                             } else {
                                 // pending/in-progress
-                                $status.html('<span class="text-info"><i class="fa fa-spinner fa-spin mr-1"></i> Awaiting Payment...</span>');
+                                $status.html('<span class="text-info"><i class="fa fa-spinner fa-spin mr-1"></i> ' + translations['Awaiting Payment'] + '...</span>');
                                 $retry.hide();
                             }
                         }
@@ -1973,8 +2017,8 @@ $(document).ready(function(){
             $('#qr-display-section').show();
             $('#qr-confirm-section').hide();
             $('#qr-payment-img').attr('src', ''); // clear existing QR first
-            $('#qr-order-id').text('Order: ' + orderId);
-            $('#qr-status').html('<span class="text-info"><i class="fa fa-spinner fa-spin mr-1"></i> Awaiting Payment...</span>');
+            $('#qr-order-id').text(translations['Order'] + ': ' + orderId);
+            $('#qr-status').html('<span class="text-info"><i class="fa fa-spinner fa-spin mr-1"></i> ' + translations['Awaiting Payment'] + '...</span>');
             $('#qr-retry-btn').hide();
             $('#qr-timer').text('');
 
@@ -2022,8 +2066,8 @@ $(document).ready(function(){
             // Clear any current polling & QR
             clearQrTimers();
             $('#qr-payment-img').attr('src', '');
-            $('#qr-order-id').text('Order: ' + orderId);
-            $('#qr-status').html('<span class="text-info"><i class="fa fa-spinner fa-spin mr-1"></i> Awaiting Payment...</span>');
+            $('#qr-order-id').text(translations['Order'] + ': ' + orderId);
+            $('#qr-status').html('<span class="text-info"><i class="fa fa-spinner fa-spin mr-1"></i> ' + translations['Awaiting Payment'] + '...</span>');
             $('#qr-retry-btn').hide();
             $('#qr-timer').text('');
             $.ajax({
@@ -2241,7 +2285,7 @@ $(document).ready(function(){
         var $taxSelect = $('#order-tax-rate-select');
         if ($taxSelect.length) {
             if ($taxSelect.find('option[value="' + defaultTaxRate + '"]').length === 0) {
-                $taxSelect.append('<option value="' + defaultTaxRate + '">Default Tax (' + defaultTaxRate + '%)</option>');
+                $taxSelect.append('<option value="' + defaultTaxRate + '">' + translations['Default Tax'] + ' (' + defaultTaxRate + '%)</option>');
             }
             $taxSelect.val(defaultTaxRate);
         }
@@ -2394,7 +2438,7 @@ $(document).ready(function(){
         var $btn = $form.find('button[type="submit"]');
         var originalText = $btn.text();
 
-        $btn.prop('disabled', true).text('Processing...');
+        $btn.prop('disabled', true).text(translations['Processing'] + '...');
 
         $.ajax({
             url: $form.attr('action'),
@@ -2408,7 +2452,7 @@ $(document).ready(function(){
                     addPpnItemToCart(response.ppn_resp, $form);
                     
                     // Show success popup with PPN response details
-                    showPpnResultModal('Success', response.message, response.ppn_resp);
+                    showPpnResultModal(translations['Success'], response.message, response.ppn_resp);
                     
                     // Reload PPN content to show updated data
                     loadPpnContent();
@@ -2416,7 +2460,7 @@ $(document).ready(function(){
                     $form[0].reset();
                 } else {
                     // Handle unexpected response format
-                    alert('Unexpected response format');
+                    alert(translations['Unexpected response format']);
                 }
                 
                 $btn.prop('disabled', false).text(originalText);
@@ -2442,7 +2486,7 @@ $(document).ready(function(){
                     }
                 }
                 
-                alert('Error: ' + errorMessage);
+                alert(translations['Error'] + ': ' + errorMessage);
                 $btn.prop('disabled', false).text(originalText);
             }
         });
@@ -2469,7 +2513,7 @@ $(document).ready(function(){
                             ${ppnResponse ? formatPpnResponse(ppnResponse) : ''}
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-success" data-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-success" data-dismiss="modal">${translations['Close']}</button>
                         </div>
                     </div>
                 </div>
@@ -2510,20 +2554,20 @@ $(document).ready(function(){
     // Function to create PPN cart item structure
     function createPpnCartItem(payload, formData) {
         var itemType = 'PPN';
-        var productName = 'PPN Service';
+        var productName = translations['PPN Service'];
         var productCode = 'PPN-' + (payload.transactionId || Date.now());
         var amount = parseFloat(payload.faceValue || payload.invoiceAmount || 0);
         
         // Determine specific type and details
         if (payload.giftCardDetail) {
-            itemType = 'Gift Card';
-            productName = 'Gift Card - ' + (payload.product?.productName || 'Digital Gift Card');
+            itemType = translations['Gift Card'];
+            productName = translations['Gift Card'] + ' - ' + (payload.product?.productName || translations['Digital Gift Card']);
         } else if (payload.topupDetail) {
-            itemType = 'Mobile Topup';
-            productName = 'Mobile Topup - ' + (payload.product?.productName || 'Mobile Recharge');
+            itemType = translations['Mobile Topup'];
+            productName = translations['Mobile Topup'] + ' - ' + (payload.product?.productName || translations['Mobile Recharge']);
         } else if (payload.simInfo) {
-            itemType = 'SIM Service';
-            productName = 'SIM Service - ' + (payload.product?.productName || 'SIM Activation');
+            itemType = translations['SIM Service'];
+            productName = translations['SIM Service'] + ' - ' + (payload.product?.productName || translations['SIM Activation']);
         }
         
         return {
@@ -2550,7 +2594,7 @@ $(document).ready(function(){
         cols += '<td class="col-sm-5 col-6 product-title">';
         cols += '<strong style="color: #007bff;">' + ppnItem.name + '</strong><br>';
         cols += '<span style="font-size: 12px; color: #6c757d;">' + ppnItem.code + '</span><br>';
-        cols += '<small style="color: #28a745;">✓ ' + ppnItem.type + ' Ready</small>';
+        cols += '<small style="color: #28a745;">✓ ' + ppnItem.type + ' ' + translations['Ready'] + '</small>';
         cols += '</td>';
         
         // Price column
@@ -2612,7 +2656,7 @@ $(document).ready(function(){
         calculateTotal();
         
         // Show success message
-        showCartNotification(ppnItem.type + ' added to cart successfully!');
+        showCartNotification(ppnItem.type + ' ' + translations['added to cart successfully'] + '!');
     }
 
     // Function to show cart notification
@@ -2637,66 +2681,66 @@ $(document).ready(function(){
         if (!response || !response.payLoad) return '';
         
         var payload = response.payLoad;
-        var html = '<div class="card mt-3"><div class="card-header"><h6>Transaction Details</h6></div><div class="card-body">';
+        var html = '<div class="card mt-3"><div class="card-header"><h6>' + translations['Transaction Details'] + '</h6></div><div class="card-body">';
         
         // Basic transaction info
         if (payload.transactionId) {
-            html += '<p><strong>Transaction ID:</strong> ' + payload.transactionId + '</p>';
+            html += '<p><strong>' + translations['Transaction ID'] + ':</strong> ' + payload.transactionId + '</p>';
         }
         if (payload.transactionDate) {
-            html += '<p><strong>Transaction Date:</strong> ' + payload.transactionDate + '</p>';
+            html += '<p><strong>' + translations['Transaction Date'] + ':</strong> ' + payload.transactionDate + '</p>';
         }
         if (payload.faceValue) {
-            html += '<p><strong>Face Value:</strong> $' + parseFloat(payload.faceValue).toFixed(2) + '</p>';
+            html += '<p><strong>' + translations['Face Value'] + ':</strong> $' + parseFloat(payload.faceValue).toFixed(2) + '</p>';
         }
         
         // Product info
         if (payload.product) {
-            html += '<hr><h6>Product Information</h6>';
+            html += '<hr><h6>' + translations['Product Information'] + '</h6>';
             if (payload.product.skuId) {
-                html += '<p><strong>SKU ID:</strong> ' + payload.product.skuId + '</p>';
+                html += '<p><strong>' + translations['SKU ID'] + ':</strong> ' + payload.product.skuId + '</p>';
             }
             if (payload.product.productName) {
-                html += '<p><strong>Product Name:</strong> ' + payload.product.productName + '</p>';
+                html += '<p><strong>' + translations['Product Name'] + ':</strong> ' + payload.product.productName + '</p>';
             }
         }
         
         // Gift card details
         if (payload.giftCardDetail) {
-            html += '<hr><h6>Gift Card Details</h6>';
+            html += '<hr><h6>' + translations['Gift Card Details'] + '</h6>';
             if (payload.giftCardDetail.cardNumber) {
-                html += '<p><strong>Card Number:</strong> ' + payload.giftCardDetail.cardNumber + '</p>';
+                html += '<p><strong>' + translations['Card Number'] + ':</strong> ' + payload.giftCardDetail.cardNumber + '</p>';
             }
             if (payload.giftCardDetail.pin) {
-                html += '<p><strong>PIN:</strong> ' + payload.giftCardDetail.pin + '</p>';
+                html += '<p><strong>' + translations['PIN'] + ':</strong> ' + payload.giftCardDetail.pin + '</p>';
             }
             if (payload.giftCardDetail.expirationDate) {
-                html += '<p><strong>Expiration Date:</strong> ' + payload.giftCardDetail.expirationDate + '</p>';
+                html += '<p><strong>' + translations['Expiration Date'] + ':</strong> ' + payload.giftCardDetail.expirationDate + '</p>';
             }
             if (payload.giftCardDetail.certificateLink) {
-                html += '<p><strong>Certificate:</strong> <a href="' + payload.giftCardDetail.certificateLink + '" target="_blank">Download Certificate</a></p>';
+                html += '<p><strong>' + translations['Certificate'] + ':</strong> <a href="' + payload.giftCardDetail.certificateLink + '" target="_blank">' + translations['Download Certificate'] + '</a></p>';
             }
         }
         
         // Topup details
         if (payload.topupDetail) {
-            html += '<hr><h6>Topup Details</h6>';
+            html += '<hr><h6>' + translations['Topup Details'] + '</h6>';
             if (payload.topupDetail.operatorTransactionId) {
-                html += '<p><strong>Operator Transaction ID:</strong> ' + payload.topupDetail.operatorTransactionId + '</p>';
+                html += '<p><strong>' + translations['Operator Transaction ID'] + ':</strong> ' + payload.topupDetail.operatorTransactionId + '</p>';
             }
             if (payload.topupDetail.localCurrencyAmount) {
-                html += '<p><strong>Local Currency Amount:</strong> ' + payload.topupDetail.localCurrencyAmount + '</p>';
+                html += '<p><strong>' + translations['Local Currency Amount'] + ':</strong> ' + payload.topupDetail.localCurrencyAmount + '</p>';
             }
         }
         
         // SIM details
         if (payload.simInfo) {
-            html += '<hr><h6>SIM Information</h6>';
+            html += '<hr><h6>' + translations['SIM Information'] + '</h6>';
             if (payload.simInfo.simNumber) {
-                html += '<p><strong>SIM Number:</strong> ' + payload.simInfo.simNumber + '</p>';
+                html += '<p><strong>' + translations['SIM Number'] + ':</strong> ' + payload.simInfo.simNumber + '</p>';
             }
             if (payload.simInfo.mobileNumber) {
-                html += '<p><strong>Mobile Number:</strong> ' + payload.simInfo.mobileNumber + '</p>';
+                html += '<p><strong>' + translations['Mobile Number'] + ':</strong> ' + payload.simInfo.mobileNumber + '</p>';
             }
         }
         

@@ -8509,4 +8509,388 @@ return array (
     'key' => 'Served By',
     'value' => 'Served By',
   ),
+  1418 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Top ups & Gift Cards',
+    'value' => 'Aufladungen & Geschenkkarten',
+  ),
+  1419 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Back to Products',
+    'value' => 'Zurück zu Produkten',
+  ),
+  1420 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Gift Cards',
+    'value' => 'Geschenkkarten',
+  ),
+  1421 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Mobile Topups',
+    'value' => 'Handy-Aufladungen',
+  ),
+  1422 => 
+  array (
+    'locale' => 'de',
+    'key' => 'SIM',
+    'value' => 'SIM',
+  ),
+  1423 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Loading Gift Cards',
+    'value' => 'Geschenkkarten werden geladen',
+  ),
+  1424 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Loading Mobile Topups',
+    'value' => 'Handy-Aufladungen werden geladen',
+  ),
+  1425 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Loading SIM Services',
+    'value' => 'SIM-Dienste werden geladen',
+  ),
+  1426 => 
+  array (
+    'locale' => 'de',
+    'key' => 'PowerTranz Configuration Required',
+    'value' => 'PowerTranz-Konfiguration erforderlich',
+  ),
+  1427 => 
+  array (
+    'locale' => 'de',
+    'key' => 'QR Payment is not available',
+    'value' => 'QR-Zahlung ist nicht verfügbar',
+  ),
+  1428 => 
+  array (
+    'locale' => 'de',
+    'key' => 'because PowerTranz payment gateway is not configured',
+    'value' => 'weil das PowerTranz-Zahlungsgateway nicht konfiguriert ist',
+  ),
+  1429 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Please configure the following PowerTranz settings in General Settings',
+    'value' => 'Bitte konfigurieren Sie die folgenden PowerTranz-Einstellungen in den Allgemeinen Einstellungen',
+  ),
+  1430 => 
+  array (
+    'locale' => 'de',
+    'key' => 'PowerTranz ID',
+    'value' => 'PowerTranz-ID',
+  ),
+  1431 => 
+  array (
+    'locale' => 'de',
+    'key' => 'PowerTranz Password',
+    'value' => 'PowerTranz-Passwort',
+  ),
+  1432 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Hosted Page PageSet',
+    'value' => 'Gehostete Seite PageSet',
+  ),
+  1433 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Page Name',
+    'value' => 'Seitenname',
+  ),
+  1434 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Additional Details',
+    'value' => 'Zusätzliche Details',
+  ),
+  1435 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Once configured, the QR Payment option will be enabled for processing payments',
+    'value' => 'Nach der Konfiguration wird die QR-Zahlungsoption zur Zahlungsabwicklung aktiviert',
+  ),
+  1436 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Go to General Settings',
+    'value' => 'Zu Allgemeinen Einstellungen gehen',
+  ),
+  1437 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Choose Payment Method',
+    'value' => 'Zahlungsmethode wählen',
+  ),
+  1438 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Credit Card',
+    'value' => 'Kreditkarte',
+  ),
+  1439 => 
+  array (
+    'locale' => 'de',
+    'key' => 'QR Payment',
+    'value' => 'QR-Zahlung',
+  ),
+  1440 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Proceed with QR payment for amount',
+    'value' => 'Mit QR-Zahlung für den Betrag fortfahren',
+  ),
+  1441 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Scan to Pay with PowerTranz',
+    'value' => 'Scannen Sie, um mit PowerTranz zu bezahlen',
+  ),
+  1442 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Retry',
+    'value' => 'Wiederholen',
+  ),
+  1443 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Nothing found to pay',
+    'value' => 'Nichts zum Bezahlen gefunden',
+  ),
+  1444 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Close',
+    'value' => 'Schließen',
+  ),
+  1445 => 
+  array (
+    'locale' => 'de',
+    'key' => 'QR expires in',
+    'value' => 'QR läuft ab in',
+  ),
+  1446 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Expired',
+    'value' => 'Abgelaufen',
+  ),
+  1447 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Payment Completed',
+    'value' => 'Zahlung abgeschlossen',
+  ),
+  1448 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Payment Failed',
+    'value' => 'Zahlung fehlgeschlagen',
+  ),
+  1449 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Awaiting Payment',
+    'value' => 'Warte auf Zahlung',
+  ),
+  1450 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Order',
+    'value' => 'Bestellung',
+  ),
+  1451 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Processing',
+    'value' => 'Wird verarbeitet',
+  ),
+  1452 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Unexpected response format',
+    'value' => 'Unerwartetes Antwortformat',
+  ),
+  1453 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Error',
+    'value' => 'Fehler',
+  ),
+  1454 => 
+  array (
+    'locale' => 'de',
+    'key' => 'PPN Service',
+    'value' => 'PPN-Dienst',
+  ),
+  1455 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Digital Gift Card',
+    'value' => 'Digitale Geschenkkarte',
+  ),
+  1456 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Mobile Topup',
+    'value' => 'Handy-Aufladung',
+  ),
+  1457 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Mobile Recharge',
+    'value' => 'Handy-Aufladung',
+  ),
+  1458 => 
+  array (
+    'locale' => 'de',
+    'key' => 'SIM Service',
+    'value' => 'SIM-Dienst',
+  ),
+  1459 => 
+  array (
+    'locale' => 'de',
+    'key' => 'SIM Activation',
+    'value' => 'SIM-Aktivierung',
+  ),
+  1460 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Ready',
+    'value' => 'Bereit',
+  ),
+  1461 => 
+  array (
+    'locale' => 'de',
+    'key' => 'added to cart successfully',
+    'value' => 'erfolgreich zum Warenkorb hinzugefügt',
+  ),
+  1462 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Success',
+    'value' => 'Erfolg',
+  ),
+  1463 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Transaction Details',
+    'value' => 'Transaktionsdetails',
+  ),
+  1464 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Transaction ID',
+    'value' => 'Transaktions-ID',
+  ),
+  1465 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Transaction Date',
+    'value' => 'Transaktionsdatum',
+  ),
+  1466 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Face Value',
+    'value' => 'Nennwert',
+  ),
+  1467 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Product Information',
+    'value' => 'Produktinformationen',
+  ),
+  1468 => 
+  array (
+    'locale' => 'de',
+    'key' => 'SKU ID',
+    'value' => 'SKU-ID',
+  ),
+  1469 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Product Name',
+    'value' => 'Produktname',
+  ),
+  1470 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Gift Card Details',
+    'value' => 'Geschenkkarten-Details',
+  ),
+  1471 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Card Number',
+    'value' => 'Kartennummer',
+  ),
+  1472 => 
+  array (
+    'locale' => 'de',
+    'key' => 'PIN',
+    'value' => 'PIN',
+  ),
+  1473 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Expiration Date',
+    'value' => 'Ablaufdatum',
+  ),
+  1474 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Certificate',
+    'value' => 'Zertifikat',
+  ),
+  1475 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Download Certificate',
+    'value' => 'Zertifikat herunterladen',
+  ),
+  1476 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Topup Details',
+    'value' => 'Aufladungsdetails',
+  ),
+  1477 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Operator Transaction ID',
+    'value' => 'Betreiber-Transaktions-ID',
+  ),
+  1478 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Local Currency Amount',
+    'value' => 'Betrag in lokaler Währung',
+  ),
+  1479 => 
+  array (
+    'locale' => 'de',
+    'key' => 'SIM Information',
+    'value' => 'SIM-Informationen',
+  ),
+  1480 => 
+  array (
+    'locale' => 'de',
+    'key' => 'SIM Number',
+    'value' => 'SIM-Nummer',
+  ),
+  1481 => 
+  array (
+    'locale' => 'de',
+    'key' => 'Mobile Number',
+    'value' => 'Handynummer',
+  ),
 );

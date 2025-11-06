@@ -8515,4 +8515,743 @@ return array (
     'key' => 'Served By',
     'value' => 'Served By',
   ),
+
+  1419 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Top ups & Gift Cards',
+    'value' => 'Top ups & Gift Cards',
+  ),
+  1420 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Back to Products',
+    'value' => 'Back to Products',
+  ),
+  1421 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Gift Cards',
+    'value' => 'Gift Cards',
+  ),
+  1422 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Mobile Topups',
+    'value' => 'Mobile Topups',
+  ),
+  1423 => 
+  array (
+    'locale' => 'az',
+    'key' => 'SIM',
+    'value' => 'SIM',
+  ),
+  1424 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Loading Gift Cards',
+    'value' => 'Loading Gift Cards',
+  ),
+  1425 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Loading Mobile Topups',
+    'value' => 'Loading Mobile Topups',
+  ),
+  1426 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Loading SIM Services',
+    'value' => 'Loading SIM Services',
+  ),
+  1427 => 
+  array (
+    'locale' => 'az',
+    'key' => 'PowerTranz Configuration Required',
+    'value' => 'PowerTranz Configuration Required',
+  ),
+  1428 => 
+  array (
+    'locale' => 'az',
+    'key' => 'QR Payment is not available',
+    'value' => 'QR Payment is not available',
+  ),
+  1429 => 
+  array (
+    'locale' => 'az',
+    'key' => 'because PowerTranz payment gateway is not configured',
+    'value' => 'because PowerTranz payment gateway is not configured',
+  ),
+  1430 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Please configure the following PowerTranz settings in General Settings',
+    'value' => 'Please configure the following PowerTranz settings in General Settings',
+  ),
+  1431 => 
+  array (
+    'locale' => 'az',
+    'key' => 'PowerTranz ID',
+    'value' => 'PowerTranz ID',
+  ),
+  1432 => 
+  array (
+    'locale' => 'az',
+    'key' => 'PowerTranz Password',
+    'value' => 'PowerTranz Password',
+  ),
+  1433 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Hosted Page PageSet',
+    'value' => 'Hosted Page PageSet',
+  ),
+  1434 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Additional Details',
+    'value' => 'Additional Details',
+  ),
+  1435 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Once configured, the QR Payment option will be enabled for processing payments',
+    'value' => 'Once configured, the QR Payment option will be enabled for processing payments',
+  ),
+  1436 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Go to General Settings',
+    'value' => 'Go to General Settings',
+  ),
+  1437 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Choose Payment Method',
+    'value' => 'Choose Payment Method',
+  ),
+  1438 => 
+  array (
+    'locale' => 'az',
+    'key' => 'QR Payment',
+    'value' => 'QR Payment',
+  ),
+  1439 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Proceed with QR payment for amount',
+    'value' => 'Proceed with QR payment for amount',
+  ),
+  1440 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Scan to Pay with PowerTranz',
+    'value' => 'Scan to Pay with PowerTranz',
+  ),
+  1441 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Retry',
+    'value' => 'Retry',
+  ),
+  1442 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Nothing found to pay',
+    'value' => 'Nothing found to pay',
+  ),
+  1443 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Close',
+    'value' => 'Close',
+  ),
+  1444 => 
+  array (
+    'locale' => 'az',
+    'key' => 'QR expires in',
+    'value' => 'QR expires in',
+  ),
+  1445 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Expired',
+    'value' => 'Expired',
+  ),
+  1446 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Payment Completed',
+    'value' => 'Payment Completed',
+  ),
+  1447 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Payment Failed',
+    'value' => 'Payment Failed',
+  ),
+  1448 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Awaiting Payment',
+    'value' => 'Awaiting Payment',
+  ),
+  1449 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Unexpected response format',
+    'value' => 'Unexpected response format',
+  ),
+  1450 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Error',
+    'value' => 'Error',
+  ),
+  1451 => 
+  array (
+    'locale' => 'az',
+    'key' => 'PPN Service',
+    'value' => 'PPN Service',
+  ),
+  1452 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Digital Gift Card',
+    'value' => 'Digital Gift Card',
+  ),
+  1453 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Mobile Topup',
+    'value' => 'Mobile Topup',
+  ),
+  1454 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Mobile Recharge',
+    'value' => 'Mobile Recharge',
+  ),
+  1455 => 
+  array (
+    'locale' => 'az',
+    'key' => 'SIM Service',
+    'value' => 'SIM Service',
+  ),
+  1456 => 
+  array (
+    'locale' => 'az',
+    'key' => 'SIM Activation',
+    'value' => 'SIM Activation',
+  ),
+  1457 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Ready',
+    'value' => 'Ready',
+  ),
+  1458 => 
+  array (
+    'locale' => 'az',
+    'key' => 'added to cart successfully',
+    'value' => 'added to cart successfully',
+  ),
+  1459 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Success',
+    'value' => 'Success',
+  ),
+  1460 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Transaction Details',
+    'value' => 'Transaction Details',
+  ),
+  1461 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Transaction ID',
+    'value' => 'Transaction ID',
+  ),
+  1462 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Transaction Date',
+    'value' => 'Transaction Date',
+  ),
+  1463 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Face Value',
+    'value' => 'Face Value',
+  ),
+  1464 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Product Information',
+    'value' => 'Product Information',
+  ),
+  1465 => 
+  array (
+    'locale' => 'az',
+    'key' => 'SKU ID',
+    'value' => 'SKU ID',
+  ),
+  1466 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Gift Card Details',
+    'value' => 'Gift Card Details',
+  ),
+  1467 => 
+  array (
+    'locale' => 'az',
+    'key' => 'PIN',
+    'value' => 'PIN',
+  ),
+  1468 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Expiration Date',
+    'value' => 'Expiration Date',
+  ),
+  1469 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Certificate',
+    'value' => 'Certificate',
+  ),
+  1470 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Download Certificate',
+    'value' => 'Download Certificate',
+  ),
+  1471 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Topup Details',
+    'value' => 'Topup Details',
+  ),
+  1472 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Operator Transaction ID',
+    'value' => 'Operator Transaction ID',
+  ),
+  1473 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Local Currency Amount',
+    'value' => 'Local Currency Amount',
+  ),
+  1474 => 
+  array (
+    'locale' => 'az',
+    'key' => 'SIM Information',
+    'value' => 'SIM Information',
+  ),
+  1475 => 
+  array (
+    'locale' => 'az',
+    'key' => 'SIM Number',
+    'value' => 'SIM Number',
+  ),
+  1476 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Mobile Number',
+    'value' => 'Mobile Number',
+  ),
+  1477 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Default Tax',
+    'value' => 'Varsayılan Vergi',
+  ),
+  1418 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Top ups & Gift Cards',
+    'value' => 'Yükləmələr və Hədiyyə Kartları',
+  ),
+  1419 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Back to Products',
+    'value' => 'Məhsullara Qayıt',
+  ),
+  1420 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Gift Cards',
+    'value' => 'Hədiyyə Kartları',
+  ),
+  1421 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Mobile Topups',
+    'value' => 'Mobil Yükləmələr',
+  ),
+  1422 => 
+  array (
+    'locale' => 'az',
+    'key' => 'SIM',
+    'value' => 'SIM',
+  ),
+  1423 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Loading Gift Cards',
+    'value' => 'Hədiyyə Kartları Yüklənir',
+  ),
+  1424 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Loading Mobile Topups',
+    'value' => 'Mobil Yükləmələr Yüklənir',
+  ),
+  1425 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Loading SIM Services',
+    'value' => 'SIM Xidmətləri Yüklənir',
+  ),
+  1426 => 
+  array (
+    'locale' => 'az',
+    'key' => 'PowerTranz Configuration Required',
+    'value' => 'PowerTranz Konfiqurasiyası Tələb Olunur',
+  ),
+  1427 => 
+  array (
+    'locale' => 'az',
+    'key' => 'QR Payment is not available',
+    'value' => 'QR Ödəniş mövcud deyil',
+  ),
+  1428 => 
+  array (
+    'locale' => 'az',
+    'key' => 'because PowerTranz payment gateway is not configured',
+    'value' => 'çünki PowerTranz ödəniş şlüzü konfiqurasiya edilməyib',
+  ),
+  1429 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Please configure the following PowerTranz settings in General Settings',
+    'value' => 'Zəhmət olmasa Ümumi Parametrlərdə aşağıdakı PowerTranz parametrlərini konfiqurasiya edin',
+  ),
+  1430 => 
+  array (
+    'locale' => 'az',
+    'key' => 'PowerTranz ID',
+    'value' => 'PowerTranz ID',
+  ),
+  1431 => 
+  array (
+    'locale' => 'az',
+    'key' => 'PowerTranz Password',
+    'value' => 'PowerTranz Şifrəsi',
+  ),
+  1432 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Hosted Page PageSet',
+    'value' => 'Host Edilmiş Səhifə PageSet',
+  ),
+  1433 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Page Name',
+    'value' => 'Səhifə Adı',
+  ),
+  1434 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Additional Details',
+    'value' => 'Əlavə Təfərrüatlar',
+  ),
+  1435 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Once configured, the QR Payment option will be enabled for processing payments',
+    'value' => 'Konfiqurasiya edildikdən sonra, ödənişləri emal etmək üçün QR Ödəniş seçimi aktivləşdiriləcək',
+  ),
+  1436 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Go to General Settings',
+    'value' => 'Ümumi Parametrlərə Get',
+  ),
+  1437 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Choose Payment Method',
+    'value' => 'Ödəniş Metodunu Seçin',
+  ),
+  1438 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Credit Card',
+    'value' => 'Kredit Kartı',
+  ),
+  1439 => 
+  array (
+    'locale' => 'az',
+    'key' => 'QR Payment',
+    'value' => 'QR Ödəniş',
+  ),
+  1440 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Proceed with QR payment for amount',
+    'value' => 'Məbləğ üçün QR ödənişi ilə davam edin',
+  ),
+  1441 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Scan to Pay with PowerTranz',
+    'value' => 'PowerTranz ilə Ödəmək üçün Skan Edin',
+  ),
+  1442 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Retry',
+    'value' => 'Yenidən Cəhd Edin',
+  ),
+  1443 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Nothing found to pay',
+    'value' => 'Ödənəcək heç nə tapılmadı',
+  ),
+  1444 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Close',
+    'value' => 'Bağla',
+  ),
+  1445 => 
+  array (
+    'locale' => 'az',
+    'key' => 'QR expires in',
+    'value' => 'QR müddəti bitir',
+  ),
+  1446 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Expired',
+    'value' => 'Müddəti Bitib',
+  ),
+  1447 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Payment Completed',
+    'value' => 'Ödəniş Tamamlandı',
+  ),
+  1448 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Payment Failed',
+    'value' => 'Ödəniş Uğursuz',
+  ),
+  1449 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Awaiting Payment',
+    'value' => 'Ödəniş Gözlənilir',
+  ),
+  1450 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Order',
+    'value' => 'Sifariş',
+  ),
+  1451 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Processing',
+    'value' => 'Emal Edilir',
+  ),
+  1452 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Unexpected response format',
+    'value' => 'Gözlənilməz cavab formatı',
+  ),
+  1453 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Error',
+    'value' => 'Xəta',
+  ),
+  1454 => 
+  array (
+    'locale' => 'az',
+    'key' => 'PPN Service',
+    'value' => 'PPN Xidməti',
+  ),
+  1455 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Digital Gift Card',
+    'value' => 'Rəqəmsal Hədiyyə Kartı',
+  ),
+  1456 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Mobile Topup',
+    'value' => 'Mobil Yükləmə',
+  ),
+  1457 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Mobile Recharge',
+    'value' => 'Mobil Yükləmə',
+  ),
+  1458 => 
+  array (
+    'locale' => 'az',
+    'key' => 'SIM Service',
+    'value' => 'SIM Xidməti',
+  ),
+  1459 => 
+  array (
+    'locale' => 'az',
+    'key' => 'SIM Activation',
+    'value' => 'SIM Aktivasiyası',
+  ),
+  1460 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Ready',
+    'value' => 'Hazırdır',
+  ),
+  1461 => 
+  array (
+    'locale' => 'az',
+    'key' => 'added to cart successfully',
+    'value' => 'səbətə uğurla əlavə edildi',
+  ),
+  1462 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Success',
+    'value' => 'Uğur',
+  ),
+  1463 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Transaction Details',
+    'value' => 'Əməliyyat Təfərrüatları',
+  ),
+  1464 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Transaction ID',
+    'value' => 'Əməliyyat ID',
+  ),
+  1465 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Transaction Date',
+    'value' => 'Əməliyyat Tarixi',
+  ),
+  1466 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Face Value',
+    'value' => 'Nominal Dəyər',
+  ),
+  1467 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Product Information',
+    'value' => 'Məhsul Məlumatı',
+  ),
+  1468 => 
+  array (
+    'locale' => 'az',
+    'key' => 'SKU ID',
+    'value' => 'SKU ID',
+  ),
+  1469 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Product Name',
+    'value' => 'Məhsul Adı',
+  ),
+  1470 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Gift Card Details',
+    'value' => 'Hədiyyə Kartı Təfərrüatları',
+  ),
+  1471 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Card Number',
+    'value' => 'Kart Nömrəsi',
+  ),
+  1472 => 
+  array (
+    'locale' => 'az',
+    'key' => 'PIN',
+    'value' => 'PIN',
+  ),
+  1473 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Expiration Date',
+    'value' => 'Bitmə Tarixi',
+  ),
+  1474 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Certificate',
+    'value' => 'Sertifikat',
+  ),
+  1475 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Download Certificate',
+    'value' => 'Sertifikatı Endir',
+  ),
+  1476 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Topup Details',
+    'value' => 'Yükləmə Təfərrüatları',
+  ),
+  1477 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Operator Transaction ID',
+    'value' => 'Operator Əməliyyat ID',
+  ),
+  1478 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Local Currency Amount',
+    'value' => 'Yerli Valyuta Məbləği',
+  ),
+  1479 => 
+  array (
+    'locale' => 'az',
+    'key' => 'SIM Information',
+    'value' => 'SIM Məlumatı',
+  ),
+  1480 => 
+  array (
+    'locale' => 'az',
+    'key' => 'SIM Number',
+    'value' => 'SIM Nömrəsi',
+  ),
+  1481 => 
+  array (
+    'locale' => 'az',
+    'key' => 'Mobile Number',
+    'value' => 'Mobil Nömrə',
+  ),
 );

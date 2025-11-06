@@ -8515,4 +8515,743 @@ return array (
     'key' => 'Served By',
     'value' => 'Served By',
   ),
+
+  1419 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Top ups & Gift Cards',
+    'value' => 'Top ups & Gift Cards',
+  ),
+  1420 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Back to Products',
+    'value' => 'Back to Products',
+  ),
+  1421 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Gift Cards',
+    'value' => 'Gift Cards',
+  ),
+  1422 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Mobile Topups',
+    'value' => 'Mobile Topups',
+  ),
+  1423 => 
+  array (
+    'locale' => 'al',
+    'key' => 'SIM',
+    'value' => 'SIM',
+  ),
+  1424 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Loading Gift Cards',
+    'value' => 'Loading Gift Cards',
+  ),
+  1425 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Loading Mobile Topups',
+    'value' => 'Loading Mobile Topups',
+  ),
+  1426 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Loading SIM Services',
+    'value' => 'Loading SIM Services',
+  ),
+  1427 => 
+  array (
+    'locale' => 'al',
+    'key' => 'PowerTranz Configuration Required',
+    'value' => 'PowerTranz Configuration Required',
+  ),
+  1428 => 
+  array (
+    'locale' => 'al',
+    'key' => 'QR Payment is not available',
+    'value' => 'QR Payment is not available',
+  ),
+  1429 => 
+  array (
+    'locale' => 'al',
+    'key' => 'because PowerTranz payment gateway is not configured',
+    'value' => 'because PowerTranz payment gateway is not configured',
+  ),
+  1430 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Please configure the following PowerTranz settings in General Settings',
+    'value' => 'Please configure the following PowerTranz settings in General Settings',
+  ),
+  1431 => 
+  array (
+    'locale' => 'al',
+    'key' => 'PowerTranz ID',
+    'value' => 'PowerTranz ID',
+  ),
+  1432 => 
+  array (
+    'locale' => 'al',
+    'key' => 'PowerTranz Password',
+    'value' => 'PowerTranz Password',
+  ),
+  1433 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Hosted Page PageSet',
+    'value' => 'Hosted Page PageSet',
+  ),
+  1434 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Additional Details',
+    'value' => 'Additional Details',
+  ),
+  1435 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Once configured, the QR Payment option will be enabled for processing payments',
+    'value' => 'Once configured, the QR Payment option will be enabled for processing payments',
+  ),
+  1436 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Go to General Settings',
+    'value' => 'Go to General Settings',
+  ),
+  1437 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Choose Payment Method',
+    'value' => 'Choose Payment Method',
+  ),
+  1438 => 
+  array (
+    'locale' => 'al',
+    'key' => 'QR Payment',
+    'value' => 'QR Payment',
+  ),
+  1439 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Proceed with QR payment for amount',
+    'value' => 'Proceed with QR payment for amount',
+  ),
+  1440 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Scan to Pay with PowerTranz',
+    'value' => 'Scan to Pay with PowerTranz',
+  ),
+  1441 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Retry',
+    'value' => 'Retry',
+  ),
+  1442 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Nothing found to pay',
+    'value' => 'Nothing found to pay',
+  ),
+  1443 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Close',
+    'value' => 'Close',
+  ),
+  1444 => 
+  array (
+    'locale' => 'al',
+    'key' => 'QR expires in',
+    'value' => 'QR expires in',
+  ),
+  1445 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Expired',
+    'value' => 'Expired',
+  ),
+  1446 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Payment Completed',
+    'value' => 'Payment Completed',
+  ),
+  1447 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Payment Failed',
+    'value' => 'Payment Failed',
+  ),
+  1448 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Awaiting Payment',
+    'value' => 'Awaiting Payment',
+  ),
+  1449 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Unexpected response format',
+    'value' => 'Unexpected response format',
+  ),
+  1450 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Error',
+    'value' => 'Error',
+  ),
+  1451 => 
+  array (
+    'locale' => 'al',
+    'key' => 'PPN Service',
+    'value' => 'PPN Service',
+  ),
+  1452 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Digital Gift Card',
+    'value' => 'Digital Gift Card',
+  ),
+  1453 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Mobile Topup',
+    'value' => 'Mobile Topup',
+  ),
+  1454 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Mobile Recharge',
+    'value' => 'Mobile Recharge',
+  ),
+  1455 => 
+  array (
+    'locale' => 'al',
+    'key' => 'SIM Service',
+    'value' => 'SIM Service',
+  ),
+  1456 => 
+  array (
+    'locale' => 'al',
+    'key' => 'SIM Activation',
+    'value' => 'SIM Activation',
+  ),
+  1457 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Ready',
+    'value' => 'Ready',
+  ),
+  1458 => 
+  array (
+    'locale' => 'al',
+    'key' => 'added to cart successfully',
+    'value' => 'added to cart successfully',
+  ),
+  1459 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Success',
+    'value' => 'Success',
+  ),
+  1460 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Transaction Details',
+    'value' => 'Transaction Details',
+  ),
+  1461 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Transaction ID',
+    'value' => 'Transaction ID',
+  ),
+  1462 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Transaction Date',
+    'value' => 'Transaction Date',
+  ),
+  1463 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Face Value',
+    'value' => 'Face Value',
+  ),
+  1464 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Product Information',
+    'value' => 'Product Information',
+  ),
+  1465 => 
+  array (
+    'locale' => 'al',
+    'key' => 'SKU ID',
+    'value' => 'SKU ID',
+  ),
+  1466 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Gift Card Details',
+    'value' => 'Gift Card Details',
+  ),
+  1467 => 
+  array (
+    'locale' => 'al',
+    'key' => 'PIN',
+    'value' => 'PIN',
+  ),
+  1468 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Expiration Date',
+    'value' => 'Expiration Date',
+  ),
+  1469 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Certificate',
+    'value' => 'Certificate',
+  ),
+  1470 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Download Certificate',
+    'value' => 'Download Certificate',
+  ),
+  1471 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Topup Details',
+    'value' => 'Topup Details',
+  ),
+  1472 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Operator Transaction ID',
+    'value' => 'Operator Transaction ID',
+  ),
+  1473 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Local Currency Amount',
+    'value' => 'Local Currency Amount',
+  ),
+  1474 => 
+  array (
+    'locale' => 'al',
+    'key' => 'SIM Information',
+    'value' => 'SIM Information',
+  ),
+  1475 => 
+  array (
+    'locale' => 'al',
+    'key' => 'SIM Number',
+    'value' => 'SIM Number',
+  ),
+  1476 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Mobile Number',
+    'value' => 'Mobile Number',
+  ),
+  1477 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Default Tax',
+    'value' => 'Taksa e Paracaktuar',
+  ),
+  1418 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Top ups & Gift Cards',
+    'value' => 'Rimbushje dhe Karta Dhuratash',
+  ),
+  1419 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Back to Products',
+    'value' => 'Kthehu te Produktet',
+  ),
+  1420 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Gift Cards',
+    'value' => 'Karta Dhuratash',
+  ),
+  1421 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Mobile Topups',
+    'value' => 'Rimbushje Celulari',
+  ),
+  1422 => 
+  array (
+    'locale' => 'al',
+    'key' => 'SIM',
+    'value' => 'SIM',
+  ),
+  1423 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Loading Gift Cards',
+    'value' => 'Duke Ngarkuar Karta Dhuratash',
+  ),
+  1424 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Loading Mobile Topups',
+    'value' => 'Duke Ngarkuar Rimbushje Celulari',
+  ),
+  1425 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Loading SIM Services',
+    'value' => 'Duke Ngarkuar Shërbime SIM',
+  ),
+  1426 => 
+  array (
+    'locale' => 'al',
+    'key' => 'PowerTranz Configuration Required',
+    'value' => 'Konfigurimi i PowerTranz Kërkohet',
+  ),
+  1427 => 
+  array (
+    'locale' => 'al',
+    'key' => 'QR Payment is not available',
+    'value' => 'Pagesa QR nuk është e disponueshme',
+  ),
+  1428 => 
+  array (
+    'locale' => 'al',
+    'key' => 'because PowerTranz payment gateway is not configured',
+    'value' => 'sepse porta e pagesës PowerTranz nuk është konfiguruar',
+  ),
+  1429 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Please configure the following PowerTranz settings in General Settings',
+    'value' => 'Ju lutemi konfiguroni cilësimet e mëposhtme të PowerTranz në Cilësimet e Përgjithshme',
+  ),
+  1430 => 
+  array (
+    'locale' => 'al',
+    'key' => 'PowerTranz ID',
+    'value' => 'ID PowerTranz',
+  ),
+  1431 => 
+  array (
+    'locale' => 'al',
+    'key' => 'PowerTranz Password',
+    'value' => 'Fjalëkalimi PowerTranz',
+  ),
+  1432 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Hosted Page PageSet',
+    'value' => 'PageSet Faqe e Hostuar',
+  ),
+  1433 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Page Name',
+    'value' => 'Emri i Faqes',
+  ),
+  1434 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Additional Details',
+    'value' => 'Detaje Shtesë',
+  ),
+  1435 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Once configured, the QR Payment option will be enabled for processing payments',
+    'value' => 'Pasi të konfigurohet, opsioni i Pagesës QR do të aktivizohet për përpunimin e pagesave',
+  ),
+  1436 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Go to General Settings',
+    'value' => 'Shko te Cilësimet e Përgjithshme',
+  ),
+  1437 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Choose Payment Method',
+    'value' => 'Zgjidh Metodën e Pagesës',
+  ),
+  1438 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Credit Card',
+    'value' => 'Kartë Krediti',
+  ),
+  1439 => 
+  array (
+    'locale' => 'al',
+    'key' => 'QR Payment',
+    'value' => 'Pagesa QR',
+  ),
+  1440 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Proceed with QR payment for amount',
+    'value' => 'Vazhdo me pagesën QR për shumën',
+  ),
+  1441 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Scan to Pay with PowerTranz',
+    'value' => 'Skano për të Paguar me PowerTranz',
+  ),
+  1442 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Retry',
+    'value' => 'Provo Përsëri',
+  ),
+  1443 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Nothing found to pay',
+    'value' => 'Asgjë nuk u gjet për t\'u paguar',
+  ),
+  1444 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Close',
+    'value' => 'Mbyll',
+  ),
+  1445 => 
+  array (
+    'locale' => 'al',
+    'key' => 'QR expires in',
+    'value' => 'QR skadon në',
+  ),
+  1446 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Expired',
+    'value' => 'Skaduar',
+  ),
+  1447 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Payment Completed',
+    'value' => 'Pagesa u Plotësua',
+  ),
+  1448 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Payment Failed',
+    'value' => 'Pagesa Dështoi',
+  ),
+  1449 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Awaiting Payment',
+    'value' => 'Në Pritje të Pagesës',
+  ),
+  1450 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Order',
+    'value' => 'Porosi',
+  ),
+  1451 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Processing',
+    'value' => 'Duke Përpunuar',
+  ),
+  1452 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Unexpected response format',
+    'value' => 'Format i papritur përgjigjeje',
+  ),
+  1453 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Error',
+    'value' => 'Gabim',
+  ),
+  1454 => 
+  array (
+    'locale' => 'al',
+    'key' => 'PPN Service',
+    'value' => 'Shërbimi PPN',
+  ),
+  1455 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Digital Gift Card',
+    'value' => 'Kartë Dhuratash Digjitale',
+  ),
+  1456 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Mobile Topup',
+    'value' => 'Rimbushje Celulari',
+  ),
+  1457 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Mobile Recharge',
+    'value' => 'Rimbushje Celulari',
+  ),
+  1458 => 
+  array (
+    'locale' => 'al',
+    'key' => 'SIM Service',
+    'value' => 'Shërbimi SIM',
+  ),
+  1459 => 
+  array (
+    'locale' => 'al',
+    'key' => 'SIM Activation',
+    'value' => 'Aktivizimi SIM',
+  ),
+  1460 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Ready',
+    'value' => 'Gati',
+  ),
+  1461 => 
+  array (
+    'locale' => 'al',
+    'key' => 'added to cart successfully',
+    'value' => 'u shtua në shportë me sukses',
+  ),
+  1462 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Success',
+    'value' => 'Sukses',
+  ),
+  1463 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Transaction Details',
+    'value' => 'Detajet e Transaksionit',
+  ),
+  1464 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Transaction ID',
+    'value' => 'ID e Transaksionit',
+  ),
+  1465 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Transaction Date',
+    'value' => 'Data e Transaksionit',
+  ),
+  1466 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Face Value',
+    'value' => 'Vlera Nominale',
+  ),
+  1467 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Product Information',
+    'value' => 'Informacioni i Produktit',
+  ),
+  1468 => 
+  array (
+    'locale' => 'al',
+    'key' => 'SKU ID',
+    'value' => 'ID SKU',
+  ),
+  1469 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Product Name',
+    'value' => 'Emri i Produktit',
+  ),
+  1470 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Gift Card Details',
+    'value' => 'Detajet e Kartës së Dhuratës',
+  ),
+  1471 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Card Number',
+    'value' => 'Numri i Kartës',
+  ),
+  1472 => 
+  array (
+    'locale' => 'al',
+    'key' => 'PIN',
+    'value' => 'PIN',
+  ),
+  1473 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Expiration Date',
+    'value' => 'Data e Skadimit',
+  ),
+  1474 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Certificate',
+    'value' => 'Certifikatë',
+  ),
+  1475 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Download Certificate',
+    'value' => 'Shkarko Certifikatën',
+  ),
+  1476 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Topup Details',
+    'value' => 'Detajet e Rimbushjes',
+  ),
+  1477 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Operator Transaction ID',
+    'value' => 'ID e Transaksionit të Operatorit',
+  ),
+  1478 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Local Currency Amount',
+    'value' => 'Shuma në Monedhë Lokale',
+  ),
+  1479 => 
+  array (
+    'locale' => 'al',
+    'key' => 'SIM Information',
+    'value' => 'Informacioni SIM',
+  ),
+  1480 => 
+  array (
+    'locale' => 'al',
+    'key' => 'SIM Number',
+    'value' => 'Numri SIM',
+  ),
+  1481 => 
+  array (
+    'locale' => 'al',
+    'key' => 'Mobile Number',
+    'value' => 'Numri Celular',
+  ),
 );
