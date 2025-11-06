@@ -464,9 +464,9 @@
                                     <li class="nav-item">
                                         <a class="nav-link" id="topups-tab" data-toggle="tab" href="#topups" role="tab">{{__('db.Mobile Topups')}}</a>
                                     </li>
-                                    <li class="nav-item">
+                                    <!-- <li class="nav-item">
                                         <a class="nav-link" id="sims-tab" data-toggle="tab" href="#sims" role="tab">{{__('db.SIM')}}</a>
-                                    </li>
+                                    </li> -->
                                 </ul>
                                 <div class="tab-content" id="ppnTabContent" style="max-height: 60vh; overflow-y: auto;">
                                     <div class="tab-pane fade show active" id="giftcards" role="tabpanel">
