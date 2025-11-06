@@ -278,9 +278,9 @@
 
                             $authUser = Auth::user()->role_id;
                             ?>
-                            @if($pos_setting_permission_active)
+                            <!-- @if($pos_setting_permission_active)
                             <li class="nav-item"><a class="dropdown-item" data-toggle="tooltip" href="{{route('setting.pos')}}" title="{{__('db.POS Setting')}}"><i class="dripicons-gear"></i></a> </li>
-                            @endif
+                            @endif -->
                             <li class="nav-item d-none d-lg-block">
                                 <a href="#" id="pos-calculator-btn" title="Calculator"><i class="fa fa-calculator"></i></a>
                             </li>
