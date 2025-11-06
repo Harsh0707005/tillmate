@@ -8567,8 +8567,8 @@ return array (
   1427 => 
   array (
     'locale' => 'bn',
-    'key' => 'PowerTranz Configuration Required',
-    'value' => 'PowerTranz Configuration Required',
+    'key' => 'Powertranz Configuration Required',
+    'value' => 'Powertranz Configuration Required',
   ),
   1428 => 
   array (
@@ -8579,26 +8579,26 @@ return array (
   1429 => 
   array (
     'locale' => 'bn',
-    'key' => 'because PowerTranz payment gateway is not configured',
-    'value' => 'because PowerTranz payment gateway is not configured',
+    'key' => 'because Powertranz payment gateway is not configured',
+    'value' => 'because Powertranz payment gateway is not configured',
   ),
   1430 => 
   array (
     'locale' => 'bn',
-    'key' => 'Please configure the following PowerTranz settings in General Settings',
-    'value' => 'Please configure the following PowerTranz settings in General Settings',
+    'key' => 'Please configure the following Powertranz settings in General Settings',
+    'value' => 'Please configure the following Powertranz settings in General Settings',
   ),
   1431 => 
   array (
     'locale' => 'bn',
-    'key' => 'PowerTranz ID',
-    'value' => 'PowerTranz ID',
+    'key' => 'Powertranz ID',
+    'value' => 'Powertranz ID',
   ),
   1432 => 
   array (
     'locale' => 'bn',
-    'key' => 'PowerTranz Password',
-    'value' => 'PowerTranz Password',
+    'key' => 'Powertranz Password',
+    'value' => 'Powertranz Password',
   ),
   1433 => 
   array (
@@ -8645,8 +8645,8 @@ return array (
   1440 => 
   array (
     'locale' => 'bn',
-    'key' => 'Scan to Pay with PowerTranz',
-    'value' => 'Scan to Pay with PowerTranz',
+    'key' => 'Scan to Pay with Powertranz',
+    'value' => 'Scan to Pay with Powertranz',
   ),
   1441 => 
   array (
@@ -8921,8 +8921,8 @@ return array (
   1426 => 
   array (
     'locale' => 'bn',
-    'key' => 'PowerTranz Configuration Required',
-    'value' => 'PowerTranz কনফিগারেশন প্রয়োজন',
+    'key' => 'Powertranz Configuration Required',
+    'value' => 'Powertranz কনফিগারেশন প্রয়োজন',
   ),
   1427 => 
   array (
@@ -8933,26 +8933,26 @@ return array (
   1428 => 
   array (
     'locale' => 'bn',
-    'key' => 'because PowerTranz payment gateway is not configured',
-    'value' => 'কারণ PowerTranz পেমেন্ট গেটওয়ে কনফিগার করা হয়নি',
+    'key' => 'because Powertranz payment gateway is not configured',
+    'value' => 'কারণ Powertranz পেমেন্ট গেটওয়ে কনফিগার করা হয়নি',
   ),
   1429 => 
   array (
     'locale' => 'bn',
-    'key' => 'Please configure the following PowerTranz settings in General Settings',
-    'value' => 'অনুগ্রহ করে সাধারণ সেটিংসে নিম্নলিখিত PowerTranz সেটিংস কনফিগার করুন',
+    'key' => 'Please configure the following Powertranz settings in General Settings',
+    'value' => 'অনুগ্রহ করে সাধারণ সেটিংসে নিম্নলিখিত Powertranz সেটিংস কনফিগার করুন',
   ),
   1430 => 
   array (
     'locale' => 'bn',
-    'key' => 'PowerTranz ID',
-    'value' => 'PowerTranz ID',
+    'key' => 'Powertranz ID',
+    'value' => 'Powertranz ID',
   ),
   1431 => 
   array (
     'locale' => 'bn',
-    'key' => 'PowerTranz Password',
-    'value' => 'PowerTranz পাসওয়ার্ড',
+    'key' => 'Powertranz Password',
+    'value' => 'Powertranz পাসওয়ার্ড',
   ),
   1432 => 
   array (
@@ -9011,8 +9011,8 @@ return array (
   1441 => 
   array (
     'locale' => 'bn',
-    'key' => 'Scan to Pay with PowerTranz',
-    'value' => 'PowerTranz দিয়ে পেমেন্ট করতে স্ক্যান করুন',
+    'key' => 'Scan to Pay with Powertranz',
+    'value' => 'Powertranz দিয়ে পেমেন্ট করতে স্ক্যান করুন',
   ),
   1442 => 
   array (

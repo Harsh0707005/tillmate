@@ -945,7 +945,7 @@
                                 @if($powertranz_config['is_configured'])
                                 <button style="display:none;" type="button" class="btn btn-sm btn-custom payment-btn" id="qr-payment-btn"></button>
                                 @else
-                                <button style="display:none;" type="button" class="btn btn-sm btn-custom payment-btn" id="qr-payment-btn" title="Click to configure PowerTranz settings in General Settings"></button>
+                                <button style="display:none;" type="button" class="btn btn-sm btn-custom payment-btn" id="qr-payment-btn" title="Click to configure Powertranz settings in General Settings"></button>
                                 @endif
                                 {{-- @if(in_array("paypal",$options) && $lims_pos_setting_data && (strlen($lims_pos_setting_data->paypal_live_api_username)>0) && (strlen($lims_pos_setting_data->paypal_live_api_password)>0) && (strlen($lims_pos_setting_data->paypal_live_api_secret)>0))
                                 <div class="column-5">
@@ -1007,13 +1007,13 @@
                     @endif -->
                 </div>
 
-                <!-- PowerTranz Configuration Modal -->
+                <!-- Powertranz Configuration Modal -->
                 <div id="powertranz-config-modal" tabindex="-1" role="dialog" aria-labelledby="powertranzConfigModalLabel" aria-hidden="true" class="modal fade text-left">
                     <div role="document" class="modal-dialog">
                         <div class="modal-content">
                             <div class="modal-header">
                                 <h5 class="modal-title" id="powertranzConfigModalLabel">
-                                    <i class="fa fa-cog"></i> {{__('db.PowerTranz Configuration Required')}}
+                                    <i class="fa fa-cog"></i> {{__('db.Powertranz Configuration Required')}}
                                 </h5>
                                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                     <span aria-hidden="true">&times;</span>
@@ -1022,12 +1022,12 @@
                             <div class="modal-body">
                                 <div class="alert alert-info">
                                     <i class="fa fa-info-circle"></i> 
-                                    <strong>{{__('db.QR Payment is not available')}}</strong> {{__('db.because PowerTranz payment gateway is not configured')}}.
+                                    <strong>{{__('db.QR Payment is not available')}}</strong> {{__('db.because Powertranz payment gateway is not configured')}}.
                                 </div>
-                                <p><strong>{{__('db.Please configure the following PowerTranz settings in General Settings')}}:</strong></p>
+                                <p><strong>{{__('db.Please configure the following Powertranz settings in General Settings')}}:</strong></p>
                                 <ul class="list-unstyled">
-                                    <li><i class="fa fa-check-circle text-muted"></i> {{__('db.PowerTranz ID')}}</li>
-                                    <li><i class="fa fa-check-circle text-muted"></i> {{__('db.PowerTranz Password')}}</li>
+                                    <li><i class="fa fa-check-circle text-muted"></i> {{__('db.Powertranz ID')}}</li>
+                                    <li><i class="fa fa-check-circle text-muted"></i> {{__('db.Powertranz Password')}}</li>
                                     <li><i class="fa fa-check-circle text-muted"></i> {{__('db.Hosted Page PageSet')}}</li>
                                     <li><i class="fa fa-check-circle text-muted"></i> {{__('db.Page Name')}}</li>
                                     <li><i class="fa fa-check-circle text-muted"></i> {{__('db.Additional Details')}}</li>
@@ -1207,7 +1207,7 @@
                                 </div>
                                 <!-- QR display section -->
                                 <div id="qr-display-section" class="text-center" style="display:none;">
-                                    <label class="mb-2"><i class="fa fa-qrcode mr-1"></i> {{__('db.Scan to Pay with PowerTranz')}}</label>
+                                    <label class="mb-2"><i class="fa fa-qrcode mr-1"></i> {{__('db.Scan to Pay with Powertranz')}}</label>
                                     <img id="qr-payment-img" src="" alt="QR Payment" style="max-width:220px; margin: 0 auto; display:block;"/>
                                     <p class="mt-3 text-muted" id="qr-order-id" style="font-size: 12px;"></p>
                                     <div id="qr-status" class="mt-2"></div>
@@ -1910,7 +1910,7 @@ $(document).ready(function(){
         }
     });
     
-    // Note: PowerTranz transaction will be created when QR code is generated
+    // Note: Powertranz transaction will be created when QR code is generated
     
     // Configurable QR/poll timeout duration in seconds
     var QR_TIMEOUT_SECONDS = 180; // 3 minutes
@@ -2025,9 +2025,9 @@ $(document).ready(function(){
     
     // QR Payment separate flow
     $('#qr-payment-btn').on('click', function() {
-        // Check if PowerTranz is configured
+        // Check if Powertranz is configured
         @if(!$powertranz_config['is_configured'])
-            // Show PowerTranz configuration modal
+            // Show Powertranz configuration modal
             $('#powertranz-config-modal').modal('show');
             return false;
         @endif
@@ -2076,7 +2076,7 @@ $(document).ready(function(){
             $('#qr-retry-btn').hide();
             $('#qr-timer').text('');
 
-            // Create PowerTranz transaction for polling
+            // Create Powertranz transaction for polling
             $.ajax({
                 url: '/create-powertranz-transaction',
                 type: 'POST',
@@ -2097,11 +2097,11 @@ $(document).ready(function(){
                         startQrCountdown(function() { regenerateQr(cleanedAmount); });
                         startPolling(orderId);
                     } else {
-                        console.log('Error creating QR PowerTranz transaction:', response.error);
+                        console.log('Error creating QR Powertranz transaction:', response.error);
                     }
                 },
                 error: function(xhr, status, error) {
-                    console.log('Failed to create QR PowerTranz transaction:', error);
+                    console.log('Failed to create QR Powertranz transaction:', error);
                 }
             });
         });
@@ -2142,11 +2142,11 @@ $(document).ready(function(){
                         startQrCountdown(function() { regenerateQr(amountValue); });
                         startPolling(orderId);
                     } else {
-                        console.log('Error creating QR PowerTranz transaction:', response.error);
+                        console.log('Error creating QR Powertranz transaction:', response.error);
                     }
                 },
                 error: function(xhr, status, error) {
-                    console.log('Failed to create QR PowerTranz transaction:', error);
+                    console.log('Failed to create QR Powertranz transaction:', error);
                 }
             });
         }

@@ -105,8 +105,8 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
 
         Route::post('/session-renew', [HomeController::class, 'sessionRenew'])->name('session');
 
-        // Public PowerTranz status update endpoint (no auth required)
-        Route::post('powertranz-transaction-update', [HomeController::class, 'updatePowerTranzTransactionStatus'])->name('powertranz.update');
+        // Public Powertranz status update endpoint (no auth required)
+        Route::post('powertranz-transaction-update', [HomeController::class, 'updatePowertranzTransactionStatus'])->name('powertranz.update');
 
 
         Route::group(['middleware' => 'auth'], function() {
@@ -166,8 +166,8 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
                 Route::get('addon-list', 'addonList');
                 Route::get('my-transactions/{year}/{month}', 'myTransaction');
                 Route::get('database-count', 'getDatabaseCount')->name('database.count');
-                Route::post('create-powertranz-transaction', 'createPowerTranzTransaction')->name('powertranz.create');
-                Route::get('powertranz-transaction-status/{order_id}', 'getPowerTranzTransactionStatus')->name('powertranz.status');
+                Route::post('create-powertranz-transaction', 'createPowertranzTransaction')->name('powertranz.create');
+                Route::get('powertranz-transaction-status/{order_id}', 'getPowertranzTransactionStatus')->name('powertranz.status');
             });
 
             // Need to check again

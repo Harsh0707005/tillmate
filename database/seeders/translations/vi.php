@@ -8561,8 +8561,8 @@ return array (
   1426 => 
   array (
     'locale' => 'vi',
-    'key' => 'PowerTranz Configuration Required',
-    'value' => 'PowerTranz Configuration Required',
+    'key' => 'Powertranz Configuration Required',
+    'value' => 'Powertranz Configuration Required',
   ),
   1427 => 
   array (
@@ -8573,26 +8573,26 @@ return array (
   1428 => 
   array (
     'locale' => 'vi',
-    'key' => 'because PowerTranz payment gateway is not configured',
-    'value' => 'because PowerTranz payment gateway is not configured',
+    'key' => 'because Powertranz payment gateway is not configured',
+    'value' => 'because Powertranz payment gateway is not configured',
   ),
   1429 => 
   array (
     'locale' => 'vi',
-    'key' => 'Please configure the following PowerTranz settings in General Settings',
-    'value' => 'Please configure the following PowerTranz settings in General Settings',
+    'key' => 'Please configure the following Powertranz settings in General Settings',
+    'value' => 'Please configure the following Powertranz settings in General Settings',
   ),
   1430 => 
   array (
     'locale' => 'vi',
-    'key' => 'PowerTranz ID',
-    'value' => 'PowerTranz ID',
+    'key' => 'Powertranz ID',
+    'value' => 'Powertranz ID',
   ),
   1431 => 
   array (
     'locale' => 'vi',
-    'key' => 'PowerTranz Password',
-    'value' => 'PowerTranz Password',
+    'key' => 'Powertranz Password',
+    'value' => 'Powertranz Password',
   ),
   1432 => 
   array (
@@ -8639,8 +8639,8 @@ return array (
   1439 => 
   array (
     'locale' => 'vi',
-    'key' => 'Scan to Pay with PowerTranz',
-    'value' => 'Scan to Pay with PowerTranz',
+    'key' => 'Scan to Pay with Powertranz',
+    'value' => 'Scan to Pay with Powertranz',
   ),
   1440 => 
   array (
@@ -8915,8 +8915,8 @@ return array (
   1426 => 
   array (
     'locale' => 'vi',
-    'key' => 'PowerTranz Configuration Required',
-    'value' => 'Yêu cầu Cấu hình PowerTranz',
+    'key' => 'Powertranz Configuration Required',
+    'value' => 'Yêu cầu Cấu hình Powertranz',
   ),
   1427 => 
   array (
@@ -8927,26 +8927,26 @@ return array (
   1428 => 
   array (
     'locale' => 'vi',
-    'key' => 'because PowerTranz payment gateway is not configured',
-    'value' => 'vì cổng thanh toán PowerTranz chưa được cấu hình',
+    'key' => 'because Powertranz payment gateway is not configured',
+    'value' => 'vì cổng thanh toán Powertranz chưa được cấu hình',
   ),
   1429 => 
   array (
     'locale' => 'vi',
-    'key' => 'Please configure the following PowerTranz settings in General Settings',
-    'value' => 'Vui lòng cấu hình các cài đặt PowerTranz sau trong Cài đặt Chung',
+    'key' => 'Please configure the following Powertranz settings in General Settings',
+    'value' => 'Vui lòng cấu hình các cài đặt Powertranz sau trong Cài đặt Chung',
   ),
   1430 => 
   array (
     'locale' => 'vi',
-    'key' => 'PowerTranz ID',
-    'value' => 'ID PowerTranz',
+    'key' => 'Powertranz ID',
+    'value' => 'ID Powertranz',
   ),
   1431 => 
   array (
     'locale' => 'vi',
-    'key' => 'PowerTranz Password',
-    'value' => 'Mật khẩu PowerTranz',
+    'key' => 'Powertranz Password',
+    'value' => 'Mật khẩu Powertranz',
   ),
   1432 => 
   array (
@@ -9005,8 +9005,8 @@ return array (
   1441 => 
   array (
     'locale' => 'vi',
-    'key' => 'Scan to Pay with PowerTranz',
-    'value' => 'Quét để Thanh toán bằng PowerTranz',
+    'key' => 'Scan to Pay with Powertranz',
+    'value' => 'Quét để Thanh toán bằng Powertranz',
   ),
   1442 => 
   array (

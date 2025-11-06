@@ -400,7 +400,7 @@
     </div>
 </section>
 
-<!-- PowerTranz Integration Modal -->
+<!-- Powertranz Integration Modal -->
 <div id="powertranz-integration-modal" tabindex="-1" role="dialog" aria-labelledby="powertranzModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -551,7 +551,7 @@
         $("#app_key").val(code);
     }
 
-    // Handle PTZ/ prefix for PowerTranz hosted page
+    // Handle PTZ/ prefix for Powertranz hosted page
     $('form').on('submit', function() {
         var hostedPageInput = $('input[name="powertranz_hosted_page"]');
         var hostedPageValue = hostedPageInput.val().trim();

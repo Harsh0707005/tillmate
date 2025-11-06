@@ -8560,8 +8560,8 @@ return array (
   1426 => 
   array (
     'locale' => 'de',
-    'key' => 'PowerTranz Configuration Required',
-    'value' => 'PowerTranz-Konfiguration erforderlich',
+    'key' => 'Powertranz Configuration Required',
+    'value' => 'Powertranz-Konfiguration erforderlich',
   ),
   1427 => 
   array (
@@ -8572,26 +8572,26 @@ return array (
   1428 => 
   array (
     'locale' => 'de',
-    'key' => 'because PowerTranz payment gateway is not configured',
-    'value' => 'weil das PowerTranz-Zahlungsgateway nicht konfiguriert ist',
+    'key' => 'because Powertranz payment gateway is not configured',
+    'value' => 'weil das Powertranz-Zahlungsgateway nicht konfiguriert ist',
   ),
   1429 => 
   array (
     'locale' => 'de',
-    'key' => 'Please configure the following PowerTranz settings in General Settings',
-    'value' => 'Bitte konfigurieren Sie die folgenden PowerTranz-Einstellungen in den Allgemeinen Einstellungen',
+    'key' => 'Please configure the following Powertranz settings in General Settings',
+    'value' => 'Bitte konfigurieren Sie die folgenden Powertranz-Einstellungen in den Allgemeinen Einstellungen',
   ),
   1430 => 
   array (
     'locale' => 'de',
-    'key' => 'PowerTranz ID',
-    'value' => 'PowerTranz-ID',
+    'key' => 'Powertranz ID',
+    'value' => 'Powertranz-ID',
   ),
   1431 => 
   array (
     'locale' => 'de',
-    'key' => 'PowerTranz Password',
-    'value' => 'PowerTranz-Passwort',
+    'key' => 'Powertranz Password',
+    'value' => 'Powertranz-Passwort',
   ),
   1432 => 
   array (
@@ -8650,8 +8650,8 @@ return array (
   1441 => 
   array (
     'locale' => 'de',
-    'key' => 'Scan to Pay with PowerTranz',
-    'value' => 'Scannen Sie, um mit PowerTranz zu bezahlen',
+    'key' => 'Scan to Pay with Powertranz',
+    'value' => 'Scannen Sie, um mit Powertranz zu bezahlen',
   ),
   1442 => 
   array (

@@ -297,7 +297,7 @@ class SettingController extends Controller
         }
         $general_setting->save();
         cache()->forget('general_setting');
-        cache()->forget('powertranz_config'); // Clear PowerTranz config cache when settings are updated
+        cache()->forget('powertranz_config'); // Clear Powertranz config cache when settings are updated
 
         return redirect()->back()->with('message', __('db.Data updated successfully'));
     }

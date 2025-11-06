@@ -1689,7 +1689,7 @@ class SaleController extends Controller
             $numberOfInvoice = Sale::count();
             $custom_fields = CustomField::where('belongs_to', 'sale')->get();
 
-            // Get PowerTranz configuration for QR payment button
+            // Get Powertranz configuration for QR payment button
             $powertranz_config = Cache::remember('powertranz_config', 60*60*24*30, function () {
                 $setting = GeneralSetting::latest()->first();
                 return [

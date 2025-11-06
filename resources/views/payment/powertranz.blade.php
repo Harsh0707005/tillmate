@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment - PowerTranz</title>
+    <title>Payment - Powertranz</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body { 
@@ -165,7 +165,7 @@
     <div class="payment-container">
         <div class="payment-header">
             <h2><i class="fas fa-credit-card"></i> Secure Payment</h2>
-            <p class="mb-0">Complete your payment securely with PowerTranz</p>
+            <p class="mb-0">Complete your payment securely with Powertranz</p>
         </div>
         
         <div class="payment-body">
@@ -330,7 +330,7 @@
                     throw new Error(result.error || 'Payment initiation failed');
                 }
 
-                console.log('PowerTranz Response:', result);
+                console.log('Powertranz Response:', result);
 
                 // Handle 3DS2 authentication required (SP4)
                 if (result.status === '3ds2_required' && result.isoResponseCode === 'SP4') {
@@ -338,7 +338,7 @@
                     
                     // Store order ID for later use
                     const powerTranzOrderId = result.orderId;
-                    console.log('PowerTranz Order ID:', powerTranzOrderId);
+                    console.log('Powertranz Order ID:', powerTranzOrderId);
                     
                     // Note: SpiToken expires in 5 minutes - user must complete 3DS2 quickly
                     console.log('⚠️ SpiToken expires in 5 minutes - complete 3DS2 authentication quickly');

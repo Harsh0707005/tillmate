@@ -42,12 +42,12 @@ Route::post('payment/{payment_method}/pay', 'Payment\PaymentController@paymentPa
 Route::post('payment/{payment_method}/pay/confirm', 'Payment\PaymentController@paymentPayConfirm')->name('payment.pay.confirm');
 Route::post('payment/{payment_method}/pay/cancel', 'Payment\PaymentController@paymentPayCancel')->name('payment.pay.cancel');
 
-// PowerTranz Payment Gateway
-Route::get('/powertranz/payment', 'Payment\PowerTranzController@showPaymentPage')->name('powertranz.payment');
-Route::post('/powertranz/initiate-payment', 'Payment\PowerTranzController@initiatePayment')->name('powertranz.initiate');
-Route::post('/powertranz/payment-response', 'Payment\PowerTranzController@paymentResponse')->name('powertranz.response');
-Route::get('/powertranz/config', 'Payment\PowerTranzController@getConfig')->name('powertranz.config');
-Route::get('/powertranz/validate-settings', 'Payment\PowerTranzController@validateSettings')->name('powertranz.validate');
+// Powertranz Payment Gateway
+Route::get('/powertranz/payment', 'Payment\PowertranzController@showPaymentPage')->name('powertranz.payment');
+Route::post('/powertranz/initiate-payment', 'Payment\PowertranzController@initiatePayment')->name('powertranz.initiate');
+Route::post('/powertranz/payment-response', 'Payment\PowertranzController@paymentResponse')->name('powertranz.response');
+Route::get('/powertranz/config', 'Payment\PowertranzController@getConfig')->name('powertranz.config');
+Route::get('/powertranz/validate-settings', 'Payment\PowertranzController@validateSettings')->name('powertranz.validate');
 
 // Paystack
 Route::get('/payment/paystack/pay/callback', 'Payment\PaymentController@handleGatewayCallback')->name('payment.pay.callback');

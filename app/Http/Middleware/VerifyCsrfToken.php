@@ -24,7 +24,7 @@ class VerifyCsrfToken extends Middleware
         'powertranz/payment-response/*',
         'api/powertranz-transaction-update-status',
         'powertranz-transaction-update-status',
-        // Exempt tenant PowerTranz status update endpoint
+        // Exempt tenant Powertranz status update endpoint
         'powertranz-transaction-update',
         'powertranz-transaction-update/*',
     ];

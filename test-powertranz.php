@@ -1,5 +1,5 @@
 <?php
-// Simple PowerTranz credential test script
+// Simple Powertranz credential test script
 require_once __DIR__ . '/vendor/autoload.php';
 
 use Illuminate\Support\Facades\Http;
@@ -39,7 +39,7 @@ $testRequest = [
     ]
 ];
 
-echo "Testing PowerTranz Credentials...\n";
+echo "Testing Powertranz Credentials...\n";
 echo "Merchant ID: $powerTranzId\n";
 echo "Password: " . substr($powerTranzPassword, 0, 3) . "***\n\n";
 
@@ -58,8 +58,8 @@ foreach ($endpoints as $name => $url) {
     curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($testRequest));
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_HTTPHEADER, [
-        'PowerTranz-PowerTranzId: ' . $powerTranzId,
-        'PowerTranz-PowerTranzPassword: ' . $powerTranzPassword,
+        'Powertranz-PowertranzId: ' . $powerTranzId,
+        'Powertranz-PowertranzPassword: ' . $powerTranzPassword,
         'Content-Type: application/json'
     ]);
     curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);

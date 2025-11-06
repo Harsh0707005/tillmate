@@ -688,7 +688,7 @@ class HomeController extends Controller
         }
     }
 
-    public function createPowerTranzTransaction(Request $request)
+    public function createPowertranzTransaction(Request $request)
     {
         try {
             // Get parameters from request or use defaults
@@ -697,7 +697,7 @@ class HomeController extends Controller
             $description = $request->input('description', 'Card Payment');
             
             // Check if transaction already exists
-            $existingTransaction = \App\Models\TenantPowerTranzTransaction::where('order_id', $orderId)->first();
+            $existingTransaction = \App\Models\TenantPowertranzTransaction::where('order_id', $orderId)->first();
             
             if ($existingTransaction) {
                 return response()->json([
@@ -707,8 +707,8 @@ class HomeController extends Controller
                 ]);
             }
 
-            // Create new PowerTranz transaction
-            $transaction = \App\Models\TenantPowerTranzTransaction::create([
+            // Create new Powertranz transaction
+            $transaction = \App\Models\TenantPowertranzTransaction::create([
                 'order_id' => $orderId,
                 'amount' => $amount,
                 'status' => 'pending'
@@ -716,7 +716,7 @@ class HomeController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'PowerTranz transaction created successfully',
+                'message' => 'Powertranz transaction created successfully',
                 'transaction' => $transaction
             ]);
         } catch (\Exception $e) {
@@ -727,11 +727,11 @@ class HomeController extends Controller
         }
     }
 
-    public function getPowerTranzTransactionStatus($order_id)
+    public function getPowertranzTransactionStatus($order_id)
     {
         try {
             // Find the transaction by order_id
-            $transaction = \App\Models\TenantPowerTranzTransaction::where('order_id', $order_id)->first();
+            $transaction = \App\Models\TenantPowertranzTransaction::where('order_id', $order_id)->first();
             
             if (!$transaction) {
                 return response()->json([
@@ -760,7 +760,7 @@ class HomeController extends Controller
         }
     }
 
-    public function updatePowerTranzTransactionStatus(Request $request)
+    public function updatePowertranzTransactionStatus(Request $request)
     {
         try {
             $validated = $request->validate([
@@ -769,7 +769,7 @@ class HomeController extends Controller
                 'transaction_id' => 'nullable|string',
             ]);
 
-            $transaction = \App\Models\TenantPowerTranzTransaction::where('order_id', $validated['order_id'])->first();
+            $transaction = \App\Models\TenantPowertranzTransaction::where('order_id', $validated['order_id'])->first();
             if (!$transaction) {
                 return response()->json([
                     'success' => false,

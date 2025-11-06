@@ -11,7 +11,7 @@ $subdomain = isset($_GET['subdomain']) ? $_GET['subdomain'] : 'tillmatepos';
 // Log the received parameters for debugging
 error_log("QR Code Generation - Amount: $amount, Order ID: $orderId, Description: $description, Subdomain: $subdomain");
 
-// Build PowerTranz payment URL using main domain
+// Build Powertranz payment URL using main domain
 $baseUrl = 'https://tillmatepos.com';
 $url = $baseUrl . '/powertranz/payment?' . http_build_query([
     'amount' => $amount,
