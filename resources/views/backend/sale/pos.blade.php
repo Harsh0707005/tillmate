@@ -429,11 +429,8 @@
                 <div id="collapseProducts" class="">
                     <div class="d-flex justify-content-between product-btns">
 
-                        <!-- <button class="btn btn-block btn-primary mt-0 ml-1 mr-1" id="category-filter">{{__('db.category')}}</button>
-
-                        <button class="btn btn-block btn-info mt-0 ml-1 mr-1" id="brand-filter">{{__('db.Brand')}}</button> -->
-
                         <button class="btn btn-block btn-danger mt-0 ml-1 mr-1" id="featured-filter">{{__('db.Featured')}}</button>
+                        <button class="btn btn-block btn-primary mt-0 ml-1 mr-1" id="category-filter">{{__('db.category')}}</button>
                         <button class="btn btn-block btn-warning mt-0 ml-1 mr-1" id="ppn-filter">{{__('db.Top ups & Gift Cards')}}</button>
                     </div>
                 </div>
