@@ -218,16 +218,16 @@
                 <li id="sale-create-menu"><a href="{{route('sales.create')}}">{{__('db.Add Sale')}}</a></li>
                 <li id="sale-import-menu"><a href="{{url('sales/sale_by_csv')}}">{{__('db.Import Sale By CSV')}}</a></li>
                 @endif
-                @if($packing_slip_challan_active)
-                <li id="packing-list-menu"><a href="{{route('packingSlip.index')}}">{{__('db.Packing Slip List')}}</a></li>
+                <!-- @if($packing_slip_challan_active) -->
+                <!-- <li id="packing-list-menu"><a href="{{route('packingSlip.index')}}">{{__('db.Packing Slip List')}}</a></li> -->
                 <!-- <li id="challan-list-menu"><a href="{{route('challan.index')}}">{{__('db.Challan List')}}</a></li>
                 @endif -->
                 <!-- @if($delivery_permission_active)
                 <li id="delivery-menu"><a href="{{route('delivery.index')}}">{{__('db.Delivery List')}}</a></li>
                 @endif -->
-                @if($gift_card_permission_active)
+                <!-- @if($gift_card_permission_active)
                 <li id="gift-card-menu"><a href="{{route('gift_cards.index')}}">Gift Cards</a> </li>
-                @endif
+                @endif -->
                 @if($coupon_permission_active)
                 <li id="coupon-menu"><a href="{{route('coupons.index')}}">Coupons</a> </li>
                 @endif
