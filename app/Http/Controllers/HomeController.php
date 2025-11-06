@@ -141,6 +141,11 @@ class HomeController extends Controller
             }
         }
 
+        // Redirect cashiers (role_id = 4) to POS
+        if(Auth::user()->role_id == 4) {
+            return redirect('/pos');
+        }
+
         if(Auth::user()->role_id == 5) {
             $customer = Customer::select('id', 'points')->where('user_id', Auth::id())->first();
             $lims_sale_data = Sale::with('warehouse')->where('customer_id', $customer->id)->orderBy('created_at', 'desc')->get();
