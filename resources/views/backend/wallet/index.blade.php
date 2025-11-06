@@ -8,10 +8,12 @@
                 <div>
                     <h5 class="mb-0">Wallet Balance</h5>
                     <h3 class="mb-0">
-                        {{ $wallet ? number_format((float) $wallet->balance, 2) : number_format(0, 2) }}
                         @if($wallet && $wallet->currency)
-                            <span class="text-muted" style="font-size: 0.85em;">{{ $wallet->currency }}</span>
+                            <span class="text-muted" style="font-size: 0.85em; font-weight: 400;">{{ $wallet->currency }}</span>
+                        @else
+                            <span class="text-muted" style="font-size: 0.85em; font-weight: 400;">USD</span>
                         @endif
+                        <span class="ml-1">{{ $wallet ? number_format((float) $wallet->balance, 2) : number_format(0, 2) }}</span>
                     </h3>
                     @if($wallet)
                     <div class="mt-3">
@@ -19,30 +21,30 @@
                             <div class="mr-4 text-center">
                                 <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center" style="width:44px;height:44px;">1</div>
                                 <div class="mt-2 small text-muted">Tillmate Received</div>
-                                <div class="font-weight-bold">{{ number_format((float) ($stripeCompleted ?? 0), 2) }} {{ $wallet->currency }}</div>
+                                <div class="font-weight-bold">{{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($stripeCompleted ?? 0), 2) }}</div>
                             </div>
                             <div class="flex-fill" style="height:2px;background:linear-gradient(90deg,#ccc,#999);"></div>
                             <div class="mx-4 text-center">
                                 <div class="rounded-circle bg-warning text-white d-inline-flex align-items-center justify-content-center" style="width:44px;height:44px;">2</div>
                                 <div class="mt-2 small text-muted">Processing PPN Transactions</div>
-                                <div class="font-weight-bold">{{ number_format((float) ($ppnPendingNonHold ?? 0), 2) }} {{ $wallet->currency }}</div>
-                                <div class="small text-muted">Processing: {{ number_format((float) ($ppnProcessingNonHold ?? 0), 2) }}</div>
+                                <div class="font-weight-bold">{{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($ppnPendingNonHold ?? 0), 2) }}</div>
+                                <div class="small text-muted">Processing: {{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($ppnProcessingNonHold ?? 0), 2) }}</div>
                             </div>
                             <div class="flex-fill" style="height:2px;background:linear-gradient(90deg,#ccc,#999);"></div>
                             <div class="mx-4 text-center">
                                 <div class="rounded-circle bg-secondary text-white d-inline-flex align-items-center justify-content-center" style="width:44px;height:44px;">3</div>
                                 <div class="mt-2 small text-muted">PPN Hold</div>
-                                <div class="font-weight-bold">{{ number_format((float) ($wallet->ppn_hold ?? 0), 2) }} {{ $wallet->currency }}</div>
-                                <div class="small text-muted">Hold Pending: {{ number_format((float) ($ppnPendingHold ?? 0), 2) }}</div>
+                                <div class="font-weight-bold">{{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($wallet->ppn_hold ?? 0), 2) }}</div>
+                                <div class="small text-muted">Hold Pending: {{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($ppnPendingHold ?? 0), 2) }}</div>
                             </div>
                             <div class="flex-fill" style="height:2px;background:linear-gradient(90deg,#ccc,#999);"></div>
                             <div class="ml-4 text-center">
                                 <div class="rounded-circle bg-success text-white d-inline-flex align-items-center justify-content-center" style="width:44px;height:44px;">4</div>
                                 <div class="mt-2 small text-muted">Available</div>
-                                <div class="font-weight-bold">{{ number_format((float) ($wallet->balance ?? 0), 2) }} {{ $wallet->currency }}</div>
+                                <div class="font-weight-bold">{{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($wallet->balance ?? 0), 2) }}</div>
                             </div>
                         </div>
-                        <div class="mt-2 small text-muted">Stripe Pending: {{ number_format((float) ($stripePending ?? 0), 2) }} {{ $wallet->currency }}</div>
+                        <div class="mt-2 small text-muted">Stripe Pending: {{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($stripePending ?? 0), 2) }}</div>
                     </div>
                     @endif
                 </div>
@@ -58,22 +60,22 @@
 				<ul class="timeline list-unstyled">
 					<li class="mb-3">
 						<strong>Stripe Payment</strong>
-						<div class="small text-muted">Pending: {{ number_format((float) ($stripePending ?? 0), 2) }} | Completed: {{ number_format((float) ($stripeCompleted ?? 0), 2) }}</div>
+						<div class="small text-muted">Pending: {{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($stripePending ?? 0), 2) }} | Completed: {{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($stripeCompleted ?? 0), 2) }}</div>
 					</li>
 					<li class="mb-3">
                     <strong>PPN Transactions</strong>
-						<div class="small text-muted">Pending: {{ number_format((float) ($ppnPendingNonHold ?? 0), 2) }} | Processing: {{ number_format((float) ($ppnProcessingNonHold ?? 0), 2) }}</div>
+						<div class="small text-muted">Pending: {{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($ppnPendingNonHold ?? 0), 2) }} | Processing: {{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($ppnProcessingNonHold ?? 0), 2) }}</div>
 						@if(isset($currentBatch) && $currentBatch)
-						<div class="small text-muted">Current Batch #{{ $currentBatch->id }} — Total: {{ number_format((float) $currentBatch->total, 2) }}</div>
+						<div class="small text-muted">Current Batch #{{ $currentBatch->id }} — Total: {{ $wallet->currency ?? 'USD' }} {{ number_format((float) $currentBatch->total, 2) }}</div>
 						@endif
 					</li>
 					<li class="mb-3">
 						<strong>PPN Hold</strong>
-						<div class="small text-muted">Hold: {{ number_format((float) ($wallet->ppn_hold ?? 0), 2) }} | Hold Pending: {{ number_format((float) ($ppnPendingHold ?? 0), 2) }}</div>
+						<div class="small text-muted">Hold: {{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($wallet->ppn_hold ?? 0), 2) }} | Hold Pending: {{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($ppnPendingHold ?? 0), 2) }}</div>
 					</li>
 					<li>
 						<strong>Available</strong>
-						<div class="small text-muted">Balance: {{ number_format((float) ($wallet->balance ?? 0), 2) }}</div>
+						<div class="small text-muted">Balance: {{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($wallet->balance ?? 0), 2) }}</div>
 					</li>
 				</ul>
 			</div>
@@ -85,7 +87,7 @@
 			<div class="card-header d-flex justify-content-between align-items-center">
 				<strong>PPN Transactions</strong>
 				@if(isset($currentBatch) && $currentBatch)
-					<span class="text-muted" style="font-size: 0.9em;">Current Batch: #{{ $currentBatch->id }} ({{ ucfirst($currentBatch->status) }}) — Total: {{ number_format((float) $currentBatch->total, 2) }} {{ $wallet->currency ?? 'USD' }}</span>
+					<span class="text-muted" style="font-size: 0.9em;">Current Batch: #{{ $currentBatch->id }} ({{ ucfirst($currentBatch->status) }}) — Total: {{ $wallet->currency ?? 'USD' }} {{ number_format((float) $currentBatch->total, 2) }}</span>
 				@endif
 			</div>
 			<div class="card-body p-0">
@@ -108,8 +110,8 @@
 									<td>{{ $ptx->created_at?->format('Y-m-d H:i') }}</td>
 									<td>{{ $ptx->isHoldTransaction ? 'Hold' : 'Non-Hold' }}</td>
 									<td><span class="badge badge-{{ $ptx->status === 'completed' ? 'success' : ($ptx->status === 'pending' ? 'warning' : ($ptx->status === 'processing' ? 'primary' : 'secondary')) }}">{{ ucfirst($ptx->status) }}</span></td>
-									<td>{{ number_format((float) $ptx->amount, 2) }}</td>
-									<td>{{ $ptx->currency }}</td>
+									<td><strong>{{ $ptx->currency ?? ($wallet->currency ?? 'USD') }} {{ number_format((float) $ptx->amount, 2) }}</strong></td>
+									<td>{{ $ptx->currency ?? ($wallet->currency ?? 'USD') }}</td>
 									<td>
 										@if($ptx->isHoldTransaction)
 											<span class="text-muted">N/A</span>
@@ -155,7 +157,7 @@
 												</div>
 											</div>
 											@if(!$ptx->isHoldTransaction && $ptx->batch)
-											<div class="small text-muted pb-3">Batch #{{ $ptx->batch->id }} — {{ ucfirst($ptx->batch->status) }} | Batch Total: {{ number_format((float) $ptx->batch->total, 2) }} {{ $wallet->currency ?? 'USD' }}</div>
+											<div class="small text-muted pb-3">Batch #{{ $ptx->batch->id }} — {{ ucfirst($ptx->batch->status) }} | Batch Total: {{ $wallet->currency ?? 'USD' }} {{ number_format((float) $ptx->batch->total, 2) }}</div>
 											@endif
 										@endif
 									</td>
