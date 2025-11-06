@@ -44,7 +44,7 @@
                                 <div class="font-weight-bold">{{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($wallet->balance ?? 0), 2) }}</div>
                             </div>
                         </div>
-                        <div class="mt-2 small text-muted">Stripe Pending: {{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($stripePending ?? 0), 2) }}</div>
+                        <div class="mt-2 small text-muted">Payment Pending: {{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($stripePending ?? 0), 2) }}</div>
                     </div>
                     @endif
                 </div>
@@ -59,7 +59,7 @@
 			<div class="card-body">
 				<ul class="timeline list-unstyled">
 					<li class="mb-3">
-						<strong>Stripe Payment</strong>
+						<strong>Payments</strong>
 						<div class="small text-muted">Pending: {{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($stripePending ?? 0), 2) }} | Completed: {{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($stripeCompleted ?? 0), 2) }}</div>
 					</li>
 					<li class="mb-3">
@@ -196,7 +196,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary" id="btn-topup-start">Pay with Stripe</button>
+                <button type="button" class="btn btn-primary" id="btn-topup-start">Pay</button>
             </div>
         </div>
     </div>
@@ -250,7 +250,7 @@
         $('#wallet-topup-amount').val('');
         clientSecret = null;
         currentTxRef = null;
-        $('#btn-topup-start').text('Pay with Stripe').prop('disabled', false);
+        $('#btn-topup-start').text('Pay').prop('disabled', false);
         $('#wallet-topup-modal').modal('show');
     });
 
