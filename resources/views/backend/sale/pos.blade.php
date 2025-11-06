@@ -219,6 +219,19 @@
     /* Ensure grand total sits flush with payment options */
     .payment-amount { margin-bottom: 0 !important; }
     .payment-options { margin-top: 0 !important; }
+    /* POS Calculator */
+    .pos-calculator{width:100%;max-width:320px;margin:0 auto;background:#fff;border-radius:14px;box-shadow:0 10px 25px rgba(0,0,0,.08);padding:14px}
+    .pos-calculator .calc-display{height:56px;border:1px solid #e0e7ef;border-radius:10px;font-size:26px;font-weight:600;text-align:right;padding:8px 12px;outline:0;width:100%;max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+    .pos-calculator .keys{display:grid;grid-template-columns:repeat(4,1fr);grid-gap:10px;margin-top:14px}
+    .pos-calculator .keys .btn{border-radius:10px;font-weight:600;padding:10px 0}
+    .pos-calculator .btn-op{background:#f3f4f6;color:#5e5873}
+    .pos-calculator .btn-ac{background:#e74c3c;color:#fff}
+    .pos-calculator .btn-ce{background:#f39c12;color:#fff}
+    .pos-calculator .btn-eq{background:#6f42c1;color:#fff}
+    .pos-calculator .btn-num{background:#ffffff;border:1px solid #e9ecef}
+    .pos-calculator-float{position:fixed;top:80px;right:20px;z-index:1065;display:none;width:320px}
+    .pos-calculator .pos-calculator-header{display:flex;align-items:center;justify-content:space-between;cursor:move;padding:6px 8px;margin-bottom:8px;background:#f8f9fa;border:1px solid #e0e7ef;border-radius:10px}
+    .pos-calculator .pos-calculator-header .close-calc{border:none;background:transparent;font-size:18px;line-height:1;padding:0 6px;color:#6c757d}
 </style>
 @endpush
 @section('content')
@@ -268,6 +281,9 @@
                             @if($pos_setting_permission_active)
                             <li class="nav-item"><a class="dropdown-item" data-toggle="tooltip" href="{{route('setting.pos')}}" title="{{__('db.POS Setting')}}"><i class="dripicons-gear"></i></a> </li>
                             @endif
+                            <li class="nav-item d-none d-lg-block">
+                                <a href="#" id="pos-calculator-btn" title="Calculator"><i class="fa fa-calculator"></i></a>
+                            </li>
                             <li class="nav-item">
                                 <a href="{{route('sales.printLastReciept')}}" data-toggle="tooltip" title="{{__('db.Print Last Reciept')}}"><i class="dripicons-print"></i></a>
                             </li>
@@ -1782,6 +1798,44 @@
 <div style="width:100%;max-width:350px;position:fixed;top:5%;left:50%;transform:translateX(-50%);z-index:999">
     <button type="button" class="btn btn-danger" id="closeScannerBtn" style="display:none"><i class="fa fa-close"></i></button>
     <div id="reader" style="width:100%;"></div>
+</div>
+
+<!-- Floating POS Calculator (draggable) -->
+<div id="pos-calculator-float" class="pos-calculator-float">
+    <div class="pos-calculator">
+        <div class="pos-calculator-header">
+            <span><i class="fa fa-calculator mr-1"></i>Calculator</span>
+            <button type="button" class="close-calc" aria-label="Close">&times;</button>
+        </div>
+        <input id="calc-display" type="text" class="calc-display" value="0" readonly>
+        <div class="keys">
+            <button class="btn btn-ac calc-btn" data-value="AC">AC</button>
+            <button class="btn btn-ce calc-btn" data-value="CE">CE</button>
+            <button class="btn btn-op calc-btn" data-value="%">%</button>
+            <button class="btn btn-op calc-btn" data-value="÷">÷</button>
+
+            <button class="btn btn-num calc-btn" data-value="7">7</button>
+            <button class="btn btn-num calc-btn" data-value="8">8</button>
+            <button class="btn btn-num calc-btn" data-value="9">9</button>
+            <button class="btn btn-op calc-btn" data-value="x">x</button>
+
+            <button class="btn btn-num calc-btn" data-value="4">4</button>
+            <button class="btn btn-num calc-btn" data-value="5">5</button>
+            <button class="btn btn-num calc-btn" data-value="6">6</button>
+            <button class="btn btn-op calc-btn" data-value="-">-</button>
+
+            <button class="btn btn-num calc-btn" data-value="1">1</button>
+            <button class="btn btn-num calc-btn" data-value="2">2</button>
+            <button class="btn btn-num calc-btn" data-value="3">3</button>
+            <button class="btn btn-op calc-btn" data-value="+">+</button>
+
+            <button class="btn btn-num calc-btn" data-value="0">0</button>
+            <button class="btn btn-num calc-btn" data-value=".">.</button>
+            <div></div>
+            <button class="btn btn-eq calc-btn" data-value="=">=</button>
+        </div>
+    </div>
+    
 </div>
 
 @endsection
@@ -5282,6 +5336,59 @@ $(document).ready(function(){
         $('#qr-payment-btn').trigger('click');
     });
 
+</script>
+
+<script>
+// Floating, draggable POS calculator
+$(function(){
+    var expr = '0';
+    var lastWasEquals = false;
+
+    function updateDisplay(){ $('#calc-display').val(expr); }
+    function isOperator(ch){ return ['+','-','x','÷','*','/'].indexOf(ch) !== -1; }
+    function appendNumber(num){ expr = (lastWasEquals || expr === '0') ? (''+num) : (expr + num); lastWasEquals=false; }
+    function appendDot(){ var parts = expr.split(/([+\-x÷*/])/); var last = parts[parts.length-1]||''; if(last.indexOf('.')===-1){ expr += '.'; } }
+    function appendOperator(op){ lastWasEquals=false; if(!expr) return; var lastChar = expr.slice(-1); expr = isOperator(lastChar) ? expr.slice(0,-1)+op : expr+op; }
+    function toPercent(){ var parts = expr.split(/([+\-x÷*/])/); var last = parts.pop(); var op = parts.pop()||''; var head = parts.join(''); var n = parseFloat(last||'0'); expr = head + op + (n/100); }
+    function evaluate(){ if(!expr) return; var sanitized = expr.replace(/x/g,'*').replace(/÷/g,'/'); if(!/^[-+*/.0-9\s]+$/.test(sanitized)) return; try{ var result = Function('"use strict";return ('+sanitized+')')(); if(typeof result==='number'&&isFinite(result)){ expr=(Math.round(result*1e12)/1e12).toString(); lastWasEquals=true; } }catch(e){} }
+
+    // Toggle open/close
+    $(document).on('click', '#pos-calculator-btn', function(e){ e.preventDefault(); $('#pos-calculator-float').toggle(); updateDisplay(); });
+    $(document).on('click', '#pos-calculator-float .close-calc', function(){ $('#pos-calculator-float').hide(); });
+
+    // Dragging logic
+    (function(){
+        var $box = $('#pos-calculator-float');
+        var $handle = $box.find('.pos-calculator-header');
+        var dragging = false, startX=0, startY=0, startLeft=0, startTop=0;
+        $handle.on('mousedown', function(ev){
+            dragging = true;
+            startX = ev.clientX; startY = ev.clientY;
+            var rect = $box[0].getBoundingClientRect();
+            startLeft = rect.left; startTop = rect.top;
+            $box.css({left: startLeft+'px', top: startTop+'px', right: 'auto'});
+            $(document).on('mousemove.calcdrag', onMove).on('mouseup.calcdrag', onUp);
+            ev.preventDefault();
+        });
+        function onMove(ev){ if(!dragging) return; var dx = ev.clientX - startX; var dy = ev.clientY - startY; $box.css({left: (startLeft+dx)+'px', top: (startTop+dy)+'px'}); }
+        function onUp(){ dragging = false; $(document).off('mousemove.calcdrag mouseup.calcdrag'); }
+    })();
+
+    // Calculator buttons
+    $(document).on('click','.calc-btn',function(){
+        var v = $(this).data('value');
+        switch(v){
+            case 'AC': expr='0'; lastWasEquals=false; break;
+            case 'CE': expr = expr.length>1 ? expr.slice(0,-1) : '0'; break;
+            case '%': toPercent(); break;
+            case '+': case '-': case 'x': case '÷': appendOperator(v); break;
+            case '.': appendDot(); break;
+            case '=': evaluate(); break;
+            default: appendNumber(String(v));
+        }
+        updateDisplay();
+    });
+});
 </script>
 
 @endpush
