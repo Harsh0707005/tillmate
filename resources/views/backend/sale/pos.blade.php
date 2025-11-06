@@ -1624,18 +1624,18 @@
                                                     <td id="credit_card_payment" class="text-right"></td>
                                                 </tr>
                                                 @endif
-                                                @if(in_array("cheque",$options))
+                                                <!-- @if(in_array("cheque",$options))
                                                 <tr>
                                                     <td>{{__('db.Cheque Payment')}}:</td>
                                                     <td id="cheque_payment" class="text-right"></td>
                                                 </tr>
-                                                @endif
-                                                @if(in_array("gift_card",$options))
+                                                @endif -->
+                                                <!-- @if(in_array("gift_card",$options))
                                                 <tr>
                                                     <td>{{__('db.Gift Card Payment')}}:</td>
                                                     <td id="gift_card_payment" class="text-right"></td>
                                                 </tr>
-                                                @endif
+                                                @endif -->
                                                 @if(in_array("deposit",$options))
                                                 <tr>
                                                     <td>{{__('db.Deposit Payment')}}:</td>
