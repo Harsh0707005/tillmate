@@ -724,5 +724,8 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
                 Route::post('api-install', 'apiInstall')->name('api.install');
             });
 
+            // Tenant Subscription Management
+            Route::post('tenant/cancel-subscription', [\App\Http\Controllers\TenantSubscriptionController::class, 'cancelSubscription'])->name('tenant.cancel.subscription');
+
         });
 });

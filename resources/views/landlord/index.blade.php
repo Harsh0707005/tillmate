@@ -1282,7 +1282,28 @@
                         return;
                     }
                     
-                    // Step 3: Card saved/payment successful, create tenant
+                    // Step 3: Set default payment method immediately (especially for trials)
+                    if (paymentMethodId && subscriptionData.intent_type === 'setup') {
+                        try {
+                            await fetch('{{ route("stripe.set.default.payment") }}', {
+                                method: 'POST',
+                                headers: { 
+                                    'Content-Type': 'application/json',
+                                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                                },
+                                body: JSON.stringify({
+                                    subscription_id: subscriptionData.subscription_id,
+                                    payment_method_id: paymentMethodId
+                                })
+                            });
+                            console.log('Default payment method set successfully');
+                        } catch (err) {
+                            console.error('Failed to set default payment method:', err);
+                            // Continue anyway - webhook will handle it
+                        }
+                    }
+                    
+                    // Step 4: Card saved/payment successful, create tenant
                     $('#stripe-modal').remove();
                     
                     if (subscriptionData.intent_type === 'setup') {

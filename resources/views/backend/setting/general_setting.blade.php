@@ -339,6 +339,15 @@
                                             <p>{{date($lims_general_setting_data->date_format, strtotime($lims_general_setting_data->expiry_date))}}</p>
                                         </div>
                                     </div>
+                                    <div class="col-md-12 mt-3">
+                                        <div class="alert alert-warning" style="border-radius: 12px; border-left: 4px solid #ffc107;">
+                                            <h6 class="mb-2"><i class="fa fa-exclamation-triangle mr-2"></i>Danger Zone</h6>
+                                            <p class="mb-3" style="font-size: 14px;">Cancel your subscription and permanently delete your account. This action cannot be undone.</p>
+                                            <button type="button" class="btn btn-danger btn-sm" data-toggle="modal" data-target="#cancel-subscription-modal">
+                                                <i class="fa fa-times-circle mr-1"></i> Cancel Subscription & Delete Account
+                                            </button>
+                                        </div>
+                                    </div>
                                 @endif
                             </div>
                             
@@ -399,6 +408,48 @@
         </div>
     </div>
 </section>
+
+<!-- Cancel Subscription Modal -->
+<div id="cancel-subscription-modal" tabindex="-1" role="dialog" aria-labelledby="cancelSubscriptionLabel" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog">
+        <div class="modal-content" style="border-radius: 16px; border: none;">
+            <div class="modal-header" style="background: #dc3545; color: white; border-radius: 16px 16px 0 0;">
+                <h5 class="modal-title" id="cancelSubscriptionLabel">
+                    <i class="fa fa-exclamation-triangle mr-2"></i> Confirm Account Deletion
+                </h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close" style="opacity: 1;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="padding: 30px;">
+                <div class="text-center mb-4">
+                    <i class="fa fa-exclamation-circle" style="font-size: 64px; color: #dc3545;"></i>
+                </div>
+                <h6 class="text-center mb-3" style="font-weight: 600;">Are you absolutely sure?</h6>
+                <p class="text-center mb-4" style="color: #6c757d;">This action will:</p>
+                <ul style="color: #6c757d; line-height: 2;">
+                    <li>Cancel your active subscription immediately</li>
+                    <li>Delete all your data permanently</li>
+                    <li>Remove all users, products, and transactions</li>
+                    <li>This action <strong>cannot be undone</strong></li>
+                </ul>
+                <div class="form-group mt-4">
+                    <label style="font-weight: 600;">Type <code>DELETE</code> to confirm:</label>
+                    <input type="text" id="delete-confirmation-input" class="form-control" placeholder="Type DELETE here" style="border-radius: 8px; border: 2px solid #e5e7eb;">
+                    <small class="text-muted">This is case-sensitive</small>
+                </div>
+            </div>
+            <div class="modal-footer" style="border-top: 1px solid #e5e7eb;">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal" style="border-radius: 8px;">
+                    <i class="fa fa-times mr-1"></i> Cancel
+                </button>
+                <button type="button" id="confirm-delete-btn" class="btn btn-danger" disabled style="border-radius: 8px;">
+                    <i class="fa fa-trash mr-1"></i> Delete Account Permanently
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- Powertranz Integration Modal -->
 <div id="powertranz-integration-modal" tabindex="-1" role="dialog" aria-labelledby="powertranzModalLabel" aria-hidden="true" class="modal fade text-left">
@@ -640,5 +691,71 @@
         height: 256,
     });
     @endif
+
+    // Handle delete confirmation input
+    $('#delete-confirmation-input').on('input', function() {
+        var input = $(this).val();
+        if (input === 'DELETE') {
+            $('#confirm-delete-btn').prop('disabled', false);
+        } else {
+            $('#confirm-delete-btn').prop('disabled', true);
+        }
+    });
+
+    // Reset modal when closed
+    $('#cancel-subscription-modal').on('hidden.bs.modal', function() {
+        $('#delete-confirmation-input').val('');
+        $('#confirm-delete-btn').prop('disabled', true);
+    });
+
+    // Handle account deletion
+    $('#confirm-delete-btn').on('click', function() {
+        var btn = $(this);
+        btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin mr-1"></i> Deleting...');
+        
+        $.ajax({
+            url: '/tenant/cancel-subscription',
+            method: 'POST',
+            headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
+            data: {},
+            success: function(response) {
+                if (response.success) {
+                    // Show success message
+                    $('#cancel-subscription-modal').modal('hide');
+                    
+                    // Create success modal
+                    var successModal = $(
+                        '<div class="modal fade" id="success-modal" tabindex="-1">' +
+                        '<div class="modal-dialog modal-dialog-centered">' +
+                        '<div class="modal-content" style="border-radius: 16px; text-align: center; padding: 30px;">' +
+                        '<i class="fa fa-check-circle" style="font-size: 64px; color: #28a745; margin-bottom: 20px;"></i>' +
+                        '<h5 style="font-weight: 600; margin-bottom: 15px;">Account Deleted Successfully</h5>' +
+                        '<p style="color: #6c757d; margin-bottom: 25px;">Your subscription has been cancelled and all data has been deleted.</p>' +
+                        '<p style="color: #6c757d;">Redirecting to homepage...</p>' +
+                        '</div></div></div>'
+                    );
+                    
+                    $('body').append(successModal);
+                    $('#success-modal').modal({backdrop: 'static', keyboard: false});
+                    
+                    // Redirect after 3 seconds
+                    setTimeout(function() {
+                        window.location.href = response.redirect_url || '/';
+                    }, 3000);
+                } else {
+                    alert('Error: ' + (response.message || 'Failed to delete account'));
+                    btn.prop('disabled', false).html('<i class="fa fa-trash mr-1"></i> Delete Account Permanently');
+                }
+            },
+            error: function(xhr) {
+                var errorMsg = 'An error occurred while deleting your account.';
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMsg = xhr.responseJSON.message;
+                }
+                alert('Error: ' + errorMsg);
+                btn.prop('disabled', false).html('<i class="fa fa-trash mr-1"></i> Delete Account Permanently');
+            }
+        });
+    });
 </script>
 @endpush

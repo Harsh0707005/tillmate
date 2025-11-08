@@ -167,6 +167,11 @@ class StripeSubscriptionController extends Controller
                 $this->handleSubscriptionCancellation($subscription);
                 break;
 
+            case 'setup_intent.succeeded':
+                $setupIntent = $event->data->object;
+                $this->handleSetupIntentSucceeded($setupIntent);
+                break;
+
             case 'invoice.payment_succeeded':
                 $invoice = $event->data->object;
                 $this->handlePaymentSucceeded($invoice);
@@ -204,6 +209,10 @@ class StripeSubscriptionController extends Controller
             // If already has default PM on subscription, keep it
             if (!empty($fullSub->default_payment_method)) {
                 $defaultPaymentMethodId = $fullSub->default_payment_method;
+                \Log::info('Subscription already has default payment method', [
+                    'subscription_id' => $fullSub->id,
+                    'payment_method_id' => $defaultPaymentMethodId,
+                ]);
             }
 
             // Try to infer from latest invoice's payment intent (no-trial flows)
@@ -211,12 +220,36 @@ class StripeSubscriptionController extends Controller
                 $pi = $fullSub->latest_invoice->payment_intent;
                 if (!empty($pi->payment_method)) {
                     $defaultPaymentMethodId = $pi->payment_method;
+                    \Log::info('Found payment method from payment intent', [
+                        'subscription_id' => $fullSub->id,
+                        'payment_method_id' => $defaultPaymentMethodId,
+                    ]);
                 }
             }
 
             // Try to infer from pending setup intent (trial flows)
-            if (!$defaultPaymentMethodId && isset($fullSub->pending_setup_intent) && !empty($fullSub->pending_setup_intent->payment_method)) {
-                $defaultPaymentMethodId = $fullSub->pending_setup_intent->payment_method;
+            if (!$defaultPaymentMethodId && isset($fullSub->pending_setup_intent)) {
+                $setupIntentId = is_string($fullSub->pending_setup_intent) 
+                    ? $fullSub->pending_setup_intent 
+                    : $fullSub->pending_setup_intent->id;
+                
+                // Retrieve the full setup intent to get payment method
+                try {
+                    $setupIntent = \Stripe\SetupIntent::retrieve($setupIntentId);
+                    if (!empty($setupIntent->payment_method)) {
+                        $defaultPaymentMethodId = $setupIntent->payment_method;
+                        \Log::info('Found payment method from setup intent', [
+                            'subscription_id' => $fullSub->id,
+                            'setup_intent_id' => $setupIntentId,
+                            'payment_method_id' => $defaultPaymentMethodId,
+                        ]);
+                    }
+                } catch (\Exception $e) {
+                    \Log::warning('Failed to retrieve setup intent', [
+                        'setup_intent_id' => $setupIntentId,
+                        'error' => $e->getMessage(),
+                    ]);
+                }
             }
 
             // If we found a PM, set it as default on both subscription and customer
@@ -224,6 +257,11 @@ class StripeSubscriptionController extends Controller
                 if (empty($fullSub->default_payment_method) || $fullSub->default_payment_method !== $defaultPaymentMethodId) {
                     \Stripe\Subscription::update($fullSub->id, [
                         'default_payment_method' => $defaultPaymentMethodId,
+                    ]);
+
+                    \Log::info('Set default payment method on subscription', [
+                        'subscription_id' => $fullSub->id,
+                        'payment_method_id' => $defaultPaymentMethodId,
                     ]);
                 }
 
@@ -234,20 +272,23 @@ class StripeSubscriptionController extends Controller
                     ],
                 ]);
 
-                \Log::info('Default payment method ensured', [
-                    'subscription_id' => $fullSub->id,
+                \Log::info('Set default payment method on customer invoice settings', [
                     'customer_id' => $fullSub->customer,
                     'payment_method_id' => $defaultPaymentMethodId,
                 ]);
             } else {
                 \Log::warning('No payment method found to set as default', [
                     'subscription_id' => $fullSub->id,
+                    'status' => $fullSub->status,
+                    'has_pending_setup_intent' => !empty($fullSub->pending_setup_intent),
+                    'has_latest_invoice' => !empty($fullSub->latest_invoice),
                 ]);
             }
         } catch (\Exception $e) {
             \Log::error('Failed ensuring default payment method', [
                 'subscription_id' => $subscription->id,
                 'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
             ]);
         }
 
@@ -291,5 +332,59 @@ class StripeSubscriptionController extends Controller
     {
         \Log::warning('Payment failed', ['invoice_id' => $invoice->id]);
         // You can add notification logic here
+    }
+
+    private function handleSetupIntentSucceeded($setupIntent)
+    {
+        try {
+            \Stripe\Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
+
+            \Log::info('Setup intent succeeded', [
+                'setup_intent_id' => $setupIntent->id,
+                'payment_method' => $setupIntent->payment_method ?? 'none',
+                'customer' => $setupIntent->customer ?? 'none',
+            ]);
+
+            // If setup intent has a payment method and customer, find subscription and set default
+            if (!empty($setupIntent->payment_method) && !empty($setupIntent->customer)) {
+                // Find all active subscriptions for this customer
+                $subscriptions = \Stripe\Subscription::all([
+                    'customer' => $setupIntent->customer,
+                    'status' => 'trialing',
+                    'limit' => 10,
+                ]);
+
+                foreach ($subscriptions->data as $subscription) {
+                    // Set default payment method on subscription
+                    if (empty($subscription->default_payment_method) || $subscription->default_payment_method !== $setupIntent->payment_method) {
+                        \Stripe\Subscription::update($subscription->id, [
+                            'default_payment_method' => $setupIntent->payment_method,
+                        ]);
+
+                        \Log::info('Set default payment method from setup intent', [
+                            'subscription_id' => $subscription->id,
+                            'payment_method_id' => $setupIntent->payment_method,
+                        ]);
+                    }
+
+                    // Also set on customer invoice settings
+                    \Stripe\Customer::update($setupIntent->customer, [
+                        'invoice_settings' => [
+                            'default_payment_method' => $setupIntent->payment_method,
+                        ],
+                    ]);
+
+                    \Log::info('Set default payment method on customer', [
+                        'customer_id' => $setupIntent->customer,
+                        'payment_method_id' => $setupIntent->payment_method,
+                    ]);
+                }
+            }
+        } catch (\Exception $e) {
+            \Log::error('Failed to handle setup intent succeeded', [
+                'setup_intent_id' => $setupIntent->id ?? 'unknown',
+                'error' => $e->getMessage(),
+            ]);
+        }
     }
 }

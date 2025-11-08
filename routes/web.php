@@ -57,6 +57,9 @@ Route::post('/stripe/create-subscription', 'StripeSubscriptionController@createS
 Route::post('/stripe/set-default-payment-method', 'StripeSubscriptionController@setDefaultPaymentMethod')->name('stripe.set.default.payment');
 Route::post('/stripe/webhook', 'StripeSubscriptionController@webhookHandler')->name('stripe.webhook');
 
+// Tenant Subscription Management
+Route::post('/tenant/cancel-subscription', 'TenantSubscriptionController@cancelSubscription')->name('tenant.cancel.subscription');
+
 
 Route::get('clear',function() {
     Artisan::call('optimize:clear');
