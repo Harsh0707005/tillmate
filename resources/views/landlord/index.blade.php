@@ -708,6 +708,30 @@
     </div>
     <!-- end supplier modal -->
 
+    <!-- Account Details modal -->
+    <div id="accountDetailsModal" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Your Account is Ready</h5>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-2">Use these details to sign in to your account:</p>
+                    <div class="mb-2"><strong>Company</strong>: <span id="acc-company"></span></div>
+                    <div class="mb-2"><strong>Username</strong>: <span id="acc-username"></span></div>
+                    <div class="mb-2"><strong>Email</strong>: <span id="acc-email"></span></div>
+                    <div class="mb-2"><strong>Password</strong>: <span id="acc-password"></span></div>
+                    <div class="mb-2"><strong>Login URL</strong>: <a id="acc-login-url" href="#" target="_blank"></a></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" id="account-continue">Continue to Login</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end account details modal -->
+
 
     <!--Plugin js -->
     <script src="{{ asset('landlord/js/plugin.js')}}"></script>
@@ -977,7 +1001,24 @@
                         method: 'POST',
                         data: $.param(formDataWithStripe),
                         success: function(resp) {
-                            window.location.href = resp.redirect_url || '/';
+                            // Prepare and show account details modal
+                            var tenant = $('#auto-subdomain').val();
+                            var company = $('#company_name').val();
+                            var username = $('#auto-username').val();
+                            var email = $('#email').val();
+                            var password = $('#password').val();
+                            var loginUrl = resp.redirect_url || ('https://' + tenant + '.{{ env('CENTRAL_DOMAIN') }}');
+
+                            $('#acc-company').text(company);
+                            $('#acc-username').text(username);
+                            $('#acc-email').text(email);
+                            $('#acc-password').text(password);
+                            $('#acc-login-url').attr('href', loginUrl).text(loginUrl);
+
+                            $('#accountDetailsModal').modal('show');
+                            $('#account-continue').off('click').on('click', function() {
+                                window.location.href = loginUrl;
+                            });
                         },
                         error: function(xhr) {
                             $('p#waiting-msg').text('Account creation failed. Please contact support.');
