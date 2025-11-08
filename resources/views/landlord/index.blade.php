@@ -70,6 +70,246 @@
     .hero-text .heading b {
         font-weight: bold !important;
     }
+    
+    /* Modern Modal Styles */
+    .modern-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(5px);
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 0.3s ease;
+    }
+    
+    .modern-modal-content {
+        background: #fff;
+        padding: 40px;
+        border-radius: 16px;
+        max-width: 480px;
+        width: 90%;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        animation: slideUp 0.3s ease;
+    }
+    
+    .modern-modal h4 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 12px;
+        text-align: center;
+    }
+    
+    .modern-modal p {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 24px;
+        text-align: center;
+    }
+    
+    #card-element {
+        padding: 14px;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        transition: border-color 0.3s;
+        background: #fafafa;
+    }
+    
+    #card-element:focus,
+    #card-element.StripeElement--focus {
+        border-color: #9ca3af;
+        background: #fff;
+        outline: none;
+    }
+    
+    .modern-btn {
+        width: 100%;
+        padding: 14px 24px;
+        font-size: 16px;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-transform: none;
+    }
+    
+    .modern-btn-primary {
+        background: #404eed;
+        color: white;
+    }
+    
+    .modern-btn-primary:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(64, 78, 237, 0.4);
+    }
+    
+    .modern-btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+    
+    .error-message {
+        color: #ef4444;
+        font-size: 14px;
+        margin-top: 12px;
+        text-align: center;
+        display: none;
+    }
+    
+    .error-message.show {
+        display: block;
+    }
+    
+    /* Loading Spinner */
+    .loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(8px);
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+    }
+    
+    .spinner {
+        width: 60px;
+        height: 60px;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        border-top-color: #667eea;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+    
+    .loading-text {
+        color: white;
+        font-size: 18px;
+        font-weight: 500;
+        margin-top: 20px;
+        text-align: center;
+    }
+    
+    .loading-subtext {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 14px;
+        margin-top: 8px;
+        text-align: center;
+    }
+    
+    /* Account Details Modal */
+    .account-modal .modal-content {
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+    
+    .account-modal .modal-header {
+        border-bottom: 1px solid #e5e7eb;
+        padding: 28px 32px;
+        background: #ffffff;
+        border-radius: 16px 16px 0 0;
+    }
+    
+    .account-modal .modal-title {
+        font-size: 24px;
+        font-weight: 700;
+        margin: 0;
+        color: #1f2937;
+    }
+    
+    .account-modal .modal-body {
+        padding: 32px;
+        background: #fafafa;
+    }
+    
+    .account-detail-item {
+        background: #ffffff;
+        padding: 16px 20px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        border: 1px solid #e5e7eb;
+    }
+    
+    .account-detail-item strong {
+        display: block;
+        color: #6b7280;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 6px;
+        font-weight: 600;
+    }
+    
+    .account-detail-item span,
+    .account-detail-item a {
+        color: #1f2937;
+        font-size: 15px;
+        font-weight: 500;
+    }
+    
+    .account-detail-item a {
+        color: #1f2937;
+        text-decoration: none;
+        word-break: break-all;
+    }
+    
+    .account-detail-item a:hover {
+        text-decoration: underline;
+    }
+    
+    .account-modal .modal-footer {
+        border-top: 1px solid #e5e7eb;
+        padding: 20px 32px;
+        background: #ffffff;
+        border-radius: 0 0 16px 16px;
+    }
+    
+    .account-modal .close {
+        color: #6b7280;
+        opacity: 0.6;
+    }
+    
+    .account-modal .close:hover {
+        opacity: 1;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    @keyframes slideUp {
+        from { 
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+    
+    /* Registration Modal Form Inputs */
+    #signupModal .form-control:focus {
+        border-color: #9ca3af;
+        box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.1);
+        outline: none;
+    }
     </style>
 </head>
 
@@ -627,62 +867,62 @@
 
     <div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <button type="button" class="close position-absolute" data-bs-dismiss="modal" data-dismiss="modal" aria-label="Close" style="right: 15px; top: 15px; z-index: 10; font-size: 2.5rem; line-height: 1; padding: 0 0.5rem;">
+            <div class="modal-content" style="border-radius: 16px; border: none;">
+                <button type="button" class="close position-absolute" data-bs-dismiss="modal" data-dismiss="modal" aria-label="Close" style="right: 20px; top: 20px; z-index: 10; font-size: 2rem; line-height: 1; padding: 0 0.5rem; opacity: 0.6;">
                     <span aria-hidden="true">&times;</span>
                 </button>
-                <div class="modal-body" style="padding: 30px;">
-                    <div class="col-md-8 offset-md-2">
-                        <div class="text-center mb-3">
+                <div class="modal-body" style="padding: 40px;">
+                    <div class="col-md-10 offset-md-1">
+                        <div class="text-center mb-4">
                             @if($tenant_signup_description)
-                                <h2 class="heading">{{$tenant_signup_description->heading}}</h2>
-                                <p class="lead mb-3">{{$tenant_signup_description->sub_heading}}</p>
+                                <h2 class="heading" style="font-weight: 700; margin-bottom: 12px;">{{$tenant_signup_description->heading}}</h2>
+                                <p class="lead mb-4" style="color: #6b7280; font-size: 16px;">{{$tenant_signup_description->sub_heading}}</p>
                             @endif
                         </div>
                         <form action="{{route('tenant.checkout')}}" method="POST"  class="form row customer-signup-form">
                             @csrf
-                            <div class="col-12">
+                            <div class="col-12 mb-3">
                                 <input type="hidden" name="package_id" value="1">
                                 <input type="hidden" name="subscription_type" value="monthly">
                                 <input type="hidden" name="price" value="">
                                 <input type="hidden" name="phone_number" value="">
                                 <input type="hidden" name="name" id="auto-username">
                                 <input type="hidden" name="tenant" id="auto-subdomain">
-                                <label class="form-label">Company Name <span style="color: red;">*</span></label>
-                                <input class="form-control" type="text" name="company_name" id="company_name" placeholder="Company Name" required>
+                                <label class="form-label" style="font-weight: 500; margin-bottom: 8px;">Company Name <span style="color: #ef4444;">*</span></label>
+                                <input class="form-control" type="text" name="company_name" id="company_name" placeholder="Enter your company name" required style="border-radius: 10px; padding: 12px 16px; border: 2px solid #e5e7eb; transition: border-color 0.3s;">
                             </div>
-                            <div class="col-md-12 mt-3">
-                                <label class="form-label">Email <span style="color: red;">*</span></label>
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label" style="font-weight: 500; margin-bottom: 8px;">Email <span style="color: #ef4444;">*</span></label>
                                 <div class="input-group">
-                                    <input class="form-control mt-0" type="email" name="email" id="email" placeholder="Email" required>
+                                    <input class="form-control mt-0" type="email" name="email" id="email" placeholder="your@email.com" required style="border-radius: 10px; padding: 12px 16px; border: 2px solid #e5e7eb; transition: border-color 0.3s;">
                                     <!-- <button type="button" id="send-otp-btn" class="btn btn-primary">Verify</button> -->
                                 </div>
                                 <small id="email-error" class="text-danger d-none"></small>
                             </div>
-                            <div class="col-md-6 mt-3">
-                                <label class="form-label">Password <span style="color: red;">*</span></label>
-                                <input class="form-control" type="password" name="password" id="password" placeholder="Password" required>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" style="font-weight: 500; margin-bottom: 8px;">Password <span style="color: #ef4444;">*</span></label>
+                                <input class="form-control" type="password" name="password" id="password" placeholder="Create a password" required style="border-radius: 10px; padding: 12px 16px; border: 2px solid #e5e7eb; transition: border-color 0.3s;">
                             </div>
-                            <div class="col-md-6 mt-3">
-                                <label class="form-label">Confirm Password <span style="color: red;">*</span></label>
-                                <input class="form-control" type="password" name="confirm_password" id="confirm_password" placeholder="Confirm Password" required>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" style="font-weight: 500; margin-bottom: 8px;">Confirm Password <span style="color: #ef4444;">*</span></label>
+                                <input class="form-control" type="password" name="confirm_password" id="confirm_password" placeholder="Confirm your password" required style="border-radius: 10px; padding: 12px 16px; border: 2px solid #e5e7eb; transition: border-color 0.3s;">
                                 <small id="confirm-password-error" class="text-danger d-none">{{trans('file.Passwords do not match!')}}</small>
                             </div>
                             @if($general_setting->dedicated_ip)
-                            <div class="col-md-12">
-                                <input class="form-control" type="text" name="custom_domain"  placeholder="Set custom domain if you have any...">
-                                <p>You have to put {{$general_setting->dedicated_ip}} as an A record on your domain control panel. It may take 24 hours to propagate. <a id="custom-domain-details" href="" style="color:red">{{trans('file.Click here for details')}}</a></p>
+                            <div class="col-md-12 mb-3">
+                                <input class="form-control" type="text" name="custom_domain"  placeholder="Set custom domain if you have any..." style="border-radius: 10px; padding: 12px 16px; border: 2px solid #e5e7eb;">
+                                <p style="font-size: 13px; color: #6b7280; margin-top: 8px;">You have to put {{$general_setting->dedicated_ip}} as an A record on your domain control panel. It may take 24 hours to propagate. <a id="custom-domain-details" href="" style="color:#ef4444">{{trans('file.Click here for details')}}</a></p>
                             </div>
                             @endif
-                            <div class="col-12 mt-3">
-                                <div class="form-check mb-2">
-                                    <input class="form-check-input" type="checkbox" id="termsCheck" required>
-                                    <label class="form-check-label" for="termsCheck">
-                                        I agree to the <a href="https://tillmatepos.com/page/terms-conditions" target="_blank">Terms of Service</a> and <a href="https://tillmatepos.com/page/privacy-policy" target="_blank">Privacy Policy</a>
+                            <div class="col-12">
+                                <div class="form-check mb-3" style="padding-left: 1.5rem;">
+                                    <input class="form-check-input" type="checkbox" id="termsCheck" required style="margin-top: 0.3rem;">
+                                    <label class="form-check-label" for="termsCheck" style="font-size: 14px; color: #6b7280;">
+                                        I agree to the <a href="https://tillmatepos.com/page/terms-conditions" target="_blank" style="color: #667eea;">Terms of Service</a> and <a href="https://tillmatepos.com/page/privacy-policy" target="_blank" style="color: #667eea;">Privacy Policy</a>
                                     </label>
                                 </div>
                                 <p id="waiting-msg" class="text-danger mb-3"></p>
-                                <input id="submit-btn" type="submit" class="button lg style2 d-block w-100" value="Submit">
+                                <input id="submit-btn" type="submit" class="button lg style2 d-block w-100" value="Get Started" style="border-radius: 10px; padding: 14px; font-weight: 600; font-size: 16px;">
                             </div>
                         </form>
                     </div>
@@ -709,23 +949,44 @@
     <!-- end supplier modal -->
 
     <!-- Account Details modal -->
-    <div id="accountDetailsModal" class="modal fade" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
+    <div id="accountDetailsModal" class="modal fade account-modal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Your Account is Ready</h5>
-                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h5 class="modal-title">Your Account is Ready!</h5>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
                 </div>
                 <div class="modal-body">
-                    <p class="mb-2">Use these details to sign in to your account:</p>
-                    <div class="mb-2"><strong>Company</strong>: <span id="acc-company"></span></div>
-                    <div class="mb-2"><strong>Username</strong>: <span id="acc-username"></span></div>
-                    <div class="mb-2"><strong>Email</strong>: <span id="acc-email"></span></div>
-                    <div class="mb-2"><strong>Password</strong>: <span id="acc-password"></span></div>
-                    <div class="mb-2"><strong>Login URL</strong>: <a id="acc-login-url" href="#" target="_blank"></a></div>
+                    <p class="text-center mb-4" style="color: #6b7280; font-size: 15px;">
+                        Save these details to access your account
+                    </p>
+                    <div class="account-detail-item">
+                        <strong>Company Name</strong>
+                        <span id="acc-company"></span>
+                    </div>
+                    <div class="account-detail-item">
+                        <strong>Username</strong>
+                        <span id="acc-username"></span>
+                    </div>
+                    <div class="account-detail-item">
+                        <strong>Email</strong>
+                        <span id="acc-email"></span>
+                    </div>
+                    <div class="account-detail-item">
+                        <strong>Password</strong>
+                        <span id="acc-password"></span>
+                    </div>
+                    <div class="account-detail-item">
+                        <strong>Login URL</strong>
+                        <a id="acc-login-url" href="#" target="_blank"></a>
+                    </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" id="account-continue">Continue to Login</button>
+                    <button type="button" class="modern-btn modern-btn-primary" id="account-continue">
+                        Continue to Login →
+                    </button>
                 </div>
             </div>
         </div>
@@ -809,6 +1070,31 @@
                 $('#confirm-password-error').addClass('d-none');
             });
 
+            // Helper functions for loading overlay
+            function showLoading(message, subtext = '') {
+                if ($('#loading-overlay').length === 0) {
+                    $('body').append(
+                        '<div id="loading-overlay" class="loading-overlay">' +
+                        '<div class="spinner"></div>' +
+                        '<div class="loading-text"></div>' +
+                        '<div class="loading-subtext"></div>' +
+                        '</div>'
+                    );
+                }
+                $('#loading-overlay .loading-text').text(message);
+                $('#loading-overlay .loading-subtext').text(subtext);
+                $('#loading-overlay').show();
+            }
+            
+            function hideLoading() {
+                $('#loading-overlay').fadeOut(300);
+            }
+            
+            function updateLoading(message, subtext = '') {
+                $('#loading-overlay .loading-text').text(message);
+                $('#loading-overlay .loading-subtext').text(subtext);
+            }
+
             $(document).on('submit', '.customer-signup-form', async function(e) {
                 e.preventDefault();
                 var password = $('#password').val();
@@ -850,12 +1136,13 @@
                 $('#auto-subdomain').val(subdomain);
                 
                 $('#submit-btn').prop('disabled', true);
-                $('p#waiting-msg').text('Creating subscription...');
+                showLoading('Initializing subscription...', 'Please wait while we set things up');
 
                 // Stripe Subscriptions Integration
                 const stripePublicKey = '{{ env("STRIPE_PUBLIC_KEY") }}';
                 if (!stripePublicKey || stripePublicKey === '') {
-                    $('p#waiting-msg').text('Stripe is not configured. Please contact support.');
+                    hideLoading();
+                    alert('Stripe is not configured. Please contact support.');
                     $('#submit-btn').prop('disabled', false);
                     return;
                 }
@@ -866,6 +1153,7 @@
                 formData.forEach(function(item) { data[item.name] = item.value; });
                 
                 // Step 1: Create subscription on backend
+                updateLoading('Creating your subscription...', 'Connecting to payment gateway');
                 let subscriptionData;
                 try {
                     let resp = await fetch('{{ route("stripe.create.subscription") }}', {
@@ -888,22 +1176,49 @@
                     
                     subscriptionData = await resp.json();
                 } catch (err) {
-                    $('p#waiting-msg').text('Failed to create subscription: ' + err.message);
+                    hideLoading();
+                    alert('Failed to create subscription: ' + err.message);
                     $('#submit-btn').prop('disabled', false);
                     return;
                 }
                 
                 // Always collect card details (even for trial subscriptions)
                 // This ensures card is on file for when trial ends
-                $('p#waiting-msg').text('Enter card details to start your trial...');
+                // Fetch package to get trial_days and compute trial end date
+                hideLoading();
+                let trialDays = 0;
+                try {
+                    var pkgUrl = '{{ route("package.fetchData", ["id" => 0]) }}'.replace('/0', '/' + data.package_id);
+                    let pkgResp = await fetch(pkgUrl);
+                    if (pkgResp.ok) {
+                        let pkg = await pkgResp.json();
+                        trialDays = parseInt(pkg.trial_days || 0, 10);
+                    }
+                } catch (e) {}
+
+                const isTrialFlow = (subscriptionData.intent_type === 'setup') && trialDays > 0;
+                let headline = isTrialFlow ? ('Start your ' + trialDays + '-day free trial') : 'Enter Payment Details';
+                let subtext;
+                if (isTrialFlow) {
+                    let d = new Date();
+                    d.setDate(d.getDate() + trialDays);
+                    let trialEndFormatted = d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+                    subtext = 'Enter your card to activate the trial. You won\u2019t be charged until the trial ends\u2014cancel anytime before ' + trialEndFormatted + ' to avoid payment.';
+                } else {
+                    subtext = 'Your card will be charged immediately.';
+                }
+                let buttonLabel = isTrialFlow ? 'Start Free Trial' : 'Subscribe';
+
                 let stripeModal = $(
-                    '<div id="stripe-modal" style="position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.5);z-index:9999;display:flex;align-items:center;justify-content:center;">' +
-                    '<div style="background:#fff;padding:32px;border-radius:8px;max-width:400px;width:100%">' +
-                    '<h4>Enter Payment Details</h4>' +
-                    '<p class="text-muted small">💳 Your card will be saved but <strong>not charged during your trial period</strong>. Billing starts after your trial ends.</p>' +
-                    '<form id="stripe-card-form"><div id="card-element" style="padding:12px;border:1px solid #ccc;border-radius:4px;"></div>' +
-                    '<button type="submit" class="btn btn-primary mt-3 w-100">Start Trial</button></form>' +
-                    '<div id="stripe-card-errors" class="text-danger mt-2"></div>' +
+                    '<div id="stripe-modal" class="modern-modal">' +
+                    '<div class="modern-modal-content">' +
+                    '<h4>' + headline + '</h4>' +
+                    '<p>' + subtext + '</p>' +
+                    '<form id="stripe-card-form">' +
+                    '<div id="card-element"></div>' +
+                    '<button type="submit" class="modern-btn modern-btn-primary mt-3">' + buttonLabel + '</button>' +
+                    '</form>' +
+                    '<div id="stripe-card-errors" class="error-message"></div>' +
                     '</div></div>'
                 );
                 $('body').append(stripeModal);
@@ -914,8 +1229,17 @@
                 
                 $('#stripe-card-form').on('submit', async function(ev) {
                     ev.preventDefault();
-                    $('#stripe-card-errors').text('');
-                    $('p#waiting-msg').text('Processing...');
+                    $('#stripe-card-errors').removeClass('show').text('');
+                    
+                    // Disable the button to prevent double submission
+                    $('#stripe-card-form button').prop('disabled', true);
+                    
+                    // Show loading based on flow type
+                    if (subscriptionData.intent_type === 'setup') {
+                        showLoading('Verifying payment method...', 'Your card will not be charged during the trial');
+                    } else {
+                        showLoading('Processing payment...', 'Please do not close this window');
+                    }
                     
                     let result;
                     let paymentMethodId = null;
@@ -923,7 +1247,6 @@
                     // Check if this is a payment (no trial) or setup (with trial)
                     if (subscriptionData.intent_type === 'setup') {
                         // Trial subscription - just saving card
-                        $('p#waiting-msg').text('Saving payment method...');
                         result = await stripe.confirmCardSetup(subscriptionData.client_secret, {
                             payment_method: {
                                 card: card,
@@ -938,7 +1261,6 @@
                         }
                     } else {
                         // No trial - processing payment
-                        $('p#waiting-msg').text('Processing payment...');
                         result = await stripe.confirmCardPayment(subscriptionData.client_secret, {
                             payment_method: {
                                 card: card,
@@ -954,39 +1276,19 @@
                     }
                     
                     if (result.error) {
-                        $('#stripe-card-errors').text(result.error.message);
-                        $('p#waiting-msg').text('Failed. Please try again.');
+                        hideLoading();
+                        $('#stripe-card-errors').text(result.error.message).addClass('show');
+                        $('#stripe-card-form button').prop('disabled', false);
                         return;
                     }
                     
-                    // Step 3: Set payment method as default
-                    if (paymentMethodId) {
-                        $('p#waiting-msg').text('Setting up payment method...');
-                        try {
-                            await fetch('{{ route("stripe.set.default.payment") }}', {
-                                method: 'POST',
-                                headers: { 
-                                    'Content-Type': 'application/json',
-                                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                                },
-                                body: JSON.stringify({
-                                    subscription_id: subscriptionData.subscription_id,
-                                    payment_method_id: paymentMethodId
-                                })
-                            });
-                        } catch (err) {
-                            console.error('Failed to set default payment method:', err);
-                            // Continue anyway - subscription is created
-                        }
-                    }
-                    
-                    // Step 4: Card saved/payment successful, create tenant
+                    // Step 3: Card saved/payment successful, create tenant
                     $('#stripe-modal').remove();
                     
                     if (subscriptionData.intent_type === 'setup') {
-                        $('p#waiting-msg').text('Trial started! Creating your account...');
+                        updateLoading('Starting your trial...', 'Creating your account');
                     } else {
-                        $('p#waiting-msg').text('Payment successful! Creating your account...');
+                        updateLoading('Payment successful!', 'Setting up your account');
                     }
                     
                     let formDataWithStripe = $('.customer-signup-form').serializeArray();
@@ -1001,6 +1303,8 @@
                         method: 'POST',
                         data: $.param(formDataWithStripe),
                         success: function(resp) {
+                            hideLoading();
+                            
                             // Prepare and show account details modal
                             var tenant = $('#auto-subdomain').val();
                             var company = $('#company_name').val();
@@ -1021,7 +1325,8 @@
                             });
                         },
                         error: function(xhr) {
-                            $('p#waiting-msg').text('Account creation failed. Please contact support.');
+                            hideLoading();
+                            alert('Account creation failed. Please contact support.');
                             $('#submit-btn').prop('disabled', false);
                         }
                     });
