@@ -38,6 +38,30 @@
                                 	<label>{{trans('file.Yearly Fee')}} *</label>
                                     <input type="number" id="yearly_fee" name="yearly_fee" required class="form-control">
                                 </div>
+                                <div class="col-md-12">
+                                    <hr>
+                                    <h5>Stripe Integration Settings</h5>
+                                    <p class="text-muted small">Get these Price IDs from your Stripe Dashboard → Products. Each product should have 2 prices (monthly & yearly).</p>
+                                </div>
+                                <div class="col-md-4 form-group">
+                                	<label>Stripe Monthly Price ID</label>
+                                    <input type="text" name="stripe_monthly_price_id" class="form-control" placeholder="price_xxxxxxxxxxxxx">
+                                    <small class="text-muted">Example: price_1ABC2DEF3GHI4JKL</small>
+                                </div>
+                                <div class="col-md-4 form-group">
+                                	<label>Stripe Yearly Price ID</label>
+                                    <input type="text" name="stripe_yearly_price_id" class="form-control" placeholder="price_xxxxxxxxxxxxx">
+                                    <small class="text-muted">Example: price_1ABC2DEF3GHI4JKL</small>
+                                </div>
+                                <div class="col-md-4 form-group">
+                                	<label>Trial Period (Days)</label>
+                                    <input type="number" name="trial_days" class="form-control" value="7" min="0">
+                                    <small class="text-muted">Set to 0 for no trial period</small>
+                                </div>
+                                <div class="col-md-12">
+                                    <hr>
+                                    <h5>Package Limits</h5>
+                                </div>
                                 <div class="col-md-3 form-group">
                                 	<label>{{trans('file.Number of Warehouses')}}</label>
                                     <input type="number" name="number_of_warehouse" class="form-control" value="0" required>

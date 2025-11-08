@@ -165,7 +165,20 @@ trait TenantInfo
         else
             $paid_by = '';
         //creating tenant
-        $tenant = Tenant::create(['id' => $request->tenant]);
+        $tenantData = ['id' => $request->tenant];
+        
+        // Add Stripe data if available
+        if (isset($request->stripe_customer_id)) {
+            $tenantData['stripe_customer_id'] = $request->stripe_customer_id;
+        }
+        if (isset($request->stripe_subscription_id)) {
+            $tenantData['stripe_subscription_id'] = $request->stripe_subscription_id;
+        }
+        if (isset($request->stripe_status)) {
+            $tenantData['stripe_status'] = $request->stripe_status;
+        }
+        
+        $tenant = Tenant::create($tenantData);
         $tenant->domains()->create(['domain' => $request->tenant . '.' . env('CENTRAL_DOMAIN')]);
 
         if ($paid_by) {
@@ -214,7 +227,7 @@ trait TenantInfo
             'name' => $request->name,
             'email' => $request->email,
             'password' => bcrypt($request->password),
-            'phone' => $request->phone_number,
+            'phone' => !empty($request->phone_number) ? $request->phone_number : '0000000000',
             'company_name' => $request->company_name,
             //set permission info
             'package_permissions_role' => $package_permissions_role,

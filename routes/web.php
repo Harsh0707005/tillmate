@@ -52,6 +52,11 @@ Route::get('/powertranz/validate-settings', 'Payment\PowertranzController@valida
 // Paystack
 Route::get('/payment/paystack/pay/callback', 'Payment\PaymentController@handleGatewayCallback')->name('payment.pay.callback');
 
+// Stripe Subscription API
+Route::post('/stripe/create-subscription', 'StripeSubscriptionController@createSubscription')->name('stripe.create.subscription');
+Route::post('/stripe/set-default-payment-method', 'StripeSubscriptionController@setDefaultPaymentMethod')->name('stripe.set.default.payment');
+Route::post('/stripe/webhook', 'StripeSubscriptionController@webhookHandler')->name('stripe.webhook');
+
 
 Route::get('clear',function() {
     Artisan::call('optimize:clear');

@@ -641,37 +641,32 @@
                         </div>
                         <form action="{{route('tenant.checkout')}}" method="POST"  class="form row customer-signup-form">
                             @csrf
-                            <div class="col-6">
+                            <div class="col-12">
                                 <input type="hidden" name="package_id" value="1">
                                 <input type="hidden" name="subscription_type" value="monthly">
                                 <input type="hidden" name="price" value="">
-                                <input class="form-control" type="text" name="company_name"  placeholder="Company Name" required>
+                                <input type="hidden" name="phone_number" value="">
+                                <input type="hidden" name="name" id="auto-username">
+                                <input type="hidden" name="tenant" id="auto-subdomain">
+                                <label class="form-label">Company Name <span style="color: red;">*</span></label>
+                                <input class="form-control" type="text" name="company_name" id="company_name" placeholder="Company Name" required>
                             </div>
-                            <div class="col-md-6">
-                                <input class="form-control" type="text" name="phone_number"  placeholder="Contact Number" required>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="input-group mt-3">
+                            <div class="col-md-12 mt-3">
+                                <label class="form-label">Email <span style="color: red;">*</span></label>
+                                <div class="input-group">
                                     <input class="form-control mt-0" type="email" name="email" id="email" placeholder="Email" required>
                                     <!-- <button type="button" id="send-otp-btn" class="btn btn-primary">Verify</button> -->
                                 </div>
                                 <small id="email-error" class="text-danger d-none"></small>
                             </div>
-                            <div class="col-md-4">
-                                <input class="form-control" type="text" name="name"  placeholder="Username" required>
-                            </div>
-                            <div class="col-md-4">
+                            <div class="col-md-6 mt-3">
+                                <label class="form-label">Password <span style="color: red;">*</span></label>
                                 <input class="form-control" type="password" name="password" id="password" placeholder="Password" required>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-6 mt-3">
+                                <label class="form-label">Confirm Password <span style="color: red;">*</span></label>
                                 <input class="form-control" type="password" name="confirm_password" id="confirm_password" placeholder="Confirm Password" required>
                                 <small id="confirm-password-error" class="text-danger d-none">{{trans('file.Passwords do not match!')}}</small>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="input-group mt-3">
-                                    <input class="form-control mt-0" type="text" name="tenant"  placeholder="Subdomain" aria-label="subdomain..." aria-describedby="basic-addon2" required>
-                                <span class="input-group-text" id="basic-addon2">{{'@'.env('CENTRAL_DOMAIN')}}</span>
-                                </div>
                             </div>
                             @if($general_setting->dedicated_ip)
                             <div class="col-md-12">
@@ -798,74 +793,197 @@
                     $('#confirm-password-error').removeClass('d-none');
                     return;
                 }
+                
+                // Auto-generate username and subdomain from company name
+                var companyName = $('#company_name').val().trim();
+                
+                // Generate username: lowercase, strip spaces/symbols, remove spaces/hyphens completely
+                var username = companyName.toLowerCase()
+                    .replace(/[^a-z0-9]/g, '') // Remove all non-alphanumeric characters
+                    .trim();
+                
+                // Generate subdomain: lowercase, strip spaces/symbols, remove spaces/hyphens completely
+                // Database names cannot contain hyphens, so we remove all special characters
+                var subdomain = companyName
+                    .trim() // Strip leading/trailing whitespace
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]/g, '') // Remove all characters except alphanumeric
+                    .trim();
+                
+                // Add random 3-4 digit suffix to reduce collision probability
+                var randomSuffix = Math.floor(Math.random() * 9000) + 1000; // Random 4-digit number
+                
+                // Only add suffix if username/subdomain is not empty
+                if (username) {
+                    username = username + randomSuffix;
+                }
+                if (subdomain) {
+                    subdomain = subdomain + randomSuffix;
+                }
+                
+                // Set the hidden fields
+                $('#auto-username').val(username);
+                $('#auto-subdomain').val(subdomain);
+                
                 $('#submit-btn').prop('disabled', true);
-                $('p#waiting-msg').text('Processing payment, please wait...');
+                $('p#waiting-msg').text('Creating subscription...');
 
-                // Stripe integration
-                // const stripe = Stripe('');
-                const stripe = Stripe('pk_test_51S7fFPRrKFSsR8bjhYNdeqDUJccpWFwD6ip4lGc98H2cHlrTRzgj1BG4nbbWZ4MUEOAi4IzYoDtfWPnooXcQhUJt007PUDpspM');
-                let formData = $(this).serializeArray();
-                let data = {};
-                formData.forEach(function(item) { data[item.name] = item.value; });
-                let price = data.price || 0;
-                // Convert price to cents (Stripe expects amount in cents)
-                let amount = Math.round(parseFloat(price) * 100);
-                let paymentIntentClientSecret;
-                try {
-                    let resp = await fetch('https://us-central1-upercart-fd922.cloudfunctions.net/createPaymentIntentTillmate', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ amount: amount, currency: 'usd' })
-                    });
-                    let result = await resp.json();
-                    paymentIntentClientSecret = result.clientSecret;
-                } catch (err) {
-                    $('p#waiting-msg').text('Failed to initiate payment.');
+                // Stripe Subscriptions Integration
+                const stripePublicKey = '{{ env("STRIPE_PUBLIC_KEY") }}';
+                if (!stripePublicKey || stripePublicKey === '') {
+                    $('p#waiting-msg').text('Stripe is not configured. Please contact support.');
                     $('#submit-btn').prop('disabled', false);
                     return;
                 }
-                // Show Stripe Card Element
+                
+                const stripe = Stripe(stripePublicKey);
+                let formData = $(this).serializeArray();
+                let data = {};
+                formData.forEach(function(item) { data[item.name] = item.value; });
+                
+                // Step 1: Create subscription on backend
+                let subscriptionData;
+                try {
+                    let resp = await fetch('{{ route("stripe.create.subscription") }}', {
+                        method: 'POST',
+                        headers: { 
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        },
+                        body: JSON.stringify({
+                            package_id: data.package_id,
+                            subscription_type: data.subscription_type,
+                            email: data.email
+                        })
+                    });
+                    
+                    if (!resp.ok) {
+                        let errorData = await resp.json();
+                        throw new Error(errorData.error || 'Failed to create subscription');
+                    }
+                    
+                    subscriptionData = await resp.json();
+                } catch (err) {
+                    $('p#waiting-msg').text('Failed to create subscription: ' + err.message);
+                    $('#submit-btn').prop('disabled', false);
+                    return;
+                }
+                
+                // Always collect card details (even for trial subscriptions)
+                // This ensures card is on file for when trial ends
+                $('p#waiting-msg').text('Enter card details to start your trial...');
                 let stripeModal = $(
                     '<div id="stripe-modal" style="position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.5);z-index:9999;display:flex;align-items:center;justify-content:center;">' +
                     '<div style="background:#fff;padding:32px;border-radius:8px;max-width:400px;width:100%">' +
-                    '<h4>Enter Card Details</h4>' +
-                    '<form id="stripe-card-form"><div id="card-element"></div><button type="submit" class="btn btn-primary mt-3 w-100">Pay</button></form>' +
+                    '<h4>Enter Payment Details</h4>' +
+                    '<p class="text-muted small">💳 Your card will be saved but <strong>not charged during your trial period</strong>. Billing starts after your trial ends.</p>' +
+                    '<form id="stripe-card-form"><div id="card-element" style="padding:12px;border:1px solid #ccc;border-radius:4px;"></div>' +
+                    '<button type="submit" class="btn btn-primary mt-3 w-100">Start Trial</button></form>' +
                     '<div id="stripe-card-errors" class="text-danger mt-2"></div>' +
                     '</div></div>'
                 );
                 $('body').append(stripeModal);
+                
                 const elements = stripe.elements();
                 const card = elements.create('card');
                 card.mount('#card-element');
+                
                 $('#stripe-card-form').on('submit', async function(ev) {
                     ev.preventDefault();
                     $('#stripe-card-errors').text('');
-                    const {paymentIntent, error} = await stripe.confirmCardPayment(paymentIntentClientSecret, {
-                        payment_method: {
-                            card: card,
-                        }
-                    });
-                    if (error) {
-                        $('#stripe-card-errors').text(error.message);
-                        return;
-                    }
-                    if (paymentIntent && paymentIntent.status === 'succeeded') {
-                        $('#stripe-modal').remove();
-                        $('p#waiting-msg').text('Payment successful! Creating your account...');
-                        // Submit the original form data to the backend for account creation
-                        $.ajax({
-                            url: $('.customer-signup-form').attr('action'),
-                            method: 'POST',
-                            data: $('.customer-signup-form').serialize(),
-                            success: function(resp) {
-                                window.location.href = resp.redirect_url || '/';
-                            },
-                            error: function(xhr) {
-                                $('p#waiting-msg').text('Account creation failed. Please contact support.');
-                                $('#submit-btn').prop('disabled', false);
+                    $('p#waiting-msg').text('Processing...');
+                    
+                    let result;
+                    let paymentMethodId = null;
+                    
+                    // Check if this is a payment (no trial) or setup (with trial)
+                    if (subscriptionData.intent_type === 'setup') {
+                        // Trial subscription - just saving card
+                        $('p#waiting-msg').text('Saving payment method...');
+                        result = await stripe.confirmCardSetup(subscriptionData.client_secret, {
+                            payment_method: {
+                                card: card,
+                                billing_details: {
+                                    email: data.email,
+                                }
                             }
                         });
+                        
+                        if (result.setupIntent && result.setupIntent.payment_method) {
+                            paymentMethodId = result.setupIntent.payment_method;
+                        }
+                    } else {
+                        // No trial - processing payment
+                        $('p#waiting-msg').text('Processing payment...');
+                        result = await stripe.confirmCardPayment(subscriptionData.client_secret, {
+                            payment_method: {
+                                card: card,
+                                billing_details: {
+                                    email: data.email,
+                                }
+                            }
+                        });
+                        
+                        if (result.paymentIntent && result.paymentIntent.payment_method) {
+                            paymentMethodId = result.paymentIntent.payment_method;
+                        }
                     }
+                    
+                    if (result.error) {
+                        $('#stripe-card-errors').text(result.error.message);
+                        $('p#waiting-msg').text('Failed. Please try again.');
+                        return;
+                    }
+                    
+                    // Step 3: Set payment method as default
+                    if (paymentMethodId) {
+                        $('p#waiting-msg').text('Setting up payment method...');
+                        try {
+                            await fetch('{{ route("stripe.set.default.payment") }}', {
+                                method: 'POST',
+                                headers: { 
+                                    'Content-Type': 'application/json',
+                                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                                },
+                                body: JSON.stringify({
+                                    subscription_id: subscriptionData.subscription_id,
+                                    payment_method_id: paymentMethodId
+                                })
+                            });
+                        } catch (err) {
+                            console.error('Failed to set default payment method:', err);
+                            // Continue anyway - subscription is created
+                        }
+                    }
+                    
+                    // Step 4: Card saved/payment successful, create tenant
+                    $('#stripe-modal').remove();
+                    
+                    if (subscriptionData.intent_type === 'setup') {
+                        $('p#waiting-msg').text('Trial started! Creating your account...');
+                    } else {
+                        $('p#waiting-msg').text('Payment successful! Creating your account...');
+                    }
+                    
+                    let formDataWithStripe = $('.customer-signup-form').serializeArray();
+                    formDataWithStripe.push(
+                        { name: 'stripe_customer_id', value: subscriptionData.customer_id },
+                        { name: 'stripe_subscription_id', value: subscriptionData.subscription_id },
+                        { name: 'stripe_status', value: subscriptionData.status }
+                    );
+                    
+                    $.ajax({
+                        url: $('.customer-signup-form').attr('action'),
+                        method: 'POST',
+                        data: $.param(formDataWithStripe),
+                        success: function(resp) {
+                            window.location.href = resp.redirect_url || '/';
+                        },
+                        error: function(xhr) {
+                            $('p#waiting-msg').text('Account creation failed. Please contact support.');
+                            $('#submit-btn').prop('disabled', false);
+                        }
+                    });
                 });
             });
 
