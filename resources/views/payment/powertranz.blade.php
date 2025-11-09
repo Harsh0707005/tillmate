@@ -274,7 +274,7 @@
 
         async function notifyTenant(status, orderId, subdomain) {
             try {
-                const res = await fetch(`https://${subdomain}.tillmatepos.com/powertranz-transaction-update`, {
+                const res = await fetch(`https://${subdomain}.usetillmate.com/powertranz-transaction-update`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"

@@ -31,7 +31,7 @@ $testRequest = [
             'ChallengeWindowSize' => 4,
             'ChallengeIndicator' => '01'
         ],
-        'MerchantResponseUrl' => 'https://tillmatepos.com/test-response',
+        'MerchantResponseUrl' => 'https://usetillmate.com/test-response',
         'hostedPage' => [
             'PageSet' => 'PTZ/TEST',
             'PageName' => 'TEST'

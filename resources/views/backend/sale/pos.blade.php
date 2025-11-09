@@ -1886,7 +1886,7 @@ var translations = {
 
 $(document).ready(function(){
     // Log tenant name and database to console
-    console.log('Tenant: {{ $subdomain }}.tillmatepos.com');
+    console.log('Tenant: {{ $subdomain }}.usetillmate.com');
     console.log('Database: {{ env("DB_PREFIX") }}{{ $subdomain }}');
     
     // Get and log database entry count

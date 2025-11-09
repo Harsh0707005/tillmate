@@ -59,7 +59,7 @@
                     <div class="mobile-menu-icon d-lg-none"><i class="ti-menu"></i></div>
                     <div class="logo">
                         <a href="{{url('/')}}">
-                            <img class="lazy" src="https://tillmatepos.com/landlord/images/logo/tillmate.png"  alt="Brand logo">
+                            <img class="lazy" src="https://usetillmate.com/landlord/images/logo/tillmate.png"  alt="Brand logo">
                         </a>
                     </div>
                 </div>

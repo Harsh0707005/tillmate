@@ -918,7 +918,7 @@
                                 <div class="form-check mb-3" style="padding-left: 1.5rem;">
                                     <input class="form-check-input" type="checkbox" id="termsCheck" required style="margin-top: 0.3rem;">
                                     <label class="form-check-label" for="termsCheck" style="font-size: 14px; color: #6b7280;">
-                                        I agree to the <a href="https://tillmatepos.com/page/terms-conditions" target="_blank" style="color: #667eea;">Terms of Service</a> and <a href="https://tillmatepos.com/page/privacy-policy" target="_blank" style="color: #667eea;">Privacy Policy</a>
+                                        I agree to the <a href="https://usetillmate.com/page/terms-conditions" target="_blank" style="color: #667eea;">Terms of Service</a> and <a href="https://usetillmate.com/page/privacy-policy" target="_blank" style="color: #667eea;">Privacy Policy</a>
                                     </label>
                                 </div>
                                 <p id="waiting-msg" class="text-danger mb-3"></p>
