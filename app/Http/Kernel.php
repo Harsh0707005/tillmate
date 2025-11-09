@@ -75,6 +75,7 @@ class Kernel extends HttpKernel
         'checkInstall' => \App\Http\Middleware\CheckInstall::class,
         'validate_mobile_token' => \App\Http\Middleware\ValidateMobileToken::class,
         'restrict.cashier' => \App\Http\Middleware\RestrictCashierAccess::class,
+        'restrict_cashier' => \App\Http\Middleware\RestrictCashierAccess::class,
     ];
 
     /**
