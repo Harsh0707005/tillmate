@@ -115,7 +115,7 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
             });
         });
 
-        Route::group(['middleware' => ['common', 'auth', 'active', 'restrict_cashier']], function() {
+        Route::group(['middleware' => ['common', 'auth', 'active']], function() {
             // Merchant PPN portal
             Route::get('ppn', [\App\Http\Controllers\PpnController::class, 'index'])->name('ppn.index');
             Route::get('ppn/giftcards', [\App\Http\Controllers\PpnController::class, 'giftcards'])->name('ppn.giftcards');

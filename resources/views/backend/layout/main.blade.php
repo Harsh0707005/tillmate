@@ -172,23 +172,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
 
   @stack('css')
-  
-  <style>
-    /* Cashier Mode - Full width layout without sidebar */
-    body.cashier-mode .page {
-      margin-left: 0 !important;
-      width: 100% !important;
-    }
-    body.cashier-mode .side-navbar {
-      display: none !important;
-    }
-  </style>
 </head>
 
-<body class="@if($theme == 'dark')dark-mode dripicons-brightness-low @endif  @if(Route::current()->getName() == 'sale.pos') pos-page @endif @if(Auth::check() && Auth::user()->role_id == 4) cashier-mode @endif" onload="myFunction()">
+<body class="@if($theme == 'dark')dark-mode dripicons-brightness-low @endif  @if(Route::current()->getName() == 'sale.pos') pos-page @endif" onload="myFunction()">
   <div id="loader"></div>
   <!-- Side Navbar -->
-  @if(!Auth::check() || Auth::user()->role_id != 4)
   <nav class="side-navbar shrink d-print-none">
     <span class="brand-big" style="padding-top: 20px; text-align: center; display: block;">
       <a href="{{url('/dashboard') }}">
@@ -201,7 +189,6 @@
     </span>
     @include('backend.layout.sidebar')
   </nav>
-  @endif
 
   <div class="page">
     <!-- navbar-->

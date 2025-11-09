@@ -77,12 +77,6 @@ class LoginController extends Controller
         if(auth()->attempt(array($fieldType => $input['name'], 'password' => $input['password'])))
         {
             setcookie('login_now', 1, time() + (86400 * 1), "/");
-            
-            // Check if user is a cashier (role_id = 4), redirect to POS
-            if(auth()->user()->role_id == 4) {
-                return redirect('/pos');
-            }
-            
             //return redirect('/dashboard');
             return redirect()->intended('/dashboard');
         }

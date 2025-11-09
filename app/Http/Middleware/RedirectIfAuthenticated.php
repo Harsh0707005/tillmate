@@ -19,10 +19,6 @@ class RedirectIfAuthenticated
     public function handle($request, Closure $next, $guard = null)
     {
         if (Auth::guard($guard)->check()) {
-            // Redirect cashiers to POS, others to dashboard
-            if (Auth::user()->role_id == 4) {
-                return redirect('/pos');
-            }
             return redirect('/dashboard');
         }
 
