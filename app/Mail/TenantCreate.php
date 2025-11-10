@@ -31,6 +31,6 @@ class TenantCreate extends Mailable
     public function build()
     {
         $tenant_data = $this->data;
-        return $this->view('landlord.mail.tenant_create',compact('tenant_data'))->subject('Welcome to '.$tenant_data['superadmin_company_name'].'! Get Started with Your Subscription');
+        return $this->view('landlord.mail.tenant_create',compact('tenant_data'))->subject('Welcome to Tillmate');
     }
 }
