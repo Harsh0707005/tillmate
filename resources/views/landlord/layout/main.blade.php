@@ -171,7 +171,12 @@
             </li>
             <li><a href="{{url('superadmin/support')}}"><i class="dripicons-ticket"></i>Support Portal</a></li>
             <li><a href="{{route('superadminGeneralSetting')}}"><i class="dripicons-gear"></i> {{trans('file.settings')}}</a></li>
-            <li><a href="{{route('superadminMailSetting')}}"><i class="dripicons-mail"></i> {{trans('file.Mail Setting')}}</a></li>
+            <li><a href="#mails" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-mail"></i><span>Mails</span><span></a>
+                <ul id="mails" class="collapse list-unstyled ">
+                    <li id="mail-templates-menu"><a href="{{route('superadmin.email_templates.index')}}">Templates</a></li>
+                    <li id="mail-settings-menu"><a href="{{route('superadminMailSetting')}}">Settings</a></li>
+                </ul>
+            </li>
             <!-- <li><a href="{{url('superadmin/addon-list')}}"><i class="dripicons-flag"></i> {{trans('file.Addons')}}</a></li> -->
             @if(Auth::user()->role_id != 5)
             <li><a target="_blank" href="https://www.notion.so/20ce6c72156e808c9cedd32f40e11807?v=20ce6c72156e8007b29d000cf7e770cc"> <i class="dripicons-information"></i><span>Help Center</span></a></li>

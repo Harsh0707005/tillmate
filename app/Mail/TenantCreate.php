@@ -6,10 +6,11 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
+use App\Traits\EmailTemplateRenderer;
 
 class TenantCreate extends Mailable
 {
-    use Queueable, SerializesModels;
+    use Queueable, SerializesModels, EmailTemplateRenderer;
 
     /**
      * Create a new message instance.
@@ -31,6 +32,14 @@ class TenantCreate extends Mailable
     public function build()
     {
         $tenant_data = $this->data;
-        return $this->view('landlord.mail.tenant_create',compact('tenant_data'))->subject('Welcome to Tillmate');
+        $login_link = 'http://' . $tenant_data['subdomain'] . '.' . env('CENTRAL_DOMAIN');
+        $rendered = $this->renderTemplateIfActive('tenant_create', [
+            'name' => $tenant_data['name'] ?? '',
+            'login_link' => $login_link,
+        ]);
+        if ($rendered) {
+            return $this->html($rendered['body'])->subject($rendered['subject']);
+        }
+        return $this->view('landlord.mail.tenant_create', compact('tenant_data'))->subject('Welcome to Tillmate');
     }
 }

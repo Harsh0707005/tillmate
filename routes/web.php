@@ -146,6 +146,12 @@ Route::group(['prefix' => 'superadmin', 'middleware' => ['superadminauth']], fun
         Route::get('mail_setting', 'superadminMailSetting')->name('superadminMailSetting');
         Route::post('mail_setting_store', 'superadminMailSettingStore')->name('superadminMailSettingStore');
     });
+    // Email Templates (Superadmin)
+    Route::controller(\App\Http\Controllers\landlord\EmailTemplateController::class)->group(function () {
+        Route::get('email-templates', 'index')->name('superadmin.email_templates.index');
+        Route::get('email-templates/{id}/edit', 'edit')->name('superadmin.email_templates.edit');
+        Route::put('email-templates/{id}', 'update')->name('superadmin.email_templates.update');
+    });
     //user routes
     Route::controller(UserController::class)->group(function () {
         Route::get('user/profile/{id}','superadminProfile')->name('user.superadminProfile');
