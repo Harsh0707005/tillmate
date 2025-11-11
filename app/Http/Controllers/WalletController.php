@@ -71,7 +71,7 @@ class WalletController extends Controller
 			->orderBy('id', 'asc')
 			->first();
 
-        $stripePublicKey = 'pk_test_51S7fFPRrKFSsR8bjhYNdeqDUJccpWFwD6ip4lGc98H2cHlrTRzgj1BG4nbbWZ4MUEOAi4IzYoDtfWPnooXcQhUJt007PUDpspM';
+        $stripePublicKey = 'pk_live_51S7fFPRrKFSsR8bjEYakANKhXXMLJAvDK0f2qFU8Dp4wIY8aWIy8MwmYA4mmRl3DdkVQpJQfHhMo1D3QUW1P8hYk00FEAzXaKg';
 
 		return view('backend.wallet.index', [
 			'wallet' => $wallet,

@@ -224,7 +224,7 @@
 (function(){
     let stripe, elements, card, clientSecret = null, currentTxRef;
     // Hardcoded publishable key aligned with landing page test key
-    const publicKey = 'pk_test_51S7fFPRrKFSsR8bjhYNdeqDUJccpWFwD6ip4lGc98H2cHlrTRzgj1BG4nbbWZ4MUEOAi4IzYoDtfWPnooXcQhUJt007PUDpspM';
+    const publicKey = 'pk_live_51S7fFPRrKFSsR8bjEYakANKhXXMLJAvDK0f2qFU8Dp4wIY8aWIy8MwmYA4mmRl3DdkVQpJQfHhMo1D3QUW1P8hYk00FEAzXaKg';
     
     function initStripe(){
         if(!stripe){
