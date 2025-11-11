@@ -439,4 +439,39 @@ class LandingPageController extends Controller
         else
             return redirect()->back()->with('message', 'This subdomain does not exist!');
     }
+
+    public function checkUsernameAvailability(Request $request)
+    {
+        $username = $request->input('username');
+        
+        if (empty($username)) {
+            return response()->json([
+                'available' => false,
+                'message' => 'Username cannot be empty'
+            ]);
+        }
+
+        // Validate username format (alphanumeric only)
+        if (!preg_match('/^[a-zA-Z0-9]+$/', $username)) {
+            return response()->json([
+                'available' => false,
+                'message' => 'Username must contain only letters and numbers'
+            ]);
+        }
+
+        // Check if tenant with this ID exists
+        $tenant = Tenant::find($username);
+        
+        if ($tenant) {
+            return response()->json([
+                'available' => false,
+                'message' => 'This username is already taken'
+            ]);
+        }
+
+        return response()->json([
+            'available' => true,
+            'message' => 'This username is available'
+        ]);
+    }
 }

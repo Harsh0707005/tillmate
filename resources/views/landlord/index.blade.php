@@ -310,6 +310,86 @@
         box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.1);
         outline: none;
     }
+    
+    /* Username Status Messages */
+    #username-status {
+        min-height: 20px;
+        transition: all 0.3s;
+    }
+    
+    #username-status.available {
+        color: #10b981;
+        font-weight: 500;
+    }
+    
+    #username-status.unavailable {
+        color: #ef4444;
+        font-weight: 500;
+    }
+    
+    #username-status.checking {
+        color: #667eea;
+        font-style: italic;
+    }
+    
+    #username-status.error {
+        color: #ef4444;
+    }
+    
+    #username_input.available {
+        border-color: #10b981 !important;
+    }
+    
+    #username_input.unavailable {
+        border-color: #ef4444 !important;
+    }
+    
+    #check-username-btn:disabled,
+    #auto-generate-username-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+    
+    #submit-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        background-color: #9ca3af !important;
+    }
+    
+    /* Username input with inline actions */
+    .username-group {
+        display: flex;
+        align-items: stretch;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #fff;
+    }
+    .username-group.available { border-color: #10b981; }
+    .username-group.unavailable { border-color: #ef4444; }
+    .username-group .form-control {
+        border: 0 !important;
+        border-radius: 0 !important;
+        padding: 12px 16px;
+        box-shadow: none !important;
+    }
+    .username-group .btn {
+        border: 0;
+        border-left: 1px solid #e5e7eb;
+        background: #f9fafb;
+        color: #667eea;
+        font-weight: 500;
+        white-space: nowrap;
+        padding: 0 10px; /* reduce padding so buttons are slimmer */
+        display: flex; /* ensure content is centered vertically */
+        align-items: center;
+        align-self: stretch; /* match input height within the group */
+        line-height: 1;
+        font-size: 13px;
+    }
+    @media (max-width: 576px) {
+        .username-group .btn { font-size: 12px; padding: 0 8px; }
+    }
     </style>
 </head>
 
@@ -891,6 +971,15 @@
                                 <label class="form-label" style="font-weight: 500; margin-bottom: 8px;">Company Name <span style="color: #ef4444;">*</span></label>
                                 <input class="form-control" type="text" name="company_name" id="company_name" placeholder="Enter your company name" required style="border-radius: 10px; padding: 12px 16px; border: 2px solid #e5e7eb; transition: border-color 0.3s;">
                             </div>
+                            <div class="col-12 mb-3">
+                                <label class="form-label" style="font-weight: 500; margin-bottom: 8px;">Username <span style="color: #ef4444;">*</span></label>
+                                <div class="username-group">
+                                    <input class="form-control" type="text" name="username_input" id="username_input" placeholder="Choose a username" required>
+                                    <button type="button" id="check-username-btn" class="btn">Check</button>
+                                    <button type="button" id="auto-generate-username-btn" class="btn">Auto Generate</button>
+                                </div>
+                                <small id="username-status" class="d-block mt-2" style="font-size: 13px;"></small>
+                            </div>
                             <div class="col-md-12 mb-3">
                                 <label class="form-label" style="font-weight: 500; margin-bottom: 8px;">Email <span style="color: #ef4444;">*</span></label>
                                 <div class="input-group">
@@ -1028,6 +1117,138 @@
                 $('#newsletter-modal').modal('toggle');
             });
 
+            // Username availability check - variables and functions
+            let usernameChecked = false;
+            let usernameAvailable = false;
+
+            function generateUsername(companyName) {
+                var username = companyName.toLowerCase()
+                    .replace(/[^a-z0-9]/g, '')
+                    .trim();
+                
+                if (username) {
+                    var randomSuffix = Math.floor(Math.random() * 9000) + 1000;
+                    username = username + randomSuffix;
+                } else {
+                    username = 'user' + Math.floor(Math.random() * 90000) + 10000;
+                }
+                
+                return username;
+            }
+
+            function updateUsernameFields(username) {
+                $('#username_input').val(username);
+                $('#auto-username').val(username);
+                $('#auto-subdomain').val(username);
+                usernameChecked = false;
+                usernameAvailable = false;
+                $('#username-status').removeClass('available unavailable checking error').text('');
+                $('#username_input').removeClass('available unavailable');
+                $('#username_input').closest('.username-group').removeClass('available unavailable');
+                updateSubmitButtonState();
+            }
+            
+            function setUsernameGroupState(state) {
+                var input = $('#username_input');
+                var group = input.closest('.username-group');
+                input.removeClass('available unavailable');
+                group.removeClass('available unavailable');
+                if (state === 'available') { input.addClass('available'); group.addClass('available'); }
+                if (state === 'unavailable') { input.addClass('unavailable'); group.addClass('unavailable'); }
+            }
+
+            function isEmailValid(email) {
+                // Simple robust email regex
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            }
+
+            function areRequiredFieldsFilled() {
+                var company = ($('#company_name').val() || '').trim();
+                var username = ($('#username_input').val() || '').trim();
+                var email = ($('#email').val() || '').trim();
+                var password = $('#password').val() || '';
+                var confirm = $('#confirm_password').val() || '';
+                var termsOk = $('#termsCheck').is(':checked');
+                var usernameFormatOk = /^[a-zA-Z0-9]+$/.test(username);
+                var emailOk = isEmailValid(email);
+                var passOk = password.length > 0 && confirm.length > 0 && password === confirm;
+                return company && username && usernameFormatOk && emailOk && passOk && termsOk;
+            }
+
+            function updateSubmitButtonState() {
+                var submitBtn = $('#submit-btn');
+                var allFieldsOk = areRequiredFieldsFilled();
+                var canSubmit = allFieldsOk && usernameChecked && usernameAvailable;
+                submitBtn.prop('disabled', !canSubmit);
+            }
+
+            // Initialize submit button as disabled on page load
+            $(document).ready(function() {
+                updateSubmitButtonState();
+            });
+
+            function checkUsernameAvailability(username) {
+                if (!username || !username.trim()) {
+                    $('#username-status').removeClass('available unavailable checking').addClass('error').text('Please enter a username');
+                    setUsernameGroupState('');
+                    usernameChecked = false;
+                    usernameAvailable = false;
+                    updateSubmitButtonState();
+                    return;
+                }
+
+                // Validate format
+                if (!/^[a-zA-Z0-9]+$/.test(username)) {
+                    $('#username-status').removeClass('available unavailable checking').addClass('error').text('Username must contain only letters and numbers');
+                    setUsernameGroupState('unavailable');
+                    usernameChecked = true;
+                    usernameAvailable = false;
+                    updateSubmitButtonState();
+                    return;
+                }
+
+                $('#username-status').removeClass('available unavailable error').addClass('checking').text('Checking availability...');
+                setUsernameGroupState('');
+                $('#check-username-btn').prop('disabled', true);
+
+                $.ajax({
+                    url: '{{ route("check.username.availability") }}',
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    data: {
+                        username: username
+                    },
+                    success: function(response) {
+                        usernameChecked = true;
+                        usernameAvailable = response.available;
+                        
+                        if (response.available) {
+                            $('#username-status').removeClass('unavailable checking error').addClass('available').text(response.message);
+                            setUsernameGroupState('available');
+                            // Update hidden fields
+                            $('#auto-username').val(username);
+                            $('#auto-subdomain').val(username);
+                        } else {
+                            $('#username-status').removeClass('available checking error').addClass('unavailable').text(response.message);
+                            setUsernameGroupState('unavailable');
+                        }
+                        updateSubmitButtonState();
+                    },
+                    error: function(xhr) {
+                        $('#username-status').removeClass('available unavailable checking').addClass('error').text('Error checking availability. Please try again.');
+                        setUsernameGroupState('');
+                        usernameChecked = false;
+                        usernameAvailable = false;
+                        updateSubmitButtonState();
+                    },
+                    complete: function() {
+                        $('#check-username-btn').prop('disabled', false);
+                    }
+                });
+            }
+
             $(".signup-btn").on("click", function () {
                 $('input[name=package_id]').val($(this).data('package_id'));
                 if($('input[name=subscription_type]').val() == 'monthly') {
@@ -1035,9 +1256,24 @@
                 } else {
                     $('input[name=price]').val($(this).parent().parent().find('.package-price').data('yearly'));
                 }
-                // $('html, body').animate({
-                //     scrollTop: $("#customer-signup").offset().top
-                // });
+                
+                // Reset username fields when modal opens
+                $('#username_input').val('');
+                $('#username-status').removeClass('available unavailable checking error').text('');
+                setUsernameGroupState('');
+                usernameChecked = false;
+                usernameAvailable = false;
+                updateSubmitButtonState();
+                
+                // Auto-generate username if company name is already filled
+                setTimeout(function() {
+                    var companyName = $('#company_name').val().trim();
+                    if (companyName && !$('#username_input').val()) {
+                        var newUsername = generateUsername(companyName);
+                        updateUsernameFields(newUsername);
+                        checkUsernameAvailability(newUsername);
+                    }
+                }, 100);
             });
 
             $("#yearly-tab").on('click', function(){
@@ -1056,18 +1292,76 @@
                 })
             })
 
-            $('input[name=tenant]').on('input', function () {
-                var tenant = $(this).val();
-                var letters = /^[a-zA-Z0-9]+$/;
-                if(!letters.test(tenant)) {
-                    alert('Tenant name must be alpha numeric(a-z and 0-9)!');
-                    tenant = tenant.substring(0, tenant.length-1);
-                    $('input[name=tenant]').val(tenant);
+            // Username input validation (alphanumeric only)
+            $('#username_input').on('input', function() {
+                var username = $(this).val();
+                var letters = /^[a-zA-Z0-9]*$/;
+                if(!letters.test(username)) {
+                    // Remove invalid characters
+                    username = username.replace(/[^a-zA-Z0-9]/g, '');
+                    $(this).val(username);
                 }
             });
 
             $('#password, #confirm_password').on('input', function() {
                 $('#confirm-password-error').addClass('d-none');
+            });
+
+            // Re-evaluate submit state when any required field changes
+            $('#company_name, #username_input, #email, #password, #confirm_password').on('input', function() {
+                updateSubmitButtonState();
+            });
+            $('#termsCheck').on('change', function() {
+                updateSubmitButtonState();
+            });
+
+            // Auto-generate username button
+            $('#auto-generate-username-btn').on('click', function() {
+                var companyName = $('#company_name').val().trim();
+                if (!companyName) {
+                    $('#username-status').removeClass('available unavailable checking').addClass('error').text('Please enter a company name first');
+                    return;
+                }
+                
+                var newUsername = generateUsername(companyName);
+                updateUsernameFields(newUsername);
+                
+                // Auto-check the generated username
+                checkUsernameAvailability(newUsername);
+            });
+
+            // Auto-generate when company name changes (optional)
+            $('#company_name').on('blur', function() {
+                if (!$('#username_input').val() && $(this).val().trim()) {
+                    var newUsername = generateUsername($(this).val().trim());
+                    updateUsernameFields(newUsername);
+                    checkUsernameAvailability(newUsername);
+                }
+            });
+
+            // Check button click
+            $('#check-username-btn').on('click', function() {
+                var username = $('#username_input').val().trim();
+                checkUsernameAvailability(username);
+            });
+
+            // Check on Enter key in username input
+            $('#username_input').on('keypress', function(e) {
+                if (e.which === 13) {
+                    e.preventDefault();
+                    checkUsernameAvailability($(this).val().trim());
+                }
+            });
+
+            // Clear status when user types
+            $('#username_input').on('input', function() {
+                if (usernameChecked) {
+                    usernameChecked = false;
+                    usernameAvailable = false;
+                    $('#username-status').removeClass('available unavailable checking error').text('');
+                    setUsernameGroupState('');
+                    updateSubmitButtonState();
+                }
             });
 
             // Helper functions for loading overlay
@@ -1104,36 +1398,39 @@
                     return;
                 }
                 
-                // Auto-generate username and subdomain from company name
-                var companyName = $('#company_name').val().trim();
+                // Get username from input field
+                var username = $('#username_input').val().trim();
                 
-                // Generate username: lowercase, strip spaces/symbols, remove spaces/hyphens completely
-                var username = companyName.toLowerCase()
-                    .replace(/[^a-z0-9]/g, '') // Remove all non-alphanumeric characters
-                    .trim();
-                
-                // Generate subdomain: lowercase, strip spaces/symbols, remove spaces/hyphens completely
-                // Database names cannot contain hyphens, so we remove all special characters
-                var subdomain = companyName
-                    .trim() // Strip leading/trailing whitespace
-                    .toLowerCase()
-                    .replace(/[^a-z0-9]/g, '') // Remove all characters except alphanumeric
-                    .trim();
-                
-                // Add random 3-4 digit suffix to reduce collision probability
-                var randomSuffix = Math.floor(Math.random() * 9000) + 1000; // Random 4-digit number
-                
-                // Only add suffix if username/subdomain is not empty
-                if (username) {
-                    username = username + randomSuffix;
-                }
-                if (subdomain) {
-                    subdomain = subdomain + randomSuffix;
+                // Validate username is provided
+                if (!username) {
+                    $('#username-status').removeClass('available unavailable checking').addClass('error').text('Please enter a username');
+                    $('#username_input').focus();
+                    return;
                 }
                 
-                // Set the hidden fields
+                // Validate username format
+                if (!/^[a-zA-Z0-9]+$/.test(username)) {
+                    $('#username-status').removeClass('available unavailable checking').addClass('error').text('Username must contain only letters and numbers');
+                    $('#username_input').focus();
+                    return;
+                }
+                
+                // Check if username has been verified as available
+                if (!usernameChecked) {
+                    $('#username-status').removeClass('available unavailable checking').addClass('error').text('Please check username availability first');
+                    $('#username_input').focus();
+                    return;
+                }
+                
+                if (!usernameAvailable) {
+                    $('#username-status').removeClass('available checking').addClass('unavailable').text('Please choose an available username');
+                    $('#username_input').focus();
+                    return;
+                }
+                
+                // Set the hidden fields with the username from input
                 $('#auto-username').val(username);
-                $('#auto-subdomain').val(subdomain);
+                $('#auto-subdomain').val(username);
                 
                 $('#submit-btn').prop('disabled', true);
                 showLoading('Initializing subscription...', 'Please wait while we set things up');
@@ -1327,9 +1624,9 @@
                             hideLoading();
                             
                             // Prepare and show account details modal
-                            var tenant = $('#auto-subdomain').val();
+                            var tenant = $('#username_input').val().trim() || $('#auto-subdomain').val();
                             var company = $('#company_name').val();
-                            var username = $('#auto-username').val();
+                            var username = $('#username_input').val().trim() || $('#auto-username').val();
                             var email = $('#email').val();
                             var password = $('#password').val();
                             var loginUrl = resp.redirect_url || ('https://' + tenant + '.{{ env('CENTRAL_DOMAIN') }}');

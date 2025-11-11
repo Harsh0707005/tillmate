@@ -94,6 +94,7 @@ Route::controller(landlord\LandingPageController::class)->group(function () {
     Route::post('verify-otp', 'verifyOTP')->name('verify.otp');
     Route::get('reset-client-db', 'resetClientDB');//This is only for reset tenant database for demo and check cron job of salprosaas cpanel
     Route::post('create-tenant', 'createTenant')->name('createTenant');
+    Route::post('check-username-availability', 'checkUsernameAvailability')->name('check.username.availability');
     Route::get('contact-for-renewal', 'contactForRenewal')->name('contactForRenewal');
     Route::post('renewal-subscription', 'renewSubscription')->name('renewSubscription');
     Route::get('backup-tenant-db', 'backupTenantDB')->name('superadmin.backupTenantDB');
