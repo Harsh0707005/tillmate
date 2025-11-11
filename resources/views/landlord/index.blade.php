@@ -642,7 +642,7 @@
                             </div>
                         </div>
                         <div class="pricing-details">
-                            <p>Tilly AI</p>
+                            <p>{{ trans('file.Free Trial') }}</p>
                             @foreach ($all_features as $feature)
                                 @if($feature['name'] !== 'Product Delivery' && $feature['name'] !== 'Manufacturing')
                                     <p>
@@ -690,8 +690,8 @@
                             </div>
                         </div>
                         <div class="pricing-details">
-                            @if($package->is_free_trial)
-                                <p>{{ $general_setting->free_trial_limit }} days</p>
+                            @if($package->is_free_trial && $package->trial_days > 0)
+                                <p>{{ $package->trial_days }} days</p>
                             @else
                                 <p><i class="ti-check"></i></p>
                             @endif
@@ -754,7 +754,7 @@
                         <span class="h3">{{ $package->name }}</span>
                     </div>
                     <div class="price">
-                        <span class="h4"><span class="currency-code">$</span> <span class="package-price" data-monthly="{{ $package->monthly_fee }}" data-yearly="{{ $package->yearly_fee }}">{{ $package->monthly_fee }}/month</span></span>
+                        <span class="h4"><span class="currency-code">$</span> <span class="package-price" data-monthly="{{ $package->monthly_fee }}" data-yearly="{{ $package->yearly_fee }}">{{ $package->monthly_fee }}/month USD</span></span>
                     </div>
                 </div>
                 <div class="price">
@@ -783,7 +783,7 @@
                                 </p>
                             @endif
                         @endforeach
-                        <p>{{ __('Warehouses') }}</p>
+                        <p>Locations</p>
                         <p>{{ __('Products') }}</p>
                         <p>{{ __('Invoices') }}</p>
                         <p>{{ __('Users') }}</p>
@@ -793,8 +793,8 @@
                         <p>Priority Support</p>
                     </div>
                     <div class="pricing-details">
-                        @if($package->is_free_trial)
-                            <p>{{ $general_setting->free_trial_limit }} days</p>
+                        @if($package->is_free_trial && $package->trial_days > 0)
+                            <p>{{ $package->trial_days }} days</p>
                         @else
                             <p><i class="ti-check"></i></p>
                         @endif
