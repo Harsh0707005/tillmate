@@ -1555,6 +1555,8 @@ class TenantDatabaseSeeder extends Seeder
             ]);
         }
 
+        // Default products seeding removed - new tenants will start with empty product list
+        /*
         if (!DB::table('products')->count()) {
             DB::table('products')->insert([
                 [
@@ -3820,6 +3822,7 @@ class TenantDatabaseSeeder extends Seeder
                 ]
             ]);
         }
+        */
 
         if (!DB::table('purchases')->count()) {
             DB::table('purchases')->insert([
