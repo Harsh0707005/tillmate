@@ -140,6 +140,33 @@ Route::group(['prefix' => 'superadmin', 'middleware' => ['superadminauth']], fun
         Route::post('batches/{batchId}/processing', 'markProcessing')->name('superadmin.batches.markProcessing');
         Route::post('batches/{batchId}/completed', 'markCompleted')->name('superadmin.batches.markCompleted');
     });
+
+    // Marketplace Management routes
+    Route::controller(landlord\MarketplaceCategoryController::class)->group(function () {
+        Route::get('marketplace/categories', 'index')->name('superadmin.marketplace.categories.index');
+        Route::get('marketplace/categories/all', 'getAll')->name('superadmin.marketplace.categories.all');
+        Route::post('marketplace/categories', 'store')->name('superadmin.marketplace.categories.store');
+        Route::get('marketplace/categories/{id}', 'show')->name('superadmin.marketplace.categories.show');
+        Route::put('marketplace/categories/{id}', 'update')->name('superadmin.marketplace.categories.update');
+        Route::delete('marketplace/categories/{id}', 'destroy')->name('superadmin.marketplace.categories.destroy');
+    });
+    Route::controller(landlord\MarketplaceSubcategoryController::class)->group(function () {
+        Route::get('marketplace/subcategories', 'index')->name('superadmin.marketplace.subcategories.index');
+        Route::get('marketplace/subcategories/by-category/{categoryId}', 'getByCategory')->name('superadmin.marketplace.subcategories.by-category');
+        Route::post('marketplace/subcategories', 'store')->name('superadmin.marketplace.subcategories.store');
+        Route::get('marketplace/subcategories/{id}', 'show')->name('superadmin.marketplace.subcategories.show');
+        Route::put('marketplace/subcategories/{id}', 'update')->name('superadmin.marketplace.subcategories.update');
+        Route::delete('marketplace/subcategories/{id}', 'destroy')->name('superadmin.marketplace.subcategories.destroy');
+    });
+    Route::controller(landlord\MarketplaceProductController::class)->group(function () {
+        Route::get('marketplace/products', 'index')->name('superadmin.marketplace.products.index');
+        Route::get('marketplace/products/all', 'getAll')->name('superadmin.marketplace.products.all');
+        Route::post('marketplace/products', 'store')->name('superadmin.marketplace.products.store');
+        Route::get('marketplace/products/{id}', 'show')->name('superadmin.marketplace.products.show');
+        Route::put('marketplace/products/{id}', 'update')->name('superadmin.marketplace.products.update');
+        Route::delete('marketplace/products/{id}', 'destroy')->name('superadmin.marketplace.products.destroy');
+    });
+
     //setting routes
     Route::controller(SettingController::class)->group(function () {
         Route::get('general-setting', 'superadminGeneralSetting')->name('superadminGeneralSetting');

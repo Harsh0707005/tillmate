@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class MarketplaceProduct extends Model
+{
+    use HasFactory;
+    
+    protected $fillable = [
+        'name',
+        'image',
+        'description',
+        'price',
+        'category_id',
+        'subcategory_id',
+    ];
+    
+    protected $casts = [
+        'price' => 'decimal:2',
+    ];
+    
+    /**
+     * Get the category that owns the product.
+     */
+    public function category()
+    {
+        return $this->belongsTo(MarketplaceCategory::class, 'category_id');
+    }
+    
+    /**
+     * Get the subcategory that owns the product.
+     */
+    public function subcategory()
+    {
+        return $this->belongsTo(MarketplaceSubcategory::class, 'subcategory_id');
+    }
+}

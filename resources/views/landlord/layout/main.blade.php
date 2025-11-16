@@ -149,6 +149,13 @@
             <li><a href="{{route('payments.index')}}"><i class="dripicons-card"></i> {{trans('file.Payments')}}</a></li>
             <li><a href="{{ route('superadmin.batches.index') }}"><i class="dripicons-archive"></i> Batches</a></li>
             <li><a href="{{route('coupon.index')}}"><i class="dripicons-card"></i>Tenant Coupons</a></li>
+            <li><a href="#marketplace" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-store"></i><span>Marketplace</span><span></a>
+                <ul id="marketplace" class="collapse list-unstyled ">
+                    <li id="marketplace-categories-menu"><a href="{{route('superadmin.marketplace.categories.index')}}">Categories</a></li>
+                    <li id="marketplace-subcategories-menu"><a href="{{route('superadmin.marketplace.subcategories.index')}}">Subcategories</a></li>
+                    <li id="marketplace-products-menu"><a href="{{route('superadmin.marketplace.products.index')}}">Products</a></li>
+                </ul>
+            </li>
             <li><a href="#package" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-archive"></i><span>{{trans('file.Package')}}</span><span></a>
                 <ul id="package" class="collapse list-unstyled ">
                     <li id="package-list-menu"><a href="{{route('packages.index')}}">{{trans('file.Package List')}}</a></li>
