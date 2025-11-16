@@ -9,6 +9,11 @@ class MarketplaceCategory extends Model
 {
     use HasFactory;
     
+    /**
+     * Use landlord connection so categories/products are global across tenants.
+     */
+    protected $connection = 'saleprosaas_landlord';
+    
     protected $fillable = [
         'name',
         'image',

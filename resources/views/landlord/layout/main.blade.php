@@ -154,6 +154,7 @@
                     <li id="marketplace-categories-menu"><a href="{{route('superadmin.marketplace.categories.index')}}">Categories</a></li>
                     <li id="marketplace-subcategories-menu"><a href="{{route('superadmin.marketplace.subcategories.index')}}">Subcategories</a></li>
                     <li id="marketplace-products-menu"><a href="{{route('superadmin.marketplace.products.index')}}">Products</a></li>
+                    <li id="marketplace-orders-menu"><a href="{{route('superadmin.marketplace.orders.index')}}">Orders</a></li>
                 </ul>
             </li>
             <li><a href="#package" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-archive"></i><span>{{trans('file.Package')}}</span><span></a>

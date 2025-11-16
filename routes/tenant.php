@@ -138,8 +138,12 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
             Route::get('digital-items/countries', [\App\Http\Controllers\DigitalItemsController::class, 'getCountries'])->name('digital-items.countries');
             Route::post('digital-items/purchase-gift-card', [\App\Http\Controllers\DigitalItemsController::class, 'purchaseGiftCard'])->name('digital-items.purchase-gift-card');
             Route::get('digital-items/wallet-balance', [\App\Http\Controllers\DigitalItemsController::class, 'getWalletBalance'])->name('digital-items.wallet-balance');
-Route::get('digital-items/topups/skus', [\App\Http\Controllers\DigitalItemsController::class, 'getTopupSkus'])->name('digital-items.topups-skus');
-Route::post('digital-items/topups/send', [\App\Http\Controllers\DigitalItemsController::class, 'sendTopup'])->name('digital-items.topups-send');
+            Route::get('digital-items/topups/skus', [\App\Http\Controllers\DigitalItemsController::class, 'getTopupSkus'])->name('digital-items.topups-skus');
+            Route::post('digital-items/topups/send', [\App\Http\Controllers\DigitalItemsController::class, 'sendTopup'])->name('digital-items.topups-send');
+
+            // Wholesale (physical marketplace) routes
+            Route::get('wholesale', [\App\Http\Controllers\WholesaleController::class, 'index'])->name('wholesale.index');
+            Route::post('wholesale/order', [\App\Http\Controllers\WholesaleController::class, 'store'])->name('wholesale.order');
             
             Route::get('wallet', [WalletController::class, 'index'])->name('wallet.index');
             Route::post('wallet/create-payment-intent', [WalletController::class, 'createPaymentIntent'])->name('wallet.createPaymentIntent');

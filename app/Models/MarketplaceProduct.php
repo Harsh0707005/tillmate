@@ -9,6 +9,11 @@ class MarketplaceProduct extends Model
 {
     use HasFactory;
     
+    /**
+     * Use landlord connection so products are global across tenants.
+     */
+    protected $connection = 'saleprosaas_landlord';
+    
     protected $fillable = [
         'name',
         'image',

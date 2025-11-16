@@ -167,6 +167,12 @@ Route::group(['prefix' => 'superadmin', 'middleware' => ['superadminauth']], fun
         Route::delete('marketplace/products/{id}', 'destroy')->name('superadmin.marketplace.products.destroy');
     });
 
+    // Marketplace Orders (wholesale orders from merchants)
+    Route::controller(landlord\MarketplaceOrderController::class)->group(function () {
+        Route::get('marketplace/orders', 'index')->name('superadmin.marketplace.orders.index');
+        Route::put('marketplace/orders/{id}/status', 'updateStatus')->name('superadmin.marketplace.orders.update-status');
+    });
+
     //setting routes
     Route::controller(SettingController::class)->group(function () {
         Route::get('general-setting', 'superadminGeneralSetting')->name('superadminGeneralSetting');

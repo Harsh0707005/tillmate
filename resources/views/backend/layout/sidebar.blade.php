@@ -166,6 +166,7 @@
             </li>
             @endif
             <li><a href="{{ route('digital-items.index') }}"> <i class="dripicons-cart"></i><span>Digital Items</span></a></li>
+            <li><a href="{{ route('wholesale.index') }}"> <i class="dripicons-store"></i><span>Wholesale</span></a></li>
             <li><a href="{{ route('wallet.index') }}"> <i class="dripicons-wallet"></i><span>Wallet</span></a></li>
             <li>
                 <a href="#ppn-portal" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-rocket"></i><span>PPN Portal</span></a>
