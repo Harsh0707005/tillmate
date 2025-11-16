@@ -32,6 +32,38 @@ class PpnApiClient
         return $this->postJson($path, $payload);
     }
 
+    /**
+     * Fetch gift card details by transaction ID.
+     *
+     * Mirrors the Node.js implementation which calls:
+     *   /api/v2/transaction/giftcard/fetch/{transactionId}
+     *
+     * This is used to retrieve the actual gift card code/PIN details
+     * after a successful order.
+     */
+    public function giftcardFetch(string|int $transactionId): array
+    {
+        $env = config('ppn.environment', 'development');
+        $basePath = (string) (config("ppn.$env.endpoints.giftcard_fetch") ?? '/transaction/giftcard/fetch');
+        $path = rtrim($basePath, '/') . '/' . urlencode((string) $transactionId);
+        $url = $this->baseUrl . $path;
+
+        $resp = $this->http->get($url, [
+            'auth' => [$this->username, $this->password],
+            'headers' => [
+                'Accept' => 'application/json',
+            ],
+        ]);
+
+        $status = $resp->getStatusCode();
+        $data = json_decode((string) $resp->getBody(), true) ?: [];
+
+        return [
+            'status' => $status,
+            'data' => $data,
+        ];
+    }
+
     public function listSkus(): array
     {
         $env = config('ppn.environment', 'development');

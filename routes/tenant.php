@@ -132,6 +132,13 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
             Route::get('ppn/portal/transaction/{id}', [\App\Http\Controllers\PpnPortalController::class, 'show'])->name('ppn.portal.show');
             Route::get('ppn/portal/transactions', [\App\Http\Controllers\PpnPortalController::class, 'getTransactions'])->name('ppn.portal.transactions');
             
+            // Digital Items routes
+            Route::get('digital-items', [\App\Http\Controllers\DigitalItemsController::class, 'index'])->name('digital-items.index');
+            Route::get('digital-items/gift-cards', [\App\Http\Controllers\DigitalItemsController::class, 'getGiftCards'])->name('digital-items.gift-cards');
+            Route::get('digital-items/countries', [\App\Http\Controllers\DigitalItemsController::class, 'getCountries'])->name('digital-items.countries');
+            Route::post('digital-items/purchase-gift-card', [\App\Http\Controllers\DigitalItemsController::class, 'purchaseGiftCard'])->name('digital-items.purchase-gift-card');
+            Route::get('digital-items/wallet-balance', [\App\Http\Controllers\DigitalItemsController::class, 'getWalletBalance'])->name('digital-items.wallet-balance');
+            
             Route::get('wallet', [WalletController::class, 'index'])->name('wallet.index');
             Route::post('wallet/create-payment-intent', [WalletController::class, 'createPaymentIntent'])->name('wallet.createPaymentIntent');
 
