@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Services\PpnApiClient;
+use App\Services\MobileTopupService;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 
@@ -11,9 +12,10 @@ class DigitalItemsController extends Controller
 {
     protected $ppnClient;
 
-    public function __construct(PpnApiClient $ppnClient)
+    public function __construct(PpnApiClient $ppnClient, MobileTopupService $mobileTopupService)
     {
         $this->ppnClient = $ppnClient;
+        $this->mobileTopupService = $mobileTopupService;
     }
 
     /**
@@ -33,6 +35,7 @@ class DigitalItemsController extends Controller
         $hasNextPage = false;
         $totalCards = 0;
         $error = null;
+        $topupProducts = [];
 
         try {
             // Fetch gift cards if on gift-cards tab
@@ -76,19 +79,11 @@ class DigitalItemsController extends Controller
                 $giftCards = array_slice($allGiftCards, $start, $limit);
                 $hasNextPage = ($start + $limit) < $totalCards;
 
-                // Get unique countries for dropdown
-                $countriesMap = [];
-                foreach ($allGiftCards as $card) {
-                    $code = $card['countryCode'] ?? '';
-                    $name = $card['country'] ?? $code;
-                    if ($code && !isset($countriesMap[$code])) {
-                        $countriesMap[$code] = ['code' => $code, 'name' => $name];
-                    }
-                }
-                $countries = array_values($countriesMap);
-                usort($countries, function ($a, $b) {
-                    return strcasecmp($a['name'], $b['name']);
-                });
+                // Load countries from PPN /catalog/countries (same as Node marketplace)
+                $countries = $this->loadCountriesFromPpn();
+            } elseif ($activeTab === 'topups') {
+                // Load mobile topup products (similar to Node /api/topups/products)
+                $topupProducts = $this->loadTopupProductsFromPpn($search);
             }
         } catch (\Exception $e) {
             Log::error('Digital Items Controller Error', ['error' => $e->getMessage()]);
@@ -99,6 +94,7 @@ class DigitalItemsController extends Controller
             'activeTab' => $activeTab,
             'giftCards' => $giftCards,
             'countries' => $countries,
+            'topupProducts' => $topupProducts,
             'page' => $page,
             'hasNextPage' => $hasNextPage,
             'totalCards' => $totalCards,
@@ -179,26 +175,7 @@ class DigitalItemsController extends Controller
     public function getCountries()
     {
         try {
-            $cacheKey = 'ppn_giftcards_countries';
-            $countries = Cache::remember($cacheKey, 3600, function () {
-                $response = $this->ppnClient->listGiftcardSkus();
-                if ($response['status'] === 200 && isset($response['data']['payLoad'])) {
-                    $countriesMap = [];
-                    foreach ($response['data']['payLoad'] as $card) {
-                        $code = $card['countryCode'] ?? '';
-                        $name = $card['country'] ?? $code;
-                        if ($code && !isset($countriesMap[$code])) {
-                            $countriesMap[$code] = ['code' => $code, 'name' => $name];
-                        }
-                    }
-                    $countries = array_values($countriesMap);
-                    usort($countries, function ($a, $b) {
-                        return strcasecmp($a['name'], $b['name']);
-                    });
-                    return $countries;
-                }
-                return [];
-            });
+            $countries = $this->loadCountriesFromPpn();
 
             return response()->json([
                 'success' => true,
@@ -211,6 +188,206 @@ class DigitalItemsController extends Controller
                 'message' => 'Failed to load countries',
             ], 500);
         }
+    }
+
+    /**
+     * Load list of countries from PPN /catalog/countries (with caching).
+     *
+     * This mirrors the Node.js marketplace implementation in
+     * `app/api/countries/route.ts`.
+     *
+     * @return array<int, array{code:string,name:string}>
+     */
+    protected function loadCountriesFromPpn(): array
+    {
+        $cacheKey = 'ppn_countries_all';
+
+        return Cache::remember($cacheKey, 3600, function () {
+            try {
+                $response = $this->ppnClient->listCountries();
+            } catch (\Throwable $e) {
+                Log::error('Failed to fetch countries from PPN', ['error' => $e->getMessage()]);
+                return [];
+            }
+
+            if (($response['status'] ?? 0) !== 200) {
+                Log::warning('PPN countries API returned non-200 status', ['status' => $response['status'] ?? null]);
+                return [];
+            }
+
+            $data = $response['data']['payLoad'] ?? $response['data']['payLoad'] ?? null;
+            // Some PPN environments may return the payload directly at root level
+            if (!is_array($data)) {
+                $data = $response['data']['payLoad'] ?? ($response['data'] ?? []);
+            }
+
+            if (!is_array($data)) {
+                return [];
+            }
+
+            $countries = [];
+            foreach ($data as $country) {
+                if (!is_array($country)) {
+                    continue;
+                }
+                $code = (string) ($country['countryCode'] ?? '');
+                $name = (string) ($country['countryName'] ?? $code);
+                if ($code === '') {
+                    continue;
+                }
+                $countries[] = [
+                    'code' => strtoupper($code),
+                    'name' => $name,
+                ];
+            }
+
+            usort($countries, function ($a, $b) {
+                return strcasecmp($a['name'], $b['name']);
+            });
+
+            return $countries;
+        });
+    }
+
+    /**
+     * Load topup products from PPN (categoryId=2), similar to Node /api/topups/products.
+     *
+     * @param string $search Optional search term
+     * @return array<int, array<string,mixed>>
+     */
+    protected function loadTopupProductsFromPpn(string $search = ''): array
+    {
+        $cacheKey = 'ppn_topup_products_all';
+
+        $products = Cache::remember($cacheKey, 3600, function () {
+            try {
+                // categoryId=2 for mobile topups (same as Node implementation)
+                $response = $this->ppnClient->listProducts(['categoryId' => 2]);
+            } catch (\Throwable $e) {
+                Log::error('Failed to fetch topup products from PPN', ['error' => $e->getMessage()]);
+                return [];
+            }
+
+            if (($response['status'] ?? 0) !== 200) {
+                Log::warning('PPN topup products API returned non-200 status', ['status' => $response['status'] ?? null]);
+                return [];
+            }
+
+            $payLoad = $response['data']['payLoad'] ?? ($response['data'] ?? []);
+
+            return is_array($payLoad) ? $payLoad : [];
+        });
+
+        if ($search !== '') {
+            $searchLower = mb_strtolower($search);
+            $products = array_values(array_filter($products, function ($product) use ($searchLower) {
+                if (!is_array($product)) {
+                    return false;
+                }
+                $name = mb_strtolower((string) ($product['productName'] ?? ''));
+                $operator = mb_strtolower((string) ($product['operatorName'] ?? ''));
+                $countryCode = mb_strtolower((string) ($product['countryCode'] ?? ''));
+
+                return str_contains($name, $searchLower)
+                    || str_contains($operator, $searchLower)
+                    || str_contains($countryCode, $searchLower);
+            }));
+        }
+
+        return $products;
+    }
+
+    /**
+     * Get SKUs for a given topup product (JSON).
+     */
+    public function getTopupSkus(Request $request)
+    {
+        $productId = (int) $request->get('productId', 0);
+
+        if ($productId <= 0) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Product ID is required',
+            ], 400);
+        }
+
+        try {
+            $response = $this->ppnClient->listSkusByProduct($productId);
+
+            if (($response['status'] ?? 0) !== 200) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Failed to fetch SKUs',
+                ], 500);
+            }
+
+            $payLoad = $response['data']['payLoad'] ?? [];
+
+            return response()->json([
+                'success' => true,
+                'skus' => $payLoad,
+            ]);
+        } catch (\Throwable $e) {
+            Log::error('Failed to get topup SKUs', [
+                'error' => $e->getMessage(),
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to fetch SKUs',
+            ], 500);
+        }
+    }
+
+    /**
+     * Send a mobile topup using wallet balance.
+     */
+    public function sendTopup(Request $request)
+    {
+        $validated = $request->validate([
+            'skuId' => 'required|integer',
+            'productId' => 'required|integer',
+            'productName' => 'required|string',
+            'mobile' => 'required|string',
+            'email' => 'required|email',
+            'amount' => 'required|numeric|min:0.01',
+            'countryCode' => 'nullable|string|max:10',
+            'minValue' => 'nullable|numeric',
+            'maxValue' => 'nullable|numeric',
+            'currency' => 'nullable|string|max:10',
+        ]);
+
+        $result = $this->mobileTopupService->sendTopup([
+            'skuId' => $validated['skuId'],
+            'productId' => $validated['productId'],
+            'productName' => $validated['productName'],
+            'mobile' => $validated['mobile'],
+            'email' => $validated['email'],
+            'amount' => (float) $validated['amount'],
+            'countryCode' => $validated['countryCode'] ?? null,
+            'minValue' => $validated['minValue'] ?? null,
+            'maxValue' => $validated['maxValue'] ?? null,
+            'currency' => $validated['currency'] ?? 'USD',
+        ]);
+
+        if ($result['success']) {
+            return response()->json([
+                'success' => true,
+                'message' => $result['message'] ?? 'Topup sent successfully!',
+                'data' => [
+                    'transaction_id' => $result['transaction_id'] ?? null,
+                    'new_balance' => $result['new_balance'] ?? null,
+                    'amount' => $result['amount'] ?? null,
+                    'mobile' => $result['recipient_mobile'] ?? null,
+                ],
+            ]);
+        }
+
+        return response()->json([
+            'success' => false,
+            'error' => $result['error'] ?? 'Failed to send topup',
+            'error_type' => $result['error_type'] ?? 'unknown',
+        ], 400);
     }
 
     /**

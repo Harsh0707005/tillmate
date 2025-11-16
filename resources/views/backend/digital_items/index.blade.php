@@ -94,20 +94,10 @@
                                     </div>
                                     @endif
                                     <div class="card-body d-flex flex-column">
-                                        <h5 class="card-title">{{ $card['productName'] ?? 'N/A' }}</h5>
-                                        <p class="card-text text-muted small">{{ $card['subCategory'] ?? '' }}</p>
-                                        @php
-                                            $minFace = $card['min']['faceValue'] ?? 0;
-                                            $maxFace = $card['max']['faceValue'] ?? $minFace;
-                                            $currency = $card['min']['faceValueCurrency'] ?? 'USD';
-                                        @endphp
-                                        <p class="card-text small mb-2">
-                                            @if($minFace == $maxFace)
-                                                <span class="badge badge-info">{{ $currency }} {{ number_format($minFace, 2) }}</span>
-                                            @else
-                                                <span class="badge badge-info">{{ $currency }} {{ number_format($minFace, 2) }} - {{ number_format($maxFace, 2) }}</span>
-                                            @endif
-                                        </p>
+                                        <h5 class="card-title mb-1">{{ $card['productName'] ?? 'N/A' }}</h5>
+                                        @if(!empty($card['subCategory']))
+                                        <p class="card-text text-muted small mb-3">{{ $card['subCategory'] }}</p>
+                                        @endif
                                         <div class="mt-auto">
                                             <button class="btn btn-primary btn-block btn-send-gift-card" 
                                                     data-card='@json($card)'>
@@ -154,9 +144,69 @@
                     @elseif($activeTab === 'topups')
                     <!-- Mobile Topups Tab -->
                     <div class="topups-section">
-                        <div class="alert alert-info">
-                            <i class="fa fa-info-circle"></i> Mobile topups feature coming soon.
+                        <!-- Search -->
+                        <form method="GET" action="{{ route('digital-items.index') }}" class="mb-4">
+                            <input type="hidden" name="tab" value="topups">
+                            <div class="row">
+                                <div class="col-md-8 mb-3">
+                                    <div class="input-group">
+                                        <input type="text"
+                                               name="search"
+                                               class="form-control"
+                                               placeholder="Search by operator, country..."
+                                               value="{{ $search }}">
+                                        <div class="input-group-append">
+                                            <button class="btn btn-primary" type="submit">
+                                                <i class="fa fa-search"></i> Search
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        @if(!empty($topupProducts) && count($topupProducts) > 0)
+                        <div class="row" id="topups-grid">
+                            @foreach($topupProducts as $product)
+                            <div class="col-md-6 col-lg-4 col-xl-3 mb-4">
+                                <div class="card h-100 topup-product-item">
+                                    <div class="card-body d-flex flex-column">
+                                        <div class="d-flex justify-content-between align-items-start mb-3">
+                                            <div class="flex-grow-1 pr-2">
+                                                <h5 class="card-title mb-1">
+                                                    {{ $product['productName'] ?? 'Topup Product' }}
+                                                </h5>
+                                                @if(!empty($product['operatorName']))
+                                                <p class="card-text text-muted small mb-0">
+                                                    {{ $product['operatorName'] }}
+                                                </p>
+                                                @endif
+                                            </div>
+                                            @if(!empty($product['countryCode']))
+                                            <span class="badge badge-primary">
+                                                {{ $product['countryCode'] }}
+                                            </span>
+                                            @endif
+                                        </div>
+                                        <div class="mt-auto">
+                                            <button class="btn btn-primary btn-block btn-send-topup"
+                                                    data-product='@json($product)'>
+                                                <i class="fa fa-paper-plane"></i> Send Topup
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @endforeach
                         </div>
+                        @else
+                        <div class="text-center py-5">
+                            <i class="fa fa-mobile fa-4x text-muted mb-3"></i>
+                            <p class="text-muted">
+                                {{ $search ? 'No topup products found matching your search.' : 'No topup products available.' }}
+                            </p>
+                        </div>
+                        @endif
                     </div>
                     @endif
                 </div>
@@ -241,13 +291,100 @@
     </div>
 </div>
 
+<!-- Send Topup Modal -->
+<div class="modal fade" id="sendTopupModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fa fa-mobile"></i> Send Mobile Topup
+                </h5>
+                <button type="button" class="close" data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="send-topup-form">
+                    <div class="form-group">
+                        <label>Product</label>
+                        <p class="mb-1 font-weight-bold" id="topup-product-name"></p>
+                        <p class="text-muted small mb-0" id="topup-operator-info"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mobile Number <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="topup-mobile" placeholder="e.g. 447123456789" required>
+                        <small class="form-text text-muted" id="topup-mobile-format"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Recipient Email <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" id="topup-email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            Amount <span class="text-danger">*</span>
+                            <span class="text-muted small" id="topup-amount-range"></span>
+                        </label>
+                        <input type="number"
+                               class="form-control"
+                               id="topup-amount"
+                               step="0.01"
+                               required>
+                    </div>
+
+                    <div class="alert alert-danger" id="topup-error" style="display:none;"></div>
+                    <div class="alert alert-success" id="topup-success" style="display:none;"></div>
+
+                    <input type="hidden" id="topup-product-id">
+                    <input type="hidden" id="topup-sku-id">
+                    <input type="hidden" id="topup-country-code">
+                    <input type="hidden" id="topup-min-value">
+                    <input type="hidden" id="topup-max-value">
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="btn-confirm-topup">
+                    <i class="fa fa-paper-plane"></i> Send Topup
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <style>
 .gift-card-item {
     transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid #e5e7eb;
 }
 .gift-card-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.gift-card-item .card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #111827;
+    line-height: 1.3;
+}
+.gift-card-item .card-img-top {
+    border-bottom: 1px solid #e5e7eb;
+}
+.topup-product-item {
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid #e5e7eb;
+}
+.topup-product-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.topup-product-item .card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #111827;
+    line-height: 1.3;
 }
 .nav-tabs .nav-link {
     color: #666;
@@ -261,6 +398,8 @@
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     let currentCardData = null;
+    let currentTopupProduct = null;
+    let currentTopupSku = null;
     
     // Load wallet balance
     function loadWalletBalance() {
@@ -520,7 +659,234 @@ document.addEventListener('DOMContentLoaded', function() {
     $('#sendGiftCardModal').on('hidden.bs.modal', function() {
         const confirmBtn = document.getElementById('btn-confirm-send');
         confirmBtn.disabled = false;
-        confirmBtn.innerHTML = '<i class="fa fa-paper-plane"></i> Send Now';
+        confirmBtn.innerHTML = '<i class="fa fa-paper-plane"></i> Send Gift Card';
+    });
+
+    // =========================
+    // Mobile Topups Integration
+    // =========================
+
+    // Handle topup send button clicks
+    document.querySelectorAll('.btn-send-topup').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            currentTopupProduct = JSON.parse(this.getAttribute('data-product'));
+
+            // Reset state
+            currentTopupSku = null;
+            document.getElementById('topup-mobile').value = '';
+            document.getElementById('topup-email').value = '';
+            document.getElementById('topup-amount').value = '';
+            document.getElementById('topup-error').style.display = 'none';
+            document.getElementById('topup-success').style.display = 'none';
+
+            // Populate product info
+            document.getElementById('topup-product-name').textContent = currentTopupProduct.productName || 'Topup Product';
+            document.getElementById('topup-operator-info').textContent =
+                (currentTopupProduct.operatorName || '') +
+                (currentTopupProduct.countryCode ? ' (' + currentTopupProduct.countryCode + ')' : '');
+
+            document.getElementById('topup-product-id').value = currentTopupProduct.productId || '';
+            document.getElementById('topup-country-code').value = currentTopupProduct.countryCode || '';
+
+            // Load SKU for this product from backend (mirrors Node /api/topups/skus)
+            const skuUrl = '{{ route("digital-items.topups-skus") }}' + '?productId=' + encodeURIComponent(currentTopupProduct.productId);
+            document.getElementById('topup-mobile-format').textContent = '';
+            document.getElementById('topup-amount-range').textContent = '';
+
+            fetch(skuUrl)
+                .then(response => response.json())
+                .then(data => {
+                    if (!data.success || !data.skus || !data.skus.length) {
+                        throw new Error(data.message || 'Could not load topup details');
+                    }
+
+                    currentTopupSku = data.skus[0];
+
+                    // Use faceValueInWalletCurrency for wallet charge amount
+                    const minFace = currentTopupSku.min?.faceValueInWalletCurrency || 0;
+                    const maxFace = currentTopupSku.max?.faceValueInWalletCurrency || 0;
+
+                    document.getElementById('topup-min-value').value = minFace || '';
+                    document.getElementById('topup-max-value').value = maxFace || '';
+
+                    const amountRangeEl = document.getElementById('topup-amount-range');
+                    if (minFace && maxFace && maxFace > 0 && minFace !== maxFace) {
+                        amountRangeEl.textContent = '(' + minFace.toFixed(2) + ' - ' + maxFace.toFixed(2) + ')';
+                    } else if (minFace && (!maxFace || maxFace === minFace)) {
+                        amountRangeEl.textContent = '(' + minFace.toFixed(2) + ')';
+                        document.getElementById('topup-amount').value = minFace.toFixed(2);
+                    }
+
+                    // Phone format helper
+                    const formatEl = document.getElementById('topup-mobile-format');
+                    const localLen = currentTopupSku.localPhoneNumberLength;
+                    const prefixes = currentTopupSku.internationalCountryCode || [];
+                    if (localLen && prefixes && prefixes.length) {
+                        const example = prefixes[0] + 'X'.repeat(localLen);
+                        const prefixText = prefixes.join(', ');
+                        formatEl.textContent = 'Format: ' + prefixText + ' + ' + localLen + ' digits. Example: ' + example;
+                    } else {
+                        formatEl.textContent = 'Enter in international format without + prefix (digits only).';
+                    }
+                })
+                .catch(error => {
+                    console.error('Topup SKU load error:', error);
+                    const errDiv = document.getElementById('topup-error');
+                    errDiv.textContent = 'We cannot display this at the moment, please try again later.';
+                    errDiv.style.display = 'block';
+                });
+
+            // Show modal
+            $('#sendTopupModal').modal('show');
+        });
+    });
+
+    function validateTopupForm() {
+        const mobile = document.getElementById('topup-mobile').value.trim();
+        const email = document.getElementById('topup-email').value.trim();
+        const amountStr = document.getElementById('topup-amount').value.trim();
+        const errorDiv = document.getElementById('topup-error');
+
+        errorDiv.style.display = 'none';
+        errorDiv.className = 'alert alert-danger';
+
+        if (!mobile) {
+            errorDiv.textContent = 'Mobile number is required.';
+            errorDiv.style.display = 'block';
+            return false;
+        }
+
+        if (!/^[0-9]+$/.test(mobile)) {
+            errorDiv.textContent = 'Mobile number should contain only digits (no + or spaces).';
+            errorDiv.style.display = 'block';
+            return false;
+        }
+
+        if (!email || !email.includes('@')) {
+            errorDiv.textContent = 'A valid email address is required.';
+            errorDiv.style.display = 'block';
+            return false;
+        }
+
+        const amount = parseFloat(amountStr);
+        if (!amountStr || isNaN(amount) || amount <= 0) {
+            errorDiv.textContent = 'Valid amount is required.';
+            errorDiv.style.display = 'block';
+            return false;
+        }
+
+        const minValue = parseFloat(document.getElementById('topup-min-value').value || '0');
+        const maxValue = parseFloat(document.getElementById('topup-max-value').value || '0');
+
+        if (minValue && amount < minValue) {
+            errorDiv.textContent = 'Amount must be at least ' + minValue.toFixed(2) + '.';
+            errorDiv.style.display = 'block';
+            return false;
+        }
+        if (maxValue && maxValue > 0 && amount > maxValue) {
+            errorDiv.textContent = 'Amount must not exceed ' + maxValue.toFixed(2) + '.';
+            errorDiv.style.display = 'block';
+            return false;
+        }
+
+        // Phone format validation if SKU metadata available
+        if (currentTopupSku && currentTopupSku.localPhoneNumberLength && currentTopupSku.internationalCountryCode && currentTopupSku.internationalCountryCode.length > 0) {
+            const allowedPrefixes = currentTopupSku.internationalCountryCode;
+            const localLength = currentTopupSku.localPhoneNumberLength;
+
+            const matchesAnyPrefix = allowedPrefixes.some(function(prefix) {
+                if (!mobile.startsWith(prefix)) return false;
+                const localPartLength = mobile.length - prefix.length;
+                return localPartLength === localLength;
+            });
+
+            if (!matchesAnyPrefix) {
+                const prefixesText = allowedPrefixes.join(', ');
+                errorDiv.textContent =
+                    'Mobile number format is invalid for this operator. It must start with one of: ' +
+                    prefixesText + ' and have exactly ' + localLength + ' digits after the prefix.';
+                errorDiv.style.display = 'block';
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    // Handle confirm topup button
+    document.getElementById('btn-confirm-topup').addEventListener('click', function() {
+        const errorDiv = document.getElementById('topup-error');
+        const successDiv = document.getElementById('topup-success');
+        const confirmBtn = document.getElementById('btn-confirm-topup');
+
+        errorDiv.style.display = 'none';
+        successDiv.style.display = 'none';
+
+        if (!currentTopupProduct || !currentTopupSku) {
+            errorDiv.textContent = 'Topup details are not loaded yet. Please try again.';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        if (!validateTopupForm()) {
+            return;
+        }
+
+        const payload = {
+            skuId: parseInt(document.getElementById('topup-sku-id').value || currentTopupSku.skuId),
+            productId: currentTopupProduct.productId,
+            productName: currentTopupProduct.productName,
+            mobile: document.getElementById('topup-mobile').value.trim(),
+            email: document.getElementById('topup-email').value.trim(),
+            amount: parseFloat(document.getElementById('topup-amount').value.trim()),
+            countryCode: currentTopupProduct.countryCode || null,
+            minValue: parseFloat(document.getElementById('topup-min-value').value || '0') || null,
+            maxValue: parseFloat(document.getElementById('topup-max-value').value || '0') || null,
+            currency: 'USD',
+        };
+
+        // Set SKU id hidden for completeness
+        document.getElementById('topup-sku-id').value = payload.skuId;
+
+        confirmBtn.disabled = true;
+        const originalText = confirmBtn.innerHTML;
+        confirmBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Processing...';
+
+        fetch('{{ route("digital-items.topups-send") }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+            },
+            body: JSON.stringify(payload),
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                successDiv.textContent = data.message || 'Topup sent successfully!';
+                successDiv.style.display = 'block';
+
+                // Refresh wallet balance
+                loadWalletBalance();
+
+                setTimeout(function() {
+                    $('#sendTopupModal').modal('hide');
+                    successDiv.style.display = 'none';
+                }, 2000);
+            } else {
+                errorDiv.textContent = data.error || 'Failed to send topup. Please try again.';
+                errorDiv.style.display = 'block';
+            }
+        })
+        .catch(function(error) {
+            console.error('Topup send error:', error);
+            errorDiv.textContent = 'Network error. Please check your connection and try again.';
+            errorDiv.style.display = 'block';
+        })
+        .finally(function() {
+            confirmBtn.disabled = false;
+            confirmBtn.innerHTML = originalText;
+        });
     });
 });
 </script>

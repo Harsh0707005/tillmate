@@ -106,6 +106,26 @@ class PpnApiClient
         return [ 'status' => $status, 'data' => $data ];
     }
 
+    /**
+     * List all countries supported for digital products (gift cards / topups).
+     *
+     * Mirrors the Node.js marketplace which calls:
+     *   GET /api/v2/catalog/countries
+     */
+    public function listCountries(): array
+    {
+        $env = config('ppn.environment', 'development');
+        $path = (string) (config("ppn.$env.endpoints.countries") ?? '/catalog/countries');
+        $url = $this->baseUrl . $path;
+        $resp = $this->http->get($url, [
+            'auth' => [$this->username, $this->password],
+            'headers' => [ 'Accept' => 'application/json' ],
+        ]);
+        $status = $resp->getStatusCode();
+        $data = json_decode((string) $resp->getBody(), true) ?: [];
+        return [ 'status' => $status, 'data' => $data ];
+    }
+
     private function postJson(string $path, array $payload): array
     {
         $url = $this->baseUrl ? ($this->baseUrl . $path) : $path;
