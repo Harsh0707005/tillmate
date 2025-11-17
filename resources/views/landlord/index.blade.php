@@ -557,8 +557,89 @@
         <!-- Smooth gradient fade at bottom of hero section -->
         <div style="position: absolute; bottom: -50px; left: 0; right: 0; height: 350px; background: linear-gradient(180deg, transparent 0%, rgba(249, 251, 252, 0.3) 20%, rgba(249, 251, 252, 0.7) 50%, rgba(255, 255, 255, 0.95) 80%, #FFFFFF 100%); pointer-events: none; z-index: 10;"></div>
     </section>
-    <section style="padding-top:0px; margin-top: -200px; position: relative; z-index: 6; background: transparent;">
-        <div class="container">
+    <section style="padding-top: 100px; margin-top: -200px; position: relative; z-index: 6; background: white; display: flex; flex-direction: column; align-items: center;">
+        <!-- Features Header -->
+        <div style="width: 537px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 16px; display: inline-flex; margin-bottom: 80px;">
+            <div style="padding-left: 16px; padding-right: 16px; padding-top: 8px; padding-bottom: 8px; border-radius: 26px; outline: 1px #042F2F solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex">
+                <div style="color: #042F2F; font-size: 16px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Features</div>
+            </div>
+            <div style="align-self: stretch; text-align: center; color: #042F2F; font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 40.80px; word-wrap: break-word">A modern commercial engine built for real operators</div>
+            <div style="opacity: 0.75; text-align: center; color: #393939; font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">Sell faster. Track smarter. Restock on time. Capture new revenue streams.</div>
+        </div>
+        
+        <!-- Feature Cards Grid -->
+        <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: center; gap: 24px; display: inline-flex; max-width: 1200px; margin: 0 auto;">
+            <!-- First Row -->
+            <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 24px; display: inline-flex">
+                <!-- Card 1 -->
+                <div style="flex: 1 1 0; padding: 40px; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 40px; display: inline-flex">
+                    <div style="width: 120px; height: 119.56px; position: relative; background: white">
+                        <div style="width: 75.19px; height: 75.19px; left: 35.55px; top: 36.01px; position: absolute; background: linear-gradient(90deg, #0E4185 0%, #0064EB 100%); border-radius: 14.15px"></div>
+                        <div style="width: 67.16px; height: 128px; left: -16px; top: 31.49px; position: absolute; transform: rotate(-45deg); transform-origin: top left; background: rgba(127.02, 183.96, 244.83, 0.34); border-radius: 10.62px; border: 0.88px white solid; backdrop-filter: blur(10.62px)"></div>
+                    </div>
+                    <div style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
+                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">Prevent stock-outs + waste</div>
+                        <div style="align-self: stretch; text-align: center; color: #7C7C7C; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Stay stocked and cut losses with smart inventory tracking.</div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div style="flex: 1 1 0; padding: 40px; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 40px; display: inline-flex">
+                    <div style="width: 120px; height: 119.56px; position: relative; background: white">
+                        <div style="width: 75.19px; height: 75.19px; left: 35.55px; top: 36.01px; position: absolute; background: linear-gradient(90deg, #0E4185 0%, #0064EB 100%); border-radius: 14.15px"></div>
+                        <div style="width: 67.16px; height: 128px; left: -16px; top: 31.49px; position: absolute; transform: rotate(-45deg); transform-origin: top left; background: rgba(127.02, 183.96, 244.83, 0.34); border-radius: 10.62px; border: 0.88px white solid; backdrop-filter: blur(10.62px)"></div>
+                        <div style="width: 42.72px; height: 43.02px; left: 38.49px; top: 25.69px; position: absolute; transform: rotate(16deg); transform-origin: top left; background: linear-gradient(223deg, white 0%, rgba(255, 255, 255, 0.20) 100%); box-shadow: 5px 5px 10px rgba(33.67, 98.53, 155.29, 0.50); outline: 1px white solid; outline-offset: -0.50px; backdrop-filter: blur(7.50px)"></div>
+                    </div>
+                    <div style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
+                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">Sell 10,000+ digital products</div>
+                        <div style="align-self: stretch; text-align: center; color: #7C7C7C; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Unlock instant access to a massive digital catalog.</div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div style="flex: 1 1 0; padding: 40px; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 40px; display: inline-flex">
+                    <div style="width: 120px; height: 119.56px; position: relative">
+                        <div style="width: 72.80px; height: 72.80px; left: 35.57px; top: 13px; position: absolute; transform: rotate(13deg); transform-origin: top left; background: linear-gradient(90deg, #0E4185 0%, #0064EB 100%)"></div>
+                        <div style="width: 72px; height: 51px; left: 13px; top: 34px; position: absolute; background: rgba(127.02, 183.96, 244.83, 0.34); border: 1px white solid; backdrop-filter: blur(12px)"></div>
+                        <div style="width: 8px; height: 70px; left: 14px; top: 53px; position: absolute; transform: rotate(-90deg); transform-origin: top left; background: linear-gradient(223deg, white 0%, rgba(255, 255, 255, 0.20) 100%); box-shadow: 5px 5px 10px rgba(33.67, 98.53, 155.29, 0.50); outline: 0.40px white solid; outline-offset: -0.20px; backdrop-filter: blur(7.50px)"></div>
+                        <div style="width: 8px; height: 24px; left: 18px; top: 80px; position: absolute; transform: rotate(-90deg); transform-origin: top left; background: linear-gradient(223deg, white 0%, rgba(255, 255, 255, 0.20) 100%); box-shadow: 5px 5px 10px rgba(33.67, 98.53, 155.29, 0.50); outline: 0.40px white solid; outline-offset: -0.20px; backdrop-filter: blur(7.50px)"></div>
+                    </div>
+                    <div style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
+                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">Accept in-store + remote payments</div>
+                        <div style="align-self: stretch; text-align: center; color: #7C7C7C; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Take payments anywhere—fast and secure.</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Second Row -->
+            <div style="align-self: stretch; justify-content: center; align-items: flex-start; gap: 24px; display: inline-flex">
+                <!-- Card 4 -->
+                <div style="width: 373px; padding: 40px; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 40px; display: inline-flex">
+                    <div style="width: 120px; height: 119.56px; position: relative">
+                        <div style="width: 82.73px; height: 82.73px; left: 23.27px; top: 22.99px; position: absolute; background: linear-gradient(90deg, #0E4185 0%, #0064EB 100%), linear-gradient(319deg, #FF37DF 0%, #6E00FF 100%)"></div>
+                        <div style="width: 82.73px; height: 82.73px; left: 10px; top: 9.44px; position: absolute; background: rgba(127.02, 183.96, 244.83, 0.34); border: 1.38px white solid; backdrop-filter: blur(14.64px)"></div>
+                        <div style="width: 38.61px; height: 38.61px; left: 32.06px; top: 25.99px; position: absolute; background: linear-gradient(223deg, white 0%, rgba(255, 255, 255, 0.20) 100%); box-shadow: 6.8939385414123535px 6.8939385414123535px 13.787877082824707px rgba(33.67, 98.53, 155.29, 0.50); border: 1.38px white solid; backdrop-filter: blur(10.34px)"></div>
+                    </div>
+                    <div style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
+                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">Use AI to drive daily decisions</div>
+                        <div style="align-self: stretch; text-align: center; color: #7C7C7C; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Let AI guide smarter, faster business moves.</div>
+                    </div>
+                </div>
+                <!-- Card 5 -->
+                <div style="width: 373px; padding: 40px; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 40px; display: inline-flex">
+                    <div style="width: 120px; height: 119.56px; position: relative">
+                        <div style="width: 69.13px; height: 79.31px; left: 39.41px; top: 23.20px; position: absolute; transform: rotate(12deg); transform-origin: top left; background: linear-gradient(90deg, #0E4185 0%, #0064EB 100%); border-radius: 8px"></div>
+                        <div style="width: 69.13px; height: 79.31px; left: 14px; top: 15.70px; position: absolute; background: rgba(127.02, 183.96, 244.83, 0.34); border-radius: 8px; border: 12px white solid; backdrop-filter: blur(14.64px)"></div>
+                        <div style="width: 51.98px; height: 37.51px; left: 22.57px; top: 39.81px; position: absolute; background: linear-gradient(223deg, white 0%, rgba(255, 255, 255, 0.20) 100%); box-shadow: 6.8939385414123535px 6.8939385414123535px 13.787877082824707px rgba(33.67, 98.53, 155.29, 0.50); border: 1px white solid; backdrop-filter: blur(10.34px)"></div>
+                        <div style="width: 22.51px; height: 22.51px; left: 37.58px; top: 4.44px; position: absolute; background: linear-gradient(223deg, white 0%, rgba(255, 255, 255, 0.20) 100%); box-shadow: 6.8939385414123535px 6.8939385414123535px 13.787877082824707px rgba(33.67, 98.53, 155.29, 0.50); border-radius: 9999px; border: 1px white solid; backdrop-filter: blur(10.34px)"></div>
+                    </div>
+                    <div style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
+                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">Sync finances to QuickBooks</div>
+                        <div style="align-self: stretch; text-align: center; color: #7C7C7C; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Keep books clean with automatic syncing.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Old Testimonials Section (keep for now) -->
+        <div class="container" style="margin-top: 100px;">
             <div class="row">
                 <div class="col-md-6 offset-md-3 text-center mb-5">
                     <h2 class="heading">{{ __('file.Testimonials') }}</h2>
