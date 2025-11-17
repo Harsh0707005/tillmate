@@ -481,10 +481,19 @@
     <section class="hero mt-0">
         <div class="container">
             <div class="row">
-                <div class="col-md-8 offset-md-2 text-center hero-text mb-5">
-                    <h1 class="heading" style="color: #0d141d !important;">{{$hero->heading}}</h1>
-                    <h2 class="sub-heading light h5 mb-5"><strong style="font-weight:700;">Tillmate</strong> is the all-in-one POS and inventory system built for small businesses. Sell, track stock, and manage staff all from your phone, tablet, or computer.</h2>
-                    <a href="#packages" class="button lg style2">{{$hero->button_text}}</a>
+                <div class="col-md-8 offset-md-2 text-center hero-text mb-5" style="display: flex; justify-content: center;">
+                    <div style="display: flex; width: 984px; flex-direction: column; align-items: center; gap: 40px;">
+                        <div style="padding-left: 16px; padding-right: 16px; padding-top: 8px; padding-bottom: 8px; background: rgba(255, 255, 255, 0.60); border-radius: 26px; outline: 4px rgba(224.74, 224.74, 224.74, 0.28) solid; backdrop-filter: blur(6.95px); justify-content: center; align-items: flex-start; gap: 10px; display: inline-flex">
+                            <div style="color: #185953; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Secure • Fast setup • Cancel anytime</div>
+                        </div>
+                        <div style="text-align: center; font-family: Poppins; font-size: 70px; font-style: normal; font-weight: 500; line-height: 68px; letter-spacing: -1.4px; background: linear-gradient(274deg, #021A3A 25.19%, #2C93D3 73.23%, #47CBFF 77.42%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                            Run Your Shop<br/>Smarter With AI
+                        </div>
+                        <div style="width: 912px; color: #656565; text-align: center; text-shadow: 0 4px 10px rgba(0, 0, 0, 0.10); font-family: Poppins; font-size: 20px; font-style: normal; font-weight: 400; line-height: 28px; letter-spacing: -0.28px;">
+                            Tillmate unifies POS, payments, inventory, digital products, and AI support into one operating system for small and growing businesses across the Caribbean + Central America.
+                        </div>
+                        <a href="#packages" class="button lg style2">{{$hero->button_text}}</a>
+                    </div>
                 </div>
             </div>
         </div>
