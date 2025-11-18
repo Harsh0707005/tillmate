@@ -2319,44 +2319,193 @@
     </section>
     @endif
 
-    <section id="contact" class="grey-bg">
-        <div class="container mb-5">
-            <div class="row align-items-center min-vh-25">
-                <div class="col-md-12 text-center">
-                    <h3 class="heading mb-4">{{ __('file.Contact Us') }}</h3>
-                    
-                    <div class="row align-items-center justify-content-center">
-                        <div class="col-md-3">
-                            <div class="contact-item text-center d-flex align-items-center justify-content-center">
-                                <i class="fa fa-phone fa-lg text-primary"></i>
-                                <span class="ml-2">&nbsp;&nbsp;&nbsp;{{$general_setting->phone}}</span>
-                            </div>
-                        </div>
-                        <div class="col-md-3">
-                            <div class="contact-item text-center d-flex align-items-center justify-content-center">
-                                <i class="fa fa-envelope fa-lg text-primary"></i>
-                                <span class="ml-2">&nbsp;&nbsp;&nbsp;{{$general_setting->email}}</span>
-                            </div>
-                        </div>
-                        <div class="col-md-3">
-                            <div class="contact-item text-center d-flex align-items-center justify-content-center">
-                                <span class="text-muted">{{ __('file.Connect with Us') }}:</span>
-                                <ul class="footer-social p-0 m-0 d-inline-flex list-unstyled ml-2">
-                                    @foreach($socials as $social)
-                                    <li class="mx-2">
-                                        <a href="{{$social->link}}" class="social-link">
-                                            <i class="{{$social->icon}}"></i>
-                                        </a>
-                                    </li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        </div>
+    <!-- Meet Tilly AI Section -->
+    <section style="width: 100%; padding-left: 120px; padding-right: 120px; padding-top: 80px; padding-bottom: 80px; position: relative; background: white; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: center; gap: 80px; display: flex;">
+        <div style="width: 1440px; height: 192px; left: 1440px; top: 191.72px; position: absolute; transform: rotate(180deg); transform-origin: top left; overflow: hidden">
+            <div style="width: 1440px; height: 192px; left: 0px; top: 0px; position: absolute; overflow: hidden">
+                <div style="width: 1440px; height: 192px; left: 0px; top: 0px; position: absolute; overflow: hidden">
+                    <div style="width: 1458px; height: 519.16px; left: -9px; top: -364px; position: absolute; outline: 1.01px #CED2DF solid; outline-offset: -0.51px"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="width: 1202px; max-width: 100%; padding-left: 80px; padding-right: 80px; padding-top: 72px; padding-bottom: 72px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; outline: 1px #CFBF57 solid; outline-offset: -1px; justify-content: space-between; align-items: center; display: flex; flex-wrap: wrap; gap: 40px;">
+            <div style="width: 1392px; height: 1029px; left: 275px; top: -283.28px; position: absolute">
+                <div style="width: 2072.799px; height: 533.992px; left: -446px; top: 835.69px; position: absolute; transform: rotate(-19.669deg); transform-origin: top left; flex-shrink: 0; border-radius: 2072.799px; background: #EAF1FF; filter: blur(100px)"></div>
+                <div style="width: 2072.80px; height: 533.99px; left: -354px; top: 1254.69px; position: absolute; transform: rotate(-20deg); transform-origin: top left; background: #D1E3EB; box-shadow: 200px 200px 200px; border-radius: 9999px; filter: blur(100px)"></div>
+                <div style="width: 1847.928px; height: 364.555px; left: -461.04px; top: 507.39px; position: absolute; transform: rotate(-15.952deg); transform-origin: top left; flex-shrink: 0; border-radius: 1847.928px; background: #F4F8F9; filter: blur(100px)"></div>
+            </div>
+            
+            <!-- Left Content -->
+            <div style="width: 429px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 40px; display: flex; z-index: 1;">
+                <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                    <div style="align-self: stretch; color: #042F2F; font-size: 18px; font-family: DM Sans; font-weight: 400; line-height: 21.60px; word-wrap: break-word">AI-coached operations</div>
+                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                        <div style="color: #042F2F; font-size: 40px; font-family: DM Sans; font-weight: 600; line-height: 48px; word-wrap: break-word">Meet Tilly AI</div>
+                        <div style="align-self: stretch; color: #7C7C7C; font-size: 16px; font-family: DM Sans; font-weight: 400; line-height: 22.40px; word-wrap: break-word">Your built-in business coach that helps you make smarter moves every day — from managing stock to setting the right prices.</div>
                     </div>
+                </div>
+                <div style="display: inline-flex; padding: 4px; border-radius: 16px; background: linear-gradient(0deg, #BD79E5 0%, #ADE8FF 50%, rgba(229, 214, 121, 0.25) 100%); cursor: pointer;">
+                    <div style="display: flex; padding: 16px; justify-content: center; align-items: center; gap: 10px; border-radius: 12px; background: linear-gradient(0deg, #FFF 0%, #FFF 100%);">
+                        <div style="color: var(--Plantation-950, #042F2F); font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px; word-wrap: break-word">Meet Tilly AI</div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M9.29624 5.7041C9.29624 6.2641 9.74624 6.7041 10.2962 6.7041H15.8862L4.99624 17.5941C4.60624 17.9841 4.60624 18.6141 4.99624 19.0041C5.38624 19.3941 6.01624 19.3941 6.40624 19.0041L17.2962 8.1141V13.7041C17.2962 14.2541 17.7462 14.7041 18.2962 14.7041C18.8462 14.7041 19.2962 14.2541 19.2962 13.7041V5.7041C19.2962 5.1541 18.8462 4.7041 18.2962 4.7041H10.2962C9.74624 4.7041 9.29624 5.1541 9.29624 5.7041Z" fill="#042F2F"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Feature List -->
+            <div style="width: 444px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 20px; display: flex; z-index: 1;">
+                <!-- Reorder prompts -->
+                <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 16px; display: flex">
+                    <div style="padding: 12px; background: white; box-shadow: 6.8939385414123535px 6.8939385414123535px 13.787877082824707px rgba(33.67, 98.53, 155.29, 0.05); border-radius: 999px; backdrop-filter: blur(10px); justify-content: flex-start; align-items: center; gap: 8px; display: flex">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M9 7H1C0.448 7 0 6.552 0 6C0 5.448 0.448 5 1 5H9C9.552 5 10 5.448 10 6C10 6.552 9.552 7 9 7Z" fill="#0064EB"/>
+                            <path d="M9 19H1C0.448 19 0 18.552 0 18C0 17.448 0.448 17 1 17H9C9.552 17 10 17.448 10 18C10 18.552 9.552 19 9 19Z" fill="#0064EB"/>
+                            <path d="M9 13H1C0.448 13 0 12.552 0 12C0 11.448 0.448 11 1 11H9C9.552 11 10 11.448 10 12C10 12.552 9.552 13 9 13Z" fill="#0064EB"/>
+                            <path d="M17 5H13C12.448 5 12 5.448 12 6C12 6.552 12.448 7 13 7H17C19.757 7 22 9.243 22 12C22 14.757 19.757 17 17 17V14.75C17 14.452 16.823 14.182 16.55 14.062C16.277 13.944 15.958 13.997 15.739 14.2L12.239 17.45C12.087 17.592 12 17.791 12 18C12 18.209 12.087 18.408 12.239 18.55L15.739 21.8C15.881 21.931 16.064 22 16.25 22C16.352 22 16.453 21.979 16.55 21.938C16.823 21.818 17 21.548 17 21.25V19C20.86 19 24 15.86 24 12C24 8.14 20.86 5 17 5Z" fill="#0064EB"/>
+                        </svg>
+                    </div>
+                    <div style="color: #042F2F; font-size: 20px; font-family: DM Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Reorder prompts</div>
+                </div>
+                <div style="align-self: stretch; height: 0px; outline: 1px rgba(77.37, 77.37, 77.37, 0.10) solid; outline-offset: -0.50px"></div>
+                
+                <!-- Pricing advice -->
+                <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 16px; display: flex">
+                    <div style="padding: 12px; background: white; box-shadow: 6.8939385414123535px 6.8939385414123535px 13.787877082824707px rgba(33.67, 98.53, 155.29, 0.05); border-radius: 999px; backdrop-filter: blur(10px); justify-content: flex-start; align-items: center; gap: 8px; display: flex">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <g clip-path="url(#clip0_41_2951)">
+                                <path d="M12 2C17.523 2 22 6.477 22 12C22 17.523 17.523 22 12 22C6.477 22 2 17.523 2 12C2 6.477 6.477 2 12 2ZM12 4C9.87827 4 7.84344 4.84285 6.34315 6.34315C4.84285 7.84344 4 9.87827 4 12C4 14.1217 4.84285 16.1566 6.34315 17.6569C7.84344 19.1571 9.87827 20 12 20C14.1217 20 16.1566 19.1571 17.6569 17.6569C19.1571 16.1566 20 14.1217 20 12C20 9.87827 19.1571 7.84344 17.6569 6.34315C16.1566 4.84285 14.1217 4 12 4ZM12 6C12.2449 6.00003 12.4813 6.08996 12.6644 6.25272C12.8474 6.41547 12.9643 6.63975 12.993 6.883L13 7V8H15C15.2549 8.00028 15.5 8.09788 15.6854 8.27285C15.8707 8.44782 15.9822 8.68695 15.9972 8.94139C16.0121 9.19584 15.9293 9.44638 15.7657 9.64183C15.6021 9.83729 15.3701 9.9629 15.117 9.993L15 10H10C9.87505 9.99977 9.75455 10.0463 9.66222 10.1305C9.56988 10.2147 9.51241 10.3304 9.50112 10.4548C9.48983 10.5793 9.52554 10.7034 9.60122 10.8028C9.6769 10.9023 9.78705 10.9697 9.91 10.992L10 11H14C14.6499 10.9984 15.2748 11.25 15.7424 11.7013C16.21 12.1527 16.4834 12.7684 16.5047 13.418C16.5261 14.0675 16.2936 14.6998 15.8567 15.1809C15.4197 15.6619 14.8126 15.9539 14.164 15.995L14 16H13V17C12.9997 17.2549 12.9021 17.5 12.7272 17.6854C12.5522 17.8707 12.313 17.9822 12.0586 17.9972C11.8042 18.0121 11.5536 17.9293 11.3582 17.7657C11.1627 17.6021 11.0371 17.3701 11.007 17.117L11 17V16H9C8.74512 15.9997 8.49997 15.9021 8.31463 15.7272C8.1293 15.5522 8.01776 15.313 8.00283 15.0586C7.98789 14.8042 8.07067 14.5536 8.23426 14.3582C8.39785 14.1627 8.6299 14.0371 8.883 14.007L9 14H14C14.1249 14.0002 14.2455 13.9537 14.3378 13.8695C14.4301 13.7853 14.4876 13.6696 14.4989 13.5452C14.5102 13.4207 14.4745 13.2966 14.3988 13.1972C14.3231 13.0977 14.2129 13.0303 14.09 13.008L14 13H10C9.35011 13.0016 8.72515 12.75 8.25758 12.2987C7.79002 11.8473 7.51659 11.2316 7.49526 10.582C7.47394 9.93251 7.70639 9.30019 8.14334 8.81913C8.5803 8.33806 9.18741 8.04605 9.836 8.005L10 8H11V7C11 6.73478 11.1054 6.48043 11.2929 6.29289C11.4804 6.10536 11.7348 6 12 6Z" fill="#0064EB"/>
+                            </g>
+                            <defs>
+                                <clipPath id="clip0_41_2951">
+                                    <rect width="24" height="24" fill="white"/>
+                                </clipPath>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div style="color: #042F2F; font-size: 20px; font-family: DM Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Pricing advice</div>
+                </div>
+                <div style="align-self: stretch; height: 0px; outline: 1px rgba(77.37, 77.37, 77.37, 0.10) solid; outline-offset: -0.50px"></div>
+                
+                <!-- Expense tips -->
+                <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 16px; display: flex">
+                    <div style="padding: 12px; background: white; box-shadow: 6.8939385414123535px 6.8939385414123535px 13.787877082824707px rgba(33.67, 98.53, 155.29, 0.05); border-radius: 999px; backdrop-filter: blur(10px); justify-content: flex-start; align-items: center; gap: 8px; display: flex">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <g clip-path="url(#clip0_41_2956)">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M9.65494 3.40013C10.471 3.66512 11.257 4.01504 11.9999 4.44413C12.7429 4.01504 13.5289 3.66512 14.3449 3.40013C16.3889 2.75413 18.4249 2.86913 19.7779 4.22213C21.1309 5.57513 21.2459 7.61213 20.5999 9.65513C20.3349 10.4712 19.985 11.2571 19.5559 12.0001C20.0119 12.8031 20.3609 13.5901 20.5999 14.3451C21.2459 16.3881 21.1309 18.4251 19.7779 19.7781C18.4259 21.1311 16.3879 21.2461 14.3449 20.6001C13.5289 20.3351 12.7429 19.9852 11.9999 19.5561C11.257 19.9852 10.471 20.3351 9.65494 20.6001C7.61194 21.2451 5.57494 21.1311 4.22194 19.7781C2.86894 18.4251 2.75494 16.3881 3.39994 14.3451C3.63894 13.5891 3.98794 12.8031 4.44394 12.0001C4.01484 11.2572 3.66493 10.4712 3.39994 9.65513C2.75494 7.61113 2.86994 5.57513 4.22194 4.22213C5.57494 2.86913 7.61194 2.75413 9.65494 3.40013ZM18.2899 13.9091C17.6999 14.6871 17.0159 15.4691 16.2429 16.2431C15.5124 16.9774 14.7326 17.661 13.9089 18.2891C14.2679 18.4531 14.6149 18.5881 14.9479 18.6931C16.6459 19.2291 17.7639 18.9631 18.3639 18.3631C18.9639 17.7641 19.2299 16.6451 18.6939 14.9481C18.5807 14.5935 18.4458 14.2462 18.2899 13.9081V13.9091ZM5.70994 13.9091C5.55455 14.2469 5.41996 14.5939 5.30694 14.9481C4.77094 16.6461 5.03694 17.7641 5.63694 18.3641C6.23594 18.9641 7.35494 19.2291 9.05194 18.6931C9.38594 18.5881 9.73194 18.4531 10.0919 18.2891C9.26831 17.661 8.48849 16.9774 7.75794 16.2431C7.02331 15.5126 6.33838 14.7328 5.70994 13.9091ZM11.9999 6.80013C10.9853 7.50079 10.0385 8.29492 9.17194 9.17213C8.29473 10.0387 7.50059 10.9855 6.79994 12.0001C7.49998 13.0147 8.29344 13.9615 9.16994 14.8281C10.1329 15.7911 11.0859 16.5781 11.9999 17.2001C13.0146 16.4995 13.9614 15.7053 14.8279 14.8281C15.7048 13.9615 16.4986 13.0147 17.1989 12.0001C16.4989 10.9856 15.7055 10.0388 14.8289 9.17213C13.9621 8.29489 13.0149 7.50075 11.9999 6.80013ZM11.9999 10.5001C12.3978 10.5001 12.7793 10.6582 13.0606 10.9395C13.3419 11.2208 13.4999 11.6023 13.4999 12.0001C13.4999 12.398 13.3419 12.7795 13.0606 13.0608C12.7793 13.3421 12.3978 13.5001 11.9999 13.5001C11.6021 13.5001 11.2206 13.3421 10.9393 13.0608C10.658 12.7795 10.4999 12.398 10.4999 12.0001C10.4999 11.6023 10.658 11.2208 10.9393 10.9395C11.2206 10.6582 11.6021 10.5001 11.9999 10.5001ZM5.63594 5.63613C5.03594 6.23613 4.77094 7.35413 5.30694 9.05213C5.41194 9.38513 5.54694 9.73213 5.71094 10.0921C6.30094 9.31213 6.98394 8.53113 7.75794 7.75713C8.48818 7.02288 9.26766 6.33929 10.0909 5.71113C9.75317 5.55539 9.40619 5.42047 9.05194 5.30713C7.35494 4.77113 6.23594 5.03713 5.63594 5.63613ZM14.9479 5.30713C14.6149 5.41213 14.2679 5.54713 13.9089 5.71113C14.6869 6.30113 15.4689 6.98413 16.2429 7.75713C16.9776 8.48766 17.6615 9.26747 18.2899 10.0911C18.4539 9.73213 18.5879 9.38513 18.6929 9.05213C19.2299 7.35413 18.9639 6.23613 18.3639 5.63613C17.7639 5.03613 16.6459 4.77113 14.9479 5.30713Z" fill="#0064EB"/>
+                            </g>
+                            <defs>
+                                <clipPath id="clip0_41_2956">
+                                    <rect width="24" height="24" fill="white"/>
+                                </clipPath>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div style="color: #042F2F; font-size: 20px; font-family: DM Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Expense tips</div>
+                </div>
+                <div style="align-self: stretch; height: 0px; outline: 1px rgba(77.37, 77.37, 77.37, 0.10) solid; outline-offset: -0.50px"></div>
+                
+                <!-- Business questions answered -->
+                <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 16px; display: flex">
+                    <div style="padding: 12px; background: white; box-shadow: 6.8939385414123535px 6.8939385414123535px 13.787877082824707px rgba(33.67, 98.53, 155.29, 0.05); border-radius: 999px; backdrop-filter: blur(10px); justify-content: flex-start; align-items: center; gap: 8px; display: flex">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <g clip-path="url(#clip0_41_2961)">
+                                <path d="M12 2C17.523 2 22 6.477 22 12C22 17.523 17.523 22 12 22C6.477 22 2 17.523 2 12C2 6.477 6.477 2 12 2ZM12 4C9.87827 4 7.84344 4.84285 6.34315 6.34315C4.84285 7.84344 4 9.87827 4 12C4 14.1217 4.84285 16.1566 6.34315 17.6569C7.84344 19.1571 9.87827 20 12 20C14.1217 20 16.1566 19.1571 17.6569 17.6569C19.1571 16.1566 20 14.1217 20 12C20 9.87827 19.1571 7.84344 17.6569 6.34315C16.1566 4.84285 14.1217 4 12 4ZM12 16C12.2652 16 12.5196 16.1054 12.7071 16.2929C12.8946 16.4804 13 16.7348 13 17C13 17.2652 12.8946 17.5196 12.7071 17.7071C12.5196 17.8946 12.2652 18 12 18C11.7348 18 11.4804 17.8946 11.2929 17.7071C11.1054 17.5196 11 17.2652 11 17C11 16.7348 11.1054 16.4804 11.2929 16.2929C11.4804 16.1054 11.7348 16 12 16ZM12 6.5C12.8423 6.50003 13.6583 6.79335 14.3078 7.3296C14.9573 7.86585 15.3998 8.61154 15.5593 9.43858C15.7188 10.2656 15.5853 11.1224 15.1818 11.8617C14.7783 12.601 14.1299 13.1768 13.348 13.49C13.2328 13.5337 13.1286 13.6024 13.043 13.691C12.999 13.741 12.992 13.805 12.993 13.871L13 14C12.9997 14.2549 12.9021 14.5 12.7272 14.6854C12.5522 14.8707 12.313 14.9822 12.0586 14.9972C11.8042 15.0121 11.5536 14.9293 11.3582 14.7657C11.1627 14.6021 11.0371 14.3701 11.007 14.117L11 14V13.75C11 12.597 11.93 11.905 12.604 11.634C12.8783 11.5245 13.1176 11.3423 13.2962 11.107C13.4748 10.8717 13.5859 10.5922 13.6176 10.2986C13.6493 10.0049 13.6004 9.70813 13.4762 9.44014C13.352 9.17215 13.1571 8.94307 12.9125 8.77748C12.6679 8.61189 12.3829 8.51606 12.0879 8.50027C11.793 8.48448 11.4993 8.54934 11.2384 8.68787C10.9775 8.8264 10.7593 9.03338 10.6072 9.28658C10.4551 9.53978 10.3748 9.82962 10.375 10.125C10.375 10.3902 10.2696 10.6446 10.0821 10.8321C9.89457 11.0196 9.64022 11.125 9.375 11.125C9.10978 11.125 8.85543 11.0196 8.66789 10.8321C8.48036 10.6446 8.375 10.3902 8.375 10.125C8.375 9.16359 8.75692 8.24156 9.43674 7.56174C10.1166 6.88192 11.0386 6.5 12 6.5Z" fill="#0064EB"/>
+                            </g>
+                            <defs>
+                                <clipPath id="clip0_41_2961">
+                                    <rect width="24" height="24" fill="white"/>
+                                </clipPath>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div style="color: #042F2F; font-size: 20px; font-family: DM Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Business questions answered</div>
                 </div>
             </div>
         </div>
     </section>
+    <!-- End Meet Tilly AI Section -->
+
+    <!-- CTA Section -->
+    <section style="align-self: stretch; padding-left: 120px; padding-right: 120px; padding-top: 100px; padding-bottom: 100px; position: relative; background: white; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: center; gap: 40px; display: flex; width: 100%;">
+        <div style="width: 1440px; height: 192px; left: 0px; top: 207.72px; position: absolute; overflow: hidden">
+            <div style="width: 1440px; height: 192px; left: 0px; top: 0px; position: absolute; overflow: hidden">
+                <div style="width: 1440px; height: 192px; left: 0px; top: 0px; position: absolute; overflow: hidden">
+                    <div style="width: 1458px; height: 519.16px; left: -9px; top: 36.84px; position: absolute; outline: 1.01px #CED2DF solid; outline-offset: -0.51px"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="flex-direction: column; justify-content: flex-start; align-items: center; gap: 16px; display: flex; z-index: 1;">
+            <div style="align-self: stretch; text-align: center; color: #042F2F; font-size: 48px; font-family: Poppins; font-weight: 500; line-height: 57.60px; word-wrap: break-word">Be the first to use Tillmate!</div>
+            <div style="width: 756px; max-width: 100%; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">Want a guided tour? Talk with our team.</div>
+        </div>
+        
+        <div style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; cursor: pointer; z-index: 1;">
+            <div style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Book a Meeting</div>
+        </div>
+    </section>
+    <!-- End CTA Section -->
+
+    <!-- FAQ Section -->
+    <section style="align-self: stretch; padding-left: 120px; padding-right: 120px; padding-top: 96px; padding-bottom: 96px; background: var(--Base-Color-Secondary-BG, #F9FBFC); overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 50px; display: flex; width: 100%;">
+        <div style="width: 1240px; max-width: 100%; justify-content: space-between; align-items: center; display: flex; flex-wrap: wrap; gap: 24px;">
+            <div style="width: 518px; color: var(--Text-Color-Primary-Text, #111111); font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 37.40px; word-wrap: break-word">Frequently Asked Questions</div>
+            <div style="width: 464px; opacity: 0.75; color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">From setup to security, here's everything you need to know before getting started.</div>
+        </div>
+        
+        <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex;">
+            <!-- FAQ Item 1 - Expanded -->
+            <div style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex;">
+                <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
+                    <div style="text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">How does the free trial work?</div>
+                    <div style="width: 22px; height: 22px; position: relative">
+                        <div style="width: 28px; height: 16px; left: -4.56px; top: 15.24px; position: absolute; transform: rotate(-45deg); transform-origin: top left; opacity: 0.50; background: var(--Base-Color-Primary-Blue, #0064EB)"></div>
+                    </div>
+                </div>
+                <div style="align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; word-wrap: break-word">B2B product and engineering-led teams that want fast, collaborative customer support</div>
+            </div>
+            
+            <!-- FAQ Item 2 -->
+            <div style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; justify-content: space-between; align-items: center; display: flex;">
+                <div style="text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">Do you support payments across the region?</div>
+                <div style="width: 22px; height: 22px; opacity: 0.50; background: var(--Base-Color-Primary-Blue, #0064EB)"></div>
+            </div>
+            
+            <!-- FAQ Item 3 -->
+            <div style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; justify-content: space-between; align-items: center; display: flex;">
+                <div style="text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">Can I sell digital products?</div>
+                <div style="width: 22px; height: 22px; opacity: 0.50; background: var(--Base-Color-Primary-Blue, #0064EB)"></div>
+            </div>
+            
+            <!-- FAQ Item 4 -->
+            <div style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; justify-content: space-between; align-items: center; display: flex;">
+                <div style="text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">Does it work offline?</div>
+                <div style="width: 22px; height: 22px; opacity: 0.50; background: var(--Base-Color-Primary-Blue, #0064EB)"></div>
+            </div>
+            
+            <!-- FAQ Item 5 -->
+            <div style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; justify-content: space-between; align-items: center; display: flex;">
+                <div style="text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">Do you support Spanish / French?</div>
+                <div style="width: 22px; height: 22px; opacity: 0.50; background: var(--Base-Color-Primary-Blue, #0064EB)"></div>
+            </div>
+            
+            <!-- FAQ Item 6 -->
+            <div style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; justify-content: space-between; align-items: center; display: flex;">
+                <div style="text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">Does Tillmate sync with QuickBooks?</div>
+                <div style="width: 22px; height: 22px; opacity: 0.50; background: var(--Base-Color-Primary-Blue, #0064EB)"></div>
+            </div>
+            
+            <!-- FAQ Item 7 -->
+            <div style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; justify-content: space-between; align-items: center; display: flex;">
+                <div style="text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">Do I need special hardware?</div>
+                <div style="width: 22px; height: 22px; opacity: 0.50; background: var(--Base-Color-Primary-Blue, #0064EB)"></div>
+            </div>
+        </div>
+    </section>
+    <!-- End FAQ Section -->
 
     <!-- Footer section Starts-->
     <footer style="align-self: stretch; padding-top: 80px; padding-bottom: 40px; padding-left: 120px; padding-right: 120px; background: white; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 80px; display: flex; width: 100%;">
