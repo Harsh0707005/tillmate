@@ -1656,6 +1656,173 @@
     </section>
     <!-- End Features Deep-dives Section -->
 
+    <!-- Get Started in Minutes Section -->
+    <section style="width:100%; align-self: stretch; padding-left: 120px; padding-right: 120px; padding-top: 100px; padding-bottom: 100px; background: white; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: center; gap: 69px; display: inline-flex">
+        <div style="flex-direction: column; justify-content: flex-start; align-items: center; gap: 16px; display: flex">
+            <div style="align-self: stretch; text-align: center; color: #042F2F; font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 40.80px; word-wrap: break-word">Get Started in Minutes</div>
+            <div style="width: 756px; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">Setting up your store is quick and effortless—just three simple steps to start selling and managing your business with ease.</div>
+        </div>
+        
+        <div style="align-self: stretch; position: relative; justify-content: flex-start; align-items: stretch; gap: 24px; display: flex">
+            <!-- Step 1: Create Account -->
+            <div style="flex: 1 1 0; background: #F9FBFC; overflow: hidden; border-radius: 24px; outline: 1px #E1E1E1 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
+                <div style="flex: 1 1 auto; align-self: stretch; padding-left: 24px; padding-right: 24px; padding-top: 40px; padding-bottom: 40px; box-shadow: 0px 1px 3px rgba(47, 43, 67, 0.10); overflow: hidden; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 24px; display: flex">
+                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                        <div style="align-self: stretch; color: var(--Text-Color-Primary-Text, #111111); font-size: 32px; font-family: Poppins; font-weight: 500; line-height: 35.20px; word-wrap: break-word">Create Account</div>
+                        <div style="align-self: stretch; height: 36px; opacity: 0.75; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Enter basic business details.</div>
+                    </div>
+                    <div style="align-self: stretch; height: 168px; position: relative">
+                        <div style="padding: 20px; left: 47px; top: 10.72px; position: absolute; background: white; box-shadow: 0px 0px 30.54693031311035px 33.61151123046875px rgba(75.94, 127.96, 152.07, 0.07); border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 16px; display: inline-flex">
+                            <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: center; gap: 8px; display: flex">
+                                <div style="flex-direction: column; justify-content: flex-start; align-items: center; gap: 16px; display: flex">
+                                    <div style="width: 39px; height: 39px; position: relative; overflow: hidden; border-radius: 50px">
+                                        <div style="width: 39px; height: 39px; left: 0px; top: 0px; position: absolute">
+                                            <div style="width: 39px; height: 39px; left: 0px; top: 0px; position: absolute; background: #E8F0F3"></div>
+                                            <div style="width: 22.50px; height: 22.50px; left: 8.50px; top: 8px; position: absolute">
+                                                <div style="width: 16.88px; height: 16.88px; left: 2.81px; top: 2.81px; position: absolute; border-radius: 9999px; outline: 1.50px #6F97AC solid; outline-offset: -0.75px"></div>
+                                                <div style="width: 7.50px; height: 1.25px; left: 7.50px; top: 13.75px; position: absolute; outline: 1.50px #6F97AC solid; outline-offset: -0.75px"></div>
+                                                <div style="width: 4.22px; height: 4.22px; left: 9.14px; top: 7.50px; position: absolute; border-radius: 9999px; outline: 1.50px #6F97AC solid; outline-offset: -0.75px"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div style="width: 203px; height: 19px; position: relative; overflow: hidden">
+                                        <div style="width: 180px; height: 19px; left: 11.50px; top: 0px; position: absolute; background: #E8F0F3; border-radius: 25px"></div>
+                                    </div>
+                                </div>
+                                <div style="width: 203px; height: 24px; position: relative; overflow: hidden">
+                                    <div style="width: 135px; height: 6.50px; left: 34px; top: 4px; position: absolute; background: #E8F0F3; border-radius: 25px"></div>
+                                    <div style="width: 115px; height: 6.50px; left: 44px; top: 13.50px; position: absolute; background: #E8F0F3; border-radius: 25px"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="width: 143px; height: 167px; left: 26px; top: 0.72px; position: absolute; background: linear-gradient(270deg, rgba(0, 100, 235, 0.16) 0%, rgba(249, 251, 252, 0) 100%); border-right: 2px #0064EB solid"></div>
+                    </div>
+                </div>
+                <div style="align-self: stretch; padding-left: 24px; padding-right: 24px; padding-top: 16px; padding-bottom: 16px; background: #F1F6F8; justify-content: flex-start; align-items: flex-start; gap: 162px; display: inline-flex">
+                    <div style="padding-left: 8px; padding-right: 8px; padding-top: 4px; padding-bottom: 4px; background: white; overflow: hidden; border-radius: 50px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                        <div style="width: 24px; height: 24px; position: relative; overflow: hidden">
+                            <div style="width: 15.46px; height: 11.23px; left: 4.26px; top: 6.38px; position: absolute; background: #696A6A"></div>
+                        </div>
+                        <div style="opacity: 0.75; color: black; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Step 1</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 2: Configure Shop -->
+            <div style="flex: 1 1 0; background: #F9FBFC; overflow: hidden; border-radius: 24px; outline: 1px #E1E1E1 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
+                <div style="flex: 1 1 auto; align-self: stretch; padding-left: 24px; padding-right: 24px; padding-top: 40px; padding-bottom: 40px; box-shadow: 0px 1px 3px rgba(47, 43, 67, 0.10); overflow: hidden; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 24px; display: flex">
+                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                        <div style="align-self: stretch; color: var(--Text-Color-Primary-Text, #111111); font-size: 32px; font-family: Poppins; font-weight: 500; line-height: 35.20px; word-wrap: break-word">Configure Shop</div>
+                        <div style="align-self: stretch; opacity: 0.75; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Add inventory, staff, and payment preferences.</div>
+                    </div>
+                    <div style="align-self: stretch; height: 168px; position: relative">
+                        <div style="width: 256.44px; padding: 14.06px; left: 44.45px; top: 76.27px; position: absolute; background: white; box-shadow: 0px 0px 30.54693031311035px 33.61151123046875px rgba(75.94, 127.96, 152.07, 0.07); overflow: hidden; border-radius: 14.06px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 14.06px; display: inline-flex">
+                            <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 10.54px; display: inline-flex">
+                                <div style="justify-content: flex-start; align-items: flex-start; gap: 10.54px; display: flex">
+                                    <div style="width: 35.15px; height: 35.15px; position: relative; overflow: hidden; border-radius: 5.27px">
+                                        <div style="width: 35.15px; height: 35.15px; left: -0.06px; top: 0.98px; position: absolute; background: #E8F0F3; border-radius: 43.94px"></div>
+                                    </div>
+                                    <div style="width: 112.27px; align-self: stretch; flex-direction: column; justify-content: center; align-items: flex-start; gap: 3.51px; display: inline-flex">
+                                        <div style="width: 152.90px; height: 14.06px; position: relative; overflow: hidden">
+                                            <div style="width: 105.18px; height: 9.45px; left: -0.06px; top: 3.51px; position: absolute; background: #E8F0F3; border-radius: 3.51px"></div>
+                                        </div>
+                                        <div style="width: 113.36px; height: 14.06px; position: relative; overflow: hidden">
+                                            <div style="width: 78px; height: 8.27px; left: -0.06px; top: 3.67px; position: absolute; background: #E8F0F3; border-radius: 3.51px"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="width: 291.89px; padding: 15.82px; left: 22px; top: 29px; position: absolute; background: white; box-shadow: 0px 6.920017242431641px 12.851459503173828px rgba(0, 0, 0, 0.07); overflow: hidden; border-radius: 15.82px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 15.82px; display: inline-flex">
+                            <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex">
+                                <div style="justify-content: flex-start; align-items: flex-start; gap: 11.86px; display: flex">
+                                    <div style="width: 39.54px; height: 39.54px; position: relative; overflow: hidden; border-radius: 5.93px">
+                                        <div style="width: 39.54px; height: 39.54px; left: 0px; top: 0.49px; position: absolute; background: #E8F0F3; border-radius: 49.43px"></div>
+                                    </div>
+                                    <div style="align-self: stretch; flex-direction: column; justify-content: center; align-items: flex-start; gap: 3.95px; display: inline-flex">
+                                        <div style="width: 113.45px; height: 15.36px; position: relative; overflow: hidden">
+                                            <div style="width: 111.08px; height: 10.64px; left: 0px; top: 2.36px; position: absolute; background: #E8F0F3; border-radius: 3.95px"></div>
+                                        </div>
+                                        <div style="width: 83.90px; height: 15.36px; position: relative; overflow: hidden">
+                                            <div style="width: 82.72px; height: 9.45px; left: 0px; top: 2.36px; position: absolute; background: #E8F0F3; border-radius: 3.95px"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div data-property-1="Success" style="width: 23.73px; height: 23.73px; position: relative; overflow: hidden">
+                                    <div style="width: 20.76px; height: 20.76px; left: 1.48px; top: 1.48px; position: absolute; background: #0064EB; outline: 1.14px white solid"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="align-self: stretch; padding-left: 24px; padding-right: 24px; padding-top: 16px; padding-bottom: 16px; background: #F1F6F8; justify-content: flex-start; align-items: flex-start; gap: 162px; display: inline-flex">
+                    <div style="padding-left: 8px; padding-right: 8px; padding-top: 4px; padding-bottom: 4px; background: white; overflow: hidden; border-radius: 50px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                        <div style="width: 24px; height: 24px; position: relative; overflow: hidden">
+                            <div style="width: 15.46px; height: 11.23px; left: 4.26px; top: 6.38px; position: absolute; background: #696A6A"></div>
+                        </div>
+                        <div style="opacity: 0.75; color: black; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Step 2</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 3: Start Selling -->
+            <div style="flex: 1 1 0; background: #F9FBFC; overflow: hidden; border-radius: 24px; outline: 1px #E1E1E1 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
+                <div style="flex: 1 1 auto; align-self: stretch; padding-left: 24px; padding-right: 24px; padding-top: 40px; padding-bottom: 40px; box-shadow: 0px 1px 3px rgba(47, 43, 67, 0.10); overflow: hidden; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 24px; display: flex">
+                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                        <div style="align-self: stretch; color: var(--Text-Color-Primary-Text, #111111); font-size: 32px; font-family: Poppins; font-weight: 500; line-height: 35.20px; word-wrap: break-word">Start Selling</div>
+                        <div style="align-self: stretch; opacity: 0.75; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Run POS, sell digital goods, accept payments, track stock.</div>
+                    </div>
+                    <div style="align-self: stretch; height: 168px; position: relative">
+                        <div style="width: 119px; height: 137px; left: 108px; top: 11.13px; position: absolute; background: white; box-shadow: 0px 6.920017242431641px 12.851459503173828px rgba(0, 0, 0, 0.07); border-radius: 16px"></div>
+                        <div style="width: 39px; height: 39px; left: 148px; top: 27.13px; position: absolute; overflow: hidden; border-radius: 50px">
+                            <div style="width: 39px; height: 39px; left: 0px; top: 0px; position: absolute">
+                                <div style="width: 39px; height: 39px; left: 0px; top: 0px; position: absolute; background: #E8F0F3"></div>
+                                <div style="width: 24px; height: 24px; left: 8px; top: 8px; position: absolute; overflow: hidden">
+                                    <div style="width: 24px; height: 24px; left: 0px; top: 0px; position: absolute"></div>
+                                    <div style="width: 13px; height: 18px; left: 5.50px; top: 3px; position: absolute; background: #6F97AC"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="width: 203px; height: 19px; left: 66px; top: 82.13px; position: absolute; overflow: hidden">
+                            <div style="width: 91px; height: 15px; left: 56px; top: 2px; position: absolute; background: #E8F0F3; border-radius: 50px"></div>
+                        </div>
+                        <div style="width: 91px; height: 7px; left: 122px; top: 113.13px; position: absolute; background: #E8F0F3; border-radius: 25px"></div>
+                        <div style="width: 77px; height: 6px; left: 129px; top: 123.13px; position: absolute; background: #E8F0F3; border-radius: 25px"></div>
+                        <div style="width: 24px; height: 24px; left: 217px; top: 56.13px; position: absolute; overflow: hidden">
+                            <div style="width: 24px; height: 24px; left: 0px; top: 0px; position: absolute"></div>
+                            <div style="width: 19.75px; height: 20.01px; left: 2.01px; top: 1.98px; position: absolute; background: #0064EB"></div>
+                        </div>
+                    </div>
+                </div>
+                <div style="align-self: stretch; padding-left: 24px; padding-right: 24px; padding-top: 16px; padding-bottom: 16px; background: #F1F6F8; justify-content: flex-start; align-items: flex-start; gap: 162px; display: inline-flex">
+                    <div style="padding-left: 8px; padding-right: 8px; padding-top: 4px; padding-bottom: 4px; background: white; overflow: hidden; border-radius: 50px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                        <div style="width: 24px; height: 24px; position: relative; overflow: hidden">
+                            <div style="width: 15.46px; height: 11.23px; left: 4.26px; top: 6.38px; position: absolute; background: #696A6A"></div>
+                        </div>
+                        <div style="opacity: 0.75; color: black; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Step 3</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Connector Circles -->
+            <div style="width: 64px; height: 64px; left: 364px; top: 177.89px; position: absolute; background: #E4EBEE; border-radius: 50px">
+                <div style="width: 42px; height: 42px; left: 11px; top: 11px; position: absolute; background: #6F97AC; overflow: hidden; border-radius: 50px">
+                    <div style="width: 14px; height: 14px; left: 14px; top: 14px; position: absolute; outline: 2px white solid; outline-offset: -1px"></div>
+                </div>
+            </div>
+            <div style="width: 64px; height: 64px; left: 770px; top: 177.89px; position: absolute; background: #E4EBEE; border-radius: 50px">
+                <div style="width: 42px; height: 42px; left: 11px; top: 11px; position: absolute; background: #6F97AC; overflow: hidden; border-radius: 50px">
+                    <div style="width: 14px; height: 14px; left: 14px; top: 14px; position: absolute; outline: 2px white solid; outline-offset: -1px"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex">
+            <div style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Start Your Free Trial</div>
+        </div>
+    </section>
+    <!-- End Get Started in Minutes Section -->
+
     @if(count($modules) > 0)
     <section id="features" class="">
         <div class="container">
