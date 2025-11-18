@@ -459,6 +459,23 @@
     .feature-overlay {
         pointer-events: none;
     }
+    
+    /* Why Choose Tillmate Card Hover Effects */
+    .why-choose-card {
+        cursor: pointer;
+        outline: 10px transparent solid !important;
+        outline-offset: -10px !important;
+        transition: outline-color 0.3s ease, box-shadow 0.3s ease !important;
+    }
+    
+    .why-choose-card:hover {
+        outline-color: rgba(255, 255, 255, 0.14) !important;
+        box-shadow: 0px 4.147058963775635px 9.33088207244873px rgba(39, 44, 48, 0.07) !important;
+    }
+    
+    .why-choose-card:hover .card-decorative-bg {
+        opacity: 1 !important;
+    }
     </style>
 </head>
 
@@ -1822,6 +1839,149 @@
         </div>
     </section>
     <!-- End Get Started in Minutes Section -->
+
+    <!-- Why Choose Tillmate Section -->
+    <section style="width: 100%; padding-left: 120px; padding-right: 120px; padding-top: 80px; padding-bottom: 80px; background: white; flex-direction: column; justify-content: flex-start; align-items: center; gap: 80px; display: flex">
+        <div style="flex-direction: column; justify-content: flex-start; align-items: center; gap: 16px; display: flex">
+            <div style="align-self: stretch; text-align: center; color: #042F2F; font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 40.80px; word-wrap: break-word">Why Choose Tillmate</div>
+            <div style="opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">Built for real-world retail — flexible, reliable, and ready for how business actually runs.</div>
+        </div>
+        
+        <div style="width: 1200px; max-width: 100%; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex">
+            <!-- First Row -->
+            <div style="align-self: stretch; justify-content: center; align-items: center; gap: 24px; display: flex; flex-wrap: wrap;">
+                <!-- Works online + offline -->
+                <div class="why-choose-card" style="flex: 1 1 0; min-width: 250px; padding-left: 24px; padding-right: 24px; padding-top: 64px; padding-bottom: 64px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 24px; display: flex; transition: all 0.3s ease;">
+                    <div class="card-decorative-bg" style="width: 282px; height: 313px; left: 0px; top: 34.72px; position: absolute; overflow: hidden; opacity: 0; transition: opacity 0.3s ease;">
+                        <div style="width: 666.76px; height: 171.77px; left: -184.87px; top: 403.60px; position: absolute; transform: rotate(-19.669deg); transform-origin: top left; flex-shrink: 0; border-radius: 666.76px; background: #D1E3EB; filter: blur(32.167152404785156px)"></div>
+                        <div style="width: 666.76px; height: 171.77px; left: -214.47px; top: 268.82px; position: absolute; transform: rotate(-19.669deg); transform-origin: top left; flex-shrink: 0; border-radius: 666.76px; background: #EAF1FF; filter: blur(32.167152404785156px)"></div>
+                        <div style="width: 594.426px; height: 117.267px; left: -219.30px; top: 163.21px; position: absolute; transform: rotate(-15.952deg); transform-origin: top left; flex-shrink: 0; border-radius: 594.426px; background: #F4F8F9; filter: blur(32.167152404785156px)"></div>
+                    </div>
+                    <div style="width: 96px; height: 96px; position: relative; z-index: 1;">
+                        <div style="width: 43px; height: 43px; left: 33.80px; top: 34.62px; position: absolute; background: linear-gradient(90deg, #0E4185 0%, #0064EB 100%); border-radius: 14.15px"></div>
+                        <div style="width: 33px; height: 30.50px; left: 31.80px; top: 33.12px; position: absolute; background: linear-gradient(223deg, white 0%, rgba(255, 255, 255, 0.41) 100%); box-shadow: 6.8939385414123535px 6.8939385414123535px 13.787877082824707px rgba(33.67, 98.53, 155.29, 0.50); outline: 1px white solid; outline-offset: -0.50px; backdrop-filter: blur(10.34px)"></div>
+                    </div>
+                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
+                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Works<br/>online + offline</div>
+                        <div style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Keep selling even without an internet connection.</div>
+                    </div>
+                </div>
+                
+                <!-- Unified payments -->
+                <div class="why-choose-card" style="flex: 1 1 0; min-width: 250px; padding-left: 24px; padding-right: 24px; padding-top: 64px; padding-bottom: 64px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 24px; display: flex; transition: all 0.3s ease;">
+                    <div class="card-decorative-bg" style="width: 282px; height: 313px; left: 0px; top: 34.72px; position: absolute; overflow: hidden; opacity: 0; transition: opacity 0.3s ease;">
+                        <div style="width: 666.76px; height: 171.77px; left: -184.87px; top: 403.60px; position: absolute; transform: rotate(-19.669deg); transform-origin: top left; flex-shrink: 0; border-radius: 666.76px; background: #D1E3EB; filter: blur(32.167152404785156px)"></div>
+                        <div style="width: 666.76px; height: 171.77px; left: -214.47px; top: 268.82px; position: absolute; transform: rotate(-19.669deg); transform-origin: top left; flex-shrink: 0; border-radius: 666.76px; background: #EAF1FF; filter: blur(32.167152404785156px)"></div>
+                        <div style="width: 594.426px; height: 117.267px; left: -219.30px; top: 163.21px; position: absolute; transform: rotate(-15.952deg); transform-origin: top left; flex-shrink: 0; border-radius: 594.426px; background: #F4F8F9; filter: blur(32.167152404785156px)"></div>
+                    </div>
+                    <div style="width: 96px; height: 96px; position: relative; z-index: 1;">
+                        <div style="width: 42px; height: 42px; left: 33.80px; top: 34.62px; position: absolute; background: linear-gradient(90deg, #0E4185 0%, #0064EB 100%); border-radius: 14.15px"></div>
+                        <div style="width: 44px; height: 44px; left: 25.80px; top: 26.62px; position: absolute">
+                            <div style="width: 36.67px; height: 36.67px; left: 3.67px; top: 3.67px; position: absolute; background: linear-gradient(253deg, white 0%, rgba(255, 255, 255, 0.20) 100%); box-shadow: 6.8939385414123535px 6.8939385414123535px 13.787877082824707px rgba(33.67, 98.53, 155.29, 0.50); border: 1px white solid; backdrop-filter: blur(10.34px)"></div>
+                            <div style="width: 11px; height: 18.33px; left: 16.50px; top: 12.83px; position: absolute; background: linear-gradient(223deg, white 0%, rgba(255, 255, 255, 0.85) 100%); box-shadow: 6.8939385414123535px 6.8939385414123535px 13.787877082824707px rgba(33.67, 98.53, 155.29, 0.50); backdrop-filter: blur(10.34px)"></div>
+                        </div>
+                    </div>
+                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
+                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Unified payments across 24+ markets</div>
+                        <div style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Quickly accept multiple payment methods globally.</div>
+                    </div>
+                </div>
+                
+                <!-- Digital goods -->
+                <div class="why-choose-card" style="flex: 1 1 0; min-width: 250px; padding-left: 24px; padding-right: 24px; padding-top: 64px; padding-bottom: 64px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 24px; display: flex; transition: all 0.3s ease;">
+                    <div class="card-decorative-bg" style="width: 282px; height: 313px; left: 0px; top: 34.72px; position: absolute; overflow: hidden; opacity: 0; transition: opacity 0.3s ease;">
+                        <div style="width: 666.76px; height: 171.77px; left: -184.87px; top: 403.60px; position: absolute; transform: rotate(-19.669deg); transform-origin: top left; flex-shrink: 0; border-radius: 666.76px; background: #D1E3EB; filter: blur(32.167152404785156px)"></div>
+                        <div style="width: 666.76px; height: 171.77px; left: -214.47px; top: 268.82px; position: absolute; transform: rotate(-19.669deg); transform-origin: top left; flex-shrink: 0; border-radius: 666.76px; background: #EAF1FF; filter: blur(32.167152404785156px)"></div>
+                        <div style="width: 594.426px; height: 117.267px; left: -219.30px; top: 163.21px; position: absolute; transform: rotate(-15.952deg); transform-origin: top left; flex-shrink: 0; border-radius: 594.426px; background: #F4F8F9; filter: blur(32.167152404785156px)"></div>
+                    </div>
+                    <div style="width: 96px; height: 96px; position: relative; z-index: 1;">
+                        <div style="width: 39px; height: 39px; left: 35px; top: 36.89px; position: absolute; background: linear-gradient(90deg, #0E4185 0%, #0064EB 100%); border-radius: 14.15px"></div>
+                    </div>
+                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
+                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Digital goods<br/>built in</div>
+                        <div style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Quickly sell mobile top-ups, vouchers, and digital goods.</div>
+                    </div>
+                </div>
+                
+                <!-- Smart inventory -->
+                <div class="why-choose-card" style="flex: 1 1 0; min-width: 250px; padding-left: 24px; padding-right: 24px; padding-top: 64px; padding-bottom: 64px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 24px; display: flex; transition: all 0.3s ease;">
+                    <div class="card-decorative-bg" style="width: 282px; height: 313px; left: 0px; top: 34.72px; position: absolute; overflow: hidden; opacity: 0; transition: opacity 0.3s ease;">
+                        <div style="width: 666.76px; height: 171.77px; left: -184.87px; top: 403.60px; position: absolute; transform: rotate(-19.669deg); transform-origin: top left; flex-shrink: 0; border-radius: 666.76px; background: #D1E3EB; filter: blur(32.167152404785156px)"></div>
+                        <div style="width: 666.76px; height: 171.77px; left: -214.47px; top: 268.82px; position: absolute; transform: rotate(-19.669deg); transform-origin: top left; flex-shrink: 0; border-radius: 666.76px; background: #EAF1FF; filter: blur(32.167152404785156px)"></div>
+                        <div style="width: 594.426px; height: 117.267px; left: -219.30px; top: 163.21px; position: absolute; transform: rotate(-15.952deg); transform-origin: top left; flex-shrink: 0; border-radius: 594.426px; background: #F4F8F9; filter: blur(32.167152404785156px)"></div>
+                    </div>
+                    <div style="width: 96px; height: 96px; position: relative; z-index: 1;">
+                        <div style="width: 42px; height: 42px; left: 33.80px; top: 34.62px; position: absolute; background: linear-gradient(90deg, #0E4185 0%, #0064EB 100%); border-radius: 14.15px"></div>
+                        <div style="width: 36px; height: 36px; left: 31.80px; top: 28.62px; position: absolute">
+                            <div style="width: 31.71px; height: 31.71px; left: 0px; top: 4.29px; position: absolute; background: linear-gradient(242deg, white 0%, rgba(255, 255, 255, 0.20) 100%); box-shadow: 6.8939385414123535px 6.8939385414123535px 13.787877082824707px rgba(33.67, 98.53, 155.29, 0.50); border: 1px white solid; backdrop-filter: blur(10.62px)"></div>
+                            <div style="width: 16.95px; height: 16.95px; left: 19.05px; top: 0px; position: absolute; background: linear-gradient(229deg, white 0%, rgba(255, 255, 255, 0.20) 100%); border: 1px white solid"></div>
+                        </div>
+                    </div>
+                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
+                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Smart inventory + expiry tracking</div>
+                        <div style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Avoid stockouts and expired items with automated alerts.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Second Row -->
+            <div style="align-self: stretch; overflow: hidden; justify-content: center; align-items: flex-start; gap: 24px; display: flex; flex-wrap: wrap;">
+                <!-- Multi staff permissions -->
+                <div class="why-choose-card" style="width: 282px; min-width: 250px; padding-left: 24px; padding-right: 24px; padding-top: 64px; padding-bottom: 64px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 24px; display: flex; transition: all 0.3s ease;">
+                    <div class="card-decorative-bg" style="width: 282px; height: 313px; left: 0px; top: 34.72px; position: absolute; overflow: hidden; opacity: 0; transition: opacity 0.3s ease;">
+                        <div style="width: 666.76px; height: 171.77px; left: -184.87px; top: 403.60px; position: absolute; transform: rotate(-19.669deg); transform-origin: top left; flex-shrink: 0; border-radius: 666.76px; background: #D1E3EB; filter: blur(32.167152404785156px)"></div>
+                        <div style="width: 666.76px; height: 171.77px; left: -214.47px; top: 268.82px; position: absolute; transform: rotate(-19.669deg); transform-origin: top left; flex-shrink: 0; border-radius: 666.76px; background: #EAF1FF; filter: blur(32.167152404785156px)"></div>
+                        <div style="width: 594.426px; height: 117.267px; left: -219.30px; top: 163.21px; position: absolute; transform: rotate(-15.952deg); transform-origin: top left; flex-shrink: 0; border-radius: 594.426px; background: #F4F8F9; filter: blur(32.167152404785156px)"></div>
+                    </div>
+                    <div style="width: 96px; height: 96px; position: relative; z-index: 1;">
+                        <div style="width: 39px; height: 39px; left: 33.80px; top: 34.62px; position: absolute; background: linear-gradient(90deg, #0E4185 0%, #0064EB 100%); border-radius: 14.15px"></div>
+                        <div style="width: 42px; height: 42px; left: 26.80px; top: 27.62px; position: absolute">
+                            <div style="width: 31.67px; height: 39.90px; left: 5.17px; top: 1.05px; position: absolute; background: linear-gradient(252deg, white 0%, rgba(255, 255, 255, 0.20) 100%); box-shadow: 6.8939385414123535px 6.8939385414123535px 13.787877082824707px rgba(33.67, 98.53, 155.29, 0.50); border: 1px white solid; backdrop-filter: blur(10.34px)"></div>
+                        </div>
+                    </div>
+                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
+                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Multi<br/>staff permissions</div>
+                        <div style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Oversee access and track your team's performance.</div>
+                    </div>
+                </div>
+                
+                <!-- AI-coached operations -->
+                <div class="why-choose-card" style="width: 282px; min-width: 250px; padding-left: 24px; padding-right: 24px; padding-top: 64px; padding-bottom: 64px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 24px; display: flex; transition: all 0.3s ease;">
+                    <div class="card-decorative-bg" style="width: 282px; height: 313px; left: 0px; top: 34.72px; position: absolute; overflow: hidden; opacity: 0; transition: opacity 0.3s ease;">
+                        <div style="width: 666.76px; height: 171.77px; left: -184.87px; top: 403.60px; position: absolute; transform: rotate(-19.669deg); transform-origin: top left; flex-shrink: 0; border-radius: 666.76px; background: #D1E3EB; filter: blur(32.167152404785156px)"></div>
+                        <div style="width: 666.76px; height: 171.77px; left: -214.47px; top: 268.82px; position: absolute; transform: rotate(-19.669deg); transform-origin: top left; flex-shrink: 0; border-radius: 666.76px; background: #EAF1FF; filter: blur(32.167152404785156px)"></div>
+                        <div style="width: 594.426px; height: 117.267px; left: -219.30px; top: 163.21px; position: absolute; transform: rotate(-15.952deg); transform-origin: top left; flex-shrink: 0; border-radius: 594.426px; background: #F4F8F9; filter: blur(32.167152404785156px)"></div>
+                    </div>
+                    <div style="width: 96px; height: 96px; position: relative; z-index: 1;">
+                        <div style="width: 40px; height: 40px; left: 33.80px; top: 34.62px; position: absolute; background: linear-gradient(90deg, #0E4185 0%, #0064EB 100%); border-radius: 14.15px"></div>
+                        <div style="width: 32px; height: 33px; left: 31.80px; top: 31.62px; position: absolute; background: linear-gradient(244deg, white 0%, rgba(255, 255, 255, 0.20) 100%); box-shadow: 6.8939385414123535px 6.8939385414123535px 13.787877082824707px rgba(33.67, 98.53, 155.29, 0.50); border: 1.38px white solid; backdrop-filter: blur(10.34px)"></div>
+                    </div>
+                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
+                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">AI-coached<br/>operations</div>
+                        <div style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Receive daily AI-driven insights and tips.</div>
+                    </div>
+                </div>
+                
+                <!-- Financial visibility -->
+                <div class="why-choose-card" style="width: 282px; min-width: 250px; padding-left: 24px; padding-right: 24px; padding-top: 64px; padding-bottom: 64px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 24px; display: flex; transition: all 0.3s ease;">
+                    <div class="card-decorative-bg" style="width: 282px; height: 313px; left: 0px; top: 34.72px; position: absolute; overflow: hidden; opacity: 0; transition: opacity 0.3s ease;">
+                        <div style="width: 666.76px; height: 171.77px; left: -184.87px; top: 403.60px; position: absolute; transform: rotate(-19.669deg); transform-origin: top left; flex-shrink: 0; border-radius: 666.76px; background: #D1E3EB; filter: blur(32.167152404785156px)"></div>
+                        <div style="width: 666.76px; height: 171.77px; left: -214.47px; top: 268.82px; position: absolute; transform: rotate(-19.669deg); transform-origin: top left; flex-shrink: 0; border-radius: 666.76px; background: #EAF1FF; filter: blur(32.167152404785156px)"></div>
+                        <div style="width: 594.426px; height: 117.267px; left: -219.30px; top: 163.21px; position: absolute; transform: rotate(-15.952deg); transform-origin: top left; flex-shrink: 0; border-radius: 594.426px; background: #F4F8F9; filter: blur(32.167152404785156px)"></div>
+                    </div>
+                    <div style="width: 96px; height: 96px; position: relative; z-index: 1;">
+                        <div style="width: 42px; height: 42px; left: 33.80px; top: 34.62px; position: absolute; background: linear-gradient(90deg, #0E4185 0%, #0064EB 100%); border-radius: 14.15px"></div>
+                        <div style="width: 47px; height: 43px; left: 23.80px; top: 26.62px; position: absolute; background: white"></div>
+                    </div>
+                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
+                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Financial visibility via QuickBooks</div>
+                        <div style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Sync transactions for accurate financial reporting.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End Why Choose Tillmate Section -->
 
     @if(count($modules) > 0)
     <section id="features" class="">
