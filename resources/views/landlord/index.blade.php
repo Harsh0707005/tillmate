@@ -2146,83 +2146,6 @@
     </section>
     <!-- End Why Choose Tillmate Section -->
 
-    @if(count($modules) > 0)
-    <section id="features" class="">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-6 offset-md-3 text-center mb-5">
-                    @if($module_description)
-                        <h2 class="heading">{{$module_description->heading}}</h2>
-                        {!! $module_description->sub_heading !!}
-                    @endif
-                </div>
-                @foreach($modules as $module)
-                <div class="col-md-4">
-                    <div class="feature">
-                        <div class="icon m-auto mb-3">
-                            <i class="{{$module->icon}}"></i>
-                        </div>
-                        <h3>{{$module->name}}</h3>
-                        <p>{{$module->description}}</p>
-                    </div>
-                </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-    @endif
-
-    @if(count($features) > 0)
-    <section class="grey-bg">
-        <div class="container">
-            <div class="row">
-                @foreach($features as $feature)
-                <div class="col-md-3 feature2">
-                    <div class="icon">
-                        <i class="{{$feature->icon}}"></i>
-                    </div>
-                    <h4 class="h6">{{$feature->name}}</h4>
-                </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-    @endif
-
-    @if(count($faqs) > 0)
-    <section id="faq" class="accordion pb-0" id="accordionExample">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-6 offset-md-3 text-center mb-5">
-                    @if($faq_description)
-                        <h2 class="heading">{{$faq_description->heading}}</h2>
-                        <p class="lead">{{$faq_description->sub_heading}}</p>
-                    @else
-                        <h2 class="heading">Frequently A3ed Questions</h2>
-                        <p class="lead">Have questions? we have answered common ones below.</p>
-                    @endif
-                </div>
-                <div class="col-md-6 offset-md-3 mb-5">
-                    @foreach($faqs as $key => $faq)
-                    <div class="accordion-item">
-                        <h2 class="accordion-header" id="{{'heading'.$key}}">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="{{'#collapse'.$key}}" aria-expanded="false" aria-controls="{{'collapse'.$key}}">
-                            {{$faq->question}}
-                        </button>
-                        </h2>
-                        <div id="{{'collapse'.$key}}" class="accordion-collapse collapse" aria-labelledby="{{'heading'.$key}}" data-bs-parent="#accordionExample">
-                            <div class="accordion-body">
-                                {!!$faq->answer!!}
-                            </div>
-                        </div>
-                    </div>
-                    @endforeach
-                </div>
-            </div>
-        </div>
-    </section>
-    @endif
-
     <section id="packages" style="width: 100%; padding-left: 120px; padding-right: 120px; padding-top: 80px; padding-bottom: 80px; position: relative; background: #EAF1FF; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: center; gap: 80px; display: flex;">
         <!-- Background decorative elements -->
         <div style="width: 1440px; height: 1546px; left: 0px; top: 0px; position: absolute; overflow: hidden; pointer-events: none;">
@@ -2897,49 +2820,6 @@
         </div>
     </section>
 
-    @if(count($blogs) > 0)
-    <section id="blog" style="align-self: stretch; padding-left: 120px; padding-right: 120px; padding-top: 100px; padding-bottom: 100px; background: white; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 70px; display: flex; width: 100%;">
-        <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; flex-wrap: wrap;">
-            <div style="flex: 1 1 0; min-width: 300px; color: #042F2F; font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 40.80px; word-wrap: break-word">Helpful Articles for You!</div>
-            <a href="{{url('blog')}}" style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: flex; text-decoration: none; cursor: pointer;">
-                <div style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">See More Articles</div>
-            </a>
-                </div>
-        
-        <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex; flex-wrap: wrap;">
-            @foreach($blogs->take(4) as $blog)
-            <div style="flex: 1 1 0; min-width: 250px; background: #F9FBFC; overflow: hidden; border-radius: 24px; outline: 1px #E1E1E1 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex;">
-                <a href="{{url('/blog')}}/{{$blog->slug}}" style="text-decoration: none; width: 100%;">
-                    <div style="align-self: stretch; padding: 24px; box-shadow: 0px 1px 3px rgba(47, 43, 67, 0.10); overflow: hidden; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 24px; display: flex;">
-                        <img style="align-self: stretch; height: 213px; width: 100%; object-fit: cover; position: relative; border-radius: 12px" src="{{asset('landlord/images/blog')}}/{{$blog->featured_image}}" alt="{{$blog->title}}" />
-                        <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
-                            <div style="align-self: stretch; color: var(--Text-Color-Primary-Text, #111111); font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 22px; word-wrap: break-word">{{$blog->title}}</div>
-                            <div style="align-self: stretch; opacity: 0.75; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">
-                                @if(isset($blog->created_at))
-                                    {{ \Carbon\Carbon::parse($blog->created_at)->format('d F Y') }}
-                                @elseif(isset($blog->date))
-                                    {{ \Carbon\Carbon::parse($blog->date)->format('d F Y') }}
-                                @else
-                                    {{ __('file.Blog') }}
-                                @endif
-                            </div>
-                        </div>
-                        </div>
-                    </a>
-                <div style="align-self: stretch; padding-left: 24px; padding-right: 24px; padding-top: 16px; padding-bottom: 16px; background: #F1F6F8; justify-content: flex-start; align-items: flex-start; gap: 162px; display: flex;">
-                    <a href="{{url('/blog')}}/{{$blog->slug}}" style="padding-left: 8px; padding-right: 8px; padding-top: 4px; padding-bottom: 4px; background: white; overflow: hidden; border-radius: 50px; justify-content: center; align-items: center; gap: 7px; display: flex; text-decoration: none;">
-                        <div style="color: #111111; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Read Articles</div>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                            <path d="M5 11.7188H19M19 11.7188L12 4.71875M19 11.7188L12 18.7188" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </a>
-                </div>
-                </div>
-                @endforeach
-        </div>
-    </section>
-    @endif
-
     <!-- Meet Tilly AI Section -->
     <section style="width: 100%; padding-left: 120px; padding-right: 120px; padding-top: 80px; padding-bottom: 80px; position: relative; background: white; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: center; gap: 80px; display: flex;">
         <div style="width: 1440px; height: 192px; left: 1440px; top: 191.72px; position: absolute; transform: rotate(180deg); transform-origin: top left; overflow: hidden">
@@ -3082,9 +2962,9 @@
             <div style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex;">
                 <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
                     <div style="text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">How does the free trial work?</div>
-                    <div style="width: 22px; height: 22px; position: relative">
-                        <div style="width: 28px; height: 16px; left: -4.56px; top: 15.24px; position: absolute; transform: rotate(-45deg); transform-origin: top left; opacity: 0.50; background: var(--Base-Color-Primary-Blue, #0064EB)"></div>
-                        </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                        <path opacity="0.5" d="M3.22178 3.22182L11 8.8L18.7781 3.22182L13.2 11L18.7781 18.7782L11 13.2L3.22178 18.7782L8.79996 11L3.22178 3.22182Z" fill="#0064EB"/>
+                    </svg>
                             </div>
                 <div style="align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; word-wrap: break-word">B2B product and engineering-led teams that want fast, collaborative customer support</div>
                         </div>
@@ -3092,41 +2972,96 @@
             <!-- FAQ Item 2 -->
             <div style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; justify-content: space-between; align-items: center; display: flex;">
                 <div style="text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">Do you support payments across the region?</div>
-                <div style="width: 22px; height: 22px; opacity: 0.50; background: var(--Base-Color-Primary-Blue, #0064EB)"></div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                    <path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>
+                </svg>
                     </div>
             
             <!-- FAQ Item 3 -->
             <div style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; justify-content: space-between; align-items: center; display: flex;">
                 <div style="text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">Can I sell digital products?</div>
-                <div style="width: 22px; height: 22px; opacity: 0.50; background: var(--Base-Color-Primary-Blue, #0064EB)"></div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                    <path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>
+                </svg>
                 </div>
             
             <!-- FAQ Item 4 -->
             <div style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; justify-content: space-between; align-items: center; display: flex;">
                 <div style="text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">Does it work offline?</div>
-                <div style="width: 22px; height: 22px; opacity: 0.50; background: var(--Base-Color-Primary-Blue, #0064EB)"></div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                    <path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>
+                </svg>
             </div>
             
             <!-- FAQ Item 5 -->
             <div style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; justify-content: space-between; align-items: center; display: flex;">
                 <div style="text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">Do you support Spanish / French?</div>
-                <div style="width: 22px; height: 22px; opacity: 0.50; background: var(--Base-Color-Primary-Blue, #0064EB)"></div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                    <path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>
+                </svg>
             </div>
             
             <!-- FAQ Item 6 -->
             <div style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; justify-content: space-between; align-items: center; display: flex;">
                 <div style="text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">Does Tillmate sync with QuickBooks?</div>
-                <div style="width: 22px; height: 22px; opacity: 0.50; background: var(--Base-Color-Primary-Blue, #0064EB)"></div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                    <path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>
+                </svg>
             </div>
             
             <!-- FAQ Item 7 -->
             <div style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; justify-content: space-between; align-items: center; display: flex;">
                 <div style="text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">Do I need special hardware?</div>
-                <div style="width: 22px; height: 22px; opacity: 0.50; background: var(--Base-Color-Primary-Blue, #0064EB)"></div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                    <path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>
+                </svg>
             </div>
         </div>
     </section>
     <!-- End FAQ Section -->
+
+    @if(count($blogs) > 0)
+    <section id="blog" style="align-self: stretch; padding-left: 120px; padding-right: 120px; padding-top: 100px; padding-bottom: 100px; background: white; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 70px; display: flex; width: 100%;">
+        <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; flex-wrap: wrap;">
+            <div style="flex: 1 1 0; min-width: 300px; color: #042F2F; font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 40.80px; word-wrap: break-word">Helpful Articles for You!</div>
+            <a href="{{url('blog')}}" style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: flex; text-decoration: none; cursor: pointer;">
+                <div style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">See More Articles</div>
+            </a>
+                </div>
+        
+        <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex; flex-wrap: wrap;">
+            @foreach($blogs->take(4) as $blog)
+            <div style="flex: 1 1 0; min-width: 250px; background: #F9FBFC; overflow: hidden; border-radius: 24px; outline: 1px #E1E1E1 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex;">
+                <a href="{{url('/blog')}}/{{$blog->slug}}" style="text-decoration: none; width: 100%;">
+                    <div style="align-self: stretch; padding: 24px; box-shadow: 0px 1px 3px rgba(47, 43, 67, 0.10); overflow: hidden; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 24px; display: flex;">
+                        <img style="align-self: stretch; height: 213px; width: 100%; object-fit: cover; position: relative; border-radius: 12px" src="{{asset('landlord/images/blog')}}/{{$blog->featured_image}}" alt="{{$blog->title}}" />
+                        <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                            <div style="align-self: stretch; color: var(--Text-Color-Primary-Text, #111111); font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 22px; word-wrap: break-word">{{$blog->title}}</div>
+                            <div style="align-self: stretch; opacity: 0.75; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">
+                                @if(isset($blog->created_at))
+                                    {{ \Carbon\Carbon::parse($blog->created_at)->format('d F Y') }}
+                                @elseif(isset($blog->date))
+                                    {{ \Carbon\Carbon::parse($blog->date)->format('d F Y') }}
+                                @else
+                                    {{ __('file.Blog') }}
+                                @endif
+                            </div>
+                        </div>
+                        </div>
+                    </a>
+                <div style="align-self: stretch; padding-left: 24px; padding-right: 24px; padding-top: 16px; padding-bottom: 16px; background: #F1F6F8; justify-content: flex-start; align-items: flex-start; gap: 162px; display: flex;">
+                    <a href="{{url('/blog')}}/{{$blog->slug}}" style="padding-left: 8px; padding-right: 8px; padding-top: 4px; padding-bottom: 4px; background: white; overflow: hidden; border-radius: 50px; justify-content: center; align-items: center; gap: 7px; display: flex; text-decoration: none;">
+                        <div style="color: #111111; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Read Articles</div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M5 11.7188H19M19 11.7188L12 4.71875M19 11.7188L12 18.7188" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+                </div>
+                @endforeach
+        </div>
+    </section>
+    @endif
 
     <!-- Footer section Starts-->
     <footer style="align-self: stretch; padding-top: 80px; padding-bottom: 40px; padding-left: 120px; padding-right: 120px; background: white; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 80px; display: flex; width: 100%;">
