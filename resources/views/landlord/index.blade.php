@@ -390,6 +390,75 @@
     @media (max-width: 576px) {
         .username-group .btn { font-size: 12px; padding: 0 8px; }
     }
+    
+    /* Features Deep-dives Accordion Styles */
+    .feature-accordion-item {
+        transition: all 0.3s ease;
+    }
+    
+    .feature-accordion-item:hover {
+        outline-color: #0064EB !important;
+        box-shadow: 0 4px 12px rgba(0, 100, 235, 0.1);
+    }
+    
+    .feature-accordion-item.active {
+        outline-color: #0064EB !important;
+        box-shadow: 0 4px 16px rgba(0, 100, 235, 0.15);
+    }
+    
+    .feature-accordion-item .feature-content {
+        display: none !important;
+    }
+    
+    .feature-accordion-item.active .feature-content {
+        display: flex !important;
+    }
+    
+    .feature-icon {
+        flex-shrink: 0;
+    }
+    
+    @media (max-width: 1024px) {
+        section[style*="padding-left: 120px"] {
+            padding-left: 40px !important;
+            padding-right: 40px !important;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .feature-accordion-item {
+            padding: 16px !important;
+        }
+        
+        #feature-image-container {
+            display: none;
+        }
+        
+        section[style*="padding-left: 120px"] {
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+        }
+        
+        .feature-overlay {
+            top: 60px !important;
+            left: 20px !important;
+            right: 20px !important;
+        }
+        
+        .feature-overlay div[style*="font-size: 48px"] {
+            font-size: 32px !important;
+            line-height: 38px !important;
+        }
+        
+        .feature-overlay div[style*="font-size: 28px"] {
+            font-size: 20px !important;
+            line-height: 28px !important;
+        }
+    }
+    
+    .feature-overlay {
+        pointer-events: none;
+    }
     </style>
 </head>
 
@@ -858,6 +927,734 @@
             </div>
         </div>
     </section>
+
+    <!-- Features Deep-dives Section -->
+    <section style="align-self: stretch; padding-left: 120px; padding-right: 120px; padding-top: 100px; padding-bottom: 100px; background: white; overflow: hidden;">
+        <div style="max-width: 1440px; margin: 0 auto; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 80px; display: flex">
+            <div style="display: flex; width: 1240px; justify-content: center; align-items: center; margin: 0 auto;">
+                <div style="color: var(--Text-Color-Primary-Text, #111); font-family: Poppins; font-size: 34px; font-style: normal; font-weight: 500; line-height: 110%; letter-spacing: -0.68px; word-wrap: break-word">Features Deep-dives</div>
+            </div>
+
+            <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex">
+                <!-- Left side - Accordion Items -->
+                <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
+                    
+                    <!-- Point-of-Sale (Expanded by default) -->
+                    <div class="feature-accordion-item active" data-feature="pos" style="align-self: stretch; padding: 24px; background: white; border-radius: 12px; outline: 1px #EEEEEE solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex; cursor: pointer; transition: all 0.3s ease;">
+                        <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
+                            <div style="flex: 1 1 0; color: #021A3A; font-size: 20px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">Point-of-Sale</div>
+                            <div class="feature-icon" style="width: 22px; height: 22px; position: relative; flex-shrink: 0;">
+                                <svg class="icon-plus" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="position: absolute; top: 0; left: 0; transition: opacity 0.3s ease; opacity: 0;">
+                                    <path d="M11 5V17M5 11H17" stroke="#0064EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+                                </svg>
+                                <svg class="icon-cross" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="position: absolute; top: 0; left: 0; transition: opacity 0.3s ease; opacity: 1;">
+                                    <path opacity="0.8" d="M3.22178 3.22182L11 8.8L18.7781 3.22182L13.2 11L18.7781 18.7782L11 13.2L3.22178 18.7782L8.79996 11L3.22178 3.22182Z" fill="#0064EB"/>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-content" style="align-self: stretch; display: flex; flex-direction: column; gap: 24px;">
+                            <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Fast checkout</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Discounts + coupons</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Customer profiles</div>
+                                    </div>
+                                </div>
+                                <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Offline mode</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Multi-staff roles + permissions</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Cash drawer management</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="align-self: stretch; padding: 8px 16px; background: #EDF7F5; border-radius: 50px; justify-content: center; align-items: center; gap: 4px; display: flex">
+                                <div style="flex: 1 1 0"><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 600;">Outcome:</span><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 400;"> Shorter lines, easier training.</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payments -->
+                    <div class="feature-accordion-item" data-feature="payments" style="align-self: stretch; padding: 24px; background: white; border-radius: 12px; outline: 1px #EEEEEE solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex; cursor: pointer; transition: all 0.3s ease;">
+                        <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
+                            <div style="flex: 1 1 0; color: #021A3A; font-size: 20px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px;">Payments</div>
+                            <div class="feature-icon" style="width: 22px; height: 22px; position: relative; flex-shrink: 0;">
+                                <svg class="icon-plus" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="position: absolute; top: 0; left: 0; transition: opacity 0.3s ease; opacity: 1;">
+                                    <path d="M11 5V17M5 11H17" stroke="#0064EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+                                </svg>
+                                <svg class="icon-cross" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="position: absolute; top: 0; left: 0; transition: opacity 0.3s ease; opacity: 0;">
+                                    <path opacity="0.8" d="M3.22178 3.22182L11 8.8L18.7781 3.22182L13.2 11L18.7781 18.7782L11 13.2L3.22178 18.7782L8.79996 11L3.22178 3.22182Z" fill="#0064EB"/>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-content" style="align-self: stretch; display: flex; flex-direction: column; gap: 24px;">
+                            <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">In-store card acceptance</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">QR + remote pay links</div>
+                                    </div>
+                                </div>
+                                <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Tap-to-Pay where supported</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Unified settlement + reporting</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="align-self: stretch; color: #969696; font-size: 16px; font-family: Poppins; font-weight: 400;">Your shop gets one payment layer — simple, seamless, regional.</div>
+                        </div>
+                    </div>
+
+                    <!-- Digital Products Marketplace -->
+                    <div class="feature-accordion-item" data-feature="digital-products" style="align-self: stretch; padding: 24px; background: white; border-radius: 12px; outline: 1px #EEEEEE solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex; cursor: pointer; transition: all 0.3s ease;">
+                        <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
+                            <div style="flex: 1 1 0; color: #021A3A; font-size: 20px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px;">Digital Products Marketplace</div>
+                            <div class="feature-icon" style="width: 22px; height: 22px; position: relative; flex-shrink: 0;">
+                                <svg class="icon-plus" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="position: absolute; top: 0; left: 0; transition: opacity 0.3s ease; opacity: 1;">
+                                    <path d="M11 5V17M5 11H17" stroke="#0064EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+                                </svg>
+                                <svg class="icon-cross" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="position: absolute; top: 0; left: 0; transition: opacity 0.3s ease; opacity: 0;">
+                                    <path opacity="0.8" d="M3.22178 3.22182L11 8.8L18.7781 3.22182L13.2 11L18.7781 18.7782L11 13.2L3.22178 18.7782L8.79996 11L3.22178 3.22182Z" fill="#0064EB"/>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-content" style="align-self: stretch; display: flex; flex-direction: column; gap: 24px;">
+                            <div style="align-self: stretch; color: #111111; font-size: 16px; font-family: Poppins; font-weight: 400;">Offer 10,000+ SKUs across:</div>
+                            <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Telecom top-ups + data</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Streaming & entertainment</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Gaming + gift cards</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Fintech + utility credit</div>
+                                    </div>
+                                </div>
+                                <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Always in stock</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Automatic delivery</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Merchant earns commissions</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="align-self: stretch; padding: 8px 16px; background: #EDF7F5; border-radius: 50px; justify-content: center; align-items: center; gap: 4px; display: flex">
+                                <div style="flex: 1 1 0"><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 600;">Outcome:</span><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 400;"> New revenue lines without cash investment.</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inventory Intelligence -->
+                    <div class="feature-accordion-item" data-feature="inventory" style="align-self: stretch; padding: 24px; background: white; border-radius: 12px; outline: 1px #EEEEEE solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex; cursor: pointer; transition: all 0.3s ease;">
+                        <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
+                            <div style="flex: 1 1 0; color: #021A3A; font-size: 20px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px;">Inventory Intelligence</div>
+                            <div class="feature-icon" style="width: 22px; height: 22px; position: relative; flex-shrink: 0;">
+                                <svg class="icon-plus" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="position: absolute; top: 0; left: 0; transition: opacity 0.3s ease; opacity: 1;">
+                                    <path d="M11 5V17M5 11H17" stroke="#0064EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+                                </svg>
+                                <svg class="icon-cross" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="position: absolute; top: 0; left: 0; transition: opacity 0.3s ease; opacity: 0;">
+                                    <path opacity="0.8" d="M3.22178 3.22182L11 8.8L18.7781 3.22182L13.2 11L18.7781 18.7782L11 13.2L3.22178 18.7782L8.79996 11L3.22178 3.22182Z" fill="#0064EB"/>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-content" style="align-self: stretch; display: flex; flex-direction: column; gap: 24px;">
+                            <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Product + variant tracking</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Purchase + vendor logging</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Expiration tracking</div>
+                                    </div>
+                                </div>
+                                <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Price + margin controls</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">COGS visibility</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Low-stock automation + smart reorders</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="align-self: stretch; padding: 8px 16px; background: #EDF7F5; border-radius: 50px; justify-content: center; align-items: center; gap: 4px; display: flex">
+                                <div style="flex: 1 1 0"><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 600;">Outcome:</span><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 400;"> Less spoilage. More margin. Zero blind spots.</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Assistant — Tilly -->
+                    <div class="feature-accordion-item" data-feature="tilly" style="align-self: stretch; padding: 24px; background: white; border-radius: 12px; outline: 1px #EEEEEE solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex; cursor: pointer; transition: all 0.3s ease;">
+                        <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
+                            <div style="flex: 1 1 0; color: #021A3A; font-size: 20px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px;">AI Assistant — Tilly</div>
+                            <div class="feature-icon" style="width: 22px; height: 22px; position: relative; flex-shrink: 0;">
+                                <svg class="icon-plus" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="position: absolute; top: 0; left: 0; transition: opacity 0.3s ease; opacity: 1;">
+                                    <path d="M11 5V17M5 11H17" stroke="#0064EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+                                </svg>
+                                <svg class="icon-cross" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="position: absolute; top: 0; left: 0; transition: opacity 0.3s ease; opacity: 0;">
+                                    <path opacity="0.8" d="M3.22178 3.22182L11 8.8L18.7781 3.22182L13.2 11L18.7781 18.7782L11 13.2L3.22178 18.7782L8.79996 11L3.22178 3.22182Z" fill="#0064EB"/>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-content" style="align-self: stretch; display: flex; flex-direction: column; gap: 24px;">
+                            <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Sales coaching</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Growth insights</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">No-code campaigns</div>
+                                    </div>
+                                </div>
+                                <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Visual + voice input</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Reporting</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Training + onboarding</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="align-self: stretch; padding: 8px 16px; background: #EDF7F5; border-radius: 50px; justify-content: center; align-items: center; gap: 4px; display: flex">
+                                <div style="flex: 1 1 0"><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 600;">Outcome:</span><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 400;"> An AI partner that grows your business without replacing your team.</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Staff & Permissions -->
+                    <div class="feature-accordion-item" data-feature="staff" style="align-self: stretch; padding: 24px; background: white; border-radius: 12px; outline: 1px #EEEEEE solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex; cursor: pointer; transition: all 0.3s ease;">
+                        <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
+                            <div style="flex: 1 1 0; color: #021A3A; font-size: 20px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px;">Staff & Permissions</div>
+                            <div class="feature-icon" style="width: 22px; height: 22px; position: relative; flex-shrink: 0;">
+                                <svg class="icon-plus" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="position: absolute; top: 0; left: 0; transition: opacity 0.3s ease; opacity: 1;">
+                                    <path d="M11 5V17M5 11H17" stroke="#0064EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+                                </svg>
+                                <svg class="icon-cross" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="position: absolute; top: 0; left: 0; transition: opacity 0.3s ease; opacity: 0;">
+                                    <path opacity="0.8" d="M3.22178 3.22182L11 8.8L18.7781 3.22182L13.2 11L18.7781 18.7782L11 13.2L3.22178 18.7782L8.79996 11L3.22178 3.22182Z" fill="#0064EB"/>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-content" style="align-self: stretch; display: flex; flex-direction: column; gap: 24px;">
+                            <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Granular role controls</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Clock-in + commission tracking</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Activity logs</div>
+                                    </div>
+                                </div>
+                                <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Pin + biometrics security</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Personal staff performance stats</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="align-self: stretch; padding: 8px 16px; background: #EDF7F5; border-radius: 50px; justify-content: center; align-items: center; gap: 4px; display: flex">
+                                <div style="flex: 1 1 0"><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 600;">Outcome:</span><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 400;"> Run your team with trust, transparency, and accountability.</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reporting & Insights -->
+                    <div class="feature-accordion-item" data-feature="reporting" style="align-self: stretch; padding: 24px; background: white; border-radius: 12px; outline: 1px #EEEEEE solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex; cursor: pointer; transition: all 0.3s ease;">
+                        <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
+                            <div style="flex: 1 1 0; color: #021A3A; font-size: 20px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px;">Reporting & Insights</div>
+                            <div class="feature-icon" style="width: 22px; height: 22px; position: relative; flex-shrink: 0;">
+                                <svg class="icon-plus" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="position: absolute; top: 0; left: 0; transition: opacity 0.3s ease; opacity: 1;">
+                                    <path d="M11 5V17M5 11H17" stroke="#0064EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+                                </svg>
+                                <svg class="icon-cross" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="position: absolute; top: 0; left: 0; transition: opacity 0.3s ease; opacity: 0;">
+                                    <path opacity="0.8" d="M3.22178 3.22182L11 8.8L18.7781 3.22182L13.2 11L18.7781 18.7782L11 13.2L3.22178 18.7782L8.79996 11L3.22178 3.22182Z" fill="#0064EB"/>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-content" style="align-self: stretch; display: flex; flex-direction: column; gap: 24px;">
+                            <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Sales + tax breakdowns</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Top performing products</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Hour-by-hour breakdown</div>
+                                    </div>
+                                </div>
+                                <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Payment method analytics</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Export CSV for taxes/accounting</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="align-self: stretch; padding: 8px 16px; background: #EDF7F5; border-radius: 50px; justify-content: center; align-items: center; gap: 4px; display: flex">
+                                <div style="flex: 1 1 0"><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 600;">Outcome:</span><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 400;"> Real data. Real decisions. Real growth.</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accounting Sync — QuickBooks -->
+                    <div class="feature-accordion-item" data-feature="quickbooks" style="align-self: stretch; padding: 24px; background: white; border-radius: 12px; outline: 1px #EEEEEE solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex; cursor: pointer; transition: all 0.3s ease;">
+                        <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
+                            <div style="flex: 1 1 0; color: #021A3A; font-size: 20px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px;">Accounting Sync — QuickBooks</div>
+                            <div class="feature-icon" style="width: 22px; height: 22px; position: relative; flex-shrink: 0;">
+                                <svg class="icon-plus" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="position: absolute; top: 0; left: 0; transition: opacity 0.3s ease; opacity: 1;">
+                                    <path d="M11 5V17M5 11H17" stroke="#0064EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+                                </svg>
+                                <svg class="icon-cross" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="position: absolute; top: 0; left: 0; transition: opacity 0.3s ease; opacity: 0;">
+                                    <path opacity="0.8" d="M3.22178 3.22182L11 8.8L18.7781 3.22182L13.2 11L18.7781 18.7782L11 13.2L3.22178 18.7782L8.79996 11L3.22178 3.22182Z" fill="#0064EB"/>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-content" style="align-self: stretch; display: flex; flex-direction: column; gap: 24px;">
+                            <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Direct QuickBooks Online integration</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Auto-sync sales, expenses & taxes</div>
+                                    </div>
+                                </div>
+                                <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Tax-ready in real-time</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Reduce bookkeeping costs</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="align-self: stretch; padding: 8px 16px; background: #EDF7F5; border-radius: 50px; justify-content: center; align-items: center; gap: 4px; display: flex">
+                                <div style="flex: 1 1 0"><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 600;">Outcome:</span><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 400;"> Stop double-entering your sales. Tax prep is done for you.</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wholesale Marketplace (Beta) -->
+                    <div class="feature-accordion-item" data-feature="wholesale" style="align-self: stretch; padding: 24px; background: white; border-radius: 12px; outline: 1px #EEEEEE solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex; cursor: pointer; transition: all 0.3s ease;">
+                        <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
+                            <div style="flex: 1 1 0; color: #021A3A; font-size: 20px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px;">Wholesale Marketplace (Beta)</div>
+                            <div class="feature-icon" style="width: 22px; height: 22px; position: relative; flex-shrink: 0;">
+                                <svg class="icon-plus" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="position: absolute; top: 0; left: 0; transition: opacity 0.3s ease; opacity: 1;">
+                                    <path d="M11 5V17M5 11H17" stroke="#0064EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+                                </svg>
+                                <svg class="icon-cross" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="position: absolute; top: 0; left: 0; transition: opacity 0.3s ease; opacity: 0;">
+                                    <path opacity="0.8" d="M3.22178 3.22182L11 8.8L18.7781 3.22182L13.2 11L18.7781 18.7782L11 13.2L3.22178 18.7782L8.79996 11L3.22178 3.22182Z" fill="#0064EB"/>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-content" style="align-self: stretch; display: flex; flex-direction: column; gap: 24px;">
+                            <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Browse 20,000+ wholesale brands</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Order directly in Till</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Auto-sync new products to inventory</div>
+                                    </div>
+                                </div>
+                                <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Pay 60 days later</div>
+                                    </div>
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                        <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Better pricing on trending products</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="align-self: stretch; padding: 8px 16px; background: #EDF7F5; border-radius: 50px; justify-content: center; align-items: center; gap: 4px; display: flex">
+                                <div style="flex: 1 1 0"><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 600;">Outcome:</span><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 400;"> Fresher catalog. Better margins. Zero upfront risk.</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right side - Feature Image -->
+                <div id="feature-image-container" style="width: 580px; height: 1028px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 20px; border: 10px solid rgba(255, 255, 255, 0.14); box-shadow: 0 26.956px 31.103px -23.846px rgba(39, 44, 48, 0.10), 0 14.515px 41.471px 0 rgba(39, 44, 48, 0.05), 0 0 0 1.037px rgba(39, 44, 48, 0.10), 0 4.147px 9.331px 0 rgba(39, 44, 48, 0.07);">
+                    <img id="feature-image" src="{{url('/')}}/landlord/images/features_deepdive_pos.jpg" alt="Point-of-Sale" style="width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s ease;">
+                    
+                    <!-- Gradient Overlay -->
+                    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #F8FBFC 16.36%, rgba(248, 251, 252, 0.00) 100%); pointer-events: none; z-index: 1;"></div>
+                    
+                    <!-- Text Overlays for Each Feature -->
+                    <!-- Point-of-Sale -->
+                    <div class="feature-overlay" data-feature="pos" style="position: absolute; top: 90px; left: 40px; right: 40px; z-index: 10; transition: opacity 0.3s ease; opacity: 1;">
+                        <div style="width: 500px; max-width: 100%; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex">
+                            <div style="align-self: stretch; color: #042F2F; font-size: 48px; font-family: Poppins; font-weight: 500; line-height: 57.60px; word-wrap: break-word">Point-of-Sale</div>
+                            <div style="align-self: stretch; color: #9A9A9A; font-size: 28px; font-family: Instrument Sans; font-weight: 400; line-height: 36.12px; word-wrap: break-word">An intuitive checkout built to handle real-world retail.</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Payments -->
+                    <div class="feature-overlay" data-feature="payments" style="position: absolute; top: 90px; left: 40px; right: 40px; z-index: 10; transition: opacity 0.3s ease; opacity: 0;">
+                        <div style="width: 500px; max-width: 100%; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: inline-flex">
+                            <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
+                                <div style="align-self: stretch; color: #042F2F; font-size: 48px; font-family: Poppins; font-weight: 500; line-height: 57.60px; word-wrap: break-word">Payments</div>
+                                <div style="align-self: stretch; color: #9A9A9A; font-size: 28px; font-family: Instrument Sans; font-weight: 400; line-height: 36.12px; word-wrap: break-word">Accept payments anywhere—fast and secure.</div>
+                            </div>
+                            <div style="padding-left: 16px; padding-right: 16px; padding-top: 8px; padding-bottom: 8px; background: linear-gradient(90deg, #185953 0%, #708729 82%, #A7D711 100%); border-radius: 26px; outline: 4px #DCE4F0 solid; backdrop-filter: blur(6.95px); justify-content: center; align-items: flex-start; gap: 10px; display: inline-flex">
+                                <div style="color: white; font-size: 14px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Supports 24+ markets across Central America + the Caribbean</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Digital Products Marketplace -->
+                    <div class="feature-overlay" data-feature="digital-products" style="position: absolute; top: 90px; left: 40px; right: 40px; z-index: 10; transition: opacity 0.3s ease; opacity: 0;">
+                        <div style="width: 500px; max-width: 100%; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex">
+                            <div style="align-self: stretch; color: #042F2F; font-size: 48px; font-family: Poppins; font-weight: 500; line-height: 57.60px; word-wrap: break-word">Digital Products Marketplace</div>
+                            <div style="align-self: stretch; color: #9A9A9A; font-size: 28px; font-family: Instrument Sans; font-weight: 400; line-height: 36.12px; word-wrap: break-word">Unlock new profit streams — no inventory required.</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Inventory Intelligence -->
+                    <div class="feature-overlay" data-feature="inventory" style="position: absolute; top: 90px; left: 40px; right: 40px; z-index: 10; transition: opacity 0.3s ease; opacity: 0;">
+                        <div style="width: 500px; max-width: 100%; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex">
+                            <div style="align-self: stretch; color: #042F2F; font-size: 48px; font-family: Poppins; font-weight: 500; line-height: 57.60px; word-wrap: break-word">Inventory Intelligence</div>
+                            <div style="align-self: stretch; color: #9A9A9A; font-size: 28px; font-family: Instrument Sans; font-weight: 400; line-height: 36.12px; word-wrap: break-word">Keep shelves productive and costs tight.</div>
+                        </div>
+                    </div>
+                    
+                    <!-- AI Assistant — Tilly -->
+                    <div class="feature-overlay" data-feature="tilly" style="position: absolute; top: 90px; left: 40px; right: 40px; z-index: 10; transition: opacity 0.3s ease; opacity: 0;">
+                        <div style="width: 500px; max-width: 100%; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex">
+                            <div style="align-self: stretch; color: #042F2F; font-size: 48px; font-family: Poppins; font-weight: 500; line-height: 57.60px; word-wrap: break-word">AI Assistant — Tilly</div>
+                            <div style="align-self: stretch; color: #9A9A9A; font-size: 28px; font-family: Instrument Sans; font-weight: 400; line-height: 36.12px; word-wrap: break-word">Your everyday business co-pilot</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Staff & Permissions -->
+                    <div class="feature-overlay" data-feature="staff" style="position: absolute; top: 90px; left: 40px; right: 40px; z-index: 10; transition: opacity 0.3s ease; opacity: 0;">
+                        <div style="width: 500px; max-width: 100%; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex">
+                            <div style="align-self: stretch; color: #042F2F; font-size: 48px; font-family: Poppins; font-weight: 500; line-height: 57.60px; word-wrap: break-word">Staff & Permissions</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Reporting & Insights -->
+                    <div class="feature-overlay" data-feature="reporting" style="position: absolute; top: 90px; left: 40px; right: 40px; z-index: 10; transition: opacity 0.3s ease; opacity: 0;">
+                        <div style="width: 500px; max-width: 100%; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex">
+                            <div style="align-self: stretch; color: #042F2F; font-size: 48px; font-family: Poppins; font-weight: 500; line-height: 57.60px; word-wrap: break-word">Reporting & Insights</div>
+                            <div style="align-self: stretch; color: #9A9A9A; font-size: 28px; font-family: Instrument Sans; font-weight: 400; line-height: 36.12px; word-wrap: break-word">Clear answers in seconds.</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Accounting Sync — QuickBooks -->
+                    <div class="feature-overlay" data-feature="quickbooks" style="position: absolute; top: 90px; left: 40px; right: 40px; z-index: 10; transition: opacity 0.3s ease; opacity: 0;">
+                        <div style="width: 500px; max-width: 100%; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex">
+                            <div style="align-self: stretch; color: #042F2F; font-size: 48px; font-family: Poppins; font-weight: 500; line-height: 57.60px; word-wrap: break-word">Accounting Sync — QuickBooks</div>
+                            <div style="align-self: stretch; color: #9A9A9A; font-size: 28px; font-family: Instrument Sans; font-weight: 400; line-height: 36.12px; word-wrap: break-word">Automated accounting that just works.</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Wholesale Marketplace (Beta) -->
+                    <div class="feature-overlay" data-feature="wholesale" style="position: absolute; top: 90px; left: 40px; right: 40px; z-index: 10; transition: opacity 0.3s ease; opacity: 0;">
+                        <div style="width: 500px; max-width: 100%; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex">
+                            <div style="align-self: stretch; color: #042F2F; font-size: 48px; font-family: Poppins; font-weight: 500; line-height: 57.60px; word-wrap: break-word">Wholesale Marketplace (Beta)</div>
+                            <div style="align-self: stretch; color: #9A9A9A; font-size: 28px; font-family: Instrument Sans; font-weight: 400; line-height: 36.12px; word-wrap: break-word">Source goods and reorder directly from approved suppliers.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End Features Deep-dives Section -->
 
     @if(count($modules) > 0)
     <section id="features" class="">
@@ -2009,6 +2806,76 @@
             $(window).on('load', function () {
 
                 $('.lazy').Lazy();
+            });
+
+            // Features Deep-dives Accordion functionality
+            $('.feature-accordion-item').on('click', function() {
+                var $item = $(this);
+                var feature = $item.data('feature');
+                var isActive = $item.hasClass('active');
+                
+                // If clicking on active item, collapse it
+                if (isActive) {
+                    $item.removeClass('active');
+                    $item.find('.feature-content').slideUp(300);
+                    // Show plus, hide cross
+                    $item.find('.icon-plus').css('opacity', '1');
+                    $item.find('.icon-cross').css('opacity', '0');
+                    return;
+                }
+                
+                // Remove active class from all items
+                $('.feature-accordion-item').removeClass('active');
+                
+                // Hide all content sections
+                $('.feature-accordion-item .feature-content').slideUp(300);
+                
+                // Reset all icons to plus (show plus, hide cross)
+                $('.feature-accordion-item .icon-plus').css('opacity', '1');
+                $('.feature-accordion-item .icon-cross').css('opacity', '0');
+                
+                // Add active class to clicked item
+                $item.addClass('active');
+                
+                // Show content if it exists
+                var $content = $item.find('.feature-content');
+                if ($content.length > 0) {
+                    $content.slideDown(300);
+                }
+                
+                // Change icon to cross (hide plus, show cross)
+                $item.find('.icon-plus').css('opacity', '0');
+                $item.find('.icon-cross').css('opacity', '1');
+                
+                // Change the image based on feature
+                var imageMap = {
+                    'pos': 'features_deepdive_pos.jpg',
+                    'payments': 'features_deepdive_payments.jpg',
+                    'digital-products': 'features_deepdive_digital_products_marketplace.jpg',
+                    'inventory': 'features_deepdive_inventory_intelligence.jpg',
+                    'tilly': 'features_deepdive_tilly.jpg',
+                    'staff': 'features_deepdive_staff.jpg',
+                    'reporting': 'features_deepdive_reporting.jpg',
+                    'quickbooks': 'features_deepdive_quickbooks.png',
+                    'wholesale': 'features_deepdive_wholesale.jpg'
+                };
+                
+                var newImage = imageMap[feature];
+                if (newImage) {
+                    var $img = $('#feature-image');
+                    var baseUrl = '{{url("/")}}/landlord/images/';
+                    
+                    // Fade out image, change src, fade in
+                    $img.css('opacity', '0');
+                    setTimeout(function() {
+                        $img.attr('src', baseUrl + newImage);
+                        $img.css('opacity', '1');
+                    }, 300);
+                }
+                
+                // Switch text overlays
+                $('.feature-overlay').css('opacity', '0');
+                $('.feature-overlay[data-feature="' + feature + '"]').css('opacity', '1');
             });
 
         })(jQuery);
