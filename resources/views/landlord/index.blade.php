@@ -2294,28 +2294,45 @@
     </section>
 
     @if(count($blogs) > 0)
-    <section id="blog">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-6 offset-md-3 text-center mb-5">
-                    <h2 class="heading">{{ __('file.Blog') }}</h2>
-                </div>
-                @foreach($blogs as $blog)
-                <div class="col-md-4">
-                    <a href="{{url('/blog')}}/{{$blog->slug}}">
-                        <div class="blog-item">
-                            <img src="{{asset('landlord/images/blog')}}/{{$blog->featured_image}}" alt="{{$blog->title}}"/>
-                            <h4 class="mt-3">{{$blog->title}}</h4>
+    <section id="blog" style="align-self: stretch; padding-left: 120px; padding-right: 120px; padding-top: 100px; padding-bottom: 100px; background: white; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 70px; display: flex; width: 100%;">
+        <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; flex-wrap: wrap;">
+            <div style="flex: 1 1 0; min-width: 300px; color: #042F2F; font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 40.80px; word-wrap: break-word">Helpful Articles for You!</div>
+            <a href="{{url('blog')}}" style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: flex; text-decoration: none; cursor: pointer;">
+                <div style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">See More Articles</div>
+            </a>
+        </div>
+        
+        <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex; flex-wrap: wrap;">
+            @foreach($blogs->take(4) as $blog)
+            <div style="flex: 1 1 0; min-width: 250px; background: #F9FBFC; overflow: hidden; border-radius: 24px; outline: 1px #E1E1E1 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex;">
+                <a href="{{url('/blog')}}/{{$blog->slug}}" style="text-decoration: none; width: 100%;">
+                    <div style="align-self: stretch; padding: 24px; box-shadow: 0px 1px 3px rgba(47, 43, 67, 0.10); overflow: hidden; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 24px; display: flex;">
+                        <img style="align-self: stretch; height: 213px; width: 100%; object-fit: cover; position: relative; border-radius: 12px" src="{{asset('landlord/images/blog')}}/{{$blog->featured_image}}" alt="{{$blog->title}}" />
+                        <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                            <div style="align-self: stretch; color: var(--Text-Color-Primary-Text, #111111); font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 22px; word-wrap: break-word">{{$blog->title}}</div>
+                            <div style="align-self: stretch; opacity: 0.75; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">
+                                @if(isset($blog->created_at))
+                                    {{ \Carbon\Carbon::parse($blog->created_at)->format('d F Y') }}
+                                @elseif(isset($blog->date))
+                                    {{ \Carbon\Carbon::parse($blog->date)->format('d F Y') }}
+                                @else
+                                    {{ __('file.Blog') }}
+                                @endif
+                            </div>
                         </div>
+                    </div>
+                </a>
+                <div style="align-self: stretch; padding-left: 24px; padding-right: 24px; padding-top: 16px; padding-bottom: 16px; background: #F1F6F8; justify-content: flex-start; align-items: flex-start; gap: 162px; display: flex;">
+                    <a href="{{url('/blog')}}/{{$blog->slug}}" style="padding-left: 8px; padding-right: 8px; padding-top: 4px; padding-bottom: 4px; background: white; overflow: hidden; border-radius: 50px; justify-content: center; align-items: center; gap: 7px; display: flex; text-decoration: none;">
+                        <div style="color: #111111; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Read Articles</div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M5 11.7188H19M19 11.7188L12 4.71875M19 11.7188L12 18.7188" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
                     </a>
                 </div>
-                @endforeach
-                <div class="col-md-6 offset-md-3 text-center mt-3 mb-5">
-                    <a href="{{url('blog')}}" class="button style1">See All</a>
-                </div>
             </div>
+            @endforeach
         </div>
-
     </section>
     @endif
 
