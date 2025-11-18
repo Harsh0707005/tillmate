@@ -638,36 +638,223 @@
             </div>
         </div>
         
-        <!-- Old Testimonials Section (keep for now) -->
-        <div class="container" style="margin-top: 100px;">
-            <div class="row">
-                <div class="col-md-6 offset-md-3 text-center mb-5">
-                    <h2 class="heading">{{ __('file.Testimonials') }}</h2>
-                </div>
+        <!-- Testimonials Section -->
+        <div style="align-self: stretch; padding-left: 120px; padding-right: 120px; padding-top: 100px; padding-bottom: 100px; position: relative; background: var(--Base-Color-Secondary-BG, #F9FBFC); overflow: hidden; flex-direction: column; justify-content: center; align-items: center; gap: 80px; display: inline-flex">
+            <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex">
+                <div style="width: 549px; color: var(--Text-Color-Primary-Text, #111111); font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 37.40px; word-wrap: break-word">What People Are Saying About Tillmate</div>
+                <div style="width: 464px; opacity: 0.75; color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">Tillmate helped us cut response times in half while keeping our engineers looped in—without endless Slack messages.</div>
             </div>
-            <div class="swiper mySwiper swiper-container-horizontal swiper-container-autoheight" style="border-bottom:1px solid #ddd">
-                <div class="swiper-wrapper" style="height: 348px;">
-                @foreach($testimonials as $testimonial)
-                    <div class="swiper-slide swiper-slide-active" style="width: 563px; margin-right: 50px;">
-                        <div class="review">
-                            <div class="rating">
-                                <i class="fa fa-star"></i>
-                                <i class="fa fa-star"></i>
-                                <i class="fa fa-star"></i>
-                                <i class="fa fa-star"></i>
-                                <i class="fa fa-star"></i>
+            
+            <div style="width: 1072px; height: 576.17px; position: relative">
+                <!-- Card 1 - Top Left -->
+                <div style="width: 336px; height: 283.99px; left: 0px; top: 0px; position: absolute; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px">
+                    <div style="width: 272px; height: 108.19px; left: 32px; top: 32px; position: absolute; overflow: hidden">
+                        <div style="left: 0px; top: 0px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word">Incredibly useful product</div>
+                        <div style="width: 260.59px; height: 64.59px; left: 0px; top: 39.80px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #363D4F; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">Stellar's user-friendly dashboards have simplified our digital strategy management.</div>
+                    </div>
+                    <div style="width: 272px; height: 48px; left: 32px; top: 180.19px; position: absolute; overflow: hidden">
+                        <div style="width: 200px; height: 48px; left: 0px; top: 0px; position: absolute; overflow: hidden">
+                            <div style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute; background: #E8E4F7; overflow: hidden; border-radius: 999px">
+                                <img style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute" src="https://placehold.co/48x48" />
                             </div>
-                            <div class="review-text">
-                                {!!$testimonial->text!!}
-                            </div>
-                            <div class="reviewer"><img src="{{asset('/landlord/images/testimonial')}}/{{$testimonial->image}}" alt="{{$testimonial->name}}" /> {{$testimonial->name}}@if($testimonial->business_name), {{$testimonial->business_name}}@endif</div>
+                            <div style="left: 64px; top: -0.09px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">Fig Nelson</div>
+                            <div style="left: 64px; top: 25.70px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #6E51E0; font-size: 12px; font-family: Poppins; font-weight: 500; letter-spacing: 0.01px; word-wrap: break-word">@fignel_sooon</div>
+                        </div>
+                        <div style="width: 48px; height: 48px; left: 224px; top: 0px; position: absolute; background: white; overflow: hidden; border-radius: 99px; border: 1px #E9EBF1 solid; display: flex; align-items: center; justify-content: center;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink: 0;">
+                                <path d="M8.66 19.6339C15.454 19.6339 19.168 14.0039 19.168 9.12291C19.168 8.96291 19.165 8.80291 19.158 8.64491C19.8808 8.12173 20.5045 7.47394 21 6.73191C20.3265 7.03095 19.6118 7.22714 18.88 7.31391C19.6509 6.85185 20.2277 6.12546 20.503 5.26991C19.7781 5.70021 18.985 6.00357 18.158 6.16691C17.6019 5.5728 16.8651 5.17896 16.0622 5.04655C15.2593 4.91414 14.4351 5.05057 13.7177 5.43465C13.0002 5.81873 12.4297 6.42897 12.0947 7.17059C11.7597 7.9122 11.6789 8.74369 11.865 9.53591C10.3965 9.46222 8.95987 9.08047 7.64848 8.41547C6.33708 7.75047 5.18021 6.81708 4.253 5.67591C3.92495 6.23976 3.75241 6.88057 3.753 7.53291C3.753 8.81491 4.405 9.94591 5.396 10.6079C4.80939 10.59 4.23565 10.4316 3.723 10.1459V10.1929C3.72295 11.0459 4.01798 11.8726 4.55805 12.5327C5.09812 13.1929 5.84996 13.6459 6.686 13.8149C6.14208 13.9629 5.57153 13.9844 5.018 13.8779C5.25371 14.6119 5.71301 15.2539 6.33161 15.714C6.95022 16.1741 7.69719 16.4293 8.468 16.4439C7.15999 17.4713 5.54425 18.0285 3.881 18.0259C3.587 18.0259 3.292 18.0089 3 17.9739C4.68812 19.0593 6.65307 19.6356 8.66 19.6339Z" fill="#1DA1F2"/>
+                            </svg>
                         </div>
                     </div>
-                @endforeach
+                    <div style="width: 336px; height: 283.99px; left: 0px; top: 0px; position: absolute; border-radius: 12px; border: 1px #E9EBF1 solid"></div>
                 </div>
-                <div class="swiper-nav-next" tabindex="0" role="button" aria-label="Next slide" aria-disabled="false"><i class="ti-arrow-right"></i></div>
-                <div class="swiper-nav-prev swiper-button-disabled" tabindex="0" role="button" aria-label="Previous slide" aria-disabled="true"><i class="ti-arrow-left"></i></div>
-                <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span>
+                
+                <!-- Card 2 - Bottom Left -->
+                <div style="width: 336px; height: 283.99px; left: 0px; top: 292.19px; position: absolute; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px">
+                    <div style="width: 272px; height: 108.19px; left: 32px; top: 32px; position: absolute; overflow: hidden">
+                        <div style="left: 0px; top: 0px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word">Incredibly useful product</div>
+                        <div style="width: 254.42px; height: 64.59px; left: 0px; top: 39.80px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #363D4F; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">We've gained invaluable insights and improved our SEO ranking, resulting in significant busin</div>
+                    </div>
+                    <div style="width: 272px; height: 48px; left: 32px; top: 180.19px; position: absolute; overflow: hidden">
+                        <div style="width: 200px; height: 48px; left: 0px; top: 0px; position: absolute; overflow: hidden">
+                            <div style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute; background: #E8E4F7; overflow: hidden; border-radius: 999px">
+                                <img style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute" src="https://placehold.co/48x48" />
+                            </div>
+                            <div style="left: 64px; top: -0.10px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">Sadie Berlin</div>
+                            <div style="left: 64px; top: 25.70px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #6E51E0; font-size: 12px; font-family: Poppins; font-weight: 500; letter-spacing: 0.01px; word-wrap: break-word">@sadiieberlin00</div>
+                        </div>
+                        <div style="width: 48px; height: 48px; left: 224px; top: 0px; position: absolute; background: white; overflow: hidden; border-radius: 99px; border: 1px #E9EBF1 solid; display: flex; align-items: center; justify-content: center;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink: 0;">
+                                <mask id="mask0_40_2520" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="3" y="3" width="18" height="18">
+                                    <path d="M18 3H6C4.34315 3 3 4.34315 3 6V18C3 19.6569 4.34315 21 6 21H18C19.6569 21 21 19.6569 21 18V6C21 4.34315 19.6569 3 18 3Z" fill="white"/>
+                                </mask>
+                                <g mask="url(#mask0_40_2520)">
+                                    <path d="M3.67212 10.8699C3.67212 8.34992 3.67212 7.08992 4.16212 6.12692C4.59385 5.27982 5.28279 4.59122 6.13012 4.15992C7.09312 3.66992 8.35312 3.66992 10.8731 3.66992H13.1431C15.6631 3.66992 16.9231 3.66992 17.8861 4.15992C18.7327 4.59156 19.4209 5.28012 19.8521 6.12692C20.3421 7.08992 20.3421 8.34992 20.3421 10.8699V13.1399C20.3421 15.6599 20.3421 16.9199 19.8521 17.8829C19.4207 18.7294 18.7325 19.4175 17.8861 19.8489C16.9231 20.3389 15.6631 20.3389 13.1431 20.3389H10.8731C8.35312 20.3389 7.09312 20.3389 6.13012 19.8489C5.28332 19.4177 4.59476 18.7295 4.16312 17.8829C3.67312 16.9199 3.67312 15.6599 3.67312 13.1399V10.8699H3.67212Z" fill="url(#paint0_radial_40_2520)"/>
+                                    <path d="M3.67212 10.8699C3.67212 8.34992 3.67212 7.08992 4.16212 6.12692C4.59385 5.27982 5.28279 4.59122 6.13012 4.15992C7.09312 3.66992 8.35312 3.66992 10.8731 3.66992H13.1431C15.6631 3.66992 16.9231 3.66992 17.8861 4.15992C18.7327 4.59156 19.4209 5.28012 19.8521 6.12692C20.3421 7.08992 20.3421 8.34992 20.3421 10.8699V13.1399C20.3421 15.6599 20.3421 16.9199 19.8521 17.8829C19.4207 18.7294 18.7325 19.4175 17.8861 19.8489C16.9231 20.3389 15.6631 20.3389 13.1431 20.3389H10.8731C8.35312 20.3389 7.09312 20.3389 6.13012 19.8489C5.28332 19.4177 4.59476 18.7295 4.16312 17.8829C3.67312 16.9199 3.67312 15.6599 3.67312 13.1399V10.8699H3.67212Z" fill="url(#paint1_radial_40_2520)"/>
+                                    <path d="M12.0002 6.16699C10.4162 6.16699 10.2172 6.17299 9.59524 6.20199C8.97524 6.22999 8.55024 6.32899 8.17924 6.47199C7.79624 6.62199 7.47024 6.82099 7.14624 7.14499C6.82224 7.46999 6.62224 7.79499 6.47324 8.17899C6.32824 8.54899 6.23024 8.97399 6.20224 9.59399C6.17424 10.217 6.16724 10.416 6.16724 12C6.16724 13.584 6.17424 13.782 6.20224 14.405C6.23024 15.025 6.32924 15.449 6.47224 15.82C6.62224 16.204 6.82224 16.53 7.14624 16.854C7.47024 17.178 7.79624 17.378 8.17924 17.527C8.54924 17.671 8.97424 17.769 9.59524 17.797C10.2172 17.827 10.4152 17.833 12.0002 17.833C13.5842 17.833 13.7822 17.826 14.4052 17.798C15.0252 17.77 15.4502 17.671 15.8212 17.527C16.2105 17.3806 16.563 17.1509 16.8542 16.854C17.1782 16.529 17.3782 16.204 17.5272 15.82C17.6702 15.45 17.7692 15.025 17.7982 14.405C17.8262 13.782 17.8332 13.585 17.8332 12C17.8332 10.416 17.8262 10.217 17.7982 9.59499C17.7682 8.97399 17.6702 8.54999 17.5272 8.17899C17.3807 7.7895 17.1511 7.43663 16.8542 7.14499C16.563 6.84836 16.2104 6.619 15.8212 6.47299C15.4492 6.32899 15.0252 6.22999 14.4042 6.20199C13.7812 6.17299 13.5842 6.16699 11.9992 6.16699H12.0002ZM11.4772 7.21699H12.0012C13.5582 7.21699 13.7432 7.22299 14.3582 7.25099C14.9262 7.27699 15.2352 7.37199 15.4412 7.45199C15.7132 7.55799 15.9072 7.68399 16.1112 7.88799C16.3152 8.09299 16.4412 8.28699 16.5482 8.55899C16.6282 8.76499 16.7232 9.07299 16.7482 9.64199C16.7762 10.257 16.7832 10.442 16.7832 11.999C16.7832 13.555 16.7762 13.74 16.7482 14.355C16.7222 14.924 16.6282 15.232 16.5482 15.438C16.4546 15.6912 16.3053 15.9202 16.1112 16.108C15.9072 16.312 15.7132 16.438 15.4412 16.544C15.2352 16.624 14.9262 16.719 14.3582 16.745C13.7432 16.773 13.5582 16.779 12.0012 16.779C10.4432 16.779 10.2582 16.773 9.64324 16.745C9.07524 16.719 8.76624 16.624 8.56024 16.544C8.30714 16.4505 8.0782 16.3015 7.89024 16.108C7.69635 15.9201 7.54702 15.6912 7.45324 15.438C7.37324 15.232 7.27824 14.923 7.25224 14.354C7.22424 13.74 7.21824 13.554 7.21824 11.997C7.21824 10.439 7.22424 10.255 7.25224 9.64099C7.27824 9.07099 7.37224 8.76299 7.45224 8.55799C7.54628 8.30466 7.69556 8.07544 7.88924 7.88699C8.07747 7.69306 8.30675 7.54374 8.56024 7.44999C8.76624 7.36999 9.07524 7.27499 9.64324 7.24999C10.2541 7.22134 10.8657 7.211 11.4772 7.21699ZM15.1142 8.18699C14.9286 8.18699 14.7505 8.26074 14.6193 8.39202C14.488 8.52329 14.4142 8.70134 14.4142 8.88699C14.4142 9.07264 14.488 9.25069 14.6193 9.38197C14.7505 9.51324 14.9286 9.58699 15.1142 9.58699C15.3 9.58699 15.4782 9.51319 15.6096 9.38182C15.7409 9.25045 15.8147 9.07228 15.8147 8.88649C15.8147 8.70071 15.7409 8.52253 15.6096 8.39116C15.4782 8.25979 15.3 8.18599 15.1142 8.18599V8.18699ZM12.0002 9.00299C11.2056 9.00299 10.4436 9.31864 9.88174 9.8805C9.31989 10.4424 9.00424 11.2044 9.00424 11.999C9.00424 12.7936 9.31989 13.5556 9.88174 14.1175C10.4436 14.6793 11.2056 14.995 12.0002 14.995C12.7948 14.995 13.5569 14.6793 14.1187 14.1175C14.6806 13.5556 14.9962 12.7936 14.9962 11.999C14.9962 11.2044 14.6806 10.4424 14.1187 9.8805C13.5569 9.31864 12.7948 9.00299 12.0002 9.00299ZM12.0002 10.054C12.5161 10.054 13.0108 10.2589 13.3756 10.6237C13.7403 10.9884 13.9452 11.4831 13.9452 11.999C13.9452 12.5148 13.7403 13.0096 13.3756 13.3743C13.0108 13.7391 12.5161 13.944 12.0002 13.944C11.4844 13.944 10.9897 13.7391 10.6249 13.3743C10.2602 13.0096 10.0552 12.5148 10.0552 11.999C10.0552 11.4831 10.2602 10.9884 10.6249 10.6237C10.9897 10.2589 11.4844 10.054 12.0002 10.054Z" fill="white"/>
+                                </g>
+                                <defs>
+                                    <radialGradient id="paint0_radial_40_2520" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(8.10012 21.6239) rotate(-90) scale(16.5212 15.366)">
+                                        <stop stop-color="#FFDD55"/>
+                                        <stop offset="0.1" stop-color="#FFDD55"/>
+                                        <stop offset="0.5" stop-color="#FF543E"/>
+                                        <stop offset="1" stop-color="#C837AB"/>
+                                    </radialGradient>
+                                    <radialGradient id="paint1_radial_40_2520" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0.88012 4.86992) rotate(78.6806) scale(7.38504 30.4415)">
+                                        <stop stop-color="#3771C8"/>
+                                        <stop offset="0.128" stop-color="#3771C8"/>
+                                        <stop offset="1" stop-color="#6600FF" stop-opacity="0"/>
+                                    </radialGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+                    <div style="width: 336px; height: 283.99px; left: 0px; top: 0px; position: absolute; border-radius: 12px; border: 1px #E9EBF1 solid"></div>
+                </div>
+                
+                <!-- Card 3 - Top Middle -->
+                <div style="width: 336px; height: 283.99px; left: 368px; top: 0px; position: absolute; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px">
+                    <div style="width: 272px; height: 131.99px; left: 32px; top: 32px; position: absolute; overflow: hidden">
+                        <div style="left: 0px; top: 0px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word">Incredibly useful product</div>
+                        <div style="width: 273.14px; height: 88.39px; left: 0px; top: 39.80px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #363D4F; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">Stellar has truly transformed our online presence. With its powerful analytics and seamless integration, we've gained invaluable insights.</div>
+                    </div>
+                    <div style="width: 272px; height: 48px; left: 32px; top: 203.99px; position: absolute; overflow: hidden">
+                        <div style="width: 200px; height: 48px; left: 0px; top: 0px; position: absolute; overflow: hidden">
+                            <div style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute; background: #E8E4F7; overflow: hidden; border-radius: 999px">
+                                <img style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute" src="https://placehold.co/48x48" />
+                            </div>
+                            <div style="left: 64px; top: -0.10px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">Sadie Berlin</div>
+                            <div style="left: 64px; top: 25.70px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #6E51E0; font-size: 12px; font-family: Poppins; font-weight: 500; letter-spacing: 0.01px; word-wrap: break-word">@sadiieberlin00</div>
+                        </div>
+                        <div style="width: 48px; height: 48px; left: 224px; top: 0px; position: absolute; background: white; overflow: hidden; border-radius: 99px; border: 1px #E9EBF1 solid; display: flex; align-items: center; justify-content: center;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink: 0;">
+                                <mask id="mask0_40_2521" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="3" y="3" width="18" height="18">
+                                    <path d="M18 3H6C4.34315 3 3 4.34315 3 6V18C3 19.6569 4.34315 21 6 21H18C19.6569 21 21 19.6569 21 18V6C21 4.34315 19.6569 3 18 3Z" fill="white"/>
+                                </mask>
+                                <g mask="url(#mask0_40_2521)">
+                                    <path d="M3.67212 10.8699C3.67212 8.34992 3.67212 7.08992 4.16212 6.12692C4.59385 5.27982 5.28279 4.59122 6.13012 4.15992C7.09312 3.66992 8.35312 3.66992 10.8731 3.66992H13.1431C15.6631 3.66992 16.9231 3.66992 17.8861 4.15992C18.7327 4.59156 19.4209 5.28012 19.8521 6.12692C20.3421 7.08992 20.3421 8.34992 20.3421 10.8699V13.1399C20.3421 15.6599 20.3421 16.9199 19.8521 17.8829C19.4207 18.7294 18.7325 19.4175 17.8861 19.8489C16.9231 20.3389 15.6631 20.3389 13.1431 20.3389H10.8731C8.35312 20.3389 7.09312 20.3389 6.13012 19.8489C5.28332 19.4177 4.59476 18.7295 4.16312 17.8829C3.67312 16.9199 3.67312 15.6599 3.67312 13.1399V10.8699H3.67212Z" fill="url(#paint0_radial_40_2521)"/>
+                                    <path d="M3.67212 10.8699C3.67212 8.34992 3.67212 7.08992 4.16212 6.12692C4.59385 5.27982 5.28279 4.59122 6.13012 4.15992C7.09312 3.66992 8.35312 3.66992 10.8731 3.66992H13.1431C15.6631 3.66992 16.9231 3.66992 17.8861 4.15992C18.7327 4.59156 19.4209 5.28012 19.8521 6.12692C20.3421 7.08992 20.3421 8.34992 20.3421 10.8699V13.1399C20.3421 15.6599 20.3421 16.9199 19.8521 17.8829C19.4207 18.7294 18.7325 19.4175 17.8861 19.8489C16.9231 20.3389 15.6631 20.3389 13.1431 20.3389H10.8731C8.35312 20.3389 7.09312 20.3389 6.13012 19.8489C5.28332 19.4177 4.59476 18.7295 4.16312 17.8829C3.67312 16.9199 3.67312 15.6599 3.67312 13.1399V10.8699H3.67212Z" fill="url(#paint1_radial_40_2521)"/>
+                                    <path d="M12.0002 6.16699C10.4162 6.16699 10.2172 6.17299 9.59524 6.20199C8.97524 6.22999 8.55024 6.32899 8.17924 6.47199C7.79624 6.62199 7.47024 6.82099 7.14624 7.14499C6.82224 7.46999 6.62224 7.79499 6.47324 8.17899C6.32824 8.54899 6.23024 8.97399 6.20224 9.59399C6.17424 10.217 6.16724 10.416 6.16724 12C6.16724 13.584 6.17424 13.782 6.20224 14.405C6.23024 15.025 6.32924 15.449 6.47224 15.82C6.62224 16.204 6.82224 16.53 7.14624 16.854C7.47024 17.178 7.79624 17.378 8.17924 17.527C8.54924 17.671 8.97424 17.769 9.59524 17.797C10.2172 17.827 10.4152 17.833 12.0002 17.833C13.5842 17.833 13.7822 17.826 14.4052 17.798C15.0252 17.77 15.4502 17.671 15.8212 17.527C16.2105 17.3806 16.563 17.1509 16.8542 16.854C17.1782 16.529 17.3782 16.204 17.5272 15.82C17.6702 15.45 17.7692 15.025 17.7982 14.405C17.8262 13.782 17.8332 13.585 17.8332 12C17.8332 10.416 17.8262 10.217 17.7982 9.59499C17.7682 8.97399 17.6702 8.54999 17.5272 8.17899C17.3807 7.7895 17.1511 7.43663 16.8542 7.14499C16.563 6.84836 16.2104 6.619 15.8212 6.47299C15.4492 6.32899 15.0252 6.22999 14.4042 6.20199C13.7812 6.17299 13.5842 6.16699 11.9992 6.16699H12.0002ZM11.4772 7.21699H12.0012C13.5582 7.21699 13.7432 7.22299 14.3582 7.25099C14.9262 7.27699 15.2352 7.37199 15.4412 7.45199C15.7132 7.55799 15.9072 7.68399 16.1112 7.88799C16.3152 8.09299 16.4412 8.28699 16.5482 8.55899C16.6282 8.76499 16.7232 9.07299 16.7482 9.64199C16.7762 10.257 16.7832 10.442 16.7832 11.999C16.7832 13.555 16.7762 13.74 16.7482 14.355C16.7222 14.924 16.6282 15.232 16.5482 15.438C16.4546 15.6912 16.3053 15.9202 16.1112 16.108C15.9072 16.312 15.7132 16.438 15.4412 16.544C15.2352 16.624 14.9262 16.719 14.3582 16.745C13.7432 16.773 13.5582 16.779 12.0012 16.779C10.4432 16.779 10.2582 16.773 9.64324 16.745C9.07524 16.719 8.76624 16.624 8.56024 16.544C8.30714 16.4505 8.0782 16.3015 7.89024 16.108C7.69635 15.9201 7.54702 15.6912 7.45324 15.438C7.37324 15.232 7.27824 14.923 7.25224 14.354C7.22424 13.74 7.21824 13.554 7.21824 11.997C7.21824 10.439 7.22424 10.255 7.25224 9.64099C7.27824 9.07099 7.37224 8.76299 7.45224 8.55799C7.54628 8.30466 7.69556 8.07544 7.88924 7.88699C8.07747 7.69306 8.30675 7.54374 8.56024 7.44999C8.76624 7.36999 9.07524 7.27499 9.64324 7.24999C10.2541 7.22134 10.8657 7.211 11.4772 7.21699ZM15.1142 8.18699C14.9286 8.18699 14.7505 8.26074 14.6193 8.39202C14.488 8.52329 14.4142 8.70134 14.4142 8.88699C14.4142 9.07264 14.488 9.25069 14.6193 9.38197C14.7505 9.51324 14.9286 9.58699 15.1142 9.58699C15.3 9.58699 15.4782 9.51319 15.6096 9.38182C15.7409 9.25045 15.8147 9.07228 15.8147 8.88649C15.8147 8.70071 15.7409 8.52253 15.6096 8.39116C15.4782 8.25979 15.3 8.18599 15.1142 8.18599V8.18699ZM12.0002 9.00299C11.2056 9.00299 10.4436 9.31864 9.88174 9.8805C9.31989 10.4424 9.00424 11.2044 9.00424 11.999C9.00424 12.7936 9.31989 13.5556 9.88174 14.1175C10.4436 14.6793 11.2056 14.995 12.0002 14.995C12.7948 14.995 13.5569 14.6793 14.1187 14.1175C14.6806 13.5556 14.9962 12.7936 14.9962 11.999C14.9962 11.2044 14.6806 10.4424 14.1187 9.8805C13.5569 9.31864 12.7948 9.00299 12.0002 9.00299ZM12.0002 10.054C12.5161 10.054 13.0108 10.2589 13.3756 10.6237C13.7403 10.9884 13.9452 11.4831 13.9452 11.999C13.9452 12.5148 13.7403 13.0096 13.3756 13.3743C13.0108 13.7391 12.5161 13.944 12.0002 13.944C11.4844 13.944 10.9897 13.7391 10.6249 13.3743C10.2602 13.0096 10.0552 12.5148 10.0552 11.999C10.0552 11.4831 10.2602 10.9884 10.6249 10.6237C10.9897 10.2589 11.4844 10.054 12.0002 10.054Z" fill="white"/>
+                                </g>
+                                <defs>
+                                    <radialGradient id="paint0_radial_40_2521" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(8.10012 21.6239) rotate(-90) scale(16.5212 15.366)">
+                                        <stop stop-color="#FFDD55"/>
+                                        <stop offset="0.1" stop-color="#FFDD55"/>
+                                        <stop offset="0.5" stop-color="#FF543E"/>
+                                        <stop offset="1" stop-color="#C837AB"/>
+                                    </radialGradient>
+                                    <radialGradient id="paint1_radial_40_2521" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0.88012 4.86992) rotate(78.6806) scale(7.38504 30.4415)">
+                                        <stop stop-color="#3771C8"/>
+                                        <stop offset="0.128" stop-color="#3771C8"/>
+                                        <stop offset="1" stop-color="#6600FF" stop-opacity="0"/>
+                                    </radialGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+                    <div style="width: 336px; height: 283.99px; left: 0px; top: 0px; position: absolute; border-radius: 12px; border: 1px #E9EBF1 solid"></div>
+                </div>
+                
+                <!-- Card 4 - Bottom Middle -->
+                <div style="width: 336px; height: 283.99px; left: 368px; top: 292.19px; position: absolute; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px">
+                    <div style="width: 272px; height: 108.18px; left: 32px; top: 32px; position: absolute; overflow: hidden">
+                        <div style="left: 0px; top: 0px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word">Incredibly useful product</div>
+                        <div style="width: 260.59px; height: 64.60px; left: 0px; top: 39.79px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #363D4F; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">Stellar's user-friendly dashboards have simplified our digital strategy management.</div>
+                    </div>
+                    <div style="width: 272px; height: 48px; left: 32px; top: 180.18px; position: absolute; overflow: hidden">
+                        <div style="width: 200px; height: 48px; left: 0px; top: 0px; position: absolute; overflow: hidden">
+                            <div style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute; background: #E8E4F7; overflow: hidden; border-radius: 999px">
+                                <img style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute" src="https://placehold.co/48x48" />
+                            </div>
+                            <div style="left: 64px; top: -0.09px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">Fig Nelson</div>
+                            <div style="left: 64px; top: 25.71px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #6E51E0; font-size: 12px; font-family: Poppins; font-weight: 500; letter-spacing: 0.01px; word-wrap: break-word">@fignel_sooon</div>
+                        </div>
+                        <div style="width: 48px; height: 48px; left: 224px; top: 0px; position: absolute; background: white; overflow: hidden; border-radius: 99px; border: 1px #E9EBF1 solid; display: flex; align-items: center; justify-content: center;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink: 0;">
+                                <path d="M8.66 19.6339C15.454 19.6339 19.168 14.0039 19.168 9.12291C19.168 8.96291 19.165 8.80291 19.158 8.64491C19.8808 8.12173 20.5045 7.47394 21 6.73191C20.3265 7.03095 19.6118 7.22714 18.88 7.31391C19.6509 6.85185 20.2277 6.12546 20.503 5.26991C19.7781 5.70021 18.985 6.00357 18.158 6.16691C17.6019 5.5728 16.8651 5.17896 16.0622 5.04655C15.2593 4.91414 14.4351 5.05057 13.7177 5.43465C13.0002 5.81873 12.4297 6.42897 12.0947 7.17059C11.7597 7.9122 11.6789 8.74369 11.865 9.53591C10.3965 9.46222 8.95987 9.08047 7.64848 8.41547C6.33708 7.75047 5.18021 6.81708 4.253 5.67591C3.92495 6.23976 3.75241 6.88057 3.753 7.53291C3.753 8.81491 4.405 9.94591 5.396 10.6079C4.80939 10.59 4.23565 10.4316 3.723 10.1459V10.1929C3.72295 11.0459 4.01798 11.8726 4.55805 12.5327C5.09812 13.1929 5.84996 13.6459 6.686 13.8149C6.14208 13.9629 5.57153 13.9844 5.018 13.8779C5.25371 14.6119 5.71301 15.2539 6.33161 15.714C6.95022 16.1741 7.69719 16.4293 8.468 16.4439C7.15999 17.4713 5.54425 18.0285 3.881 18.0259C3.587 18.0259 3.292 18.0089 3 17.9739C4.68812 19.0593 6.65307 19.6356 8.66 19.6339Z" fill="#1DA1F2"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div style="width: 336px; height: 283.99px; left: 0px; top: 0px; position: absolute; border-radius: 12px; border: 1px #E9EBF1 solid"></div>
+                </div>
+                
+                <!-- Card 5 - Top Right -->
+                <div style="width: 336px; height: 283.99px; left: 736px; top: 0px; position: absolute; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px">
+                    <div style="width: 272px; height: 108.19px; left: 32px; top: 32px; position: absolute; overflow: hidden">
+                        <div style="left: 0px; top: 0px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word">Incredibly useful product</div>
+                        <div style="width: 254.42px; height: 64.59px; left: 0px; top: 39.80px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #363D4F; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">We've gained invaluable insights and improved our SEO ranking, resulting in significant business</div>
+                    </div>
+                    <div style="width: 272px; height: 48px; left: 32px; top: 180.19px; position: absolute; overflow: hidden">
+                        <div style="width: 200px; height: 48px; left: 0px; top: 0px; position: absolute; overflow: hidden">
+                            <div style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute; background: #E8E4F7; overflow: hidden; border-radius: 999px">
+                                <img style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute" src="https://placehold.co/48x48" />
+                            </div>
+                            <div style="left: 64px; top: -0.09px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">Amaya Locosta</div>
+                            <div style="left: 64px; top: 25.70px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #6E51E0; font-size: 12px; font-family: Poppins; font-weight: 500; letter-spacing: 0.01px; word-wrap: break-word">@amaylocosta</div>
+                        </div>
+                        <div style="width: 48px; height: 48px; left: 224px; top: 0px; position: absolute; background: white; overflow: hidden; border-radius: 99px; border: 1px #E9EBF1 solid; display: flex; align-items: center; justify-content: center;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink: 0;">
+                                <mask id="mask0_40_2560" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="3" y="3" width="18" height="18">
+                                    <path d="M3 3H21V21H3V3Z" fill="white"/>
+                                </mask>
+                                <g mask="url(#mask0_40_2560)">
+                                    <path d="M21 12C20.9997 10.2801 20.5066 8.59628 19.5791 7.14791C18.6516 5.69955 17.3285 4.54728 15.7665 3.82751C14.2044 3.10774 12.4689 2.85061 10.7652 3.08657C9.06161 3.32254 7.46126 4.0417 6.15366 5.15893C4.84606 6.27616 3.88596 7.74467 3.38702 9.3906C2.88809 11.0365 2.87121 12.791 3.3384 14.4462C3.80558 16.1014 4.73726 17.5881 6.02313 18.7303C7.30901 19.8725 8.89522 20.6223 10.594 20.891V14.602H8.308V12H10.594V10.017C10.594 7.76097 11.938 6.51497 13.994 6.51497C14.978 6.51497 16.008 6.69097 16.008 6.69097V8.90597H14.873C13.755 8.90597 13.406 9.59897 13.406 10.312V12H15.902L15.503 14.602H13.406V20.892C15.5233 20.5569 17.4515 19.4772 18.8436 17.8471C20.2357 16.217 21.0004 14.1436 21 12Z" fill="#1977F3"/>
+                                    <path d="M15.5031 14.6029L15.9031 11.9999H13.4061V10.3119C13.4061 9.60092 13.7541 8.90592 14.8731 8.90592H16.0081V6.68992C16.0081 6.68992 14.9781 6.51392 13.9941 6.51392C11.9381 6.51392 10.5941 7.75992 10.5941 10.0159V11.9999H8.30811V14.6029H10.5941V20.8919C11.5257 21.0386 12.4745 21.0386 13.4061 20.8919V14.6019L15.5031 14.6029Z" fill="#FEFEFE"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                    <div style="width: 336px; height: 283.99px; left: 0px; top: 0px; position: absolute; border-radius: 12px; border: 1px #E9EBF1 solid"></div>
+                </div>
+                
+                <!-- Card 6 - Bottom Right -->
+                <div style="width: 336px; height: 283.99px; left: 736px; top: 292.19px; position: absolute; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px">
+                    <div style="width: 272px; height: 108.19px; left: 32px; top: 32px; position: absolute; overflow: hidden">
+                        <div style="left: 0px; top: 0px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word">Incredibly useful product</div>
+                        <div style="width: 260.59px; height: 64.59px; left: 0px; top: 39.80px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #363D4F; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">Stellar's user-friendly dashboards have simplified our digital strategy management.</div>
+                    </div>
+                    <div style="width: 272px; height: 48px; left: 32px; top: 180.19px; position: absolute; overflow: hidden">
+                        <div style="width: 200px; height: 48px; left: 0px; top: 0px; position: absolute; overflow: hidden">
+                            <div style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute; background: #E8E4F7; overflow: hidden; border-radius: 999px">
+                                <img style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute" src="https://placehold.co/48x48" />
+                            </div>
+                            <div style="left: 64px; top: -0.10px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">Sadie Berlin</div>
+                            <div style="left: 64px; top: 25.70px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #6E51E0; font-size: 12px; font-family: Poppins; font-weight: 500; letter-spacing: 0.01px; word-wrap: break-word">@sadiieberlin00</div>
+                        </div>
+                        <div style="width: 48px; height: 48px; left: 224px; top: 0px; position: absolute; background: white; overflow: hidden; border-radius: 99px; border: 1px #E9EBF1 solid; display: flex; align-items: center; justify-content: center;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink: 0;">
+                                <mask id="mask0_40_2522" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="3" y="3" width="18" height="18">
+                                    <path d="M18 3H6C4.34315 3 3 4.34315 3 6V18C3 19.6569 4.34315 21 6 21H18C19.6569 21 21 19.6569 21 18V6C21 4.34315 19.6569 3 18 3Z" fill="white"/>
+                                </mask>
+                                <g mask="url(#mask0_40_2522)">
+                                    <path d="M3.67212 10.8699C3.67212 8.34992 3.67212 7.08992 4.16212 6.12692C4.59385 5.27982 5.28279 4.59122 6.13012 4.15992C7.09312 3.66992 8.35312 3.66992 10.8731 3.66992H13.1431C15.6631 3.66992 16.9231 3.66992 17.8861 4.15992C18.7327 4.59156 19.4209 5.28012 19.8521 6.12692C20.3421 7.08992 20.3421 8.34992 20.3421 10.8699V13.1399C20.3421 15.6599 20.3421 16.9199 19.8521 17.8829C19.4207 18.7294 18.7325 19.4175 17.8861 19.8489C16.9231 20.3389 15.6631 20.3389 13.1431 20.3389H10.8731C8.35312 20.3389 7.09312 20.3389 6.13012 19.8489C5.28332 19.4177 4.59476 18.7295 4.16312 17.8829C3.67312 16.9199 3.67312 15.6599 3.67312 13.1399V10.8699H3.67212Z" fill="url(#paint0_radial_40_2522)"/>
+                                    <path d="M3.67212 10.8699C3.67212 8.34992 3.67212 7.08992 4.16212 6.12692C4.59385 5.27982 5.28279 4.59122 6.13012 4.15992C7.09312 3.66992 8.35312 3.66992 10.8731 3.66992H13.1431C15.6631 3.66992 16.9231 3.66992 17.8861 4.15992C18.7327 4.59156 19.4209 5.28012 19.8521 6.12692C20.3421 7.08992 20.3421 8.34992 20.3421 10.8699V13.1399C20.3421 15.6599 20.3421 16.9199 19.8521 17.8829C19.4207 18.7294 18.7325 19.4175 17.8861 19.8489C16.9231 20.3389 15.6631 20.3389 13.1431 20.3389H10.8731C8.35312 20.3389 7.09312 20.3389 6.13012 19.8489C5.28332 19.4177 4.59476 18.7295 4.16312 17.8829C3.67312 16.9199 3.67312 15.6599 3.67312 13.1399V10.8699H3.67212Z" fill="url(#paint1_radial_40_2522)"/>
+                                    <path d="M12.0002 6.16699C10.4162 6.16699 10.2172 6.17299 9.59524 6.20199C8.97524 6.22999 8.55024 6.32899 8.17924 6.47199C7.79624 6.62199 7.47024 6.82099 7.14624 7.14499C6.82224 7.46999 6.62224 7.79499 6.47324 8.17899C6.32824 8.54899 6.23024 8.97399 6.20224 9.59399C6.17424 10.217 6.16724 10.416 6.16724 12C6.16724 13.584 6.17424 13.782 6.20224 14.405C6.23024 15.025 6.32924 15.449 6.47224 15.82C6.62224 16.204 6.82224 16.53 7.14624 16.854C7.47024 17.178 7.79624 17.378 8.17924 17.527C8.54924 17.671 8.97424 17.769 9.59524 17.797C10.2172 17.827 10.4152 17.833 12.0002 17.833C13.5842 17.833 13.7822 17.826 14.4052 17.798C15.0252 17.77 15.4502 17.671 15.8212 17.527C16.2105 17.3806 16.563 17.1509 16.8542 16.854C17.1782 16.529 17.3782 16.204 17.5272 15.82C17.6702 15.45 17.7692 15.025 17.7982 14.405C17.8262 13.782 17.8332 13.585 17.8332 12C17.8332 10.416 17.8262 10.217 17.7982 9.59499C17.7682 8.97399 17.6702 8.54999 17.5272 8.17899C17.3807 7.7895 17.1511 7.43663 16.8542 7.14499C16.563 6.84836 16.2104 6.619 15.8212 6.47299C15.4492 6.32899 15.0252 6.22999 14.4042 6.20199C13.7812 6.17299 13.5842 6.16699 11.9992 6.16699H12.0002ZM11.4772 7.21699H12.0012C13.5582 7.21699 13.7432 7.22299 14.3582 7.25099C14.9262 7.27699 15.2352 7.37199 15.4412 7.45199C15.7132 7.55799 15.9072 7.68399 16.1112 7.88799C16.3152 8.09299 16.4412 8.28699 16.5482 8.55899C16.6282 8.76499 16.7232 9.07299 16.7482 9.64199C16.7762 10.257 16.7832 10.442 16.7832 11.999C16.7832 13.555 16.7762 13.74 16.7482 14.355C16.7222 14.924 16.6282 15.232 16.5482 15.438C16.4546 15.6912 16.3053 15.9202 16.1112 16.108C15.9072 16.312 15.7132 16.438 15.4412 16.544C15.2352 16.624 14.9262 16.719 14.3582 16.745C13.7432 16.773 13.5582 16.779 12.0012 16.779C10.4432 16.779 10.2582 16.773 9.64324 16.745C9.07524 16.719 8.76624 16.624 8.56024 16.544C8.30714 16.4505 8.0782 16.3015 7.89024 16.108C7.69635 15.9201 7.54702 15.6912 7.45324 15.438C7.37324 15.232 7.27824 14.923 7.25224 14.354C7.22424 13.74 7.21824 13.554 7.21824 11.997C7.21824 10.439 7.22424 10.255 7.25224 9.64099C7.27824 9.07099 7.37224 8.76299 7.45224 8.55799C7.54628 8.30466 7.69556 8.07544 7.88924 7.88699C8.07747 7.69306 8.30675 7.54374 8.56024 7.44999C8.76624 7.36999 9.07524 7.27499 9.64324 7.24999C10.2541 7.22134 10.8657 7.211 11.4772 7.21699ZM15.1142 8.18699C14.9286 8.18699 14.7505 8.26074 14.6193 8.39202C14.488 8.52329 14.4142 8.70134 14.4142 8.88699C14.4142 9.07264 14.488 9.25069 14.6193 9.38197C14.7505 9.51324 14.9286 9.58699 15.1142 9.58699C15.3 9.58699 15.4782 9.51319 15.6096 9.38182C15.7409 9.25045 15.8147 9.07228 15.8147 8.88649C15.8147 8.70071 15.7409 8.52253 15.6096 8.39116C15.4782 8.25979 15.3 8.18599 15.1142 8.18599V8.18699ZM12.0002 9.00299C11.2056 9.00299 10.4436 9.31864 9.88174 9.8805C9.31989 10.4424 9.00424 11.2044 9.00424 11.999C9.00424 12.7936 9.31989 13.5556 9.88174 14.1175C10.4436 14.6793 11.2056 14.995 12.0002 14.995C12.7948 14.995 13.5569 14.6793 14.1187 14.1175C14.6806 13.5556 14.9962 12.7936 14.9962 11.999C14.9962 11.2044 14.6806 10.4424 14.1187 9.8805C13.5569 9.31864 12.7948 9.00299 12.0002 9.00299ZM12.0002 10.054C12.5161 10.054 13.0108 10.2589 13.3756 10.6237C13.7403 10.9884 13.9452 11.4831 13.9452 11.999C13.9452 12.5148 13.7403 13.0096 13.3756 13.3743C13.0108 13.7391 12.5161 13.944 12.0002 13.944C11.4844 13.944 10.9897 13.7391 10.6249 13.3743C10.2602 13.0096 10.0552 12.5148 10.0552 11.999C10.0552 11.4831 10.2602 10.9884 10.6249 10.6237C10.9897 10.2589 11.4844 10.054 12.0002 10.054Z" fill="white"/>
+                                </g>
+                                <defs>
+                                    <radialGradient id="paint0_radial_40_2522" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(8.10012 21.6239) rotate(-90) scale(16.5212 15.366)">
+                                        <stop stop-color="#FFDD55"/>
+                                        <stop offset="0.1" stop-color="#FFDD55"/>
+                                        <stop offset="0.5" stop-color="#FF543E"/>
+                                        <stop offset="1" stop-color="#C837AB"/>
+                                    </radialGradient>
+                                    <radialGradient id="paint1_radial_40_2522" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0.88012 4.86992) rotate(78.6806) scale(7.38504 30.4415)">
+                                        <stop stop-color="#3771C8"/>
+                                        <stop offset="0.128" stop-color="#3771C8"/>
+                                        <stop offset="1" stop-color="#6600FF" stop-opacity="0"/>
+                                    </radialGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+                    <div style="width: 336px; height: 283.99px; left: 0px; top: 0px; position: absolute; border-radius: 12px; border: 1px #E9EBF1 solid"></div>
+                </div>
+            </div>
+            
+            <div style="width: 1440px; height: 268px; left: 0px; top: 813.89px; position: absolute; background: linear-gradient(180deg, rgba(233, 235, 241, 0) 0%, #E9EBF1 100%)"></div>
+            
+            <div style="z-index:100; padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex">
+                <div style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Follow us on Social Media</div>
             </div>
         </div>
     </section>
