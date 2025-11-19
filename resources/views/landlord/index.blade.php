@@ -47,6 +47,415 @@
             width: 300px !important;
             height: auto !important;
         }
+        
+        /* Mobile Pricing Section - Horizontal Scrollable */
+        .pricing-section {
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+            padding-top: 40px !important;
+            padding-bottom: 40px !important;
+            gap: 40px !important;
+            overflow-x: hidden !important;
+        }
+        
+        /* Pricing container - single scroll container for both cards and table */
+        .pricing-container {
+            width: 100% !important;
+            max-width: 100% !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            margin-left: -20px !important;
+            margin-right: -20px !important;
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+            -webkit-overflow-scrolling: touch !important;
+            scroll-snap-type: x proximity !important;
+            scrollbar-width: thin !important;
+        }
+        
+        .pricing-container::-webkit-scrollbar {
+            height: 6px !important;
+        }
+        
+        .pricing-container::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05) !important;
+            border-radius: 10px !important;
+        }
+        
+        .pricing-container::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.2) !important;
+            border-radius: 10px !important;
+        }
+        
+        /* Pricing cards wrapper - no individual scroll */
+        .pricing-cards-wrapper {
+            width: fit-content !important;
+            min-width: 100% !important;
+            overflow-x: visible !important;
+        }
+        
+        /* Pricing cards row - no individual scroll, part of container scroll */
+        .pricing-cards-row {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            overflow-x: visible !important;
+            overflow-y: visible !important;
+            gap: 16px !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            padding-bottom: 0 !important;
+            width: fit-content !important;
+            min-width: 100% !important;
+        }
+        
+        /* "What You Get" column - fixed width, no wrap */
+        .pricing-cards-row > div:first-child {
+            width: 200px !important;
+            min-width: 200px !important;
+            max-width: 200px !important;
+            flex-shrink: 0 !important;
+            margin-bottom: 0 !important;
+        }
+        
+        /* Pricing cards - fixed width, no wrap */
+        .pricing-card-wrapper {
+            width: 220px !important;
+            min-width: 220px !important;
+            max-width: 220px !important;
+            flex-shrink: 0 !important;
+            height: auto !important;
+            min-height: 180px !important;
+            scroll-snap-align: start !important;
+        }
+        
+        .pricing-card-wrapper > div[style*="width: 270px"] {
+            width: 220px !important;
+        }
+        
+        /* Reduce font sizes for mobile */
+        .pricing-card-wrapper div[style*="font-size: 28px"] {
+            font-size: 20px !important;
+            line-height: 24px !important;
+        }
+        
+        .pricing-card-wrapper div[style*="font-size: 14px"] {
+            font-size: 12px !important;
+            line-height: 18px !important;
+        }
+        
+        .pricing-card-wrapper div[style*="font-size: 12px"] {
+            font-size: 11px !important;
+        }
+        
+        .pricing-card-wrapper > div[style*="padding: 32px"] {
+            padding: 20px !important;
+        }
+        
+        /* Feature comparison table - no individual scroll, part of container scroll */
+        .pricing-features-table {
+            overflow-x: visible !important;
+            overflow-y: visible !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            width: fit-content !important;
+            min-width: 100% !important;
+        }
+        
+        /* Feature table rows - no wrap, part of unified scroll */
+        .pricing-features-table > div[style*="gap: 40px"] {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            gap: 12px !important;
+            width: fit-content !important;
+            min-width: 100% !important;
+        }
+        
+        /* Feature name column - fixed width */
+        .pricing-features-table > div > div[style*="width: 240px"] {
+            width: 200px !important;
+            min-width: 200px !important;
+            max-width: 200px !important;
+            flex-shrink: 0 !important;
+        }
+        
+        /* Feature value columns - fixed width */
+        .pricing-features-table > div > div[style*="width: 270px"] {
+            width: 220px !important;
+            min-width: 220px !important;
+            max-width: 220px !important;
+            flex-shrink: 0 !important;
+            scroll-snap-align: start !important;
+        }
+        
+        /* Reduce font sizes in feature table for mobile */
+        .pricing-features-table div[style*="font-size: 20px"] {
+            font-size: 16px !important;
+            line-height: 20px !important;
+        }
+        
+        /* Header section adjustments */
+        .pricing-section > div:first-of-type > div[style*="flex-direction: column"] {
+            gap: 12px !important;
+        }
+        
+        .pricing-section > div:first-of-type div[style*="font-size: 34px"] {
+            font-size: 24px !important;
+            line-height: 30px !important;
+        }
+        
+        .pricing-section > div:first-of-type div[style*="width: 804px"] {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+    }
+    
+    /* Responsive Pricing Section for Smaller Desktop Screens */
+    @media (min-width: 768px) and (max-width: 1440px) {
+        /* Reduce section padding on smaller desktops */
+        .pricing-section {
+            padding-left: 60px !important;
+            padding-right: 60px !important;
+            padding-top: 60px !important;
+            padding-bottom: 60px !important;
+            gap: 60px !important;
+        }
+        
+        /* Scale down pricing cards container */
+        .pricing-cards-row {
+            gap: 20px !important;
+        }
+        
+        /* Scale down pricing cards */
+        .pricing-card-wrapper {
+            width: calc(33.333% - 14px) !important;
+            min-width: 200px !important;
+            max-width: 240px !important;
+            height: auto !important;
+            min-height: 170px !important;
+            flex-shrink: 1 !important;
+        }
+        
+        /* Scale down card inner content */
+        .pricing-card-wrapper > div {
+            width: 100% !important;
+        }
+        
+        .pricing-card-wrapper > div[style*="padding: 32px"] {
+            padding: 20px !important;
+        }
+        
+        /* Scale down decorative gradient circles */
+        .pricing-card-wrapper > div[style*="position: absolute"][style*="background: linear-gradient"] {
+            width: 140px !important;
+            height: 140px !important;
+        }
+        
+        /* Reduce font sizes in cards - price */
+        .pricing-card-wrapper .package-price,
+        .pricing-card-wrapper div[style*="font-size: 28px"] {
+            font-size: 22px !important;
+            line-height: 26px !important;
+        }
+        
+        /* Reduce font sizes in cards - description */
+        .pricing-card-wrapper div[style*="font-size: 14px"] {
+            font-size: 12px !important;
+            line-height: 18px !important;
+        }
+        
+        /* Reduce font sizes in cards - badge */
+        .pricing-card-wrapper div[style*="font-size: 12px"] {
+            font-size: 11px !important;
+        }
+        
+        /* Scale down "What You Get" column */
+        .pricing-cards-row > div:first-child {
+            width: calc(33.333% - 14px) !important;
+            min-width: 200px !important;
+            max-width: 240px !important;
+            flex-shrink: 1 !important;
+        }
+        
+        .pricing-cards-row > div:first-child div[style*="font-size: 28px"] {
+            font-size: 22px !important;
+            line-height: 26px !important;
+        }
+        
+        /* Scale down feature comparison table */
+        .pricing-features-table {
+            padding-left: 16px !important;
+            padding-right: 16px !important;
+            gap: 24px !important;
+        }
+        
+        /* Feature table rows */
+        .pricing-features-table > div[style*="gap: 40px"] {
+            gap: 12px !important;
+            flex-wrap: wrap !important;
+        }
+        
+        /* Feature name column */
+        .pricing-features-table > div > div[style*="width: 240px"] {
+            width: 160px !important;
+            min-width: 140px !important;
+            flex-shrink: 0 !important;
+        }
+        
+        /* Feature value columns */
+        .pricing-features-table > div > div[style*="width: 270px"] {
+            width: calc(33.333% - 8px) !important;
+            min-width: 150px !important;
+            max-width: 200px !important;
+            flex-shrink: 1 !important;
+        }
+        
+        /* Reduce font sizes in feature table */
+        .pricing-features-table div[style*="font-size: 20px"] {
+            font-size: 16px !important;
+            line-height: 20px !important;
+        }
+        
+        /* Scale down header section */
+        .pricing-section > div:first-of-type > div[style*="flex-direction: column"] {
+            gap: 12px !important;
+        }
+        
+        .pricing-section > div:first-of-type div[style*="font-size: 34px"] {
+            font-size: 28px !important;
+            line-height: 34px !important;
+        }
+        
+        .pricing-section > div:first-of-type div[style*="width: 804px"] {
+            width: 100% !important;
+            max-width: 700px !important;
+        }
+    }
+    
+    /* Extra small desktop screens (1024px - 1280px) */
+    @media (min-width: 1024px) and (max-width: 1280px) {
+        .pricing-section {
+            padding-left: 40px !important;
+            padding-right: 40px !important;
+        }
+        
+        .pricing-card-wrapper {
+            width: calc(33.333% - 12px) !important;
+            min-width: 180px !important;
+            max-width: 210px !important;
+        }
+        
+        .pricing-cards-row > div:first-child {
+            width: calc(33.333% - 12px) !important;
+            min-width: 180px !important;
+            max-width: 210px !important;
+        }
+        
+        .pricing-features-table > div > div[style*="width: 240px"] {
+            width: 140px !important;
+            min-width: 120px !important;
+        }
+        
+        .pricing-features-table > div > div[style*="width: 270px"] {
+            width: calc(33.333% - 7px) !important;
+            min-width: 140px !important;
+            max-width: 180px !important;
+        }
+        
+        .pricing-card-wrapper .package-price,
+        .pricing-card-wrapper div[style*="font-size: 28px"] {
+            font-size: 20px !important;
+            line-height: 24px !important;
+        }
+    }
+    
+    /* Very small desktop screens (768px - 1024px) */
+    @media (min-width: 768px) and (max-width: 1024px) {
+        .pricing-section {
+            padding-left: 30px !important;
+            padding-right: 30px !important;
+        }
+        
+        .pricing-cards-row {
+            gap: 16px !important;
+        }
+        
+        .pricing-card-wrapper {
+            width: calc(50% - 8px) !important;
+            min-width: 160px !important;
+            max-width: 200px !important;
+        }
+        
+        .pricing-cards-row > div:first-child {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin-bottom: 16px !important;
+        }
+    }
+    
+    /* Specific fix for 979px width - wrap cards to next line with right alignment */
+    @media (min-width: 900px) and (max-width: 1050px) {
+        .pricing-section {
+            padding-left: 24px !important;
+            padding-right: 24px !important;
+        }
+        
+        .pricing-cards-row {
+            gap: 10px !important;
+            padding-left: 24px !important;
+            padding-right: 24px !important;
+            box-sizing: border-box !important;
+            justify-content: flex-end !important;
+        }
+        
+        /* "What You Get" column - full width on first line, left aligned */
+        .pricing-cards-row > div:first-child {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin-bottom: 16px !important;
+            flex-shrink: 0 !important;
+            align-self: flex-start !important;
+            margin-right: auto !important;
+        }
+        
+        /* Make all pricing cards wrap to next line and right-align them */
+        .pricing-card-wrapper {
+            width: 220px !important;
+            min-width: 220px !important;
+            max-width: 220px !important;
+            flex-shrink: 0 !important;
+        }
+        
+        .pricing-card-wrapper > div[style*="width: 270px"] {
+            width: 220px !important;
+        }
+        
+        /* Ensure feature table has same padding as cards row */
+        .pricing-features-table {
+            padding-left: 24px !important;
+            padding-right: 24px !important;
+            box-sizing: border-box !important;
+        }
+        
+        /* Feature name column - match "What You Get" width concept */
+        .pricing-features-table > div > div[style*="width: 240px"] {
+            width: 200px !important;
+            min-width: 200px !important;
+            max-width: 200px !important;
+            flex-shrink: 0 !important;
+        }
+        
+        /* Feature value columns - match pricing cards width */
+        .pricing-features-table > div > div[style*="width: 270px"] {
+            width: 220px !important;
+            /* min-width: 220px !important;
+            max-width: 220px !important; */
+            flex-shrink: 0 !important;
+        }
+        
+        /* Match gaps in feature table with cards row */
+        .pricing-features-table > div[style*="gap: 40px"] {
+            gap: 10px !important;
+        }
     }
     
     /* Background color white */
@@ -2146,7 +2555,7 @@
     </section>
     <!-- End Why Choose Tillmate Section -->
 
-    <section id="packages" style="width: 100%; padding-left: 120px; padding-right: 120px; padding-top: 80px; padding-bottom: 80px; position: relative; background: #EAF1FF; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: center; gap: 80px; display: flex;">
+    <section id="packages" class="pricing-section" style="width: 100%; padding-left: 120px; padding-right: 120px; padding-top: 80px; padding-bottom: 80px; position: relative; background: #EAF1FF; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: center; gap: 80px; display: flex;">
         <!-- Background decorative elements -->
         <div style="width: 1440px; height: 1546px; left: 0px; top: 0px; position: absolute; overflow: hidden; pointer-events: none;">
             <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1546" viewBox="0 0 1440 1546" fill="none" style="position: absolute; left: 0px; top: 0px;">
@@ -2184,10 +2593,10 @@
             </div>
                             </div>
         
-        <div style="width: 100%; max-width: 1440px; position: relative; z-index: 1;">
+        <div class="pricing-container" style="width: 100%; max-width: 1440px; position: relative; z-index: 1;">
             <!-- Pricing Cards Row -->
-            <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex;">
-                <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 40px; display: flex; flex-wrap: wrap;">
+            <div class="pricing-cards-wrapper" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex;">
+                <div class="pricing-cards-row" style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 40px; display: flex; flex-wrap: wrap;">
                     <!-- "What You Get" Column -->
                     <div style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex;">
                         <div style="align-self: stretch; color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">What You Get</div>
@@ -2236,7 +2645,7 @@
                 </div>
                 
                 <!-- Feature Comparison Table -->
-                <div style="align-self: stretch; padding-left: 24px; padding-right: 24px; background: white; box-shadow: 0px 4.147058963775635px 9.33088207244873px rgba(39, 44, 48, 0.07); border-radius: 16px; outline: 10px rgba(255, 255, 255, 0.14) solid; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 40px; display: flex;">
+                <div class="pricing-features-table" style="align-self: stretch; padding-left: 24px; padding-right: 24px; background: white; box-shadow: 0px 4.147058963775635px 9.33088207244873px rgba(39, 44, 48, 0.07); border-radius: 16px; outline: 10px rgba(255, 255, 255, 0.14) solid; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 40px; display: flex;">
                     <div style="align-self: stretch; height: 0px; opacity: 0; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
                     @php
@@ -4068,6 +4477,8 @@
                     p.textContent = p.textContent.replace(' and Adjustment', '');
                 }
             });
+            
+            // No sync needed - cards and table scroll together as one unit in pricing-container
         });
     </script>
 </body>
