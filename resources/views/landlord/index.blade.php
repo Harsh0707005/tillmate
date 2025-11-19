@@ -35,7 +35,7 @@
     <!-- google fonts-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;500;700&family=Poppins:wght@400;500;700&family=Instrument+Sans:wght@400;500&family=Plus+Jakarta+Sans:wght@500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
     @if(isset($general_setting->fb_pixel_script))
     {!!$general_setting->fb_pixel_script!!}
