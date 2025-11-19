@@ -48,6 +48,358 @@
             height: auto !important;
         }
         
+        /* ===== HERO SECTION MOBILE OPTIMIZATION ===== */
+        .hero {
+            min-height: auto !important;
+            padding-top: 40px !important;
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+            padding-bottom: 40px !important;
+            border-radius: 16px !important;
+        }
+        
+        /* Hero container - make responsive */
+        .hero > div[style*="width: 1392px"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        
+        /* Hero text container - make responsive */
+        .hero-text {
+            height: auto !important;
+            margin-top: 20px !important;
+            gap: 24px !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        
+        /* Hero text inner container */
+        .hero-text > div[style*="width: 1200px"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            gap: 20px !important;
+        }
+        
+        /* Hero badge - scale down */
+        .hero-text div[style*="padding-left: 16px"][style*="padding-right: 16px"] {
+            padding-left: 12px !important;
+            padding-right: 12px !important;
+            padding-top: 6px !important;
+            padding-bottom: 6px !important;
+            font-size: 12px !important;
+            line-height: 18px !important;
+        }
+        
+        /* Hero heading - scale down from 70px */
+        .hero-text div[style*="font-size: 70px"] {
+            font-size: 32px !important;
+            line-height: 38px !important;
+            letter-spacing: -0.5px !important;
+        }
+        
+        /* Hero description - scale down */
+        .hero-text div[style*="width: 912px"][style*="font-size: 20px"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            font-size: 16px !important;
+            line-height: 24px !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        
+        /* Hero CTA button */
+        .hero-text .button {
+            padding: 12px 24px !important;
+            font-size: 14px !important;
+            line-height: 20px !important;
+            width: 100% !important;
+            max-width: 280px !important;
+        }
+        
+        /* Hero image container - make responsive */
+        .hero-text > div[style*="margin-top: 110px"] {
+            margin-top: 40px !important;
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        
+        /* Hero image wrapper */
+        .hero-text > div[style*="margin-top: 110px"] > div[style*="width: 1128px"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            height: auto !important;
+            border-radius: 8px !important;
+            border: 6px solid rgba(255, 255, 255, 0.14) !important;
+        }
+        
+        /* Hero image inner container */
+        .hero-text > div[style*="margin-top: 110px"] > div > div[style*="padding: 8px"] {
+            padding: 4px !important;
+        }
+        
+        /* Hero image browser bar */
+        .hero-text > div[style*="margin-top: 110px"] > div > div > div[style*="width: 1128.09px"] {
+            width: 100% !important;
+            height: 35px !important;
+            padding-left: 12px !important;
+            padding-right: 12px !important;
+        }
+        
+        /* Browser bar icons */
+        .hero-text svg[width="46"][height="11"] {
+            width: 35px !important;
+            height: 8px !important;
+        }
+        
+        .hero-text svg[width="22"][height="22"] {
+            width: 16px !important;
+            height: 16px !important;
+        }
+        
+        /* Browser URL bar */
+        .hero-text div[style*="width: 437.66px"] {
+            width: 180px !important;
+            height: 20px !important;
+        }
+        
+        .hero-text div[style*="width: 437.66px"] span {
+            font-size: 9px !important;
+        }
+        
+        /* Hero image itself */
+        .hero-text div[style*="width: 1120px"][style*="height: 700px"] {
+            width: 100% !important;
+            height: auto !important;
+            min-height: 200px !important;
+            aspect-ratio: 8/5 !important;
+            object-fit: cover !important;
+            background-size: cover !important;
+            background-position: center center !important;
+            background-repeat: no-repeat !important;
+        }
+        
+        /* Hero blur effects - reduce size and opacity for mobile */
+        .hero > div[style*="position: absolute"][style*="filter: blur(100px)"] {
+            opacity: 0.5 !important;
+        }
+        
+        .hero > div[style*="width: 1847.928px"] {
+            width: 400px !important;
+            height: 200px !important;
+            top: 50px !important;
+            left: -100px !important;
+        }
+        
+        .hero > div[style*="width: 2072.799px"]:first-of-type {
+            width: 300px !important;
+            height: 200px !important;
+            bottom: 50px !important;
+            right: -100px !important;
+        }
+        
+        .hero > div[style*="width: 2072.799px"]:last-of-type {
+            width: 300px !important;
+            height: 150px !important;
+            bottom: 100px !important;
+        }
+        
+        /* Hero gradient fade */
+        .hero > div[style*="bottom: -50px"][style*="height: 350px"] {
+            height: 200px !important;
+            bottom: -30px !important;
+        }
+        
+        /* ===== FEATURES SECTION MOBILE OPTIMIZATION ===== */
+        section[style*="padding-top: 100px"][style*="margin-top: -200px"] {
+            padding-top: 60px !important;
+            margin-top: -100px !important;
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+        }
+        
+        /* Features header */
+        section[style*="padding-top: 100px"] > div[style*="width: 537px"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin-bottom: 40px !important;
+            gap: 12px !important;
+        }
+        
+        /* Features badge */
+        section[style*="padding-top: 100px"] > div > div[style*="padding-left: 16px"] {
+            padding-left: 12px !important;
+            padding-right: 12px !important;
+            padding-top: 6px !important;
+            padding-bottom: 6px !important;
+            font-size: 12px !important;
+        }
+        
+        /* Features heading */
+        section[style*="padding-top: 100px"] > div > div[style*="font-size: 34px"] {
+            font-size: 24px !important;
+            line-height: 30px !important;
+        }
+        
+        /* Features description */
+        section[style*="padding-top: 100px"] > div > div[style*="font-size: 20px"][style*="opacity: 0.75"] {
+            font-size: 16px !important;
+            line-height: 24px !important;
+        }
+        
+        /* Features cards grid */
+        section[style*="padding-top: 100px"] > div[style*="max-width: 1200px"] {
+            gap: 16px !important;
+        }
+        
+        /* Feature cards row - stack vertically */
+        section[style*="padding-top: 100px"] > div > div[style*="justify-content: flex-start"] {
+            flex-direction: column !important;
+            gap: 16px !important;
+        }
+        
+        /* Feature cards - full width on mobile */
+        section[style*="padding-top: 100px"] > div > div > div[style*="flex: 1 1 0"],
+        section[style*="padding-top: 100px"] > div > div > div[style*="width: 373px"] {
+            width: 100% !important;
+            flex: none !important;
+            padding: 24px !important;
+            gap: 24px !important;
+        }
+        
+        /* Feature card icons */
+        section[style*="padding-top: 100px"] > div > div > div > div[style*="width: 120px"] {
+            width: 80px !important;
+            height: 80px !important;
+        }
+        
+        /* Feature card titles */
+        section[style*="padding-top: 100px"] > div > div > div > div[style*="width: 270px"] {
+            width: 100% !important;
+            gap: 12px !important;
+        }
+        
+        section[style*="padding-top: 100px"] > div > div > div > div > div[style*="font-size: 28px"] {
+            font-size: 20px !important;
+            line-height: 26px !important;
+        }
+        
+        section[style*="padding-top: 100px"] > div > div > div > div > div[style*="font-size: 16px"][style*="color: #7C7C7C"] {
+            font-size: 14px !important;
+            line-height: 20px !important;
+        }
+        
+        /* ===== TESTIMONIALS SECTION MOBILE OPTIMIZATION ===== */
+        div[style*="padding-left: 120px"][style*="padding-right: 120px"][style*="padding-top: 100px"] {
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+            padding-top: 60px !important;
+            padding-bottom: 60px !important;
+            gap: 40px !important;
+        }
+        
+        /* Testimonials header row */
+        div[style*="padding-left: 120px"] > div[style*="justify-content: space-between"] {
+            flex-direction: column !important;
+            gap: 24px !important;
+        }
+        
+        /* Testimonials heading */
+        div[style*="padding-left: 120px"] > div > div[style*="width: 549px"] {
+            width: 100% !important;
+            font-size: 24px !important;
+            line-height: 30px !important;
+        }
+        
+        /* Testimonials description */
+        div[style*="padding-left: 120px"] > div > div[style*="width: 464px"] {
+            width: 100% !important;
+            font-size: 16px !important;
+            line-height: 24px !important;
+        }
+        
+        /* Testimonials cards container */
+        div[style*="padding-left: 120px"] > div[style*="width: 1072px"] {
+            width: 100% !important;
+            height: auto !important;
+            position: relative !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 16px !important;
+        }
+        
+        /* Testimonials cards - stack vertically */
+        div[style*="padding-left: 120px"] > div > div[style*="position: absolute"] {
+            position: relative !important;
+            width: 100% !important;
+            height: auto !important;
+            left: auto !important;
+            top: auto !important;
+            margin-bottom: 0 !important;
+        }
+        
+        /* Testimonials card content */
+        div[style*="padding-left: 120px"] > div > div > div[style*="width: 272px"] {
+            width: calc(100% - 64px) !important;
+        }
+        
+        div[style*="padding-left: 120px"] > div > div > div > div[style*="font-size: 16.17px"] {
+            font-size: 14px !important;
+        }
+        
+        div[style*="padding-left: 120px"] > div > div > div > div[style*="font-size: 14px"][style*="color: #363D4F"] {
+            font-size: 13px !important;
+            line-height: 20px !important;
+        }
+        
+        /* ===== GENERAL MOBILE OPTIMIZATIONS ===== */
+        /* Reduce all large font sizes */
+        div[style*="font-size: 34px"]:not(.hero-text):not([style*="padding-top: 100px"]) {
+            font-size: 24px !important;
+            line-height: 30px !important;
+        }
+        
+        div[style*="font-size: 28px"]:not(.hero-text):not([style*="padding-top: 100px"]) {
+            font-size: 20px !important;
+            line-height: 26px !important;
+        }
+        
+        div[style*="font-size: 20px"]:not(.hero-text):not([style*="padding-top: 100px"]) {
+            font-size: 16px !important;
+            line-height: 24px !important;
+        }
+        
+        /* Make all fixed widths responsive */
+        div[style*="width: 1200px"],
+        div[style*="width: 1128px"],
+        div[style*="width: 912px"],
+        div[style*="width: 804px"],
+        div[style*="width: 537px"],
+        div[style*="width: 549px"],
+        div[style*="width: 464px"],
+        div[style*="width: 1072px"],
+        div[style*="width: 373px"],
+        div[style*="width: 336px"],
+        div[style*="width: 272px"],
+        div[style*="width: 270px"] {
+            max-width: 100% !important;
+        }
+        
+        /* Reduce padding on mobile */
+        div[style*="padding: 40px"] {
+            padding: 24px !important;
+        }
+        
+        /* Reduce gaps */
+        div[style*="gap: 40px"] {
+            gap: 24px !important;
+        }
+        
+        div[style*="gap: 80px"] {
+            gap: 40px !important;
+        }
+        
         /* Mobile Pricing Section - Horizontal Scrollable */
         .pricing-section {
             padding-left: 20px !important;
@@ -206,6 +558,157 @@
         .pricing-section > div:first-of-type div[style*="width: 804px"] {
             width: 100% !important;
             max-width: 100% !important;
+        }
+        
+        /* Ensure images are responsive */
+        img {
+            max-width: 100% !important;
+            height: auto !important;
+        }
+        
+        /* Make sure all containers respect mobile width */
+        .container,
+        .container-fluid {
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+        }
+        
+        /* Bootstrap grid adjustments for mobile */
+        .row {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+        
+        [class*="col-"] {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        
+        .col-md-8.offset-md-2 {
+            margin-left: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        
+        /* Ensure text alignment is centered on mobile */
+        .text-center {
+            text-align: center !important;
+        }
+    }
+    
+    /* Tablet Optimizations (768px - 1024px) */
+    @media (min-width: 768px) and (max-width: 1024px) {
+        /* Hero section tablet */
+        .hero {
+            min-height: auto !important;
+            padding-top: 60px !important;
+            padding-left: 40px !important;
+            padding-right: 40px !important;
+        }
+        
+        .hero > div[style*="width: 1392px"] {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        
+        .hero-text {
+            height: auto !important;
+            margin-top: 40px !important;
+            gap: 32px !important;
+        }
+        
+        .hero-text > div[style*="width: 1200px"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            gap: 24px !important;
+        }
+        
+        .hero-text div[style*="font-size: 70px"] {
+            font-size: 48px !important;
+            line-height: 56px !important;
+        }
+        
+        .hero-text div[style*="width: 912px"][style*="font-size: 20px"] {
+            width: 100% !important;
+            max-width: 600px !important;
+            font-size: 18px !important;
+        }
+        
+        .hero-text > div[style*="margin-top: 110px"] {
+            margin-top: 60px !important;
+            width: 100% !important;
+        }
+        
+        .hero-text > div[style*="margin-top: 110px"] > div[style*="width: 1128px"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            height: auto !important;
+        }
+        
+        .hero-text div[style*="width: 1120px"][style*="height: 700px"] {
+            width: 100% !important;
+            height: auto !important;
+            aspect-ratio: 8/5 !important;
+            background-size: cover !important;
+            background-position: center center !important;
+            background-repeat: no-repeat !important;
+        }
+        
+        /* Features section tablet */
+        section[style*="padding-top: 100px"][style*="margin-top: -200px"] {
+            padding-top: 80px !important;
+            margin-top: -120px !important;
+            padding-left: 40px !important;
+            padding-right: 40px !important;
+        }
+        
+        section[style*="padding-top: 100px"] > div[style*="width: 537px"] {
+            width: 100% !important;
+            max-width: 600px !important;
+        }
+        
+        section[style*="padding-top: 100px"] > div > div[style*="font-size: 34px"] {
+            font-size: 28px !important;
+            line-height: 34px !important;
+        }
+        
+        /* Feature cards - 2 columns on tablet */
+        section[style*="padding-top: 100px"] > div > div[style*="justify-content: flex-start"] {
+            flex-wrap: wrap !important;
+        }
+        
+        section[style*="padding-top: 100px"] > div > div > div[style*="flex: 1 1 0"] {
+            flex: 1 1 calc(50% - 12px) !important;
+            min-width: calc(50% - 12px) !important;
+            max-width: calc(50% - 12px) !important;
+        }
+        
+        section[style*="padding-top: 100px"] > div > div > div[style*="width: 373px"] {
+            width: calc(50% - 12px) !important;
+            flex: 1 1 calc(50% - 12px) !important;
+        }
+        
+        /* Testimonials tablet */
+        div[style*="padding-left: 120px"][style*="padding-right: 120px"][style*="padding-top: 100px"] {
+            padding-left: 40px !important;
+            padding-right: 40px !important;
+            padding-top: 80px !important;
+        }
+        
+        div[style*="padding-left: 120px"] > div[style*="width: 1072px"] {
+            width: 100% !important;
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 20px !important;
+            height: auto !important;
+        }
+        
+        div[style*="padding-left: 120px"] > div > div[style*="position: absolute"] {
+            position: relative !important;
+            width: 100% !important;
+            height: auto !important;
+            left: auto !important;
+            top: auto !important;
         }
     }
     
