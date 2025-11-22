@@ -131,92 +131,100 @@
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
 }
 
-/* Enhanced Dashboard Counts */
+/* Enhanced Dashboard Counts - Figma-style clean cards */
 .dashboard-counts {
     margin-top: 2rem;
 }
 
 .wrapper.count-title {
-    background: linear-gradient(145deg, #ffffff, #f8f9fa);
-    border-radius: 20px;
-    padding: 0.75rem 0.5rem;
-    text-align: center;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
-    border: 1px solid rgba(255,255,255,0.8);
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px 24px 22px;
+    text-align: left;
+    border: 1px solid #e8e8e9;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
     height: 100%;
-    text-align: center;
-}
-
-.wrapper.count-title::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: #fff;
 }
 
 .wrapper.count-title:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
-}
-
-.wrapper.count-title .icon {
-    margin-bottom: 0.8rem;
-}
-
-.wrapper.count-title .icon i {
-    font-size: 2.5rem;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    padding-top: 5px;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(15, 23, 42, 0.08);
+    border-color: #d4d4d8;
 }
 
 .wrapper.count-title .count-number {
-    font-size: 1.1rem;
-    margin-bottom: 0.4rem;
-    background: black;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    font-size: 2.1rem;
+    margin-bottom: 0;
+    color: #030712;
+    font-weight: 500;
 }
 
 .wrapper.count-title .name {
-    font-size: 1rem;
-    font-weight: 600;
-    color: #6c757d;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #161924;
 }
 
-/* Enhanced Cards */
+.wrapper.count-title img {
+    display: none;
+}
+
+.metric-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.metric-header .name {
+    margin-bottom: 0;
+}
+
+.metric-details-btn {
+    background: #ffffff;
+    border-radius: 999px;
+    border: 1px solid #e5e7eb;
+    padding: 4px 14px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #030712;
+    line-height: 1.2;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+}
+
+.metric-details-btn:hover {
+    background: #f9fafb;
+}
+
+/* Figma-inspired generic cards */
 .card {
-    border-radius: 20px;
-    border: none;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
-    transition: all 0.3s ease;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e8e8e9;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
     overflow: hidden;
 }
 
 .card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+    border-color: #d4d4d8;
 }
 
 .card-header {
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    border-bottom: 1px solid rgba(0,0,0,0.05);
-    padding: 1.5rem;
-    font-weight: 600;
+    background: #ffffff;
+    border-bottom: 1px solid #e8e8e9;
+    padding: 20px;
+    font-weight: 500;
+    font-size: 16px;
+    color: #161924;
 }
 
 /* Enhanced Buttons */
@@ -631,41 +639,45 @@ nav.navbar .badge.notification-number {
                 <!-- Row 1 -->
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
-                    <div class="icon">
-                    <img src="/images/dashboard-icons/Sales.png" alt="Sales" style="width:50px; height:50px;">
+                    <div class="metric-header">
+                      <div class="name"><strong style="color:#11998e">Sales</strong></div>
+                      <button type="button" class="metric-details-btn">See Details</button>
                     </div>
-                    <div>
-                        <div class="count-number revenue-data" style="color:#0D141D;">{{number_format((float)$revenue,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color:#11998e">Sales</strong></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-sm-3">
-                  <div class="wrapper count-title">
-                    <div class="icon">
-                    <img src="/images/dashboard-icons/Expenses.png" alt="Sales" style="width:50px; height:50px;">
-                    </div>
-                    <div>
-                        <div class="count-number expense-data" style="color:#0D141D;">{{number_format((float)$expense,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color:#6c757d">Expenses</strong></div>
+                    <div class="count-number revenue-data" style="color:#0D141D;">
+                      {{number_format((float)$revenue,$general_setting->decimal, '.', '')}}
                     </div>
                   </div>
                 </div>
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
-                  <img src="/images/dashboard-icons/Payroll.png" alt="Sales" style="width:50px; height:50px;">
-                    <div>
-                        <div class="count-number payroll-data" style="color:#0D141D;">{{ number_format((float)$payroll, $general_setting->decimal, '.', '') }}</div>
-                        <div class="name"><strong style="color:#6c757d">Payroll</strong></div>
+                    <div class="metric-header">
+                      <div class="name"><strong style="color:#6c757d">Expenses</strong></div>
+                      <button type="button" class="metric-details-btn">See Details</button>
+                    </div>
+                    <div class="count-number expense-data" style="color:#0D141D;">
+                      {{number_format((float)$expense,$general_setting->decimal, '.', '')}}
                     </div>
                   </div>
                 </div>
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
-                  <img src="/images/dashboard-icons/Profits.png" alt="Sales" style="width:50px; height:50px;">
-                    <div>
-                        <div class="count-number profit-data" style="color:#0D141D;">{{number_format((float)$profit,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color:#11998e">Net Profit</strong></div>
+                    <div class="metric-header">
+                      <div class="name"><strong style="color:#6c757d">Payroll</strong></div>
+                      <button type="button" class="metric-details-btn">See Details</button>
+                    </div>
+                    <div class="count-number payroll-data" style="color:#0D141D;">
+                      {{ number_format((float)$payroll, $general_setting->decimal, '.', '') }}
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="wrapper count-title">
+                    <div class="metric-header">
+                      <div class="name"><strong style="color:#11998e">Net Profit</strong></div>
+                      <button type="button" class="metric-details-btn">See Details</button>
+                    </div>
+                    <div class="count-number profit-data" style="color:#0D141D;">
+                      {{number_format((float)$profit,$general_setting->decimal, '.', '')}}
                     </div>
                   </div>
                 </div>
@@ -673,43 +685,45 @@ nav.navbar .badge.notification-number {
               <div class="row mt-2" style="justify-content: center;">
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
-                    <div class="icon">
-                    <img src="/images/dashboard-icons/Purchases.png" alt="Sales" style="width:50px; height:50px;">
+                    <div class="metric-header">
+                      <div class="name"><strong style="color:#19202a">Purchases</strong></div>
+                      <button type="button" class="metric-details-btn">See Details</button>
                     </div>
-                    <div>
-                        <div class="count-number purchases-data" style="color:#0D141D;">{{ number_format((float)$purchase, $general_setting->decimal, '.', '') }}</div>
-                        <div class="name"><strong style="color:#19202a">Purchases</strong></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-sm-3">
-                  <div class="wrapper count-title">
-                  <img src="/images/dashboard-icons/Returns.png" alt="Sales" style="width:50px; height:50px;">
-                    <div>
-                        <div class="count-number purchasereturn-data" style="color:#0D141D;">{{number_format((float)$purchase_return,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color:#fa709a;">Returned Stock</strong></div>
+                    <div class="count-number purchases-data" style="color:#0D141D;">
+                      {{ number_format((float)$purchase, $general_setting->decimal, '.', '') }}
                     </div>
                   </div>
                 </div>
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
-                    <div class="icon">
-                    <img src="/images/dashboard-icons/Refunds.png" alt="Sales" style="width:50px; height:50px;">
+                    <div class="metric-header">
+                      <div class="name"><strong style="color:#fa709a;">Returned Stock</strong></div>
+                      <button type="button" class="metric-details-btn">See Details</button>
                     </div>
-                    <div>
-                        <div class="count-number salesreturn-data" style="color:#0D141D;">{{number_format((float)$return,$general_setting->decimal, '.', '')}}</div>
-                        <div class="name"><strong style="color:#fa709a;">Returned Sales</strong></div>
+                    <div class="count-number purchasereturn-data" style="color:#0D141D;">
+                      {{number_format((float)$purchase_return,$general_setting->decimal, '.', '')}}
                     </div>
                   </div>
                 </div>
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
-                    <div class="icon">
-                    <img src="/images/dashboard-icons/Stock Count.png" alt="Sales" style="width:50px; height:50px;">
+                    <div class="metric-header">
+                      <div class="name"><strong style="color:#fa709a;">Returned Sales</strong></div>
+                      <button type="button" class="metric-details-btn">See Details</button>
                     </div>
-                    <div>
-                        <div class="count-number stockcount-data" style="color:#0D141D;">{{ number_format((float)$stock_count, 0, '.', '') }}</div>
-                        <div class="name"><strong style="color:#19202a">Stock Count</strong></div>
+                    <div class="count-number salesreturn-data" style="color:#0D141D;">
+                      {{number_format((float)$return,$general_setting->decimal, '.', '')}}
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="wrapper count-title">
+                    <div class="metric-header">
+                      <div class="name"><strong style="color:#19202a">Stock Count</strong></div>
+                      <button type="button" class="metric-details-btn">See Details</button>
+                    </div>
+                    <div class="count-number stockcount-data" style="color:#0D141D;">
+                      {{ number_format((float)$stock_count, 0, '.', '') }}
                     </div>
                   </div>
                 </div>

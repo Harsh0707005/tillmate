@@ -1,128 +1,135 @@
-<!-- <style>
-/* Sidebar Revamp */
-#side-main-menu {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    min-height: 100vh;
-    border-radius: 1.5rem 0 0 1.5rem;
-    box-shadow: 2px 0 24px rgba(44,62,80,0.08);
-    padding-top: 1.5rem;
-    padding-bottom: 1.5rem;
-    padding-left: 0.5rem;
-    padding-right: 0.5rem;
-}
-#side-main-menu li {
-    margin-bottom: 0.5rem;
-    border-radius: 0.75rem;
-    transition: background 0.2s, box-shadow 0.2s, color 0.2s;
-    position: relative;
-}
-#side-main-menu li a {
-    display: flex;
-    align-items: center;
-    padding: 0.85rem 1.2rem;
-    border-radius: 0.75rem;
-    color: #fff;
-    font-weight: 500;
-    font-size: 1.08rem;
-    letter-spacing: 0.01em;
-    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
-    text-decoration: none;
-    box-shadow: none;
-}
-#side-main-menu li a i {
-    font-size: 1.4em;
-    margin-right: 1rem;
-    color: #fff;
-    transition: color 0.2s;
-}
-#side-main-menu li a span {
-    flex: 1;
-    color: #fff;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-}
-#side-main-menu li.active > a,
-#side-main-menu li a:hover,
-#side-main-menu li a:focus {
-    background: linear-gradient(90deg, #38ef7d 0%, #11998e 100%);
-    color: #fff;
-    box-shadow: 0 4px 16px rgba(46,204,113,0.08);
-}
-#side-main-menu li.active > a i,
-#side-main-menu li a:hover i,
-#side-main-menu li a:focus i {
-    color: #38ef7d;
-}
-#side-main-menu ul.collapse {
-    background: rgba(255,255,255,0.07) !important;
-    border-radius: 0.75rem;
-    margin: 0.2rem 0 0.5rem 0.5rem;
-    padding: 0.5rem 0.5rem 0.5rem 1.5rem;
-    box-shadow: none;
-    border: none !important;
-    transition: all 0.3s ease !important;
-}
-#side-main-menu ul.collapsing {
-    background: rgba(255,255,255,0.07) !important;
-    border-radius: 0.75rem;
-    margin: 0.2rem 0 0.5rem 0.5rem;
-    padding: 0.5rem 0.5rem 0.5rem 1.5rem;
-    box-shadow: none;
-    border: none !important;
-    overflow: hidden;
-    font-size: 1rem !important;
-}
-#side-main-menu ul.collapse li a {
-    color: #e0e0e0;
-    font-size: 1rem !important;
-    font-weight: 400;
-    padding: 0.6rem 1rem;
-    border-radius: 0.5rem;
-    transition: background 0.2s, color 0.2s !important;
-}
-#side-main-menu ul.collapsing li a {
-    color: #e0e0e0;
-    font-size: 1rem !important;
-    font-weight: 400;
-    padding: 0.6rem 1rem;
-    border-radius: 0.5rem;
-    transition: background 0.2s, color 0.2s !important;
-}
-#side-main-menu ul.collapse li a:hover,
-#side-main-menu ul.collapse li.active > a {
-    background: linear-gradient(90deg, #764ba2 0%, #667eea 100%);
-    color: #fff;
-}
-#side-main-menu li a[aria-expanded="true"] {
-    background: linear-gradient(90deg, #38ef7d 0%, #11998e 100%);
-    color: #fff;
-}
-#side-main-menu li a[aria-expanded="true"] i {
-    color: #38ef7d;
-}
-#side-main-menu li a:active {
-    background: linear-gradient(90deg, #38ef7d 0%, #11998e 100%);
-    color: #fff;
-}
-#side-main-menu li a:active i {
-    color: #38ef7d;
-}
-@media (max-width: 991.98px) {
+<style>
+    /* Clean, modern sidebar */
     #side-main-menu {
-        border-radius: 0;
-        min-height: auto;
-        padding: 0.5rem 0.2rem;
+        background: #f7f7fb;
+        min-height: 100vh;
+        padding: 1rem 0.75rem 1.5rem;
+        margin: 0;
+        border-right: 1px solid #e5e7eb;
+        font-family: "Public Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-    #side-main-menu li a {
+
+    #side-main-menu > li {
+        list-style: none;
+        margin-bottom: 0.25rem;
+    }
+
+    /* Section labels like CORE MODULES / INSIGHTS / SYSTEM */
+    #side-main-menu .menu-section-title {
+        padding: 1rem 0.75rem 0.35rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: #99a1af;
+    }
+
+    #side-main-menu > li > a {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        height: 40px;
+        padding: 8px;
+        border-radius: 8px;
+        color: #707070;
+        font-weight: 500;
+        font-size: 0.875rem;
+        letter-spacing: 0.01em;
+        text-decoration: none;
+        border: 1px solid transparent;
+        transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    #side-main-menu > li > a i {
         font-size: 1rem;
-        padding: 0.7rem 0.8rem;
+        margin-right: 0.25rem;
+        color: #707070;
+        transition: color 0.16s ease;
     }
-}
-</style> -->
+
+    #side-main-menu > li > a span {
+        flex: 1;
+    }
+
+    /* Active / current tab + hover state */
+    #side-main-menu > li.active > a,
+    #side-main-menu > li > a:hover,
+    #side-main-menu > li > a:focus {
+        background: #ffffff;
+        color: #000000;
+        border-color: #efefef;
+        box-shadow: 0 1px 1.5px rgba(44, 54, 53, 0.03);
+    }
+
+    #side-main-menu > li.active > a i,
+    #side-main-menu > li > a:hover i,
+    #side-main-menu > li > a:focus i {
+        color: #111827;
+    }
+
+    /* Collapse chevron */
+    #side-main-menu li > a[data-toggle="collapse"]::after {
+        content: '›';
+        margin-left: auto;
+        font-size: 0.7rem;
+        color: #9ca3af;
+        transform-origin: center;
+        transition: transform 0.16s ease, color 0.16s ease;
+    }
+
+    #side-main-menu li > a[aria-expanded="true"][data-toggle="collapse"]::after {
+        transform: rotate(90deg);
+        color: #2563eb;
+    }
+
+    /* Submenus */
+    #side-main-menu ul.collapse,
+    #side-main-menu ul.collapsing {
+        padding: 0.15rem 0 0.4rem 2.1rem;
+        margin: 0.15rem 0 0.25rem;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    #side-main-menu ul.collapse li a,
+    #side-main-menu ul.collapsing li a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        height: 32px;
+        padding: 0 0.25rem;
+        font-size: 0.85rem;
+        color: #6a7282;
+        border-radius: 6px;
+        transition: color 0.16s ease, background 0.16s ease;
+    }
+
+    #side-main-menu ul.collapse li a:hover,
+    #side-main-menu ul.collapse li.active > a {
+        color: #111827;
+        background: transparent;
+        text-decoration: none;
+    }
+
+    @media (max-width: 991.98px) {
+        #side-main-menu {
+            min-height: auto;
+            padding: 0.75rem 0.5rem 1rem;
+            border-right: 0;
+        }
+
+        #side-main-menu > li > a {
+            padding: 0.65rem 0.7rem;
+            font-size: 0.9rem;
+        }
+    }
+</style>
 <script>
 (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="UCJTVHo1gFnUkiLeIEGT4";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
 </script>
         <ul id="side-main-menu" class="side-menu list-unstyled d-print-none">
+            <li class="menu-section-title">Core Modules</li>
             <li><a href="{{url('/dashboard')}}"> <i class="dripicons-meter"></i><span>{{__('db.dashboard')}}</span></a></li>
 
             <?php
@@ -487,6 +494,7 @@
                 $supplier_due_report_active = $role_has_permissions_list->where('name', 'supplier-due-report')->first();
 
             ?>
+            <li class="menu-section-title">Insights</li>
             @if($profit_loss_active || $best_seller_active || $warehouse_report_active || $warehouse_stock_report_active || $product_report_active || $daily_sale_active || $monthly_sale_active || $daily_purchase_active || $monthly_purchase_active || $purchase_report_active || $sale_report_active || $sale_report_chart_active || $payment_report_active || $product_expiry_report_active || $product_qty_alert_active || $dso_report_active || $user_report_active || $biller_report_active || $customer_report_active || $supplier_report_active || $due_report_active || $supplier_due_report_active)
             <li><a href="#report" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-document-remove"></i><span>{{__('db.Reports')}}</span></a>
             <ul id="report" class="collapse list-unstyled ">
@@ -680,6 +688,7 @@
                 @endif
             @endif
 
+            <li class="menu-section-title">System</li>
             <li><a href="#setting" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-gear"></i><span>{{__('db.settings')}}</span></a>
                 <ul id="setting" class="collapse list-unstyled ">
                     <?php

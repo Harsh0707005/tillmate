@@ -172,6 +172,227 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
 
   @stack('css')
+  <style>
+    /* New Navbar Design - Figma Style */
+    header.container-fluid {
+      background: #fff;
+      border-bottom: 1px solid #e8e8e9;
+      padding: 16px 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    
+    nav.navbar {
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    nav.navbar a.menu-btn {
+      background: #fff;
+      border: 1px solid #e8e8e9;
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    
+    nav.navbar a.menu-btn:hover {
+      background: #f8f9fa;
+      border-color: #d1d5db;
+    }
+    
+    nav.navbar a.menu-btn i {
+      color: #030712;
+      font-size: 16px;
+    }
+    
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+    }
+    
+    .nav-menu .nav-item {
+      margin: 0;
+    }
+    
+    .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item) {
+      background: #fff;
+      border: 1px solid #e8e8e9;
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    
+    .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item):hover {
+      background: #f8f9fa;
+      border-color: #d1d5db;
+    }
+    
+    .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item) i {
+      color: #030712;
+      font-size: 16px;
+      margin: 0;
+    }
+    
+    .nav-menu .btn-pos {
+      background: #303030 !important;
+      border: 1px solid #364153 !important;
+      border-radius: 8px !important;
+      height: 32px !important;
+      line-height: 32px !important;
+      padding: 0 12px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      color: #fff !important;
+      font-size: 14px !important;
+      font-weight: 500 !important;
+      transition: all 0.2s ease !important;
+    }
+    
+    .nav-menu .btn-pos:hover {
+      background: #404040 !important;
+      text-decoration: none !important;
+      color: #fff !important;
+    }
+    
+    .nav-menu .btn-pos i {
+      color: #fff !important;
+      font-size: 16px !important;
+      margin: 0 !important;
+    }
+    
+    .nav-menu .btn-pos span {
+      color: #fff !important;
+    }
+    
+    .nav-menu .dropdown > a {
+      background: #2d71f8;
+      border: none;
+      border-radius: 9px;
+      height: 32px;
+      line-height: 32px;
+      padding: 0 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      box-shadow: inset 0px 1.5px 0.5px 0px rgba(255,255,255,0.3);
+    }
+    
+    .nav-menu .dropdown > a:hover {
+      background: #1e5fd8;
+      text-decoration: none;
+    }
+    
+    .nav-menu .dropdown > a i {
+      color: #fff;
+      font-size: 12px;
+      margin: 0;
+    }
+    
+    nav.navbar .badge.notification-number {
+      background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+      border-radius: 50%;
+      min-width: 18px;
+      height: 18px;
+      padding: 0.2em 0.5em;
+      font-size: 10px;
+      line-height: 1.2;
+      position: absolute;
+      top: -5px;
+      right: -5px;
+    }
+    
+    .nav-menu .nav-item {
+      position: relative;
+    }
+    
+    nav.navbar .dropdown-menu {
+      border: 1px solid #e8e8e9;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      padding: 8px;
+      margin-top: 8px;
+    }
+    
+    nav.navbar .dropdown-menu li {
+      line-height: normal;
+      margin: 0;
+    }
+    
+    nav.navbar .dropdown-menu a {
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      transition: all 0.2s ease;
+    }
+    
+    nav.navbar .dropdown-menu a:hover {
+      background: #f8f9fa;
+    }
+    
+    /* Dark mode adjustments */
+    .dark-mode header.container-fluid {
+      background: #283046;
+      border-bottom-color: #3b4253;
+    }
+    
+    .dark-mode nav.navbar a.menu-btn,
+    .dark-mode .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item) {
+      background: #283046;
+      border-color: #3b4253;
+    }
+    
+    .dark-mode nav.navbar a.menu-btn:hover,
+    .dark-mode .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item):hover {
+      background: #1f2937;
+    }
+    
+    .dark-mode nav.navbar a.menu-btn i,
+    .dark-mode .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item) i {
+      color: #d0d2d6;
+    }
+    
+    .dark-mode nav.navbar .dropdown-menu {
+      background: #283046;
+      border-color: #3b4253;
+    }
+    
+    .dark-mode nav.navbar .dropdown-menu a:hover {
+      background: #1f2937;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-menu .btn-pos span {
+        display: none;
+      }
+      
+      .nav-menu .btn-pos {
+        padding: 0;
+        width: 32px;
+        justify-content: center;
+      }
+    }
+  </style>
 </head>
 
 <body class="@if($theme == 'dark')dark-mode dripicons-brightness-low @endif  @if(Route::current()->getName() == 'sale.pos') pos-page @endif" onload="myFunction()">
@@ -195,95 +416,37 @@
     @if(Route::current()->getName() != 'sale.pos')
     <header class="container-fluid">
       <nav class="navbar">
+        <div class="d-flex align-items-center">
         <a id="toggle-btn" href="#" class="menu-btn"><i class="fa fa-bars"> </i></a>
+          <span class="ml-3" style="font-size: 16px; font-weight: 500; color: #030712;">Overview</span>
+        </div>
 
         <ul class="nav-menu list-unstyled d-flex flex-md-row align-items-md-center">
-          <div class="dropdown">
-
-            <a class="btn-pos btn-sm" type="button" data-toggle="dropdown" aria-expanded="false">
-              <i class="dripicons-plus"></i>
+          <li class="nav-item d-none d-lg-block">
+            <a id="switch-theme" data-toggle="tooltip" title="{{ __('Switch Theme') }}">
+              <i class="dripicons-brightness-max"></i>
             </a>
-            <ul class="dropdown-menu">
-              <?php
-              $category_permission_active = $role_has_permissions_list->where('name', 'category')->first();
-              ?>
-              @if($category_permission_active)
-              <li class="dropdown-item"><a data-toggle="modal" data-target="#category-modal">{{__('db.Add Category') }}</a></li>
-              @endif
-              <?php
-              $add_permission_active = $role_has_permissions_list->where('name', 'products-add')->first();
-              ?>
-              @if($add_permission_active)
-              <li class="dropdown-item"><a href="{{route('products.create') }}">{{__('db.add_product') }}</a></li>
-              @endif
-              <?php
-              $add_permission_active = $role_has_permissions_list->where('name', 'purchases-add')->first();
-              ?>
-              @if($add_permission_active)
-              <li class="dropdown-item"><a href="{{route('purchases.create') }}">{{ __('db.Add Purchase') }}</a></li>
-              @endif
-              <?php
-              $sale_add_permission_active = $role_has_permissions_list->where('name', 'sales-add')->first();
-              ?>
-              @if($sale_add_permission_active)
-              <li class="dropdown-item"><a href="{{route('sales.create') }}">{{ __('db.Add Sale') }}</a></li>
-              @endif
-              <?php
-              $expense_add_permission_active = $role_has_permissions_list->where('name', 'expenses-add')->first();
-              ?>
-              @if($expense_add_permission_active)
-              <li class="dropdown-item"><a data-toggle="modal" data-target="#expense-modal"> {{ __('db.Add Expense') }}</a></li>
-              @endif
-              <?php
-              $quotation_add_permission_active = $role_has_permissions_list->where('name', 'quotes-add')->first();
-              ?>
-              @if($quotation_add_permission_active)
-              <li class="dropdown-item"><a href="{{route('quotations.create') }}">{{ __('db.Add Quotation') }}</a></li>
-              @endif
-              <?php
-              $transfer_add_permission_active = $role_has_permissions_list->where('name', 'transfers-add')->first();
-              ?>
-              @if($transfer_add_permission_active)
-              <li class="dropdown-item"><a href="{{route('transfers.create') }}">{{ __('db.Add Transfer') }}</a></li>
-              @endif
-              <?php
-              $return_add_permission_active = $role_has_permissions_list->where('name', 'returns-add')->first();
-              ?>
-              @if($return_add_permission_active)
-              <li class="dropdown-item"><a href="#" data-toggle="modal" data-target="#add-sale-return"> {{ __('db.Add Return') }}</a></li>
-              @endif
-              <?php
-              $purchase_return_add_permission_active = $role_has_permissions_list->where('name', 'purchase-return-add')->first();
-              ?>
-              @if($purchase_return_add_permission_active)
-              <li class="dropdown-item"><a href="#" data-toggle="modal" data-target="#add-purchase-return"> {{ __('db.Add Purchase Return') }}</a></li>
-              @endif
-              <?php
-              $user_add_permission_active = $role_has_permissions_list->where('name', 'users-add')->first();
-              ?>
-              @if($user_add_permission_active)
-                <li class="dropdown-item"><a href="{{route('user.create') }}">{{ __('db.Add User') }}</a></li>
-              @endif
-              <?php
-              $customer_add_permission_active = $role_has_permissions_list->where('name', 'customers-add')->first();
-              ?>
-              @if($customer_add_permission_active)
-              <li class="dropdown-item"><a href="{{route('customer.create') }}">{{ __('db.Add Customer') }}</a></li>
-              @endif
-              <?php
-              $biller_add_permission_active = $role_has_permissions_list->where('name', 'billers-add')->first();
-              ?>
-              @if($biller_add_permission_active)
-              <li class="dropdown-item"><a href="{{route('biller.create') }}">{{ __('db.Add Biller') }}</a></li>
-              @endif
-              <?php
-              $supplier_add_permission_active = $role_has_permissions_list->where('name', 'suppliers-add')->first();
-              ?>
-              @if($supplier_add_permission_active)
-              <li class="dropdown-item"><a href="{{route('supplier.create') }}">{{ __('db.Add Supplier') }}</a></li>
-              @endif
-            </ul>
-          </div>
+          </li>
+          @if(config('database.connections.saleprosaas_landlord'))
+          <li class="nav-item">
+            <a target="_blank" href="{{'https://'.env('CENTRAL_DOMAIN').'/contact-for-renewal?id='.$subdomain}}" data-toggle="tooltip" title="{{ __('Renew Subscription') }}">
+              <i class="dripicons-clockwise"></i>
+            </a>
+          </li>
+          @endif
+          <li class="nav-item d-none d-lg-block">
+            <a id="btnFullscreen" data-toggle="tooltip" title="{{ __('Full Screen') }}">
+              <i class="dripicons-expand"></i>
+            </a>
+          </li>
+          @if(\Auth::user()->role_id <= 2)
+          <li class="nav-item">
+            <a href="{{route('cashRegister.index') }}" data-toggle="tooltip" title="{{ __('Cash Register List') }}">
+              <i class="dripicons-archive"></i>
+            </a>
+          </li>
+          @endif
+          
           <?php
           $empty_database_permission_active = $role_has_permissions_list->where('name', 'empty_database')->first();
 
@@ -297,18 +460,18 @@
 
           ?>
           @if($sale_add_permission_active)
-          <li class="nav-item"><a class="btn-pos btn-sm" href="{{route('sale.pos') }}"><i class="dripicons-shopping-bag"></i><span> POS</span></a></li>
+          <li class="nav-item">
+            <a class="btn-pos btn-sm" href="{{route('sale.pos') }}">
+              <i class="dripicons-shopping-bag"></i>
+              <span> POS</span>
+            </a>
+          </li>
           @endif
-          <li class="nav-item d-none d-lg-block"><a id="switch-theme" data-toggle="tooltip" title="{{ __('Switch Theme') }}"><i class="dripicons-brightness-max"></i></a></li>
-          @if(config('database.connections.saleprosaas_landlord'))
-          <li class="nav-item"><a target="_blank" href="{{'https://'.env('CENTRAL_DOMAIN').'/contact-for-renewal?id='.$subdomain}}" data-toggle="tooltip" title="{{ __('Renew Subscription') }}"><i class="dripicons-clockwise"></i></a></li>
-          @endif
-          <li class="nav-item d-none d-lg-block"><a id="btnFullscreen" data-toggle="tooltip" title="{{ __('Full Screen') }}"><i class="dripicons-expand"></i></a></li>
-          @if(\Auth::user()->role_id <= 2) <li class="nav-item"><a href="{{route('cashRegister.index') }}" data-toggle="tooltip" title="{{ __('Cash Register List') }}"><i class="dripicons-archive"></i></a></li>
-            @endif
             @if($product_qty_alert_active && ($alert_product + $dso_alert_product_no + \Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d'))->count() ) > 0)
             <li class="nav-item" id="notification-icon">
-              <a rel="nofollow" data-toggle="tooltip" title="{{__('Notifications') }}" class="nav-link dropdown-item"><i class="dripicons-bell"></i><span class="badge badge-danger notification-number">{{$alert_product + $dso_alert_product_no + \Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d'))->count()}}</span>
+              <a rel="nofollow" data-toggle="tooltip" title="{{__('Notifications') }}">
+                <i class="dripicons-bell"></i>
+                <span class="badge badge-danger notification-number">{{$alert_product + $dso_alert_product_no + \Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d'))->count()}}</span>
               </a>
               <ul class="right-sidebar">
                 <li class="notifications">
@@ -333,7 +496,9 @@
             @endif
             @if(\Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d'))->count() > 0)
             <li class="nav-item" id="notification-icon">
-              <a rel="nofollow" data-toggle="tooltip" title="{{__('Notifications') }}" class="nav-link dropdown-item"><i class="dripicons-bell"></i><span class="badge badge-danger notification-number">{{\Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d'))->count()}}</span>
+              <a rel="nofollow" data-toggle="tooltip" title="{{__('Notifications') }}">
+                <i class="dripicons-bell"></i>
+                <span class="badge badge-danger notification-number">{{\Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d'))->count()}}</span>
               </a>
               <ul class="right-sidebar">
                 @foreach(\Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d')) as $key => $notification)
@@ -348,28 +513,101 @@
               </ul>
             </li>
             @endif
-            <li class="nav-item">
-              <!-- <a rel="nofollow" title="{{ __('db.language') }}" data-toggle="tooltip" class="nav-link dropdown-item"><i class="dripicons-web"></i></a> -->
-              <ul class="right-sidebar">
-                @foreach ($languages as $language)
-                <li>
-                    <a href="{{ url('language_switch/'.$language->id) }}" class="btn btn-link">{{ $language->name }}</a>
-                </li>
-                @endforeach
-
-                @if (!env('USER_VERIFIED'))
-                  @if ($language_setting_active)
-                      <li id="languages" style="background-color: #f0f0f0; padding: 10px; border-radius: 5px;">
-                          <a href="{{route('languages')}}"> {{__('db.Languages')}} <span style="font-size: 16px;">→</span></i></a>
-                      </li>
-                  @endif
-                @endif
-              </ul>
-            </li>
-            <li class="nav-item">
-              <a rel="nofollow" data-toggle="tooltip" class="nav-link dropdown-item"><i class="dripicons-user"></i> <span>{{ucfirst(Auth::user()->name)}}</span> <i class="fa fa-angle-down"></i>
+            
+            <div class="dropdown">
+              <a href="#" data-toggle="dropdown" aria-expanded="false">
+                Add New
+                <i class="fa fa-angle-down" style="margin-left: 4px;"></i>
               </a>
-              <ul class="right-sidebar">
+              <ul class="dropdown-menu dropdown-menu-right">
+              <?php
+              $category_permission_active = $role_has_permissions_list->where('name', 'category')->first();
+              ?>
+              @if($category_permission_active)
+                <li><a data-toggle="modal" data-target="#category-modal">{{__('db.Add Category') }}</a></li>
+              @endif
+              <?php
+              $add_permission_active = $role_has_permissions_list->where('name', 'products-add')->first();
+              ?>
+              @if($add_permission_active)
+                <li><a href="{{route('products.create') }}">{{__('db.add_product') }}</a></li>
+              @endif
+              <?php
+              $add_permission_active = $role_has_permissions_list->where('name', 'purchases-add')->first();
+              ?>
+              @if($add_permission_active)
+                <li><a href="{{route('purchases.create') }}">{{ __('db.Add Purchase') }}</a></li>
+              @endif
+              <?php
+              $sale_add_permission_active = $role_has_permissions_list->where('name', 'sales-add')->first();
+              ?>
+              @if($sale_add_permission_active)
+                <li><a href="{{route('sales.create') }}">{{ __('db.Add Sale') }}</a></li>
+              @endif
+              <?php
+              $expense_add_permission_active = $role_has_permissions_list->where('name', 'expenses-add')->first();
+              ?>
+              @if($expense_add_permission_active)
+                <li><a data-toggle="modal" data-target="#expense-modal"> {{ __('db.Add Expense') }}</a></li>
+              @endif
+              <?php
+              $quotation_add_permission_active = $role_has_permissions_list->where('name', 'quotes-add')->first();
+              ?>
+              @if($quotation_add_permission_active)
+                <li><a href="{{route('quotations.create') }}">{{ __('db.Add Quotation') }}</a></li>
+              @endif
+              <?php
+              $transfer_add_permission_active = $role_has_permissions_list->where('name', 'transfers-add')->first();
+              ?>
+              @if($transfer_add_permission_active)
+                <li><a href="{{route('transfers.create') }}">{{ __('db.Add Transfer') }}</a></li>
+              @endif
+              <?php
+              $return_add_permission_active = $role_has_permissions_list->where('name', 'returns-add')->first();
+              ?>
+              @if($return_add_permission_active)
+                <li><a href="#" data-toggle="modal" data-target="#add-sale-return"> {{ __('db.Add Return') }}</a></li>
+              @endif
+              <?php
+              $purchase_return_add_permission_active = $role_has_permissions_list->where('name', 'purchase-return-add')->first();
+              ?>
+              @if($purchase_return_add_permission_active)
+                <li><a href="#" data-toggle="modal" data-target="#add-purchase-return"> {{ __('db.Add Purchase Return') }}</a></li>
+              @endif
+              <?php
+              $user_add_permission_active = $role_has_permissions_list->where('name', 'users-add')->first();
+              ?>
+              @if($user_add_permission_active)
+                  <li><a href="{{route('user.create') }}">{{ __('db.Add User') }}</a></li>
+              @endif
+              <?php
+              $customer_add_permission_active = $role_has_permissions_list->where('name', 'customers-add')->first();
+              ?>
+              @if($customer_add_permission_active)
+                <li><a href="{{route('customer.create') }}">{{ __('db.Add Customer') }}</a></li>
+              @endif
+              <?php
+              $biller_add_permission_active = $role_has_permissions_list->where('name', 'billers-add')->first();
+              ?>
+              @if($biller_add_permission_active)
+                <li><a href="{{route('biller.create') }}">{{ __('db.Add Biller') }}</a></li>
+              @endif
+              <?php
+              $supplier_add_permission_active = $role_has_permissions_list->where('name', 'suppliers-add')->first();
+              ?>
+              @if($supplier_add_permission_active)
+                <li><a href="{{route('supplier.create') }}">{{ __('db.Add Supplier') }}</a></li>
+              @endif
+            </ul>
+          </div>
+            
+            <li class="nav-item dropdown">
+              <a rel="nofollow" data-toggle="dropdown" style="background: transparent; border: none; width: auto; padding: 0 8px; color: #030712;">
+                <i class="dripicons-user" style="margin-right: 8px;"></i>
+                <span>{{ucfirst(Auth::user()->name)}}</span>
+                <i class="fa fa-angle-down" style="margin-left: 4px;"></i>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-right">
                 <li>
                   <a href="{{route('user.profile', ['id' => Auth::id()])}}"><i class="dripicons-user"></i> {{ __('db.profile') }}</a>
                 </li>
@@ -378,19 +616,6 @@
                   <a href="{{route('setting.general') }}"><i class="dripicons-gear"></i> {{ __('db.settings') }}</a>
                 </li>
                 @endif
-                <!-- <li>
-                  <a href="{{url('my-transactions/'.date('Y').'/'.date('m'))}}"><i class="dripicons-swap"></i> {{ __('db.My Transaction') }}</a>
-                </li> -->
-                <!-- @if(Auth::user()->role_id != 5)
-                <li>
-                  <a href="{{url('holidays/my-holiday/'.date('Y').'/'.date('m'))}}"><i class="dripicons-vibrate"></i> {{ __('db.My Holiday') }}</a>
-                </li>
-                @endif -->
-                <!-- @if($empty_database_permission_active)
-                <li>
-                  <a onclick="return confirm('Are you sure want to delete? If you do this all of your data will be lost.')" href="{{route('setting.emptyDatabase') }}"><i class="dripicons-stack"></i> {{ __('db.Empty Database') }}</a>
-                </li>
-                @endif -->
                 <li>
                   <a href="{{ route('logout') }}" onclick="event.preventDefault();
                                         document.getElementById('logout-form').submit();"><i class="dripicons-power"></i>
