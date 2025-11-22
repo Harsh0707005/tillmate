@@ -640,7 +640,7 @@ nav.navbar .badge.notification-number {
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
                     <div class="metric-header">
-                      <div class="name"><strong style="color:#11998e">Sales</strong></div>
+                        <div class="name"><strong style="color:#11998e">Sales</strong></div>
                       <button type="button" class="metric-details-btn">See Details</button>
                     </div>
                     <div class="count-number revenue-data" style="color:#0D141D;">
@@ -651,7 +651,7 @@ nav.navbar .badge.notification-number {
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
                     <div class="metric-header">
-                      <div class="name"><strong style="color:#6c757d">Expenses</strong></div>
+                        <div class="name"><strong style="color:#6c757d">Expenses</strong></div>
                       <button type="button" class="metric-details-btn">See Details</button>
                     </div>
                     <div class="count-number expense-data" style="color:#0D141D;">
@@ -662,7 +662,7 @@ nav.navbar .badge.notification-number {
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
                     <div class="metric-header">
-                      <div class="name"><strong style="color:#6c757d">Payroll</strong></div>
+                        <div class="name"><strong style="color:#6c757d">Payroll</strong></div>
                       <button type="button" class="metric-details-btn">See Details</button>
                     </div>
                     <div class="count-number payroll-data" style="color:#0D141D;">
@@ -673,7 +673,7 @@ nav.navbar .badge.notification-number {
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
                     <div class="metric-header">
-                      <div class="name"><strong style="color:#11998e">Net Profit</strong></div>
+                        <div class="name"><strong style="color:#11998e">Net Profit</strong></div>
                       <button type="button" class="metric-details-btn">See Details</button>
                     </div>
                     <div class="count-number profit-data" style="color:#0D141D;">
@@ -686,7 +686,7 @@ nav.navbar .badge.notification-number {
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
                     <div class="metric-header">
-                      <div class="name"><strong style="color:#19202a">Purchases</strong></div>
+                        <div class="name"><strong style="color:#19202a">Purchases</strong></div>
                       <button type="button" class="metric-details-btn">See Details</button>
                     </div>
                     <div class="count-number purchases-data" style="color:#0D141D;">
@@ -697,7 +697,7 @@ nav.navbar .badge.notification-number {
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
                     <div class="metric-header">
-                      <div class="name"><strong style="color:#fa709a;">Returned Stock</strong></div>
+                        <div class="name"><strong style="color:#fa709a;">Returned Stock</strong></div>
                       <button type="button" class="metric-details-btn">See Details</button>
                     </div>
                     <div class="count-number purchasereturn-data" style="color:#0D141D;">
@@ -708,7 +708,7 @@ nav.navbar .badge.notification-number {
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
                     <div class="metric-header">
-                      <div class="name"><strong style="color:#fa709a;">Returned Sales</strong></div>
+                        <div class="name"><strong style="color:#fa709a;">Returned Sales</strong></div>
                       <button type="button" class="metric-details-btn">See Details</button>
                     </div>
                     <div class="count-number salesreturn-data" style="color:#0D141D;">
@@ -719,7 +719,7 @@ nav.navbar .badge.notification-number {
                 <div class="col-sm-3">
                   <div class="wrapper count-title">
                     <div class="metric-header">
-                      <div class="name"><strong style="color:#19202a">Stock Count</strong></div>
+                        <div class="name"><strong style="color:#19202a">Stock Count</strong></div>
                       <button type="button" class="metric-details-btn">See Details</button>
                     </div>
                     <div class="count-number stockcount-data" style="color:#0D141D;">

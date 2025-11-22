@@ -26,8 +26,8 @@ class DigitalItemsController extends Controller
         $activeTab = $request->get('tab', 'gift-cards');
         $page = (int) $request->get('page', 1);
         $limit = 20;
-        $search = $request->get('search', '');
-        $countryCode = $request->get('countryCode', '');
+        $search = $request->get('search') ?? '';
+        $countryCode = $request->get('countryCode') ?? '';
 
         // Initialize data
         $giftCards = [];
@@ -36,6 +36,7 @@ class DigitalItemsController extends Controller
         $totalCards = 0;
         $error = null;
         $topupProducts = [];
+        $countryNameMap = [];
 
         try {
             // Fetch gift cards if on gift-cards tab
@@ -73,17 +74,47 @@ class DigitalItemsController extends Controller
                     $allGiftCards = array_values($allGiftCards);
                 }
 
+                // Group by productName
+                $groupedCards = [];
+                foreach ($allGiftCards as $card) {
+                    $productName = $card['productName'] ?? 'Unknown';
+                    if (!isset($groupedCards[$productName])) {
+                        $groupedCards[$productName] = [];
+                    }
+                    $groupedCards[$productName][] = $card;
+                }
+                
+                // Convert to array of groups (each group has productName and variants)
+                $giftCardGroups = [];
+                foreach ($groupedCards as $productName => $variants) {
+                    $giftCardGroups[] = [
+                        'productName' => $productName,
+                        'imageUrl' => $variants[0]['imageUrl'] ?? null,
+                        'countryCode' => $variants[0]['countryCode'] ?? null,
+                        'subCategory' => $variants[0]['subCategory'] ?? null,
+                        'variants' => $variants,
+                    ];
+                }
+                
                 // Pagination
-                $totalCards = count($allGiftCards);
+                $totalCards = count($giftCardGroups);
                 $start = ($page - 1) * $limit;
-                $giftCards = array_slice($allGiftCards, $start, $limit);
+                $giftCards = array_slice($giftCardGroups, $start, $limit);
                 $hasNextPage = ($start + $limit) < $totalCards;
 
                 // Load countries from PPN /catalog/countries (same as Node marketplace)
                 $countries = $this->loadCountriesFromPpn();
             } elseif ($activeTab === 'topups') {
                 // Load mobile topup products (similar to Node /api/topups/products)
-                $topupProducts = $this->loadTopupProductsFromPpn($search);
+                $topupProducts = $this->loadTopupProductsFromPpn($search, $countryCode);
+                
+                // Load countries from PPN for topups as well
+                $countries = $this->loadCountriesFromPpn();
+            }
+            
+            // Create country code to name mapping for topup products
+            foreach ($countries as $country) {
+                $countryNameMap[strtoupper($country['code'])] = $country['name'];
             }
         } catch (\Exception $e) {
             Log::error('Digital Items Controller Error', ['error' => $e->getMessage()]);
@@ -95,6 +126,7 @@ class DigitalItemsController extends Controller
             'giftCards' => $giftCards,
             'countries' => $countries,
             'topupProducts' => $topupProducts,
+            'countryNameMap' => $countryNameMap,
             'page' => $page,
             'hasNextPage' => $hasNextPage,
             'totalCards' => $totalCards,
@@ -144,10 +176,32 @@ class DigitalItemsController extends Controller
                 $allGiftCards = array_values($allGiftCards);
             }
 
+            // Group by productName
+            $groupedCards = [];
+            foreach ($allGiftCards as $card) {
+                $productName = $card['productName'] ?? 'Unknown';
+                if (!isset($groupedCards[$productName])) {
+                    $groupedCards[$productName] = [];
+                }
+                $groupedCards[$productName][] = $card;
+            }
+            
+            // Convert to array of groups (each group has productName and variants)
+            $giftCardGroups = [];
+            foreach ($groupedCards as $productName => $variants) {
+                $giftCardGroups[] = [
+                    'productName' => $productName,
+                    'imageUrl' => $variants[0]['imageUrl'] ?? null,
+                    'countryCode' => $variants[0]['countryCode'] ?? null,
+                    'subCategory' => $variants[0]['subCategory'] ?? null,
+                    'variants' => $variants,
+                ];
+            }
+            
             // Paginate
-            $totalCards = count($allGiftCards);
+            $totalCards = count($giftCardGroups);
             $start = ($page - 1) * $limit;
-            $giftCards = array_slice($allGiftCards, $start, $limit);
+            $giftCards = array_slice($giftCardGroups, $start, $limit);
             $hasNextPage = ($start + $limit) < $totalCards;
 
             return response()->json([
@@ -252,17 +306,29 @@ class DigitalItemsController extends Controller
     /**
      * Load topup products from PPN (categoryId=2), similar to Node /api/topups/products.
      *
-     * @param string $search Optional search term
+     * @param string $search Optional search term (filtered locally)
+     * @param string $countryCode Optional country code filter (passed to API)
      * @return array<int, array<string,mixed>>
      */
-    protected function loadTopupProductsFromPpn(string $search = ''): array
+    protected function loadTopupProductsFromPpn(string $search = '', string $countryCode = ''): array
     {
-        $cacheKey = 'ppn_topup_products_all';
+        // Normalize parameters
+        $search = $search ?? '';
+        $countryCode = $countryCode ?? '';
+        
+        // Build cache key based on countryCode (since API supports it)
+        $cacheKey = 'ppn_topup_products_' . ($countryCode ?: 'all');
 
-        $products = Cache::remember($cacheKey, 3600, function () {
+        // Build API query parameters
+        $queryParams = ['categoryId' => 2];
+        if ($countryCode !== '') {
+            $queryParams['countryCode'] = $countryCode;
+        }
+
+        $products = Cache::remember($cacheKey, 3600, function () use ($queryParams) {
             try {
-                // categoryId=2 for mobile topups (same as Node implementation)
-                $response = $this->ppnClient->listProducts(['categoryId' => 2]);
+                // Pass categoryId and countryCode to API
+                $response = $this->ppnClient->listProducts($queryParams);
             } catch (\Throwable $e) {
                 Log::error('Failed to fetch topup products from PPN', ['error' => $e->getMessage()]);
                 return [];
@@ -278,6 +344,7 @@ class DigitalItemsController extends Controller
             return is_array($payLoad) ? $payLoad : [];
         });
 
+        // Filter by search query locally (API doesn't support search parameter)
         if ($search !== '') {
             $searchLower = mb_strtolower($search);
             $products = array_values(array_filter($products, function ($product) use ($searchLower) {
@@ -286,11 +353,11 @@ class DigitalItemsController extends Controller
                 }
                 $name = mb_strtolower((string) ($product['productName'] ?? ''));
                 $operator = mb_strtolower((string) ($product['operatorName'] ?? ''));
-                $countryCode = mb_strtolower((string) ($product['countryCode'] ?? ''));
+                $productCountryCode = mb_strtolower((string) ($product['countryCode'] ?? ''));
 
                 return str_contains($name, $searchLower)
                     || str_contains($operator, $searchLower)
-                    || str_contains($countryCode, $searchLower);
+                    || str_contains($productCountryCode, $searchLower);
             }));
         }
 

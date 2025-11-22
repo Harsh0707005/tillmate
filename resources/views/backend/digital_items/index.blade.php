@@ -2,70 +2,1229 @@
 
 @section('title', 'Digital Items')
 
+@push('css')
+<style>
+/* Clean Background */
+body {
+    background: #fff !important;
+}
+
+.page {
+    background: #fff !important;
+}
+
+#content {
+    background: #fff !important;
+}
+
+/* Remove default card styling */
+.card {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.card-body {
+    background: #fff !important;
+}
+
+/* Figma-style Header */
+.figma-header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px;
+    background: #fff;
+    border-bottom: 1px solid #e8e8e9;
+}
+
+.figma-header-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.figma-header-title {
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #000;
+    margin: 0;
+    letter-spacing: -0.56px;
+}
+
+.figma-header-subtitle {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: normal;
+    color: #707070;
+    margin: 0;
+    letter-spacing: -0.16px;
+}
+
+.figma-wallet-balance {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid #efefef;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.figma-wallet-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.figma-wallet-label {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #707070;
+    letter-spacing: -0.12px;
+}
+
+.figma-wallet-amount {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #030712;
+    letter-spacing: -0.4px;
+}
+
+.figma-manage-btn {
+    background: #fff;
+    border: 1px solid #e8e8e9;
+    border-radius: 9px;
+    height: 24px;
+    padding: 0 10.667px;
+    font-size: 8px;
+    font-weight: 500;
+    color: #030712;
+    letter-spacing: -0.08px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: inset 0px 1px 0.333px 0px rgba(255,255,255,0.3);
+}
+
+.figma-manage-btn:hover {
+    background: #f8f9fa;
+    border-color: #d1d5db;
+}
+
+/* Figma Filter Bar */
+.figma-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e8e8e9;
+    margin-bottom: 20px;
+}
+
+/* Figma-style Tabs */
+.figma-tab-container {
+    background: #f3f4f6;
+    border-radius: 8px;
+    padding: 4px;
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.figma-tab-item {
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 400;
+    color: #303030;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    opacity: 0.8;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.figma-tab-item:hover {
+    text-decoration: none;
+    opacity: 1;
+}
+
+.figma-tab-item.active {
+    background: #fff;
+    border: 1px solid #f3f4f6;
+    color: #030712;
+    opacity: 1;
+    font-weight: 400;
+}
+
+/* Dark mode support */
+.dark-mode .figma-header-container {
+    background: #283046;
+    border-bottom-color: #3b4253;
+}
+
+.dark-mode .figma-header-title {
+    color: #fff;
+}
+
+.dark-mode .figma-header-subtitle {
+    color: #9ca3af;
+}
+
+.dark-mode .figma-wallet-balance {
+    background: #283046;
+    border-color: #3b4253;
+}
+
+.dark-mode .figma-wallet-label {
+    color: #9ca3af;
+}
+
+.dark-mode .figma-wallet-amount {
+    color: #fff;
+}
+
+.dark-mode .figma-manage-btn {
+    background: #283046;
+    border-color: #3b4253;
+    color: #fff;
+}
+
+.dark-mode .figma-manage-btn:hover {
+    background: #1f2937;
+}
+
+.dark-mode .figma-tab-container {
+    background: #1f2937;
+}
+
+.dark-mode .figma-tab-item {
+    color: #d0d2d6;
+}
+
+.dark-mode .figma-tab-item.active {
+    background: #283046;
+    border-color: #3b4253;
+    color: #fff;
+}
+
+/* Figma Search Form */
+.figma-search-form {
+    margin: 0;
+}
+
+.figma-search-group {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.figma-search-input {
+    position: relative;
+    width: 320px;
+}
+
+.figma-search-input input {
+    width: 100%;
+    height: 40px;
+    padding: 8px 12px 8px 36px;
+    border: 1px solid #e8e8e9;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 400;
+    color: #030712;
+    background: #fff;
+    transition: all 0.2s ease;
+}
+
+.figma-search-input input::placeholder {
+    color: #6a7282;
+    font-size: 16px;
+}
+
+.figma-search-input input:focus {
+    outline: none;
+    border-color: #2d71f8;
+    box-shadow: 0 0 0 3px rgba(45, 113, 248, 0.1);
+}
+
+.figma-search-input .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    opacity: 0.6;
+}
+
+.figma-country-select {
+    position: relative;
+    width: 240px;
+}
+
+.figma-country-select select {
+    width: 100% !important;
+    height: 40px !important;
+    padding-left: 44px !important;
+    padding-right: 40px !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    border: 1px solid #e8e8e9 !important;
+    border-radius: 10px !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    color: #030712 !important;
+    background: #fff !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    text-indent: 0 !important;
+    margin: 0 !important;
+    background-image: none !important;
+}
+
+.figma-country-select select:focus {
+    outline: none;
+    border-color: #2d71f8;
+    box-shadow: 0 0 0 3px rgba(45, 113, 248, 0.1);
+}
+
+.figma-country-select .globe-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.figma-country-select .chevron-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    color: #030712;
+    pointer-events: none;
+}
+
+/* Remove default select arrow completely */
+.figma-country-select select::-ms-expand {
+    display: none !important;
+}
+
+.figma-country-select select::-webkit-appearance {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+}
+
+/* Override Bootstrap selectpicker if present */
+.figma-country-select .bootstrap-select .dropdown-toggle {
+    padding-left: 40px !important;
+    padding-right: 40px !important;
+}
+
+.figma-country-select .bootstrap-select .filter-option {
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+}
+
+/* Dark mode search/filter */
+.dark-mode .figma-search-input input,
+.dark-mode .figma-country-select select {
+    background: #283046;
+    border-color: #3b4253;
+    color: #fff;
+}
+
+.dark-mode .figma-search-input input::placeholder {
+    color: #9ca3af;
+}
+
+.dark-mode .figma-search-input .search-icon,
+.dark-mode .figma-country-select .globe-icon {
+    opacity: 0.5;
+    filter: brightness(0) invert(1);
+}
+
+.dark-mode .figma-country-select .chevron-icon {
+    color: #fff;
+}
+
+.dark-mode .figma-filter-bar {
+    border-bottom-color: #3b4253;
+}
+
+/* Figma Gift Cards Grid */
+.figma-gift-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(174px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.figma-gift-card-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.figma-gift-card-item:hover {
+    transform: translateY(-2px);
+}
+
+.figma-gift-card-image-container {
+    width: 100%;
+    aspect-ratio: 174.67 / 174.67;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.figma-gift-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.figma-gift-card-placeholder {
+    width: 100%;
+    height: 100%;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    font-size: 48px;
+}
+
+.figma-gift-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    text-align: center;
+}
+
+.figma-gift-card-name {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 21.60px;
+    color: #030712;
+    margin: 0;
+    word-wrap: break-word;
+    letter-spacing: -0.36px;
+}
+
+.figma-gift-card-region {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6a7282;
+    margin: 0;
+    word-wrap: break-word;
+    letter-spacing: -0.12px;
+}
+
+/* Gift Card Modal Styles */
+.figma-giftcard-info-section {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    padding: 12px 24px 24px 24px;
+    border-bottom: 1px solid #efefef;
+}
+
+.figma-giftcard-image-wrapper {
+    flex-shrink: 0;
+    width: 174.67px;
+    height: 174.67px;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.figma-giftcard-modal-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.figma-giftcard-modal-placeholder {
+    width: 100%;
+    height: 100%;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    font-size: 64px;
+    border-radius: 16px;
+}
+
+.figma-giftcard-form-fields {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.figma-giftcard-info-bullets {
+    padding: 24px;
+    border-bottom: 1px solid #efefef;
+}
+
+.figma-giftcard-info-bullets ul {
+    list-style: disc;
+    padding-left: 20px;
+    margin: 0;
+    font-size: 14px;
+    color: #030712;
+    line-height: 1.5;
+}
+
+.figma-giftcard-info-bullets li {
+    margin-bottom: 8px;
+}
+
+.figma-giftcard-info-bullets li:last-child {
+    margin-bottom: 0;
+}
+
+.figma-giftcard-region-highlight {
+    font-weight: 700;
+    color: #2d71f8;
+}
+
+.figma-giftcard-amount-section {
+    padding: 20px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.figma-giftcard-section-title {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 21.60px;
+    color: #030712;
+    margin: 0 0 20px 0;
+    letter-spacing: -0.36px;
+}
+
+.figma-giftcard-denominations-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.figma-giftcard-denominations-row {
+    display: flex;
+    gap: 12px;
+}
+
+.figma-giftcard-denomination-item {
+    flex: 1;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #efefef;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.figma-giftcard-denomination-item:hover {
+    border-color: #2d71f8;
+    background: #f8f9ff;
+}
+
+.figma-giftcard-denomination-item.selected {
+    background: #dbe8fe;
+    border: 1px solid #2d71f8;
+    outline: 1px solid #2d71f8;
+    outline-offset: -1px;
+}
+
+.figma-giftcard-denomination-label {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 21px;
+    color: #6a7282;
+    margin: 0;
+}
+
+.figma-giftcard-denomination-item.selected .figma-giftcard-denomination-label {
+    color: #5e9efc;
+}
+
+.figma-giftcard-denomination-price {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 28.80px;
+    color: #030712;
+    margin: 0;
+}
+
+.figma-giftcard-denomination-item.selected .figma-giftcard-denomination-price {
+    color: #2d71f8;
+}
+
+/* Range slider and input styles */
+.figma-giftcard-range-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.figma-giftcard-range-input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.figma-giftcard-range-input {
+    width: 100%;
+    height: 48px;
+    padding: 8px 12px;
+    border: 1px solid #e8e8e9;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 400;
+    color: #030712;
+    background: #fff;
+    transition: all 0.2s ease;
+}
+
+.figma-giftcard-range-input:focus {
+    outline: none;
+    border-color: #2d71f8;
+    box-shadow: 0 0 0 3px rgba(45, 113, 248, 0.1);
+}
+
+.figma-giftcard-range-hint {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #6a7282;
+}
+
+.figma-giftcard-range-slider {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: #e8e8e9;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.figma-giftcard-range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #2d71f8;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.figma-giftcard-range-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #2d71f8;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Figma Topups Grid */
+.figma-topups-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(174px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.figma-topup-card {
+    background: #fff;
+    border: 1px solid #efefef;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 4px;
+    outline: 1px solid #efefef;
+    outline-offset: -1px;
+}
+
+.figma-topup-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.figma-topup-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    gap: 4px;
+}
+
+.figma-topup-operator {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 21.60px;
+    color: #030712;
+    margin: 0;
+    width: 100%;
+    word-wrap: break-word;
+}
+
+.figma-topup-country {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6a7282;
+    margin: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    word-wrap: break-word;
+}
+
+.figma-topup-price {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 21.60px;
+    color: #030712;
+    margin: 0;
+    width: 100%;
+    word-wrap: break-word;
+}
+
+.figma-topup-btn-wrapper {
+    padding-top: 16px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.figma-topup-btn {
+    width: 100%;
+    height: 26.67px;
+    padding: 0 13.33px;
+    background: #fff;
+    border: 0.67px solid #e5e7eb;
+    border-radius: 6.67px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #030712;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0px 1.5px 0.5px rgba(255, 255, 255, 0.30);
+    text-align: center;
+}
+
+.figma-topup-btn:hover {
+    background: #f8f9fa;
+    border-color: #d1d5db;
+    color: #030712;
+}
+
+.figma-topup-btn:active {
+    background: #f1f3f5;
+}
+
+/* Dark mode topups */
+.dark-mode .figma-topup-card {
+    background: #283046;
+    border-color: #3b4253;
+}
+
+.dark-mode .figma-topup-operator,
+.dark-mode .figma-topup-price {
+    color: #fff;
+}
+
+.dark-mode .figma-topup-country {
+    color: #9ca3af;
+}
+
+.dark-mode .figma-topup-btn {
+    background: #283046;
+    border-color: #3b4253;
+    color: #fff;
+}
+
+.dark-mode .figma-topup-btn:hover {
+    background: #1f2937;
+    border-color: #4b5563;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .figma-header-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .figma-wallet-balance {
+        width: 100%;
+    }
+    
+    .figma-filter-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    
+    .figma-search-group {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .figma-search-input,
+    .figma-country-select {
+        width: 100%;
+    }
+    
+    .figma-topups-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 16px;
+    }
+}
+
+/* Figma Topup Modal - Right Side Slide-in */
+.figma-topup-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(10, 10, 10, 0.2);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 12px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.figma-topup-modal-overlay.show {
+    display: flex;
+    opacity: 1;
+}
+
+.figma-topup-modal {
+    background: #fff;
+    width: 519px;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100vh;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    overflow: hidden;
+    box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+}
+
+.figma-topup-modal-overlay.show .figma-topup-modal {
+    transform: translateX(0);
+}
+
+.figma-topup-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px;
+    border-bottom: 1px solid #e8e8e9;
+}
+
+.figma-topup-modal-title {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #030712;
+    margin: 0;
+    letter-spacing: -0.36px;
+}
+
+.figma-topup-modal-close {
+    width: 20px;
+    height: 20px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #030712;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: opacity 0.2s ease;
+}
+
+.figma-topup-modal-close:hover {
+    opacity: 0.7;
+}
+
+.figma-topup-modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 24px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.figma-topup-info-card {
+    background: #f5f5f5;
+    border: 1px solid #efefef;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.figma-topup-info-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.figma-topup-info-operator {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #030712;
+    margin: 0;
+    letter-spacing: -0.36px;
+}
+
+.figma-topup-info-country {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #6a7282;
+    margin: 0;
+    letter-spacing: -0.12px;
+}
+
+.figma-topup-info-price {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #030712;
+    margin: 0;
+    letter-spacing: -0.36px;
+}
+
+.figma-topup-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.figma-topup-label {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #030712;
+    letter-spacing: -0.14px;
+}
+
+.figma-topup-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    border: 1px solid #e8e8e9;
+    border-radius: 10px;
+    height: 48px;
+    padding: 8px 12px;
+}
+
+.figma-topup-input-icon {
+    width: 16.667px;
+    height: 16.667px;
+    color: #6a7282;
+    flex-shrink: 0;
+}
+
+.figma-topup-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    font-weight: 400;
+    color: #030712;
+    background: transparent;
+    padding: 0;
+}
+
+.figma-topup-input::placeholder {
+    color: #6a7282;
+    font-size: 16px;
+}
+
+.figma-topup-input:focus {
+    outline: none;
+}
+
+.figma-topup-input-wrapper:focus-within {
+    border-color: #2d71f8;
+    box-shadow: 0 0 0 3px rgba(45, 113, 248, 0.1);
+}
+
+.figma-topup-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #4a5565;
+    letter-spacing: -0.14px;
+}
+
+.figma-topup-hint i {
+    font-size: 10.667px;
+    color: #4a5565;
+}
+
+.figma-topup-modal-footer {
+    border-top: 1px solid #e8e8e9;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.figma-topup-wallet-balance {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.figma-topup-wallet-label {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #707070;
+    letter-spacing: -0.12px;
+}
+
+.figma-topup-wallet-amount {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #030712;
+    letter-spacing: -0.32px;
+}
+
+.figma-topup-submit-btn {
+    width: 100%;
+    height: 48px;
+    padding-left: 24px;
+    padding-right: 24px;
+    background: #d1d5dc;
+    border: none;
+    border-radius: 12px;
+    border-top: 1px rgba(255, 255, 255, 0.30) solid;
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    cursor: not-allowed;
+    transition: all 0.2s ease;
+    box-shadow: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.figma-topup-submit-btn.enabled {
+    background: #2D71F8;
+    box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05);
+    cursor: pointer;
+}
+
+.figma-topup-submit-btn.enabled:hover {
+    background: #2563eb;
+}
+
+.figma-topup-submit-btn:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+/* Dark mode modal */
+.dark-mode .figma-topup-modal {
+    background: #283046;
+}
+
+.dark-mode .figma-topup-modal-header {
+    border-bottom-color: #3b4253;
+}
+
+.dark-mode .figma-topup-modal-title,
+.dark-mode .figma-topup-modal-close {
+    color: #fff;
+}
+
+.dark-mode .figma-topup-info-card {
+    background: #1f2937;
+    border-color: #3b4253;
+}
+
+.dark-mode .figma-topup-info-operator,
+.dark-mode .figma-topup-info-price {
+    color: #fff;
+}
+
+.dark-mode .figma-topup-info-country {
+    color: #9ca3af;
+}
+
+.dark-mode .figma-topup-label {
+    color: #fff;
+}
+
+.dark-mode .figma-topup-input-wrapper {
+    background: #283046;
+    border-color: #3b4253;
+}
+
+.dark-mode .figma-topup-input {
+    color: #fff;
+}
+
+.dark-mode .figma-topup-input::placeholder {
+    color: #9ca3af;
+}
+
+.dark-mode .figma-topup-input-icon {
+    color: #9ca3af;
+}
+
+.dark-mode .figma-topup-hint {
+    color: #9ca3af;
+}
+
+.dark-mode .figma-topup-modal-footer {
+    border-top-color: #3b4253;
+}
+
+.dark-mode .figma-topup-wallet-label {
+    color: #9ca3af;
+}
+
+.dark-mode .figma-topup-wallet-amount {
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .figma-topup-modal {
+        width: 100%;
+        border-radius: 16px 16px 0 0;
+    }
+}
+</style>
+@endpush
+
 @section('content')
-<div class="container-fluid">
+<div class="container-fluid" style="background: #fff; min-height: 100vh;">
     <div class="row">
         <div class="col-12">
-            <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <h3 class="card-title mb-0">
-                        <i class="dripicons-cart"></i> Digital Products
-                    </h3>
-                    <div class="wallet-balance-display">
-                        <small class="text-muted">Wallet Balance:</small>
-                        <strong id="wallet-balance-amount" class="text-primary ml-2">
-                            <i class="fa fa-spinner fa-spin"></i> Loading...
-                        </strong>
+            <div class="card" style="border: none; box-shadow: none; background: transparent;">
+                <div class="card-header figma-header-container">
+                    <div class="figma-header-left">
+                        <h3 class="figma-header-title">Digital Products</h3>
+                        <p class="figma-header-subtitle">Sell gift cards and top-ups from our inventory</p>
+                    </div>
+                    <div class="figma-wallet-balance">
+                        <div class="figma-wallet-info">
+                            <small class="figma-wallet-label">Wallet Balance</small>
+                            <strong id="wallet-balance-amount" class="figma-wallet-amount">
+                                <i class="fa fa-spinner fa-spin"></i> Loading...
+                            </strong>
+                        </div>
+                        <button class="figma-manage-btn" onclick="window.location.href='#'">Manage</button>
                     </div>
                 </div>
-                <div class="card-body">
+                <div class="card-body" style="background: #fff; padding: 20px;">
                     @if($error)
                     <div class="alert alert-danger">
                         <i class="fa fa-exclamation-circle"></i> {{ $error }}
                     </div>
                     @endif
 
-                    <!-- Tab Switcher -->
-                    <div class="mb-4 border-bottom">
-                        <ul class="nav nav-tabs" role="tablist">
-                            <li class="nav-item">
-                                <a class="nav-link {{ $activeTab === 'gift-cards' ? 'active' : '' }}" 
-                                   href="{{ route('digital-items.index', ['tab' => 'gift-cards']) }}">
-                                    <i class="fa fa-gift"></i> Gift Cards
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link {{ $activeTab === 'topups' ? 'active' : '' }}" 
-                                   href="{{ route('digital-items.index', ['tab' => 'topups']) }}">
-                                    <i class="fa fa-mobile"></i> Mobile Topups
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-
-                    @if($activeTab === 'gift-cards')
-                    <!-- Gift Cards Tab -->
-                    <div class="gift-cards-section">
-                        <!-- Search and Filter -->
-                        <form method="GET" action="{{ route('digital-items.index') }}" class="mb-4">
-                            <input type="hidden" name="tab" value="gift-cards">
-                            <div class="row">
-                                <div class="col-md-6 col-lg-8 mb-3">
-                                    <div class="input-group">
-                                        <input type="text" 
-                                               name="search" 
-                                               class="form-control" 
-                                               placeholder="Search gift cards..." 
-                                               value="{{ $search }}">
-                                        <div class="input-group-append">
-                                            <button class="btn btn-primary" type="submit">
-                                                <i class="fa fa-search"></i> Search
-                                            </button>
-                                        </div>
-                                    </div>
+                    <!-- Tab Switcher and Search -->
+                    <div class="figma-filter-bar">
+                        <div class="figma-tab-container">
+                            <a class="figma-tab-item {{ $activeTab === 'gift-cards' ? 'active' : '' }}" 
+                               href="{{ route('digital-items.index', ['tab' => 'gift-cards']) }}">
+                                Gift Cards
+                            </a>
+                            <a class="figma-tab-item {{ $activeTab === 'topups' ? 'active' : '' }}" 
+                               href="{{ route('digital-items.index', ['tab' => 'topups']) }}">
+                                Mobile Top-ups
+                            </a>
+                        </div>
+                        
+                        <form method="GET" action="{{ route('digital-items.index') }}" class="figma-search-form">
+                            <input type="hidden" name="tab" value="{{ $activeTab }}">
+                            <div class="figma-search-group">
+                                <div class="figma-search-input">
+                                    <img src="/landlord/images/search_icon.svg" alt="Search" class="search-icon">
+                                    <input type="text" 
+                                           name="search" 
+                                           placeholder="Search name or ID" 
+                                           value="{{ $search }}">
                                 </div>
-                                <div class="col-md-6 col-lg-4 mb-3">
-                                    <select name="countryCode" class="form-control selectpicker" data-live-search="true" onchange="this.form.submit()">
+                                <div class="figma-country-select">
+                                    <img src="/landlord/images/globe_icon.svg" alt="Globe" class="globe-icon">
+                                    <select name="countryCode" onchange="this.form.submit()" style="padding-left: 44px !important; padding-right: 40px !important;">
                                         <option value="">All Countries</option>
                                         @foreach($countries as $country)
                                         <option value="{{ $country['code'] }}" {{ $countryCode === $country['code'] ? 'selected' : '' }}>
@@ -76,35 +1235,41 @@
                                 </div>
                             </div>
                         </form>
+                    </div>
+
+                    @if($activeTab === 'gift-cards')
+                    <!-- Gift Cards Tab -->
+                    <div class="gift-cards-section">
 
                         @if(count($giftCards) > 0)
                         <!-- Gift Cards Grid -->
-                        <div class="row" id="gift-cards-grid">
-                            @foreach($giftCards as $card)
-                            <div class="col-md-6 col-lg-4 col-xl-3 mb-4">
-                                <div class="card h-100 gift-card-item">
-                                    @if(isset($card['imageUrl']) && $card['imageUrl'])
-                                    <img src="{{ $card['imageUrl'] }}" 
-                                         class="card-img-top" 
-                                         alt="{{ $card['productName'] ?? 'Gift Card' }}"
-                                         style="height: 160px; object-fit: cover;">
+                        <div class="figma-gift-cards-grid" id="gift-cards-grid">
+                            @foreach($giftCards as $group)
+                            <div class="figma-gift-card-item" data-group='@json($group)'>
+                                <div class="figma-gift-card-image-container">
+                                    @if(isset($group['imageUrl']) && $group['imageUrl'])
+                                    <img src="{{ $group['imageUrl'] }}" 
+                                         class="figma-gift-card-image" 
+                                         alt="{{ $group['productName'] ?? 'Gift Card' }}"
+                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="figma-gift-card-placeholder" style="display: none;">
+                                        <i class="fa fa-gift"></i>
+                                    </div>
                                     @else
-                                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 160px;">
-                                        <i class="fa fa-gift fa-4x text-muted"></i>
+                                    <div class="figma-gift-card-placeholder">
+                                        <i class="fa fa-gift"></i>
                                     </div>
                                     @endif
-                                    <div class="card-body d-flex flex-column">
-                                        <h5 class="card-title mb-1">{{ $card['productName'] ?? 'N/A' }}</h5>
-                                        @if(!empty($card['subCategory']))
-                                        <p class="card-text text-muted small mb-3">{{ $card['subCategory'] }}</p>
+                                </div>
+                                <div class="figma-gift-card-content">
+                                    <p class="figma-gift-card-name">{{ $group['productName'] ?? 'N/A' }}</p>
+                                    <p class="figma-gift-card-region">
+                                        @if(!empty($group['countryCode']))
+                                            {{ $group['countryCode'] }}
+                                        @else
+                                            All Regions
                                         @endif
-                                        <div class="mt-auto">
-                                            <button class="btn btn-primary btn-block btn-send-gift-card" 
-                                                    data-card='@json($card)'>
-                                                <i class="fa fa-paper-plane"></i> Send
-                                            </button>
-                                        </div>
-                                    </div>
+                                    </p>
                                 </div>
                             </div>
                             @endforeach
@@ -144,56 +1309,28 @@
                     @elseif($activeTab === 'topups')
                     <!-- Mobile Topups Tab -->
                     <div class="topups-section">
-                        <!-- Search -->
-                        <form method="GET" action="{{ route('digital-items.index') }}" class="mb-4">
-                            <input type="hidden" name="tab" value="topups">
-                            <div class="row">
-                                <div class="col-md-8 mb-3">
-                                    <div class="input-group">
-                                        <input type="text"
-                                               name="search"
-                                               class="form-control"
-                                               placeholder="Search by operator, country..."
-                                               value="{{ $search }}">
-                                        <div class="input-group-append">
-                                            <button class="btn btn-primary" type="submit">
-                                                <i class="fa fa-search"></i> Search
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </form>
-
                         @if(!empty($topupProducts) && count($topupProducts) > 0)
-                        <div class="row" id="topups-grid">
+                        <div class="figma-topups-grid" id="topups-grid">
                             @foreach($topupProducts as $product)
-                            <div class="col-md-6 col-lg-4 col-xl-3 mb-4">
-                                <div class="card h-100 topup-product-item">
-                                    <div class="card-body d-flex flex-column">
-                                        <div class="d-flex justify-content-between align-items-start mb-3">
-                                            <div class="flex-grow-1 pr-2">
-                                                <h5 class="card-title mb-1">
-                                                    {{ $product['productName'] ?? 'Topup Product' }}
-                                                </h5>
-                                                @if(!empty($product['operatorName']))
-                                                <p class="card-text text-muted small mb-0">
-                                                    {{ $product['operatorName'] }}
-                                                </p>
-                                                @endif
-                                            </div>
-                                            @if(!empty($product['countryCode']))
-                                            <span class="badge badge-primary">
-                                                {{ $product['countryCode'] }}
-                                            </span>
-                                            @endif
-                                        </div>
-                                        <div class="mt-auto">
-                                            <button class="btn btn-primary btn-block btn-send-topup"
-                                                    data-product='@json($product)'>
-                                                <i class="fa fa-paper-plane"></i> Send Topup
-                                            </button>
-                                        </div>
+                            @php
+                                $productCountryCode = strtoupper($product['countryCode'] ?? '');
+                                $countryName = $product['countryName'] ?? ($countryNameMap[$productCountryCode] ?? $productCountryCode ?? 'N/A');
+                            @endphp
+                            <div class="figma-topup-card">
+                                <div class="figma-topup-content">
+                                    <h6 class="figma-topup-operator">
+                                        {{ $product['operatorName'] ?? $product['productName'] ?? 'Topup Product' }}
+                                    </h6>
+                                    <p class="figma-topup-country">
+                                        {{ $countryName }}
+                                    </p>
+                                    <p class="figma-topup-price">
+                                        ${{ number_format($product['minAmount'] ?? 2, 2) }} - ${{ number_format($product['maxAmount'] ?? 40, 2) }}
+                                    </p>
+                                    <div class="figma-topup-btn-wrapper">
+                                        <button class="figma-topup-btn btn-send-topup" data-product='@json($product)'>
+                                            Send Top Up
+                                        </button>
                                     </div>
                                 </div>
                             </div>
@@ -291,65 +1428,200 @@
     </div>
 </div>
 
-<!-- Send Topup Modal -->
-<div class="modal fade" id="sendTopupModal" tabindex="-1" role="dialog">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">
-                    <i class="fa fa-mobile"></i> Send Mobile Topup
-                </h5>
-                <button type="button" class="close" data-dismiss="modal">
-                    <span>&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <form id="send-topup-form">
-                    <div class="form-group">
-                        <label>Product</label>
-                        <p class="mb-1 font-weight-bold" id="topup-product-name"></p>
-                        <p class="text-muted small mb-0" id="topup-operator-info"></p>
+<!-- Send Gift Card Modal - Right Side Slide-in -->
+<div class="figma-topup-modal-overlay" id="sendGiftCardSlideModal">
+    <div class="figma-topup-modal">
+        <div class="figma-topup-modal-header">
+            <h3 class="figma-topup-modal-title" id="giftcard-modal-title">Send Gift Card</h3>
+            <button type="button" class="figma-topup-modal-close" id="closeGiftCardSlideModal">
+                <i class="fa fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="figma-topup-modal-body">
+            <form id="send-gift-card-slide-form">
+                <!-- Product Info Section -->
+                <div class="figma-giftcard-info-section">
+                    <div class="figma-giftcard-image-wrapper">
+                        <img id="giftcard-modal-image" src="" alt="Gift Card" class="figma-giftcard-modal-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="figma-giftcard-modal-placeholder" id="giftcard-modal-placeholder" style="display: none;">
+                            <i class="fa fa-gift"></i>
+                        </div>
                     </div>
-
-                    <div class="form-group">
-                        <label>Mobile Number <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control" id="topup-mobile" placeholder="e.g. 447123456789" required>
-                        <small class="form-text text-muted" id="topup-mobile-format"></small>
+                    <div class="figma-giftcard-form-fields">
+                        <div class="figma-topup-input-group">
+                            <label class="figma-topup-label">Recipient Name</label>
+                            <div class="figma-topup-input-wrapper">
+                                <i class="fa fa-user figma-topup-input-icon"></i>
+                                <input type="text" 
+                                       class="figma-topup-input" 
+                                       id="giftcard-recipient-name" 
+                                       placeholder="Enter recipient name" 
+                                       required>
+                            </div>
+                        </div>
+                        <div class="figma-topup-input-group">
+                            <label class="figma-topup-label">Recipient Email</label>
+                            <div class="figma-topup-input-wrapper">
+                                <i class="fa fa-envelope figma-topup-input-icon"></i>
+                                <input type="email" 
+                                       class="figma-topup-input" 
+                                       id="giftcard-recipient-email" 
+                                       placeholder="Enter recipient email" 
+                                       required>
+                            </div>
+                        </div>
                     </div>
-
-                    <div class="form-group">
-                        <label>Recipient Email <span class="text-danger">*</span></label>
-                        <input type="email" class="form-control" id="topup-email" required>
+                </div>
+                
+                <!-- Info Bullets -->
+                <div class="figma-giftcard-info-bullets">
+                    <ul>
+                        <li>
+                            <span>This gift card can be used in </span>
+                            <span class="figma-giftcard-region-highlight" id="giftcard-region-text">All Regions</span>
+                        </li>
+                        <li>Detailed instructions and code will be sent via email</li>
+                    </ul>
+                </div>
+                
+                <!-- Select Amount Section -->
+                <div class="figma-giftcard-amount-section">
+                    <h4 class="figma-giftcard-section-title">Select amount</h4>
+                    <div class="figma-giftcard-denominations-grid" id="giftcard-denominations-grid">
+                        <!-- Denominations will be populated by JavaScript -->
                     </div>
-
-                    <div class="form-group">
-                        <label>
-                            Amount <span class="text-danger">*</span>
-                            <span class="text-muted small" id="topup-amount-range"></span>
-                        </label>
-                        <input type="number"
-                               class="form-control"
-                               id="topup-amount"
+                    <!-- Range input section (shown for range-based cards) -->
+                    <div class="figma-giftcard-range-section" id="giftcard-range-section" style="display: none;">
+                        <div class="figma-giftcard-range-input-wrapper">
+                            <input type="number" 
+                                   class="figma-giftcard-range-input" 
+                                   id="giftcard-range-amount"
+                                   placeholder="Enter amount"
+                                   min="0"
+                                   max="0"
+                                   step="0.01">
+                            <div class="figma-giftcard-range-hint">
+                                <span id="giftcard-range-min">Min: $0.00</span>
+                                <span id="giftcard-range-max">Max: $0.00</span>
+                            </div>
+                        </div>
+                        <input type="range" 
+                               class="figma-giftcard-range-slider" 
+                               id="giftcard-range-slider"
+                               min="0"
+                               max="0"
                                step="0.01"
+                               value="0">
+                    </div>
+                </div>
+                
+                <div class="alert alert-danger" id="giftcard-slide-error" style="display:none;"></div>
+                <input type="hidden" id="giftcard-selected-sku-id">
+                <input type="hidden" id="giftcard-product-name">
+            </form>
+        </div>
+
+        <div class="figma-topup-modal-footer">
+            <div class="figma-topup-wallet-balance">
+                <span class="figma-topup-wallet-label">Wallet Balance</span>
+                <span class="figma-topup-wallet-amount" id="giftcard-wallet-balance">USD 480.00</span>
+            </div>
+            <button type="button" class="figma-topup-submit-btn" id="btn-confirm-giftcard-slide" disabled>
+                Send Gift Card
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Send Topup Modal - Right Side Slide-in -->
+<div class="figma-topup-modal-overlay" id="sendTopupModal">
+    <div class="figma-topup-modal">
+        <div class="figma-topup-modal-header">
+            <h3 class="figma-topup-modal-title">Send Mobile Top Up</h3>
+            <button type="button" class="figma-topup-modal-close" id="closeTopupModal">
+                <i class="fa fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="figma-topup-modal-body">
+            <form id="send-topup-form">
+                <!-- Operator Info Card -->
+                <div class="figma-topup-info-card">
+                    <div class="figma-topup-info-left">
+                        <h6 class="figma-topup-info-operator" id="topup-product-name">Viva</h6>
+                        <p class="figma-topup-info-country" id="topup-operator-info">Bolivia</p>
+                    </div>
+                    <p class="figma-topup-info-price" id="topup-price-range">$2.00 - $40.00</p>
+                </div>
+
+                <!-- Mobile Number Input -->
+                <div class="figma-topup-input-group">
+                    <label class="figma-topup-label">Mobile Number</label>
+                    <div class="figma-topup-input-wrapper">
+                        <i class="fa fa-phone figma-topup-input-icon"></i>
+                        <input type="text" 
+                               class="figma-topup-input" 
+                               id="topup-mobile" 
+                               placeholder="Enter mobile number" 
                                required>
                     </div>
+                    <div class="figma-topup-hint">
+                        <i class="fa fa-info-circle"></i>
+                        <span id="topup-mobile-format">Format: 591 + 8 digits. Example: 591XXXXXXXX</span>
+                    </div>
+                </div>
 
-                    <div class="alert alert-danger" id="topup-error" style="display:none;"></div>
-                    <div class="alert alert-success" id="topup-success" style="display:none;"></div>
+                <!-- Recipient Email Input -->
+                <div class="figma-topup-input-group">
+                    <label class="figma-topup-label">Recipient Email</label>
+                    <div class="figma-topup-input-wrapper">
+                        <i class="fa fa-envelope figma-topup-input-icon"></i>
+                        <input type="email" 
+                               class="figma-topup-input" 
+                               id="topup-email" 
+                               placeholder="Enter recipient email" 
+                               required>
+                    </div>
+                </div>
 
-                    <input type="hidden" id="topup-product-id">
-                    <input type="hidden" id="topup-sku-id">
-                    <input type="hidden" id="topup-country-code">
-                    <input type="hidden" id="topup-min-value">
-                    <input type="hidden" id="topup-max-value">
-                </form>
+                <!-- Amount Input -->
+                <div class="figma-topup-input-group">
+                    <label class="figma-topup-label">Amount</label>
+                    <div class="figma-topup-input-wrapper">
+                        <i class="fa fa-dollar-sign figma-topup-input-icon"></i>
+                        <input type="number"
+                               class="figma-topup-input"
+                               id="topup-amount"
+                               step="0.01"
+                               placeholder="Input how much do you want to send"
+                               required>
+                    </div>
+                    <div class="figma-topup-hint">
+                        <i class="fa fa-info-circle"></i>
+                        <span id="topup-amount-range">Min: 2.00, Max: 40.00</span>
+                    </div>
+                </div>
+
+                <div class="alert alert-danger" id="topup-error" style="display:none;"></div>
+                <div class="alert alert-success" id="topup-success" style="display:none;"></div>
+
+                <input type="hidden" id="topup-product-id">
+                <input type="hidden" id="topup-sku-id">
+                <input type="hidden" id="topup-country-code">
+                <input type="hidden" id="topup-min-value">
+                <input type="hidden" id="topup-max-value">
+            </form>
+        </div>
+
+        <div class="figma-topup-modal-footer">
+            <div class="figma-topup-wallet-balance">
+                <span class="figma-topup-wallet-label">Wallet Balance</span>
+                <span class="figma-topup-wallet-amount" id="topup-wallet-balance">USD 480.00</span>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-                <button type="button" class="btn btn-primary" id="btn-confirm-topup">
-                    <i class="fa fa-paper-plane"></i> Send Topup
-                </button>
-            </div>
+            <button type="button" class="figma-topup-submit-btn" id="btn-confirm-topup">
+                Send Gift Card
+            </button>
         </div>
     </div>
 </div>
@@ -407,8 +1679,13 @@ document.addEventListener('DOMContentLoaded', function() {
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    document.getElementById('wallet-balance-amount').innerHTML = 
-                        data.currency + ' ' + parseFloat(data.balance).toFixed(2);
+                    const balanceText = data.currency + ' ' + parseFloat(data.balance).toFixed(2);
+                    document.getElementById('wallet-balance-amount').innerHTML = balanceText;
+                    // Also update modal wallet balance
+                    const modalBalanceEl = document.getElementById('topup-wallet-balance');
+                    if (modalBalanceEl) {
+                        modalBalanceEl.textContent = balanceText;
+                    }
                 } else {
                     document.getElementById('wallet-balance-amount').innerHTML = 
                         '<span class="text-danger">Error loading balance</span>';
@@ -424,7 +1701,27 @@ document.addEventListener('DOMContentLoaded', function() {
     // Load balance on page load
     loadWalletBalance();
     
-    // Handle gift card send button clicks
+    // Also update gift card modal balance
+    function updateGiftCardModalBalance() {
+        fetch('{{ route("digital-items.wallet-balance") }}')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const balanceText = data.currency + ' ' + parseFloat(data.balance).toFixed(2);
+                    const balanceEl = document.getElementById('giftcard-wallet-balance');
+                    if (balanceEl) {
+                        balanceEl.textContent = balanceText;
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Failed to load wallet balance:', error);
+            });
+    }
+    
+    // Gift card click handlers will be set up after openGiftCardSlideModal is defined
+    
+    // Handle gift card send button clicks (old flow - keeping for backward compatibility)
     document.querySelectorAll('.btn-send-gift-card').forEach(function(btn) {
         btn.addEventListener('click', function() {
             currentCardData = JSON.parse(this.getAttribute('data-card'));
@@ -663,6 +1960,542 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // =========================
+    // Gift Card Slide Modal (New Flow)
+    // =========================
+    
+    let currentGiftCardGroup = null;
+    let selectedGiftCardSku = null;
+    
+    function openGiftCardSlideModal(groupData) {
+        if (!groupData) {
+            console.error('No group data provided');
+            return;
+        }
+        
+        currentGiftCardGroup = groupData;
+        selectedGiftCardSku = null;
+        
+        // Set modal title
+        const titleEl = document.getElementById('giftcard-modal-title');
+        if (titleEl) {
+            titleEl.textContent = 'Send ' + (groupData.productName || 'Gift Card') + ' Gift Card';
+        }
+        
+        // Set image
+        const imgEl = document.getElementById('giftcard-modal-image');
+        const placeholderEl = document.getElementById('giftcard-modal-placeholder');
+        if (imgEl && placeholderEl) {
+            if (groupData.imageUrl) {
+                imgEl.src = groupData.imageUrl;
+                imgEl.style.display = 'block';
+                placeholderEl.style.display = 'none';
+                
+                // Handle image load error
+                imgEl.onerror = function() {
+                    this.style.display = 'none';
+                    placeholderEl.style.display = 'flex';
+                };
+                
+                // Handle successful image load
+                imgEl.onload = function() {
+                    this.style.display = 'block';
+                    placeholderEl.style.display = 'none';
+                };
+            } else {
+                imgEl.style.display = 'none';
+                placeholderEl.style.display = 'flex';
+            }
+        }
+        
+        // Set region text
+        const regionText = groupData.countryCode || 'All Regions';
+        const regionEl = document.getElementById('giftcard-region-text');
+        if (regionEl) {
+            regionEl.textContent = regionText;
+        }
+        
+        // Clear form
+        const nameInput = document.getElementById('giftcard-recipient-name');
+        const emailInput = document.getElementById('giftcard-recipient-email');
+        const errorDiv = document.getElementById('giftcard-slide-error');
+        const skuInput = document.getElementById('giftcard-selected-sku-id');
+        const productInput = document.getElementById('giftcard-product-name');
+        
+        if (nameInput) nameInput.value = '';
+        if (emailInput) emailInput.value = '';
+        if (errorDiv) {
+            errorDiv.style.display = 'none';
+            errorDiv.className = 'alert alert-danger';
+        }
+        if (skuInput) skuInput.value = '';
+        if (productInput) productInput.value = groupData.productName || '';
+        
+        // Render denominations
+        if (groupData.variants && groupData.variants.length > 0) {
+            renderGiftCardDenominations(groupData.variants);
+        } else {
+            console.error('No variants found in group data:', groupData);
+        }
+        
+        // Update wallet balance
+        updateGiftCardModalBalance();
+        
+        // Show modal - same pattern as topup modal
+        const modal = document.getElementById('sendGiftCardSlideModal');
+        if (!modal) {
+            console.error('Modal element not found: sendGiftCardSlideModal');
+            return;
+        }
+        
+        modal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+        
+        // Add event listeners for form validation
+        if (nameInput) {
+            nameInput.addEventListener('input', updateGiftCardButtonState);
+            nameInput.addEventListener('blur', updateGiftCardButtonState);
+        }
+        if (emailInput) {
+            emailInput.addEventListener('input', updateGiftCardButtonState);
+            emailInput.addEventListener('blur', updateGiftCardButtonState);
+        }
+    }
+    
+    function renderGiftCardDenominations(variants) {
+        const gridEl = document.getElementById('giftcard-denominations-grid');
+        const rangeSection = document.getElementById('giftcard-range-section');
+        gridEl.innerHTML = '';
+        
+        // Check if we have a single variant with a range (min !== max)
+        if (variants.length === 1) {
+            const variant = variants[0];
+            const minFace = variant.min?.faceValue || 0;
+            const maxFace = variant.max?.faceValue || minFace;
+            const minCharge = variant.min?.faceValueInWalletCurrency || minFace;
+            const maxCharge = variant.max?.faceValueInWalletCurrency || maxFace;
+            const allowDecimal = variant.allowDecimal !== false;
+            
+            // If it's a range, show slider/input instead of cards
+            if (minFace !== maxFace && maxFace > minFace) {
+                gridEl.style.display = 'none';
+                rangeSection.style.display = 'block';
+                
+                // Set up range slider and input
+                const slider = document.getElementById('giftcard-range-slider');
+                const input = document.getElementById('giftcard-range-amount');
+                const minHint = document.getElementById('giftcard-range-min');
+                const maxHint = document.getElementById('giftcard-range-max');
+                
+                slider.min = minCharge;
+                slider.max = maxCharge;
+                slider.step = allowDecimal ? 0.01 : 1;
+                slider.value = minCharge;
+                
+                input.min = minCharge;
+                input.max = maxCharge;
+                input.step = allowDecimal ? 0.01 : 1;
+                input.value = minCharge;
+                
+                minHint.textContent = 'Min: $' + minCharge.toFixed(2);
+                maxHint.textContent = 'Max: $' + maxCharge.toFixed(2);
+                
+                // Store variant data
+                selectedGiftCardSku = variant;
+                document.getElementById('giftcard-selected-sku-id').value = variant.skuId;
+                
+                // Sync slider and input
+                slider.addEventListener('input', function() {
+                    const value = parseFloat(this.value) || minCharge;
+                    input.value = value.toFixed(allowDecimal ? 2 : 0);
+                    if (selectedGiftCardSku) {
+                        selectedGiftCardSku.customAmount = value;
+                    }
+                    updateGiftCardButtonState();
+                });
+                
+                input.addEventListener('input', function() {
+                    let value = parseFloat(this.value) || 0;
+                    if (value < minCharge) value = minCharge;
+                    if (value > maxCharge) value = maxCharge;
+                    this.value = value.toFixed(allowDecimal ? 2 : 0);
+                    slider.value = value;
+                    if (selectedGiftCardSku) {
+                        selectedGiftCardSku.customAmount = value;
+                    }
+                    updateGiftCardButtonState();
+                });
+                
+                input.addEventListener('blur', function() {
+                    let value = parseFloat(this.value) || minCharge;
+                    if (value < minCharge) value = minCharge;
+                    if (value > maxCharge) value = maxCharge;
+                    this.value = value.toFixed(allowDecimal ? 2 : 0);
+                    slider.value = value;
+                    if (selectedGiftCardSku) {
+                        selectedGiftCardSku.customAmount = value;
+                    }
+                    updateGiftCardButtonState();
+                });
+                
+                // Initialize button state
+                updateGiftCardButtonState();
+                return;
+            }
+        }
+        
+        // Show cards for fixed amounts or multiple variants
+        gridEl.style.display = 'flex';
+        rangeSection.style.display = 'none';
+        
+        // Sort variants by face value
+        const sortedVariants = [...variants].sort((a, b) => {
+            const aVal = a.min?.faceValue || 0;
+            const bVal = b.min?.faceValue || 0;
+            return aVal - bVal;
+        });
+        
+        // Group into rows of 3
+        const rows = [];
+        for (let i = 0; i < sortedVariants.length; i += 3) {
+            rows.push(sortedVariants.slice(i, i + 3));
+        }
+        
+        rows.forEach(row => {
+            const rowEl = document.createElement('div');
+            rowEl.className = 'figma-giftcard-denominations-row';
+            
+            row.forEach(variant => {
+                const minFace = variant.min?.faceValue || 0;
+                const maxFace = variant.max?.faceValue || minFace;
+                const currency = variant.min?.faceValueCurrency || 'USD';
+                // Use faceValueInWalletCurrency if available (what user pays), otherwise faceValue
+                const chargeAmount = variant.min?.faceValueInWalletCurrency || minFace;
+                
+                // Format label - show the gift card value
+                let label = variant.productName || '';
+                if (minFace === maxFace) {
+                    label = variant.productName + ' ' + currency + ' ' + minFace.toFixed(2);
+                } else {
+                    label = variant.productName + ' ' + currency + ' ' + minFace.toFixed(2) + ' - ' + maxFace.toFixed(2);
+                }
+                
+                // Format price (what user pays from wallet)
+                const priceText = '$' + chargeAmount.toFixed(2);
+                
+                const itemEl = document.createElement('div');
+                itemEl.className = 'figma-giftcard-denomination-item';
+                itemEl.setAttribute('data-sku-id', variant.skuId);
+                itemEl.setAttribute('data-variant', JSON.stringify(variant));
+                
+                itemEl.innerHTML = `
+                    <p class="figma-giftcard-denomination-label">${label}</p>
+                    <p class="figma-giftcard-denomination-price">${priceText}</p>
+                `;
+                
+                itemEl.addEventListener('click', function() {
+                    // Remove selected class from all items
+                    document.querySelectorAll('.figma-giftcard-denomination-item').forEach(el => {
+                        el.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked item
+                    this.classList.add('selected');
+                    
+                    // Store selected SKU
+                    selectedGiftCardSku = JSON.parse(this.getAttribute('data-variant'));
+                    document.getElementById('giftcard-selected-sku-id').value = selectedGiftCardSku.skuId;
+                    
+                    // Update button state
+                    updateGiftCardButtonState();
+                });
+                
+                rowEl.appendChild(itemEl);
+            });
+            
+            gridEl.appendChild(rowEl);
+        });
+        
+        // Initialize button state
+        updateGiftCardButtonState();
+    }
+    
+    // Function to update button state based on form validation
+    function updateGiftCardButtonState() {
+        const nameInput = document.getElementById('giftcard-recipient-name');
+        const emailInput = document.getElementById('giftcard-recipient-email');
+        const btn = document.getElementById('btn-confirm-giftcard-slide');
+        
+        const hasName = nameInput && nameInput.value.trim().length > 0;
+        const hasEmail = emailInput && emailInput.value.trim().length > 0 && emailInput.value.includes('@');
+        const hasSelection = selectedGiftCardSku !== null;
+        
+        // For range input, also check if value is valid
+        const rangeSection = document.getElementById('giftcard-range-section');
+        const rangeInput = document.getElementById('giftcard-range-amount');
+        if (rangeSection && rangeSection.style.display !== 'none' && rangeInput) {
+            const rangeValue = parseFloat(rangeInput.value);
+            const min = parseFloat(rangeInput.min);
+            const max = parseFloat(rangeInput.max);
+            const hasValidRange = !isNaN(rangeValue) && rangeValue >= min && rangeValue <= max;
+            if (!hasValidRange) {
+                hasSelection = false;
+            }
+        }
+        
+        if (hasName && hasEmail && hasSelection) {
+            btn.disabled = false;
+            btn.classList.add('enabled');
+        } else {
+            btn.disabled = true;
+            btn.classList.remove('enabled');
+        }
+    }
+    
+    // Close gift card slide modal handlers
+    document.getElementById('closeGiftCardSlideModal').addEventListener('click', function() {
+        closeGiftCardSlideModal();
+    });
+    
+    document.getElementById('sendGiftCardSlideModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeGiftCardSlideModal();
+        }
+    });
+    
+    function closeGiftCardSlideModal() {
+        const modal = document.getElementById('sendGiftCardSlideModal');
+        modal.classList.remove('show');
+        document.body.style.overflow = '';
+        currentGiftCardGroup = null;
+        selectedGiftCardSku = null;
+        
+        // Reset button state
+        const btn = document.getElementById('btn-confirm-giftcard-slide');
+        if (btn) {
+            btn.disabled = true;
+            btn.classList.remove('enabled');
+        }
+    }
+    
+    // Set up gift card item click handlers (after functions are defined)
+    function setupGiftCardClickHandlers() {
+        // Direct handlers - attach to each gift card item
+        function attachHandlers() {
+            document.querySelectorAll('.figma-gift-card-item').forEach(function(item) {
+                if (!item.hasAttribute('data-handler-attached')) {
+                    item.setAttribute('data-handler-attached', 'true');
+                    item.style.cursor = 'pointer';
+                    
+                    item.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        console.log('Gift card clicked!');
+                        try {
+                            const groupDataStr = this.getAttribute('data-group');
+                            console.log('Data string:', groupDataStr ? 'Found' : 'Not found');
+                            if (groupDataStr) {
+                                const groupData = JSON.parse(groupDataStr);
+                                console.log('Opening modal with:', groupData.productName);
+                                openGiftCardSlideModal(groupData);
+                            } else {
+                                console.error('No data-group attribute found');
+                            }
+                        } catch (error) {
+                            console.error('Error in gift card click handler:', error);
+                        }
+                        return false;
+                    });
+                }
+            });
+        }
+        
+        // Try immediately
+        attachHandlers();
+        
+        // Also try after a delay in case elements aren't ready yet
+        setTimeout(attachHandlers, 100);
+        setTimeout(attachHandlers, 500);
+        setTimeout(attachHandlers, 1000);
+        
+        // Event delegation as backup
+        document.addEventListener('click', function(e) {
+            const giftCardItem = e.target.closest('.figma-gift-card-item');
+            if (giftCardItem && !giftCardItem.hasAttribute('data-handler-attached')) {
+                console.log('Delegation handler triggered');
+                e.preventDefault();
+                e.stopPropagation();
+                try {
+                    const groupDataStr = giftCardItem.getAttribute('data-group');
+                    if (groupDataStr) {
+                        const groupData = JSON.parse(groupDataStr);
+                        openGiftCardSlideModal(groupData);
+                    }
+                } catch (error) {
+                    console.error('Error handling gift card click:', error);
+                }
+            }
+        });
+    }
+    
+    // Set up handlers
+    setupGiftCardClickHandlers();
+    
+    // Handle confirm gift card slide button
+    document.getElementById('btn-confirm-giftcard-slide').addEventListener('click', function() {
+        const recipientName = document.getElementById('giftcard-recipient-name').value.trim();
+        const recipientEmail = document.getElementById('giftcard-recipient-email').value.trim();
+        const errorDiv = document.getElementById('giftcard-slide-error');
+        const confirmBtn = document.getElementById('btn-confirm-giftcard-slide');
+        
+        // Reset error
+        errorDiv.style.display = 'none';
+        
+        // Validate recipient name
+        if (!recipientName) {
+            errorDiv.textContent = 'Recipient name is required.';
+            errorDiv.style.display = 'block';
+            document.getElementById('giftcard-recipient-name').focus();
+            return;
+        }
+        
+        // Validate recipient email
+        if (!recipientEmail || !recipientEmail.includes('@')) {
+            errorDiv.textContent = 'Valid recipient email is required.';
+            errorDiv.style.display = 'block';
+            document.getElementById('giftcard-recipient-email').focus();
+            return;
+        }
+        
+        // Check if using range input
+        const rangeSection = document.getElementById('giftcard-range-section');
+        const rangeInput = document.getElementById('giftcard-range-amount');
+        let chargeAmount = 0;
+        let minFace = 0;
+        let maxFace = 0;
+        let currency = 'USD';
+        let allowDecimal = true;
+        let skuId = 0;
+        
+        if (rangeSection && rangeSection.style.display !== 'none' && rangeInput && selectedGiftCardSku) {
+            // Range-based card
+            chargeAmount = parseFloat(rangeInput.value) || 0;
+            minFace = selectedGiftCardSku.min?.faceValue || 0;
+            maxFace = selectedGiftCardSku.max?.faceValue || minFace;
+            currency = selectedGiftCardSku.min?.faceValueCurrency || 'USD';
+            allowDecimal = selectedGiftCardSku.allowDecimal !== false;
+            skuId = selectedGiftCardSku.skuId;
+            
+            // Validate range
+            const minCharge = selectedGiftCardSku.min?.faceValueInWalletCurrency || minFace;
+            const maxCharge = selectedGiftCardSku.max?.faceValueInWalletCurrency || maxFace;
+            
+            if (chargeAmount < minCharge || chargeAmount > maxCharge) {
+                errorDiv.textContent = 'Amount must be between $' + minCharge.toFixed(2) + ' and $' + maxCharge.toFixed(2);
+                errorDiv.style.display = 'block';
+                return;
+            }
+        } else {
+            // Fixed denomination card
+            if (!selectedGiftCardSku) {
+                errorDiv.textContent = 'Please select a gift card amount.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            minFace = selectedGiftCardSku.min?.faceValue || 0;
+            maxFace = selectedGiftCardSku.max?.faceValue || minFace;
+            // Use faceValueInWalletCurrency if available (what user pays), otherwise faceValue
+            chargeAmount = selectedGiftCardSku.min?.faceValueInWalletCurrency || minFace;
+            currency = selectedGiftCardSku.min?.faceValueCurrency || 'USD';
+            allowDecimal = selectedGiftCardSku.allowDecimal !== false;
+            skuId = selectedGiftCardSku.skuId;
+        }
+        
+        const formData = {
+            skuId: skuId,
+            skuName: selectedGiftCardSku?.skuName || currentGiftCardGroup.productName,
+            amount: chargeAmount,
+            recipientName: recipientName,
+            recipientEmail: recipientEmail,
+            minValue: minFace,
+            maxValue: maxFace,
+            allowDecimal: allowDecimal,
+            currency: currency,
+        };
+        
+        // Disable button and show loading
+        confirmBtn.disabled = true;
+        const originalText = confirmBtn.innerHTML;
+        confirmBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Processing...';
+        
+        // Send purchase request
+        fetch('{{ route("digital-items.purchase-gift-card") }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+            },
+            body: JSON.stringify(formData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Success!
+                errorDiv.className = 'alert alert-success';
+                errorDiv.innerHTML = '<i class="fa fa-check-circle"></i> ' + data.message;
+                errorDiv.style.display = 'block';
+                
+                // Clear form
+                document.getElementById('giftcard-recipient-name').value = '';
+                document.getElementById('giftcard-recipient-email').value = '';
+                document.querySelectorAll('.figma-giftcard-denomination-item').forEach(el => {
+                    el.classList.remove('selected');
+                });
+                selectedGiftCardSku = null;
+                
+                // Show success for 2 seconds then close
+                setTimeout(function() {
+                    closeGiftCardSlideModal();
+                    
+                    // Reload wallet balance
+                    loadWalletBalance();
+                    
+                    // Show success notification
+                    if (typeof toastr !== 'undefined') {
+                        toastr.success('Gift card sent successfully to ' + formData.recipientEmail);
+                    } else {
+                        alert('Gift card sent successfully to ' + formData.recipientEmail + '!\nNew balance: ' + (data.data.new_balance || 0).toFixed(2));
+                    }
+                    
+                    // Reset for next use
+                    errorDiv.className = 'alert alert-danger';
+                    errorDiv.style.display = 'none';
+                }, 2000);
+            } else {
+                // Error from server
+                errorDiv.className = 'alert alert-danger';
+                errorDiv.textContent = data.error || 'Failed to purchase gift card. Please try again.';
+                errorDiv.style.display = 'block';
+                
+                // Re-enable button
+                confirmBtn.disabled = false;
+                confirmBtn.innerHTML = originalText;
+            }
+        })
+        .catch(error => {
+            console.error('Purchase error:', error);
+            errorDiv.className = 'alert alert-danger';
+            errorDiv.textContent = 'Network error. Please check your connection and try again.';
+            errorDiv.style.display = 'block';
+            
+            // Re-enable button
+            confirmBtn.disabled = false;
+            confirmBtn.innerHTML = originalText;
+        });
+    });
+    
+
+    // =========================
     // Mobile Topups Integration
     // =========================
 
@@ -680,10 +2513,11 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('topup-success').style.display = 'none';
 
             // Populate product info
-            document.getElementById('topup-product-name').textContent = currentTopupProduct.productName || 'Topup Product';
-            document.getElementById('topup-operator-info').textContent =
-                (currentTopupProduct.operatorName || '') +
-                (currentTopupProduct.countryCode ? ' (' + currentTopupProduct.countryCode + ')' : '');
+            const operatorName = currentTopupProduct.operatorName || currentTopupProduct.productName || 'Topup Product';
+            const countryName = currentTopupProduct.countryName || currentTopupProduct.countryCode || '';
+            
+            document.getElementById('topup-product-name').textContent = operatorName;
+            document.getElementById('topup-operator-info').textContent = countryName;
 
             document.getElementById('topup-product-id').value = currentTopupProduct.productId || '';
             document.getElementById('topup-country-code').value = currentTopupProduct.countryCode || '';
@@ -709,12 +2543,21 @@ document.addEventListener('DOMContentLoaded', function() {
                     document.getElementById('topup-min-value').value = minFace || '';
                     document.getElementById('topup-max-value').value = maxFace || '';
 
+                    // Update price range display
+                    const priceRangeEl = document.getElementById('topup-price-range');
+                    if (minFace && maxFace && maxFace > 0 && minFace !== maxFace) {
+                        priceRangeEl.textContent = '$' + minFace.toFixed(2) + ' - $' + maxFace.toFixed(2);
+                    } else if (minFace && (!maxFace || maxFace === minFace)) {
+                        priceRangeEl.textContent = '$' + minFace.toFixed(2);
+                        document.getElementById('topup-amount').value = minFace.toFixed(2);
+                    }
+
+                    // Update amount range hint
                     const amountRangeEl = document.getElementById('topup-amount-range');
                     if (minFace && maxFace && maxFace > 0 && minFace !== maxFace) {
-                        amountRangeEl.textContent = '(' + minFace.toFixed(2) + ' - ' + maxFace.toFixed(2) + ')';
+                        amountRangeEl.textContent = 'Min: ' + minFace.toFixed(2) + ', Max: ' + maxFace.toFixed(2);
                     } else if (minFace && (!maxFace || maxFace === minFace)) {
-                        amountRangeEl.textContent = '(' + minFace.toFixed(2) + ')';
-                        document.getElementById('topup-amount').value = minFace.toFixed(2);
+                        amountRangeEl.textContent = 'Min: ' + minFace.toFixed(2) + ', Max: ' + minFace.toFixed(2);
                     }
 
                     // Phone format helper
@@ -736,10 +2579,29 @@ document.addEventListener('DOMContentLoaded', function() {
                     errDiv.style.display = 'block';
                 });
 
-            // Show modal
-            $('#sendTopupModal').modal('show');
+            // Show modal - slide in from right
+            const modal = document.getElementById('sendTopupModal');
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
         });
     });
+
+    // Close modal handlers
+    document.getElementById('closeTopupModal').addEventListener('click', function() {
+        closeTopupModal();
+    });
+
+    document.getElementById('sendTopupModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeTopupModal();
+        }
+    });
+
+    function closeTopupModal() {
+        const modal = document.getElementById('sendTopupModal');
+        modal.classList.remove('show');
+        document.body.style.overflow = '';
+    }
 
     function validateTopupForm() {
         const mobile = document.getElementById('topup-mobile').value.trim();
@@ -870,7 +2732,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 loadWalletBalance();
 
                 setTimeout(function() {
-                    $('#sendTopupModal').modal('hide');
+                    closeTopupModal();
                     successDiv.style.display = 'none';
                 }, 2000);
             } else {
@@ -891,4 +2753,5 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 @endsection
+
 
