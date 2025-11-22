@@ -1189,7 +1189,7 @@ body {
                                 <i class="fa fa-spinner fa-spin"></i> Loading...
                             </strong>
                         </div>
-                        <button class="figma-manage-btn" onclick="window.location.href='#'">Manage</button>
+                        <a href="{{ route('wallet.index') }}" class="figma-manage-btn">Manage</a>
                     </div>
                 </div>
                 <div class="card-body" style="background: #fff; padding: 20px;">
