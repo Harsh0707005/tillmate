@@ -3618,9 +3618,9 @@
                         <div style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">{{ trans('file.Contact') }}</div>
                     </a>
                 @else
-                    <button data-bs-toggle="modal" data-bs-target="#signupModal" data-free="1" data-package_id="{{ $packages->first()->id ?? '' }}" class="signup-btn" style="z-index:100; padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; border: none; cursor: pointer;">
+                    <a href="{{ route('onboarding', ['package_id' => $packages->first()->id ?? 1]) }}" class="signup-btn" style="z-index:100; padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; border: none; cursor: pointer; text-decoration: none;">
                         <div style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Start Your Free Trial</div>
-                    </button>
+                    </a>
                 @endif
             </div>
             
@@ -3643,7 +3643,7 @@
                     @if($general_setting->disable_frontend_signup)
                         <a class="button style2 mt-2" href="{{ url('/') }}#contact">{{ trans('file.Contact') }}</a>
                     @else
-                        <button data-bs-toggle="modal" data-bs-target="#signupModal" data-free="{{ $package->is_free_trial }}" data-package_id="{{ $package->id }}" class="button style2 d-block w-100 signup-btn mt-2">Sign Up</button>
+                        <a href="{{ route('onboarding', ['package_id' => $package->id]) }}" class="button style2 d-block w-100 signup-btn mt-2" style="text-decoration: none; display: inline-block;">Sign Up</a>
                     @endif
                 </div>
                 <div class="d-flex justify-content-between">

@@ -230,6 +230,17 @@ class LandingPageController extends Controller
         return view('landlord.signup', compact('request', 'terms_and_condition_page'));
     }
 
+    public function onboarding(Request $request)
+    {
+        $general_setting = Cache::remember('general_setting', 60*60*24*365, function () {
+            return DB::table('general_settings')->latest()->first();
+        });
+        
+        $package_id = $request->query('package_id', 1);
+        
+        return view('landlord.onboarding', compact('general_setting', 'package_id'));
+    }
+
     public function updateTenantDB()
     {
         if(!env('USER_VERIFIED'))

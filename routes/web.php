@@ -89,6 +89,7 @@ Route::controller(landlord\LandingPageController::class)->group(function () {
     else {
         Route::get('/', 'index');
     }
+    Route::get('onboarding', 'onboarding')->name('onboarding');
     //Route::get('sign-up', 'signUp')->name('signup');
     Route::post('send-otp', 'sendOTP')->name('send.otp');
     Route::post('verify-otp', 'verifyOTP')->name('verify.otp');
