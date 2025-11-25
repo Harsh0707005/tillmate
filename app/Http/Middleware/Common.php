@@ -62,12 +62,30 @@ class Common
         }
         $currency = Cache::remember('currency', 60*60*24*365, function () {
             $settingData = DB::table('general_settings')->select('currency')->latest()->first();
-            return \App\Models\Currency::find($settingData->currency);
+            if ($settingData && $settingData->currency) {
+                return \App\Models\Currency::find($settingData->currency);
+            }
+            return null;
         });
 
         View::share('general_setting', $general_setting);
         View::share('currency', $currency);
-        config(['staff_access' => $general_setting->staff_access, 'is_packing_slip' => $general_setting->is_packing_slip, 'date_format' => $general_setting->date_format, 'currency' => $currency->code, 'currency_position' => $general_setting->currency_position, 'decimal' => $general_setting->decimal, 'is_zatca' => $general_setting->is_zatca, 'company_name' => $general_setting->company_name, 'vat_registration_number' => $general_setting->vat_registration_number, 'without_stock' => $general_setting->without_stock, 'addons' => $general_setting->modules]);
+        
+        // Build config array with null checks
+        $configArray = [
+            'staff_access' => $general_setting->staff_access ?? null,
+            'is_packing_slip' => $general_setting->is_packing_slip ?? null,
+            'date_format' => $general_setting->date_format ?? null,
+            'currency' => $currency->code ?? ($general_setting->currency ?? 'USD'),
+            'currency_position' => $general_setting->currency_position ?? null,
+            'decimal' => $general_setting->decimal ?? null,
+            'is_zatca' => $general_setting->is_zatca ?? null,
+            'company_name' => $general_setting->company_name ?? null,
+            'vat_registration_number' => $general_setting->vat_registration_number ?? null,
+            'without_stock' => $general_setting->without_stock ?? null,
+            'addons' => $general_setting->modules ?? null
+        ];
+        config($configArray);
 
         $alert_product = DB::table('products')->where('is_active', true)->whereColumn('alert_quantity', '>', 'qty')->count();
         $dso_alert_product = DB::table('dso_alerts')->select('number_of_products')->whereDate('created_at', date("Y-m-d"))->first();

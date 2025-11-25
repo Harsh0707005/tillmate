@@ -48,6 +48,7 @@ use App\Http\Controllers\SettingController;
 use App\Http\Controllers\StockCountController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\TableController;
+use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\TaxController;
 use App\Http\Controllers\TransferController;
 use App\Http\Controllers\UnitController;
@@ -97,6 +98,14 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
         });
 
         Route::get('update-coupon', [CouponController::class, 'updateCoupon']);
+
+        // Onboarding routes (accessible before auth, but will check auth in controller)
+        Route::controller(OnboardingController::class)->group(function () {
+            Route::get('onboarding', 'welcome')->name('onboarding.welcome');
+            Route::get('onboarding/step/{step}', 'step')->name('onboarding.step');
+            Route::post('onboarding/step/{step}', 'updateStep')->name('onboarding.update');
+            Route::post('onboarding/skip', 'skip')->name('onboarding.skip');
+        });
 
         Auth::routes();
         Route::get('/documentation', [HomeController::class, 'documentation']);

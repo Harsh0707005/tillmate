@@ -78,9 +78,16 @@ class LoginController extends Controller
         {
             setcookie('login_now', 1, time() + (86400 * 1), "/");
             
+            $user = auth()->user();
+            
+            // Check if user needs onboarding
+            if (empty($user->phone) || $user->onboarding_completed == false) {
+                return redirect()->route('onboarding.welcome');
+            }
+            
             // Check if user is a cashier (role_id = 4) with sales-add permission, redirect to POS
-            if(auth()->user()->role_id == 4) {
-                $role = \Spatie\Permission\Models\Role::find(auth()->user()->role_id);
+            if($user->role_id == 4) {
+                $role = \Spatie\Permission\Models\Role::find($user->role_id);
                 if($role && $role->hasPermissionTo('sales-add')) {
                     return redirect('/pos');
                 }
