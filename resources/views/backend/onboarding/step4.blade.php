@@ -41,16 +41,16 @@
             max-width: 100%;
             background: white;
             border-radius: 12px;
-            padding: 40px 120px;
+            padding: 40px 60px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
-            min-height: 100vh;
+            min-height: calc(100vh - 24px);
         }
-        @media (max-width: 1200px) {
+        @media (max-width: 768px) {
             .left-panel {
-                padding: 40px 60px;
+                padding: 24px 20px;
             }
         }
         .right-panel {
@@ -168,6 +168,27 @@
             font-weight: 500;
             text-decoration: none;
         }
+        .error-message {
+            padding: 12px 16px;
+            background: #FEE2E2;
+            border-radius: 8px;
+            border: 1px solid #FCA5A5;
+            color: #991B1B;
+            font-size: 14px;
+            display: none;
+        }
+        .error-message.show {
+            display: block;
+        }
+        .info-message {
+            padding: 12px 16px;
+            background: #DBEAFE;
+            border-radius: 8px;
+            border: 1px solid #93C5FD;
+            color: #1E40AF;
+            font-size: 14px;
+            margin-top: 16px;
+        }
     </style>
 </head>
 <body>
@@ -177,21 +198,27 @@
                 <div class="form-content">
                     <h1 class="form-title">Subscription Payment Setup</h1>
 
+                    <div id="error-message" class="error-message"></div>
+
+                    <div class="info-message">
+                        <strong>Note:</strong> You can skip this step and set up payment later from your dashboard. Your trial period will begin immediately.
+                    </div>
+
                     <form id="payment-form">
                         @csrf
-                        
+
                         <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex;">
                             <div class="input-group-custom">
                                 <label class="input-label">Card Number</label>
                                 <div class="input-field-wrapper">
-                                    <input type="text" name="card_number" id="card_number" class="input-field" placeholder="Enter your card number" maxlength="19">
+                                    <input type="text" name="card_number" id="card_number" class="input-field" placeholder="1234 5678 9012 3456" maxlength="19">
                                 </div>
                             </div>
 
                             <div class="input-group-custom">
                                 <label class="input-label">Card Owner Name</label>
                                 <div class="input-field-wrapper">
-                                    <input type="text" name="card_owner" id="card_owner" class="input-field" placeholder="Enter the card's owner name">
+                                    <input type="text" name="card_owner" id="card_owner" class="input-field" placeholder="John Doe">
                                 </div>
                             </div>
 
@@ -199,21 +226,21 @@
                                 <div class="input-group-custom" style="flex: 1;">
                                     <label class="input-label">Expiry Date</label>
                                     <div class="input-field-wrapper">
-                                        <input type="text" name="expiry_date" id="expiry_date" class="input-field" placeholder="Enter card's expiry date" maxlength="5">
+                                        <input type="text" name="expiry_date" id="expiry_date" class="input-field" placeholder="MM/YY" maxlength="5">
                                     </div>
                                 </div>
 
                                 <div class="input-group-custom" style="flex: 1;">
                                     <label class="input-label">CVV</label>
                                     <div class="input-field-wrapper">
-                                        <input type="text" name="cvv" id="cvv" class="input-field" placeholder="Enter 3-digits CVV" maxlength="3">
+                                        <input type="text" name="cvv" id="cvv" class="input-field" placeholder="123" maxlength="3">
                                     </div>
                                 </div>
                             </div>
                         </div>
 
                         <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
-                            <button type="button" class="btn-secondary-custom" id="skip-btn" onclick="skipPayment()">Skip Payment Setup</button>
+                            <button type="button" class="btn-secondary-custom" id="skip-btn" onclick="skipPayment()">Skip for Now</button>
                             <a href="{{ route('onboarding.step', 3) }}" class="btn-secondary-custom">Back</a>
                         </div>
                     </form>
@@ -316,8 +343,15 @@
         });
 
         function skipPayment() {
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.classList.remove('show');
+
+            const skipBtn = document.getElementById('skip-btn');
+            skipBtn.disabled = true;
+            skipBtn.textContent = 'Skipping...';
+
             const formData = $('<form>').append($('<input>').attr({type: 'hidden', name: '_token', value: '{{ csrf_token() }}'})).serialize();
-            
+
             $.ajax({
                 url: '{{ route("onboarding.update", 4) }}',
                 method: 'POST',
@@ -325,10 +359,22 @@
                 success: function(response) {
                     if (response.success) {
                         window.location.href = response.redirect || '/dashboard';
+                    } else {
+                        errorDiv.textContent = response.message || 'An error occurred';
+                        errorDiv.classList.add('show');
+                        skipBtn.disabled = false;
+                        skipBtn.textContent = 'Skip for Now';
                     }
                 },
-                error: function() {
-                    alert('An error occurred. Please try again.');
+                error: function(xhr) {
+                    let errorMessage = 'An error occurred. Please try again.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMessage = xhr.responseJSON.message;
+                    }
+                    errorDiv.textContent = errorMessage;
+                    errorDiv.classList.add('show');
+                    skipBtn.disabled = false;
+                    skipBtn.textContent = 'Skip for Now';
                 }
             });
         }

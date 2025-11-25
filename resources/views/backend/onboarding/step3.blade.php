@@ -41,16 +41,16 @@
             max-width: 100%;
             background: white;
             border-radius: 12px;
-            padding: 40px 120px;
+            padding: 40px 60px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
-            min-height: 100vh;
+            min-height: calc(100vh - 24px);
         }
-        @media (max-width: 1200px) {
+        @media (max-width: 768px) {
             .left-panel {
-                padding: 40px 60px;
+                padding: 24px 20px;
             }
         }
         .right-panel {
@@ -218,6 +218,18 @@
             font-weight: 500;
             text-decoration: none;
         }
+        .error-message {
+            padding: 12px 16px;
+            background: #FEE2E2;
+            border-radius: 8px;
+            border: 1px solid #FCA5A5;
+            color: #991B1B;
+            font-size: 14px;
+            display: none;
+        }
+        .error-message.show {
+            display: block;
+        }
     </style>
 </head>
 <body>
@@ -226,6 +238,8 @@
             <div style="width: 100%;">
                 <div class="form-content">
                     <h1 class="form-title">POS Settings</h1>
+
+                    <div id="error-message" class="error-message"></div>
 
                     <form id="pos-form">
                         @csrf
@@ -244,24 +258,6 @@
                             <div class="hint-text">
                                 <div class="hint-icon"></div>
                                 <div class="hint-text-content">Choose the language Tillmate uses on your screens</div>
-                            </div>
-                        </div>
-
-                        <div class="input-group-custom">
-                            <label class="input-label">Timezone</label>
-                            <div class="input-field-wrapper">
-                                <div class="select-wrapper">
-                                    <select name="timezone" id="timezone" class="input-field" required>
-                                        <option value="America/New_York" {{ ($general_setting->timezone ?? 'America/New_York') == 'America/New_York' ? 'selected' : '' }}>Eastern Time (GMT-5)</option>
-                                        <option value="America/Los_Angeles">Pacific Time (GMT-8)</option>
-                                        <option value="America/Chicago">Central Time (GMT-6)</option>
-                                        <option value="America/Denver">Mountain Time (GMT-7)</option>
-                                        <option value="Europe/London">London (GMT+0)</option>
-                                        <option value="Asia/Dubai">Dubai (GMT+4)</option>
-                                        <option value="Asia/Kolkata">Kolkata (GMT+5:30)</option>
-                                    </select>
-                                    <div class="select-arrow"></div>
-                                </div>
                             </div>
                         </div>
 
@@ -363,7 +359,10 @@
     <script>
         document.getElementById('pos-form').addEventListener('submit', function(e) {
             e.preventDefault();
-            
+
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.classList.remove('show');
+
             const formData = $(this).serialize();
             const submitBtn = document.getElementById('submit-btn');
             submitBtn.disabled = true;
@@ -377,13 +376,22 @@
                     if (response.success) {
                         window.location.href = '{{ route("onboarding.step", 4) }}';
                     } else {
-                        alert(response.message || 'An error occurred');
+                        errorDiv.textContent = response.message || 'An error occurred';
+                        errorDiv.classList.add('show');
                         submitBtn.disabled = false;
                         submitBtn.textContent = 'Continue';
                     }
                 },
                 error: function(xhr) {
-                    alert('An error occurred. Please try again.');
+                    let errorMessage = 'An error occurred. Please try again.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMessage = xhr.responseJSON.message;
+                    } else if (xhr.responseJSON && xhr.responseJSON.errors) {
+                        const errors = Object.values(xhr.responseJSON.errors).flat();
+                        errorMessage = errors.join(', ');
+                    }
+                    errorDiv.textContent = errorMessage;
+                    errorDiv.classList.add('show');
                     submitBtn.disabled = false;
                     submitBtn.textContent = 'Continue';
                 }

@@ -41,16 +41,16 @@
             max-width: 100%;
             background: white;
             border-radius: 12px;
-            padding: 40px 120px;
+            padding: 40px 60px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
-            min-height: 100vh;
+            min-height: calc(100vh - 24px);
         }
-        @media (max-width: 1200px) {
+        @media (max-width: 768px) {
             .left-panel {
-                padding: 40px 60px;
+                padding: 24px 20px;
             }
         }
         .right-panel {
@@ -261,6 +261,18 @@
             font-weight: 500;
             text-decoration: none;
         }
+        .error-message {
+            padding: 12px 16px;
+            background: #FEE2E2;
+            border-radius: 8px;
+            border: 1px solid #FCA5A5;
+            color: #991B1B;
+            font-size: 14px;
+            display: none;
+        }
+        .error-message.show {
+            display: block;
+        }
     </style>
 </head>
 <body>
@@ -269,6 +281,8 @@
             <div style="width: 100%;">
                 <div class="form-content">
                     <h1 class="form-title">Business Information</h1>
+
+                    <div id="error-message" class="error-message"></div>
 
                     <form id="business-form" enctype="multipart/form-data">
                         @csrf
@@ -301,47 +315,18 @@
                         </div>
 
                         <div class="input-group-custom">
-                            <label class="input-label">Store Address</label>
+                            <label class="input-label">Currency</label>
                             <div class="input-field-wrapper">
-                                <i class="fa fa-map-marker" style="color: #030712;"></i>
-                                <input type="text" name="address" id="address" class="input-field" placeholder="Where your store operate" value="{{ $general_setting->address ?? '' }}">
-                            </div>
-                        </div>
-
-                        <div style="display: flex; gap: 16px;">
-                            <div class="input-group-custom" style="width: 300px;">
-                                <label class="input-label">Country</label>
-                                <div class="input-field-wrapper">
-                                    <i class="fa fa-globe" style="color: #030712;"></i>
-                                    <div class="select-wrapper">
-                                        <select name="country" id="country" class="select-field">
-                                            <option value="">Select your country</option>
-                                            @php $countryValue = $general_setting->country ?? ''; @endphp
-                                            <option value="United States" {{ $countryValue === 'United States' ? 'selected' : '' }}>United States</option>
-                                            <option value="United Kingdom" {{ $countryValue === 'United Kingdom' ? 'selected' : '' }}>United Kingdom</option>
-                                            <option value="Jamaica" {{ $countryValue === 'Jamaica' ? 'selected' : '' }}>Jamaica</option>
-                                            <option value="India" {{ $countryValue === 'India' ? 'selected' : '' }}>India</option>
-                                            <option value="Other" {{ $countryValue === 'Other' ? 'selected' : '' }}>Other</option>
-                                        </select>
-                                        <div class="select-arrow"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="input-group-custom" style="flex: 1;">
-                                <label class="input-label">Currency</label>
-                                <div class="input-field-wrapper">
-                                    <div class="select-wrapper">
-                                        @php $currencyValue = $general_setting->currency ?? 'USD'; @endphp
-                                        <select name="currency" id="currency" class="select-field">
-                                            <option value="USD" {{ $currencyValue === 'USD' ? 'selected' : '' }}>USD - US Dollar</option>
-                                            <option value="EUR" {{ $currencyValue === 'EUR' ? 'selected' : '' }}>EUR - Euro</option>
-                                            <option value="GBP" {{ $currencyValue === 'GBP' ? 'selected' : '' }}>GBP - British Pound</option>
-                                            <option value="JMD" {{ $currencyValue === 'JMD' ? 'selected' : '' }}>JMD - Jamaican Dollar</option>
-                                            <option value="INR" {{ $currencyValue === 'INR' ? 'selected' : '' }}>INR - Indian Rupee</option>
-                                        </select>
-                                        <div class="select-arrow"></div>
-                                    </div>
+                                <div class="select-wrapper">
+                                    @php $currencyValue = $general_setting->currency ?? 'USD'; @endphp
+                                    <select name="currency" id="currency" class="select-field">
+                                        <option value="USD" {{ $currencyValue === 'USD' ? 'selected' : '' }}>USD - US Dollar</option>
+                                        <option value="EUR" {{ $currencyValue === 'EUR' ? 'selected' : '' }}>EUR - Euro</option>
+                                        <option value="GBP" {{ $currencyValue === 'GBP' ? 'selected' : '' }}>GBP - British Pound</option>
+                                        <option value="JMD" {{ $currencyValue === 'JMD' ? 'selected' : '' }}>JMD - Jamaican Dollar</option>
+                                        <option value="INR" {{ $currencyValue === 'INR' ? 'selected' : '' }}>INR - Indian Rupee</option>
+                                    </select>
+                                    <div class="select-arrow"></div>
                                 </div>
                             </div>
                         </div>
@@ -438,7 +423,10 @@
         // Form submission
         document.getElementById('business-form').addEventListener('submit', function(e) {
             e.preventDefault();
-            
+
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.classList.remove('show');
+
             const formData = new FormData(this);
             const submitBtn = document.getElementById('submit-btn');
             submitBtn.disabled = true;
@@ -454,7 +442,8 @@
                     if (response.success) {
                         window.location.href = '{{ route("onboarding.step", 3) }}';
                     } else {
-                        alert(response.message || 'An error occurred');
+                        errorDiv.textContent = response.message || 'An error occurred';
+                        errorDiv.classList.add('show');
                         submitBtn.disabled = false;
                         submitBtn.textContent = 'Continue';
                     }
@@ -463,8 +452,12 @@
                     let errorMessage = 'An error occurred. Please try again.';
                     if (xhr.responseJSON && xhr.responseJSON.message) {
                         errorMessage = xhr.responseJSON.message;
+                    } else if (xhr.responseJSON && xhr.responseJSON.errors) {
+                        const errors = Object.values(xhr.responseJSON.errors).flat();
+                        errorMessage = errors.join(', ');
                     }
-                    alert(errorMessage);
+                    errorDiv.textContent = errorMessage;
+                    errorDiv.classList.add('show');
                     submitBtn.disabled = false;
                     submitBtn.textContent = 'Continue';
                 }

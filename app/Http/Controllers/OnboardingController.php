@@ -109,8 +109,6 @@ class OnboardingController extends Controller
             case 2: // Business Information
                 $request->validate([
                     'company_name' => 'required|string|max:255',
-                    'address' => 'nullable|string|max:500',
-                    'country' => 'nullable|string|max:255',
                     'currency' => 'nullable|string|max:10',
                     'business_logo' => 'nullable|image|mimes:png,jpg,jpeg|max:10240',
                 ]);
@@ -137,10 +135,7 @@ class OnboardingController extends Controller
                     $general_setting->save();
                     Cache::forget('general_setting');
                 }
-                
-                // Note: address and country fields are not stored as they don't exist in general_settings table
-                // If needed, these can be stored in the users table or another appropriate location
-                
+
                 return response()->json([
                     'success' => true,
                     'message' => 'Business information updated successfully',
@@ -151,17 +146,14 @@ class OnboardingController extends Controller
                 // Store POS settings in general_settings or user preferences
                 $general_setting = GeneralSetting::latest()->first();
                 if ($general_setting) {
-                    // Update currency
+                    // Update currency if provided
                     if ($request->filled('currency')) {
                         $general_setting->currency = $request->currency;
                     }
                     $general_setting->save();
                     Cache::forget('general_setting');
                 }
-                
-                // Note: timezone and language fields are not stored as they don't exist in general_settings table
-                // If needed, these can be stored in the users table or another appropriate location
-                
+
                 return response()->json([
                     'success' => true,
                     'message' => 'POS settings updated successfully',

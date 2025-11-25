@@ -41,16 +41,16 @@
             max-width: 100%;
             background: white;
             border-radius: 12px;
-            padding: 40px 120px;
+            padding: 40px 60px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
-            min-height: 100vh;
+            min-height: calc(100vh - 24px);
         }
-        @media (max-width: 1200px) {
+        @media (max-width: 768px) {
             .left-panel {
-                padding: 40px 60px;
+                padding: 24px 20px;
             }
         }
         .right-panel {
@@ -260,6 +260,22 @@
             font-weight: 500;
             cursor: pointer;
             margin-top: 8px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .error-message {
+            padding: 12px 16px;
+            background: #FEE2E2;
+            border-radius: 8px;
+            border: 1px solid #FCA5A5;
+            color: #991B1B;
+            font-size: 14px;
+            display: none;
+        }
+        .error-message.show {
+            display: block;
         }
         .footer-links {
             display: flex;
@@ -340,6 +356,8 @@
 
             <div class="form-content">
                 <h1 class="form-title">Profile Setup</h1>
+
+                <div id="error-message" class="error-message"></div>
 
                 <form id="profile-form" enctype="multipart/form-data">
                     @csrf
@@ -518,15 +536,19 @@
         // Form submission
         document.getElementById('profile-form').addEventListener('submit', function(e) {
             e.preventDefault();
-            
+
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.classList.remove('show');
+
             const password = document.getElementById('password').value;
             const passwordConfirmation = document.getElementById('password_confirmation').value;
-            
+
             if (password && password !== passwordConfirmation) {
-                alert('Passwords do not match');
+                errorDiv.textContent = 'Passwords do not match';
+                errorDiv.classList.add('show');
                 return;
             }
-            
+
             const formData = new FormData(this);
             const submitBtn = document.getElementById('submit-btn');
             submitBtn.disabled = true;
@@ -542,7 +564,8 @@
                     if (response.success) {
                         window.location.href = '{{ route("onboarding.step", 2) }}';
                     } else {
-                        alert(response.message || 'An error occurred');
+                        errorDiv.textContent = response.message || 'An error occurred';
+                        errorDiv.classList.add('show');
                         submitBtn.disabled = false;
                         submitBtn.textContent = 'Continue';
                     }
@@ -551,8 +574,12 @@
                     let errorMessage = 'An error occurred. Please try again.';
                     if (xhr.responseJSON && xhr.responseJSON.message) {
                         errorMessage = xhr.responseJSON.message;
+                    } else if (xhr.responseJSON && xhr.responseJSON.errors) {
+                        const errors = Object.values(xhr.responseJSON.errors).flat();
+                        errorMessage = errors.join(', ');
                     }
-                    alert(errorMessage);
+                    errorDiv.textContent = errorMessage;
+                    errorDiv.classList.add('show');
                     submitBtn.disabled = false;
                     submitBtn.textContent = 'Continue';
                 }
