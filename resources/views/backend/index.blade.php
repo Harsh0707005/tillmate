@@ -2,6 +2,12 @@
 @section('content')
 
 <style>
+/* Font mapping for Geist - map 'Geist' to 'Geist Sans Variable' for compatibility */
+*[style*="font-family: 'Geist'"],
+*[style*="font-family: Geist"] {
+    font-family: 'Geist Sans Variable', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
 /* Enhanced Dashboard Styling */
 .bg-gradient-primary {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -160,7 +166,7 @@
 .wrapper.count-title .count-number {
     align-self: stretch;
     color: #030712;
-    font-family: 'Geist', sans-serif;
+    font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif;
     font-size: 28px;
     font-style: normal;
     font-weight: 500;
@@ -172,7 +178,7 @@
 .wrapper.count-title .name {
     color: #161924;
     text-align: left;
-    font-family: 'Geist', sans-serif;
+    font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif;
     font-size: 16px;
     font-style: normal;
     font-weight: 500;

@@ -166,10 +166,15 @@
   <link rel="stylesheet" href="<?php echo asset('../../css/custom-rtl.css') ?>" type="text/css" id="custom-style">
   @endif
   @endif
-  <!-- Google fonts - Inter -->
+  <!-- Google fonts - Inter, Public Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Geist font via jsDelivr CDN (Geist is not available on Google Fonts, it's a Vercel font) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-sans@5.0.3/index.css" rel="stylesheet">
 
   @stack('css')
   <style>
