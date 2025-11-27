@@ -74,6 +74,15 @@ class DigitalItemsController extends Controller
                     $allGiftCards = array_values($allGiftCards);
                 }
 
+                // Filter out Visa and MasterCard giftcards
+                $allGiftCards = array_filter($allGiftCards, function ($card) {
+                    $productName = strtolower($card['productName'] ?? '');
+                    return stripos($productName, 'visa') === false && 
+                           stripos($productName, 'mastercard') === false &&
+                           stripos($productName, 'master card') === false;
+                });
+                $allGiftCards = array_values($allGiftCards);
+
                 // Group by productName
                 $groupedCards = [];
                 foreach ($allGiftCards as $card) {
@@ -175,6 +184,15 @@ class DigitalItemsController extends Controller
                 });
                 $allGiftCards = array_values($allGiftCards);
             }
+
+            // Filter out Visa and MasterCard giftcards
+            $allGiftCards = array_filter($allGiftCards, function ($card) {
+                $productName = strtolower($card['productName'] ?? '');
+                return stripos($productName, 'visa') === false && 
+                       stripos($productName, 'mastercard') === false &&
+                       stripos($productName, 'master card') === false;
+            });
+            $allGiftCards = array_values($allGiftCards);
 
             // Group by productName
             $groupedCards = [];
