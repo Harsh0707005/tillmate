@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Schema;
 use Auth;
 use App\Models\Language;
 use Illuminate\Support\Facades\Cache;
+use Carbon\Carbon;
 
 class Common
 {
@@ -30,6 +31,21 @@ class Common
         $todayDate = date("Y-m-d");
         if(config('database.connections.saleprosaas_landlord')) {
             $subdomain = $this->getTenantId();
+            
+            // Check tenant expiry date from landlord database (for trial expiry)
+            if (function_exists('tenant') && tenant()) {
+                $tenant = tenant();
+                if ($tenant && isset($tenant->expiry_date) && $tenant->expiry_date) {
+                    $tenantExpiryDate = date("Y-m-d", strtotime($tenant->expiry_date));
+                    if ($todayDate > $tenantExpiryDate) {
+                        // Trial/subscription expired - block access
+                        auth()->logout();
+                        return redirect('https://'.env('CENTRAL_DOMAIN').'/contact-for-renewal?id='.$subdomain);
+                    }
+                }
+            }
+            
+            // Also check general_settings expiry_date (legacy check)
             if($general_setting->expiry_date) {
                 $expiry_date = date("Y-m-d", strtotime($general_setting->expiry_date));
                 if($todayDate > $expiry_date) {
@@ -116,6 +132,48 @@ class Common
             return DB::table('categories')->where('is_active', true)->get();
         });
         View::share('categories_list', $categories_list);
+
+        // Share trial information for banner display
+        $trialDaysRemaining = null;
+        $isOnTrial = false;
+        $trialExpired = false;
+        
+        if (function_exists('tenant') && tenant()) {
+            try {
+                $tenant = tenant();
+                $tenantId = $tenant->id ?? null;
+                
+                if ($tenant && isset($tenant->expiry_date) && $tenant->expiry_date) {
+                    $expiryDate = Carbon::parse($tenant->expiry_date);
+                    $now = Carbon::now();
+                    
+                    // Get package to check if it's a free trial package
+                    $packageId = $tenant->package_id ?? null;
+                    if (!$packageId) {
+                        $packageId = $general_setting->package_id ?? null;
+                    }
+                    
+                    if ($packageId) {
+                        $package = \App\Models\landlord\Package::on('saleprosaas_landlord')->find($packageId);
+                        
+                        if ($package && $package->is_free_trial) {
+                            if ($expiryDate->isFuture()) {
+                                $trialDaysRemaining = max(0, $now->diffInDays($expiryDate, false));
+                                $isOnTrial = true;
+                            } else {
+                                $trialExpired = true;
+                            }
+                        }
+                    }
+                }
+            } catch (\Exception $e) {
+                // Silently fail - don't break the page if trial check fails
+            }
+        }
+        
+        View::share('trialDaysRemaining', $trialDaysRemaining);
+        View::share('isOnTrial', $isOnTrial);
+        View::share('trialExpired', $trialExpired);
 
         return $next($request);
     }

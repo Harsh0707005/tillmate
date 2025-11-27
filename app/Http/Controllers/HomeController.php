@@ -23,6 +23,8 @@ use App\Models\Product_Warehouse;
 use App\Models\Unit;
 use App\Models\landlord\Wallet;
 use App\Models\landlord\WalletTransaction;
+use App\Models\landlord\Tenant as LandlordTenant;
+use App\Models\landlord\Package;
 use Cache;
 use DB;
 use Auth;
@@ -35,6 +37,7 @@ use Illuminate\Support\Facades\Artisan;
 use Exception;
 use ZipArchive;
 use Illuminate\Support\Facades\File;
+use Carbon\Carbon;
 /*use vendor\autoload;
 use Mike42\Escpos\PrintConnectors\NetworkPrintConnector;
 use Mike42\Escpos\Printer;*/
@@ -853,7 +856,102 @@ class HomeController extends Controller
             ->take(5)
             ->get();
         
-        return view('backend.index', compact('revenue', 'purchase', 'expense', 'return', 'purchase_return', 'profit', 'payment_recieved', 'payment_sent', 'returns_data', 'month', 'yearly_sale_amount', 'yearly_purchase_amount', 'versionUpgradeData', 'payroll', 'stock_count', 'showQuickSetup', 'companyNameFilled', 'hasProducts', 'hasStock', 'hasStaff', 'hasIntegrations', 'todays_sales', 'mtd_sales', 'wallet_balance', 'stock_value', 'pos_sales', 'digital_items_sales', 'invoice_payments', 'subscription_sales', 'cash_amount', 'cards_amount', 'qr_amount', 'credit_iou_amount', 'wallet_amount', 'others_amount', 'total_payment_methods_amount', 'total_payment_methods_transactions', 'pos_sales_summary', 'pos_transactions_count', 'digital_sales_summary', 'digital_transactions_count', 'combined_sales_summary', 'combined_transactions_count', 'pos_margin', 'digital_margin', 'combined_margin', 'cashflow_chart_dates', 'cashflow_chart_sales', 'cashflow_chart_purchases', 'cashflow_chart_expenses', 'cashflow_chart_max_value', 'profit_chart_dates', 'profit_chart_sales', 'profit_chart_expenses', 'profit_chart_profits', 'profit_chart_max_abs_value', 'top_physical_products', 'top_digital_products', 'slow_moving_count', 'low_stock_count', 'out_of_stock_count', 'open_purchase_orders', 'pending_refunds', 'unpaid_invoices', 'register_status', 'register_status_text', 'total_customers', 'new_customers', 'returning_customers', 'outstanding_credit_customers', 'outstanding_credit_amount', 'top_spenders'));
+        // Get trial information if tenant is on trial (time-based, no Stripe required)
+        $trialDaysRemaining = null;
+        $isOnTrial = false;
+        $trialExpired = false;
+        
+        try {
+            // Get current tenant - try multiple methods
+            $tenant = null;
+            $tenantId = null;
+            
+            if (function_exists('tenant') && tenant()) {
+                $tenant = tenant();
+                $tenantId = $tenant->id ?? null;
+            } else {
+                // Fallback: get tenant ID from subdomain
+                $host = request()->getHost();
+                $subdomain = explode('.', $host)[0];
+                if ($subdomain && $subdomain !== 'www' && $subdomain !== env('CENTRAL_DOMAIN')) {
+                    $tenantId = $subdomain;
+                }
+            }
+            
+            // If we have tenant ID but not tenant object, fetch from landlord DB
+            if ($tenantId && !$tenant) {
+                $tenant = LandlordTenant::on('saleprosaas_landlord')->find($tenantId);
+            }
+            
+            if ($tenant) {
+                // Get package to check if it's a free trial package
+                $packageId = null;
+                if (isset($tenant->package_id)) {
+                    $packageId = $tenant->package_id;
+                } else {
+                    // Try to get from tenant's general_settings (tenant DB)
+                    $general_setting = Cache::get('general_setting');
+                    if ($general_setting && isset($general_setting->package_id)) {
+                        $packageId = $general_setting->package_id;
+                    }
+                }
+                
+                if ($packageId) {
+                    // Packages are in landlord database, not tenant database
+                    $package = Package::on('saleprosaas_landlord')->find($packageId);
+                    
+                    // Check if package has free trial enabled
+                    if ($package && $package->is_free_trial) {
+                        // Get expiry date from tenant
+                        $expiryDate = null;
+                        if (isset($tenant->expiry_date) && $tenant->expiry_date) {
+                            $expiryDate = Carbon::parse($tenant->expiry_date);
+                        } else {
+                            // Fallback: calculate from tenant creation date + free_trial_limit
+                            $general_setting = Cache::get('general_setting');
+                            if (!$general_setting) {
+                                $general_setting = DB::table('general_settings')->latest()->first();
+                            }
+                            
+                            // Use .env variable if set, otherwise fall back to general_settings
+                            $trialDays = env('TRIAL_DAYS', $general_setting->free_trial_limit ?? 7);
+                            $createdAt = $tenant->created_at ?? Carbon::now();
+                            $expiryDate = Carbon::parse($createdAt)->addDays($trialDays);
+                        }
+                        
+                        if ($expiryDate) {
+                            $now = Carbon::now();
+                            
+                            if ($expiryDate->isFuture()) {
+                                // Trial is still active
+                                $trialDaysRemaining = max(0, $now->diffInDays($expiryDate, false));
+                                $isOnTrial = true;
+                                
+                                \Log::info('Trial active', [
+                                    'tenant_id' => $tenantId,
+                                    'days_remaining' => $trialDaysRemaining,
+                                    'expiry_date' => $expiryDate->toDateString()
+                                ]);
+                            } else {
+                                // Trial has expired
+                                $trialExpired = true;
+                                \Log::info('Trial expired', [
+                                    'tenant_id' => $tenantId,
+                                    'expiry_date' => $expiryDate->toDateString()
+                                ]);
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (\Exception $e) {
+            \Log::error('Error checking trial status', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+        }
+        
+        return view('backend.index', compact('revenue', 'purchase', 'expense', 'return', 'purchase_return', 'profit', 'payment_recieved', 'payment_sent', 'returns_data', 'month', 'yearly_sale_amount', 'yearly_purchase_amount', 'versionUpgradeData', 'payroll', 'stock_count', 'showQuickSetup', 'companyNameFilled', 'hasProducts', 'hasStock', 'hasStaff', 'hasIntegrations', 'todays_sales', 'mtd_sales', 'wallet_balance', 'stock_value', 'pos_sales', 'digital_items_sales', 'invoice_payments', 'subscription_sales', 'cash_amount', 'cards_amount', 'qr_amount', 'credit_iou_amount', 'wallet_amount', 'others_amount', 'total_payment_methods_amount', 'total_payment_methods_transactions', 'pos_sales_summary', 'pos_transactions_count', 'digital_sales_summary', 'digital_transactions_count', 'combined_sales_summary', 'combined_transactions_count', 'pos_margin', 'digital_margin', 'combined_margin', 'cashflow_chart_dates', 'cashflow_chart_sales', 'cashflow_chart_purchases', 'cashflow_chart_expenses', 'cashflow_chart_max_value', 'profit_chart_dates', 'profit_chart_sales', 'profit_chart_expenses', 'profit_chart_profits', 'profit_chart_max_abs_value', 'top_physical_products', 'top_digital_products', 'slow_moving_count', 'low_stock_count', 'out_of_stock_count', 'open_purchase_orders', 'pending_refunds', 'unpaid_invoices', 'register_status', 'register_status_text', 'total_customers', 'new_customers', 'returning_customers', 'outstanding_credit_customers', 'outstanding_credit_amount', 'top_spenders', 'trialDaysRemaining', 'isOnTrial', 'trialExpired'));
     }
 
     public function newVersionReleasePage()

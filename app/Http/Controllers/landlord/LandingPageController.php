@@ -365,7 +365,48 @@ class LandingPageController extends Controller
         $socials =  Cache::remember('socials', 60*60*24*365, function () {
             return DB::table('socials')->get();
         });
-        return view('landlord.renewal', compact('subdomain', 'general_setting', 'payment_gateway_count', 'packages', 'socials', 'coupon_list'));
+        
+        // Check if tenant exists and is on trial
+        $tenant = null;
+        $isOnTrial = false;
+        if ($subdomain) {
+            $tenant = Tenant::find($subdomain);
+            if ($tenant && isset($tenant->expiry_date) && $tenant->expiry_date) {
+                $expiryDate = \Carbon\Carbon::parse($tenant->expiry_date);
+                $now = \Carbon\Carbon::now();
+                if ($expiryDate->isFuture()) {
+                    $package = Package::find($tenant->package_id ?? null);
+                    if ($package && $package->is_free_trial) {
+                        $isOnTrial = true;
+                    }
+                }
+            }
+        }
+        
+        return view('landlord.renewal', compact('subdomain', 'general_setting', 'payment_gateway_count', 'packages', 'socials', 'coupon_list', 'tenant', 'isOnTrial'));
+    }
+    
+    public function setupSubscription(Request $request)
+    {
+        // This is for trial users to set up subscription
+        $subdomain = $request->id;
+        $tenant = Tenant::find($subdomain);
+        
+        if (!$tenant) {
+            return redirect()->back()->with('error', 'Tenant not found');
+        }
+        
+        $general_setting = DB::table('general_settings')->select('meta_title', 'meta_description', 'site_logo', 'phone', 'email', 'developed_by')->latest()->first();
+        $packages = Package::where('is_active', true)->get();
+        $coupon_list = Coupon::where([
+            ['is_active', true],
+            ['expired_date', '>=', date("Y-m-d")]
+        ])->get();
+        $socials = Cache::remember('socials', 60*60*24*365, function () {
+            return DB::table('socials')->get();
+        });
+        
+        return view('landlord.subscription_setup', compact('subdomain', 'tenant', 'general_setting', 'packages', 'socials', 'coupon_list'));
     }
 
     public function renewSubscription(Request $request)

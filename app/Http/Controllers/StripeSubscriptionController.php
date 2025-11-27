@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\landlord\Package;
 use App\Models\landlord\Tenant;
+use App\Traits\TenantInfo;
 
 class StripeSubscriptionController extends Controller
 {
+    use TenantInfo;
     public function createSubscription(Request $request)
     {
         try {
@@ -15,6 +17,7 @@ class StripeSubscriptionController extends Controller
                 'package_id' => 'required|exists:packages,id',
                 'subscription_type' => 'required|in:monthly,yearly',
                 'email' => 'required|email',
+                'tenant_id' => 'nullable|string', // For existing tenants
             ]);
 
             $package = Package::findOrFail($request->package_id);
@@ -33,16 +36,40 @@ class StripeSubscriptionController extends Controller
             // Initialize Stripe
             \Stripe\Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
 
-            // Create customer
-            $customer = \Stripe\Customer::create([
-                'email' => $request->email,
-                'metadata' => [
-                    'package_id' => $package->id,
-                    'subscription_type' => $request->subscription_type,
-                ]
-            ]);
+            // Check if tenant already exists (for trial users upgrading)
+            $tenant = null;
+            $customer = null;
+            
+            if (!empty($request->tenant_id)) {
+                $tenant = Tenant::find($request->tenant_id);
+                if ($tenant && !empty($tenant->stripe_customer_id)) {
+                    // Use existing customer
+                    $customer = \Stripe\Customer::retrieve($tenant->stripe_customer_id);
+                } elseif ($tenant && !empty($tenant->email)) {
+                    // Create customer with tenant email
+                    $customer = \Stripe\Customer::create([
+                        'email' => $tenant->email ?? $request->email,
+                        'metadata' => [
+                            'tenant_id' => $tenant->id,
+                            'package_id' => $package->id,
+                            'subscription_type' => $request->subscription_type,
+                        ]
+                    ]);
+                }
+            }
+            
+            // Create new customer if not found
+            if (!$customer) {
+                $customer = \Stripe\Customer::create([
+                    'email' => $request->email,
+                    'metadata' => [
+                        'package_id' => $package->id,
+                        'subscription_type' => $request->subscription_type,
+                    ]
+                ]);
+            }
 
-            // Create subscription with trial if package has trial
+            // Create subscription - NO TRIAL for existing trial users upgrading
             $subscriptionData = [
                 'customer' => $customer->id,
                 'items' => [[
@@ -57,15 +84,27 @@ class StripeSubscriptionController extends Controller
                     'package_id' => $package->id,
                     'package_name' => $package->name,
                     'subscription_type' => $request->subscription_type,
+                    'tenant_id' => $request->tenant_id ?? null,
                 ]
             ];
 
-            // Add trial period if package has trial
-            if ($package->is_free_trial && $package->trial_days > 0) {
+            // Only add trial if it's a NEW subscription (not upgrading from trial)
+            if (empty($request->tenant_id) && $package->is_free_trial && $package->trial_days > 0) {
                 $subscriptionData['trial_period_days'] = $package->trial_days;
             }
 
             $subscription = \Stripe\Subscription::create($subscriptionData);
+
+            // Update tenant with Stripe customer and subscription info
+            if ($tenant) {
+                $tenant->update([
+                    'stripe_customer_id' => $customer->id,
+                    'stripe_subscription_id' => $subscription->id,
+                    'stripe_status' => $subscription->status,
+                    'package_id' => $package->id,
+                    'subscription_type' => $request->subscription_type,
+                ]);
+            }
 
             // Return client secret for payment/setup confirmation
             $clientSecret = null;
@@ -298,11 +337,30 @@ class StripeSubscriptionController extends Controller
             ->first();
 
         if ($tenant) {
-            $tenant->update([
+            // Get package info from subscription metadata
+            $packageId = $subscription->metadata->package_id ?? null;
+            $subscriptionType = $subscription->metadata->subscription_type ?? null;
+            
+            $updateData = [
                 'stripe_subscription_id' => $subscription->id,
                 'stripe_status' => $subscription->status,
                 'expiry_date' => date('Y-m-d', $subscription->current_period_end),
-            ]);
+            ];
+            
+            // Update package if provided in metadata
+            if ($packageId) {
+                $updateData['package_id'] = $packageId;
+            }
+            if ($subscriptionType) {
+                $updateData['subscription_type'] = $subscriptionType;
+            }
+            
+            $tenant->update($updateData);
+            
+            // Update tenant permissions and modules if package changed
+            if ($packageId && $subscriptionType && ($tenant->package_id != $packageId || $tenant->subscription_type != $subscriptionType)) {
+                $this->updateTenantPackage($tenant, $packageId, $subscriptionType);
+            }
         }
 
         \Log::info('Subscription updated', ['subscription_id' => $subscription->id]);
@@ -384,6 +442,138 @@ class StripeSubscriptionController extends Controller
             \Log::error('Failed to handle setup intent succeeded', [
                 'setup_intent_id' => $setupIntent->id ?? 'unknown',
                 'error' => $e->getMessage(),
+            ]);
+        }
+    }
+    
+    public function confirmSubscription(Request $request)
+    {
+        try {
+            $validated = $request->validate([
+                'subscription_id' => 'required',
+                'payment_method_id' => 'required',
+                'tenant_id' => 'required',
+            ]);
+            
+            \Stripe\Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
+            
+            // Set default payment method
+            $subscription = \Stripe\Subscription::update(
+                $request->subscription_id,
+                [
+                    'default_payment_method' => $request->payment_method_id,
+                ]
+            );
+            
+            // Confirm the payment intent if it exists
+            if (isset($subscription->latest_invoice->payment_intent)) {
+                $paymentIntent = \Stripe\PaymentIntent::retrieve($subscription->latest_invoice->payment_intent);
+                if ($paymentIntent->status === 'requires_confirmation') {
+                    $paymentIntent->confirm();
+                }
+            }
+            
+            // Update customer default payment method
+            \Stripe\Customer::update(
+                $subscription->customer,
+                [
+                    'invoice_settings' => [
+                        'default_payment_method' => $request->payment_method_id,
+                    ],
+                ]
+            );
+            
+            // Update tenant package and permissions
+            $tenant = Tenant::find($request->tenant_id);
+            if ($tenant) {
+                $packageId = $subscription->metadata->package_id ?? null;
+                $subscriptionType = $subscription->metadata->subscription_type ?? null;
+                
+                if ($packageId && $subscriptionType) {
+                    $this->updateTenantPackage($tenant, $packageId, $subscriptionType);
+                }
+            }
+            
+            return response()->json([
+                'success' => true,
+                'message' => 'Subscription confirmed successfully',
+                'redirect_url' => 'https://' . $request->tenant_id . '.' . env('CENTRAL_DOMAIN') . '/dashboard'
+            ]);
+            
+        } catch (\Stripe\Exception\ApiErrorException $e) {
+            return response()->json([
+                'error' => $e->getMessage()
+            ], 400);
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => 'An error occurred: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+    
+    private function updateTenantPackage($tenant, $packageId, $subscriptionType)
+    {
+        try {
+            $package = Package::find($packageId);
+            if (!$package) {
+                return;
+            }
+            
+            $features = json_decode($package->features ?? '[]');
+            $modules = [];
+            if (in_array('manufacturing', $features)) {
+                $modules[] = 'manufacturing';
+            }
+            if (in_array('ecommerce', $features)) {
+                $modules[] = 'ecommerce';
+            }
+            if (in_array('woocommerce', $features)) {
+                $modules[] = 'woocommerce';
+            }
+            if (count($modules)) {
+                $modules = implode(",", $modules);
+            } else {
+                $modules = null;
+            }
+            
+            $permission_ids = [];
+            if (!empty($package->permission_id)) {
+                $permission_ids = explode(",", $package->permission_id);
+            }
+            
+            // Get previous package permissions
+            $prevPackage = Package::find($tenant->package_id ?? null);
+            $prev_permission_ids = [];
+            if ($prevPackage && !empty($prevPackage->permission_id)) {
+                $prev_permission_ids = explode(",", $prevPackage->permission_id);
+            }
+            
+            // Find abandoned permissions
+            $abandoned_permission_ids = [];
+            foreach ($prev_permission_ids as $prev_permission_id) {
+                if (!in_array($prev_permission_id, $permission_ids)) {
+                    $abandoned_permission_ids[] = $prev_permission_id;
+                }
+            }
+            
+            // Use TenantInfo trait to update permissions
+            $expiryDate = date('Y-m-d', strtotime('+' . ($subscriptionType === 'yearly' ? 365 : 30) . ' days'));
+            
+            $this->changePermission(
+                $tenant,
+                json_encode($abandoned_permission_ids),
+                json_encode($permission_ids),
+                $packageId,
+                $modules,
+                $expiryDate,
+                $subscriptionType
+            );
+            
+        } catch (\Exception $e) {
+            \Log::error('Failed to update tenant package', [
+                'tenant_id' => $tenant->id ?? 'unknown',
+                'package_id' => $packageId,
+                'error' => $e->getMessage()
             ]);
         }
     }

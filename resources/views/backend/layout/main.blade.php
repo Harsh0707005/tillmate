@@ -417,6 +417,23 @@
   </nav>
 
   <div class="page">
+    <!-- Trial Banner - Above Navbar -->
+    @if(isset($isOnTrial) && $isOnTrial && isset($trialDaysRemaining) && $trialDaysRemaining !== null && (!isset($trialExpired) || !$trialExpired))
+    <div id="trialBanner" class="trial-banner" style="background: #F4DFB2; box-sizing: border-box; display: flex; gap: 4px; align-items: center; justify-content: center; padding: 12px 16px; width: 100%; border-radius: 0; position: relative; z-index: 1000;">
+        <div style="opacity: 0; width: 20px; height: 20px; flex-shrink: 0;"></div>
+        <p style="flex: 1 0 0; font-family: 'Geist', 'Geist Sans Variable', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 500; line-height: 1.2; text-align: center; font-size: 18px; color: #707070; letter-spacing: -0.36px; margin: 0;">
+            <span>{{ $trialDaysRemaining }} {{ $trialDaysRemaining == 1 ? 'day' : 'days' }} left in your trial! </span>
+            <a href="https://{{ env('CENTRAL_DOMAIN') }}/setup-subscription?id={{ function_exists('tenant') && tenant() ? tenant()->id : '' }}" style="color: #2d71f8; text-decoration: none; cursor: pointer;">Set up payment</a>
+            <span> now to ensure uninterrupted access</span>
+        </p>
+        <button type="button" onclick="dismissTrialBanner()" style="background: none; border: none; cursor: pointer; width: 20px; height: 20px; flex-shrink: 0; padding: 0; display: flex; align-items: center; justify-content: center;">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 4L4 12M4 4L12 12" stroke="#707070" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+    </div>
+    @endif
+    
     <!-- navbar-->
     @if(Route::current()->getName() != 'sale.pos')
     <header class="container-fluid">
@@ -1592,6 +1609,23 @@
         },
       });
     }, 5000);
+    
+    // Trial Banner Dismissal
+    function dismissTrialBanner() {
+        var banner = document.getElementById('trialBanner');
+        if (banner) {
+            banner.style.display = 'none';
+            localStorage.setItem('trialBannerDismissed', 'true');
+        }
+    }
+
+    // Check if banner was previously dismissed
+    $(document).ready(function() {
+        var banner = document.getElementById('trialBanner');
+        if (banner && localStorage.getItem('trialBannerDismissed') === 'true') {
+            banner.style.display = 'none';
+        }
+    });
   </script>
 </body>
 

@@ -573,6 +573,36 @@ nav.navbar .badge.notification-number {
             $color_rgba = 'rgba(52, 73, 94, 0.8)';
         }
       @endphp
+
+      {{-- Debug Info (remove in production) --}}
+      @if(config('app.debug'))
+      <div style="background: #f0f0f0; padding: 10px; margin-bottom: 10px; font-size: 12px; border: 1px solid #ddd;">
+          <strong>Debug Info:</strong><br>
+          isOnTrial: {{ isset($isOnTrial) && $isOnTrial ? 'true' : 'false' }}<br>
+          trialDaysRemaining: {{ isset($trialDaysRemaining) ? $trialDaysRemaining : 'null' }}<br>
+          trialExpired: {{ isset($trialExpired) && $trialExpired ? 'true' : 'false' }}<br>
+          @if(function_exists('tenant') && tenant())
+          Tenant ID: {{ tenant()->id ?? 'none' }}<br>
+          @else
+          Tenant: Not available<br>
+          @endif
+      </div>
+      @endif
+
+      {{-- Trial Expired Message - Blocks all content --}}
+      @if(isset($trialExpired) && $trialExpired)
+      <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255, 255, 255, 0.95); z-index: 9999; display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 20px;">
+          <div style="background: white; border: 2px solid #fcc; padding: 40px; border-radius: 12px; max-width: 600px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+              <div style="font-size: 48px; margin-bottom: 20px;">⏰</div>
+              <h2 style="color: #c00; margin: 0 0 15px 0; font-size: 28px;">Your Trial Has Expired</h2>
+              <p style="color: #666; font-size: 18px; margin: 0 0 25px 0; line-height: 1.6;">Your free trial period has ended. To continue using Tillmate and access all features, please set up a subscription.</p>
+              <a href="https://{{ env('CENTRAL_DOMAIN') }}/setup-subscription?id={{ function_exists('tenant') && tenant() ? tenant()->id : '' }}" style="display: inline-block; background: #2d71f8; color: white; padding: 14px 32px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 16px; transition: background 0.3s;">Set Up Subscription</a>
+          </div>
+      </div>
+      @else
+      {{-- Normal Dashboard Content (shown when trial is active or not on trial) --}}
+
+
       <div class="row">
 
         <div class="container-fluid">
@@ -1800,7 +1830,7 @@ nav.navbar .badge.notification-number {
             </div>
             
       </section>
-
+      @endif {{-- End trial expired check - closes @else from trial expired message --}}
 
 @endsection
 
@@ -2265,6 +2295,23 @@ nav.navbar .badge.notification-number {
             profitTooltip.hide();
             $(this).css('background', 'transparent');
         });
+    });
+
+    // Trial Banner Dismissal
+    function dismissTrialBanner() {
+        var banner = document.getElementById('trialBanner');
+        if (banner) {
+            banner.style.display = 'none';
+            localStorage.setItem('trialBannerDismissed', 'true');
+        }
+    }
+
+    // Check if banner was previously dismissed
+    $(document).ready(function() {
+        var banner = document.getElementById('trialBanner');
+        if (banner && localStorage.getItem('trialBannerDismissed') === 'true') {
+            banner.style.display = 'none';
+        }
     });
 </script>
 @endpush

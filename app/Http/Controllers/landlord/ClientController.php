@@ -60,8 +60,10 @@ class ClientController extends Controller
         else
             $modules = Null;
 
-        if ($request->subscription_type == 'free trial')
-            $numberOfDaysToExpired = $general_setting->free_trial_limit;
+        if ($request->subscription_type == 'free trial') {
+            // Use .env variable if set, otherwise fall back to general_settings
+            $numberOfDaysToExpired = env('TRIAL_DAYS', $general_setting->free_trial_limit ?? 7);
+        }
         elseif ($request->subscription_type == 'monthly')
             $numberOfDaysToExpired = 30;
         elseif ($request->subscription_type == 'yearly')
@@ -70,6 +72,12 @@ class ClientController extends Controller
         //creating tenant
         $tenant = Tenant::create(['id' => $request->tenant]);
         $tenant->domains()->create(['domain' => $request->tenant . '.' . env('CENTRAL_DOMAIN')]);
+        
+        // Set expiry_date on tenant record in landlord database if it's a free trial
+        if ($request->subscription_type == 'free trial') {
+            $expiryDate = date("Y-m-d", strtotime("+" . $numberOfDaysToExpired . " days"));
+            $tenant->update(['expiry_date' => $expiryDate]);
+        }
 
         ///////////////Start if someone wants ecommerce demo as his own demo////////////////
         // if (isset($modules) && str_contains($modules, "ecommerce") && file_exists(public_path('ecommerce_demo.sql'))) {

@@ -154,8 +154,10 @@ trait TenantInfo
         else
             $modules = Null;
 
-        if ($package->is_free_trial)
-            $numberOfDaysToExpired = $general_setting->free_trial_limit;
+        if ($package->is_free_trial) {
+            // Use .env variable if set, otherwise fall back to general_settings
+            $numberOfDaysToExpired = env('TRIAL_DAYS', $general_setting->free_trial_limit ?? 7);
+        }
         elseif ($request->subscription_type == 'monthly')
             $numberOfDaysToExpired = 30;
         elseif ($request->subscription_type == 'yearly')
@@ -180,6 +182,12 @@ trait TenantInfo
         
         $tenant = Tenant::create($tenantData);
         $tenant->domains()->create(['domain' => $request->tenant . '.' . env('CENTRAL_DOMAIN')]);
+        
+        // Set expiry_date on tenant record in landlord database if it's a free trial
+        if ($package->is_free_trial) {
+            $expiryDate = date("Y-m-d", strtotime("+" . $numberOfDaysToExpired . " days"));
+            $tenant->update(['expiry_date' => $expiryDate]);
+        }
 
         if ($paid_by) {
             TenantPayment::create(['tenant_id' => $tenant->id, 'amount' => $request->price, 'paid_by' => $paid_by]);

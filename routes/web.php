@@ -56,6 +56,7 @@ Route::get('/payment/paystack/pay/callback', 'Payment\PaymentController@handleGa
 Route::post('/stripe/create-subscription', 'StripeSubscriptionController@createSubscription')->name('stripe.create.subscription');
 Route::post('/stripe/set-default-payment-method', 'StripeSubscriptionController@setDefaultPaymentMethod')->name('stripe.set.default.payment');
 Route::post('/stripe/webhook', 'StripeSubscriptionController@webhookHandler')->name('stripe.webhook');
+Route::post('/stripe/confirm-subscription', 'StripeSubscriptionController@confirmSubscription')->name('stripe.confirm.subscription');
 
 // Tenant Subscription Management
 Route::post('/tenant/cancel-subscription', 'TenantSubscriptionController@cancelSubscription')->name('tenant.cancel.subscription');
@@ -97,6 +98,7 @@ Route::controller(landlord\LandingPageController::class)->group(function () {
     Route::post('create-tenant', 'createTenant')->name('createTenant');
     Route::post('check-username-availability', 'checkUsernameAvailability')->name('check.username.availability');
     Route::get('contact-for-renewal', 'contactForRenewal')->name('contactForRenewal');
+    Route::get('setup-subscription', 'setupSubscription')->name('setup.subscription');
     Route::post('renewal-subscription', 'renewSubscription')->name('renewSubscription');
     Route::get('backup-tenant-db', 'backupTenantDB')->name('superadmin.backupTenantDB');
     Route::get('superadmin/update-tenant-db', 'updateTenantDB')->name('superadmin.updateTenantDB');
