@@ -137,18 +137,18 @@
 }
 
 .wrapper.count-title {
-    background: #ffffff;
-    border-radius: 12px;
-    padding: 24px 24px 22px;
-    text-align: left;
-    border: 1px solid #e8e8e9;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-    transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
     display: flex;
+    padding: 20px;
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 20px;
+    flex: 1 0 0;
+    border-radius: 12px;
+    border: 1px solid #E8E8E9;
+    background: #FFF;
     height: 100%;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
 
 .wrapper.count-title:hover {
@@ -158,16 +158,26 @@
 }
 
 .wrapper.count-title .count-number {
-    font-size: 2.1rem;
-    margin-bottom: 0;
+    align-self: stretch;
     color: #030712;
+    font-family: 'Geist', sans-serif;
+    font-size: 28px;
+    font-style: normal;
     font-weight: 500;
+    line-height: 120%; /* 33.6px */
+    letter-spacing: -0.56px;
+    margin-bottom: 0;
 }
 
 .wrapper.count-title .name {
-    font-size: 0.9rem;
-    font-weight: 500;
     color: #161924;
+    text-align: left;
+    font-family: 'Geist', sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 120%; /* 19.2px */
+    letter-spacing: -0.32px;
 }
 
 .wrapper.count-title img {
@@ -179,23 +189,35 @@
     align-items: center;
     justify-content: space-between;
     width: 100%;
+    gap: 8px;
 }
 
 .metric-header .name {
     margin-bottom: 0;
+    flex: 1;
 }
 
 .metric-details-btn {
-    background: #ffffff;
-    border-radius: 999px;
-    border: 1px solid #e5e7eb;
-    padding: 4px 14px;
-    font-size: 0.75rem;
-    font-weight: 500;
+    display: flex;
+    height: 24px;
+    padding: 0 10.667px;
+    justify-content: center;
+    align-items: center;
+    gap: 5.333px;
+    border-radius: 6px;
+    border: 0.667px solid #E5E7EB;
+    background: #FFF;
+    box-shadow: 0 1px 0.333px 0 rgba(255, 255, 255, 0.30) inset;
     color: #030712;
-    line-height: 1.2;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    text-align: center;
+    font-family: 'Geist', sans-serif;
+    font-size: 8px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.08px;
     cursor: pointer;
+    white-space: nowrap;
 }
 
 .metric-details-btn:hover {
@@ -575,14 +597,41 @@ nav.navbar .badge.notification-number {
                   Let's take a moment to assess the current state of your business
                 </div>
               </div>
-              <div style="width: 300px; min-width: 250px;">
-                <div style="height: 48px; padding: 8px 12px; background: white; box-shadow: 0px 1px 1.5px rgba(44, 54, 53, 0.03); border-radius: 10px; outline: 1px #E5E7EB solid; display: flex; justify-content: flex-start; align-items: center; gap: 8px;">
+              <div style="width: 300px; min-width: 250px; position: relative;">
+                <div id="timeframe-dropdown" style="height: 48px; padding: 8px 12px; background: white; box-shadow: 0px 1px 1.5px rgba(44, 54, 53, 0.03); border-radius: 10px; outline: 1px #E5E7EB solid; display: flex; justify-content: flex-start; align-items: center; gap: 8px; cursor: pointer; position: relative;">
                   <i class="fa fa-calendar-alt" style="width: 20px; height: 20px; color: #030712;"></i>
-                  <div style="flex: 1; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 400;">
+                  <div id="timeframe-display" style="flex: 1; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 400;">
                     Last 7 days
                   </div>
                   <i class="fa fa-chevron-down" style="width: 24px; height: 24px; color: #030712;"></i>
                 </div>
+                <div id="timeframe-options" style="display: none; position: absolute; top: 100%; left: 0; right: 0; margin-top: 4px; background: white; border-radius: 10px; outline: 1px #E5E7EB solid; box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1); z-index: 1000; overflow: hidden;">
+                  <div class="timeframe-option" data-days="7" style="padding: 12px 16px; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 400; cursor: pointer; border-bottom: 1px solid #F5F5F5; transition: background-color 0.2s;">
+                    Last 7 days
+                  </div>
+                  <div class="timeframe-option" data-days="30" style="padding: 12px 16px; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 400; cursor: pointer; border-bottom: 1px solid #F5F5F5; transition: background-color 0.2s;">
+                    Last 30 days
+                  </div>
+                  <div class="timeframe-option" data-days="all" style="padding: 12px 16px; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 400; cursor: pointer; transition: background-color 0.2s;">
+                    All time
+                  </div>
+                </div>
+                <style>
+                  .timeframe-option:hover {
+                    background-color: #F5F5F5 !important;
+                  }
+                  .timeframe-option.active,
+                  .cashflow-timeframe-option.active,
+                  .profit-timeframe-option.active {
+                    background-color: #E8F2FF !important;
+                    color: #2D71F8 !important;
+                    font-weight: 500 !important;
+                  }
+                  .cashflow-timeframe-option:hover,
+                  .profit-timeframe-option:hover {
+                    background-color: #F5F5F5 !important;
+                  }
+                </style>
               </div>
             </div>
             
@@ -818,401 +867,932 @@ nav.navbar .badge.notification-number {
       <!-- Counts Section -->
       <section class="dashboard-counts">
         <div class="container-fluid">
-          <div class="row">
+          <div class="row" style="align-items: stretch;">
             @if($revenue_profit_summary)
-            <div class="col-md-12 form-group">
-              <div class="row" style="justify-content: center;">
+            <div class="col-md-8 form-group" style="display: flex; flex-direction: column; align-items: stretch; padding-right: 0;">
+              <div class="row" style="justify-content: center; flex: 1; margin: 0; align-items: stretch; margin-left: -8px; margin-right: -8px;">
                 <!-- Row 1 -->
-                <div class="col-sm-3">
-                  <div class="wrapper count-title">
+                <div class="col-sm-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
+                  <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
-                        <div class="name"><strong style="color:#11998e">Sales</strong></div>
+                        <div class="name"><strong style="color:#161924">Today's Sales</strong></div>
                       <button type="button" class="metric-details-btn">See Details</button>
                     </div>
-                    <div class="count-number revenue-data" style="color:#0D141D;">
-                      {{number_format((float)$revenue,$general_setting->decimal, '.', '')}}
+                    <div class="count-number todays-sales-data" style="color:#0D141D;">
+                      ${{number_format((float)($todays_sales ?? 0),$general_setting->decimal, '.', ',')}}
                     </div>
                   </div>
                 </div>
-                <div class="col-sm-3">
-                  <div class="wrapper count-title">
+                <div class="col-sm-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
+                  <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
-                        <div class="name"><strong style="color:#6c757d">Expenses</strong></div>
+                        <div class="name"><strong style="color:#161924">MTD Sales</strong></div>
                       <button type="button" class="metric-details-btn">See Details</button>
                     </div>
-                    <div class="count-number expense-data" style="color:#0D141D;">
-                      {{number_format((float)$expense,$general_setting->decimal, '.', '')}}
+                    <div class="count-number mtd-sales-data" style="color:#0D141D;">
+                      ${{number_format((float)($mtd_sales ?? 0),$general_setting->decimal, '.', ',')}}
                     </div>
                   </div>
                 </div>
-                <div class="col-sm-3">
-                  <div class="wrapper count-title">
+                <div class="col-sm-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
+                  <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
-                        <div class="name"><strong style="color:#6c757d">Payroll</strong></div>
+                        <div class="name"><strong style="color:#161924">Wallet Balance</strong></div>
                       <button type="button" class="metric-details-btn">See Details</button>
                     </div>
-                    <div class="count-number payroll-data" style="color:#0D141D;">
-                      {{ number_format((float)$payroll, $general_setting->decimal, '.', '') }}
-                    </div>
-                  </div>
-                </div>
-                <div class="col-sm-3">
-                  <div class="wrapper count-title">
-                    <div class="metric-header">
-                        <div class="name"><strong style="color:#11998e">Net Profit</strong></div>
-                      <button type="button" class="metric-details-btn">See Details</button>
-                    </div>
-                    <div class="count-number profit-data" style="color:#0D141D;">
-                      {{number_format((float)$profit,$general_setting->decimal, '.', '')}}
+                    <div class="count-number wallet-balance-data" style="color:#0D141D;">
+                      ${{number_format((float)($wallet_balance ?? 0),$general_setting->decimal, '.', ',')}}
                     </div>
                   </div>
                 </div>
               </div>
-              <div class="row mt-2" style="justify-content: center;">
-                <div class="col-sm-3">
-                  <div class="wrapper count-title">
+              <div class="row" style="justify-content: center; flex: 1; margin: 0; margin-top: 8px; align-items: stretch; margin-left: -8px; margin-right: -8px;">
+                <div class="col-sm-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
+                  <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
-                        <div class="name"><strong style="color:#19202a">Purchases</strong></div>
+                        <div class="name"><strong style="color:#161924">Total Expenses</strong></div>
                       <button type="button" class="metric-details-btn">See Details</button>
                     </div>
-                    <div class="count-number purchases-data" style="color:#0D141D;">
-                      {{ number_format((float)$purchase, $general_setting->decimal, '.', '') }}
+                    <div class="count-number expense-data" style="color:#0D141D;">
+                      ${{number_format((float)$expense,$general_setting->decimal, '.', ',')}}
                     </div>
                   </div>
                 </div>
-                <div class="col-sm-3">
-                  <div class="wrapper count-title">
+                <div class="col-sm-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
+                  <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
-                        <div class="name"><strong style="color:#fa709a;">Returned Stock</strong></div>
+                        <div class="name"><strong style="color:#161924">Net Profit</strong></div>
                       <button type="button" class="metric-details-btn">See Details</button>
                     </div>
-                    <div class="count-number purchasereturn-data" style="color:#0D141D;">
-                      {{number_format((float)$purchase_return,$general_setting->decimal, '.', '')}}
+                    <div class="count-number profit-data" style="color:#0D141D;">
+                      ${{number_format((float)$profit,$general_setting->decimal, '.', ',')}}
                     </div>
                   </div>
                 </div>
-                <div class="col-sm-3">
-                  <div class="wrapper count-title">
+                <div class="col-sm-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
+                  <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
-                        <div class="name"><strong style="color:#fa709a;">Returned Sales</strong></div>
+                        <div class="name"><strong style="color:#161924">Stock Value</strong></div>
                       <button type="button" class="metric-details-btn">See Details</button>
                     </div>
-                    <div class="count-number salesreturn-data" style="color:#0D141D;">
-                      {{number_format((float)$return,$general_setting->decimal, '.', '')}}
+                    <div class="count-number stock-value-data" style="color:#0D141D;">
+                      ${{number_format((float)($stock_value ?? 0),$general_setting->decimal, '.', ',')}}
                     </div>
                   </div>
                 </div>
-                <div class="col-sm-3">
-                  <div class="wrapper count-title">
-                    <div class="metric-header">
-                        <div class="name"><strong style="color:#19202a">Stock Count</strong></div>
-                      <button type="button" class="metric-details-btn">See Details</button>
                     </div>
-                    <div class="count-number stockcount-data" style="color:#0D141D;">
-                      {{ number_format((float)$stock_count, 0, '.', '') }}
+                    </div>
+            
+            <!-- Sales Channel Card -->
+            <div class="form-group" style="display: flex; align-items: stretch; padding-left: 20px; padding-right: 0; width: 398px; flex-shrink: 0;">
+              <div style="width: 398px; align-self: stretch; background: white; overflow: hidden; border-radius: 12px; outline: 1px solid #E5E7EB; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex;">
+                <div style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
+                  <div style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Sales Channel</div>
+                  <div class="timeframe-label" style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Last 7 days</div>
+                  <button type="button" style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px solid #E5E7EB; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex; border: none; cursor: pointer;">
+                    <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word;">See Details</div>
+                  </button>
+                  </div>
+                <div style="align-self: stretch; flex: 1 1 0; padding: 20px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex; gap: 22px;">
+                  @php
+                    $total_channel_sales = ($pos_sales ?? 0) + ($digital_items_sales ?? 0) + ($invoice_payments ?? 0) + ($subscription_sales ?? 0);
+                    $max_channel_sales = max($pos_sales ?? 0, $digital_items_sales ?? 0, $invoice_payments ?? 0, $subscription_sales ?? 0);
+                    $card_width = 358; // Approximate width minus padding (398 - 40)
+                    $pos_width = $max_channel_sales > 0 ? (($pos_sales ?? 0) / $max_channel_sales * $card_width) : 0;
+                    $digital_width = $max_channel_sales > 0 ? (($digital_items_sales ?? 0) / $max_channel_sales * $card_width) : 0;
+                    $invoice_width = $max_channel_sales > 0 ? (($invoice_payments ?? 0) / $max_channel_sales * $card_width) : 0;
+                    $subscription_width = $max_channel_sales > 0 ? (($subscription_sales ?? 0) / $max_channel_sales * $card_width) : 0;
+                  @endphp
+                  
+                  <!-- POS (In-Store) -->
+                  <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
+                      <div style="text-align: center; color: #161924; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">POS (In-Store)</div>
+                      <div style="text-align: center; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word;">${{number_format((float)($pos_sales ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                </div>
+                    <div style="align-self: stretch; height: 8px; position: relative; background: #F5F5F5; overflow: hidden; border-radius: 999px;">
+                      <div style="width: {{$pos_width}}px; height: 8px; left: 0px; top: 0px; position: absolute; background: #2D71F8; border-radius: 999px;"></div>
+                    </div>
+                    </div>
+                  
+                  <!-- Digital Items -->
+                  <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
+                      <div style="text-align: center; color: #161924; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Digital Items</div>
+                      <div style="text-align: center; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word;">${{number_format((float)($digital_items_sales ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                  </div>
+                    <div style="align-self: stretch; height: 8px; position: relative; background: #F5F5F5; overflow: hidden; border-radius: 999px;">
+                      <div style="width: {{$digital_width}}px; height: 8px; left: 0px; top: 0px; position: absolute; background: #2D71F8; border-radius: 999px;"></div>
+                    </div>
+                  </div>
+                  
+                  <!-- Invoice Payments -->
+                  <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
+                      <div style="text-align: center; color: #161924; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Invoice Payments</div>
+                      <div style="text-align: center; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word;">${{number_format((float)($invoice_payments ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                    </div>
+                    <div style="align-self: stretch; height: 8px; position: relative; background: #F5F5F5; overflow: hidden; border-radius: 999px;">
+                      <div style="width: {{$invoice_width}}px; height: 8px; left: 0px; top: 0px; position: absolute; background: #2D71F8; border-radius: 999px;"></div>
+                    </div>
+                  </div>
+                  
+                  <!-- Subscription -->
+                  <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
+                      <div style="text-align: center; color: #161924; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Subscription</div>
+                      <div style="text-align: center; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word;">${{number_format((float)($subscription_sales ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                    </div>
+                    <div style="align-self: stretch; height: 8px; position: relative; background: #F5F5F5; overflow: hidden; border-radius: 999px;">
+                      <div style="width: {{$subscription_width}}px; height: 8px; left: 0px; top: 0px; position: absolute; background: #2D71F8; border-radius: 999px;"></div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
             @endif
+            
+            <!-- Payment Methods and Sales Summary Cards Row -->
+            <!-- Payment Methods and Sales Summary Cards Row -->
+            <div class="row mt-4" style="width: 100%; padding: 20px; justify-content: flex-start; align-items: flex-start; gap: 20px; display: inline-flex;">
+              <!-- Payment Methods Card -->
+              <div style="flex: 1 1 0; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex;">
+                <!-- Header -->
+                <div style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
+                  <div style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Payment Methods</div>
+                  <div class="timeframe-label" style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Last 7 days</div>
+                  <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex;">
+                    <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word;">See Details</div>
+                  </div>
+                </div>
+                
+                <!-- Tabs -->
+                <div style="align-self: stretch; padding-bottom: 12px; padding-left: 16px; padding-right: 16px; border-bottom: 1px #E5E7EB solid; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
+                  <div style="flex: 1 1 0; padding: 4px; background: #F3F4F6; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 4px; display: flex;">
+                    <div style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.10); overflow: hidden; border-radius: 6px; outline: 1px #F5F5F5 solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 2px; display: flex;">
+                      <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">All</div>
+                    </div>
+                    <div style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 2px; display: flex;">
+                      <div style="align-self: stretch; padding-left: 4px; padding-right: 4px; justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
+                        <div style="color: #303030; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">POS</div>
+                      </div>
+                    </div>
+                    <div style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 2px; display: flex;">
+                      <div style="flex: 1 1 0; align-self: stretch; padding-left: 4px; padding-right: 4px; justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
+                        <div style="flex: 1 1 0; text-align: center; color: #303030; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">Digital</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Content -->
+                <div style="align-self: stretch; padding: 20px; position: relative; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 20px; display: flex;">
+                  <!-- Total Amount and Transactions -->
+                  <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex;">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: flex-end; gap: 8px; display: inline-flex;">
+                      <div style="color: #030712; font-size: 24px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 28.80px; word-wrap: break-word;">${{number_format((float)($total_payment_methods_amount ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                      <div style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word;">{{number_format((float)($total_payment_methods_transactions ?? 0), 0, '.', ',')}} transactions</div>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    @php
+                      $max_payment = max($cash_amount ?? 0, $cards_amount ?? 0, $qr_amount ?? 0, $credit_iou_amount ?? 0, $wallet_amount ?? 0, $others_amount ?? 0);
+                      $bar_width = 510; // Approximate width
+                      $cash_width = $max_payment > 0 ? (($cash_amount ?? 0) / $max_payment * $bar_width) : 0;
+                      $cards_width = $max_payment > 0 ? (($cards_amount ?? 0) / $max_payment * $bar_width) : 0;
+                      $qr_width = $max_payment > 0 ? (($qr_amount ?? 0) / $max_payment * $bar_width) : 0;
+                      $credit_iou_width = $max_payment > 0 ? (($credit_iou_amount ?? 0) / $max_payment * $bar_width) : 0;
+                      $wallet_width = $max_payment > 0 ? (($wallet_amount ?? 0) / $max_payment * $bar_width) : 0;
+                      $others_width = $max_payment > 0 ? (($others_amount ?? 0) / $max_payment * $bar_width) : 0;
+                    @endphp
+                    <div style="align-self: stretch; height: 16px; border-radius: 4px; justify-content: flex-start; align-items: center; gap: 2px; display: inline-flex;">
+                      <div style="width: {{$cash_width}}px; align-self: stretch; opacity: 0.25; background: #2D71F8; border-radius: 4px;"></div>
+                      <div style="width: {{$cards_width}}px; align-self: stretch; background: #049228; border-radius: 4px;"></div>
+                      <div style="width: {{$qr_width}}px; align-self: stretch; opacity: 0.25; background: #E99F00; border-radius: 4px;"></div>
+                      <div style="flex: 1 1 0; align-self: stretch; opacity: 0.25; background: #D54033; border-radius: 4px;"></div>
+                    </div>
+                  </div>
+                  
+                  <!-- Payment Method Items -->
+                  <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 16px; display: inline-flex;">
+                    <!-- Left Column -->
+                    <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex;">
+                      <!-- Cash -->
+                      <div style="align-self: stretch; opacity: 0.25; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
+                        <div style="width: 2px; align-self: stretch; background: #2D71F8; border-radius: 4px;"></div>
+                        <div style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-end; align-items: flex-start; display: inline-flex;">
+                          <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 27px; word-wrap: break-word;">${{number_format((float)($cash_amount ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                          <div style="align-self: stretch; color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word;">Cash</div>
+                        </div>
+                      </div>
+                      
+                      <!-- QR -->
+                      <div style="align-self: stretch; opacity: 0.25; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
+                        <div style="width: 2px; align-self: stretch; background: #E99F00; border-radius: 4px;"></div>
+                        <div style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-end; align-items: flex-start; display: inline-flex;">
+                          <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 27px; word-wrap: break-word;">${{number_format((float)($qr_amount ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                          <div style="align-self: stretch; color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word;">QR</div>
+                        </div>
+                      </div>
+                      
+                      <!-- Credit/IOU -->
+                      <div style="align-self: stretch; opacity: 0.25; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
+                        <div style="width: 2px; align-self: stretch; background: #A5DA08; border-radius: 4px;"></div>
+                        <div style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-end; align-items: flex-start; display: inline-flex;">
+                          <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 27px; word-wrap: break-word;">${{number_format((float)($credit_iou_amount ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                          <div style="align-self: stretch; color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word;">Credit/IOU</div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <!-- Right Column -->
+                    <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex;">
+                      <!-- Cards -->
+                      <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
+                        <div style="width: 2px; align-self: stretch; background: #049228; border-radius: 4px;"></div>
+                        <div style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-end; align-items: flex-start; display: inline-flex;">
+                          <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 27px; word-wrap: break-word;">${{number_format((float)($cards_amount ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                          <div style="align-self: stretch; color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word;">Cards</div>
+                        </div>
+                      </div>
+                      
+                      <!-- Wallet -->
+                      <div style="align-self: stretch; opacity: 0.25; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
+                        <div style="width: 2px; align-self: stretch; background: #D54033; border-radius: 4px;"></div>
+                        <div style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-end; align-items: flex-start; display: inline-flex;">
+                          <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 27px; word-wrap: break-word;">${{number_format((float)($wallet_amount ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                          <div style="align-self: stretch; color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word;">Wallet</div>
+                        </div>
+                      </div>
+                      
+                      <!-- Others -->
+                      <div style="align-self: stretch; opacity: 0.25; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
+                        <div style="width: 2px; align-self: stretch; background: #4A5565; border-radius: 4px;"></div>
+                        <div style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-end; align-items: flex-start; display: inline-flex;">
+                          <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 27px; word-wrap: break-word;">${{number_format((float)($others_amount ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                          <div style="align-self: stretch; color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word;">Others</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Sales Summary Card -->
+              <div style="flex: 1 1 0; align-self: stretch; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex;">
+                <!-- Header -->
+                <div style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
+                  <div style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Sales Summary</div>
+                  <div class="timeframe-label" style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Last 7 days</div>
+                  <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex;">
+                    <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word;">See Details</div>
+                  </div>
+                </div>
+                
+                <!-- Tabs -->
+                <div style="align-self: stretch; padding-bottom: 12px; padding-left: 16px; padding-right: 16px; border-bottom: 1px #E5E7EB solid; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
+                  <div style="flex: 1 1 0; padding: 4px; background: #F3F4F6; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 4px; display: flex;">
+                    <div style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.10); overflow: hidden; border-radius: 6px; outline: 1px #F5F5F5 solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 2px; display: flex;">
+                      <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">POS</div>
+                    </div>
+                    <div style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 2px; display: flex;">
+                      <div style="align-self: stretch; padding-left: 4px; padding-right: 4px; justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
+                        <div style="color: #303030; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">Digital Items</div>
+                      </div>
+                    </div>
+                    <div style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 2px; display: flex;">
+                      <div style="flex: 1 1 0; align-self: stretch; padding-left: 4px; padding-right: 4px; justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
+                        <div style="flex: 1 1 0; text-align: center; color: #303030; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">Combined</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Content -->
+                <div style="align-self: stretch; flex: 1 1 0; padding: 20px; justify-content: flex-start; align-items: flex-start; gap: 12px; display: inline-flex;">
+                  <div style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: inline-flex;">
+                    <!-- Sales Card -->
+                    <div style="align-self: stretch; flex: 1 1 0; padding: 16px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E8E8E9 solid; outline-offset: -1px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; display: flex;">
+                      <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex;">
+                        <div style="flex: 1 1 0; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Sales</div>
+                      </div>
+                      <div style="align-self: stretch; color: #030712; font-size: 28px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 33.60px; word-wrap: break-word;">${{number_format((float)($pos_sales_summary ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                    </div>
+                    
+                    <!-- Transactions and Margin Row -->
+                    <div style="align-self: stretch; flex: 1 1 0; justify-content: center; align-items: center; gap: 12px; display: inline-flex;">
+                      <!-- Transactions Card -->
+                      <div style="flex: 1 1 0; align-self: stretch; padding: 16px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E8E8E9 solid; outline-offset: -1px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; display: inline-flex;">
+                        <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex;">
+                          <div style="flex: 1 1 0; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Transactions</div>
+                        </div>
+                        <div style="align-self: stretch; color: #030712; font-size: 28px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 33.60px; word-wrap: break-word;">{{number_format((float)($pos_transactions_count ?? 0), 0, '.', ',')}}</div>
+                      </div>
+                      
+                      <!-- Margin Card -->
+                      <div style="flex: 1 1 0; align-self: stretch; padding: 16px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E8E8E9 solid; outline-offset: -1px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; display: inline-flex;">
+                        <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex;">
+                          <div style="flex: 1 1 0; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Margin</div>
+                        </div>
+                        <div style="align-self: stretch; color: #030712; font-size: 28px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 33.60px; word-wrap: break-word;">${{number_format((float)($pos_margin ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
             @php
               $cash_flow = $role_has_permissions_list->where('name', 'cash_flow')->first();
             @endphp
             @if($cash_flow)
-            <div class="col-md-7 mt-4">
-              <div class="card line-chart-example shadow-sm border-0">
-                <div class="card-header d-flex align-items-center justify-content-between text-white border-0" style="background: #fff !important; color: #0d141d !important;">
-                  <div class="d-flex align-items-center">
-                    <i class="fa fa-chart-line mr-2" style="font-size: 1.5rem; color:#11998e;"></i>
-                    <h4 class="mb-0 font-weight-bold">Cash Flow Breakdown</h4>
-                  </div>
-                  <div class="badge badge-light text-primary px-3 py-2">
-                    <i class="fa fa-calendar mr-1"></i>
-                    Last 6 Months
+            <div class="row mt-4" style="width: 100%; margin: 0; display: flex; gap: 20px; align-items: stretch;">
+            <div class="col-md-6" style="padding: 0; display: flex; align-items: stretch; flex: 1 1 0;">
+              <div style="align-self: stretch; padding: 20px; background: white; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-end; gap: 20px; display: inline-flex; width: 100%; flex: 1;">
+                <!-- Header -->
+                <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex;">
+                  <div style="color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Cashflow Chart</div>
+                  <div style="position: relative;">
+                    <div id="cashflow-timeframe-dropdown" style="height: 36px; padding-left: 16px; padding-right: 12px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 8px; outline: 1px #E5E7EB solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 8px; display: flex; cursor: pointer;">
+                      <div id="cashflow-timeframe-display" class="timeframe-label" style="text-align: center; color: #030712; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; word-wrap: break-word;">Last 7 days</div>
+                      <div style="width: 16px; height: 16px; position: relative;">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; left: 0px; top: 0px;">
+                          <path d="M5.33333 6.66667L8 9.33333L10.6667 6.66667" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </div>
+                    </div>
+                    <div id="cashflow-timeframe-options" style="display: none; position: absolute; top: 100%; right: 0; margin-top: 4px; background: white; border-radius: 10px; outline: 1px #E5E7EB solid; box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1); z-index: 1000; overflow: hidden; min-width: 150px;">
+                      <div class="cashflow-timeframe-option" data-days="7" style="padding: 12px 16px; color: #030712; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 400; cursor: pointer; border-bottom: 1px solid #F5F5F5; transition: background-color 0.2s;">
+                        Last 7 days
+                      </div>
+                      <div class="cashflow-timeframe-option" data-days="30" style="padding: 12px 16px; color: #030712; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 400; cursor: pointer; border-bottom: 1px solid #F5F5F5; transition: background-color 0.2s;">
+                        Last 30 days
+                      </div>
+                      <div class="cashflow-timeframe-option" data-days="all" style="padding: 12px 16px; color: #030712; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 400; cursor: pointer; transition: background-color 0.2s;">
+                        All time
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <div class="card-body p-4">
-                  <div class="chart-container position-relative" style="height: 350px;">
-                    <canvas id="cashFlow" data-color = "{{$color}}" data-color_rgba = "{{$color_rgba}}" data-recieved = "{{json_encode($payment_recieved)}}" data-sent = "{{json_encode($payment_sent)}}" data-month = "{{json_encode($month)}}" data-purchase = "{{json_encode($yearly_purchase_amount)}}" data-returns = "{{json_encode($returns_data)}}" data-label1="Sales Received" data-label2="Business Expenses" data-label3="Inventory Purchases" data-label4="Customer Refunds"></canvas>
+                
+                <!-- Chart -->
+                <div style="align-self: stretch; height: 237px; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex;">
+                  <!-- Y-Axis Labels -->
+                  <div style="width: 32px; align-self: stretch; padding-bottom: 40px; flex-direction: column; justify-content: space-between; align-items: flex-start; display: inline-flex;">
+                    @php
+                      $y_axis_labels = [];
+                      $y_steps = 4;
+                      for ($i = $y_steps; $i >= 0; $i--) {
+                        $value = ($cashflow_chart_max_value / $y_steps) * $i;
+                        if ($value >= 1000) {
+                          $y_axis_labels[] = number_format($value / 1000, 0) . 'k';
+                        } else {
+                          $y_axis_labels[] = number_format($value, 0);
+                        }
+                      }
+                    @endphp
+                    @foreach($y_axis_labels as $label)
+                      <div style="width: 21px; height: 9px; position: relative;">
+                        <div style="left: 0px; top: 0px; position: absolute; color: #030712; font-size: 12px; font-family: 'Inter', sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word;">{{$label}}</div>
                   </div>
-                  <div class="row mt-4">
-                    <!-- <div class="col-md-4">
-                      <div class="text-center p-4 rounded bg-light" style="border-radius: 15px; transition: all 0.3s ease;">
-                        <span class="report-icon icon-purchase" style="margin-bottom: 0.8rem;">
-                          <i class="fa fa-shopping-basket"></i>
-                        </span>
-                        <h6 class="mt-3 mb-2 text-muted" style="font-weight: 600;">Inventory Purchases</h6>
-                        <small class="text-purple font-weight-bold" style="font-size: 0.9rem;">Purple</small>
+                    @endforeach
+                      </div>
+                  
+                  <!-- Chart Bars -->
+                  <div style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-end; align-items: center; gap: 16px; display: inline-flex;">
+                    <div style="align-self: stretch; flex: 1 1 0; position: relative;" id="cashflow-chart-container">
+                      <div style="width: 100%; height: 197px; left: 0px; top: 0px; position: absolute; justify-content: center; align-items: flex-end; display: inline-flex;">
+                        @php
+                          $chart_height = 197;
+                          $bar_groups = [];
+                          for ($i = 0; $i < 7; $i++) {
+                            $sales_height = $cashflow_chart_max_value > 0 ? ($cashflow_chart_sales[$i] / $cashflow_chart_max_value * $chart_height) : 0;
+                            $purchases_height = $cashflow_chart_max_value > 0 ? ($cashflow_chart_purchases[$i] / $cashflow_chart_max_value * $chart_height) : 0;
+                            $expenses_height = $cashflow_chart_max_value > 0 ? ($cashflow_chart_expenses[$i] / $cashflow_chart_max_value * $chart_height) : 0;
+                            
+                            $bar_groups[] = [
+                              'sales_height' => max(0, round($sales_height)),
+                              'purchases_height' => max(0, round($purchases_height)),
+                              'expenses_height' => max(0, round($expenses_height)),
+                              'sales_value' => $cashflow_chart_sales[$i],
+                              'purchases_value' => $cashflow_chart_purchases[$i],
+                              'expenses_value' => $cashflow_chart_expenses[$i],
+                              'date' => $cashflow_chart_dates[$i],
+                              'full_date' => date('l, d/m/Y', strtotime("-$i days", strtotime('today')))
+                            ];
+                          }
+                        @endphp
+                        @foreach($bar_groups as $index => $bar)
+                          <div class="cashflow-bar-group" data-index="{{$index}}" data-sales="{{$bar['sales_value']}}" data-purchases="{{$bar['purchases_value']}}" data-expenses="{{$bar['expenses_value']}}" data-date="{{$bar['full_date']}}" style="flex: 1 1 0; align-self: stretch; padding-left: 4px; padding-right: 4px; justify-content: center; align-items: flex-end; display: flex; position: relative; cursor: pointer;">
+                            <div style="width: 20px; height: {{$bar['sales_height']}}px; background: #2D71F8; border-top-left-radius: 4px; border-top-right-radius: 4px; margin-right: 0px;"></div>
+                            <div style="width: 20px; height: {{$bar['purchases_height']}}px; background: #92C0FE; border-top-left-radius: 4px; border-top-right-radius: 4px; margin-right: 0px;"></div>
+                            <div style="width: 20px; height: {{$bar['expenses_height']}}px; background: #E99F00; border-top-left-radius: 4px; border-top-right-radius: 4px;"></div>
+                    </div>
+                        @endforeach
+                      </div>
+                      
+                      <!-- Tooltip (hidden by default) -->
+                      <div id="cashflow-tooltip" style="padding-left: 16px; padding-right: 16px; padding-top: 12px; padding-bottom: 12px; position: absolute; background: #030712; box-shadow: 0px 2.56px 5.11px rgba(0, 0, 0, 0.04); border-radius: 12px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 4px; display: none; z-index: 1000; pointer-events: none;">
+                        <div style="color: white; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;" id="tooltip-date">Wednesday, 17/11/2025</div>
+                        <div style="justify-content: center; align-items: center; gap: 8px; display: inline-flex;">
+                          <div style="text-align: center; justify-content: flex-end; display: flex; flex-direction: column; color: #99A1AF; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word;">Sales</div>
+                          <div style="color: white; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; word-wrap: break-word;" id="tooltip-sales">$10,200</div>
+                    </div>
+                        <div style="opacity: 0.50; justify-content: center; align-items: center; gap: 8px; display: inline-flex;">
+                          <div style="text-align: center; justify-content: flex-end; display: flex; flex-direction: column; color: #99A1AF; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word;">Stock in</div>
+                          <div style="color: white; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; word-wrap: break-word;" id="tooltip-purchases">$4,800</div>
+                      </div>
+                        <div style="opacity: 0.50; justify-content: center; align-items: center; gap: 8px; display: inline-flex;">
+                          <div style="justify-content: flex-end; display: flex; flex-direction: column; color: #99A1AF; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word;">Expenses</div>
+                          <div style="color: white; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; word-wrap: break-word;" id="tooltip-expenses">$4,100</div>
+                        </div>
                       </div>
                     </div>
-                    <div class="col-md-4">
-                      <div class="text-center p-4 rounded bg-light" style="border-radius: 15px; transition: all 0.3s ease;">
-                        <span class="report-icon icon-expense" style="margin-bottom: 0.8rem;">
-                          <i class="fa fa-arrow-circle-down"></i>
-                        </span>
-                        <h6 class="mt-3 mb-2 text-muted" style="font-weight: 600;">Business Expenses</h6>
-                        <small class="text-secondary font-weight-bold" style="font-size: 0.9rem;">Grey</small>
+                    
+                    <!-- X-Axis Labels -->
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; display: inline-flex;">
+                      @foreach($cashflow_chart_dates as $date)
+                        <div style="flex: 1 1 0; height: 24px; padding-left: 4px; padding-right: 4px; padding-top: 8px; padding-bottom: 8px; justify-content: center; align-items: center; gap: 4px; display: flex;">
+                          <div style="text-align: center; color: #4A5565; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">{{$date}}</div>
+                        </div>
+                      @endforeach
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Legend -->
+                <div style="align-self: stretch; justify-content: center; align-items: center; gap: 16px; display: inline-flex;">
+                  <div style="justify-content: flex-start; align-items: center; gap: 6px; display: flex;">
+                    <div style="width: 12px; height: 12px; background: #2D71F8; border-radius: 4px;"></div>
+                    <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Sales</div>
+                  </div>
+                  <div style="justify-content: flex-start; align-items: center; gap: 6px; display: flex;">
+                    <div style="width: 12px; height: 12px; background: #92C0FE; border-radius: 4px;"></div>
+                    <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Stock Purchases</div>
+                  </div>
+                  <div style="justify-content: flex-start; align-items: center; gap: 6px; display: flex;">
+                    <div style="width: 12px; height: 12px; background: #E99F00; border-radius: 4px;"></div>
+                    <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Expenses</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Profit Overview Chart -->
+            <div class="col-md-6" style="padding: 0; display: flex; align-items: stretch; flex: 1 1 0;">
+              <div style="align-self: stretch; padding: 20px; background: white; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-end; gap: 20px; display: inline-flex; width: 100%; flex: 1;">
+                <!-- Header -->
+                <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex;">
+                  <div style="color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Profit Overview</div>
+                  <div style="position: relative;">
+                    <div id="profit-timeframe-dropdown" style="height: 36px; padding-left: 16px; padding-right: 12px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 8px; outline: 1px #E5E7EB solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 8px; display: flex; cursor: pointer;">
+                      <div id="profit-timeframe-display" class="timeframe-label" style="text-align: center; color: #030712; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; word-wrap: break-word;">Last 7 days</div>
+                      <div style="width: 16px; height: 16px; position: relative;">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; left: 0px; top: 0px;">
+                          <path d="M5.33333 6.66667L8 9.33333L10.6667 6.66667" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
                       </div>
                     </div>
-                    <div class="col-md-4">
-                      <div class="text-center p-4 rounded bg-light" style="border-radius: 15px; transition: all 0.3s ease;">
-                        <span class="report-icon icon-sale-return" style="margin-bottom: 0.8rem;">
-                          <i class="fa fa-undo"></i>
-                        </span>
-                        <h6 class="mt-3 mb-2 text-muted" style="font-weight: 600;">Customer Refunds</h6>
-                        <small class="text-danger font-weight-bold" style="font-size: 0.9rem;">Red</small>
+                    <div id="profit-timeframe-options" style="display: none; position: absolute; top: 100%; right: 0; margin-top: 4px; background: white; border-radius: 10px; outline: 1px #E5E7EB solid; box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1); z-index: 1000; overflow: hidden; min-width: 150px;">
+                      <div class="profit-timeframe-option" data-days="7" style="padding: 12px 16px; color: #030712; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 400; cursor: pointer; border-bottom: 1px solid #F5F5F5; transition: background-color 0.2s;">
+                        Last 7 days
                       </div>
-                    </div> -->
+                      <div class="profit-timeframe-option" data-days="30" style="padding: 12px 16px; color: #030712; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 400; cursor: pointer; border-bottom: 1px solid #F5F5F5; transition: background-color 0.2s;">
+                        Last 30 days
+                      </div>
+                      <div class="profit-timeframe-option" data-days="all" style="padding: 12px 16px; color: #030712; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 400; cursor: pointer; transition: background-color 0.2s;">
+                        All time
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Chart -->
+                <div style="align-self: stretch; flex: 1 1 0; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex; min-height: 237px;">
+                  <!-- Y-Axis Labels -->
+                  <div style="width: 32px; align-self: stretch; padding-bottom: 40px; flex-direction: column; justify-content: space-between; align-items: flex-start; display: inline-flex;">
+                    @php
+                      $profit_y_labels = [];
+                      $profit_y_steps = 2; // 25k, 12.5k, 0, -12.5k, -25k
+                      // Positive labels (top to center)
+                      for ($i = $profit_y_steps; $i >= 0; $i--) {
+                        $value = ($profit_chart_max_abs_value / $profit_y_steps) * $i;
+                        if ($value >= 1000) {
+                          $profit_y_labels[] = number_format($value / 1000, 1) . 'k';
+                        } else {
+                          $profit_y_labels[] = number_format($value, 0);
+                        }
+                      }
+                      // Negative labels (below center)
+                      for ($i = 1; $i <= $profit_y_steps; $i++) {
+                        $value = ($profit_chart_max_abs_value / $profit_y_steps) * $i;
+                        if ($value >= 1000) {
+                          $profit_y_labels[] = '-' . number_format($value / 1000, 1) . 'k';
+                        } else {
+                          $profit_y_labels[] = '-' . number_format($value, 0);
+                        }
+                      }
+                    @endphp
+                    @foreach($profit_y_labels as $label)
+                      <div style="width: 21px; height: 9px; position: relative;">
+                        <div style="left: 0px; top: 0px; position: absolute; color: #030712; font-size: 12px; font-family: 'Inter', sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word;">{{$label}}</div>
+                      </div>
+                    @endforeach
+                  </div>
+                  
+                  <!-- Chart Bars -->
+                  <div style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-end; align-items: center; gap: 16px; display: inline-flex;">
+                    <div style="align-self: stretch; flex: 1 1 0; position: relative;" id="profit-chart-container">
+                      <div style="width: 100%; height: 197px; left: 0px; top: 0px; position: absolute; justify-content: center; align-items: center; display: inline-flex;">
+                        @php
+                          $profit_chart_height = 197;
+                          $profit_zero_line = $profit_chart_height / 2; // Center line
+                          $profit_bar_groups = [];
+                          for ($i = 0; $i < 7; $i++) {
+                            // Calculate bar heights (positive = up, negative = down)
+                            $sales_height = $profit_chart_max_abs_value > 0 ? ($profit_chart_sales[$i] / $profit_chart_max_abs_value * $profit_zero_line) : 0;
+                            $expenses_height = $profit_chart_max_abs_value > 0 ? ($profit_chart_expenses[$i] / $profit_chart_max_abs_value * $profit_zero_line) : 0;
+                            $profit_value = $profit_chart_profits[$i];
+                            
+                            $profit_bar_groups[] = [
+                              'sales_height' => max(0, round($sales_height)),
+                              'expenses_height' => max(0, round($expenses_height)),
+                              'sales_value' => $profit_chart_sales[$i],
+                              'expenses_value' => $profit_chart_expenses[$i],
+                              'profit_value' => $profit_value,
+                              'date' => $profit_chart_dates[$i],
+                              'full_date' => date('l, d/m/Y', strtotime("-$i days", strtotime('today')))
+                            ];
+                          }
+                        @endphp
+                        @foreach($profit_bar_groups as $index => $bar)
+                          <div class="profit-bar-group" data-index="{{$index}}" data-sales="{{$bar['sales_value']}}" data-expenses="{{$bar['expenses_value']}}" data-profit="{{$bar['profit_value']}}" data-date="{{$bar['full_date']}}" style="flex: 1 1 0; align-self: stretch; padding-left: 4px; padding-right: 4px; justify-content: center; align-items: center; display: flex; position: relative; cursor: pointer; flex-direction: column;">
+                            <div style="flex: 1 1 0; align-self: stretch; gap: 10px; justify-content: flex-end; align-items: center; display: flex;">
+                              <div style="width: 32px; height: {{$bar['sales_height']}}px; background: #2D71F8; border-top-left-radius: 8px; border-top-right-radius: 8px;"></div>
+                            </div>
+                            <div style="flex: 1 1 0; align-self: stretch; gap: 10px; justify-content: flex-start; align-items: center; display: flex;">
+                              <div style="width: 32px; height: {{$bar['expenses_height']}}px; background: #FF8075; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px;"></div>
+                            </div>
+                          </div>
+                        @endforeach
+                      </div>
+                      
+                      <!-- Tooltip (hidden by default) -->
+                      <div id="profit-tooltip" style="padding-left: 16px; padding-right: 16px; padding-top: 12px; padding-bottom: 12px; position: absolute; background: #030712; box-shadow: 0px 2.56px 5.11px rgba(0, 0, 0, 0.04); border-radius: 12px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 4px; display: none; z-index: 1000; pointer-events: none;">
+                        <div style="color: white; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;" id="profit-tooltip-date">Sunday, 14/11/2025</div>
+                        <div style="justify-content: center; align-items: center; gap: 8px; display: inline-flex;">
+                          <div style="text-align: center; justify-content: flex-end; display: flex; flex-direction: column; color: #99A1AF; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word;">Sales</div>
+                          <div style="color: white; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; word-wrap: break-word;" id="profit-tooltip-sales">$20,700</div>
+                        </div>
+                        <div style="opacity: 0.50; justify-content: center; align-items: center; gap: 8px; display: inline-flex;">
+                          <div style="text-align: center; justify-content: flex-end; display: flex; flex-direction: column; color: #99A1AF; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word;">Expenses</div>
+                          <div style="color: white; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; word-wrap: break-word;" id="profit-tooltip-expenses">$10,200</div>
+                        </div>
+                        <div style="width: 100%; height: 1px; background: white; opacity: 0.20; border-radius: 2px;"></div>
+                        <div style="opacity: 0.50; justify-content: center; align-items: center; gap: 8px; display: inline-flex;">
+                          <div style="justify-content: flex-end; display: flex; flex-direction: column; color: #99A1AF; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word;">Profit</div>
+                          <div style="color: white; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; word-wrap: break-word;" id="profit-tooltip-profit">$10,500</div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <!-- X-Axis Labels -->
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; display: inline-flex;">
+                      @foreach($profit_chart_dates as $date)
+                        <div style="flex: 1 1 0; height: 24px; padding-left: 4px; padding-right: 4px; padding-top: 8px; padding-bottom: 8px; justify-content: center; align-items: center; gap: 4px; display: flex;">
+                          <div style="text-align: center; color: #4A5565; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">{{$date}}</div>
+                        </div>
+                      @endforeach
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Legend -->
+                <div style="align-self: stretch; justify-content: center; align-items: flex-end; gap: 16px; display: inline-flex;">
+                  <div style="justify-content: flex-start; align-items: center; gap: 6px; display: flex;">
+                    <div style="width: 12px; height: 12px; background: #2D71F8; border-radius: 4px;"></div>
+                    <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Total Sales</div>
+                  </div>
+                  <div style="justify-content: flex-start; align-items: center; gap: 6px; display: flex;">
+                    <div style="width: 12px; height: 12px; background: #FF8075; border-radius: 4px;"></div>
+                    <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Total Expenses</div>
+                  </div>
+                  <div style="justify-content: flex-start; align-items: center; gap: 6px; display: flex;">
+                    <div style="width: 12px; height: 12px; background: #E99F00; border-radius: 4px;"></div>
+                    <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Profit Margin</div>
+                  </div>
                   </div>
                 </div>
               </div>
             </div>
             @endif
-            @php
-              $monthly_summary = $role_has_permissions_list->where('name', 'monthly_summary')->first();
+            
+            <!-- Top Products Section (Below Cashflow/Profit Charts) -->
+            <div style="width: 100%; padding: 20px; justify-content: flex-start; align-items: flex-start; gap: 20px; display: inline-flex">
+              <!-- Top Physical Products -->
+              <div style="flex: 1 1 0; align-self: stretch; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
+                <div style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex">
+                  <div style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Top Physical Products</div>
+                  <div style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Last 7 days</div>
+                  <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
+                    <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div>
+                  </div>
+                </div>
+                <div style="align-self: stretch; flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
+                  <div style="align-self: stretch; background: #F9FAFB; overflow: hidden; outline: 1px #E5E7EB solid; outline-offset: -1px; justify-content: flex-start; align-items: center; display: inline-flex">
+                    <div style="width: 184px; padding-left: 20px; padding-right: 20px; padding-top: 10px; padding-bottom: 10px; justify-content: flex-start; align-items: center; gap: 10px; display: flex">
+                      <div style="color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word">Product</div>
+                    </div>
+                    <div style="flex: 1 1 0; padding-left: 20px; padding-right: 20px; padding-top: 10px; padding-bottom: 10px; justify-content: center; align-items: center; gap: 10px; display: flex">
+                      <div style="color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word">Items sold</div>
+                    </div>
+                    <div style="flex: 1 1 0; padding-left: 20px; padding-right: 20px; padding-top: 10px; padding-bottom: 10px; justify-content: center; align-items: center; gap: 10px; display: flex">
+                      <div style="text-align: right; color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word">Revenue</div>
+                    </div>
+                  </div>
+                  <div style="align-self: stretch; flex: 1 1 0; padding-top: 8px; padding-bottom: 8px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
+                    @php
+                      $rank_colors = ['#E99F00', '#2D71F8', '#6A7282', '#6A7282', '#6A7282'];
             @endphp
-            @if($monthly_summary)
-            <div class="col-md-5 mt-4">
-              <div class="card">
-                <div class="card-header d-flex align-items-center justify-content-between text-white border-0" style="background: #fff !important; color: #0d141d !important;">
-                  <div class="d-flex align-items-center">
-                    <i class="fa fa-chart-pie mr-2" style="font-size: 1.5rem;"></i>
-                    <h4 class="mb-0 font-weight-bold">Sales vs Expenses</h4>
+                    @foreach($top_physical_products as $index => $product)
+                      <div style="align-self: stretch; flex: 1 1 0; justify-content: flex-start; align-items: center; display: inline-flex">
+                        <div style="width: 184px; align-self: stretch; padding-left: 20px; padding-right: 20px; justify-content: flex-start; align-items: center; gap: 12px; display: flex">
+                          <div style="width: 40px; height: 40px; position: relative; background: #F9FAFB; border-radius: 6px; outline: 1px {{$rank_colors[$index] ?? '#6A7282'}} solid; outline-offset: -1px">
+                            @if($product->image)
+                              <img style="width: 30px; height: 27px; left: 5px; top: 4.20px; position: absolute; object-fit: cover" src="{{url('/images/product')}}/{{$product->image}}" alt="{{$product->name}}" />
+                            @else
+                              <div style="width: 30px; height: 27px; left: 5px; top: 4.20px; position: absolute; display: flex; align-items: center; justify-content: center; color: #6A7282; font-size: 8px;">No Img</div>
+                            @endif
+                            <div style="width: 20px; height: 20px; left: 10px; top: 28.50px; position: absolute">
+                              <div style="width: 20px; height: 20px; left: 0px; top: 0px; position: absolute; overflow: hidden">
+                                <div style="width: 17.50px; height: 14.38px; left: 1.25px; top: 1.87px; position: absolute; background: {{$rank_colors[$index] ?? '#6A7282'}}; outline: 0.96px white solid"></div>
                   </div>
+                              <div style="left: 8px; top: 6px; position: absolute; text-align: center; justify-content: center; display: flex; flex-direction: column; color: white; font-size: 8.21px; font-family: 'Geist', sans-serif; font-weight: 600; word-wrap: break-word">{{$index + 1}}</div>
                 </div>
-                <div class="pie-chart mb-2">
-                    <canvas id="transactionChart" data-color = "{{$color}}" data-color_rgba = "{{$color_rgba}}" data-revenue="{{$revenue}}" data-expense="{{$expense + $payroll}}" data-purchase="{{$purchase}}" data-label2="Sales" data-label3="Business Expenses" data-label4="Purchases" width="100" height="95"> </canvas>
                 </div>
+                          <div style="width: 112px; color: #030712; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word">{{$product->name}}</div>
               </div>
+                        <div style="flex: 1 1 0; align-self: stretch; padding-left: 20px; padding-right: 20px; justify-content: center; align-items: center; gap: 10px; display: flex">
+                          <div style="width: 37px; text-align: center; color: #030712; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word">{{number_format((float)$product->items_sold, 0, '.', ',')}}</div>
             </div>
+                        <div style="flex: 1 1 0; align-self: stretch; padding-left: 20px; padding-right: 20px; justify-content: center; align-items: center; gap: 10px; display: flex">
+                          <div style="text-align: center; color: #030712; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word">${{number_format((float)$product->revenue, $general_setting->decimal, '.', ',')}}</div>
+                        </div>
+                      </div>
+                    @endforeach
+                    @if($top_physical_products->count() == 0)
+                      <div style="align-self: stretch; padding: 20px; text-align: center; color: #6A7282; font-size: 12px;">No physical products sold in the last 7 days</div>
             @endif
+                  </div>
           </div>
         </div>
 
-        <div class="container-fluid">
-          <div class="row">
-            @php
-              $yearly_report = $role_has_permissions_list->where('name', 'yearly_report')->first();
+              <!-- Top Digital Products -->
+              <div style="flex: 1 1 0; align-self: stretch; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
+                <div style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex">
+                  <div style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Top Digital Products</div>
+                  <div style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Last 7 days</div>
+                  <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
+                    <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div>
+                  </div>
+                </div>
+                <div style="align-self: stretch; flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
+                  <div style="align-self: stretch; background: #F9FAFB; overflow: hidden; outline: 1px #E5E7EB solid; outline-offset: -1px; justify-content: flex-start; align-items: center; display: inline-flex">
+                    <div style="width: 184px; padding-left: 20px; padding-right: 20px; padding-top: 10px; padding-bottom: 10px; justify-content: flex-start; align-items: center; gap: 10px; display: flex">
+                      <div style="color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word">Product</div>
+                    </div>
+                    <div style="flex: 1 1 0; padding-left: 20px; padding-right: 20px; padding-top: 10px; padding-bottom: 10px; justify-content: center; align-items: center; gap: 10px; display: flex">
+                      <div style="color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word">Items sold</div>
+                    </div>
+                    <div style="flex: 1 1 0; padding-left: 20px; padding-right: 20px; padding-top: 10px; padding-bottom: 10px; justify-content: center; align-items: center; gap: 10px; display: flex">
+                      <div style="text-align: right; color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word">Revenue</div>
+                    </div>
+                  </div>
+                  <div style="align-self: stretch; flex: 1 1 0; padding-top: 8px; padding-bottom: 8px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
+                    @php
+                      $rank_colors = ['#E99F00', '#2D71F8', '#6A7282', '#6A7282', '#6A7282'];
             @endphp
-            @if($yearly_report)
-            <div class="col-md-12">
-              <div class="card">
-                <div class="card-header d-flex align-items-center justify-content-between text-white border-0" style="background: #fff !important; color: #0d141d !important;">
-                  <div class="d-flex align-items-center">
-                    <i class="fa fa-chart-area mr-2" style="font-size: 1.5rem; color: #fff;"></i>
-                    <h4 class="mb-0 font-weight-bold">{{__('db.yearly report')}}</h4>
+                    @foreach($top_digital_products as $index => $product)
+                      <div style="align-self: stretch; flex: 1 1 0; justify-content: flex-start; align-items: center; display: inline-flex">
+                        <div style="width: 184px; align-self: stretch; padding-left: 20px; padding-right: 20px; justify-content: flex-start; align-items: center; gap: 12px; display: flex">
+                          <div style="width: 40px; height: 40px; position: relative; background: #F9FAFB; border-radius: 6px; outline: 1px {{$rank_colors[$index] ?? '#6A7282'}} solid; outline-offset: -1px">
+                            @if(isset($product->image) && $product->image)
+                              <img style="width: 24px; height: 31.73px; left: 7.67px; top: 4.20px; position: absolute; object-fit: cover" src="{{url('/images/product')}}/{{$product->image}}" alt="{{$product->name}}" />
+                            @else
+                              <div style="width: 24px; height: 31.73px; left: 7.67px; top: 4.20px; position: absolute; display: flex; align-items: center; justify-content: center; color: #6A7282; font-size: 8px;">{{substr($product->name ?? 'Digital', 0, 2)}}</div>
+                            @endif
+                            <div style="width: 20px; height: 20px; left: 10px; top: 28.50px; position: absolute">
+                              <div style="width: 20px; height: 20px; left: 0px; top: 0px; position: absolute; overflow: hidden">
+                                <div style="width: 17.50px; height: 14.38px; left: 1.25px; top: 1.87px; position: absolute; background: {{$rank_colors[$index] ?? '#6A7282'}}; outline: 0.96px white solid"></div>
                   </div>
+                              <div style="left: 8px; top: 6px; position: absolute; text-align: center; justify-content: center; display: flex; flex-direction: column; color: white; font-size: 8.21px; font-family: 'Geist', sans-serif; font-weight: 600; word-wrap: break-word">{{$index + 1}}</div>
                 </div>
-                <div class="card-body" style="padding: 2rem;">
-                  <canvas id="saleChart" data-sale_chart_value = "{{json_encode($yearly_sale_amount)}}" data-purchase_chart_value = "{{json_encode($yearly_purchase_amount)}}" data-label1="Purchased" data-label2="Sold"></canvas>
                 </div>
+                          <div style="color: #030712; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word">{{$product->name ?? 'Digital Product'}}</div>
               </div>
+                        <div style="flex: 1 1 0; align-self: stretch; padding-left: 20px; padding-right: 20px; justify-content: center; align-items: center; gap: 10px; display: flex">
+                          <div style="width: 37px; text-align: center; color: #030712; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word">{{number_format((float)($product->items_sold ?? 0), 0, '.', ',')}}</div>
             </div>
+                        <div style="flex: 1 1 0; align-self: stretch; padding-left: 20px; padding-right: 20px; justify-content: center; align-items: center; gap: 10px; display: flex">
+                          <div style="text-align: center; color: #030712; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word">${{number_format((float)($product->revenue ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                        </div>
+                      </div>
+                    @endforeach
+                    @if($top_digital_products->count() == 0)
+                      <div style="align-self: stretch; padding: 20px; text-align: center; color: #6A7282; font-size: 12px;">No digital products sold in the last 7 days</div>
             @endif
-            <div class="col-md-7">
-              <div class="card">
-                <div class="card-header d-flex align-items-center justify-content-between text-white border-0" style="background: #fff !important; color: #0d141d !important;">
-                  <div class="d-flex align-items-center">
-                    <i class="fa fa-clock mr-2" style="font-size: 1.5rem;"></i>
-                    <h4 class="mb-0 font-weight-bold">Recent Transactions</h4>
                   </div>
-                  <div class="badge badge-light text-primary px-3 py-2">
-                    <i class="fa fa-star mr-1"></i>
-                    Recent 5
                   </div>
                 </div>
-                <ul class="nav nav-tabs" role="tablist" style="padding: 0 1.5rem; margin-top: 1rem;">
-                  <li class="nav-item">
-                    <a class="nav-link active" href="#sale-latest" role="tab" data-toggle="tab">
-                      <i class="fa fa-shopping-cart mr-2"></i>Sales
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link" href="#purchase-latest" role="tab" data-toggle="tab">
-                      <i class="fa fa-truck mr-2"></i>Purchases
-                    </a>
-                  </li>
-                  <!-- <li class="nav-item">
-                    <a class="nav-link" href="#quotation-latest" role="tab" data-toggle="tab">
-                      <i class="fa fa-file-invoice mr-2"></i>{{__('db.Quotation')}}
-                    </a>
-                  </li> -->
-                  <li class="nav-item">
-                    <a class="nav-link" href="#payment-latest" role="tab" data-toggle="tab">
-                      <i class="fa fa-credit-card mr-2"></i>Payments
-                    </a>
-                  </li>
-                </ul>
-
-                <div class="tab-content">
-                  <div role="tabpanel" class="tab-pane fade show active" id="sale-latest">
-                      <div class="table-responsive">
-                        <table id="recent-sale" class="table">
-                          <thead>
-                            <tr>
-                              <th>{{__('db.date')}}</th>
-                              <th>{{__('db.reference')}}</th>
-                              <th>{{__('db.customer')}}</th>
-                              <th>{{__('db.status')}}</th>
-                              <th>Sales ($)</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-
-                          </tbody>
-                        </table>
-                      </div>
+              
+              <!-- Cart Section -->
+              <div style="flex: 1 1 0; flex-direction: column; justify-content: center; align-items: flex-start; gap: 20px; display: inline-flex">
+                <div style="align-self: stretch; padding: 20px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E8E8E9 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 20px; display: flex">
+                  <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex">
+                    <div style="flex: 1 1 0; color: #161924; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; word-wrap: break-word">Slow Moving Items</div>
                   </div>
-                  <div role="tabpanel" class="tab-pane fade" id="purchase-latest">
-                      <div class="table-responsive">
-                        <table id="recent-purchase" class="table">
-                          <thead>
-                            <tr>
-                              <th>{{__('db.date')}}</th>
-                              <th>{{__('db.reference')}}</th>
-                              <th>{{__('db.Supplier')}}</th>
-                              <th>{{__('db.status')}}</th>
-                              <th>Purchases ($)</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-
-                          </tbody>
-                        </table>
-                      </div>
+                  <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex">
+                    <div style="flex: 1 1 0; color: #030712; font-size: 24px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 28.80px; word-wrap: break-word">{{number_format((float)($slow_moving_count ?? 0), 0, '.', ',')}} items</div>
+                    <div style="height: 32px; padding-left: 12px; padding-right: 12px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 8px; outline: 1px #E5E7EB solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 8px; display: flex">
+                      <div style="text-align: center; color: #030712; font-size: 10px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div>
+                    </div>
                   </div>
-                  <div role="tabpanel" class="tab-pane fade" id="quotation-latest">
-                      <div class="table-responsive">
-                        <table id="recent-quotation" class="table">
-                          <thead>
-                            <tr>
-                              <th>{{__('db.date')}}</th>
-                              <th>{{__('db.reference')}}</th>
-                              <th>{{__('db.customer')}}</th>
-                              <th>{{__('db.status')}}</th>
-                              <th>{{__('db.grand total')}}</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                          </tbody>
-                        </table>
-                      </div>
+                </div>
+                <div style="align-self: stretch; padding: 20px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E8E8E9 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 20px; display: flex">
+                  <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex">
+                    <div style="flex: 1 1 0; color: #161924; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; word-wrap: break-word">Low Stock SKUs</div>
                   </div>
-                  <div role="tabpanel" class="tab-pane fade" id="payment-latest">
-                      <div class="table-responsive">
-                        <table id="recent-payment" class="table">
-                          <thead>
-                            <tr>
-                              <th>{{__('db.date')}}</th>
-                              <th>{{__('db.reference')}}</th>
-                              <th>{{__('db.Amount')}}</th>
-                              <th>{{__('db.Paid By')}}</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                          </tbody>
-                        </table>
-                      </div>
+                  <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex">
+                    <div style="flex: 1 1 0; color: #030712; font-size: 24px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 28.80px; word-wrap: break-word">{{number_format((float)($low_stock_count ?? 0), 0, '.', ',')}} SKUs</div>
+                    <div style="height: 32px; padding-left: 12px; padding-right: 12px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 8px; outline: 1px #E5E7EB solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 8px; display: flex">
+                      <div style="text-align: center; color: #030712; font-size: 10px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div>
+                    </div>
+                  </div>
+                </div>
+                <div style="align-self: stretch; padding: 20px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E8E8E9 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 20px; display: flex">
+                  <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex">
+                    <div style="flex: 1 1 0; color: #161924; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; word-wrap: break-word">Out of Stock SKUs</div>
+                  </div>
+                  <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex">
+                    <div style="flex: 1 1 0; color: #030712; font-size: 24px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 28.80px; word-wrap: break-word">{{number_format((float)($out_of_stock_count ?? 0), 0, '.', ',')}} SKUs</div>
+                    <div style="height: 32px; padding-left: 12px; padding-right: 12px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 8px; outline: 1px #E5E7EB solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 8px; display: flex">
+                      <div style="text-align: center; color: #030712; font-size: 10px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-            <div class="col-md-5">
-              <div class="card">
-                <div class="card-header d-flex align-items-center justify-content-between text-white border-0" style="background: #fff !important; color: #0d141d !important;">
-                  <div class="d-flex align-items-center">
-                    <i class="fa fa-crown mr-2" style="font-size: 1.5rem; color: #ffd700;"></i>
-                    <h4 class="mb-0 font-weight-bold">Top Seller - {{date('F')}}</h4>
+            
+            <!-- Status Cards Section -->
+            <div style="width: 100%; padding: 16px; justify-content: flex-start; align-items: center; gap: 16px; display: inline-flex">
+              <!-- Open Purchase Orders -->
+              <div style="flex: 1 1 0; align-self: stretch; background: white; border: 1px #E8E8E9 solid; border-radius: 12px; padding: 20px; flex-direction: column; gap: 48px; display: flex">
+                <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
+                  <div style="color: #161924; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">Open Purchase Orders</div>
+                  <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
+                    <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div>
+                      </div>
                   </div>
-                  <div class="badge badge-light text-primary px-3 py-2">
-                    <i class="fa fa-trophy mr-1"></i>
-                    {{__('db.top')}} 5
+                <div style="align-self: stretch; flex-direction: column; gap: 12px; display: flex">
+                  <div style="color: #030712; font-size: 24px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 28.80px; letter-spacing: -0.48px;">{{number_format((float)($open_purchase_orders ?? 0), 0, '.', ',')}} Orders</div>
+                </div>
+              </div>
+              
+              <!-- Pending Refunds -->
+              <div style="flex: 1 1 0; align-self: stretch; background: white; border: 1px #E8E8E9 solid; border-radius: 12px; padding: 20px; flex-direction: column; gap: 48px; display: flex">
+                <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
+                  <div style="color: #161924; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">Pending Refunds</div>
+                  <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
+                    <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div>
+                      </div>
+                  </div>
+                <div style="align-self: stretch; flex-direction: column; gap: 12px; display: flex">
+                  <div style="color: #030712; font-size: 24px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 28.80px; letter-spacing: -0.48px;">{{number_format((float)($pending_refunds ?? 0), 0, '.', ',')}} Refunds</div>
+                      </div>
+                  </div>
+              
+              <!-- Unpaid Invoices -->
+              <div style="flex: 1 1 0; align-self: stretch; background: white; border: 1px #E8E8E9 solid; border-radius: 12px; padding: 20px; flex-direction: column; gap: 48px; display: flex">
+                <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
+                  <div style="color: #161924; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; letter-spacing: -0.14px;">Unpaid Invoices</div>
+                  <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
+                    <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div>
+                      </div>
+                  </div>
+                <div style="align-self: stretch; flex-direction: column; gap: 12px; display: flex">
+                  <div style="color: #030712; font-size: 24px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 28.80px; letter-spacing: -0.48px;">{{number_format((float)($unpaid_invoices ?? 0), 0, '.', ',')}} Invoices</div>
+                </div>
+              </div>
+              
+              <!-- Register Status -->
+              <div style="flex: 1 1 0; align-self: stretch; background: white; border: 1px #E8E8E9 solid; border-radius: 12px; padding: 20px; flex-direction: column; gap: 48px; display: flex">
+                <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
+                  <div style="color: #161924; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; letter-spacing: -0.14px;">Register Status</div>
+                  <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
+                    <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div>
+            </div>
+                  </div>
+                <div style="align-self: stretch; gap: 8px; align-items: center; display: flex">
+                  <div style="width: 8px; height: 8px; position: relative; background: #049228; border-radius: 50%;"></div>
+                  <div style="flex: 1 1 0; color: #049228; font-size: 24px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 28.80px; letter-spacing: -0.48px;">{{$register_status_text ?? 'Register Closed'}}</div>
                   </div>
                 </div>
-                <div class="table-responsive">
-                    <table id="monthly-best-selling-qty" class="table">
-                      <thead>
-                        <tr>
-                          <th style="border-top: none; font-weight: 600; color: #495057;">
-                            <i class="fa fa-box mr-2"></i>{{__('db.Product Details')}}
-                          </th>
-                          <th style="border-top: none; font-weight: 600; color: #495057; text-align: center;">
-                            <i class="fa fa-sort-numeric-up mr-2"></i>{{__('db.qty')}}
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody>
-
-                      </tbody>
-                    </table>
+            </div>
+            
+            <!-- Customer Insights and Top Spenders Section -->
+            <div style="width: 100%; padding: 20px; justify-content: flex-start; align-items: flex-start; gap: 20px; display: inline-flex">
+              <!-- Customer Insights -->
+              <div style="flex: 1 1 0; background: white; border: 1px #E5E7EB solid; border-radius: 12px; flex-direction: column; display: flex">
+                <div style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: flex">
+                  <div style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Customer Insights</div>
+                  <div style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Last 7 days</div>
+                  <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
+                    <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div>
                   </div>
               </div>
+                <div style="align-self: stretch; flex: 1 1 0; padding: 20px; flex-direction: column; gap: 20px; justify-content: center; display: flex">
+                  <div style="align-self: stretch; flex-direction: column; gap: 24px; display: flex">
+                    <div style="align-self: stretch; gap: 8px; align-items: flex-end; display: flex">
+                      <div style="color: #030712; font-size: 24px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 28.80px; letter-spacing: -0.48px;">{{number_format((float)($total_customers ?? 0), 0, '.', ',')}} total customers</div>
             </div>
-            <div class="col-md-6">
-              <div class="card">
-                <div class="card-header d-flex align-items-center justify-content-between text-white border-0" style="background: #fff !important; color: #0d141d !important;">
-                  <div class="d-flex align-items-center">
-                    <i class="fa fa-chart-bar mr-2" style="font-size: 1.5rem;"></i>
-                    <h4 class="mb-0 font-weight-bold">Top Products – {{date('Y')}} (by Qty)</h4>
+                    @php
+                      $total_active_customers = ($new_customers ?? 0) + ($returning_customers ?? 0);
+                      $new_customers_pct = $total_active_customers > 0 ? (($new_customers ?? 0) / $total_active_customers * 100) : 0;
+                      $returning_customers_pct = $total_active_customers > 0 ? (($returning_customers ?? 0) / $total_active_customers * 100) : 0;
+                      $new_customers_width = min(100, max(0, $new_customers_pct));
+                      $returning_customers_width = min(100, max(0, $returning_customers_pct));
+                    @endphp
+                    <div style="align-self: stretch; height: 16px; border-radius: 4px; gap: 2px; display: flex">
+                      <div style="width: {{$new_customers_width}}%; height: 100%; background: #2D71F8; border-radius: 4px;"></div>
+                      <div style="flex: {{$returning_customers_width}}%; height: 100%; background: #E99F00; border-radius: 4px;"></div>
                   </div>
-                  <div class="badge badge-light text-primary px-3 py-2">
-                    <i class="fa fa-medal mr-1"></i>
-                    {{__('db.top')}} 5
+                  </div>
+                  <div style="align-self: stretch; gap: 16px; display: flex">
+                    <div style="flex: 1 1 0; gap: 8px; align-items: center; display: flex">
+                      <div style="width: 2px; height: 100%; background: #2D71F8; border-radius: 4px;"></div>
+                      <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-end; display: flex">
+                        <div style="color: #030712; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 27px; letter-spacing: -0.18px;">{{number_format((float)($new_customers ?? 0), 0, '.', ',')}}</div>
+                        <div style="color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 18px; letter-spacing: -0.12px;">New Customers</div>
+                </div>
+                  </div>
+                    <div style="flex: 1 1 0; gap: 8px; align-items: center; display: flex">
+                      <div style="width: 2px; height: 100%; background: #E99F00; border-radius: 4px;"></div>
+                      <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-end; display: flex">
+                        <div style="color: #030712; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 27px; letter-spacing: -0.18px;">{{number_format((float)($returning_customers ?? 0), 0, '.', ',')}}</div>
+                        <div style="color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 18px; letter-spacing: -0.12px;">Returning Customers</div>
+              </div>
+            </div>
+                  </div>
+                  <div style="align-self: stretch; background: #F5F5F5; border-radius: 6px; padding: 20px; gap: 20px; display: flex">
+                    <div style="flex: 1 1 0; flex-direction: column; gap: 4px; display: flex">
+                      <div style="color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 24px; letter-spacing: -0.16px;">Outstanding Credit</div>
+                      <div style="gap: 8px; display: flex">
+                        <div style="color: #707070; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; letter-spacing: -0.14px;">{{number_format((float)($outstanding_credit_customers ?? 0), 0, '.', ',')}} customers with credit</div>
+                        <div style="color: #2D71F8; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; letter-spacing: -0.14px;">See all</div>
                   </div>
                 </div>
-                <div class="table-responsive">
-                    <table id="yearly-best-selling-qty" class="table">
-                      <thead>
-                        <tr>
-                          <th style="border-top: none; font-weight: 600; color: #495057;">
-                            <i class="fa fa-box mr-2"></i>{{__('db.Product Details')}}
-                          </th>
-                          <th style="border-top: none; font-weight: 600; color: #495057; text-align: center;">
-                            <i class="fa fa-sort-numeric-up mr-2"></i>{{__('db.qty')}}
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody>
-
-                      </tbody>
-                    </table>
-                  </div>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="card">
-                <div class="card-header d-flex align-items-center justify-content-between text-white border-0" style="background: #fff !important; color: #0d141d !important;">
-                  <div class="d-flex align-items-center">
-                    <i class="fa fa-dollar-sign mr-2" style="font-size: 1.5rem; color: #28a745;"></i>
-                    <h4 class="mb-0 font-weight-bold">Top Products – {{date('Y')}} (By Sales)</h4>
-                  </div>
-                  <div class="badge badge-light text-primary px-3 py-2">
-                    <i class="fa fa-star mr-1"></i>
-                    {{__('db.top')}} 5
+                    <div style="color: #000000; font-size: 24px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 28.80px; letter-spacing: -0.48px;">${{number_format((float)($outstanding_credit_amount ?? 0), $general_setting->decimal, '.', ',')}}</div>
                   </div>
                 </div>
-                <div class="table-responsive">
-                    <table id="yearly-best-selling-price" class="table">
-                      <thead>
-                        <tr>
-                          <th style="border-top: none; font-weight: 600; color: #495057;">
-                            <i class="fa fa-box mr-2"></i>{{__('db.Product Details')}}
-                          </th>
-                          <th style="border-top: none; font-weight: 600; color: #495057; text-align: center;">
-                            <i class="fa fa-dollar-sign mr-2"></i>{{__('db.grand total')}}
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody>
-
-                      </tbody>
-                    </table>
+              </div>
+              
+              <!-- Top Spenders -->
+              <div style="flex: 1 1 0; background: white; border: 1px #E5E7EB solid; border-radius: 12px; flex-direction: column; display: flex">
+                <div style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: flex">
+                  <div style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Top Spenders</div>
+                  <div style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Last 7 days</div>
+                  <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
+                    <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div>
                   </div>
               </div>
+                <div style="align-self: stretch; flex-direction: column; display: flex">
+                  <div style="align-self: stretch; background: #F9FAFB; border: 1px #E5E7EB solid; display: flex">
+                    <div style="width: 184px; padding: 10px 20px; gap: 10px; align-items: center; display: flex">
+                      <div style="color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: normal; letter-spacing: -0.12px;">Customer Name</div>
             </div>
+                    <div style="flex: 1 1 0; padding: 10px 20px; gap: 10px; align-items: center; justify-content: center; display: flex">
+                      <div style="text-align: right; color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: normal; letter-spacing: -0.12px;">Spent</div>
           </div>
         </div>
+                  <div style="align-self: stretch; padding: 8px 0; flex-direction: column; gap: 8px; display: flex">
+                    @foreach($top_spenders as $spender)
+                      <div style="align-self: stretch; padding: 8px 0; display: flex">
+                        <div style="width: 184px; padding: 0 20px; gap: 12px; align-items: center; display: flex">
+                          <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 21px; letter-spacing: -0.14px;">{{$spender->name}}</div>
+                        </div>
+                        <div style="flex: 1 1 0; padding: 0 20px; gap: 10px; align-items: center; justify-content: center; display: flex">
+                          <div style="text-align: center; color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; letter-spacing: -0.14px;">${{number_format((float)$spender->total_spent, $general_setting->decimal, '.', ',')}}</div>
+                        </div>
+                      </div>
+                    @endforeach
+                    @if($top_spenders->count() == 0)
+                      <div style="align-self: stretch; padding: 20px; text-align: center; color: #6A7282; font-size: 12px;">No spending data available</div>
+                    @endif
+                  </div>
+                </div>
+              </div>
+            </div>
+            
       </section>
 
 
@@ -1231,156 +1811,6 @@ nav.navbar .badge.notification-number {
         return (num < 0 ? '-' : '') + (showCurrency ? '$' : '') + formatted;
     }
 
-    $(document).ready(function(){
-      $.ajax({
-        url: '{{url("/yearly-best-selling-price")}}',
-        type: 'GET',
-        dataType: 'json',
-        success: function(data) {
-            var url = '{{url("/images/product")}}';
-            data.forEach(function(item){
-              if(item.product_images)
-                var images = item.product_images.split(',');
-              else
-                var images = ['zummXD2dvAtI.png'];
-              $('#yearly-best-selling-price').find('tbody').append('<tr><td><div class="d-flex align-items-center"><img src="'+url+'/'+images[0]+'" width="30" height="25" class="ml-3 mr-3"> '+item.product_name+' ['+item.product_code+']</div></td><td>'+formatPriceWithCommas(item.total_price, {{$general_setting->decimal}})+'</td></tr>');
-            })
-        }
-      });
-    });
-
-    $(document).ready(function(){
-      $.ajax({
-        url: '{{url("/yearly-best-selling-qty")}}',
-        type: 'GET',
-        dataType: 'json',
-        success: function(data) {
-            var url = '{{url("/images/product")}}';
-            data.forEach(function(item){
-              if(item.product_images)
-                var images = item.product_images.split(',');
-              else
-                var images = ['zummXD2dvAtI.png'];
-              $('#yearly-best-selling-qty').find('tbody').append('<tr><td><div class="d-flex align-items-center"><img src="'+url+'/'+images[0]+'" width="30" height="25" class="ml-3 mr-3"> '+item.product_name+' ['+item.product_code+']</div></td><td>'+item.sold_qty+'</td></tr>');
-            })
-        }
-      });
-    });
-
-    $(document).ready(function(){
-      $.ajax({
-        url: '{{url("/monthly-best-selling-qty")}}',
-        type: 'GET',
-        dataType: 'json',
-        success: function(data) {
-            var url = '{{url("/images/product")}}';
-            data.forEach(function(item){
-              if(item.product_images)
-                var images = item.product_images.split(',');
-              else
-                var images = ['zummXD2dvAtI.png'];
-              $('#monthly-best-selling-qty').find('tbody').append('<tr><td><div class="d-flex align-items-center"><img src="'+url+'/'+images[0]+'" width="30" height="25" class="ml-3 mr-3"> '+item.product_name+' ['+item.product_code+']</div></td><td>'+item.sold_qty+'</td></tr>');
-            })
-        }
-      });
-    });
-
-    $(document).ready(function(){
-      $.ajax({
-        url: '{{url("/recent-sale")}}',
-        type: 'GET',
-        dataType: 'json',
-        success: function(data) {
-            if(data && Array.isArray(data)) {
-              data.forEach(function(item){
-                if(item && item.created_at) {
-                  var sale_date = dateFormat(item.created_at.split('T')[0], '{{$general_setting->date_format}}')
-                  if(item.sale_status == 1){
-                    var status = '<div class="badge badge-success">{{__("db.Completed")}}</div>';
-                  } else if(item.sale_status == 2) {
-                    var status = '<div class="badge badge-danger">{{__("db.Pending")}}</div>';
-                  } else {
-                    var status = '<div class="badge badge-warning">Hold</div>';
-                  }
-                  $('#recent-sale').find('tbody').append('<tr><td>'+sale_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>'+formatPriceWithCommas(item.grand_total, {{$general_setting->decimal}})+'</td></tr>');
-                }
-              })
-            }
-        }
-      });
-    });
-
-    $(document).ready(function(){
-      $.ajax({
-        url: '{{url("/recent-purchase")}}',
-        type: 'GET',
-        dataType: 'json',
-        success: function(data) {
-            if(data && Array.isArray(data)) {
-              data.forEach(function(item){
-                if(item && item.created_at) {
-                  var payment_date = dateFormat(item.created_at.split('T')[0], '{{$general_setting->date_format}}')
-                  if(item.status == 1){
-                    var status = '<div class="badge badge-success">{{__("db.Recieved")}}</div>';
-                  }
-                  else if(item.status == 2) {
-                    var status = '<div class="badge badge-danger">{{__("db.Partial")}}</div>';
-                  }
-                  else if(item.status == 3) {
-                    var status = '<div class="badge badge-danger">{{__("db.Pending")}}</div>';
-                  }
-                  else {
-                    var status = '<div class="badge badge-warning">Hold</div>';
-                  }
-                  $('#recent-purchase').find('tbody').append('<tr><td>'+payment_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>'+formatPriceWithCommas(item.grand_total, {{$general_setting->decimal}})+'</td></tr>');
-                }
-              })
-            }
-        }
-      });
-    });
-
-    $(document).ready(function(){
-      $.ajax({
-        url: '{{url("/recent-quotation")}}',
-        type: 'GET',
-        dataType: 'json',
-        success: function(data) {
-            if(data && Array.isArray(data)) {
-              data.forEach(function(item){
-                if(item && item.created_at) {
-                  var quotation_date = dateFormat(item.created_at.split('T')[0], '{{$general_setting->date_format}}')
-                  if(item.quotation_status == 1){
-                    var status = '<div class="badge badge-success">{{__("db.Pending")}}</div>';
-                  }
-                  else if(item.quotation_status == 2) {
-                    var status = '<div class="badge badge-danger">{{__("db.Sent")}}</div>';
-                  }
-                  $('#recent-quotation').find('tbody').append('<tr><td>'+quotation_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>'+formatPriceWithCommas(item.grand_total, {{$general_setting->decimal}})+'</td></tr>');
-                }
-              })
-            }
-        }
-      });
-    });
-
-    $(document).ready(function(){
-      $.ajax({
-        url: '{{url("/recent-payment")}}',
-        type: 'GET',
-        dataType: 'json',
-        success: function(data) {
-            if(data && Array.isArray(data)) {
-              data.forEach(function(item){
-                if(item && item.created_at) {
-                  var payment_date = dateFormat(item.created_at.split('T')[0], '{{$general_setting->date_format}}')
-                  $('#recent-payment').find('tbody').append('<tr><td>'+payment_date+'</td><td>'+item.payment_reference+'</td><td>'+formatPriceWithCommas(item.amount, {{$general_setting->decimal}})+'</td><td>'+item.paying_method+'</td></tr>');
-                }
-              })
-            }
-        }
-      });
-    });
 
     function dateFormat(inputDate, format) {
         const date = new Date(inputDate);
@@ -1440,61 +1870,232 @@ nav.navbar .badge.notification-number {
 
     $("#warehouse_btn").on("change", function() {
         var warehouse_id = $(this).val();
-        var start_date = $('.date-btn.active').data('start_date');
-        var end_date = $('.date-btn.active').data('end_date');
-        //console.log(start_date);
-        //console.log(end_date);
+        // Use timeframe dropdown if available, otherwise fall back to date-btn
+        if (currentTimeframe !== undefined) {
+            var dateRange = getDateRange(currentTimeframe);
+            var start_date = dateRange.start;
+            var end_date = dateRange.end;
+        } else {
+            var start_date = $('.date-btn.active').data('start_date');
+            var end_date = $('.date-btn.active').data('end_date');
+        }
         $.get('dashboard-filter/' + start_date + '/' + end_date + '/' + warehouse_id, function(data) {
             dashboardFilter(data);
         });
     });
 
-    function dashboardFilter(data){
-        $('.revenue-data').hide();
-        $('.revenue-data').html(formatPriceWithCommas(parseFloat(data[0]), {{$general_setting->decimal}}));
-        $('.revenue-data').show(500);
+    // Timeframe dropdown functionality
+    var currentTimeframe = 7; // Default to 7 days
+    var currentTimeframeText = 'Last 7 days';
 
-        $('.salesreturn-data').hide();
-        $('.salesreturn-data').html(formatPriceWithCommas(parseFloat(data[1]), {{$general_setting->decimal}}));
-        $('.salesreturn-data').show(500);
+    function getDateRange(days) {
+        var end_date = new Date();
+        var start_date = new Date();
+        
+        if (days === 'all') {
+            // All time - use a very early date
+            start_date = new Date('2000-01-01');
+            end_date = new Date();
+        } else {
+            start_date.setDate(end_date.getDate() - days);
+        }
+        
+        return {
+            start: start_date.toISOString().split('T')[0],
+            end: end_date.toISOString().split('T')[0]
+        };
+    }
+
+    function updateTimeframeLabels(text) {
+        $('.timeframe-label').text(text);
+    }
+
+    function applyTimeframe(days) {
+        currentTimeframe = days;
+        var dateRange = getDateRange(days);
+        var warehouse_id = $("#warehouse_btn").val() || 0;
+        
+        // Update display text
+        if (days === 7 || days === '7') {
+            currentTimeframeText = 'Last 7 days';
+        } else if (days === 30 || days === '30') {
+            currentTimeframeText = 'Last 30 days';
+        } else {
+            currentTimeframeText = 'All time';
+        }
+        
+        $('#timeframe-display').text(currentTimeframeText);
+        updateTimeframeLabels(currentTimeframeText);
+        
+        // Update chart dropdowns
+        updateChartDropdowns();
+        
+        // Close dropdown
+        $('#timeframe-options').hide();
+        
+        // Update active state in dropdown options
+        $('.timeframe-option').removeClass('active');
+        var daysValue = (days === 'all') ? 'all' : String(days);
+        $('.timeframe-option[data-days="' + daysValue + '"]').addClass('active');
+        
+        // Reload page with timeframe parameter to update all metrics
+        var url = new URL(window.location.href);
+        url.searchParams.set('timeframe', daysValue);
+        window.location.href = url.toString();
+    }
+
+    // Toggle dropdown
+    $('#timeframe-dropdown').on('click', function(e) {
+        e.stopPropagation();
+        $('#timeframe-options').toggle();
+    });
+
+    // Handle option selection
+    $('.timeframe-option').on('click', function(e) {
+        e.stopPropagation();
+        var days = $(this).data('days');
+        if (days === 'all') {
+            applyTimeframe('all');
+        } else {
+            applyTimeframe(parseInt(days));
+        }
+    });
+
+    // Close dropdown when clicking outside
+    $(document).on('click', function(e) {
+        if (!$(e.target).closest('#timeframe-dropdown, #timeframe-options').length) {
+            $('#timeframe-options').hide();
+        }
+        if (!$(e.target).closest('#cashflow-timeframe-dropdown, #cashflow-timeframe-options').length) {
+            $('#cashflow-timeframe-options').hide();
+        }
+        if (!$(e.target).closest('#profit-timeframe-dropdown, #profit-timeframe-options').length) {
+            $('#profit-timeframe-options').hide();
+        }
+    });
+
+    // Cashflow Chart Timeframe Dropdown - Syncs with main timeframe
+    $('#cashflow-timeframe-dropdown').on('click', function(e) {
+        e.stopPropagation();
+        $('#cashflow-timeframe-options').toggle();
+    });
+
+    $('.cashflow-timeframe-option').on('click', function(e) {
+        e.stopPropagation();
+        var days = $(this).data('days');
+        // Sync with main timeframe dropdown and reload page
+        if (days === 'all') {
+            applyTimeframe('all');
+        } else {
+            applyTimeframe(parseInt(days));
+        }
+    });
+
+    // Profit Overview Chart Timeframe Dropdown - Syncs with main timeframe
+    $('#profit-timeframe-dropdown').on('click', function(e) {
+        e.stopPropagation();
+        $('#profit-timeframe-options').toggle();
+    });
+
+    $('.profit-timeframe-option').on('click', function(e) {
+        e.stopPropagation();
+        var days = $(this).data('days');
+        // Sync with main timeframe dropdown and reload page
+        if (days === 'all') {
+            applyTimeframe('all');
+        } else {
+            applyTimeframe(parseInt(days));
+        }
+    });
+
+    // Update chart dropdowns when main timeframe changes
+    function updateChartDropdowns() {
+        $('#cashflow-timeframe-display').text(currentTimeframeText);
+        $('#profit-timeframe-display').text(currentTimeframeText);
+        
+        // Update active states
+        $('.cashflow-timeframe-option, .profit-timeframe-option').removeClass('active');
+        var daysValue = (currentTimeframe === 'all') ? 'all' : String(currentTimeframe);
+        $('.cashflow-timeframe-option[data-days="' + daysValue + '"]').addClass('active');
+        $('.profit-timeframe-option[data-days="' + daysValue + '"]').addClass('active');
+    }
+
+    // Initialize: Set timeframe based on URL parameter or default to 7 days
+    $(document).ready(function() {
+        // Get timeframe from URL parameter
+        var urlParams = new URLSearchParams(window.location.search);
+        var timeframeParam = urlParams.get('timeframe');
+        
+        if (timeframeParam) {
+            if (timeframeParam === 'all') {
+                currentTimeframe = 'all';
+                currentTimeframeText = 'All time';
+            } else {
+                currentTimeframe = parseInt(timeframeParam);
+                if (currentTimeframe === 30) {
+                    currentTimeframeText = 'Last 30 days';
+                } else {
+                    currentTimeframeText = 'Last 7 days';
+                    currentTimeframe = 7;
+                }
+            }
+        } else {
+            currentTimeframe = 7;
+            currentTimeframeText = 'Last 7 days';
+        }
+        
+        // Set active state based on current timeframe
+        $('.timeframe-option, .cashflow-timeframe-option, .profit-timeframe-option').removeClass('active');
+        var daysValue = (currentTimeframe === 'all') ? 'all' : String(currentTimeframe);
+        $('.timeframe-option[data-days="' + daysValue + '"]').addClass('active');
+        $('.cashflow-timeframe-option[data-days="' + daysValue + '"]').addClass('active');
+        $('.profit-timeframe-option[data-days="' + daysValue + '"]').addClass('active');
+        
+        // Update display text
+        $('#timeframe-display').text(currentTimeframeText);
+        updateChartDropdowns();
+        
+        // Add timeframe-label class to all "Last 7 days" text elements that don't already have it
+        $('div:contains("Last 7 days"), div:contains("Last 30 days"), div:contains("All time")').each(function() {
+            var text = $(this).text().trim();
+            if ((text === 'Last 7 days' || text === 'Last 30 days' || text === 'All time') && !$(this).hasClass('timeframe-label')) {
+                $(this).addClass('timeframe-label');
+            }
+        });
+    });
+
+    function dashboardFilter(data){
+        $('.todays-sales-data').hide();
+        $('.todays-sales-data').html(formatPriceWithCommas(parseFloat(data[0]), {{$general_setting->decimal}}));
+        $('.todays-sales-data').show(500);
+
+        $('.mtd-sales-data').hide();
+        $('.mtd-sales-data').html(formatPriceWithCommas(parseFloat(data[1]), {{$general_setting->decimal}}));
+        $('.mtd-sales-data').show(500);
+
+        $('.wallet-balance-data').hide();
+        $('.wallet-balance-data').html(formatPriceWithCommas(parseFloat(data[2]), {{$general_setting->decimal}}));
+        $('.wallet-balance-data').show(500);
+
+        $('.expense-data').hide();
+        $('.expense-data').html(formatPriceWithCommas(parseFloat(data[3]), {{$general_setting->decimal}}));
+        $('.expense-data').show(500);
 
         $('.profit-data').hide();
-        $('.profit-data').html(formatPriceWithCommas(parseFloat(data[2]), {{$general_setting->decimal}}));
+        $('.profit-data').html(formatPriceWithCommas(parseFloat(data[4]), {{$general_setting->decimal}}));
         $('.profit-data').show(500);
 
-        $('.purchasereturn-data').hide();
-        $('.purchasereturn-data').html(formatPriceWithCommas(parseFloat(data[3]), {{$general_setting->decimal}}));
-        $('.purchasereturn-data').show(500);
-
-        $('.purchases-data').hide();
-        $('.purchases-data').html(formatPriceWithCommas(parseFloat(data[4]), {{$general_setting->decimal}}));
-        $('.purchases-data').show(500);
-
-        $('.payroll-data').hide();
-        $('.payroll-data').html(formatPriceWithCommas(parseFloat(data[5]), {{$general_setting->decimal}}));
-        $('.payroll-data').show(500);
-
-        $('.stockcount-data').hide();
-        $('.stockcount-data').html(formatPriceWithCommas(parseFloat(data[6]), 0, false));
-        $('.stockcount-data').show(500);
-
-        $('.return-data').hide();
-        $('.return-data').html(formatPriceWithCommas(parseFloat(data[1]), {{$general_setting->decimal}}));
-        $('.return-data').show(500);
+        $('.stock-value-data').hide();
+        $('.stock-value-data').html(formatPriceWithCommas(parseFloat(data[5]), {{$general_setting->decimal}}));
+        $('.stock-value-data').show(500);
     }
 
     $(document).ready(function(){
         // Format static PHP-rendered values with commas and $ on page load
-        $('.revenue-data, .profit-data, .salesreturn-data, .purchasereturn-data, .purchases-data, .payroll-data, .expense-data').each(function(){
+        $('.todays-sales-data, .mtd-sales-data, .wallet-balance-data, .profit-data, .expense-data, .stock-value-data').each(function(){
             var val = $(this).text().replace(/,/g, '').replace('$','');
             if(!isNaN(val) && val !== '') {
                 $(this).text(formatPriceWithCommas(parseFloat(val), {{$general_setting->decimal}}));
-            }
-        });
-        $('.stockcount-data').each(function(){
-            var val = $(this).text().replace(/,/g, '');
-            if(!isNaN(val) && val !== '') {
-                $(this).text(formatPriceWithCommas(parseFloat(val), 0, false));
             }
         });
     });
@@ -1558,6 +2159,106 @@ nav.navbar .badge.notification-number {
                 isQuickSetupCollapsed = true;
             }
         }
+    });
+
+    // Cashflow Chart Tooltip
+    $(document).ready(function(){
+        var tooltip = $('#cashflow-tooltip');
+        var chartContainer = $('#cashflow-chart-container');
+        
+        $('.cashflow-bar-group').on('mouseenter', function(e){
+            var sales = parseFloat($(this).data('sales')) || 0;
+            var purchases = parseFloat($(this).data('purchases')) || 0;
+            var expenses = parseFloat($(this).data('expenses')) || 0;
+            var date = $(this).data('date');
+            
+            // Format values with commas
+            var formatValue = function(val) {
+                return '$' + val.toLocaleString('en-US', {minimumFractionDigits: {{$general_setting->decimal}}, maximumFractionDigits: {{$general_setting->decimal}}});
+            };
+            
+            $('#tooltip-date').text(date);
+            $('#tooltip-sales').text(formatValue(sales));
+            $('#tooltip-purchases').text(formatValue(purchases));
+            $('#tooltip-expenses').text(formatValue(expenses));
+            
+            // Position tooltip
+            var barGroup = $(this);
+            var barGroupOffset = barGroup.offset();
+            var barGroupWidth = barGroup.outerWidth();
+            var tooltipWidth = tooltip.outerWidth();
+            var leftPosition = barGroupOffset.left - chartContainer.offset().left + (barGroupWidth / 2) - (tooltipWidth / 2);
+            
+            // Ensure tooltip stays within container
+            if (leftPosition < 0) leftPosition = 10;
+            if (leftPosition + tooltipWidth > chartContainer.width()) {
+                leftPosition = chartContainer.width() - tooltipWidth - 10;
+            }
+            
+            tooltip.css({
+                'left': leftPosition + 'px',
+                'top': '-12px',
+                'display': 'inline-flex'
+            });
+            
+            // Highlight the bar group
+            $(this).css('background', '#DBE8FE');
+        });
+        
+        $('.cashflow-bar-group').on('mouseleave', function(){
+            tooltip.hide();
+            $(this).css('background', 'transparent');
+        });
+    });
+
+    // Profit Overview Chart Tooltip
+    $(document).ready(function(){
+        var profitTooltip = $('#profit-tooltip');
+        var profitChartContainer = $('#profit-chart-container');
+        
+        $('.profit-bar-group').on('mouseenter', function(e){
+            var sales = parseFloat($(this).data('sales')) || 0;
+            var expenses = parseFloat($(this).data('expenses')) || 0;
+            var profit = parseFloat($(this).data('profit')) || 0;
+            var date = $(this).data('date');
+            
+            // Format values with commas
+            var formatValue = function(val) {
+                return '$' + val.toLocaleString('en-US', {minimumFractionDigits: {{$general_setting->decimal}}, maximumFractionDigits: {{$general_setting->decimal}}});
+            };
+            
+            $('#profit-tooltip-date').text(date);
+            $('#profit-tooltip-sales').text(formatValue(sales));
+            $('#profit-tooltip-expenses').text(formatValue(expenses));
+            $('#profit-tooltip-profit').text(formatValue(profit));
+            
+            // Position tooltip
+            var barGroup = $(this);
+            var barGroupOffset = barGroup.offset();
+            var barGroupWidth = barGroup.outerWidth();
+            var tooltipWidth = profitTooltip.outerWidth();
+            var leftPosition = barGroupOffset.left - profitChartContainer.offset().left + (barGroupWidth / 2) - (tooltipWidth / 2);
+            
+            // Ensure tooltip stays within container
+            if (leftPosition < 0) leftPosition = 10;
+            if (leftPosition + tooltipWidth > profitChartContainer.width()) {
+                leftPosition = profitChartContainer.width() - tooltipWidth - 10;
+            }
+            
+            profitTooltip.css({
+                'left': leftPosition + 'px',
+                'top': '-72px',
+                'display': 'inline-flex'
+            });
+            
+            // Highlight the bar group
+            $(this).css('background', '#DBE8FE');
+        });
+        
+        $('.profit-bar-group').on('mouseleave', function(){
+            profitTooltip.hide();
+            $(this).css('background', 'transparent');
+        });
     });
 </script>
 @endpush

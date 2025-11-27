@@ -16,10 +16,13 @@ use App\Models\Payment;
 use App\Models\Account;
 use App\Models\Product_Sale;
 use App\Models\Customer;
+use App\Models\CashRegister;
 use App\Models\Product;
 use App\Models\RewardPointSetting;
 use App\Models\Product_Warehouse;
 use App\Models\Unit;
+use App\Models\landlord\Wallet;
+use App\Models\landlord\WalletTransaction;
 use Cache;
 use DB;
 use Auth;
@@ -94,8 +97,21 @@ class HomeController extends Controller
         return view('backend.addonlist');
     }
 
-    public function dashboard()
+    public function dashboard(Request $request)
     {
+        // Get timeframe from request (7, 30, or 'all'), default to 7 days
+        $timeframe_days = $request->input('timeframe', 7);
+        
+        // Calculate date range based on timeframe
+        if ($timeframe_days === 'all') {
+            $timeframe_start_date = '2000-01-01'; // Very early date for "all time"
+            $timeframe_end_date = date('Y-m-d');
+        } else {
+            $timeframe_days = (int)$timeframe_days;
+            $timeframe_start_date = date('Y-m-d', strtotime("-{$timeframe_days} days"));
+            $timeframe_end_date = date('Y-m-d');
+        }
+        
         // Redirect cashiers (role_id = 4) with sales-add permission to POS
         if(Auth::user()->role_id == 4) {
             $role = Role::find(Auth::user()->role_id);
@@ -329,7 +345,515 @@ class HomeController extends Controller
         $allTasksCompleted = $hasProducts && $hasStock && $hasStaff && $hasIntegrations;
         $showQuickSetup = ($onboardingCompleted == false) || !$allTasksCompleted;
         
-        return view('backend.index', compact('revenue', 'purchase', 'expense', 'return', 'purchase_return', 'profit', 'payment_recieved', 'payment_sent', 'returns_data', 'month', 'yearly_sale_amount', 'yearly_purchase_amount', 'versionUpgradeData', 'payroll', 'stock_count', 'showQuickSetup', 'companyNameFilled', 'hasProducts', 'hasStock', 'hasStaff', 'hasIntegrations'));
+        // Calculate Today's Sales (sales done on current date today)
+        $today_date = date('Y-m-d');
+        if(Auth::user()->role_id > 2 && cache()->get('general_setting')->staff_access == 'own') {
+            $todays_sales = Sale::whereDate('created_at', $today_date)
+                ->where('user_id', Auth::id())
+                ->sum(DB::raw('grand_total - shipping_cost'));
+        } else {
+            $todays_sales = Sale::whereDate('created_at', $today_date)
+                ->sum(DB::raw('grand_total - shipping_cost'));
+        }
+        
+        // Calculate MTD Sales (total sales for this month until today)
+        $mtd_start_date = date("Y").'-'.date("m").'-'.'01';
+        $mtd_end_date = date('Y-m-d');
+        if(Auth::user()->role_id > 2 && cache()->get('general_setting')->staff_access == 'own') {
+            $mtd_sales = Sale::whereDate('created_at', '>=', $mtd_start_date)
+                ->whereDate('created_at', '<=', $mtd_end_date)
+                ->where('user_id', Auth::id())
+                ->sum(DB::raw('grand_total - shipping_cost'));
+        } else {
+            $mtd_sales = Sale::whereDate('created_at', '>=', $mtd_start_date)
+                ->whereDate('created_at', '<=', $mtd_end_date)
+                ->sum(DB::raw('grand_total - shipping_cost'));
+        }
+        
+        // Get Wallet Balance
+        $wallet_balance = 0;
+        if(config('database.connections.saleprosaas_landlord')) {
+            $tenantId = tenant()->id ?? null;
+            if($tenantId) {
+                $wallet = Wallet::on('saleprosaas_landlord')
+                    ->where('tenant_id', $tenantId)
+                    ->first();
+                if($wallet) {
+                    $wallet_balance = (float) $wallet->balance;
+                }
+            }
+        }
+        
+        // Calculate Stock Value (sum of qty * cost for all products in warehouses)
+        $stock_value = DB::table('product_warehouse')
+            ->join('products', 'product_warehouse.product_id', '=', 'products.id')
+            ->where('products.is_active', true)
+            ->sum(DB::raw('product_warehouse.qty * products.cost'));
+        
+        // Calculate Sales Channel breakdown (using timeframe)
+        $sales_channel_start_date = $timeframe_start_date;
+        $sales_channel_end_date = $timeframe_end_date;
+        
+        // POS (In-Store) Sales - sales with cash_register_id (POS sales)
+        if(Auth::user()->role_id > 2 && cache()->get('general_setting')->staff_access == 'own') {
+            $pos_sales = Sale::whereNotNull('cash_register_id')
+                ->whereDate('created_at', '>=', $sales_channel_start_date)
+                ->whereDate('created_at', '<=', $sales_channel_end_date)
+                ->where('user_id', Auth::id())
+                ->sum(DB::raw('grand_total - shipping_cost'));
+        } else {
+            $pos_sales = Sale::whereNotNull('cash_register_id')
+                ->whereDate('created_at', '>=', $sales_channel_start_date)
+                ->whereDate('created_at', '<=', $sales_channel_end_date)
+                ->sum(DB::raw('grand_total - shipping_cost'));
+        }
+        
+        // Digital Items Sales - wallet transactions for gift cards and mobile topups
+        $digital_items_sales = 0;
+        if(config('database.connections.saleprosaas_landlord')) {
+            $tenantId = tenant()->id ?? null;
+            if($tenantId) {
+                $digital_items_sales = WalletTransaction::on('saleprosaas_landlord')
+                    ->where('tenant_id', $tenantId)
+                    ->where('type', 'debit')
+                    ->where('status', 'completed')
+                    ->whereDate('created_at', '>=', $sales_channel_start_date)
+                    ->whereDate('created_at', '<=', $sales_channel_end_date)
+                    ->where(function($query) {
+                        $query->where('description', 'like', '%Gift Card%')
+                              ->orWhere('description', 'like', '%Mobile Topup%')
+                              ->orWhere('description', 'like', '%gift card%')
+                              ->orWhere('description', 'like', '%mobile topup%');
+                    })
+                    ->sum('amount');
+            }
+        }
+        
+        // Invoice Payments - keep at 0 for now
+        $invoice_payments = 0;
+        
+        // Subscription - keep at 0 for now
+        $subscription_sales = 0;
+        
+        // Payment Methods breakdown (using timeframe)
+        $payment_methods_start_date = $timeframe_start_date;
+        $payment_methods_end_date = $timeframe_end_date;
+        
+        $base_query = function() use ($payment_methods_start_date, $payment_methods_end_date) {
+            $query = DB::table('payments')
+                ->join('sales', 'payments.sale_id', '=', 'sales.id')
+                ->whereDate('payments.created_at', '>=', $payment_methods_start_date)
+                ->whereDate('payments.created_at', '<=', $payment_methods_end_date)
+                ->whereNotNull('payments.sale_id');
+                
+            if(Auth::user()->role_id > 2 && cache()->get('general_setting')->staff_access == 'own') {
+                $query->where('sales.user_id', Auth::id());
+            }
+            
+            return $query;
+        };
+        
+        // Get payment methods breakdown
+        $cash_amount = $base_query()->where('payments.paying_method', 'Cash')->sum('payments.amount');
+        $cards_amount = $base_query()->where('payments.paying_method', 'Cards')->sum('payments.amount');
+        $qr_amount = $base_query()->where('payments.paying_method', 'QR')->sum('payments.amount');
+        $credit_iou_amount = $base_query()->where('payments.paying_method', 'Credit/IOU')->sum('payments.amount');
+        $wallet_amount = $base_query()->where('payments.paying_method', 'Wallet')->sum('payments.amount');
+        $others_amount = $base_query()->whereNotIn('payments.paying_method', ['Cash', 'Cards', 'QR', 'Credit/IOU', 'Wallet'])->sum('payments.amount');
+        
+        $total_payment_methods_amount = $cash_amount + $cards_amount + $qr_amount + $credit_iou_amount + $wallet_amount + $others_amount;
+        $total_payment_methods_transactions = $base_query()->count();
+        
+        // Sales Summary (using timeframe)
+        $sales_summary_start_date = $timeframe_start_date;
+        $sales_summary_end_date = $timeframe_end_date;
+        
+        // POS Sales Summary
+        $pos_sales_summary_query = Sale::whereNotNull('cash_register_id')
+            ->whereDate('created_at', '>=', $sales_summary_start_date)
+            ->whereDate('created_at', '<=', $sales_summary_end_date);
+            
+        if(Auth::user()->role_id > 2 && cache()->get('general_setting')->staff_access == 'own') {
+            $pos_sales_summary_query->where('user_id', Auth::id());
+        }
+        
+        $pos_sales_summary = $pos_sales_summary_query->sum(DB::raw('grand_total - shipping_cost'));
+        $pos_transactions_count = (clone $pos_sales_summary_query)->count();
+        
+        // Digital Items Sales Summary
+        $digital_sales_summary = 0;
+        $digital_transactions_count = 0;
+        if(config('database.connections.saleprosaas_landlord')) {
+            $tenantId = tenant()->id ?? null;
+            if($tenantId) {
+                $digital_transactions = WalletTransaction::on('saleprosaas_landlord')
+                    ->where('tenant_id', $tenantId)
+                    ->where('type', 'debit')
+                    ->where('status', 'completed')
+                    ->whereDate('created_at', '>=', $sales_summary_start_date)
+                    ->whereDate('created_at', '<=', $sales_summary_end_date)
+                    ->where(function($query) {
+                        $query->where('description', 'like', '%Gift Card%')
+                              ->orWhere('description', 'like', '%Mobile Topup%')
+                              ->orWhere('description', 'like', '%gift card%')
+                              ->orWhere('description', 'like', '%mobile topup%');
+                    })
+                    ->get();
+                $digital_sales_summary = $digital_transactions->sum('amount');
+                $digital_transactions_count = $digital_transactions->count();
+            }
+        }
+        
+        // Combined Sales Summary
+        $combined_sales_summary = $pos_sales_summary + $digital_sales_summary;
+        $combined_transactions_count = $pos_transactions_count + $digital_transactions_count;
+        
+        // Calculate margin (for now, using a simple calculation - you may need to adjust based on your business logic)
+        $pos_margin = $pos_sales_summary * 0.05; // 5% margin as placeholder
+        $digital_margin = $digital_sales_summary * 0.05; // 5% margin as placeholder
+        $combined_margin = $combined_sales_summary * 0.05; // 5% margin as placeholder
+        
+        // Cashflow Chart Data (using timeframe)
+        $cashflow_chart_dates = [];
+        $cashflow_chart_sales = [];
+        $cashflow_chart_purchases = [];
+        $cashflow_chart_expenses = [];
+        $cashflow_chart_max_value = 0;
+        
+        // Determine number of days to show in chart
+        if ($timeframe_days === 'all') {
+            $chart_days = 30; // Show last 30 days for "all time"
+        } else {
+            $chart_days = min((int)$timeframe_days, 30); // Cap at 30 days for chart
+        }
+        
+        $cashflow_chart_start_date = date('Y-m-d', strtotime("-{$chart_days} days"));
+        
+        for ($i = $chart_days - 1; $i >= 0; $i--) {
+            $date = date('Y-m-d', strtotime("-$i days"));
+            $cashflow_chart_dates[] = date('d/m', strtotime("-$i days"));
+            
+            // Sales for this day
+            if(Auth::user()->role_id > 2 && cache()->get('general_setting')->staff_access == 'own') {
+                $day_sales = Sale::whereDate('created_at', $date)
+                    ->where('user_id', Auth::id())
+                    ->sum(DB::raw('grand_total - shipping_cost'));
+                $day_purchases = Purchase::whereDate('created_at', $date)
+                    ->where('user_id', Auth::id())
+                    ->sum('grand_total');
+                $day_expenses = Expense::whereDate('created_at', $date)
+                    ->where('user_id', Auth::id())
+                    ->sum('amount');
+            } else {
+                $day_sales = Sale::whereDate('created_at', $date)
+                    ->sum(DB::raw('grand_total - shipping_cost'));
+                $day_purchases = Purchase::whereDate('created_at', $date)
+                    ->sum('grand_total');
+                $day_expenses = Expense::whereDate('created_at', $date)
+                    ->sum('amount');
+            }
+            
+            $cashflow_chart_sales[] = (float)$day_sales;
+            $cashflow_chart_purchases[] = (float)$day_purchases;
+            $cashflow_chart_expenses[] = (float)$day_expenses;
+            
+            $day_max = max($day_sales, $day_purchases, $day_expenses);
+            if ($day_max > $cashflow_chart_max_value) {
+                $cashflow_chart_max_value = $day_max;
+            }
+        }
+        
+        // Round max value to nearest nice number for Y-axis
+        if ($cashflow_chart_max_value > 0) {
+            $cashflow_chart_max_value = ceil($cashflow_chart_max_value / 50000) * 50000; // Round to nearest 50k
+            if ($cashflow_chart_max_value < 50000) {
+                $cashflow_chart_max_value = 50000;
+            }
+        } else {
+            $cashflow_chart_max_value = 200000; // Default max
+        }
+        
+        // Profit Overview Chart Data (using timeframe)
+        $profit_chart_dates = [];
+        $profit_chart_sales = [];
+        $profit_chart_expenses = [];
+        $profit_chart_profits = [];
+        $profit_chart_max_abs_value = 0;
+        
+        // Use same chart_days as cashflow chart
+        for ($i = $chart_days - 1; $i >= 0; $i--) {
+            $date = date('Y-m-d', strtotime("-$i days"));
+            $profit_chart_dates[] = date('d/m', strtotime("-$i days"));
+            
+            // Sales and Expenses for this day (same as cashflow chart)
+            if(Auth::user()->role_id > 2 && cache()->get('general_setting')->staff_access == 'own') {
+                $day_sales = Sale::whereDate('created_at', $date)
+                    ->where('user_id', Auth::id())
+                    ->sum(DB::raw('grand_total - shipping_cost'));
+                $day_expenses = Expense::whereDate('created_at', $date)
+                    ->where('user_id', Auth::id())
+                    ->sum('amount');
+            } else {
+                $day_sales = Sale::whereDate('created_at', $date)
+                    ->sum(DB::raw('grand_total - shipping_cost'));
+                $day_expenses = Expense::whereDate('created_at', $date)
+                    ->sum('amount');
+            }
+            
+            $profit = $day_sales - $day_expenses;
+            
+            $profit_chart_sales[] = (float)$day_sales;
+            $profit_chart_expenses[] = (float)$day_expenses;
+            $profit_chart_profits[] = (float)$profit;
+            
+            // Find max absolute value for scaling
+            $day_max_abs = max(abs($day_sales), abs($day_expenses), abs($profit));
+            if ($day_max_abs > $profit_chart_max_abs_value) {
+                $profit_chart_max_abs_value = $day_max_abs;
+            }
+        }
+        
+        // Round max value to nearest nice number for Y-axis (25k steps)
+        if ($profit_chart_max_abs_value > 0) {
+            $profit_chart_max_abs_value = ceil($profit_chart_max_abs_value / 25000) * 25000; // Round to nearest 25k
+            if ($profit_chart_max_abs_value < 25000) {
+                $profit_chart_max_abs_value = 25000;
+            }
+        } else {
+            $profit_chart_max_abs_value = 25000; // Default max
+        }
+        
+        // Top Physical Products (using timeframe)
+        $top_products_start_date = $timeframe_start_date;
+        $top_products_end_date = $timeframe_end_date;
+        
+        $base_physical_query = function() use ($top_products_start_date, $top_products_end_date) {
+            $query = Product_Sale::join('products', 'product_sales.product_id', '=', 'products.id')
+                ->join('sales', 'product_sales.sale_id', '=', 'sales.id')
+                ->select(
+                    'products.id',
+                    'products.name',
+                    'products.code',
+                    'products.image',
+                    DB::raw('SUM(product_sales.qty) as items_sold'),
+                    DB::raw('SUM(product_sales.total) as revenue')
+                )
+                ->whereDate('product_sales.created_at', '>=', $top_products_start_date)
+                ->whereDate('product_sales.created_at', '<=', $top_products_end_date)
+                ->where('products.is_active', true);
+                
+            // Check if type column exists, if not, assume all are physical
+            try {
+                $query->where(function($q) {
+                    $q->whereNull('products.type')
+                      ->orWhere('products.type', '!=', 'digital')
+                      ->orWhere('products.type', '=', 'standard');
+                });
+            } catch (\Exception $e) {
+                // If type column doesn't exist, just continue
+            }
+            
+            if(Auth::user()->role_id > 2 && cache()->get('general_setting')->staff_access == 'own') {
+                $query->where('sales.user_id', Auth::id());
+            }
+            
+            return $query;
+        };
+        
+        $top_physical_products = $base_physical_query()
+            ->groupBy('products.id', 'products.name', 'products.code', 'products.image')
+            ->orderBy('items_sold', 'desc')
+            ->take(5)
+            ->get();
+        
+        // Top Digital Products (Last 7 days) - from wallet transactions or digital product sales
+        $top_digital_products = collect();
+        if(config('database.connections.saleprosaas_landlord')) {
+            $tenantId = tenant()->id ?? null;
+            if($tenantId) {
+                // Get digital products from wallet transactions
+                $digital_transactions = WalletTransaction::on('saleprosaas_landlord')
+                    ->where('tenant_id', $tenantId)
+                    ->where('type', 'debit')
+                    ->where('status', 'completed')
+                    ->whereDate('created_at', '>=', $top_products_start_date)
+                    ->whereDate('created_at', '<=', $top_products_end_date)
+                    ->where(function($query) {
+                        $query->where('description', 'like', '%Gift Card%')
+                              ->orWhere('description', 'like', '%Mobile Topup%')
+                              ->orWhere('description', 'like', '%gift card%')
+                              ->orWhere('description', 'like', '%mobile topup%')
+                              ->orWhere('description', 'like', '%Netflix%')
+                              ->orWhere('description', 'like', '%Spotify%')
+                              ->orWhere('description', 'like', '%Apple%')
+                              ->orWhere('description', 'like', '%Xbox%');
+                    })
+                    ->select('description', DB::raw('COUNT(*) as items_sold'), DB::raw('SUM(amount) as revenue'))
+                    ->groupBy('description')
+                    ->orderBy('items_sold', 'desc')
+                    ->take(5)
+                    ->get()
+                    ->map(function($item) {
+                        return (object)[
+                            'id' => null,
+                            'name' => $item->description,
+                            'code' => '',
+                            'image' => null,
+                            'items_sold' => $item->items_sold,
+                            'revenue' => $item->revenue
+                        ];
+                    });
+                $top_digital_products = $digital_transactions;
+            }
+        }
+        
+        // Also try to get from product_sales if digital products exist
+        try {
+            $digital_products_from_sales = Product_Sale::join('products', 'product_sales.product_id', '=', 'products.id')
+                ->join('sales', 'product_sales.sale_id', '=', 'sales.id')
+                ->select(
+                    'products.id',
+                    'products.name',
+                    'products.code',
+                    'products.image',
+                    DB::raw('SUM(product_sales.qty) as items_sold'),
+                    DB::raw('SUM(product_sales.total) as revenue')
+                )
+                ->whereDate('product_sales.created_at', '>=', $top_products_start_date)
+                ->whereDate('product_sales.created_at', '<=', $top_products_end_date)
+                ->where('products.type', '=', 'digital')
+                ->where('products.is_active', true);
+                
+            if(Auth::user()->role_id > 2 && cache()->get('general_setting')->staff_access == 'own') {
+                $digital_products_from_sales->where('sales.user_id', Auth::id());
+            }
+            
+            $digital_from_sales = $digital_products_from_sales
+                ->groupBy('products.id', 'products.name', 'products.code', 'products.image')
+                ->orderBy('items_sold', 'desc')
+                ->take(5)
+                ->get();
+                
+            if($digital_from_sales->count() > 0) {
+                $top_digital_products = $digital_from_sales;
+            }
+        } catch (\Exception $e) {
+            // If type column doesn't exist, use wallet transactions only
+        }
+        
+        // Slow Moving Items (products with low sales in last 30 days - less than 5 items sold)
+        $slow_moving_start_date = date('Y-m-d', strtotime('-30 days'));
+        $slow_moving_query = Product_Sale::join('products', 'product_sales.product_id', '=', 'products.id')
+            ->join('sales', 'product_sales.sale_id', '=', 'sales.id')
+            ->select('products.id', DB::raw('SUM(product_sales.qty) as total_sold'))
+            ->whereDate('product_sales.created_at', '>=', $slow_moving_start_date)
+            ->where('products.is_active', true)
+            ->groupBy('products.id')
+            ->havingRaw('SUM(product_sales.qty) < 5');
+            
+        if(Auth::user()->role_id > 2 && cache()->get('general_setting')->staff_access == 'own') {
+            $slow_moving_query->where('sales.user_id', Auth::id());
+        }
+        
+        $slow_moving_count = (clone $slow_moving_query)->count();
+        
+        // Also include products with no sales in last 30 days
+        $products_with_sales = (clone $slow_moving_query)->pluck('products.id');
+        $products_no_sales = Product::where('is_active', true)
+            ->whereNotIn('id', $products_with_sales)
+            ->count();
+        
+        $slow_moving_count = $slow_moving_count + $products_no_sales;
+        
+        // Low Stock SKUs (products with qty < reorder_level or qty < 10)
+        $low_stock_count = Product_Warehouse::join('products', 'product_warehouse.product_id', '=', 'products.id')
+            ->where('products.is_active', true)
+            ->where(function($query) {
+                $query->whereColumn('product_warehouse.qty', '<', 'products.alert_quantity')
+                      ->orWhere('product_warehouse.qty', '<', 10);
+            })
+            ->where('product_warehouse.qty', '>', 0)
+            ->distinct('products.id')
+            ->count('products.id');
+        
+        // Out of Stock SKUs
+        $out_of_stock_count = Product_Warehouse::join('products', 'product_warehouse.product_id', '=', 'products.id')
+            ->where('products.is_active', true)
+            ->where('product_warehouse.qty', '<=', 0)
+            ->distinct('products.id')
+            ->count('products.id');
+        
+        // Open Purchase Orders (purchases with status != 3 (received) or payment_status != 2 (paid))
+        $open_purchase_orders = Purchase::where(function($query) {
+            $query->where('status', '!=', 3)
+                  ->orWhere('payment_status', '!=', 2);
+        })->count();
+        
+        // Pending Refunds (returns that haven't been fully processed)
+        $pending_refunds = Returns::count();
+        
+        // Unpaid Invoices (quotations that are sent but not yet converted to sales)
+        // Note: Since quotations table doesn't have payment_status, we'll count sent quotations
+        // that haven't been converted to sales (assuming sent quotations = invoices)
+        $unpaid_invoices = Quotation::where('quotation_status', 2) // 2 = Sent
+            ->count();
+        
+        // Register Status (check if any cash register is open)
+        $register_status = CashRegister::where('status', 1)->exists();
+        $register_status_text = $register_status ? 'Register Open' : 'Register Closed';
+        
+        // Customer Insights (using timeframe)
+        $customer_insights_start_date = $timeframe_start_date;
+        $customer_insights_end_date = $timeframe_end_date;
+        
+        // Total customers
+        $total_customers = Customer::count();
+        
+        // New customers (created in last 7 days)
+        $new_customers = Customer::whereDate('created_at', '>=', $customer_insights_start_date)
+            ->whereDate('created_at', '<=', $customer_insights_end_date)
+            ->count();
+        
+        // Customers who made purchases in last 7 days
+        $customers_with_sales = Sale::whereDate('created_at', '>=', $customer_insights_start_date)
+            ->whereDate('created_at', '<=', $customer_insights_end_date);
+            
+        if(Auth::user()->role_id > 2 && cache()->get('general_setting')->staff_access == 'own') {
+            $customers_with_sales->where('user_id', Auth::id());
+        }
+        
+        $customers_with_sales_ids = (clone $customers_with_sales)->distinct()->pluck('customer_id');
+        
+        // Returning customers (customers who made purchases in last 7 days but were created before)
+        $returning_customers = Customer::whereIn('id', $customers_with_sales_ids)
+            ->whereDate('created_at', '<', $customer_insights_start_date)
+            ->count();
+        
+        // Outstanding Credit (customers with negative balance - expense > deposit)
+        $outstanding_credit_customers = Customer::whereRaw('COALESCE(expense, 0) > COALESCE(deposit, 0)')
+            ->count();
+        
+        $outstanding_credit_amount = Customer::whereRaw('COALESCE(expense, 0) > COALESCE(deposit, 0)')
+            ->selectRaw('SUM(COALESCE(expense, 0) - COALESCE(deposit, 0)) as total_credit')
+            ->value('total_credit') ?? 0;
+        
+        // Top Spenders (using timeframe)
+        $top_spenders = Sale::join('customers', 'sales.customer_id', '=', 'customers.id')
+            ->select('customers.id', 'customers.name', DB::raw('SUM(sales.grand_total - sales.shipping_cost) as total_spent'))
+            ->whereDate('sales.created_at', '>=', $customer_insights_start_date)
+            ->whereDate('sales.created_at', '<=', $customer_insights_end_date);
+            
+        if(Auth::user()->role_id > 2 && cache()->get('general_setting')->staff_access == 'own') {
+            $top_spenders->where('sales.user_id', Auth::id());
+        }
+        
+        $top_spenders = $top_spenders
+            ->groupBy('customers.id', 'customers.name')
+            ->orderBy('total_spent', 'desc')
+            ->take(5)
+            ->get();
+        
+        return view('backend.index', compact('revenue', 'purchase', 'expense', 'return', 'purchase_return', 'profit', 'payment_recieved', 'payment_sent', 'returns_data', 'month', 'yearly_sale_amount', 'yearly_purchase_amount', 'versionUpgradeData', 'payroll', 'stock_count', 'showQuickSetup', 'companyNameFilled', 'hasProducts', 'hasStock', 'hasStaff', 'hasIntegrations', 'todays_sales', 'mtd_sales', 'wallet_balance', 'stock_value', 'pos_sales', 'digital_items_sales', 'invoice_payments', 'subscription_sales', 'cash_amount', 'cards_amount', 'qr_amount', 'credit_iou_amount', 'wallet_amount', 'others_amount', 'total_payment_methods_amount', 'total_payment_methods_transactions', 'pos_sales_summary', 'pos_transactions_count', 'digital_sales_summary', 'digital_transactions_count', 'combined_sales_summary', 'combined_transactions_count', 'pos_margin', 'digital_margin', 'combined_margin', 'cashflow_chart_dates', 'cashflow_chart_sales', 'cashflow_chart_purchases', 'cashflow_chart_expenses', 'cashflow_chart_max_value', 'profit_chart_dates', 'profit_chart_sales', 'profit_chart_expenses', 'profit_chart_profits', 'profit_chart_max_abs_value', 'top_physical_products', 'top_digital_products', 'slow_moving_count', 'low_stock_count', 'out_of_stock_count', 'open_purchase_orders', 'pending_refunds', 'unpaid_invoices', 'register_status', 'register_status_text', 'total_customers', 'new_customers', 'returning_customers', 'outstanding_credit_customers', 'outstanding_credit_amount', 'top_spenders'));
     }
 
     public function newVersionReleasePage()
@@ -535,11 +1059,55 @@ class HomeController extends Controller
             $payroll = Payroll::whereDate('created_at', '>=', $start_date)->where('user_id', Auth::id())->whereDate('created_at', '<=', $end_date)->sum('amount');
             $profit = $revenue + $income - $product_cost - $expense - $payroll;
             \Log::info('Dashboard Payroll Value: ' . $payroll);
-            if ($warehouse_id && $warehouse_id != 0) {
-                $stock_count = Product_Warehouse::where('warehouse_id', $warehouse_id)->sum('qty');
-            } else {
-                $stock_count = Product_Warehouse::sum('qty');
+            
+            // Calculate Today's Sales
+            $today_date = date('Y-m-d');
+            $todays_sales = Sale::whereDate('created_at', $today_date)
+                ->where('user_id', Auth::id())
+                ->sum(DB::raw('grand_total - shipping_cost'));
+            
+            // Calculate MTD Sales
+            $mtd_start_date = date("Y").'-'.date("m").'-'.'01';
+            $mtd_end_date = date('Y-m-d');
+            $mtd_sales = Sale::whereDate('created_at', '>=', $mtd_start_date)
+                ->whereDate('created_at', '<=', $mtd_end_date)
+                ->where('user_id', Auth::id())
+                ->sum(DB::raw('grand_total - shipping_cost'));
+            
+            // Get Wallet Balance
+            $wallet_balance = 0;
+            if(config('database.connections.saleprosaas_landlord')) {
+                $tenantId = tenant()->id ?? null;
+                if($tenantId) {
+                    $wallet = Wallet::on('saleprosaas_landlord')
+                        ->where('tenant_id', $tenantId)
+                        ->first();
+                    if($wallet) {
+                        $wallet_balance = (float) $wallet->balance;
+                    }
+                }
             }
+            
+            // Calculate Stock Value
+            if ($warehouse_id && $warehouse_id != 0) {
+                $stock_value = DB::table('product_warehouse')
+                    ->join('products', 'product_warehouse.product_id', '=', 'products.id')
+                    ->where('products.is_active', true)
+                    ->where('product_warehouse.warehouse_id', $warehouse_id)
+                    ->sum(DB::raw('product_warehouse.qty * products.cost'));
+            } else {
+                $stock_value = DB::table('product_warehouse')
+                    ->join('products', 'product_warehouse.product_id', '=', 'products.id')
+                    ->where('products.is_active', true)
+                    ->sum(DB::raw('product_warehouse.qty * products.cost'));
+            }
+
+            $data[0] = $todays_sales;
+            $data[1] = $mtd_sales;
+            $data[2] = $wallet_balance;
+            $data[3] = $expense;
+            $data[4] = $profit;
+            $data[5] = $stock_value;
         }
         else {
             config()->set('database.connections.mysql.strict', false);
@@ -618,13 +1186,57 @@ class HomeController extends Controller
             $revenue = $revenue - $return;
             $profit = $revenue + $income - $product_cost - $expense - $payroll;
 
-            $data[0] = $revenue;
-            $data[1] = $return;
-            $data[2] = $profit;
-            $data[3] = $purchase_return;
-            $data[4] = $purchase;
-            $data[5] = $payroll;
-            $data[6] = $stock_count;
+            // Calculate Today's Sales
+            $today_date = date('Y-m-d');
+            if(Auth::user()->role_id > 2 && cache()->get('general_setting')->staff_access == 'own') {
+                $todays_sales = Sale::whereDate('created_at', $today_date)
+                    ->where('user_id', Auth::id())
+                    ->sum(DB::raw('grand_total - shipping_cost'));
+            } else {
+                $todays_sales = Sale::whereDate('created_at', $today_date)
+                    ->sum(DB::raw('grand_total - shipping_cost'));
+            }
+            
+            // Calculate MTD Sales
+            $mtd_start_date = date("Y").'-'.date("m").'-'.'01';
+            $mtd_end_date = date('Y-m-d');
+            if(Auth::user()->role_id > 2 && cache()->get('general_setting')->staff_access == 'own') {
+                $mtd_sales = Sale::whereDate('created_at', '>=', $mtd_start_date)
+                    ->whereDate('created_at', '<=', $mtd_end_date)
+                    ->where('user_id', Auth::id())
+                    ->sum(DB::raw('grand_total - shipping_cost'));
+            } else {
+                $mtd_sales = Sale::whereDate('created_at', '>=', $mtd_start_date)
+                    ->whereDate('created_at', '<=', $mtd_end_date)
+                    ->sum(DB::raw('grand_total - shipping_cost'));
+            }
+            
+            // Get Wallet Balance
+            $wallet_balance = 0;
+            if(config('database.connections.saleprosaas_landlord')) {
+                $tenantId = tenant()->id ?? null;
+                if($tenantId) {
+                    $wallet = Wallet::on('saleprosaas_landlord')
+                        ->where('tenant_id', $tenantId)
+                        ->first();
+                    if($wallet) {
+                        $wallet_balance = (float) $wallet->balance;
+                    }
+                }
+            }
+            
+            // Calculate Stock Value
+            $stock_value = DB::table('product_warehouse')
+                ->join('products', 'product_warehouse.product_id', '=', 'products.id')
+                ->where('products.is_active', true)
+                ->sum(DB::raw('product_warehouse.qty * products.cost'));
+
+            $data[0] = $todays_sales;
+            $data[1] = $mtd_sales;
+            $data[2] = $wallet_balance;
+            $data[3] = $expense;
+            $data[4] = $profit;
+            $data[5] = $stock_value;
         }
         return $data;
     }
