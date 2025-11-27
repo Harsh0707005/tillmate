@@ -63,7 +63,7 @@ class Common
         $currency = Cache::remember('currency', 60*60*24*365, function () {
             $settingData = DB::table('general_settings')->select('currency')->latest()->first();
             if ($settingData && $settingData->currency) {
-                return \App\Models\Currency::find($settingData->currency);
+            return \App\Models\Currency::find($settingData->currency);
             }
             return null;
         });

@@ -562,7 +562,193 @@ nav.navbar .badge.notification-number {
             </div>
             @endif
           @endif
-          <div class="col-md-12">
+          
+          @if(isset($showQuickSetup) && $showQuickSetup)
+          <!-- Quick Setup Section -->
+          <div class="col-md-12 mb-4" id="quickSetupSection">
+            <div style="padding: 20px; display: flex; justify-content: flex-start; align-items: center; gap: 20px; flex-wrap: wrap;">
+              <div style="flex: 1 1 0; min-width: 300px; display: flex; flex-direction: column; gap: 8px;">
+                <div style="color: black; font-size: 28px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 33.60px;">
+                  Welcome back, {{ explode(' ', Auth::user()->name)[0] }}!
+                </div>
+                <div style="color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500;">
+                  Let's take a moment to assess the current state of your business
+                </div>
+              </div>
+              <div style="width: 300px; min-width: 250px;">
+                <div style="height: 48px; padding: 8px 12px; background: white; box-shadow: 0px 1px 1.5px rgba(44, 54, 53, 0.03); border-radius: 10px; outline: 1px #E5E7EB solid; display: flex; justify-content: flex-start; align-items: center; gap: 8px;">
+                  <i class="fa fa-calendar-alt" style="width: 20px; height: 20px; color: #030712;"></i>
+                  <div style="flex: 1; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 400;">
+                    Last 7 days
+                  </div>
+                  <i class="fa fa-chevron-down" style="width: 24px; height: 24px; color: #030712;"></i>
+                </div>
+              </div>
+            </div>
+            
+            <div id="quickSetupContent" style="padding: 20px; background: #303030; border-radius: 12px; margin-top: 20px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 12px;">
+                <div style="flex: 1;">
+                  <div style="color: white; font-size: 36px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 43.2px; margin-bottom: 8px;">
+                    Quick-start your store setup process
+                  </div>
+                  <div style="color: white; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 24px;">
+                    Follow these actionable steps to get your store up and running
+                  </div>
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                  <a href="javascript:void(0);" onclick="dontShowTutorial()" style="height: 40px; padding: 0 20px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: underline; cursor: pointer;">
+                    Don't show me this tutorial again
+                  </a>
+                  <button id="toggleTutorialBtn" onclick="toggleQuickSetup()" style="height: 40px; padding: 0 20px; background: white; border: 1px solid #E5E7EB; border-radius: 10px; color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; cursor: pointer; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset;">
+                    Hide Tutorial
+                  </button>
+                </div>
+              </div>
+              
+              <div id="quickSetupCards">
+                <!-- Main Setup Card -->
+                <div style="background: white; border: 1px solid #e8e8e9; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
+                  <div style="display: flex; gap: 20px; align-items: center; justify-content: space-between;">
+                    <div style="display: flex; gap: 8px; align-items: center; flex: 1;">
+                      <div style="width: 48px; height: 48px; background: #F3F4F6; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fa fa-store" style="font-size: 24px; color: #1C38B1;"></i>
+                      </div>
+                      <div>
+                        <div style="color: #161924; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 21.6px; margin-bottom: 8px;">
+                          Setup Your Store and POS
+                        </div>
+                        <div style="color: #707070; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 21px;">
+                          You're just 3 steps away from launching your POS dashboard
+                        </div>
+                      </div>
+                    </div>
+                    <a href="{{ route('setting.general') }}" style="height: 40px; padding: 0 20px; background: #2D71F8; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05);">
+                      Setup Store
+                    </a>
+                  </div>
+                </div>
+                
+                <!-- Action Cards -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                  <!-- Add Product Card -->
+                  <div style="background: white; border: 1px solid #e8e8e9; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 20px;">
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                      <div style="width: 48px; height: 48px; background: #F3F4F6; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
+                        <i class="fa fa-shopping-bag" style="font-size: 24px; color: #1C38B1;"></i>
+                      </div>
+                      <div style="color: #161924; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 21.6px;">
+                        Add Your First Product
+                      </div>
+                      <div style="color: #707070; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 21px;">
+                        Add the main items you sell so you can start using the POS
+                      </div>
+                    </div>
+                    @if(isset($hasProducts) && $hasProducts)
+                      <div style="height: 40px; padding: 0 20px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
+                        Completed
+                      </div>
+                    @elseif(isset($companyNameFilled) && $companyNameFilled)
+                      <a href="{{ url('products') }}" style="height: 40px; padding: 0 20px; background: #2D71F8; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05);">
+                        Add Product
+                      </a>
+                    @else
+                      <div style="height: 40px; padding: 0 20px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
+                        Finish Setup to Continue
+                      </div>
+                    @endif
+                  </div>
+                  
+                  <!-- Add Stock Card -->
+                  <div style="background: white; border: 1px solid #e8e8e9; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 20px;">
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                      <div style="width: 48px; height: 48px; background: #F3F4F6; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
+                        <i class="fa fa-box-open" style="font-size: 24px; color: #1C38B1;"></i>
+                      </div>
+                      <div style="color: #161924; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 21.6px;">
+                        Add Opening Stock
+                      </div>
+                      <div style="color: #707070; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 21px;">
+                        Record current quantities so stock and reports stay accurate
+                      </div>
+                    </div>
+                    @if(isset($hasStock) && $hasStock)
+                      <div style="height: 40px; padding: 0 20px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
+                        Completed
+                      </div>
+                    @elseif(isset($companyNameFilled) && $companyNameFilled)
+                      <a href="{{ url('stock-count') }}" style="height: 40px; padding: 0 20px; background: #2D71F8; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05);">
+                        Add Stock
+                      </a>
+                    @else
+                      <div style="height: 40px; padding: 0 20px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
+                        Finish Setup to Continue
+                      </div>
+                    @endif
+                  </div>
+                  
+                  <!-- Add Staff Card -->
+                  <div style="background: white; border: 1px solid #e8e8e9; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 20px;">
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                      <div style="width: 48px; height: 48px; background: #F3F4F6; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
+                        <i class="fa fa-users" style="font-size: 24px; color: #1C38B1;"></i>
+                      </div>
+                      <div style="color: #161924; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 21.6px;">
+                        Add Staff Member
+                      </div>
+                      <div style="color: #707070; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 21px;">
+                        Give each staff member their own PIN, role for security, and tracking
+                      </div>
+                    </div>
+                    @if(isset($hasStaff) && $hasStaff)
+                      <div style="height: 40px; padding: 0 20px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
+                        Completed
+                      </div>
+                    @elseif(isset($companyNameFilled) && $companyNameFilled)
+                      <a href="{{ url('user') }}" style="height: 40px; padding: 0 20px; background: #2D71F8; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05);">
+                        Add Staff
+                      </a>
+                    @else
+                      <div style="height: 40px; padding: 0 20px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
+                        Finish Setup to Continue
+                      </div>
+                    @endif
+                  </div>
+                  
+                  <!-- Integrate Tools Card -->
+                  <div style="background: white; border: 1px solid #e8e8e9; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 20px;">
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                      <div style="width: 48px; height: 48px; background: #F3F4F6; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
+                        <i class="fa fa-plug" style="font-size: 24px; color: #1C38B1;"></i>
+                      </div>
+                      <div style="color: #161924; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 21.6px;">
+                        Integrate Tools (Optional)
+                      </div>
+                      <div style="color: #707070; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 21px;">
+                        Connect payments and accounting to reduce manual work
+                      </div>
+                    </div>
+                    @if(isset($hasIntegrations) && $hasIntegrations)
+                      <div style="height: 40px; padding: 0 20px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
+                        Completed
+                      </div>
+                    @elseif(isset($companyNameFilled) && $companyNameFilled)
+                      <a href="{{ url('addon-list') }}" style="height: 40px; padding: 0 20px; background: #2D71F8; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05);">
+                        Add Integrations
+                      </a>
+                    @else
+                      <div style="height: 40px; padding: 0 20px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
+                        Finish Setup to Continue
+                      </div>
+                    @endif
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          @endif
+          
+          <div class="col-md-12" id="welcomeSection" @if(isset($showQuickSetup) && $showQuickSetup && !isset($_COOKIE['quickSetupHidden'])) style="display: none;" @endif>
             <div class="brand-text float-left mt-4">
                 <h3 style="text-transform: capitalize;">{{__('db.welcome')}}, <span style="color:#0D141D; font-weight:700;">{{Auth::user()->name}}!</span></h3>
                 <p class="text-muted mb-0" style="text-transform: capitalize; font-size: 1.1rem; margin-top: 0.5rem; color:#0D141D;">
@@ -1105,17 +1291,21 @@ nav.navbar .badge.notification-number {
         type: 'GET',
         dataType: 'json',
         success: function(data) {
-            data.forEach(function(item){
-              var sale_date = dateFormat(item.created_at.split('T')[0], '{{$general_setting->date_format}}')
-              if(item.sale_status == 1){
-                var status = '<div class="badge badge-success">{{__("db.Completed")}}</div>';
-              } else if(item.sale_status == 2) {
-                var status = '<div class="badge badge-danger">{{__("db.Pending")}}</div>';
-              } else {
-                var status = '<div class="badge badge-warning">Hold</div>';
-              }
-              $('#recent-sale').find('tbody').append('<tr><td>'+sale_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>'+formatPriceWithCommas(item.grand_total, {{$general_setting->decimal}})+'</td></tr>');
-            })
+            if(data && Array.isArray(data)) {
+              data.forEach(function(item){
+                if(item && item.created_at) {
+                  var sale_date = dateFormat(item.created_at.split('T')[0], '{{$general_setting->date_format}}')
+                  if(item.sale_status == 1){
+                    var status = '<div class="badge badge-success">{{__("db.Completed")}}</div>';
+                  } else if(item.sale_status == 2) {
+                    var status = '<div class="badge badge-danger">{{__("db.Pending")}}</div>';
+                  } else {
+                    var status = '<div class="badge badge-warning">Hold</div>';
+                  }
+                  $('#recent-sale').find('tbody').append('<tr><td>'+sale_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>'+formatPriceWithCommas(item.grand_total, {{$general_setting->decimal}})+'</td></tr>');
+                }
+              })
+            }
         }
       });
     });
@@ -1126,22 +1316,26 @@ nav.navbar .badge.notification-number {
         type: 'GET',
         dataType: 'json',
         success: function(data) {
-            data.forEach(function(item){
-              var payment_date = dateFormat(item.created_at.split('T')[0], '{{$general_setting->date_format}}')
-              if(item.status == 1){
-                var status = '<div class="badge badge-success">{{__("db.Recieved")}}</div>';
-              }
-              else if(item.status == 2) {
-                var status = '<div class="badge badge-danger">{{__("db.Partial")}}</div>';
-              }
-              else if(item.status == 3) {
-                var status = '<div class="badge badge-danger">{{__("db.Pending")}}</div>';
-              }
-              else {
-                var status = '<div class="badge badge-warning">Hold</div>';
-              }
-              $('#recent-purchase').find('tbody').append('<tr><td>'+payment_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>'+formatPriceWithCommas(item.grand_total, {{$general_setting->decimal}})+'</td></tr>');
-            })
+            if(data && Array.isArray(data)) {
+              data.forEach(function(item){
+                if(item && item.created_at) {
+                  var payment_date = dateFormat(item.created_at.split('T')[0], '{{$general_setting->date_format}}')
+                  if(item.status == 1){
+                    var status = '<div class="badge badge-success">{{__("db.Recieved")}}</div>';
+                  }
+                  else if(item.status == 2) {
+                    var status = '<div class="badge badge-danger">{{__("db.Partial")}}</div>';
+                  }
+                  else if(item.status == 3) {
+                    var status = '<div class="badge badge-danger">{{__("db.Pending")}}</div>';
+                  }
+                  else {
+                    var status = '<div class="badge badge-warning">Hold</div>';
+                  }
+                  $('#recent-purchase').find('tbody').append('<tr><td>'+payment_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>'+formatPriceWithCommas(item.grand_total, {{$general_setting->decimal}})+'</td></tr>');
+                }
+              })
+            }
         }
       });
     });
@@ -1152,16 +1346,20 @@ nav.navbar .badge.notification-number {
         type: 'GET',
         dataType: 'json',
         success: function(data) {
-            data.forEach(function(item){
-              var quotation_date = dateFormat(item.created_at.split('T')[0], '{{$general_setting->date_format}}')
-              if(item.quotation_status == 1){
-                var status = '<div class="badge badge-success">{{__("db.Pending")}}</div>';
-              }
-              else if(item.quotation_status == 2) {
-                var status = '<div class="badge badge-danger">{{__("db.Sent")}}</div>';
-              }
-              $('#recent-quotation').find('tbody').append('<tr><td>'+quotation_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>'+formatPriceWithCommas(item.grand_total, {{$general_setting->decimal}})+'</td></tr>');
-            })
+            if(data && Array.isArray(data)) {
+              data.forEach(function(item){
+                if(item && item.created_at) {
+                  var quotation_date = dateFormat(item.created_at.split('T')[0], '{{$general_setting->date_format}}')
+                  if(item.quotation_status == 1){
+                    var status = '<div class="badge badge-success">{{__("db.Pending")}}</div>';
+                  }
+                  else if(item.quotation_status == 2) {
+                    var status = '<div class="badge badge-danger">{{__("db.Sent")}}</div>';
+                  }
+                  $('#recent-quotation').find('tbody').append('<tr><td>'+quotation_date+'</td><td>'+item.reference_no+'</td><td>'+item.name+'</td><td>'+status+'</td><td>'+formatPriceWithCommas(item.grand_total, {{$general_setting->decimal}})+'</td></tr>');
+                }
+              })
+            }
         }
       });
     });
@@ -1172,10 +1370,14 @@ nav.navbar .badge.notification-number {
         type: 'GET',
         dataType: 'json',
         success: function(data) {
-            data.forEach(function(item){
-              var payment_date = dateFormat(item.created_at.split('T')[0], '{{$general_setting->date_format}}')
-              $('#recent-payment').find('tbody').append('<tr><td>'+payment_date+'</td><td>'+item.payment_reference+'</td><td>'+formatPriceWithCommas(item.amount, {{$general_setting->decimal}})+'</td><td>'+item.paying_method+'</td></tr>');
-            })
+            if(data && Array.isArray(data)) {
+              data.forEach(function(item){
+                if(item && item.created_at) {
+                  var payment_date = dateFormat(item.created_at.split('T')[0], '{{$general_setting->date_format}}')
+                  $('#recent-payment').find('tbody').append('<tr><td>'+payment_date+'</td><td>'+item.payment_reference+'</td><td>'+formatPriceWithCommas(item.amount, {{$general_setting->decimal}})+'</td><td>'+item.paying_method+'</td></tr>');
+                }
+              })
+            }
         }
       });
     });
@@ -1295,6 +1497,67 @@ nav.navbar .badge.notification-number {
                 $(this).text(formatPriceWithCommas(parseFloat(val), 0, false));
             }
         });
+    });
+    
+    var isQuickSetupCollapsed = false;
+    
+    function toggleQuickSetup() {
+        var quickSetupContent = document.getElementById('quickSetupContent');
+        var quickSetupCards = document.getElementById('quickSetupCards');
+        var toggleBtn = document.getElementById('toggleTutorialBtn');
+        
+        if (quickSetupContent && quickSetupCards && toggleBtn) {
+            if (isQuickSetupCollapsed) {
+                // Expand
+                quickSetupCards.style.display = 'block';
+                toggleBtn.textContent = 'Hide Tutorial';
+                isQuickSetupCollapsed = false;
+                localStorage.removeItem('quickSetupCollapsed');
+            } else {
+                // Collapse
+                quickSetupCards.style.display = 'none';
+                toggleBtn.textContent = 'Show Tutorial';
+                isQuickSetupCollapsed = true;
+                localStorage.setItem('quickSetupCollapsed', 'true');
+            }
+        }
+    }
+    
+    function dontShowTutorial() {
+        var quickSetupSection = document.getElementById('quickSetupSection');
+        if (quickSetupSection) {
+            quickSetupSection.style.display = 'none';
+        }
+        // Show the welcome message
+        var welcomeSection = document.getElementById('welcomeSection');
+        if (welcomeSection) {
+            welcomeSection.style.display = 'block';
+        }
+        // Store in localStorage to persist across page loads
+        localStorage.setItem('quickSetupHidden', 'true');
+    }
+    
+    // Check if quick setup was previously hidden or collapsed
+    $(document).ready(function() {
+        if (localStorage.getItem('quickSetupHidden') === 'true') {
+            var quickSetupSection = document.getElementById('quickSetupSection');
+            if (quickSetupSection) {
+                quickSetupSection.style.display = 'none';
+            }
+            // Show the welcome message
+            var welcomeSection = document.getElementById('welcomeSection');
+            if (welcomeSection) {
+                welcomeSection.style.display = 'block';
+            }
+        } else if (localStorage.getItem('quickSetupCollapsed') === 'true') {
+            var quickSetupCards = document.getElementById('quickSetupCards');
+            var toggleBtn = document.getElementById('toggleTutorialBtn');
+            if (quickSetupCards && toggleBtn) {
+                quickSetupCards.style.display = 'none';
+                toggleBtn.textContent = 'Show Tutorial';
+                isQuickSetupCollapsed = true;
+            }
+        }
     });
 </script>
 @endpush

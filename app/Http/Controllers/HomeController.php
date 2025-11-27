@@ -288,7 +288,48 @@ class HomeController extends Controller
         else {
             $versionUpgradeData = [];
         }
-        return view('backend.index', compact('revenue', 'purchase', 'expense', 'return', 'purchase_return', 'profit', 'payment_recieved', 'payment_sent', 'returns_data', 'month', 'yearly_sale_amount', 'yearly_purchase_amount', 'versionUpgradeData', 'payroll', 'stock_count'));
+        
+        // Check company name and completion status
+        $general_setting = Cache::get('general_setting');
+        if (!$general_setting) {
+            $general_setting = DB::table('general_settings')->latest()->first();
+        }
+        $companyNameFilled = !empty($general_setting->company_name ?? '');
+        
+        // Check completion status for each task
+        $productCount = Product::count();
+        $staffCount = DB::table('users')->where('role_id', '>', 1)->count();
+        $hasProducts = $productCount > 0;
+        
+        // Check if stock count has been performed (at least one completed stock count)
+        $hasStock = DB::table('stock_counts')
+            ->where(function($query) {
+                $query->where('is_adjusted', true)
+                      ->orWhereNotNull('final_file');
+            })
+            ->exists();
+        
+        $hasStaff = $staffCount > 1; // More than just the admin
+        
+        // Check if Powertranz is properly configured in general_settings
+        $hasIntegrations = false;
+        if ($general_setting) {
+            // Check if at least one Powertranz field is configured (not null)
+            if (!empty($general_setting->powertranz_id) || 
+                !empty($general_setting->powertranz_password) ||
+                !empty($general_setting->powertranz_hosted_page) ||
+                !empty($general_setting->powertranz_page_name) ||
+                !empty($general_setting->powertranz_details)) {
+                $hasIntegrations = true;
+            }
+        }
+        
+        // Show quick setup if onboarding not completed OR if not all tasks are completed
+        $onboardingCompleted = Auth::user()->onboarding_completed ?? false;
+        $allTasksCompleted = $hasProducts && $hasStock && $hasStaff && $hasIntegrations;
+        $showQuickSetup = ($onboardingCompleted == false) || !$allTasksCompleted;
+        
+        return view('backend.index', compact('revenue', 'purchase', 'expense', 'return', 'purchase_return', 'profit', 'payment_recieved', 'payment_sent', 'returns_data', 'month', 'yearly_sale_amount', 'yearly_purchase_amount', 'versionUpgradeData', 'payroll', 'stock_count', 'showQuickSetup', 'companyNameFilled', 'hasProducts', 'hasStock', 'hasStaff', 'hasIntegrations'));
     }
 
     public function newVersionReleasePage()
