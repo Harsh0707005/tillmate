@@ -20,8 +20,8 @@ class OnboardingController extends Controller
         
         $user = Auth::user();
         
-        // Check if already completed
-        if ($user->onboarding_completed == true && !empty($user->phone)) {
+        // Check if already completed or skipped - if so, never show onboarding again
+        if ($user->onboarding_completed == true) {
             return redirect('/dashboard');
         }
         
@@ -41,6 +41,12 @@ class OnboardingController extends Controller
         }
         
         $user = Auth::user();
+        
+        // Check if already completed or skipped - if so, redirect to dashboard
+        if ($user->onboarding_completed == true) {
+            return redirect('/dashboard');
+        }
+        
         $general_setting = Cache::remember('general_setting', 60*60*24*365, function () {
             return DB::table('general_settings')->latest()->first();
         });
@@ -188,6 +194,7 @@ class OnboardingController extends Controller
         }
         
         $user = Auth::user();
+        // Mark onboarding as completed (which also means skipped) - never show again
         $user->onboarding_completed = true;
         $user->save();
         

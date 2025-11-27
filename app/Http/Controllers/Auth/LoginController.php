@@ -80,8 +80,9 @@ class LoginController extends Controller
             
             $user = auth()->user();
             
-            // Check if user needs onboarding
-            if (empty($user->phone) || $user->onboarding_completed == false) {
+            // Only show onboarding to new users who haven't completed or skipped it
+            // If onboarding_completed is true, they've either completed it or skipped it - never show again
+            if ($user->onboarding_completed == false || $user->onboarding_completed === null) {
                 return redirect()->route('onboarding.welcome');
             }
             
