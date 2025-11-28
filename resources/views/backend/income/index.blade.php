@@ -4142,9 +4142,6 @@
         outline: none;
         box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
     }
-    .modal-content form {
-        width: 100%;
-    }
 
     /* Income Category Modals - Same styling as Add Income Modal */
     #income-category-createModal .modal-content,

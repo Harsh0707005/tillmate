@@ -7,6 +7,7 @@ use App\Models\Expense;
 use App\Models\Account;
 use App\Models\Warehouse;
 use App\Models\CashRegister;
+use App\Models\ExpenseCategory;
 use App\Traits\StaffAccess;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
@@ -43,7 +44,8 @@ class ExpenseController extends Controller
 
             $lims_warehouse_list = Warehouse::select('name', 'id')->where('is_active', true)->get();
             $lims_account_list = Account::where('is_active', true)->get();
-            return view('backend.expense.index', compact('lims_account_list', 'lims_warehouse_list', 'all_permission', 'starting_date', 'ending_date', 'warehouse_id'));
+            $lims_expense_category_all = ExpenseCategory::where('is_active', true)->get();
+            return view('backend.expense.index', compact('lims_account_list', 'lims_warehouse_list', 'all_permission', 'starting_date', 'ending_date', 'warehouse_id', 'lims_expense_category_all'));
         }
         else
             return redirect()->back()->with('not_permitted', __('db.Sorry! You are not allowed to access this module'));
