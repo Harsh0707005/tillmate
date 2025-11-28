@@ -334,6 +334,41 @@
             </tfoot>
         </table>
     </div>
+    
+    <!-- Pagination Container -->
+    <div class="income-pagination-container">
+        <!-- Left: Page Info -->
+        <div class="income-pagination-left">
+            <span class="income-pagination-info">Page 1 of 1</span>
+        </div>
+        
+        <!-- Middle: Pagination Buttons -->
+        <div class="income-pagination-middle">
+            <button class="income-pagination-btn income-pagination-prev" type="button" disabled>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <!-- Page numbers will be dynamically generated -->
+            <button class="income-pagination-btn income-pagination-next" type="button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Right: Rows Per Page -->
+        <div class="income-pagination-right">
+            <div class="income-pagination-rows">
+                <span class="income-pagination-rows-text">10 data per row</span>
+                <span class="income-pagination-rows-arrow">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </div>
+        </div>
+    </div>
 </section>
 
 <div id="editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
@@ -560,6 +595,30 @@
             }, 100);
         });
 
+        // Connect new search input to DataTables
+        var searchTimeout;
+        $('.income-nav-search-input').on('keyup', function() {
+            var value = $(this).val();
+            var table = $('#income-table').DataTable();
+            
+            // Clear previous timeout
+            clearTimeout(searchTimeout);
+            
+            // Add delay for better performance (debounce)
+            searchTimeout = setTimeout(function() {
+                table.search(value).draw();
+            }, 300);
+        });
+
+        // Clear search on escape key
+        $('.income-nav-search-input').on('keydown', function(e) {
+            if (e.key === 'Escape') {
+                $(this).val('');
+                var table = $('#income-table').DataTable();
+                table.search('').draw();
+            }
+        });
+
         // Show Row Dropdown Toggle
         $('#income-show-row-btn').on('click', function(e) {
             e.stopPropagation();
@@ -614,8 +673,31 @@
                 }
             }
             
-            // Here you can add logic to show/hide table columns based on selection
-            // Example: toggleTableColumn(column, !option.hasClass('unchecked'));
+            // Show/hide table columns based on selection
+            var table = $('#income-table').DataTable();
+            var columnIndex = -1;
+            
+            if (column === 'all') {
+                // Show/hide all columns
+                var show = !option.hasClass('unchecked');
+                table.columns(':gt(0)').visible(show);
+            } else {
+                // Map column names to DataTables column indices
+                var columnMap = {
+                    'date': 1,
+                    'reference': 2,
+                    'location': 3,
+                    'amount': 5,
+                    'note': 6,
+                    'actions': 7
+                };
+                
+                columnIndex = columnMap[column];
+                if (columnIndex !== undefined) {
+                    var show = !option.hasClass('unchecked');
+                    table.column(columnIndex).visible(show);
+                }
+            }
         });
 
         // Export Dropdown Toggle
@@ -636,28 +718,34 @@
             e.stopPropagation();
             var option = $(this);
             var exportType = option.data('export');
+            var table = $('#income-table').DataTable();
             
             // Close dropdown
             $('#income-export-dropdown').removeClass('show');
             
-            // Handle export action based on type
+            // Get the button instance from DataTables and trigger it
+            var buttonIndex = -1;
             switch(exportType) {
                 case 'pdf':
-                    // Trigger PDF export
-                    // Example: window.location.href = 'incomes/export-pdf';
+                    buttonIndex = 0;
                     break;
                 case 'xlsx':
-                    // Trigger XLSX export
-                    // Example: window.location.href = 'incomes/export-xlsx';
+                    buttonIndex = 1;
                     break;
                 case 'csv':
-                    // Trigger CSV export
-                    // Example: window.location.href = 'incomes/export-csv';
+                    buttonIndex = 2;
                     break;
                 case 'print':
-                    // Trigger print
-                    window.print();
+                    buttonIndex = 3;
                     break;
+            }
+            
+            if (buttonIndex >= 0) {
+                // Trigger the button action
+                var button = table.button(buttonIndex);
+                if (button && button[0] && button[0].action) {
+                    button[0].action.call(button[0], e, table, button[0].node, button[0].conf);
+                }
             }
         });
 
@@ -742,6 +830,99 @@
             }
         });
 
+        // Action Menu Dropdown Toggle
+        $(document).on('click', '.income-action-menu-btn', function(e) {
+            e.stopPropagation();
+            var $btn = $(this);
+            var $menu = $btn.siblings('.income-action-menu-dropdown');
+            var $container = $btn.closest('.income-action-menu-container');
+            
+            // Close all other menus
+            $('.income-action-menu-dropdown').not($menu).removeClass('show');
+            
+            // Calculate position for fixed positioning
+            var btnOffset = $btn.offset();
+            var btnHeight = $btn.outerHeight();
+            
+            // Position dropdown absolutely relative to viewport
+            $menu.css({
+                'position': 'fixed',
+                'top': (btnOffset.top + btnHeight + 4) + 'px',
+                'right': ($(window).width() - btnOffset.left - $btn.outerWidth()) + 'px',
+                'left': 'auto',
+                'bottom': 'auto'
+            });
+            
+            // Toggle current menu
+            $menu.toggleClass('show');
+        });
+
+        // Close action menu when clicking outside
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.income-action-menu-container').length) {
+                $('.income-action-menu-dropdown').removeClass('show');
+            }
+        });
+
+        // Edit Income Action
+        $(document).on('click', '.income-action-edit', function(e) {
+            e.stopPropagation();
+            var incomeId = $(this).data('income-id');
+            var url = "incomes/" + incomeId + "/edit";
+            
+            // Close menu
+            $(this).closest('.income-action-menu-dropdown').removeClass('show');
+            
+            $.get(url, function(data) {
+                $('#editModal #reference').text(data['reference_no']);
+                $("#editModal input[name='created_at']").val(data['date']);
+                $("#editModal select[name='warehouse_id']").val(data['warehouse_id']);
+                $("#editModal select[name='income_category_id']").val(data['income_category_id']);
+                $("#editModal select[name='account_id']").val(data['account_id']);
+                $("#editModal input[name='amount']").val(data['amount']);
+                $("#editModal input[name='income_id']").val(data['id']);
+                $("#editModal textarea[name='note']").val(data['note']);
+                $('.selectpicker').selectpicker('refresh');
+                $('#editModal').modal('show');
+            });
+        });
+
+        // Delete Income Action
+        $(document).on('click', '.income-action-delete', function(e) {
+            e.stopPropagation();
+            var href = $(this).data('href');
+            var incomeId = $(this).data('income-id');
+            
+            // Close menu
+            $(this).closest('.income-action-menu-dropdown').removeClass('show');
+            
+            if (confirmDelete()) {
+                // Construct delete URL if not provided
+                if (!href && incomeId) {
+                    href = 'incomes/' + incomeId;
+                }
+                
+                // Create and submit form
+                var form = $('<form>', {
+                    'method': 'POST',
+                    'action': href
+                });
+                form.append($('<input>', {
+                    'type': 'hidden',
+                    'name': '_method',
+                    'value': 'DELETE'
+                }));
+                form.append($('<input>', {
+                    'type': 'hidden',
+                    'name': '_token',
+                    'value': $('meta[name="csrf-token"]').attr('content')
+                }));
+                $('body').append(form);
+                form.submit();
+            }
+        });
+
+        // Legacy support for old edit button (if any remain)
         $(document).on('click', 'button.open-Editincome_categoryDialog', function() {
             var url = "incomes/";
             var id = $(this).data('id').toString();
@@ -795,7 +976,73 @@
             {"data": "incomeCategory"},
             {"data": "amount"},
             {"data": "note"},
-            {"data": "options"}
+            {
+                "data": "options",
+                "render": function(data, type, row, meta) {
+                    if (type === 'display') {
+                        // Extract edit and delete buttons from the original HTML
+                        var $temp = $('<div>').html(data);
+                        var editBtn = $temp.find('.open-Editincome_categoryDialog');
+                        var deleteForm = $temp.find('form');
+                        
+                        var incomeId = editBtn.length ? editBtn.data('id') : '';
+                        
+                        // Try to get delete action from form, or extract from route
+                        var deleteAction = '';
+                        if (deleteForm.length) {
+                            deleteAction = deleteForm.attr('action');
+                            // If no action attribute, try to extract from route
+                            if (!deleteAction && incomeId) {
+                                deleteAction = 'incomes/' + incomeId;
+                            }
+                        } else if (incomeId) {
+                            // Fallback: construct delete URL from income ID
+                            deleteAction = 'incomes/' + incomeId;
+                        }
+                        
+                        var html = '<div class="income-action-menu-container" style="position: relative;">';
+                        html += '<button type="button" class="income-action-menu-btn" data-income-id="' + incomeId + '">';
+                        html += '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">';
+                        html += '<circle cx="4" cy="10" r="1.5" fill="currentColor"/>';
+                        html += '<circle cx="10" cy="10" r="1.5" fill="currentColor"/>';
+                        html += '<circle cx="16" cy="10" r="1.5" fill="currentColor"/>';
+                        html += '</svg>';
+                        html += '</button>';
+                        html += '<div class="income-action-menu-dropdown">';
+                        
+                        if (editBtn.length) {
+                            html += '<div class="income-action-menu-option income-action-edit" data-income-id="' + incomeId + '">';
+                            html += '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">';
+                            html += '<path d="M14.0057 8.0025V10.6703C14.0057 12.512 12.5127 14.005 10.671 14.005H5.33545C3.49374 14.005 2.00073 12.512 2.00073 10.6703V5.33472C2.00073 3.49301 3.49374 2 5.33545 2H8.00323" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>';
+                            html += '<path fill-rule="evenodd" clip-rule="evenodd" d="M11.5911 2.41368C11.8565 2.14849 12.2164 1.99967 12.5916 2C12.9668 2.00034 13.3264 2.1498 13.5913 2.41547V2.41547C13.8567 2.68077 14.0057 3.04064 14.0057 3.41588C14.0057 3.79111 13.8565 4.15095 13.5911 4.41618C13.5907 4.41575 10.8059 7.20042 9.84285 8.16338C9.63305 8.37317 9.35904 8.50667 9.06453 8.54261L8.07892 8.66433C7.87451 8.68958 7.67 8.61815 7.52575 8.47114C7.38149 8.32412 7.31396 8.1183 7.34307 7.9144L7.48889 6.89331C7.5286 6.60885 7.65992 6.34507 7.86294 6.14191C8.5369 5.46766 10.1839 3.82062 11.5911 2.41368Z" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>';
+                            html += '</svg>';
+                            html += '<span>Edit Income</span>';
+                            html += '</div>';
+                        }
+                        
+                        // Always show delete option if we have an income ID (check permissions on server side)
+                        if (incomeId || deleteAction) {
+                            html += '<div class="income-action-menu-option income-action-delete" data-href="' + deleteAction + '" data-income-id="' + incomeId + '">';
+                            html += '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">';
+                            html += '<path fill-rule="evenodd" clip-rule="evenodd" d="M10.7585 13.9993H5.23855C4.54055 13.9993 3.96055 13.4607 3.90855 12.764L3.31055 4.66602H12.6665L12.0885 12.7607C12.0385 13.4587 11.4579 13.9993 10.7585 13.9993V13.9993Z" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>';
+                            html += '<path d="M8.00008 7.33398V11.334" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>';
+                            html += '<path d="M2.66675 4.66732H13.3334" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>';
+                            html += '<path d="M11.3334 4.66667L10.6581 2.86533C10.4627 2.34467 9.96541 2 9.40941 2H6.59075C6.03475 2 5.53741 2.34467 5.34208 2.86533L4.66675 4.66667" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>';
+                            html += '<path d="M10.2867 7.33398L10.0001 11.334" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>';
+                            html += '<path d="M5.71344 7.33398L6.0001 11.334" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>';
+                            html += '</svg>';
+                            html += '<span>Delete Income</span>';
+                            html += '</div>';
+                        }
+                        
+                        html += '</div>';
+                        html += '</div>';
+                        
+                        return html;
+                    }
+                    return data;
+                }
+            }
         ],
         'language': {
             'lengthMenu': '_MENU_ {{__("db.records per page")}}',
@@ -831,12 +1078,14 @@
         ],
         'select': { style: 'multi',  selector: 'td:first-child'},
         'lengthMenu': [[10, 25, 50, -1], [10, 25, 50, "All"]],
-        dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f>>rt<"row table-footer"<"col-sm-12 col-md-4"i><"col-sm-12 col-md-4"p><"col-sm-12 col-md-4"l>>B',
+        'pageLength': 10,
+        'pagingType': 'simple_numbers',
+        dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f>>rt',
         rowId: 'ObjectID',
         buttons: [
             {
                 extend: 'pdf',
-                text: '<i title="export to pdf" class="fa fa-file-pdf-o"></i>',
+                text: 'PDF',
                 exportOptions: {
                     columns: ':visible:Not(.not-exported)',
                     rows: ':visible'
@@ -846,11 +1095,11 @@
                     $.fn.dataTable.ext.buttons.pdfHtml5.action.call(this, e, dt, button, config);
                     datatable_sum(dt, false);
                 },
-                footer:true
+                footer: true
             },
             {
                 extend: 'excel',
-                text: '<i title="export to excel" class="dripicons-document-new"></i>',
+                text: 'Excel',
                 exportOptions: {
                     columns: ':visible:Not(.not-exported)',
                     rows: ':visible'
@@ -860,11 +1109,11 @@
                     $.fn.dataTable.ext.buttons.excelHtml5.action.call(this, e, dt, button, config);
                     datatable_sum(dt, false);
                 },
-                footer:true
+                footer: true
             },
             {
                 extend: 'csv',
-                text: '<i title="export to csv" class="fa fa-file-text-o"></i>',
+                text: 'CSV',
                 exportOptions: {
                     columns: ':visible:Not(.not-exported)',
                     rows: ':visible'
@@ -874,11 +1123,11 @@
                     $.fn.dataTable.ext.buttons.csvHtml5.action.call(this, e, dt, button, config);
                     datatable_sum(dt, false);
                 },
-                footer:true
+                footer: true
             },
             {
                 extend: 'print',
-                text: '<i title="print" class="fa fa-print"></i>',
+                text: 'Print',
                 exportOptions: {
                     columns: ':visible:Not(.not-exported)',
                     rows: ':visible'
@@ -888,54 +1137,217 @@
                     $.fn.dataTable.ext.buttons.print.action.call(this, e, dt, button, config);
                     datatable_sum(dt, false);
                 },
-                footer:true
-            },
-            {
-                text: '<i title="delete" class="dripicons-cross"></i>',
-                className: 'buttons-delete',
-                action: function ( e, dt, node, config ) {
-                    if(user_verified == '1') {
-                        income_id.length = 0;
-                        $(':checkbox:checked').each(function(i){
-                            if(i){
-                                income_id[i-1] = $(this).closest('tr').data('income_id');
-                            }
-                        });
-                        if(income_id.length && confirm("Are you sure want to delete?")) {
-                            $.ajax({
-                                type:'POST',
-                                url:'incomes/deletebyselection',
-                                data:{
-                                    incomeIdArray: income_id
-                                },
-                                success:function(data){
-                                    $(':checkbox:checked').each(function(i) {
-                                            if (i) {
-                                                 dt.row($(this).closest('tr')).remove().draw(false);
-                                            }
-                                        });
-                                    alert(data);
-                                }
-                            });
-                        }
-                        else if(!income_id.length)
-                            alert('Nothing is selected!');
-                    }
-                    else
-                        alert('This feature is disable for demo!');
-                }
-            },
-            {
-                extend: 'colvis',
-                text: '<i title="column visibility" class="fa fa-eye"></i>',
-                columns: ':gt(0)'
-            },
+                footer: true
+            }
         ],
         drawCallback: function () {
             var api = this.api();
             datatable_sum(api, false);
+            updateCustomPagination(api);
+        },
+        initComplete: function() {
+            var api = this.api();
+            updateCustomPagination(api);
         }
     } );
+
+    // Custom Pagination Functions
+    function updateCustomPagination(api) {
+        var pageInfo = api.page.info();
+        var currentPage = pageInfo.page + 1; // DataTables is 0-indexed
+        var totalPages = pageInfo.pages;
+        var pageLength = pageInfo.length;
+        var start = pageInfo.start + 1;
+        var end = pageInfo.end;
+        var totalRecords = pageInfo.recordsTotal;
+
+        // Update page info text
+        $('.income-pagination-info').text('Page ' + currentPage + ' of ' + totalPages);
+
+        // Update rows per page text
+        var rowsText = pageLength === -1 ? 'All' : pageLength;
+        $('.income-pagination-rows-text').text(rowsText + ' data per row');
+
+        // Update previous/next buttons
+        $('.income-pagination-prev').prop('disabled', currentPage === 1);
+        $('.income-pagination-next').prop('disabled', currentPage === totalPages || totalPages === 0);
+
+        // Generate page numbers
+        generatePageNumbers(currentPage, totalPages, api);
+    }
+
+    function generatePageNumbers(currentPage, totalPages, api) {
+        var $middle = $('.income-pagination-middle');
+        // Remove existing page buttons and ellipsis, but keep prev/next
+        $middle.find('.income-pagination-page, .income-pagination-ellipsis').remove();
+
+        var prevBtn = $middle.find('.income-pagination-prev');
+        var nextBtn = $middle.find('.income-pagination-next');
+
+        if (totalPages === 0) {
+            return; // No pages to show
+        }
+
+        if (totalPages <= 7) {
+            // Show all pages if 7 or fewer
+            for (var i = 1; i <= totalPages; i++) {
+                var $btn = $('<button>')
+                    .addClass('income-pagination-btn income-pagination-page')
+                    .attr('type', 'button')
+                    .attr('data-page', i)
+                    .text(i);
+                if (i === currentPage) {
+                    $btn.addClass('active');
+                }
+                prevBtn.after($btn);
+            }
+        } else {
+            // Show first page
+            var $first = $('<button>')
+                .addClass('income-pagination-btn income-pagination-page')
+                .attr('type', 'button')
+                .attr('data-page', 1)
+                .text('1');
+            if (currentPage === 1) $first.addClass('active');
+            prevBtn.after($first);
+
+            if (currentPage > 3) {
+                // Add ellipsis after first page
+                prevBtn.after($('<span>').addClass('income-pagination-ellipsis').text('...'));
+            }
+
+            // Show pages around current page
+            var startPage = Math.max(2, currentPage - 1);
+            var endPage = Math.min(totalPages - 1, currentPage + 1);
+
+            for (var i = startPage; i <= endPage; i++) {
+                var $btn = $('<button>')
+                    .addClass('income-pagination-btn income-pagination-page')
+                    .attr('type', 'button')
+                    .attr('data-page', i)
+                    .text(i);
+                if (i === currentPage) {
+                    $btn.addClass('active');
+                }
+                prevBtn.after($btn);
+            }
+
+            if (currentPage < totalPages - 2) {
+                // Add ellipsis before last page
+                prevBtn.after($('<span>').addClass('income-pagination-ellipsis').text('...'));
+            }
+
+            // Show last page
+            var $last = $('<button>')
+                .addClass('income-pagination-btn income-pagination-page')
+                .attr('type', 'button')
+                .attr('data-page', totalPages)
+                .text(totalPages);
+            if (currentPage === totalPages) $last.addClass('active');
+            prevBtn.after($last);
+        }
+    }
+
+    // Pagination button click handlers
+    $(document).on('click', '.income-pagination-page', function() {
+        var page = parseInt($(this).data('page')) - 1; // DataTables is 0-indexed
+        var table = $('#income-table').DataTable();
+        table.page(page).draw('page');
+    });
+
+    $(document).on('click', '.income-pagination-prev', function() {
+        if (!$(this).prop('disabled')) {
+            var table = $('#income-table').DataTable();
+            table.page('previous').draw('page');
+        }
+    });
+
+    $(document).on('click', '.income-pagination-next', function() {
+        if (!$(this).prop('disabled')) {
+            var table = $('#income-table').DataTable();
+            table.page('next').draw('page');
+        }
+    });
+
+    // Connect new search input to DataTables
+    var searchTimeout;
+    $('.income-nav-search-input').on('keyup', function() {
+        var value = $(this).val();
+        var table = $('#income-table').DataTable();
+        
+        // Clear previous timeout
+        clearTimeout(searchTimeout);
+        
+        // Add delay for better performance (debounce)
+        searchTimeout = setTimeout(function() {
+            table.search(value).draw();
+        }, 300);
+    });
+
+    // Clear search on escape key
+    $('.income-nav-search-input').on('keydown', function(e) {
+        if (e.key === 'Escape') {
+            $(this).val('');
+            var table = $('#income-table').DataTable();
+            table.search('').draw();
+        }
+    });
+
+    // Rows per page dropdown
+    $(document).on('click', '.income-pagination-rows', function(e) {
+        e.stopPropagation();
+        
+        // Remove existing dropdown if any
+        $('.income-pagination-rows-dropdown').remove();
+        
+        // Create dropdown menu for rows per page
+        var $dropdown = $('<div>').addClass('income-pagination-rows-dropdown');
+        var options = [10, 25, 50, -1];
+        var labels = ['10', '25', '50', 'All'];
+        
+        var table = $('#income-table').DataTable();
+        var currentLength = table.page.len();
+        
+        options.forEach(function(opt, index) {
+            var $option = $('<div>')
+                .addClass('income-pagination-rows-option')
+                .text(labels[index])
+                .data('value', opt);
+            if (opt === currentLength) {
+                $option.addClass('active');
+            }
+            $dropdown.append($option);
+        });
+
+        // Position dropdown relative to the rows button
+        var $rows = $(this);
+        var offset = $rows.offset();
+        var containerOffset = $('.income-pagination-container').offset();
+        
+        $dropdown.css({
+            position: 'absolute',
+            top: offset.top - containerOffset.top + $rows.outerHeight() + 4,
+            right: containerOffset.left + $('.income-pagination-container').outerWidth() - offset.left - $rows.outerWidth(),
+            zIndex: 1000
+        });
+
+        $('.income-pagination-container').append($dropdown);
+
+        // Handle option click
+        $dropdown.on('click', '.income-pagination-rows-option', function(e) {
+            e.stopPropagation();
+            var value = $(this).data('value');
+            table.page.len(value).draw();
+            $dropdown.remove();
+        });
+
+        // Close on outside click
+        setTimeout(function() {
+            $(document).one('click', function() {
+                $dropdown.remove();
+            });
+        }, 0);
+    });
 
     function datatable_sum(dt_selector, is_calling_first) {
         if (dt_selector.rows( '.selected' ).any() && is_calling_first) {
@@ -947,8 +1359,6 @@
         }
     }
 
-    if(all_permission.indexOf("incomes-delete") == -1)
-        $('.buttons-delete').addClass('d-none');
 
 </script>
 @endpush
@@ -1651,13 +2061,29 @@
         letter-spacing: -0.12px;
     }
 
-    /* Modern Table Design */
+    /* Table Responsive Container - No border */
+    .table-responsive {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Modern Table Design - Border on table itself */
     .modern-table {
         background: #fff;
         border-radius: 12px;
         overflow: hidden;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         border: 1px solid var(--Greyscale-100, #E5E7EB);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        position: relative;
+    }
+    
+    /* Ensure action menu cells allow overflow for dropdown */
+    .modern-table tbody td:last-child,
+    .modern-table thead th:last-child {
+        overflow: visible;
     }
 
     .modern-table thead {
@@ -1670,7 +2096,7 @@
         font-size: 13px;
         color: #030712;
         padding: 12px 16px;
-        border: none;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
         text-transform: none;
         letter-spacing: 0;
         vertical-align: middle;
@@ -1707,7 +2133,7 @@
 
     .modern-table tbody td {
         padding: 14px 16px;
-        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
         font-size: 14px;
         color: #374151;
         vertical-align: middle;
@@ -1729,8 +2155,7 @@
         background: #f8f9fa;
         font-weight: 600;
         padding: 12px 16px;
-        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
-        border-bottom: none;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
     }
 
     /* Checkbox styling */
@@ -1899,7 +2324,97 @@
         box-shadow: 0 0 0 3px rgba(45, 113, 248, 0.1);
     }
 
-    /* Action column ellipsis */
+    /* Income Action Menu Container */
+    .income-action-menu-container {
+        position: relative;
+        display: inline-block;
+        z-index: 1;
+    }
+
+    /* Action Menu Button (Three Dots) */
+    .income-action-menu-btn {
+        display: flex;
+        width: 32px;
+        height: 32px;
+        justify-content: center;
+        align-items: center;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        color: var(--Greyscale-900, #030712);
+        padding: 0;
+        border-radius: 4px;
+        transition: background 0.2s ease;
+    }
+
+    .income-action-menu-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .income-action-menu-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Action Menu Dropdown */
+    .income-action-menu-dropdown {
+        display: none;
+        position: fixed;
+        width: 202px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        z-index: 99999;
+    }
+
+    .income-action-menu-dropdown.show {
+        display: flex;
+    }
+
+    /* Action Menu Option */
+    .income-action-menu-option {
+        display: flex;
+        height: 36px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .income-action-menu-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .income-action-menu-option svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+
+    .income-action-menu-option span {
+        flex: 1 0 0;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+    }
+
+    .income-action-delete span {
+        color: var(--Alert-Error-100, #D54033);
+    }
+
+    /* Action column ellipsis - Legacy support */
     .modern-table .dropdown-toggle {
         background: none;
         border: none;
@@ -2589,6 +3104,220 @@
     #income-modal .income-submit-btn:focus {
         outline: none;
         box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
+    }
+
+    /* Income Pagination Container */
+    .income-pagination-container {
+        display: flex;
+        padding: 16px 0;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-radius: 0 0 8px 8px;
+        position: relative;
+    }
+
+    /* Pagination Left - Page Info */
+    .income-pagination-left {
+        display: flex;
+        width: 200px;
+        align-items: flex-end;
+        gap: 10px;
+    }
+
+    .income-pagination-info {
+        color: var(--Greyscale-400, #6A7282);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    /* Pagination Middle - Buttons */
+    .income-pagination-middle {
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+    }
+
+    /* Pagination Button Base */
+    .income-pagination-btn {
+        display: flex;
+        width: 32px;
+        height: 32px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 6px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 0.5px 1px 0 rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+        border: none;
+    }
+
+    .income-pagination-btn:hover:not(:disabled) {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .income-pagination-btn:disabled {
+        background: var(--Greyscale-100, #E5E7EB);
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    /* Previous/Next Buttons */
+    .income-pagination-prev,
+    .income-pagination-next {
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .income-pagination-prev:disabled {
+        background: var(--Greyscale-100, #E5E7EB);
+    }
+
+    /* Page Number Buttons */
+    .income-pagination-page {
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    .income-pagination-page.active {
+        border: 1px solid var(--Primary-500---Base, #2D71F8);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    .income-pagination-page:hover:not(.active) {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Pagination Ellipsis */
+    .income-pagination-ellipsis {
+        color: var(--Greyscale-400, #6A7282);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 0 4px;
+    }
+
+    /* Pagination Right - Rows Per Page */
+    .income-pagination-right {
+        display: flex;
+        align-items: center;
+    }
+
+    .income-pagination-rows {
+        display: flex;
+        height: 32px;
+        padding: 0 12px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+        border-radius: 6px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 0.5px 1px 0 rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .income-pagination-rows:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .income-pagination-rows-text {
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%; /* 18px */
+        letter-spacing: -0.12px;
+    }
+
+    .income-pagination-rows-arrow {
+        display: flex;
+        width: 20px;
+        height: 20px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .income-pagination-rows-arrow svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Hide default DataTables pagination */
+    .dataTables_wrapper .dataTables_paginate {
+        display: none !important;
+    }
+
+    .dataTables_wrapper .dataTables_info {
+        display: none !important;
+    }
+
+    .dataTables_wrapper .dataTables_length {
+        display: none !important;
+    }
+
+    /* Hide default DataTables buttons toolbar */
+    .dataTables_wrapper .dt-buttons {
+        display: none !important;
+    }
+
+    /* Hide default DataTables search box */
+    .dataTables_wrapper .dataTables_filter {
+        display: none !important;
+    }
+
+    /* Rows Per Page Dropdown */
+    .income-pagination-rows-dropdown {
+        position: absolute;
+        background: var(--Greyscale-0, #FFF);
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        border-radius: 8px;
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        padding: 4px;
+        min-width: 120px;
+        z-index: 1000;
+    }
+
+    .income-pagination-rows-option {
+        padding: 8px 12px;
+        cursor: pointer;
+        border-radius: 6px;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        transition: background 0.2s ease;
+    }
+
+    .income-pagination-rows-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .income-pagination-rows-option.active {
+        background: var(--Primary-50, #EFF6FF);
+        color: var(--Primary-500---Base, #2D71F8);
     }
 </style>
 @endpush
