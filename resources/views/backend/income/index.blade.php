@@ -9,8 +9,9 @@
         <div class="income-page-header">
             <h1 class="income-page-title">Incomes</h1>
             @if(in_array("incomes-add", $all_permission))
-                <button class="btn income-add-btn" data-toggle="modal" data-target="#income-modal">+ Add Income</button>
+                <button class="btn income-add-btn" id="income-add-btn" data-toggle="modal" data-target="#income-modal">+ Add Income</button>
             @endif
+            <button class="btn income-add-btn" id="income-category-add-btn" data-toggle="modal" data-target="#income-category-createModal" style="display: none;">+ Add Income Category</button>
             </div>
         
         <!-- Income Navigation Container -->
@@ -308,6 +309,9 @@
             {!! Form::close() !!}
         </div>
     </div>
+    
+    <!-- Income List Content -->
+    <div class="income-content-section" id="income-list-content">
     <div class="table-responsive">
         <table id="income-table" class="table income-list modern-table" style="width: 100%">
             <thead>
@@ -367,6 +371,63 @@
                     </svg>
                 </span>
             </div>
+        </div>
+    </div>
+    </div>
+    
+    <!-- Income Categories Content -->
+    <div class="income-content-section" id="income-categories-content" style="display: none;">
+        <div class="table-responsive">
+            <table id="income-category-table" class="table income-category-list modern-table" style="width: 100%">
+                <thead>
+                    <tr>
+                        <th class="not-exported"></th>
+                        <th>{{__('db.Code')}}</th>
+                        <th>{{__('db.name')}}</th>
+                        <th class="not-exported">{{__('db.action')}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($lims_income_category_all as $key=>$income_category)
+                    <tr data-id="{{$income_category->id}}">
+                        <td>{{$key}}</td>
+                        <td>{{ $income_category->code }}</td>
+                        <td>{{ $income_category->name }}</td>
+                        <td>
+                            <div class="income-action-menu-container income-category-action-menu-container" style="position: relative;">
+                                <button type="button" class="income-action-menu-btn income-category-action-btn" data-income-category-id="{{$income_category->id}}">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <circle cx="4" cy="10" r="1.5" fill="currentColor"/>
+                                        <circle cx="10" cy="10" r="1.5" fill="currentColor"/>
+                                        <circle cx="16" cy="10" r="1.5" fill="currentColor"/>
+                                    </svg>
+                                </button>
+                                <div class="income-action-menu-dropdown income-category-action-dropdown">
+                                    <div class="income-action-menu-option income-category-action-edit" data-income-category-id="{{$income_category->id}}">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                            <path d="M14.0057 8.0025V10.6703C14.0057 12.512 12.5127 14.005 10.671 14.005H5.33545C3.49374 14.005 2.00073 12.512 2.00073 10.6703V5.33472C2.00073 3.49301 3.49374 2 5.33545 2H8.00323" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M11.5911 2.41368C11.8565 2.14849 12.2164 1.99967 12.5916 2C12.9668 2.00034 13.3264 2.1498 13.5913 2.41547V2.41547C13.8567 2.68077 14.0057 3.04064 14.0057 3.41588C14.0057 3.79111 13.8565 4.15095 13.5911 4.41618C13.5907 4.41575 10.8059 7.20042 9.84285 8.16338C9.63305 8.37317 9.35904 8.50667 9.06453 8.54261L8.07892 8.66433C7.87451 8.68958 7.67 8.61815 7.52575 8.47114C7.38149 8.32412 7.31396 8.1183 7.34307 7.9144L7.48889 6.89331C7.5286 6.60885 7.65992 6.34507 7.86294 6.14191C8.5369 5.46766 10.1839 3.82062 11.5911 2.41368Z" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        <span>Edit Income Category</span>
+                                    </div>
+                                    <div class="income-action-menu-option income-category-action-delete" data-income-category-id="{{$income_category->id}}" data-href="{{route('income_categories.destroy', $income_category->id)}}">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M10.7585 13.9993H5.23855C4.54055 13.9993 3.96055 13.4607 3.90855 12.764L3.31055 4.66602H12.6665L12.0885 12.7607C12.0385 13.4587 11.4579 13.9993 10.7585 13.9993V13.9993Z" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M8.00008 7.33398V11.334" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M2.66675 4.66732H13.3334" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M11.3334 4.66667L10.6581 2.86533C10.4627 2.34467 9.96541 2 9.40941 2H6.59075C6.03475 2 5.53741 2.34467 5.34208 2.86533L4.66675 4.66667" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M10.2867 7.33398L10.0001 11.334" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M5.71344 7.33398L6.0001 11.334" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        <span>Delete Income Category</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
         </div>
     </div>
 </section>
@@ -429,7 +490,7 @@
                                       <path d="M6 9L12 15L18 9" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                   </svg>
                               </span>
-                          </div>
+                        </div>
                         </div>
                   </div>
                   <div class="edit-modal-form-row">
@@ -446,7 +507,7 @@
                                       <path d="M6 9L12 15L18 9" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                   </svg>
                               </span>
-                          </div>
+                        </div>
                         </div>
                         <div class="col-md-6 form-group">
                           <label class="income-amount-label">{{__('Income Amount')}} *</label>
@@ -489,6 +550,87 @@
     </div>
 </div>
 
+<!-- Income Category Create Modal -->
+<div id="income-category-createModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog">
+      <div class="modal-content">
+        {!! Form::open(['route' => 'income_categories.store', 'method' => 'post', 'files' => true]) !!}
+        <div class="modal-header">
+          <h5 id="exampleModalLabel" class="modal-title">{{__('db.Add Income Category')}}</h5>
+          <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+              <span aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                      <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+              </span>
+          </button>
+        </div>
+        <div class="modal-body">
+            <div class="edit-modal-form-row">
+                <div class="col-md-12 form-group">
+                    <label class="income-category-label">{{__('db.Code')}} *</label>
+                    <div class="income-code-input-wrapper">
+                        {{Form::text('code',null,array('required' => 'required', 'class' => 'form-control income-code-input', 'placeholder' => __('db.Type income category code')))}}
+                        <button id="genbutton" type="button" class="income-generate-btn">{{__('db.Generate')}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="edit-modal-form-row">
+                <div class="col-md-12 form-group">
+                    <label class="income-category-label">{{__('db.name')}} *</label>
+                    {{Form::text('name',null,array('required' => 'required', 'class' => 'form-control income-name-input', 'placeholder' => __('db.Type income category name')))}}
+                </div>
+            </div>
+            <input type="hidden" name="is_active" value="1">
+            <div class="income-submit-btn-container">
+              <button type="submit" class="income-submit-btn">{{__('Add New Income Category')}}</button>
+            </div>
+        </div>
+        {{ Form::close() }}
+      </div>
+    </div>
+</div>
+
+<!-- Income Category Edit Modal -->
+<div id="income-category-editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
+  <div role="document" class="modal-dialog">
+    <div class="modal-content">
+        {{ Form::open(['route' => ['income_categories.update', 1], 'method' => 'PUT', 'files' => true] ) }}
+      <div class="modal-header">
+        <h5 id="exampleModalLabel" class="modal-title"> {{__('db.Update Income Category')}}</h5>
+        <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+            <span aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+      </div>
+      <div class="modal-body">
+            <div class="edit-modal-form-row">
+                <div class="col-md-12 form-group">
+                    <label class="income-category-label">{{__('db.Code')}} *</label>
+                    {{Form::text('code',null,array('required' => 'required', 'class' => 'form-control income-code-input', 'placeholder' => __('db.Type income category code')))}}
+                </div>
+            </div>
+            <div class="edit-modal-form-row">
+                <div class="col-md-12 form-group">
+                    <label class="income-category-label">{{__('db.name')}} *</label>
+                    {{Form::text('name',null,array('required' => 'required', 'class' => 'form-control income-name-input', 'placeholder' => __('db.Type income category name')))}}
+                </div>
+            </div>
+        <input type="hidden" name="income_category_id">
+        <div class="income-submit-btn-container">
+            <button type="submit" class="income-submit-btn">{{__('Save Changes')}}</button>
+        </div>
+        </div>
+      {{ Form::close() }}
+        </div>
+    </div>
+</div>
+
 
 @endsection
 
@@ -521,6 +663,37 @@
     });
 
     $(document).ready(function() {
+        // Tab Switching Functionality
+        $('.income-nav-tab').on('click', function() {
+            var tabText = $(this).text().trim();
+            
+            // Update active tab
+            $('.income-nav-tab').removeClass('income-nav-tab-active');
+            $(this).addClass('income-nav-tab-active');
+            
+            // Close any open dropdowns
+            $('#income-show-row-dropdown').removeClass('show');
+            $('#income-export-dropdown').removeClass('show');
+            $('#income-filter-dropdown').removeClass('show');
+            
+            // Show/hide content sections
+            if (tabText === 'Income List') {
+                $('#income-list-content').show();
+                $('#income-categories-content').hide();
+                $('#income-add-btn').show();
+                $('#income-category-add-btn').hide();
+                // Show filter button for Income List
+                $('.income-filter-container').show();
+            } else if (tabText === 'Income Categories') {
+                $('#income-list-content').hide();
+                $('#income-categories-content').show();
+                $('#income-add-btn').hide();
+                $('#income-category-add-btn').show();
+                // Hide filter button for Income Categories
+                $('.income-filter-container').hide();
+            }
+        });
+
         // Add blur backdrop class when income modal is shown (after backdrop is created)
         $('#income-modal').on('shown.bs.modal', function() {
             $('.modal-backdrop').addClass('income-modal-backdrop');
@@ -537,6 +710,15 @@
         });
 
         $('#editModal').on('hidden.bs.modal', function() {
+            $('.modal-backdrop').removeClass('income-modal-backdrop');
+        });
+
+        // Income Category Modals backdrop blur
+        $('#income-category-createModal, #income-category-editModal').on('shown.bs.modal', function() {
+            $('.modal-backdrop').addClass('income-modal-backdrop');
+        });
+
+        $('#income-category-createModal, #income-category-editModal').on('hidden.bs.modal', function() {
             $('.modal-backdrop').removeClass('income-modal-backdrop');
         });
 
@@ -650,7 +832,15 @@
         var searchTimeout;
         $('.income-nav-search-input').on('keyup', function() {
             var value = $(this).val();
-            var table = $('#income-table').DataTable();
+            
+            // Determine which table to search based on active tab
+            var activeTab = $('.income-nav-tab-active').text().trim();
+            var table;
+            if (activeTab === 'Income List') {
+                table = $('#income-table').DataTable();
+            } else {
+                table = $('#income-category-table').DataTable();
+            }
             
             // Clear previous timeout
             clearTimeout(searchTimeout);
@@ -665,7 +855,15 @@
         $('.income-nav-search-input').on('keydown', function(e) {
             if (e.key === 'Escape') {
                 $(this).val('');
-                var table = $('#income-table').DataTable();
+                
+                // Determine which table to clear based on active tab
+                var activeTab = $('.income-nav-tab-active').text().trim();
+                var table;
+                if (activeTab === 'Income List') {
+                    table = $('#income-table').DataTable();
+                } else {
+                    table = $('#income-category-table').DataTable();
+                }
                 table.search('').draw();
             }
         });
@@ -673,7 +871,48 @@
         // Show Row Dropdown Toggle
         $('#income-show-row-btn').on('click', function(e) {
             e.stopPropagation();
-            $('#income-show-row-dropdown').toggleClass('show');
+            
+            // Update Show Row options based on active tab
+            var activeTab = $('.income-nav-tab-active').text().trim();
+            var $dropdown = $('#income-show-row-dropdown');
+            $dropdown.empty();
+            
+            if (activeTab === 'Income List') {
+                // Income List columns
+                var incomeColumns = [
+                    { column: 'all', text: 'Show all' },
+                    { column: 'date', text: 'Date' },
+                    { column: 'reference', text: 'Reference' },
+                    { column: 'location', text: 'Location' },
+                    { column: 'amount', text: 'Amount' },
+                    { column: 'note', text: 'Note' },
+                    { column: 'actions', text: 'Actions' }
+                ];
+                
+                incomeColumns.forEach(function(col) {
+                    var $option = $('<div>').addClass('income-show-row-option').attr('data-column', col.column);
+                    $option.append('<span class="income-show-row-checkmark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>');
+                    $option.append('<span class="income-show-row-text">' + col.text + '</span>');
+                    $dropdown.append($option);
+                });
+            } else {
+                // Income Categories columns
+                var categoryColumns = [
+                    { column: 'all', text: 'Show all' },
+                    { column: 'code', text: 'Code' },
+                    { column: 'name', text: 'Name' },
+                    { column: 'actions', text: 'Actions' }
+                ];
+                
+                categoryColumns.forEach(function(col) {
+                    var $option = $('<div>').addClass('income-show-row-option').attr('data-column', col.column);
+                    $option.append('<span class="income-show-row-checkmark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>');
+                    $option.append('<span class="income-show-row-text">' + col.text + '</span>');
+                    $dropdown.append($option);
+                });
+            }
+            
+            $dropdown.toggleClass('show');
         });
 
         // Close show row dropdown when clicking outside
@@ -724,17 +963,14 @@
                 }
             }
             
-            // Show/hide table columns based on selection
-            var table = $('#income-table').DataTable();
-            var columnIndex = -1;
+            // Determine which table to use based on active tab
+            var activeTab = $('.income-nav-tab-active').text().trim();
+            var table;
+            var columnMap;
             
-            if (column === 'all') {
-                // Show/hide all columns
-                var show = !option.hasClass('unchecked');
-                table.columns(':gt(0)').visible(show);
-            } else {
-                // Map column names to DataTables column indices
-                var columnMap = {
+            if (activeTab === 'Income List') {
+                table = $('#income-table').DataTable();
+                columnMap = {
                     'date': 1,
                     'reference': 2,
                     'location': 3,
@@ -742,7 +978,22 @@
                     'note': 6,
                     'actions': 7
                 };
-                
+            } else {
+                table = $('#income-category-table').DataTable();
+                columnMap = {
+                    'code': 1,
+                    'name': 2,
+                    'actions': 3
+                };
+            }
+            
+            var columnIndex = -1;
+            
+            if (column === 'all') {
+                // Show/hide all columns
+                var show = !option.hasClass('unchecked');
+                table.columns(':gt(0)').visible(show);
+            } else {
                 columnIndex = columnMap[column];
                 if (columnIndex !== undefined) {
                     var show = !option.hasClass('unchecked');
@@ -769,7 +1020,15 @@
             e.stopPropagation();
             var option = $(this);
             var exportType = option.data('export');
-            var table = $('#income-table').DataTable();
+            
+            // Determine which table to use based on active tab
+            var activeTab = $('.income-nav-tab-active').text().trim();
+            var table;
+            if (activeTab === 'Income List') {
+                table = $('#income-table').DataTable();
+            } else {
+                table = $('#income-category-table').DataTable();
+            }
             
             // Close dropdown
             $('#income-export-dropdown').removeClass('show');
@@ -1094,6 +1353,103 @@
                 $('#editModal .selectpicker').selectpicker('refresh');
             });
         });
+
+        // Income Category Action Menu Dropdown Toggle
+        $(document).on('click', '.income-category-action-btn', function(e) {
+            e.stopPropagation();
+            var $btn = $(this);
+            var $menu = $btn.siblings('.income-category-action-dropdown');
+            
+            // Close all other menus
+            $('.income-category-action-dropdown').not($menu).removeClass('show');
+            
+            // Calculate position for fixed positioning
+            var btnOffset = $btn.offset();
+            var btnHeight = $btn.outerHeight();
+            
+            // Position dropdown absolutely relative to viewport
+            $menu.css({
+                'position': 'fixed',
+                'top': (btnOffset.top + btnHeight + 8) + 'px',
+                'left': (btnOffset.left - 170) + 'px',
+                'z-index': '99999'
+            });
+            
+            // Toggle menu
+            $menu.toggleClass('show');
+        });
+
+        // Close Income Category menus when clicking outside
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.income-category-action-menu-container').length) {
+                $('.income-category-action-dropdown').removeClass('show');
+            }
+        });
+
+        // Edit Income Category Action
+        $(document).on('click', '.income-category-action-edit', function(e) {
+            e.stopPropagation();
+            var categoryId = $(this).data('income-category-id');
+            var url = "income_categories/" + categoryId + "/edit";
+            
+            // Close menu
+            $(this).closest('.income-category-action-dropdown').removeClass('show');
+            
+            $.get(url, function(data) {
+                // Update form action with correct category ID
+                var form = $('#income-category-editModal form');
+                var actionUrl = form.attr('action').replace(/\/\d+$/, '') + '/' + data['id'];
+                form.attr('action', actionUrl);
+                
+                $("#income-category-editModal input[name='code']").val(data['code']);
+                $("#income-category-editModal input[name='name']").val(data['name']);
+                $("#income-category-editModal input[name='income_category_id']").val(data['id']);
+                
+                $('#income-category-editModal').modal('show');
+            });
+        });
+
+        // Delete Income Category Action
+        $(document).on('click', '.income-category-action-delete', function(e) {
+            e.stopPropagation();
+            var href = $(this).data('href');
+            var categoryId = $(this).data('income-category-id');
+            
+            // Close menu
+            $(this).closest('.income-category-action-dropdown').removeClass('show');
+            
+            if (confirmDelete()) {
+                // Construct delete URL if not provided
+                if (!href && categoryId) {
+                    href = 'income_categories/' + categoryId;
+                }
+                
+                // Create and submit form
+                var form = $('<form>', {
+                    'method': 'POST',
+                    'action': href
+                });
+                form.append($('<input>', {
+                    'type': 'hidden',
+                    'name': '_method',
+                    'value': 'DELETE'
+                }));
+                form.append($('<input>', {
+                    'type': 'hidden',
+                    'name': '_token',
+                    'value': $('meta[name="csrf-token"]').attr('content')
+                }));
+                $('body').append(form);
+                form.submit();
+            }
+        });
+
+        // Generate Code Button for Income Category
+        $('#genbutton').on("click", function(){
+            $.get('income_categories/gencode', function(data){
+                $("#income-category-createModal input[name='code']").val(data);
+            });
+        });
     });
 
     function confirmDelete() {
@@ -1304,6 +1660,154 @@
             var api = this.api();
             updateCustomPagination(api);
         }
+    } );
+
+    // Income Categories DataTable
+    var income_category_id = [];
+    $('#income-category-table').DataTable( {
+        "order": [],
+        'language': {
+            'lengthMenu': '_MENU_ {{__("db.records per page")}}',
+             "info":      '<small>{{__("db.Showing")}} _START_ - _END_ (_TOTAL_)</small>',
+            "search":  '{{__("db.Search")}}',
+            'paginate': {
+                    'previous': '<i class="dripicons-chevron-left"></i>',
+                    'next': '<i class="dripicons-chevron-right"></i>'
+            }
+        },
+        'columnDefs': [
+            {
+                "orderable": false,
+                'targets': [0, 3]
+            },
+            {
+                'render': function(data, type, row, meta){
+                    if(type === 'display'){
+                        data = '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>';
+                    }
+
+                   return data;
+                },
+                'checkboxes': {
+                   'selectRow': true,
+                   'selectAllRender': '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>'
+                },
+                'targets': [0]
+            }
+        ],
+        'select': { style: 'multi',  selector: 'td:first-child'},
+        'lengthMenu': [[10, 25, 50, -1], [10, 25, 50, "All"]],
+        dom: '<"row"lfB>rtip',
+        buttons: [
+            {
+                extend: 'pdf',
+                text: '<i title="export to pdf" class="fa fa-file-pdf-o"></i>',
+                exportOptions: {
+                    columns: ':visible:Not(.not-exported)',
+                    rows: ':visible',
+                    stripHtml: false
+                },
+                customize: function(doc) {
+                    for (var i = 1; i < doc.content[1].table.body.length; i++) {
+                        if (doc.content[1].table.body[i][0].text.indexOf('<img src=') !== -1) {
+                            var imagehtml = doc.content[1].table.body[i][0].text;
+                            var regex = /<img.*?src=['"](.*?)['"]/;
+                            var src = regex.exec(imagehtml)[1];
+                            var tempImage = new Image();
+                            tempImage.src = src;
+                            var canvas = document.createElement("canvas");
+                            canvas.width = tempImage.width;
+                            canvas.height = tempImage.height;
+                            var ctx = canvas.getContext("2d");
+                            ctx.drawImage(tempImage, 0, 0);
+                            var imagedata = canvas.toDataURL("image/png");
+                            delete doc.content[1].table.body[i][0].text;
+                            doc.content[1].table.body[i][0].image = imagedata;
+                            doc.content[1].table.body[i][0].fit = [30, 30];
+                        }
+                    }
+                },
+            },
+            {
+                extend: 'excel',
+                text: '<i title="export to excel" class="dripicons-document-new"></i>',
+                exportOptions: {
+                    columns: ':visible:Not(.not-exported)',
+                    rows: ':visible',
+                    format: {
+                        body: function ( data, row, column, node ) {
+                            if (column === 0 && (data.indexOf('<img src=') !== -1)) {
+                                var regex = /<img.*?src=['"](.*?)['"]/;
+                                data = regex.exec(data)[1];
+                            }
+                            return data;
+                        }
+                    }
+                },
+            },
+            {
+                extend: 'csv',
+                text: '<i title="export to csv" class="fa fa-file-text-o"></i>',
+                exportOptions: {
+                    columns: ':visible:Not(.not-exported)',
+                    rows: ':visible',
+                    format: {
+                        body: function ( data, row, column, node ) {
+                            if (column === 0 && (data.indexOf('<img src=') !== -1)) {
+                                var regex = /<img.*?src=['"](.*?)['"]/;
+                                data = regex.exec(data)[1];
+                            }
+                            return data;
+                        }
+                    }
+                },
+            },
+            {
+                extend: 'print',
+                text: '<i title="print" class="fa fa-print"></i>',
+                exportOptions: {
+                    columns: ':visible:Not(.not-exported)',
+                    rows: ':visible',
+                    stripHtml: false
+                },
+            },
+            {
+                text: '<i title="delete" class="dripicons-cross"></i>',
+                className: 'buttons-delete',
+                action: function ( e, dt, node, config ) {
+                    if(user_verified == '1') {
+                        income_category_id.length = 0;
+                        $(':checkbox:checked').each(function(i){
+                            if(i){
+                                income_category_id[i-1] = $(this).closest('tr').data('id');
+                            }
+                        });
+                        if(income_category_id.length && confirm("Are you sure want to delete?")) {
+                            $.ajax({
+                                type:'POST',
+                                url:'income_categories/deletebyselection',
+                                data:{
+                                    income_categoryIdArray: income_category_id
+                                },
+                                success:function(data){
+                                    alert(data);
+                                }
+                            });
+                            dt.rows({ page: 'current', selected: true }).remove().draw(false);
+                        }
+                        else if(!income_category_id.length)
+                            alert('No income category is selected!');
+                    }
+                    else
+                        alert('This feature is disable for demo!');
+                }
+            },
+            {
+                extend: 'colvis',
+                text: '<i title="column visibility" class="fa fa-eye"></i>',
+                columns: ':gt(0)'
+            },
+        ],
     } );
 
     // Custom Pagination Functions
@@ -2569,6 +3073,84 @@
         color: var(--Alert-Error-100, #D54033);
     }
 
+    /* Income Content Sections */
+    .income-content-section {
+        width: 100%;
+    }
+
+    /* Income Categories Action Menu - Same styles as Income Action Menu */
+    .income-category-action-btn {
+        display: flex;
+        width: 32px;
+        height: 32px;
+        justify-content: center;
+        align-items: center;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        border-radius: 6px;
+        transition: background-color 0.2s ease;
+    }
+
+    .income-category-action-btn:hover {
+        background: #f3f4f6;
+    }
+
+    .income-category-action-dropdown {
+        display: none;
+        position: fixed;
+        width: 202px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        z-index: 99999;
+    }
+
+    .income-category-action-dropdown.show {
+        display: flex;
+    }
+
+    .income-category-action-menu-container {
+        position: relative;
+        display: inline-block;
+        z-index: 1;
+    }
+
+    /* Income Category Table Styling */
+    .income-category-list {
+        margin-top: 0;
+    }
+
+    .income-category-list thead th {
+        background: #f8f9fa;
+        font-weight: 600;
+        padding: 12px 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        text-align: left;
+    }
+
+    .income-category-list tbody td {
+        padding: 12px 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: normal;
+        vertical-align: middle;
+    }
+
     /* Action column ellipsis - Legacy support */
     .modern-table .dropdown-toggle {
         background: none;
@@ -3557,6 +4139,281 @@
     }
 
     #editModal .income-submit-btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
+    }
+    .modal-content form {
+        width: 100%;
+    }
+
+    /* Income Category Modals - Same styling as Add Income Modal */
+    #income-category-createModal .modal-content,
+    #income-category-editModal .modal-content {
+        display: flex;
+        width: 656px;
+        flex-direction: column;
+        align-items: flex-start;
+        flex-shrink: 0;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    #income-category-createModal.show,
+    #income-category-editModal.show {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #income-category-createModal .modal-dialog,
+    #income-category-editModal .modal-dialog {
+        max-width: 656px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        min-height: calc(100% - 1rem);
+    }
+
+    #income-category-createModal.show .modal-dialog,
+    #income-category-editModal.show .modal-dialog {
+        transform: none;
+    }
+
+    #income-category-createModal .modal-header,
+    #income-category-editModal .modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    #income-category-createModal .modal-title,
+    #income-category-editModal .modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    #income-category-createModal .modal-header .close,
+    #income-category-editModal .modal-header .close {
+        width: 20px;
+        height: 20px;
+        aspect-ratio: 1/1;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        opacity: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #income-category-createModal .modal-header .close:hover,
+    #income-category-editModal .modal-header .close:hover {
+        opacity: 0.7;
+    }
+
+    #income-category-createModal .modal-body,
+    #income-category-editModal .modal-body {
+        padding: 24px;
+        width: 100%;
+    }
+
+    /* Income Category Modal Form Rows */
+    #income-category-createModal .edit-modal-form-row,
+    #income-category-editModal .edit-modal-form-row {
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+        margin-bottom: 24px;
+        width: 100%;
+    }
+
+    #income-category-createModal .edit-modal-form-row:last-of-type,
+    #income-category-editModal .edit-modal-form-row:last-of-type {
+        margin-bottom: 0;
+    }
+
+    #income-category-createModal .edit-modal-form-row .form-group,
+    #income-category-editModal .edit-modal-form-row .form-group {
+        display: flex;
+        height: 75px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        flex: 1 0 0;
+        margin-bottom: 0;
+    }
+
+    /* Income Category Labels */
+    #income-category-createModal .income-category-label,
+    #income-category-editModal .income-category-label {
+        display: flex;
+        height: 21px;
+        flex-direction: column;
+        justify-content: center;
+        align-self: stretch;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    /* Income Category Code Input Wrapper */
+    #income-category-createModal .income-code-input-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    /* Income Category Code Input */
+    #income-category-createModal .income-code-input,
+    #income-category-editModal .income-code-input {
+        display: flex;
+        height: 48px;
+        padding: 8px 100px 8px 12px;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        width: 100%;
+    }
+
+    #income-category-createModal .income-code-input:focus,
+    #income-category-editModal .income-code-input:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Generate Button */
+    #income-category-createModal .income-generate-btn {
+        position: absolute;
+        right: 12px;
+        height: 32px;
+        padding: 0 12px;
+        border-radius: 6px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    #income-category-createModal .income-generate-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Income Category Name Input */
+    #income-category-createModal .income-name-input,
+    #income-category-editModal .income-name-input {
+        display: flex;
+        height: 48px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        width: 100%;
+    }
+
+    #income-category-createModal .income-name-input:focus,
+    #income-category-editModal .income-name-input:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Income Category Submit Button Container */
+    #income-category-createModal .income-submit-btn-container,
+    #income-category-editModal .income-submit-btn-container {
+        display: flex;
+        padding: 24px;
+        align-items: flex-start;
+        gap: 16px;
+        align-self: stretch;
+    }
+
+    /* Income Category Submit Button */
+    #income-category-createModal .income-submit-btn,
+    #income-category-editModal .income-submit-btn {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+        border-radius: 12px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        transition: all 0.2s ease;
+    }
+
+    #income-category-createModal .income-submit-btn:hover,
+    #income-category-editModal .income-submit-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    #income-category-createModal .income-submit-btn:active,
+    #income-category-editModal .income-submit-btn:active {
+        background: #1a5bc4;
+        box-shadow: 0 0 0 1px #164fa0, 0 0 0 2px #0c4088, 0 3px 1px 0 rgba(16, 24, 40, 0.1);
+    }
+
+    #income-category-createModal .income-submit-btn:focus,
+    #income-category-editModal .income-submit-btn:focus {
         outline: none;
         box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
     }
