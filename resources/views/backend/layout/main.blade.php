@@ -881,10 +881,16 @@
         <div class="modal-content">
           <div class="modal-header">
             <h5 id="exampleModalLabel" class="modal-title">{{ __('Add Income') }}</h5>
-            <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+            <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+              <span aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
           </div>
           <div class="modal-body">
-            <p class="italic"><small>{{ __('The field labels marked with * are required input fields') }}.</small></p>
             {!! Form::open(['route' => 'incomes.store', 'method' => 'post']) !!}
             <?php
             $lims_income_category_list = DB::table('income_categories')->where('is_active', true)->get();
@@ -899,48 +905,79 @@
             ?>
             <div class="row">
               <div class="col-md-6 form-group">
-                <label>{{ __('Date') }}</label>
-                <input type="text" name="created_at" class="form-control date" placeholder="{{__('db.Choose date')}}" />
+                <label class="income-date-label">{{ __('Date') }}</label>
+                <div class="income-date-input-wrapper">
+                  <input type="text" name="created_at" class="form-control date income-date-input" placeholder="{{__('db.Choose date')}}" />
+                  <span class="income-date-icon">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M6.25278 2.50195V5.00299" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M13.756 2.50195V5.00299" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M2.50122 7.92075H17.5075" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <rect x="2.50122" y="3.75195" width="15.0062" height="13.7557" rx="3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </div>
               </div>
               <div class="col-md-6 form-group">
-                <label>{{ __('Income Category') }} *</label>
-                <select name="income_category_id" class="selectpicker form-control" required data-live-search="true" data-live-search-style="begins" title="Select Income Category...">
-                  @foreach($lims_income_category_list as $income_category)
-                  <option value="{{$income_category->id}}">{{$income_category->name . ' (' . $income_category->code. ')'}}</option>
-                  @endforeach
-                </select>
+                <label class="income-category-label">{{ __('Income Category') }} *</label>
+                <div class="income-category-wrapper">
+                  <select name="income_category_id" class="selectpicker form-control income-category-select" required data-live-search="true" data-live-search-style="begins" title="Select category ...">
+                    @foreach($lims_income_category_list as $income_category)
+                    <option value="{{$income_category->id}}">{{$income_category->name . ' (' . $income_category->code. ')'}}</option>
+                    @endforeach
+                  </select>
+                  <span class="income-category-arrow">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M6 9L12 15L18 9" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </div>
               </div>
               <div class="col-md-6 form-group">
-                <label>{{ __('Warehouse') }} *</label>
-                <select name="warehouse_id" class="selectpicker form-control" required data-live-search="true" data-live-search-style="begins" title="Select Warehouse...">
-                  @foreach($lims_warehouse_list as $warehouse)
-                  <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
-                  @endforeach
-                </select>
+                <label class="income-warehouse-label">{{ __('Warehouse') }} *</label>
+                <div class="income-warehouse-wrapper">
+                  <select name="warehouse_id" class="selectpicker form-control income-warehouse-select" required data-live-search="true" data-live-search-style="begins" title="Select warehouse ...">
+                    @foreach($lims_warehouse_list as $warehouse)
+                    <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
+                    @endforeach
+                  </select>
+                  <span class="income-warehouse-arrow">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M6 9L12 15L18 9" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </div>
               </div>
               <div class="col-md-6 form-group">
-                <label>{{ __('Amount') }} *</label>
-                <input type="number" name="amount" step="any" required class="form-control">
+                <label class="income-amount-label">{{ __('Income Amount') }} *</label>
+                <input type="number" name="amount" step="any" required class="form-control income-amount-input">
               </div>
               <div class="col-md-6 form-group">
-                <label> {{ __('Account') }}</label>
-                <select class="form-control selectpicker" name="account_id">
-                  @foreach($lims_account_list as $account)
-                  @if($account->is_default)
-                  <option selected value="{{$account->id}}">{{$account->name}} [{{$account->account_no}}]</option>
-                  @else
-                  <option value="{{$account->id}}">{{$account->name}} [{{$account->account_no}}]</option>
-                  @endif
-                  @endforeach
-                </select>
+                <label class="income-account-label"> {{ __('Account') }}</label>
+                <div class="income-account-wrapper">
+                  <select class="form-control selectpicker income-account-select" name="account_id" title="Select account ...">
+                    @foreach($lims_account_list as $account)
+                    @if($account->is_default)
+                    <option selected value="{{$account->id}}">{{$account->name}} [{{$account->account_no}}]</option>
+                    @else
+                    <option value="{{$account->id}}">{{$account->name}} [{{$account->account_no}}]</option>
+                    @endif
+                    @endforeach
+                  </select>
+                  <span class="income-account-arrow">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M6 9L12 15L18 9" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </div>
               </div>
             </div>
             <div class="form-group">
-              <label>{{ __('Note') }}</label>
-              <textarea name="note" rows="3" class="form-control"></textarea>
+              <label class="income-note-label">{{ __('Note') }}</label>
+              <textarea name="note" rows="3" class="form-control income-note-input"></textarea>
             </div>
-            <div class="form-group">
-              <button type="submit" class="btn btn-primary">{{ __('submit') }}</button>
+            <div class="form-group income-submit-container">
+              <button type="submit" class="btn btn-primary income-submit-btn">{{ __('Add New Income') }}</button>
             </div>
             {{ Form::close() }}
           </div>
