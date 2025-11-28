@@ -375,11 +375,20 @@
     <div role="document" class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 id="exampleModalLabel" class="modal-title">{{__('db.Update Income')}}</h5>
-                <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+                <h5 id="exampleModalLabel" class="modal-title">
+                    <span>{{__('db.Update Income')}} / </span>
+                    <span id="edit-modal-reference" class="edit-modal-ref-number"></span>
+                </h5>
+                <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                    <span aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
             </div>
-            <div class="modal-body">
-              <p class="italic"><small>{{__('db.The field labels marked with * are required input fields')}}.</small></p>
+            <div class="modal-body" style="width: 100%;">
                 {!! Form::open(['route' => ['incomes.update', 1], 'method' => 'put']) !!}
                 <?php
                     $lims_income_category_list = DB::table('income_categories')->where('is_active', true)->get();
@@ -391,39 +400,64 @@
                     else
                         $lims_warehouse_list = DB::table('warehouses')->where('is_active', true)->get();
                 ?>
-                  <div class="form-group">
                       <input type="hidden" name="income_id">
-                      <label>{{__('db.reference')}}</label>
-                      <p id="reference">{{'er-' . date("Ymd") . '-'. date("his")}}</p>
-                  </div>
-                    <div class="row">
+                  <div class="edit-modal-form-row">
                         <div class="col-md-6 form-group">
-                            <label>{{__('db.date')}}</label>
-                            <input type="text" name="created_at" class="form-control date" placeholder="{{__('db.Choose date')}}"/>
+                          <label class="income-date-label">{{__('db.date')}}</label>
+                          <div class="income-date-input-wrapper">
+                              <input type="text" name="created_at" class="form-control date income-date-input" placeholder="{{__('db.Choose date')}}"/>
+                              <span class="income-date-icon">
+                                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                      <path d="M6.25278 2.50195V5.00299" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                      <path d="M13.756 2.50195V5.00299" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                      <path d="M2.50122 7.92075H17.5075" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                      <rect x="2.50122" y="3.75195" width="15.0062" height="13.7557" rx="3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                  </svg>
+                              </span>
+                          </div>
                         </div>
                         <div class="col-md-6 form-group">
-                            <label>{{__('db.Income Category')}} *</label>
-                            <select name="income_category_id" class="selectpicker form-control" required data-live-search="true" data-live-search-style="begins" title="Select Income Category...">
+                          <label class="income-category-label">{{__('db.Income Category')}} *</label>
+                          <div class="income-category-wrapper">
+                              <select name="income_category_id" class="selectpicker form-control income-category-select" required data-live-search="true" data-live-search-style="begins" title="Select category ...">
                                 @foreach($lims_income_category_list as $income_category)
                                 <option value="{{$income_category->id}}">{{$income_category->name . ' (' . $income_category->code. ')'}}</option>
                                 @endforeach
                             </select>
+                              <span class="income-category-arrow">
+                                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                      <path d="M6 9L12 15L18 9" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                  </svg>
+                              </span>
+                          </div>
                         </div>
+                  </div>
+                  <div class="edit-modal-form-row">
                         <div class="col-md-6 form-group">
-                            <label>{{__('db.Warehouse')}} *</label>
-                            <select name="warehouse_id" class="selectpicker form-control" required data-live-search="true" data-live-search-style="begins" title="Select Warehouse...">
+                          <label class="income-warehouse-label">{{__('db.Warehouse')}} *</label>
+                          <div class="income-warehouse-wrapper">
+                              <select name="warehouse_id" class="selectpicker form-control income-warehouse-select" required data-live-search="true" data-live-search-style="begins" title="Select warehouse ...">
                                 @foreach($lims_warehouse_list as $warehouse)
                                 <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
                                 @endforeach
                             </select>
+                              <span class="income-warehouse-arrow">
+                                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                      <path d="M6 9L12 15L18 9" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                  </svg>
+                              </span>
+                          </div>
                         </div>
                         <div class="col-md-6 form-group">
-                            <label>{{__('db.Amount')}} *</label>
-                            <input type="number" name="amount" step="any" required class="form-control">
-                        </div>
-                        <div class="col-md-6 form-group">
-                            <label> {{__('db.Account')}}</label>
-                            <select class="form-control selectpicker" name="account_id">
+                          <label class="income-amount-label">{{__('Income Amount')}} *</label>
+                          <input type="number" name="amount" step="any" required class="form-control income-amount-input" style="width: 100%;">
+                      </div>
+                  </div>
+                  <div class="edit-modal-form-row">
+                      <div class="col-md-12 form-group">
+                          <label class="income-account-label"> {{__('db.Account')}}</label>
+                          <div class="income-account-wrapper">
+                              <select class="form-control selectpicker income-account-select" name="account_id" title="Select account ...">
                             @foreach($lims_account_list as $account)
                                 @if($account->is_default)
                                 <option selected value="{{$account->id}}">{{$account->name}} [{{$account->account_no}}]</option>
@@ -432,14 +466,22 @@
                                 @endif
                             @endforeach
                             </select>
+                              <span class="income-account-arrow">
+                                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                      <path d="M6 9L12 15L18 9" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                  </svg>
+                              </span>
                         </div>
                     </div>
-                  <div class="form-group">
-                      <label>{{__('db.Note')}}</label>
-                      <textarea name="note" rows="3" class="form-control"></textarea>
                   </div>
-                  <div class="form-group">
-                      <button type="submit" class="btn btn-primary">{{__('db.submit')}}</button>
+                  <div class="edit-modal-form-row">
+                      <div class="col-md-12 form-group">
+                          <label class="income-note-label">{{__('db.Note')}}</label>
+                          <textarea name="note" rows="3" class="form-control income-note-input"></textarea>
+                      </div>
+                  </div>
+                  <div class="income-submit-btn-container">
+                      <button type="submit" class="income-submit-btn">{{__('Save Changes')}}</button>
                   </div>
                 {{ Form::close() }}
             </div>
@@ -486,6 +528,15 @@
 
         // Remove blur backdrop class when income modal closes
         $('#income-modal').on('hidden.bs.modal', function() {
+            $('.modal-backdrop').removeClass('income-modal-backdrop');
+        });
+
+        // Edit Modal backdrop blur
+        $('#editModal').on('shown.bs.modal', function() {
+            $('.modal-backdrop').addClass('income-modal-backdrop');
+        });
+
+        $('#editModal').on('hidden.bs.modal', function() {
             $('.modal-backdrop').removeClass('income-modal-backdrop');
         });
 
@@ -750,6 +801,76 @@
         });
 
         // Real-time validation for income amount input - only allow numbers and decimal
+        // Real-time validation for edit modal amount input
+        $(document).on('keydown', '#editModal .income-amount-input', function(e) {
+            var key = e.key;
+            var value = $(this).val();
+            
+            // Allow: backspace, delete, tab, escape, enter, home, end, left, right arrow keys
+            if ([8, 9, 27, 13, 46, 35, 36, 37, 38, 39, 40].indexOf(e.keyCode) !== -1) {
+                return true;
+            }
+            
+            // Allow Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+X
+            if ((e.keyCode === 65 || e.keyCode === 67 || e.keyCode === 86 || e.keyCode === 88) && (e.ctrlKey === true || e.metaKey === true)) {
+                return true;
+            }
+            
+            // Ensure that it is a number and stop the keypress
+            if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105) && e.keyCode !== 190 && e.keyCode !== 110) {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Only allow one decimal point
+            if ((e.keyCode === 190 || e.keyCode === 110) && value.indexOf('.') !== -1) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        $(document).on('paste', '#editModal .income-amount-input', function(e) {
+            e.preventDefault();
+            var paste = (e.originalEvent || e).clipboardData.getData('text/plain');
+            var currentValue = $(this).val();
+            
+            // Remove any non-numeric characters except decimal point
+            var cleaned = paste.replace(/[^0-9.]/g, '');
+            
+            // Ensure only one decimal point
+            var parts = cleaned.split('.');
+            if (parts.length > 2) {
+                cleaned = parts[0] + '.' + parts.slice(1).join('');
+            }
+            
+            // Combine with current value
+            var newValue = currentValue + cleaned;
+            
+            // Ensure only one decimal point in final value
+            var finalParts = newValue.split('.');
+            if (finalParts.length > 2) {
+                newValue = finalParts[0] + '.' + finalParts.slice(1).join('');
+            }
+            
+            $(this).val(newValue);
+        });
+
+        $(document).on('input', '#editModal .income-amount-input', function() {
+            var value = $(this).val();
+            // Remove any non-numeric characters except decimal point
+            var cleaned = value.replace(/[^0-9.]/g, '');
+            
+            // Ensure only one decimal point
+            var parts = cleaned.split('.');
+            if (parts.length > 2) {
+                cleaned = parts[0] + '.' + parts.slice(1).join('');
+            }
+            
+            if (value !== cleaned) {
+                $(this).val(cleaned);
+            }
+        });
+
         $(document).on('keydown', '#income-modal .income-amount-input', function(e) {
             var key = e.key;
             var value = $(this).val();
@@ -874,7 +995,12 @@
             $(this).closest('.income-action-menu-dropdown').removeClass('show');
             
             $.get(url, function(data) {
-                $('#editModal #reference').text(data['reference_no']);
+                // Update form action with correct income ID
+                var form = $('#editModal form');
+                var actionUrl = form.attr('action').replace(/\/\d+$/, '') + '/' + data['id'];
+                form.attr('action', actionUrl);
+                
+                $('#editModal #edit-modal-reference').text(data['reference_no']);
                 $("#editModal input[name='created_at']").val(data['date']);
                 $("#editModal select[name='warehouse_id']").val(data['warehouse_id']);
                 $("#editModal select[name='income_category_id']").val(data['income_category_id']);
@@ -882,7 +1008,18 @@
                 $("#editModal input[name='amount']").val(data['amount']);
                 $("#editModal input[name='income_id']").val(data['id']);
                 $("#editModal textarea[name='note']").val(data['note']);
-                $('.selectpicker').selectpicker('refresh');
+                
+                // Initialize selectpickers for edit modal
+                $('#editModal .selectpicker').selectpicker('refresh');
+                
+                // Initialize date picker for edit modal
+                if (!$("#editModal input[name='created_at']").hasClass('hasDatepicker')) {
+                    $("#editModal input[name='created_at']").datepicker({
+                        dateFormat: 'yy-mm-dd',
+                        autoclose: true
+                    });
+                }
+                
                 $('#editModal').modal('show');
             });
         });
@@ -922,13 +1059,31 @@
             }
         });
 
+        // Initialize selectpickers for edit modal when it's shown
+        $('#editModal').on('shown.bs.modal', function() {
+            // Initialize selectpickers if not already initialized
+            $('#editModal .income-category-select, #editModal .income-warehouse-select, #editModal .income-account-select').each(function() {
+                if (!$(this).data('selectpicker')) {
+                    $(this).selectpicker({
+                        liveSearch: true,
+                        liveSearchStyle: 'begins'
+                    });
+                }
+            });
+        });
+
         // Legacy support for old edit button (if any remain)
         $(document).on('click', 'button.open-Editincome_categoryDialog', function() {
             var url = "incomes/";
             var id = $(this).data('id').toString();
             url = url.concat(id).concat("/edit");
             $.get(url, function(data) {
-                $('#editModal #reference').text(data['reference_no']);
+                // Update form action with correct income ID
+                var form = $('#editModal form');
+                var actionUrl = form.attr('action').replace(/\/\d+$/, '') + '/' + data['id'];
+                form.attr('action', actionUrl);
+                
+                $('#editModal #edit-modal-reference').text(data['reference_no']);
                 $("#editModal input[name='created_at']").val(data['date']);
                 $("#editModal select[name='warehouse_id']").val(data['warehouse_id']);
                 $("#editModal select[name='income_category_id']").val(data['income_category_id']);
@@ -936,7 +1091,7 @@
                 $("#editModal input[name='amount']").val(data['amount']);
                 $("#editModal input[name='income_id']").val(data['id']);
                 $("#editModal textarea[name='note']").val(data['note']);
-                $('.selectpicker').selectpicker('refresh');
+                $('#editModal .selectpicker').selectpicker('refresh');
             });
         });
     });
@@ -3104,6 +3259,407 @@
     #income-modal .income-submit-btn:focus {
         outline: none;
         box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
+    }
+
+    /* Edit Modal - Same styling as Add Income Modal */
+    #editModal .modal-content {
+        display: flex;
+        width: 656px;
+        flex-direction: column;
+        align-items: flex-start;
+        flex-shrink: 0;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    #editModal.show {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #editModal .modal-dialog {
+        max-width: 656px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        min-height: calc(100% - 1rem);
+    }
+
+    #editModal.show .modal-dialog {
+        transform: none;
+    }
+
+    #editModal .modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    #editModal .modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+        display: flex;
+        flex: 1 0 0;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    #editModal .edit-modal-ref-number {
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 500;
+    }
+
+    #editModal .modal-header .close {
+        width: 20px;
+        height: 20px;
+        aspect-ratio: 1/1;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        opacity: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #editModal .modal-header .close span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+    }
+
+    #editModal .modal-header .close svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    #editModal .modal-header .close:hover {
+        opacity: 0.7;
+    }
+
+    /* Edit Modal Form Rows - 24px gap between rows */
+    #editModal .edit-modal-form-row {
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+        margin-bottom: 24px;
+    }
+
+    #editModal .edit-modal-form-row:last-child {
+        margin-bottom: 0;
+    }
+
+    /* Edit Modal Form Group - 75px height container for row items */
+    #editModal .edit-modal-form-row .form-group {
+        display: flex;
+        height: 75px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        flex: 1 0 0;
+        margin-bottom: 0;
+    }
+
+    /* Note field form group - no height restriction */
+    #editModal .edit-modal-form-row:has(.income-note-input) .form-group {
+        height: auto;
+    }
+
+    /* Edit Modal Labels */
+    #editModal .income-date-label,
+    #editModal .income-category-label,
+    #editModal .income-warehouse-label,
+    #editModal .income-amount-label,
+    #editModal .income-account-label,
+    #editModal .income-note-label {
+        display: flex;
+        height: 21px;
+        flex-direction: column;
+        justify-content: center;
+        align-self: stretch;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    /* Edit Modal Date Input Wrapper */
+    #editModal .income-date-input-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    /* Edit Modal Date Input */
+    #editModal .income-date-input {
+        display: flex;
+        height: 48px;
+        padding: 8px 44px 8px 12px;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        width: 100%;
+    }
+
+    #editModal .income-date-input:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Edit Modal Date Calendar Icon */
+    #editModal .income-date-icon {
+        position: absolute;
+        right: 12px;
+        display: flex;
+        width: 16.667px;
+        height: 16.667px;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+    }
+
+    #editModal .income-date-icon svg {
+        width: 16.667px;
+        height: 16.667px;
+    }
+
+    /* Edit Modal Category, Warehouse, Account Wrappers */
+    #editModal .income-category-wrapper,
+    #editModal .income-warehouse-wrapper,
+    #editModal .income-account-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    /* Edit Modal Amount Input */
+    #editModal .income-amount-input {
+        display: flex;
+        height: 48px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        width: 100%;
+    }
+
+    #editModal .income-amount-input:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+
+    #editModal .income-note-input {
+        width: 100%;
+        min-height: 80px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        resize: none;
+    }
+
+    #editModal .income-submit-btn-container {
+        display: flex;
+        padding: 24px;
+        align-items: flex-start;
+        gap: 16px;
+        align-self: stretch;
+    }
+
+    #editModal .income-submit-btn {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+        border-radius: 12px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        transition: all 0.2s ease;
+    }
+
+    #editModal .income-submit-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    #editModal .income-submit-btn:active {
+        background: #1a5bc4;
+        box-shadow: 0 0 0 1px #164fa0, 0 0 0 2px #0c4088, 0 3px 1px 0 rgba(16, 24, 40, 0.1);
+    }
+
+    #editModal .income-submit-btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
+    }
+
+    /* Edit Modal Bootstrap Select styling - Match Add Income Modal */
+    #editModal .income-category-wrapper .bootstrap-select,
+    #editModal .income-warehouse-wrapper .bootstrap-select,
+    #editModal .income-account-wrapper .bootstrap-select {
+        width: 100% !important;
+        border: none !important;
+    }
+
+    #editModal .income-category-wrapper .form-control,
+    #editModal .income-warehouse-wrapper .form-control,
+    #editModal .income-account-wrapper .form-control,
+    #editModal .income-category-wrapper .bootstrap-select .form-control,
+    #editModal .income-warehouse-wrapper .bootstrap-select .form-control,
+    #editModal .income-account-wrapper .bootstrap-select .form-control {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    #editModal .income-category-wrapper .bootstrap-select > .dropdown-toggle,
+    #editModal .income-warehouse-wrapper .bootstrap-select > .dropdown-toggle,
+    #editModal .income-account-wrapper .bootstrap-select > .dropdown-toggle {
+        display: flex;
+        height: 48px;
+        padding: 8px 48px 8px 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB) !important;
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        width: 100%;
+    }
+
+    #editModal .income-category-wrapper .bootstrap-select > .dropdown-toggle:focus,
+    #editModal .income-warehouse-wrapper .bootstrap-select > .dropdown-toggle:focus,
+    #editModal .income-account-wrapper .bootstrap-select > .dropdown-toggle:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    #editModal .income-category-wrapper .bootstrap-select .filter-option,
+    #editModal .income-warehouse-wrapper .bootstrap-select .filter-option,
+    #editModal .income-account-wrapper .bootstrap-select .filter-option {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        flex: 1 0 0;
+        overflow: hidden;
+        color: var(--Greyscale-400, #6A7282);
+        text-overflow: ellipsis;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        text-align: left;
+    }
+
+    #editModal .income-category-wrapper .bootstrap-select .dropdown-toggle::after,
+    #editModal .income-warehouse-wrapper .bootstrap-select .dropdown-toggle::after,
+    #editModal .income-account-wrapper .bootstrap-select .dropdown-toggle::after {
+        display: none;
+    }
+
+    #editModal .income-category-arrow,
+    #editModal .income-warehouse-arrow,
+    #editModal .income-account-arrow {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+        z-index: 1;
+        display: flex;
+        width: 24px;
+        height: 24px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #editModal .income-category-arrow svg,
+    #editModal .income-warehouse-arrow svg,
+    #editModal .income-account-arrow svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    /* Remove spinner arrows for amount input in edit modal */
+    #editModal .income-amount-input::-webkit-outer-spin-button,
+    #editModal .income-amount-input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    #editModal .income-amount-input[type=number] {
+        -moz-appearance: textfield;
     }
 
     /* Income Pagination Container */
