@@ -30,6 +30,7 @@
   <noscript>
     <link href="<?php echo asset('vendor/bootstrap/css/bootstrap-select.min.css') ?>" rel="stylesheet">
   </noscript>
+
   <!-- Font Awesome CSS-->
   <link rel="preload" href="<?php echo asset('vendor/font-awesome/css/font-awesome.min.css') ?>" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
@@ -723,27 +724,37 @@
     <div id="category-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
       <div role="document" class="modal-dialog">
         <div class="modal-content">
-          {!! Form::open(['route' => 'category.store', 'method' => 'post', 'files' => true, 'id' => 'category-form']) !!}
+          {!! Form::open(['route' => 'category.store', 'method' => 'post', 'files' => true, 'id' => 'category-form', 'style' => 'width: 100%']) !!}
           <div class="modal-header">
             <h5 id="exampleModalLabel" class="modal-title">{{ __('Add Category') }}</h5>
-            <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+            <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+              <span aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
           </div>
           <div class="modal-body">
-            <p class="italic"><small>{{ __('The field labels marked with * are required input fields') }}.</small></p>
-            <div class="row">
-              <div class="col-md-6 form-group">
-                <label>{{ __('name') }} *</label>
-                {{Form::text('name',null,array('required' => 'required', 'class' => 'form-control', 'placeholder' => __('db.Type category name')))}}
+            <div class="edit-modal-form-row">
+              <div class="col-md-12 form-group">
+                <label class="category-modal-label">{{ __('name') }} *</label>
+                {{Form::text('name',null,array('required' => 'required', 'class' => 'form-control category-modal-input', 'placeholder' => __('db.Type category name')))}}
                 <x-validation-error fieldName="name" />
               </div>
-              <div class="col-md-6 form-group">
-                <label>{{ __('Image') }}</label>
-                <input type="file" name="image" class="form-control">
+            </div>
+            <div class="edit-modal-form-row">
+              <div class="col-md-12 form-group">
+                <label class="category-modal-label">{{ __('Image') }}</label>
+                <input type="file" name="image" class="form-control category-modal-input">
                 <x-validation-error fieldName="image" />
               </div>
-              <div class="col-md-6 form-group">
-                <label>{{ __('Parent Category') }}</label>
-                <select name="parent_id" class="form-control selectpicker" id="parent">
+            </div>
+            <div class="edit-modal-form-row">
+              <div class="col-md-12 form-group">
+                <label class="category-modal-label">{{ __('Parent Category') }}</label>
+                <select name="parent_id" class="form-control selectpicker category-modal-select" id="parent">
                   <option value="">No {{ __('parent') }}</option>
                   @foreach($categories_list as $category)
                   <option value="{{$category->id}}">{{$category->name}}</option>
@@ -751,49 +762,64 @@
                 </select>
                 <x-validation-error fieldName="parent_id" />
               </div>
-              @if (\Schema::hasColumn('categories', 'woocommerce_category_id'))
-              <div class="col-md-6 form-group mt-4">
-                <input class="mt-3" name="is_sync_disable" type="checkbox" id="is_sync_disable" value="1">&nbsp; {{ __('Disable Woocommerce Sync') }}
-                <x-validation-error fieldName="is_sync_disable" />
-              </div>
-              @endif
-
-              @if(in_array('ecommerce',explode(',',$general_setting->modules)))
-              <div class="col-md-12 mt-3">
-                <h6><strong>{{ __('For Website') }}</strong></h6>
-                <hr>
-              </div>
-
-              <div class="col-md-6 form-group">
-                <label>{{ __('Icon') }}</label>
-                <input type="file" name="icon" class="form-control">
-              </div>
-              <div class="col-md-6 form-group">
-                <input class="mt-5" type="checkbox" name="featured" id="featured" value="1"> <label>{{ __('List on category dropdown') }}</label>
-              </div>
-              @endif
             </div>
-
-            @if(in_array('ecommerce',explode(',',$general_setting->modules)))
-            <div class="row">
-              <div class="col-md-12 mt-3">
-                <h6><strong>{{ __('For SEO') }}</strong></h6>
-                <hr>
-              </div>
+            @if (\Schema::hasColumn('categories', 'woocommerce_category_id'))
+            <div class="edit-modal-form-row">
               <div class="col-md-12 form-group">
-                <label>{{ __('Meta Title') }}</label>
-                {{Form::text('page_title',null,array('class' => 'form-control', 'placeholder' => __('db.Meta Title')))}}
-              </div>
-              <div class="col-md-12 form-group">
-                <label>{{ __('Meta Description') }}</label>
-                {{Form::text('short_description',null,array('class' => 'form-control', 'placeholder' => __('db.Meta Description')))}}
+                <label class="category-modal-checkbox-label">
+                  <input class="category-modal-checkbox" name="is_sync_disable" type="checkbox" id="is_sync_disable" value="1">
+                  <span>{{ __('Disable Woocommerce Sync') }}</span>
+                </label>
+                <x-validation-error fieldName="is_sync_disable" />
               </div>
             </div>
             @endif
 
-            <div class="form-group">
-              <input type="hidden" class="category-ajax-check" name="ajax" value="0">
-              <button type="submit" class="btn btn-primary category-submit-btn">{{ __('submit') }}</button>
+            @if(in_array('ecommerce',explode(',',$general_setting->modules)))
+            <div class="edit-modal-form-row">
+              <div class="col-md-12">
+                <h6 class="category-modal-section-title">{{ __('For Website') }}</h6>
+              </div>
+            </div>
+            <div class="edit-modal-form-row">
+              <div class="col-md-12 form-group">
+                <label class="category-modal-label">{{ __('Icon') }}</label>
+                <input type="file" name="icon" class="form-control category-modal-input">
+              </div>
+            </div>
+            <div class="edit-modal-form-row">
+              <div class="col-md-12 form-group">
+                <label class="category-modal-checkbox-label">
+                  <input class="category-modal-checkbox" type="checkbox" name="featured" id="featured" value="1">
+                  <span>{{ __('List on category dropdown') }}</span>
+                </label>
+              </div>
+            </div>
+            @endif
+
+            @if(in_array('ecommerce',explode(',',$general_setting->modules)))
+            <div class="edit-modal-form-row">
+              <div class="col-md-12">
+                <h6 class="category-modal-section-title">{{ __('For SEO') }}</h6>
+              </div>
+            </div>
+            <div class="edit-modal-form-row">
+              <div class="col-md-12 form-group">
+                <label class="category-modal-label">{{ __('Meta Title') }}</label>
+                {{Form::text('page_title',null,array('class' => 'form-control category-modal-input', 'placeholder' => __('db.Meta Title')))}}
+              </div>
+            </div>
+            <div class="edit-modal-form-row">
+              <div class="col-md-12 form-group">
+                <label class="category-modal-label">{{ __('Meta Description') }}</label>
+                {{Form::text('short_description',null,array('class' => 'form-control category-modal-input', 'placeholder' => __('db.Meta Description')))}}
+              </div>
+            </div>
+            @endif
+
+            <input type="hidden" class="category-ajax-check" name="ajax" value="0">
+            <div class="category-submit-btn-container">
+              <button type="submit" class="category-submit-btn">{{ __('submit') }}</button>
             </div>
           </div>
           {{ Form::close() }}

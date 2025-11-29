@@ -10,20 +10,20 @@
     <div class="container-fluid">
         <!-- Product Page Header Container -->
         <div class="product-page-header">
-            <h1 class="product-page-title">Products</h1>
+            <h1 class="product-page-title">Product List</h1>
             <div class="product-header-buttons">
-                @if(in_array("products-add", $all_permission))
-                    <a href="{{route('products.create')}}" class="btn product-add-btn add-product-btn">+ Add Product</a>
+        @if(in_array("products-add", $all_permission))
                     <a href="#" data-toggle="modal" data-target="#importProduct" class="btn product-import-btn add-product-btn">+ Import Product</a>
+                    <button type="button" class="btn product-add-btn add-product-btn" data-toggle="modal" data-target="#add-product-modal">+ Add Product</button>
                 @endif
-                @if( in_array("products-edit", $all_permission) && in_array('ecommerce',explode(',',$general_setting->modules)) )
-                    <a href="{{route('product.allProductInStock')}}" class="btn product-secondary-btn add-product-btn">{{__('db.All Product In Stock')}}</a>
-                    <a href="{{route('product.showAllProductOnline')}}" class="btn product-secondary-btn add-product-btn">{{__('db.Show All Product Online')}}</a>
-                @endif
+            </div>
         </div>
         
         <!-- Product Navigation Container -->
         <div class="product-nav-container">
+            <div class="product-nav-left">
+                <span class="product-nav-title">Product List</span>
+            </div>
             <div class="product-nav-right">
                 <!-- Search Input -->
                 <div class="product-nav-search">
@@ -77,18 +77,18 @@
                                                     <span class="product-filter-badge-text">{{$warehouse->name}}</span>
                                                     <span class="product-filter-badge-close">×</span>
                                                 </span>
-                                            @endif
+        @endif
                                         @endforeach
-                                    @endif
+        @endif
                                 </div>
                                 <select id="product-filter-warehouse-id" name="warehouse_id" class="selectpicker form-control product-filter-warehouse-select" data-live-search="true" data-live-search-style="begins" style="display: none;">
                                     <option value="0" @if($warehouse_id == 0) selected @endif>{{__('db.All Warehouse')}}</option>
-                                    @foreach($lims_warehouse_list as $warehouse)
+                                @foreach($lims_warehouse_list as $warehouse)
                                         <option value="{{$warehouse->id}}" @if($warehouse->id == $warehouse_id) selected @endif>{{$warehouse->name}}</option>
-                                    @endforeach
-                                </select>
-                            </div>
+                                @endforeach
+                            </select>
                         </div>
+                    </div>
                         
                         <!-- Filter Submit Button -->
                         <div class="product-filter-section">
@@ -124,7 +124,7 @@
                                 </svg>
                             </span>
                             <span class="product-show-row-text">Show all</span>
-                        </div>
+            </div>
                         <div class="product-show-row-option" data-column="name">
                             <span class="product-show-row-checkmark">
                                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -132,7 +132,7 @@
                                 </svg>
                             </span>
                             <span class="product-show-row-text">Product</span>
-                        </div>
+        </div>
                         <div class="product-show-row-option" data-column="code">
                             <span class="product-show-row-checkmark">
                                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -140,7 +140,7 @@
                                 </svg>
                             </span>
                             <span class="product-show-row-text">Code</span>
-                        </div>
+    </div>
                         <div class="product-show-row-option" data-column="brand">
                             <span class="product-show-row-checkmark">
                                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -301,7 +301,7 @@
                     @foreach($custom_fields as $fieldName)
                         <th>{{$fieldName}}</th>
                     @endforeach
-                    <th class="not-exported">{{__('db.action')}}</th>
+                    <th class="not-exported"></th>
                 </tr>
             </thead>
         </table>
@@ -434,6 +434,481 @@
     </div>
 </div>
 
+<!-- Add Product Modal -->
+<div id="add-product-modal" tabindex="-1" role="dialog" aria-labelledby="addProductModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div class="add-product-modal-backdrop"></div>
+    <div class="add-product-modal-container">
+        <div class="add-product-modal-content">
+            <!-- Modal Header -->
+            <div class="add-product-modal-header">
+                <h5 class="add-product-modal-title">Add New Product</h5>
+                <button type="button" class="add-product-modal-close" aria-label="Close">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Steps Banner -->
+            <div class="add-product-steps-banner">
+                <div class="add-product-step-item">
+                    <div class="add-product-step-number">1</div>
+                    <span class="add-product-step-text">About the Product</span>
+                </div>
+                <div class="add-product-step-item">
+                    <div class="add-product-step-number">2</div>
+                    <span class="add-product-step-text">Product Groupings</span>
+                </div>
+                <div class="add-product-step-item">
+                    <div class="add-product-step-number">3</div>
+                    <span class="add-product-step-text">Price And Tax</span>
+                </div>
+                <div class="add-product-step-item">
+                    <div class="add-product-step-number">4</div>
+                    <span class="add-product-step-text">Advanced Options</span>
+                </div>
+            </div>
+            
+            <!-- Step 1: About the Product -->
+            <div class="add-product-step-content" id="step-1">
+                <form class="add-product-form">
+                    <div class="add-product-form-group">
+                        <label class="add-product-label">Product Type*</label>
+                        <select name="type" required class="add-product-select form-control selectpicker">
+                            <option value="standard">Standard</option>
+                            <option value="combo">Combo</option>
+                            <option value="digital">Digital</option>
+                            <option value="service">Service</option>
+                        </select>
+                    </div>
+                    
+                    <div class="add-product-form-group">
+                        <label class="add-product-label">Product Name*</label>
+                        <input type="text" name="name" class="add-product-input" required>
+                    </div>
+                    
+                    <div class="add-product-form-group">
+                        <label class="add-product-label">Product Code*</label>
+                        <div class="add-product-code-wrapper">
+                            <input type="text" name="code" class="add-product-input" required>
+                            <button type="button" id="genbutton-modal" class="add-product-generate-btn" title="{{__('db.Generate')}}">
+                                <i class="fa fa-refresh"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="add-product-form-group">
+                        <label class="add-product-label">Barcode Symbology*</label>
+                        <select name="barcode_symbology" required class="add-product-select form-control selectpicker">
+                            <option value="C128">Code 128</option>
+                            <option value="C39">Code 39</option>
+                            <option value="UPCA">UPC-A</option>
+                            <option value="UPCE">UPC-E</option>
+                            <option value="EAN8">EAN-8</option>
+                            <option value="EAN13">EAN-13</option>
+                        </select>
+                    </div>
+                    
+                    <div class="add-product-form-group">
+                        <div class="add-product-photos-container">
+                            <div class="add-product-photos-header">
+                                <p class="add-product-photos-title">Product Photos</p>
+                                <button type="button" class="add-product-photos-clear-all" id="clear-all-photos" style="display: none;">Clear All</button>
+                            </div>
+                            <div class="add-product-photos-grid" id="product-photos-grid">
+                                <!-- Images will be dynamically added here -->
+                                <div class="add-product-photo-placeholder" id="add-photo-placeholder">
+                                    <input type="file" name="product_images[]" class="add-product-file-input" multiple accept="image/*" id="product-images-input">
+                                    <div class="add-product-photo-placeholder-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                            <path d="M16 22V10" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round"/>
+                                            <path d="M10 16H22" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round"/>
+                                            <rect x="4" y="4" width="24" height="24" rx="4" stroke="#6A7282" stroke-width="1.5"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="add-product-form-group">
+                        <label class="add-product-label">Product Details</label>
+                        <textarea name="product_details" class="add-product-textarea" rows="4" placeholder="Enter product details..."></textarea>
+                    </div>
+                    
+                    <!-- Product Variants Section -->
+                    <div class="add-product-variant-section">
+                        <div class="add-product-variant-toggle-wrapper">
+                            <label class="add-product-variant-toggle-label">
+                                <input type="checkbox" name="is_variant" id="is-variant-modal" value="1" class="add-product-variant-toggle-checkbox">
+                                <span class="add-product-variant-toggle-slider"></span>
+                            </label>
+                            <div class="add-product-variant-toggle-content">
+                                <div class="add-product-variant-toggle-title">Enable product variants</div>
+                                <div class="add-product-variant-toggle-description">Check this if this product has choosable variations</div>
+                            </div>
+                        </div>
+                        
+                        <div class="add-product-variant-container" id="variant-container-modal" style="display: none;">
+                            <div class="add-product-variant-input-section" id="variant-input-section-modal">
+                                <!-- Variant items will be dynamically added here -->
+                            </div>
+                            <div class="add-product-variant-add-section">
+                                <button type="button" class="add-product-variant-add-btn" id="add-more-variant-modal">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M8 3V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                        <path d="M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                    <span>Add More Variant</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Step 2: Product Groupings -->
+            <div class="add-product-step-content" id="step-2" style="display: none;">
+                <form class="add-product-form">
+                    <div class="add-product-form-group">
+                        <label class="add-product-label">Category*</label>
+                        <div class="add-product-select-wrapper">
+                            <select name="category_id" required class="add-product-select form-control selectpicker" data-live-search="true" data-live-search-style="begins" title="Select Category...">
+                                @foreach($lims_category_list as $category)
+                                    <option value="{{$category->id}}">{{$category->name}}</option>
+                                @endforeach
+                            </select>
+                            <button type="button" class="add-product-add-btn category-model" data-toggle="modal" data-target="#category-modal">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M8 2V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M14 8H2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="add-product-form-group">
+                        <label class="add-product-label">Brand</label>
+                        <div class="add-product-select-wrapper">
+                            <select name="brand_id" class="add-product-select form-control selectpicker" data-live-search="true" data-live-search-style="begins" title="Select Brand...">
+                                @foreach($lims_brand_list as $brand)
+                                    <option value="{{$brand->id}}">{{$brand->title}}</option>
+                                @endforeach
+                            </select>
+                            <button type="button" class="add-product-add-btn" data-toggle="modal" data-target="#addBrand">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M8 2V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M14 8H2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="add-product-form-group">
+                        <label class="add-product-label">Product Unit*</label>
+                        <select name="unit_id" required class="add-product-select form-control selectpicker" title="Select Product Unit...">
+                            <option value="" disabled selected>Select Product Unit...</option>
+                            @foreach($lims_unit_list as $unit)
+                                @if($unit->base_unit==null)
+                                    <option value="{{$unit->id}}">{{$unit->unit_name}}</option>
+                                @endif
+                            @endforeach
+                        </select>
+                    </div>
+                    
+                    <div class="add-product-form-group">
+                        <label class="add-product-label">Sale Unit</label>
+                        <select name="sale_unit_id" class="add-product-select form-control selectpicker" title="Select Sale Unit...">
+                        </select>
+                    </div>
+                    
+                    <div class="add-product-form-group">
+                        <label class="add-product-label">Purchase Unit</label>
+                        <select name="purchase_unit_id" class="add-product-select form-control selectpicker" title="Select Purchase Unit...">
+                        </select>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Step 3: Price And Tax -->
+            <div class="add-product-step-content" id="step-3" style="display: none;">
+                <form class="add-product-form">
+                    <div class="add-product-form-group">
+                        <label class="add-product-label">Product Cost*</label>
+                        <input type="number" name="cost" class="add-product-input" step="any" required>
+                    </div>
+                    
+                    <div class="add-product-form-group">
+                        <label class="add-product-label">Product Price*</label>
+                        <input type="number" name="price" class="add-product-input" step="any" required>
+                    </div>
+                    
+                    <div class="add-product-form-group">
+                        <label class="add-product-label">Wholesale Price</label>
+                        <input type="number" name="wholesale_price" class="add-product-input" step="any">
+                    </div>
+                    
+                    <div class="add-product-form-group">
+                        <label class="add-product-label">Daily Sale Objective</label>
+                        <input type="number" name="daily_sale_objective" class="add-product-input" step="any">
+                    </div>
+                    
+                    <div class="add-product-form-group">
+                        <label class="add-product-toggle-label">
+                            <input type="checkbox" name="is_diffPrice" id="is-diffPrice-modal" value="1" class="add-product-toggle">
+                            <span class="add-product-toggle-slider"></span>
+                            <span class="add-product-toggle-text">Warehouse pricing differentiations</span>
+                        </label>
+                    </div>
+                    
+                    <div class="add-product-form-group" id="diffPrice-section-modal" style="display: none;">
+                        <div class="add-product-warehouse-pricing">
+                            <table class="add-product-warehouse-table">
+                                <thead>
+                                    <tr>
+                                        <th>Warehouse</th>
+                                        <th>Price</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($lims_warehouse_list as $warehouse)
+                                    <tr>
+                                        <td>
+                                            <input type="hidden" name="warehouse_id[]" value="{{$warehouse->id}}">
+                                            {{$warehouse->name}}
+                                        </td>
+                                        <td>
+                                            <input type="number" name="diff_price[]" class="add-product-input" step="any">
+                                        </td>
+                                    </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="add-product-form-group">
+                        <label class="add-product-toggle-label">
+                            <input type="checkbox" name="promotion" id="promotion-modal" value="1" class="add-product-toggle">
+                            <span class="add-product-toggle-slider"></span>
+                            <span class="add-product-toggle-text">Promotional Price</span>
+                        </label>
+                    </div>
+                    
+                    <div id="promotion-section-modal" style="display: none;">
+                        <div class="add-product-form-group">
+                            <label class="add-product-label">Promotional Price</label>
+                            <input type="number" name="promotion_price" class="add-product-input" step="any">
+                        </div>
+                        
+                        <div class="add-product-form-group">
+                            <label class="add-product-label">Promotion Starts</label>
+                            <input type="text" name="starting_date" id="starting_date-modal" class="add-product-input">
+                        </div>
+                        
+                        <div class="add-product-form-group">
+                            <label class="add-product-label">Promotion Ends</label>
+                            <input type="text" name="ending_date" id="ending_date-modal" class="add-product-input">
+                        </div>
+                    </div>
+                    
+                    <div class="add-product-form-group">
+                        <label class="add-product-label">Tax</label>
+                        <div class="add-product-select-wrapper">
+                            <select name="tax_id" class="add-product-select form-control selectpicker" title="Select Tax...">
+                                <option value="">No Tax</option>
+                                @foreach($lims_tax_list as $tax)
+                                    <option value="{{$tax->id}}">{{$tax->name}}</option>
+                                @endforeach
+                            </select>
+                            <button type="button" class="add-product-add-btn" data-toggle="modal" data-target="#addTax">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M8 2V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M14 8H2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="add-product-form-group">
+                        <label class="add-product-label">Tax Method</label>
+                        <div class="add-product-radio-group">
+                            <label class="add-product-radio-label">
+                                <input type="radio" name="tax_method" value="1" checked class="add-product-radio">
+                                <span class="add-product-radio-text">Exclusive</span>
+                            </label>
+                            <label class="add-product-radio-label">
+                                <input type="radio" name="tax_method" value="2" class="add-product-radio">
+                                <span class="add-product-radio-text">Inclusive</span>
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Step 4: Advanced Options -->
+            <div class="add-product-step-content" id="step-4" style="display: none;">
+                <form class="add-product-form">
+                    <!-- Warranty Field -->
+                    <div class="add-product-form-group">
+                        <label class="add-product-label">{{ __('db.Warranty') }}</label>
+                        <div class="add-product-warranty-wrapper">
+                            <input type="number" name="warranty" min="1" class="add-product-input add-product-warranty-amount" placeholder="Amount, eg: 1">
+                            <select name="warranty_type" class="add-product-select form-control selectpicker add-product-warranty-type">
+                                <option value="days">{{ __('db.Days') }}</option>
+                                <option value="months" selected>{{ __('db.Months') }}</option>
+                                <option value="years">{{ __('db.Years') }}</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Guarantee Field -->
+                    <div class="add-product-form-group">
+                        <label class="add-product-label">{{ __('db.Guarantee') }}</label>
+                        <div class="add-product-warranty-wrapper">
+                            <input type="number" name="guarantee" min="1" class="add-product-input add-product-warranty-amount" placeholder="Amount, eg: 1">
+                            <select name="guarantee_type" class="add-product-select form-control selectpicker add-product-warranty-type">
+                                <option value="days">{{ __('db.Days') }}</option>
+                                <option value="months" selected>{{ __('db.Months') }}</option>
+                                <option value="years">{{ __('db.Years') }}</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Feature this product Toggle -->
+                    <div class="add-product-variant-toggle-wrapper">
+                        <label class="add-product-variant-toggle-label">
+                            <input type="checkbox" name="featured" value="1" class="add-product-variant-toggle-checkbox">
+                            <span class="add-product-variant-toggle-slider"></span>
+                        </label>
+                        <div class="add-product-variant-toggle-content">
+                            <div class="add-product-variant-toggle-title">{{ __('db.Featured') }}</div>
+                            <div class="add-product-variant-toggle-description">{{ __('db.Featured product will be displayed in POS') }}</div>
+                        </div>
+                    </div>
+
+                    <!-- Embedded barcode Toggle -->
+                    <div class="add-product-variant-toggle-wrapper">
+                        <label class="add-product-variant-toggle-label">
+                            <input type="checkbox" name="is_embeded" value="1" class="add-product-variant-toggle-checkbox">
+                            <span class="add-product-variant-toggle-slider"></span>
+                        </label>
+                        <div class="add-product-variant-toggle-content">
+                            <div class="add-product-variant-toggle-title">{{ __('db.Embedded Barcode') }}</div>
+                            <div class="add-product-variant-toggle-description">{{ __('db.Check this if this product will be used in weight scale machine') }}</div>
+                        </div>
+                    </div>
+
+                    <!-- Initial stock Toggle -->
+                    <div class="add-product-variant-toggle-wrapper" id="stock-section">
+                        <label class="add-product-variant-toggle-label">
+                            <input type="checkbox" name="is_initial_stock" value="1" class="add-product-variant-toggle-checkbox" id="is-initial-stock">
+                            <span class="add-product-variant-toggle-slider"></span>
+                        </label>
+                        <div class="add-product-variant-toggle-content">
+                            <div class="add-product-variant-toggle-title" style="opacity: 0.25;">{{ __('db.Initial Stock') }}</div>
+                            <div class="add-product-variant-toggle-description">{{ __('db.This feature will not work for product with variants and batches') }}</div>
+                        </div>
+                    </div>
+
+                    <!-- IMEI or Serial Numbers Toggle -->
+                    <div class="add-product-variant-toggle-wrapper">
+                        <label class="add-product-variant-toggle-label">
+                            <input type="checkbox" name="is_imei" value="1" class="add-product-variant-toggle-checkbox" id="is-imei">
+                            <span class="add-product-variant-toggle-slider"></span>
+                        </label>
+                        <div class="add-product-variant-toggle-content">
+                            <div class="add-product-variant-toggle-title">{{ __('db.This product has IMEI or Serial numbers') }}</div>
+                            <div class="add-product-variant-toggle-description">{{ __('db.Check this if this product has IMEI or Serial Numbers') }}</div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Footer with Navigation Buttons -->
+            <div class="add-product-modal-footer">
+                <button type="button" class="add-product-back-btn" id="add-product-back-btn" style="display: none;">Back</button>
+                <button type="button" class="add-product-continue-btn" id="add-product-continue-btn">Continue</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Brand Create Modal -->
+<div id="addBrand" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog">
+      <div class="modal-content">
+        <form id="brand-form">
+        <div class="modal-header">
+          <h5 id="exampleModalLabel" class="modal-title">{{__('db.Add Brand')}}</h5>
+          <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+        </div>
+        <div class="modal-body">
+          <p class="italic"><small>{{__('db.The field labels marked with * are required input fields')}}.</small></p>
+            <div class="form-group">
+                <label>{{__('db.Title')}} *</label>
+                <input type="text" name="title" class="form-control" placeholder="{{ __('db.Type brand title') }}" required>
+            </div>
+            <div class="form-group">
+                <label>{{__('db.Image')}}</label>
+                <input type="file" name="image" class="form-control">
+            </div>
+            @if(in_array('ecommerce',explode(',',$general_setting->modules)) || in_array('restaurant',explode(',',$general_setting->modules)))
+            <div class="row">
+                <div class="col-md-12 mt-3">
+                    <h6><strong>{{ __('For SEO') }}</strong></h6>
+                    <hr>
+                </div>
+                <div class="col-md-12 form-group">
+                    <label>{{ __('Meta Title') }}</label>
+                    <input type="text" name="page_title" class="form-control" placeholder="{{ __('db.Meta Title') }}">
+                </div>
+                <div class="col-md-12 form-group">
+                    <label>{{ __('Meta Description') }}</label>
+                    <input type="text" name="short_description" class="form-control" placeholder="{{ __('db.Meta Description') }}">
+                </div>
+            </div>
+            @endif
+            <div class="form-group">
+                <input type="hidden" name="ajax" value="1">
+                <button type="button" class="btn btn-primary brand-submit-btn">{{__('db.submit')}}</button>
+            </div>
+        </div>
+        </form>
+      </div>
+    </div>
+</div>
+
+<!-- Tax Create Modal -->
+<div id="addTax" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog">
+        <div class="modal-content">
+            {!! Form::open(['route' => 'tax.store', 'method' => 'post', 'id' => 'tax-form']) !!}
+            <div class="modal-header">
+                <h5 id="exampleModalLabel" class="modal-title">{{__('db.Add Tax')}}</h5>
+                <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+            </div>
+            <div class="modal-body">
+                <p class="italic"><small>{{__('db.The field labels marked with * are required input fields')}}.</small></p>
+                <form>
+                    <div class="form-group">
+                        <label>{{__('db.Tax Name')}} *</label>
+                        {{Form::text('name',null,array('required' => 'required', 'class' => 'form-control'))}}
+                    </div>
+                    <div class="form-group">
+                        <label>{{__('db.Rate')}}(%) *</label>
+                        {{Form::number('rate',null,array('required' => 'required', 'class' => 'form-control', 'step' => 'any'))}}
+                    </div>
+                    <input type="hidden" name="ajax" value="1">
+                    <button type="button" class="btn btn-primary tax-submit-btn">{{__('db.submit')}}</button>
+                </form>
+            </div>
+            {{ Form::close() }}
+      </div>
+    </div>
+</div>
+
 @endsection
 @push('scripts')
 <script>
@@ -473,7 +948,90 @@
     for(i = 0; i < field_name.length; i++) {
         columns.push({"data": field_name[i]});
     }
-    columns.push({"data": "options"});
+    // Calculate last column index for columnDefs
+    var lastColumnIndex = 10 + field_name.length;
+    columns.push({
+        "data": "options",
+        "render": function(data, type, row, meta) {
+            if (type === 'display') {
+                // Extract product ID from row data
+                var productId = row.id || '';
+                var productData = row.product || [];
+                var productIdFromData = productData[12] || productId;
+                
+                // Parse the existing HTML to extract action buttons
+                var $temp = $('<div>').html(data);
+                var viewBtn = $temp.find('.view');
+                var editBtn = $temp.find('a[href*="products/"]').filter(function() {
+                    return $(this).attr('href').indexOf('/edit') !== -1;
+                });
+                var deleteForm = $temp.find('form');
+                
+                // Get delete action URL
+                var deleteAction = '';
+                if (deleteForm.length) {
+                    deleteAction = deleteForm.attr('action');
+                } else if (productIdFromData) {
+                    deleteAction = 'products/' + productIdFromData;
+                }
+                
+                // Build 3-dot menu HTML
+                var html = '<div class="product-action-menu-container" style="position: relative;">';
+                html += '<button type="button" class="product-action-menu-btn" data-product-id="' + productIdFromData + '">';
+                html += '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">';
+                html += '<circle cx="4" cy="10" r="1.5" fill="currentColor"/>';
+                html += '<circle cx="10" cy="10" r="1.5" fill="currentColor"/>';
+                html += '<circle cx="16" cy="10" r="1.5" fill="currentColor"/>';
+                html += '</svg>';
+                html += '</button>';
+                html += '<div class="product-action-menu-dropdown">';
+                
+                // Add View option
+                if (viewBtn.length) {
+                    html += '<div class="product-action-menu-option product-action-view" data-product-id="' + productIdFromData + '">';
+                    html += '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">';
+                    html += '<path d="M11.7683 8.23312C12.7441 9.20896 12.7441 10.7931 11.7683 11.7706C10.7924 12.7465 9.20828 12.7465 8.23078 11.7706C7.25494 10.7948 7.25494 9.21062 8.23078 8.23312C9.20828 7.25563 10.7916 7.25563 11.7683 8.23312" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+                    html += '<path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 9.99935C2.5 9.45018 2.62667 8.90685 2.87167 8.40602V8.40602C4.13417 5.82518 6.92417 4.16602 10 4.16602C13.0758 4.16602 15.8658 5.82518 17.1283 8.40602V8.40602C17.3733 8.90685 17.5 9.45018 17.5 9.99935C17.5 10.5485 17.3733 11.0918 17.1283 11.5927V11.5927C15.8658 14.1735 13.0758 15.8327 10 15.8327C6.92417 15.8327 4.13417 14.1735 2.87167 11.5927V11.5927C2.62667 11.0918 2.5 10.5485 2.5 9.99935Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+                    html += '</svg>';
+                    html += '<span>View Product</span>';
+                    html += '</div>';
+                }
+                
+                // Add Edit option
+                if (editBtn.length) {
+                    var editUrl = editBtn.attr('href');
+                    html += '<div class="product-action-menu-option product-action-edit" data-product-id="' + productIdFromData + '" data-edit-url="' + editUrl + '">';
+                    html += '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">';
+                    html += '<path d="M14.0057 8.0025V10.6703C14.0057 12.512 12.5127 14.005 10.671 14.005H5.33545C3.49374 14.005 2.00073 12.512 2.00073 10.6703V5.33472C2.00073 3.49301 3.49374 2 5.33545 2H8.00323" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>';
+                    html += '<path fill-rule="evenodd" clip-rule="evenodd" d="M11.5911 2.41368C11.8565 2.14849 12.2164 1.99967 12.5916 2C12.9668 2.00034 13.3264 2.1498 13.5913 2.41547V2.41547C13.8567 2.68077 14.0057 3.04064 14.0057 3.41588C14.0057 3.79111 13.8565 4.15095 13.5911 4.41618C13.5907 4.41575 10.8059 7.20042 9.84285 8.16338C9.63305 8.37317 9.35904 8.50667 9.06453 8.54261L8.07892 8.66433C7.87451 8.68958 7.67 8.61815 7.52575 8.47114C7.38149 8.32412 7.31396 8.1183 7.34307 7.9144L7.48889 6.89331C7.5286 6.60885 7.65992 6.34507 7.86294 6.14191C8.5369 5.46766 10.1839 3.82062 11.5911 2.41368Z" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>';
+                    html += '</svg>';
+                    html += '<span>Edit Product</span>';
+                    html += '</div>';
+                }
+                
+                // Add Delete option
+                if (deleteAction || productIdFromData) {
+                    html += '<div class="product-action-menu-option product-action-delete" data-href="' + deleteAction + '" data-product-id="' + productIdFromData + '">';
+                    html += '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">';
+                    html += '<path fill-rule="evenodd" clip-rule="evenodd" d="M10.7585 13.9993H5.23855C4.54055 13.9993 3.96055 13.4607 3.90855 12.764L3.31055 4.66602H12.6665L12.0885 12.7607C12.0385 13.4587 11.4579 13.9993 10.7585 13.9993V13.9993Z" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>';
+                    html += '<path d="M8.00008 7.33398V11.334" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>';
+                    html += '<path d="M2.66675 4.66732H13.3334" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>';
+                    html += '<path d="M11.3334 4.66667L10.6581 2.86533C10.4627 2.34467 9.96541 2 9.40941 2H6.59075C6.03475 2 5.53741 2.34467 5.34208 2.86533L4.66675 4.66667" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>';
+                    html += '<path d="M10.2867 7.33398L10.0001 11.334" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>';
+                    html += '<path d="M5.71344 7.33398L6.0001 11.334" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>';
+                    html += '</svg>';
+                    html += '<span>Delete Product</span>';
+                    html += '</div>';
+                }
+                
+                html += '</div>';
+                html += '</div>';
+                
+                return html;
+            }
+            return data;
+        }
+    });
 
     var warehouse = [];
     var variant = [];
@@ -714,6 +1272,879 @@
                 if (button && button[0] && button[0].action) {
                     button[0].action.call(button[0], e, table, button[0].node, button[0].conf);
                 }
+            }
+        });
+
+        // Add Product Modal Handlers
+        $('#add-product-modal').on('show.bs.modal', function() {
+            $(this).addClass('show');
+            $('body').addClass('modal-open');
+        });
+
+        $('#add-product-modal').on('hide.bs.modal', function() {
+            // Force remove show class and modal-open
+            $(this).removeClass('show').css('display', 'none');
+            $('body').removeClass('modal-open');
+            // Remove any Bootstrap modal backdrop
+            $('.modal-backdrop').remove();
+        });
+        
+        // Reset form when modal is fully hidden
+        $('#add-product-modal').on('hidden.bs.modal', function() {
+            // Reset form and step to initial state when modal is fully closed
+            showStep(1);
+            $('#add-product-modal form').each(function() {
+                this.reset();
+            });
+            // Clear product photos
+            if(typeof productPhotos !== 'undefined') {
+                productPhotos = [];
+                photoIndex = 0;
+                if(typeof renderProductPhotos === 'function') {
+                    renderProductPhotos();
+                }
+            }
+            // Reset variant state
+            $('#variant-container-modal').hide();
+            $('#variant-input-section-modal').empty();
+            $('#is-variant-modal').prop('checked', false);
+        });
+
+        // Close modal when clicking backdrop
+        $(document).on('click', '#add-product-modal .add-product-modal-backdrop', function(e) {
+            if ($(e.target).hasClass('add-product-modal-backdrop')) {
+                // Force close the modal
+                $('#add-product-modal').removeClass('show').css('display', 'none');
+                $('body').removeClass('modal-open');
+                $('.modal-backdrop').remove();
+                $('#add-product-modal').modal('hide');
+            }
+        });
+
+        // Close modal when clicking close button - FORCE CLOSE
+        $(document).on('click', '#add-product-modal .add-product-modal-close', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            // Force close the modal by removing show class and modal-open
+            $('#add-product-modal').removeClass('show').css('display', 'none');
+            $('body').removeClass('modal-open');
+            
+            // Remove any Bootstrap modal backdrop that might exist
+            $('.modal-backdrop').remove();
+            
+            // Also try Bootstrap modal hide
+            $('#add-product-modal').modal('hide');
+            
+            // Reset form and step to initial state AFTER closing
+            setTimeout(function() {
+                showStep(1);
+                $('#add-product-modal form').each(function() {
+                    this.reset();
+                });
+                // Clear product photos
+                if(typeof productPhotos !== 'undefined') {
+                    productPhotos = [];
+                    photoIndex = 0;
+                    if(typeof renderProductPhotos === 'function') {
+                        renderProductPhotos();
+                    }
+                }
+                // Reset variant state
+                $('#variant-container-modal').hide();
+                $('#variant-input-section-modal').empty();
+                $('#is-variant-modal').prop('checked', false);
+            }, 100);
+        });
+
+        // Initialize selectpickers in modal
+        $('#add-product-modal').on('shown.bs.modal', function() {
+            $('#add-product-modal .selectpicker').selectpicker({
+                liveSearch: false,
+                style: 'btn-default',
+                width: '100%'
+            });
+        });
+
+        $(document).on('changed.bs.select', '#add-product-modal .selectpicker', function (e) {
+            // Find the button associated with the selectpicker and blur it to close the dropdown
+            $(this).next('.bootstrap-select').find('.dropdown-toggle').focus().blur();
+        });
+
+        // Generate code button in modal (same logic as create page)
+        $('#genbutton-modal').on('click', function() {
+            $.get('products/gencode', function(data) {
+                $('#add-product-modal input[name="code"]').val(data);
+            });
+        });
+
+        // Product Photos Management
+        var productPhotos = [];
+        var photoIndex = 0;
+
+        // Handle file input change (works for both empty state and placeholder)
+        $(document).on('change', '#product-images-input', function(e) {
+            var files = e.target.files;
+            if (files.length > 0) {
+                Array.from(files).forEach(function(file) {
+                    if (file.type.startsWith('image/')) {
+                        var reader = new FileReader();
+                        reader.onload = function(e) {
+                            productPhotos.push({
+                                id: photoIndex++,
+                                file: file,
+                                url: e.target.result
+                            });
+                            renderProductPhotos();
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+                // Reset input to allow selecting same file again
+                $(this).val('');
+            }
+        });
+
+        // Empty state upload button click
+        $(document).on('click', '.add-product-photos-empty-upload-btn', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            $(this).siblings('.add-product-file-input').click();
+        });
+
+        // Empty state container click (to trigger file input)
+        $(document).on('click', '.add-product-photos-empty-state', function(e) {
+            if (!$(e.target).closest('.add-product-photos-empty-upload-btn').length) {
+                $(this).find('.add-product-file-input').click();
+            }
+        });
+
+        // Render product photos grid
+        function renderProductPhotos() {
+            var $container = $('.add-product-photos-container');
+            var $grid = $('#product-photos-grid');
+            $grid.empty();
+
+            if (productPhotos.length === 0) {
+                // Show empty state UI (box design from Figma)
+                $container.removeClass('has-content');
+                $container.find('.add-product-photos-header').hide();
+                $grid.html(createEmptyStateUI());
+                $('#clear-all-photos').hide();
+            } else {
+                // Show header and grid view
+                $container.addClass('has-content');
+                $container.find('.add-product-photos-header').show();
+                $('#clear-all-photos').show();
+                
+                // Organize photos into rows (3 per row)
+                var photosPerRow = 3;
+                var rows = [];
+                for (var i = 0; i < productPhotos.length; i += photosPerRow) {
+                    rows.push(productPhotos.slice(i, i + photosPerRow));
+                }
+
+                // Render rows
+                rows.forEach(function(row, rowIndex) {
+                    var $row = $('<div class="add-product-photos-row"></div>');
+                    
+                    row.forEach(function(photo, photoIndex) {
+                        var isFirst = (rowIndex === 0 && photoIndex === 0);
+                        var $photoItem = createPhotoItem(photo, isFirst);
+                        $row.append($photoItem);
+                    });
+
+                    // Fill remaining slots in row if not last row
+                    if (rowIndex < rows.length - 1) {
+                        var remaining = photosPerRow - row.length;
+                        for (var j = 0; j < remaining; j++) {
+                            $row.append($('<div style="width: 82px; flex-shrink: 0;"></div>'));
+                        }
+                    }
+
+                    $grid.append($row);
+                });
+
+                // Add placeholder in a new row
+                var $placeholderRow = $('<div class="add-product-photos-row"></div>');
+                $placeholderRow.append(createPhotoPlaceholder());
+                $grid.append($placeholderRow);
+            }
+        }
+
+        // Create empty state UI (box design)
+        function createEmptyStateUI() {
+            var $emptyState = $('<div class="add-product-photos-empty-state"></div>');
+            
+            var $content = $('<div class="add-product-photos-empty-content"></div>');
+            
+            // Icon area
+            var $iconArea = $('<div class="add-product-photos-empty-icon-area"></div>');
+            var $icon = $('<div class="add-product-photos-empty-icon"></div>');
+            // Shopping bag icon (similar to Figma design - bag with smiley face)
+            $icon.html('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M8 10L8 26C8 27.1046 8.89543 28 10 28L22 28C23.1046 28 24 27.1046 24 26L24 10M8 10L6 10C4.89543 10 4 9.10457 4 8L4 6C4 4.89543 4.89543 4 6 4L26 4C27.1046 4 28 4.89543 28 6L28 8C28 9.10457 27.1046 10 26 10L24 10M8 10L24 10" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="18" r="1.5" fill="#6A7282"/><circle cx="20" cy="18" r="1.5" fill="#6A7282"/><path d="M12 22C12 22 14 24 16 24C18 24 20 22 20 22" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round"/></svg>');
+            $iconArea.append($icon);
+            
+            // Text content
+            var $textContent = $('<div class="add-product-photos-empty-text"></div>');
+            var $title = $('<p class="add-product-photos-empty-title">Upload product photo(s)</p>');
+            var $list = $('<ul class="add-product-photos-empty-list"></ul>');
+            $list.append('<li>Formats allowed are .png, .jpg, .jpeg, .gif</li>');
+            $list.append('<li>You can upload multiple images, and the first image will be the thumbnail</li>');
+            $textContent.append($title);
+            $textContent.append($list);
+            
+            $content.append($iconArea);
+            $content.append($textContent);
+            
+            // Upload button
+            var $uploadBtn = $('<button type="button" class="add-product-photos-empty-upload-btn">Upload</button>');
+            
+            // File input
+            var $fileInput = $('<input type="file" name="product_images[]" class="add-product-file-input" multiple accept="image/*" id="product-images-input">');
+            
+            $emptyState.append($content);
+            $emptyState.append($uploadBtn);
+            $emptyState.append($fileInput);
+            
+            return $emptyState;
+        }
+
+        // Create photo item
+        function createPhotoItem(photo, isThumbnail) {
+            var $item = $('<div class="add-product-photo-item' + (isThumbnail ? ' thumbnail' : '') + '" data-photo-id="' + photo.id + '"></div>');
+            var $img = $('<img src="' + photo.url + '" alt="Product photo">');
+            var $remove = $('<button type="button" class="add-product-photo-remove" title="Remove">×</button>');
+            
+            $item.append($img);
+            if (isThumbnail) {
+                $item.append($('<div class="add-product-photo-thumbnail-badge">THUMBNAIL</div>'));
+            }
+            $item.append($remove);
+            
+            return $item;
+        }
+
+        // Create photo placeholder
+        function createPhotoPlaceholder() {
+            var $placeholder = $('<div class="add-product-photo-placeholder"></div>');
+            var $input = $('<input type="file" name="product_images[]" class="add-product-file-input" multiple accept="image/*" id="product-images-input">');
+            var $icon = $('<div class="add-product-photo-placeholder-icon"></div>');
+            $icon.html('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 22V10" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round"/><path d="M10 16H22" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round"/><rect x="4" y="4" width="24" height="24" rx="4" stroke="#6A7282" stroke-width="1.5"/></svg>');
+            
+            $placeholder.append($input);
+            $placeholder.append($icon);
+            
+            return $placeholder;
+        }
+
+        // Remove photo
+        $(document).on('click', '.add-product-photo-remove', function(e) {
+            e.stopPropagation();
+            var photoId = parseInt($(this).closest('.add-product-photo-item').data('photo-id'));
+            productPhotos = productPhotos.filter(function(photo) {
+                return photo.id !== photoId;
+            });
+            renderProductPhotos();
+        });
+
+        // Clear all photos
+        $('#clear-all-photos').on('click', function() {
+            if (confirm('Are you sure you want to clear all photos?')) {
+                productPhotos = [];
+                renderProductPhotos();
+            }
+        });
+
+        // Initialize on modal open
+        $('#add-product-modal').on('shown.bs.modal', function() {
+            productPhotos = [];
+            photoIndex = 0;
+            renderProductPhotos();
+            initializeVariants();
+        });
+
+        // Product Variants Management
+        var variantIndex = 0;
+
+        function initializeVariants() {
+            variantIndex = 0;
+            $('#variant-container-modal').hide();
+            $('#variant-input-section-modal').empty();
+            $('#is-variant-modal').prop('checked', false);
+        }
+
+        // Toggle variant section
+        $('#is-variant-modal').on('change', function() {
+            if ($(this).is(':checked')) {
+                $('#variant-container-modal').show();
+                if ($('#variant-input-section-modal').children().length === 0) {
+                    addVariantItem();
+                }
+            } else {
+                $('#variant-container-modal').hide();
+            }
+        });
+
+        // Add variant item
+        function addVariantItem() {
+            var variantId = 'variant-' + variantIndex++;
+            var $variantItem = $('<div class="add-product-variant-item-wrapper" data-variant-id="' + variantId + '"></div>');
+            
+            // Option field
+            var $optionGroup = $('<div class="add-product-variant-item"></div>');
+            $optionGroup.append('<label class="add-product-variant-item-label">Option*</label>');
+            var $optionInput = $('<input type="text" name="variant_option[]" class="add-product-variant-option-input" placeholder="Size, Color etc..." required>');
+            $optionGroup.append($optionInput);
+            
+            // Values field
+            var $valuesGroup = $('<div class="add-product-variant-item"></div>');
+            $valuesGroup.append('<label class="add-product-variant-item-label">Values*</label>');
+            var $valuesContainer = $('<div class="add-product-variant-values-container" data-variant-values="' + variantId + '"></div>');
+            var $valueInput = $('<input type="text" class="add-product-variant-value-input" placeholder="Enter values separated by comma">');
+            $valuesContainer.append($valueInput);
+            $valuesGroup.append($valuesContainer);
+            
+            // Remove button (only show if more than one variant)
+            var $removeBtn = $('<button type="button" class="add-product-variant-remove-btn" title="Remove variant" style="display: none;">×</button>');
+            
+            $variantItem.append($optionGroup);
+            $variantItem.append($valuesGroup);
+            $variantItem.append($removeBtn);
+            
+            $('#variant-input-section-modal').append($variantItem);
+            
+            // Update remove button visibility
+            updateVariantRemoveButtons();
+            
+            // Handle value input
+            handleVariantValueInput($valueInput, variantId);
+        }
+
+        // Update remove button visibility
+        function updateVariantRemoveButtons() {
+            var count = $('#variant-input-section-modal').children().length;
+            if (count > 1) {
+                $('.add-product-variant-remove-btn').show();
+            } else {
+                $('.add-product-variant-remove-btn').hide();
+            }
+        }
+
+        // Handle variant value input (comma-separated values)
+        function handleVariantValueInput($input, variantId) {
+            $input.on('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ',') {
+                    e.preventDefault();
+                    addVariantValue($input, variantId);
+                }
+            });
+            
+            $input.on('blur', function() {
+                if ($(this).val().trim()) {
+                    addVariantValue($input, variantId);
+                }
+            });
+        }
+
+        // Add variant value as badge
+        function addVariantValue($input, variantId) {
+            var value = $input.val().trim();
+            if (!value) return;
+            
+            // Handle comma-separated values
+            var values = value.split(',').map(function(v) { return v.trim(); }).filter(function(v) { return v.length > 0; });
+            
+            var $container = $('[data-variant-values="' + variantId + '"]');
+            
+            values.forEach(function(val) {
+                // Check if value already exists
+                var exists = false;
+                $container.find('.add-product-variant-value-badge').each(function() {
+                    if ($(this).find('.add-product-variant-value-text').text() === val) {
+                        exists = true;
+                        return false;
+                    }
+                });
+                
+                if (!exists) {
+                    var $badge = $('<div class="add-product-variant-value-badge"></div>');
+                    var $text = $('<span class="add-product-variant-value-text">' + val + '</span>');
+                    var $remove = $('<span class="add-product-variant-value-remove" title="Remove">×</span>');
+                    
+                    $badge.append($text);
+                    $badge.append($remove);
+                    
+                    // Insert before the input
+                    $container.find('.add-product-variant-value-input').before($badge);
+                }
+            });
+            
+            $input.val('');
+            updateVariantHiddenInputs();
+        }
+
+        // Update hidden inputs for variant values
+        function updateVariantHiddenInputs() {
+            // Remove all existing hidden inputs
+            $('input[name="variant_value[]"]').remove();
+            
+            // Add hidden inputs for each variant's values
+            $('#variant-input-section-modal .add-product-variant-item-wrapper').each(function() {
+                var variantId = $(this).data('variant-id');
+                var $container = $('[data-variant-values="' + variantId + '"]');
+                var values = [];
+                
+                $container.find('.add-product-variant-value-text').each(function() {
+                    values.push($(this).text());
+                });
+                
+                // Create hidden input with comma-separated values
+                if (values.length > 0) {
+                    var $hiddenInput = $('<input type="hidden" name="variant_value[]" value="' + values.join(',') + '">');
+                    $(this).append($hiddenInput);
+                }
+            });
+        }
+
+        // Remove variant value badge
+        $(document).on('click', '.add-product-variant-value-remove', function() {
+            $(this).closest('.add-product-variant-value-badge').remove();
+            updateVariantHiddenInputs();
+        });
+
+        // Add more variant button
+        $('#add-more-variant-modal').on('click', function() {
+            addVariantItem();
+        });
+
+        // Remove variant item
+        $(document).on('click', '.add-product-variant-remove-btn', function() {
+            if ($('#variant-input-section-modal').children().length > 1) {
+                $(this).closest('.add-product-variant-item-wrapper').remove();
+                updateVariantRemoveButtons();
+            } else {
+                alert('At least one variant option is required.');
+            }
+        });
+
+        // Step Navigation
+        var currentStep = 1;
+        var totalSteps = 4;
+
+        function showStep(step) {
+            // Hide all steps
+            $('.add-product-step-content').hide();
+            
+            // Show current step
+            var $currentStep = $('#step-' + step);
+            $currentStep.show();
+            
+            // Scroll to top of step content
+            $currentStep.scrollTop(0);
+            
+            // Update step indicators
+            $('.add-product-step-item').removeClass('active finished');
+            
+            // Mark previous steps as finished
+            for (var i = 0; i < step - 1; i++) {
+                $('.add-product-step-item').eq(i).addClass('finished');
+            }
+            
+            // Mark current step as active
+            var $activeStepItem = $('.add-product-step-item').eq(step - 1);
+            $activeStepItem.addClass('active');
+            
+            // Auto-scroll to center the current step
+            setTimeout(function() {
+                var $stepsBanner = $('.add-product-steps-banner');
+                var bannerWidth = $stepsBanner.width();
+                var stepItemWidth = $activeStepItem.outerWidth(true);
+                var gap = 32; // Gap between step items from CSS
+                
+                // Calculate cumulative width of all previous step items including gaps
+                var cumulativeWidth = 0;
+                for (var i = 0; i < step - 1; i++) {
+                    cumulativeWidth += $('.add-product-step-item').eq(i).outerWidth(true);
+                    cumulativeWidth += gap; // Add gap after each previous item
+                }
+                
+                // Add half the width of the current step item to center it
+                var stepCenterPosition = cumulativeWidth + (stepItemWidth / 2);
+                
+                // Calculate scroll position to center the step
+                var scrollPosition = stepCenterPosition - (bannerWidth / 2);
+                
+                // Ensure scroll position is not negative
+                scrollPosition = Math.max(0, scrollPosition);
+                
+                $stepsBanner.animate({
+                    scrollLeft: scrollPosition
+                }, 300);
+            }, 50);
+            
+            // Update buttons
+            if (step === 1) {
+                $('#add-product-back-btn').hide();
+            } else {
+                $('#add-product-back-btn').show();
+            }
+            
+            if (step === totalSteps) {
+                $('#add-product-continue-btn').text('Save Changes');
+            } else {
+                $('#add-product-continue-btn').text('Continue');
+            }
+            
+            currentStep = step;
+            
+            // Refresh selectpickers for the current step
+            setTimeout(function() {
+                $('#step-' + step + ' .selectpicker').selectpicker('refresh');
+            }, 100);
+        }
+
+        // Continue button click
+        $('#add-product-continue-btn').on('click', function() {
+            if (currentStep < totalSteps) {
+                showStep(currentStep + 1);
+            } else {
+                // Submit form on last step
+                submitProductForm();
+            }
+        });
+
+        // Submit product form
+        function submitProductForm() {
+            var formData = new FormData();
+            
+            // Collect data from all steps
+            $('#add-product-modal input, #add-product-modal select, #add-product-modal textarea').each(function() {
+                var $element = $(this);
+                var name = $element.attr('name');
+                var type = $element.attr('type');
+                
+                if (!name || $element.prop('disabled')) return;
+                
+                // Handle checkboxes
+                if (type === 'checkbox') {
+                    if ($element.is(':checked')) {
+                        formData.append(name, $element.val() || '1');
+                    }
+                }
+                // Handle file inputs
+                else if (type === 'file') {
+                    var files = $element[0].files;
+                    if (files.length > 0) {
+                        for (var i = 0; i < files.length; i++) {
+                            formData.append(name, files[i]);
+                        }
+                    }
+                }
+                // Handle multiple selects
+                else if ($element.is('select[multiple]')) {
+                    var values = $element.val();
+                    if (values && values.length) {
+                        $.each(values, function(i, value) {
+                            formData.append(name + '[]', value);
+                        });
+                    }
+                }
+                // Handle regular inputs
+                else {
+                    var value = $element.val();
+                    if (value !== null && value !== '') {
+                        formData.append(name, value);
+                    }
+                }
+            });
+            
+            // Change button state
+            $('#add-product-continue-btn').prop('disabled', true).text('Saving...');
+            
+            // Submit via AJAX
+            $.ajax({
+                type: 'POST',
+                url: '{{route('products.store')}}',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function(response) {
+                    $('#add-product-modal').modal('hide');
+                    // Reload page or update table
+                    location.reload();
+                },
+                error: function(response) {
+                    console.error(response);
+                    var errorMessage = 'Error saving product. Please check the form and try again.';
+                    
+                    if(response.responseJSON && response.responseJSON.errors) {
+                        var errors = response.responseJSON.errors;
+                        var errorList = [];
+                        for(var field in errors) {
+                            if(errors.hasOwnProperty(field)) {
+                                errorList.push(field + ': ' + errors[field][0]);
+                            }
+                        }
+                        if(errorList.length > 0) {
+                            errorMessage = 'Validation errors:\n' + errorList.join('\n');
+                        }
+                    } else if(response.responseJSON && response.responseJSON.message) {
+                        errorMessage = response.responseJSON.message;
+                    }
+                    
+                    alert(errorMessage);
+                    $('#add-product-continue-btn').prop('disabled', false).text('Save Changes');
+                },
+                complete: function() {
+                    $('#add-product-continue-btn').prop('disabled', false).text('Save Changes');
+                }
+            });
+        }
+
+        // Back button click
+        $('#add-product-back-btn').on('click', function() {
+            if (currentStep > 1) {
+                showStep(currentStep - 1);
+            }
+        });
+
+        // Initialize step 1 on modal open
+        $('#add-product-modal').on('shown.bs.modal', function() {
+            showStep(1);
+        });
+
+        // Advanced Options Toggle Handlers
+        function initialStockUncheck() {
+            $('#add-product-modal input[name="is_initial_stock"]').prop('checked', false);
+        }
+
+        // IMEI toggle handler
+        $(document).on('change', '#add-product-modal input[name="is_imei"]', function() {
+            if ($(this).is(':checked')) {
+                initialStockUncheck();
+            }
+        });
+
+        // Initial stock toggle handler
+        $(document).on('change', '#add-product-modal input[name="is_initial_stock"]', function() {
+            if ($(this).is(':checked')) {
+                $('#add-product-modal input[name="is_imei"]').prop('checked', false);
+            }
+        });
+
+        // Toggle Warehouse Pricing
+        $('#is-diffPrice-modal').on('change', function() {
+            if ($(this).is(':checked')) {
+                $('#diffPrice-section-modal').show(300);
+            } else {
+                $('#diffPrice-section-modal').hide(300);
+            }
+        });
+
+        // Toggle Promotional Price
+        $('#promotion-modal').on('change', function() {
+            if ($(this).is(':checked')) {
+                $('#promotion-section-modal').show(300);
+            } else {
+                $('#promotion-section-modal').hide(300);
+            }
+        });
+
+        // Unit selection change - populate sale and purchase units
+        $('#add-product-modal select[name="unit_id"]').on('changed.bs.select', function() {
+            var unitID = $(this).val();
+            if (unitID) {
+                $.ajax({
+                    url: 'saleunit/' + unitID,
+                    type: "GET",
+                    dataType: "json",
+                    success: function(data) {
+                        $('select[name="sale_unit_id"]').empty();
+                        $('select[name="purchase_unit_id"]').empty();
+                        $.each(data, function(key, value) {
+                            $('select[name="sale_unit_id"]').append('<option value="' + key + '">' + value + '</option>');
+                            $('select[name="purchase_unit_id"]').append('<option value="' + key + '">' + value + '</option>');
+                        });
+                        $('.selectpicker').selectpicker('refresh');
+                    }
+                });
+            } else {
+                $('select[name="sale_unit_id"]').empty();
+                $('select[name="purchase_unit_id"]').empty();
+                $('.selectpicker').selectpicker('refresh');
+            }
+        });
+
+        // Initialize date pickers for promotional dates
+        $('#starting_date-modal').datepicker({
+            format: "dd-mm-yyyy",
+            startDate: "<?php echo date('d-m-Y'); ?>",
+            autoclose: true,
+            todayHighlight: true
+        });
+
+        $('#ending_date-modal').datepicker({
+            format: "dd-mm-yyyy",
+            startDate: "<?php echo date('d-m-Y'); ?>",
+            autoclose: true,
+            todayHighlight: true
+        });
+
+        // Brand create ajax
+        $('.brand-submit-btn').on("click", function() {
+            $.ajax({
+                type:'POST',
+                url:'{{route('brand.store')}}',
+                data: $("#brand-form").serialize(),
+                success:function(response) {
+                    key = response['id'];
+                    value = response['title'];
+                    $('#add-product-modal select[name="brand_id"]').append('<option value="'+ key +'">'+ value +'</option>');
+                    $('#add-product-modal select[name="brand_id"]').val(key);
+                    $('#add-product-modal .selectpicker').selectpicker('refresh');
+                    $("#addBrand").modal('hide');
+                    $("#brand-form")[0].reset();
+                }
+            });
+        });
+
+        // Category create ajax
+        $('.category-model').on("click", function() {
+            $('.category-submit-btn').prop('type', 'button');
+            $('.category-ajax-check').val(1);
+        });
+
+        $('.category-submit-btn').on("click", function() {
+            $.ajax({
+                type:'POST',
+                url:'{{route('category.store')}}',
+                data: $("#category-form").serialize(),
+                success:function(response) {
+                    key = response['id'];
+                    value = response['name'];
+                    $('#add-product-modal select[name="category_id"]').append('<option value="'+ key +'">'+ value +'</option>');
+                    $('#add-product-modal select[name="category_id"]').val(key);
+                    $('#add-product-modal .selectpicker').selectpicker('refresh');
+                    $("#category-modal").modal('hide');
+                    $("#category-form")[0].reset();
+                }
+            });
+        });
+
+        // Tax create ajax
+        $('.tax-submit-btn').on("click", function() {
+            $.ajax({
+                type:'POST',
+                url:'{{route('tax.store')}}',
+                data: $("#tax-form").serialize(),
+                success:function(response) {
+                    key = response['id'];
+                    value = response['name'];
+                    $('#add-product-modal select[name="tax_id"]').append('<option value="'+ key +'">'+ value +'</option>');
+                    $('#add-product-modal select[name="tax_id"]').val(key);
+                    $('#add-product-modal .selectpicker').selectpicker('refresh');
+                    $("#addTax").modal('hide');
+                    $("#tax-form")[0].reset();
+                }
+            });
+        });
+
+        // Product Action Menu Dropdown Toggle
+        $(document).on('click', '.product-action-menu-btn', function(e) {
+            e.stopPropagation();
+            var $btn = $(this);
+            var $menu = $btn.siblings('.product-action-menu-dropdown');
+            var $container = $btn.closest('.product-action-menu-container');
+            
+            // Close all other menus
+            $('.product-action-menu-dropdown').not($menu).removeClass('show');
+            
+            // Calculate position for fixed positioning
+            var btnOffset = $btn.offset();
+            var btnHeight = $btn.outerHeight();
+            
+            // Position dropdown absolutely relative to viewport
+            $menu.css({
+                'position': 'fixed',
+                'top': (btnOffset.top + btnHeight + 4) + 'px',
+                'right': ($(window).width() - btnOffset.left - $btn.outerWidth()) + 'px',
+                'left': 'auto',
+                'bottom': 'auto'
+            });
+            
+            // Toggle current menu
+            $menu.toggleClass('show');
+        });
+
+        // Close action menu when clicking outside
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.product-action-menu-container').length) {
+                $('.product-action-menu-dropdown').removeClass('show');
+            }
+        });
+
+        // View Product Action
+        $(document).on('click', '.product-action-view', function(e) {
+            e.stopPropagation();
+            var productId = $(this).data('product-id');
+            var $row = $(this).closest('tr');
+            var product = $row.data('product');
+            var imagedata = $row.data('imagedata');
+            
+            // Close menu
+            $(this).closest('.product-action-menu-dropdown').removeClass('show');
+            
+            if (product && imagedata) {
+                productDetails(product, imagedata);
+            }
+        });
+
+        // Edit Product Action
+        $(document).on('click', '.product-action-edit', function(e) {
+            e.stopPropagation();
+            var editUrl = $(this).data('edit-url');
+            
+            // Close menu
+            $(this).closest('.product-action-menu-dropdown').removeClass('show');
+            
+            if (editUrl) {
+                window.location.href = editUrl;
+            }
+        });
+
+        // Delete Product Action
+        $(document).on('click', '.product-action-delete', function(e) {
+            e.stopPropagation();
+            var href = $(this).data('href');
+            var productId = $(this).data('product-id');
+            
+            // Close menu
+            $(this).closest('.product-action-menu-dropdown').removeClass('show');
+            
+            if (confirmDelete()) {
+                // Construct delete URL if not provided
+                if (!href && productId) {
+                    href = 'products/' + productId;
+                }
+                
+                // Create and submit form
+                var form = $('<form>', {
+                    'method': 'POST',
+                    'action': href
+                });
+                form.append($('<input>', {
+                    'type': 'hidden',
+                    'name': '_method',
+                    'value': 'DELETE'
+                }));
+                form.append($('<input>', {
+                    'type': 'hidden',
+                    'name': '_token',
+                    'value': $('meta[name="csrf-token"]').attr('content')
+                }));
+                $('body').append(form);
+                form.submit();
             }
         });
     });
@@ -976,7 +2407,13 @@
             'columnDefs': [
                 {
                     "orderable": false,
-                    'targets': [0, 9, 10]
+                    'targets': (function() {
+                        var targets = [0, 9, 10];
+                        if (lastColumnIndex > 10) {
+                            targets.push(lastColumnIndex);
+                        }
+                        return targets;
+                    })()
                 },
                 {
                     'render': function(data, type, row, meta){
@@ -1409,9 +2846,25 @@
     .product-nav-container {
         display: flex;
         padding: 0 20px 16px 20px;
-        justify-content: flex-end;
+        justify-content: space-between;
         align-items: center;
         align-self: stretch;
+    }
+
+    /* Product Navigation Left Side */
+    .product-nav-left {
+        display: flex;
+        align-items: center;
+    }
+
+    .product-nav-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.32px;
     }
 
     /* Product Navigation Right Side */
@@ -2221,6 +3674,1589 @@
     .product-pagination-rows-option.active {
         background: var(--Primary-50, #EFF6FF);
         color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    /* Product Action Menu Container */
+    .product-action-menu-container {
+        position: relative;
+        display: inline-block;
+        z-index: 1;
+    }
+
+    /* Action Menu Button (Three Dots) */
+    .product-action-menu-btn {
+        display: flex;
+        width: 32px;
+        height: 32px;
+        justify-content: center;
+        align-items: center;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        color: var(--Greyscale-900, #030712);
+        padding: 0;
+        border-radius: 4px;
+        transition: background 0.2s ease;
+    }
+
+    .product-action-menu-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .product-action-menu-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Action Menu Dropdown */
+    .product-action-menu-dropdown {
+        display: none;
+        position: fixed;
+        width: 202px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        z-index: 99999;
+    }
+
+    .product-action-menu-dropdown.show {
+        display: flex;
+    }
+
+    /* Action Menu Option */
+    .product-action-menu-option {
+        display: flex;
+        height: 36px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .product-action-menu-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .product-action-menu-option svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+
+    .product-action-menu-option span {
+        flex: 1 0 0;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+    }
+
+    .product-action-delete span {
+        color: var(--Alert-Error-100, #D54033);
+    }
+
+    /* Add Product Modal Styles */
+    #add-product-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1050;
+        overflow: hidden;
+    }
+
+    #add-product-modal.show {
+        display: flex;
+    }
+
+    body.modal-open {
+        overflow: hidden;
+    }
+
+    /* Modal Backdrop */
+    .add-product-modal-backdrop {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: var(--Overlay, rgba(10, 10, 10, 0.20));
+        backdrop-filter: blur(4px);
+    }
+
+    /* Modal Container - Positioned at right end */
+    .add-product-modal-container {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 12px;
+        gap: 8px;
+        z-index: 1051;
+        animation: slideInRight 0.3s ease-out;
+    }
+
+    @keyframes slideInRight {
+        from {
+            transform: translateX(100%);
+        }
+        to {
+            transform: translateX(0);
+        }
+    }
+
+    /* Modal Content */
+    .add-product-modal-content {
+        display: flex;
+        width: 519px;
+        flex-direction: column;
+        align-items: center;
+        flex-shrink: 0;
+        align-self: stretch;
+        border-radius: 16px;
+        background: var(--Greyscale-0, #FFF);
+        max-height: 100%;
+        overflow: hidden;
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        height: 100%;
+    }
+
+    /* Modal Header */
+    .add-product-modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+    }
+
+    .add-product-modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%; /* 21.6px */
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    .add-product-modal-close {
+        width: 20px;
+        height: 20px;
+        aspect-ratio: 1/1;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.2s ease;
+    }
+
+    .add-product-modal-close:hover {
+        opacity: 0.7;
+    }
+
+    .add-product-modal-close svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Steps Banner */
+    .add-product-steps-banner {
+        display: flex;
+        padding: 24px 0 24px 24px;
+        justify-content: flex-end;
+        align-items: center;
+        align-self: stretch;
+        background: var(--Primary-50, #EFF5FF);
+        gap: 32px;
+        overflow-x: auto;
+    }
+
+    .add-product-step-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+
+    .add-product-step-number {
+        display: flex;
+        width: 32px;
+        height: 32px;
+        padding: 10px;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        aspect-ratio: 1/1;
+        border-radius: 60px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Primary-500---Base, #2D71F8);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%; /* 19.2px */
+        letter-spacing: -0.32px;
+    }
+
+    .add-product-step-text {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%; /* 24px */
+        letter-spacing: -0.16px;
+        white-space: nowrap;
+    }
+
+    /* Step Content */
+    .add-product-step-content {
+        flex: 1 1 auto;
+        align-self: stretch;
+        overflow-y: auto;
+        min-height: 0;
+    }
+
+    /* Form Styles */
+    .add-product-form {
+        display: flex;
+        padding: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        flex: 1 0 0;
+        align-self: stretch;
+    }
+
+    .add-product-form-group {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        align-self: stretch;
+    }
+
+    .add-product-label {
+        align-self: stretch;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    .add-product-input,
+    .add-product-select,
+    .add-product-textarea {
+        display: flex;
+        height: 48px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        width: 100%;
+    }
+
+    .add-product-input:focus,
+    .add-product-select:focus,
+    .add-product-textarea:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Remove number input spinners */
+    .add-product-input[type=number]::-webkit-outer-spin-button,
+    .add-product-input[type=number]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    .add-product-input[type=number] {
+        -moz-appearance: textfield;
+    }
+
+    .add-product-textarea {
+        height: auto;
+        min-height: 120px;
+        resize: vertical;
+        padding: 12px;
+    }
+
+    /* Code Input Wrapper */
+    .add-product-code-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        position: relative;
+    }
+
+    .add-product-code-wrapper .add-product-input {
+        flex: 1;
+    }
+
+    .add-product-generate-btn {
+        display: flex;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+    }
+
+    .add-product-generate-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .add-product-generate-btn i {
+        color: var(--Greyscale-900, #030712);
+        font-size: 16px;
+    }
+
+    /* Product Photos Container */
+    .add-product-photos-container {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+        align-self: stretch;
+        padding: 0;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+    }
+
+    .add-product-photos-container.has-content {
+        padding: 16px 24px 16px 16px;
+        border-radius: 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    .add-product-photos-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    .add-product-photos-title {
+        color: var(--Greyscale-800, #161924);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.16px;
+        margin: 0;
+    }
+
+    .add-product-photos-clear-all {
+        color: #D54033;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.14px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    .add-product-photos-clear-all:hover {
+        opacity: 0.8;
+    }
+
+    .add-product-photos-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 100%;
+    }
+
+    .add-product-photos-grid-items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .add-product-photos-row {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .add-product-photo-item {
+        position: relative;
+        width: 82px;
+        height: 82px;
+        border-radius: 8px;
+        overflow: hidden;
+        flex-shrink: 0;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    .add-product-photo-item.thumbnail {
+        border: 2px solid var(--Primary-500---Base, #2D71F8);
+    }
+
+    .add-product-photo-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .add-product-photo-thumbnail-badge {
+        position: absolute;
+        bottom: 4px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--Primary-500---Base, #2D71F8);
+        color: var(--Primary-50, #EFF5FF);
+        padding: 0 8px;
+        border-radius: 4px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 10px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 150%;
+        letter-spacing: -0.3px;
+        white-space: nowrap;
+    }
+
+    .add-product-photo-remove {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.6);
+        border: none;
+        color: #FFF;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        transition: background 0.2s ease;
+        z-index: 2;
+        line-height: 1;
+    }
+
+    .add-product-photo-remove:hover {
+        background: rgba(0, 0, 0, 0.8);
+    }
+
+    .add-product-photo-placeholder {
+        position: relative;
+        width: 82px;
+        height: 82px;
+        border-radius: 8px;
+        background: var(--Greyscale-50, #F3F4F6);
+        border: 2px solid var(--Greyscale-100, #E5E7EB);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+    }
+
+    .add-product-photo-placeholder:hover {
+        background: var(--Greyscale-100, #E5E7EB);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .add-product-photo-placeholder-icon {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .add-product-photo-placeholder-icon svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .add-product-file-input {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+        z-index: 1;
+        top: 0;
+        left: 0;
+    }
+
+    /* Empty State UI */
+    .add-product-photos-empty-state {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        padding: 16px 24px 16px 16px;
+        width: 100%;
+        position: relative;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        border-radius: 16px;
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        background: var(--Greyscale-0, #FFF);
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .add-product-photos-empty-state:hover {
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .add-product-photos-empty-content {
+        display: flex;
+        flex: 1 0 0;
+        gap: 16px;
+        align-items: center;
+        min-width: 0;
+    }
+
+    .add-product-photos-empty-icon-area {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        align-self: stretch;
+        aspect-ratio: 48/48;
+        background: var(--Greyscale-50, #F3F4F6);
+        border-radius: 8px;
+        overflow: hidden;
+        flex-shrink: 0;
+        height: 48px;
+        width: 48px;
+        justify-content: center;
+    }
+
+    .add-product-photos-empty-icon {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .add-product-photos-empty-icon svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .add-product-photos-empty-text {
+        display: flex;
+        flex: 1 0 0;
+        flex-direction: column;
+        gap: 4px;
+        align-items: flex-start;
+        min-width: 0;
+    }
+
+    .add-product-photos-empty-title {
+        color: var(--Greyscale-800, #161924);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.16px;
+        margin: 0;
+    }
+
+    .add-product-photos-empty-list {
+        display: block;
+        color: var(--Greyscale-600, #5A5C66);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: -0.12px;
+        width: 233px;
+        white-space: pre-wrap;
+        margin: 0;
+        padding-left: 18px;
+    }
+
+    .add-product-photos-empty-list li {
+        margin-bottom: 0;
+        margin-left: 0;
+    }
+
+    .add-product-photos-empty-list li:last-child {
+        margin-bottom: 0;
+    }
+
+    .add-product-photos-empty-upload-btn {
+        background: var(--Greyscale-0, #FFF);
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        height: 36px;
+        border-radius: 9px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 16px;
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 3;
+    }
+
+    .add-product-photos-empty-state .add-product-file-input {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+        z-index: 1;
+        top: 0;
+        left: 0;
+    }
+
+    /* Product Variants Section */
+    .add-product-variant-section {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+        align-self: stretch;
+    }
+
+    .add-product-variant-toggle-wrapper {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .add-product-variant-toggle-label {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .add-product-variant-toggle-checkbox {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .add-product-variant-toggle-slider {
+        position: relative;
+        display: inline-block;
+        width: 44px;
+        height: 24px;
+        background: var(--Greyscale-200, #D1D5DB);
+        border-radius: 12px;
+        transition: background 0.3s ease;
+        opacity: 0.9;
+    }
+
+    .add-product-variant-toggle-slider:before {
+        content: "";
+        position: absolute;
+        height: 20px;
+        width: 20px;
+        left: 2px;
+        bottom: 2px;
+        background: var(--Greyscale-0, #FFF);
+        border-radius: 50%;
+        transition: transform 0.3s ease;
+    }
+
+    .add-product-variant-toggle-checkbox:checked + .add-product-variant-toggle-slider {
+        background: var(--Primary-500---Base, #2D71F8);
+    }
+
+    .add-product-variant-toggle-checkbox:checked + .add-product-variant-toggle-slider:before {
+        transform: translateX(20px);
+    }
+
+    .add-product-variant-toggle-content {
+        display: flex;
+        flex: 1 0 0;
+        flex-direction: column;
+        gap: 4px;
+        align-items: flex-start;
+        min-width: 0;
+    }
+
+    .add-product-variant-toggle-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.16px;
+    }
+
+    .add-product-variant-toggle-description {
+        color: #707070;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: -0.14px;
+    }
+
+    .add-product-variant-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        align-self: stretch;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        overflow: hidden;
+    }
+
+    .add-product-variant-input-section {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px;
+        width: 100%;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .add-product-variant-item-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+        position: relative;
+    }
+
+    .add-product-variant-item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        width: 100%;
+    }
+
+    .add-product-variant-item-label {
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    .add-product-variant-option-input {
+        display: flex;
+        height: 48px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        width: 100%;
+    }
+
+    .add-product-variant-option-input:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    .add-product-variant-values-container {
+        display: flex;
+        min-height: 48px;
+        padding: 8px 10px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        flex-wrap: wrap;
+        min-height: 48px;
+    }
+
+    .add-product-variant-value-badge {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 4px 8px;
+        border-radius: 6px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        flex-shrink: 0;
+    }
+
+    .add-product-variant-value-text {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.14px;
+    }
+
+    .add-product-variant-value-remove {
+        width: 14px;
+        height: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: var(--Greyscale-400, #6A7282);
+        transition: color 0.2s ease;
+        flex-shrink: 0;
+    }
+
+    .add-product-variant-value-remove:hover {
+        color: var(--Greyscale-900, #030712);
+    }
+
+    .add-product-variant-value-input {
+        flex: 1;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        min-width: 100px;
+    }
+
+    .add-product-variant-add-section {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 16px;
+        width: 100%;
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .add-product-variant-add-btn {
+        display: flex;
+        height: 40px;
+        padding: 0 20px;
+        gap: 8px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        width: 100%;
+    }
+
+    .add-product-variant-add-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .add-product-variant-add-btn svg {
+        width: 16.667px;
+        height: 16.667px;
+        color: currentColor;
+    }
+
+    .add-product-variant-remove-btn {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 6px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-900, #030712);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+        font-size: 18px;
+        line-height: 1;
+    }
+
+    .add-product-variant-remove-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .add-product-photos-empty-upload-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    /* Modal Footer */
+    .add-product-modal-footer {
+        display: flex;
+        padding: 24px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 24px;
+        align-self: stretch;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .add-product-continue-btn {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 12px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .add-product-continue-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    .add-product-continue-btn:active {
+        background: #1a5bc4;
+        box-shadow: 0 0 0 1px #164fa0, 0 0 0 2px #0c4088, 0 3px 1px 0 rgba(16, 24, 40, 0.1);
+    }
+
+    .add-product-continue-btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
+    }
+
+    /* Bootstrap Select Styling for Modal */
+    #add-product-modal .bootstrap-select {
+        width: 100% !important;
+    }
+
+    #add-product-modal .bootstrap-select > .dropdown-toggle {
+        display: flex;
+        height: 48px;
+        padding: 8px 48px 8px 12px;
+        align-items: center;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB) !important;
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    #add-product-modal .bootstrap-select > .dropdown-toggle:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    #add-product-modal .bootstrap-select .filter-option {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-weight: 400;
+    }
+
+    #add-product-modal .bootstrap-select .dropdown-toggle::after {
+        display: none;
+    }
+
+    /* Hide default modal backdrop */
+    #add-product-modal + .modal-backdrop {
+        display: none !important;
+    }
+
+    /* Select Wrapper with Add Button */
+    .add-product-select-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+    }
+
+    .add-product-select-wrapper .add-product-select {
+        flex: 1;
+    }
+
+    .add-product-add-btn {
+        display: flex;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+    }
+
+    .add-product-add-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .add-product-add-btn svg {
+        width: 16px;
+        height: 16px;
+        color: var(--Greyscale-900, #030712);
+    }
+
+    /* Toggle Switch */
+    .add-product-toggle-label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+    }
+
+    .add-product-toggle {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .add-product-toggle-slider {
+        position: relative;
+        display: inline-block;
+        width: 44px;
+        height: 24px;
+        background: var(--Greyscale-200, #D1D5DB);
+        border-radius: 24px;
+        transition: background 0.3s ease;
+    }
+
+    .add-product-toggle-slider:before {
+        content: "";
+        position: absolute;
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background: var(--Greyscale-0, #FFF);
+        border-radius: 50%;
+        transition: transform 0.3s ease;
+    }
+
+    .add-product-toggle:checked + .add-product-toggle-slider {
+        background: var(--Primary-500---Base, #2D71F8);
+    }
+
+    .add-product-toggle:checked + .add-product-toggle-slider:before {
+        transform: translateX(20px);
+    }
+
+    .add-product-toggle-text {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+    }
+
+    /* Radio Buttons */
+    .add-product-radio-group {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .add-product-radio-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+    }
+
+    .add-product-radio {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+        accent-color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    .add-product-radio-text {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+    }
+
+    /* Warehouse Pricing Table */
+    .add-product-warehouse-pricing {
+        width: 100%;
+    }
+
+    .add-product-warehouse-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .add-product-warehouse-table thead {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .add-product-warehouse-table th {
+        padding: 12px 16px;
+        text-align: left;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .add-product-warehouse-table td {
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+    }
+
+    .add-product-warehouse-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .add-product-warehouse-table .add-product-input {
+        height: 40px;
+        margin: 0;
+    }
+
+    /* Back Button */
+    .add-product-back-btn {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .add-product-back-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    /* Footer with two buttons */
+    .add-product-modal-footer {
+        display: flex;
+        padding: 24px;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .add-product-modal-footer .add-product-continue-btn {
+        flex: 1;
+        margin-left: auto;
+    }
+
+    /* Active Step Styling */
+    .add-product-step-item.active .add-product-step-number {
+        background: var(--Primary-500---Base, #2D71F8);
+        color: var(--Greyscale-0, #FFF);
+        border-color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    /* Finished Step Styling */
+    .add-product-step-item.finished .add-product-step-number {
+        display: flex;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        justify-content: center;
+        align-items: center;
+        gap: 0;
+        aspect-ratio: 1/1;
+        border-radius: 60px;
+        background: var(--Primary-500---Base, #2D71F8);
+        border-color: var(--Primary-500---Base, #2D71F8);
+        color: transparent;
+        font-size: 0;
+        line-height: 0;
+        box-sizing: border-box;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .add-product-step-item.finished .add-product-step-number::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M16.6663 5.41699L7.49967 14.5837L3.33301 10.417' stroke='white' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+    }
+
+    /* Warranty/Guarantee Wrapper */
+    .add-product-warranty-wrapper {
+        display: flex;
+        gap: 6px;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .add-product-warranty-amount {
+        width: 160px;
+        flex-shrink: 0;
+    }
+
+    .add-product-warranty-type {
+        flex: 1 0 0;
+    }
+
+    /* Category Modal Modern UI */
+    #category-modal .modal-content {
+        display: flex;
+        width: 656px;
+        flex-direction: column;
+        align-items: flex-start;
+        flex-shrink: 0;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    #category-modal .modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    #category-modal .modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    #category-modal .close {
+        width: 20px;
+        height: 20px;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        opacity: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #category-modal .close:hover {
+        opacity: 0.7;
+    }
+
+    #category-modal .close svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    #category-modal .modal-body {
+        padding: 24px;
+        width: 100%;
+    }
+
+    #category-modal .edit-modal-form-row {
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+        margin-bottom: 24px;
+        width: 100%;
+    }
+
+    #category-modal .edit-modal-form-row:last-of-type {
+        margin-bottom: 0;
+    }
+
+    #category-modal .edit-modal-form-row .form-group {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        flex: 1 0 0;
+        margin-bottom: 0;
+    }
+
+    #category-modal .category-modal-label {
+        display: flex;
+        height: 21px;
+        flex-direction: column;
+        justify-content: center;
+        align-self: stretch;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    #category-modal .category-modal-input {
+        display: flex;
+        height: 48px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        width: 100%;
+    }
+
+    #category-modal .category-modal-input:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    #category-modal .category-modal-select {
+        display: flex;
+        height: 48px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    #category-modal .category-modal-checkbox-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+    }
+
+    #category-modal .category-modal-checkbox {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+        accent-color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    #category-modal .category-modal-section-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: normal;
+        margin: 0;
+    }
+
+    #category-modal .category-submit-btn-container {
+        display: flex;
+        padding: 24px 0 0 0;
+        align-items: flex-start;
+        gap: 16px;
+        align-self: stretch;
+    }
+
+    #category-modal .category-submit-btn {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+        border-radius: 12px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    #category-modal .category-submit-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    #category-modal .category-submit-btn:active {
+        background: #1a5bc4;
+        box-shadow: 0 0 0 1px #164fa0, 0 0 0 2px #0c4088, 0 3px 1px 0 rgba(16, 24, 40, 0.1);
+    }
+
+    #category-modal .category-submit-btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
     }
 </style>
 @endpush

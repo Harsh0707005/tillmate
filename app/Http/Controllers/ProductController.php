@@ -46,6 +46,10 @@ class ProductController extends Controller
         $role = Role::find(Auth::user()->role_id);
         if($role->hasPermissionTo('products-index')){
             $lims_warehouse_list = Warehouse::where('is_active', true)->get();
+            $lims_category_list = Category::where('is_active', true)->get();
+            $lims_brand_list = Brand::where('is_active', true)->get();
+            $lims_unit_list = Unit::where('is_active', true)->get();
+            $lims_tax_list = Tax::where('is_active', true)->get();
 
             if($request->input('warehouse_id'))
                 $warehouse_id = $request->input('warehouse_id');
@@ -68,7 +72,7 @@ class ProductController extends Controller
             foreach($custom_fields as $fieldName) {
                 $field_name[] = str_replace(" ", "_", strtolower($fieldName));
             }
-            return view('backend.product.index', compact('warehouse_id','all_permission', 'role_id', 'numberOfProduct', 'custom_fields', 'field_name','lims_warehouse_list'));
+            return view('backend.product.index', compact('warehouse_id','all_permission', 'role_id', 'numberOfProduct', 'custom_fields', 'field_name','lims_warehouse_list', 'lims_category_list', 'lims_brand_list', 'lims_unit_list', 'lims_tax_list'));
         }
         else
             return redirect()->back()->with('not_permitted', __('db.Sorry! You are not allowed to access this module'));
@@ -407,8 +411,12 @@ class ProductController extends Controller
         // return dd($data);
 
         if(isset($data['is_variant'])) {
-            $data['variant_option'] = json_encode(array_unique($data['variant_option']));
-            $data['variant_value'] = json_encode(array_unique($data['variant_value']));
+            if(isset($data['variant_option']) && is_array($data['variant_option']) && isset($data['variant_value']) && is_array($data['variant_value'])) {
+                $data['variant_option'] = json_encode(array_unique($data['variant_option']));
+                $data['variant_value'] = json_encode(array_unique($data['variant_value']));
+            } else {
+                $data['variant_option'] = $data['variant_value'] = null;
+            }
         }
         else {
             $data['variant_option'] = $data['variant_value'] = null;
@@ -423,25 +431,55 @@ class ProductController extends Controller
         }
 
         if(in_array('restaurant', explode(',',config('addons')))) {
-            $data['menu_type'] = implode(",", $request->menu_type);
+            if(isset($request->menu_type) && is_array($request->menu_type)) {
+                $data['menu_type'] = implode(",", $request->menu_type);
+            } else {
+                $data['menu_type'] = null;
+            }
         }
 
         if($data['type'] == 'combo') {
-            $data['product_list'] = implode(",", $data['product_id']);
-            $data['variant_list'] = implode(",", $data['variant_id']);
-            $data['qty_list'] = implode(",", $data['product_qty']);
-            $data['price_list'] = implode(",", $data['unit_price']);
+            if(isset($data['product_id']) && is_array($data['product_id'])) {
+                $data['product_list'] = implode(",", $data['product_id']);
+            } else {
+                $data['product_list'] = '';
+            }
+            if(isset($data['variant_id']) && is_array($data['variant_id'])) {
+                $data['variant_list'] = implode(",", $data['variant_id']);
+            } else {
+                $data['variant_list'] = '';
+            }
+            if(isset($data['product_qty']) && is_array($data['product_qty'])) {
+                $data['qty_list'] = implode(",", $data['product_qty']);
+            } else {
+                $data['qty_list'] = '';
+            }
+            if(isset($data['unit_price']) && is_array($data['unit_price'])) {
+                $data['price_list'] = implode(",", $data['unit_price']);
+            } else {
+                $data['price_list'] = '';
+            }
             //$data['cost'] = $data['unit_id'] = $data['purchase_unit_id'] = $data['sale_unit_id'] = 0;
         }
         elseif($data['type'] == 'digital' || $data['type'] == 'service')
             $data['cost'] = $data['unit_id'] = $data['purchase_unit_id'] = $data['sale_unit_id'] = 0;
 
-        $data['product_details'] = str_replace('"', '@', $data['product_details']);
+        if(isset($data['product_details'])) {
+            $data['product_details'] = str_replace('"', '@', $data['product_details']);
+        } else {
+            $data['product_details'] = null;
+        }
 
-        if($data['starting_date'])
+        if(isset($data['starting_date']) && $data['starting_date']) {
             $data['starting_date'] = date('Y-m-d', strtotime($data['starting_date']));
-        if($data['last_date'])
+        } else {
+            $data['starting_date'] = null;
+        }
+        if(isset($data['last_date']) && $data['last_date']) {
             $data['last_date'] = date('Y-m-d', strtotime($data['last_date']));
+        } else {
+            $data['last_date'] = null;
+        }
         $data['is_active'] = true;
         $images = $request->image;
         $image_names = [];
