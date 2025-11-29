@@ -5,72 +5,332 @@
 
 <section>
     <div class="container-fluid">
-        <div class="card">
-            <div class="card-header mt-2">
-                <h3 class="text-center">{{__('db.Transfer List')}}</h3>
+        <!-- Transfer Page Header Container -->
+        <div class="transfer-page-header">
+            <h1 class="transfer-page-title">Stock Transfer</h1>
+            @if(in_array("transfers-add", $all_permission))
+                <a href="{{route('transfers.create')}}" class="btn transfer-add-btn">+ Add Transfer</a>
+            @endif
             </div>
-            {!! Form::open(['route' => 'transfers.index', 'method' => 'get']) !!}
-            <div class="row mb-3">
-                <div class="col-md-3 offset-md-1 mt-3">
-                    <div class="d-flex">
-                        <label class="">{{__('db.date')}} &nbsp;</label>
-                        <div class="">
-                            <div class="input-group">
-                                <input type="text" class="daterangepicker-field form-control" value="{{$starting_date}} To {{$ending_date}}" required />
+        
+        <!-- Transfer Navigation Container -->
+        <div class="transfer-nav-container">
+            <div class="transfer-nav-right">
+                <!-- Search Input -->
+                <div class="transfer-nav-search">
+                    <span class="transfer-nav-search-icon">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="7.37593" cy="7.37593" r="4.70796" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M13.3415 13.339L10.707 10.7046" stroke="black" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <input type="text" class="transfer-nav-search-input" placeholder="Search by name or ID">
+                </div>
+                
+                <!-- Filter Button -->
+                <div class="transfer-nav-dropdown transfer-filter-container">
+                    <button class="transfer-nav-dropdown-btn transfer-nav-filter-btn" type="button" id="transfer-filter-btn">
+                        <span class="transfer-nav-filter-icon">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 3.33333H14" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 3.33333H9.33333" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M6.66669 7.99935H14" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 7.99935H4" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12.6673H14" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 12.6673H9.33333" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M11.6095 2.39052C12.1302 2.91122 12.1302 3.75544 11.6095 4.27614C11.0888 4.79684 10.2445 4.79684 9.72384 4.27614C9.20314 3.75545 9.20314 2.91122 9.72384 2.39052C10.2445 1.86983 11.0888 1.86983 11.6095 2.39052" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M6.27614 7.05654C6.79684 7.57724 6.79684 8.42146 6.27614 8.94216C5.75545 9.46286 4.91122 9.46286 4.39052 8.94216C3.86983 8.42146 3.86983 7.57724 4.39052 7.05654C4.91122 6.53584 5.75544 6.53584 6.27614 7.05654" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M11.6095 11.7245C12.1302 12.2452 12.1302 13.0894 11.6095 13.6101C11.0888 14.1308 10.2445 14.1308 9.72384 13.6101C9.20314 13.0894 9.20314 12.2452 9.72384 11.7245C10.2445 11.2038 11.0888 11.2038 11.6095 11.7245" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="transfer-nav-dropdown-text">Filter</span>
+                    </button>
+                    
+                    <!-- Filter Dropdown -->
+                    <div class="transfer-filter-dropdown" id="transfer-filter-dropdown">
+                        {!! Form::open(['route' => 'transfers.index', 'method' => 'get', 'id' => 'transfer-filter-form']) !!}
+                        <!-- Filter by Date Section -->
+                        <div class="transfer-filter-section">
+                            <div class="transfer-filter-section-header">
+                                <h4 class="transfer-filter-section-title">Filter by Date</h4>
+            </div>
+                            <div class="transfer-filter-date-wrapper">
+                                <div class="transfer-filter-date-display">
+                                    <input type="text" class="transfer-filter-daterangepicker form-control" value="{{$starting_date}} To {{$ending_date}}" required />
                                 <input type="hidden" name="starting_date" value="{{$starting_date}}" />
                                 <input type="hidden" name="ending_date" value="{{$ending_date}}" />
+                                    <span class="transfer-filter-date-icon">
+                                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M6.25278 2.50195V5.00299" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M13.756 2.50195V5.00299" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M2.50122 7.92075H17.5075" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <rect x="2.50122" y="3.75195" width="15.0062" height="13.7557" rx="3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
                             </div>
                         </div>
                     </div>
+                        
+                        <!-- Filter by From Warehouse Section -->
+                        <div class="transfer-filter-section @if(\Auth::user()->role_id > 2){{'d-none'}}@endif">
+                            <div class="transfer-filter-section-header">
+                                <h4 class="transfer-filter-section-title">Filter by From Warehouse</h4>
                 </div>
-                <div class="col-md-3 mt-3 @if(\Auth::user()->role_id > 2){{'d-none'}}@endif">
-                    <div class="d-flex">
-                        <label class="">{{__('db.From Warehouse')}} &nbsp;</label>
-                        <div class="">
-                            <select id="from_warehouse_id" name="from_warehouse_id" class="selectpicker form-control" data-live-search="true" data-live-search-style="begins" >
-                                <option value="0">{{__('db.All Warehouse')}}</option>
+                            <div class="transfer-filter-location-wrapper">
+                                <div class="transfer-filter-location-badges" id="transfer-filter-from-badges">
+                                    @if($from_warehouse_id == 0)
+                                        <span class="transfer-filter-location-badge" data-value="0">
+                                            <span class="transfer-filter-badge-text">{{__('db.All Warehouse')}}</span>
+                                            <span class="transfer-filter-badge-close">×</span>
+                                        </span>
+                                    @else
                                 @foreach($lims_warehouse_list as $warehouse)
                                     @if($warehouse->id == $from_warehouse_id)
-                                        <option selected value="{{$warehouse->id}}">{{$warehouse->name}}</option>
-                                    @else
-                                        <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
+                                                <span class="transfer-filter-location-badge" data-value="{{$warehouse->id}}">
+                                                    <span class="transfer-filter-badge-text">{{$warehouse->name}}</span>
+                                                    <span class="transfer-filter-badge-close">×</span>
+                                                </span>
                                     @endif
+                                        @endforeach
+                                    @endif
+                                </div>
+                                <select id="transfer-filter-from-warehouse-id" name="from_warehouse_id" class="selectpicker form-control transfer-filter-warehouse-select" data-live-search="true" data-live-search-style="begins" style="display: none;">
+                                    <option value="0" @if($from_warehouse_id == 0) selected @endif>{{__('db.All Warehouse')}}</option>
+                                    @foreach($lims_warehouse_list as $warehouse)
+                                        <option value="{{$warehouse->id}}" @if($warehouse->id == $from_warehouse_id) selected @endif>{{$warehouse->name}}</option>
                                 @endforeach
                             </select>
                         </div>
                     </div>
+                        
+                        <!-- Filter by To Warehouse Section -->
+                        <div class="transfer-filter-section @if(\Auth::user()->role_id > 2){{'d-none'}}@endif">
+                            <div class="transfer-filter-section-header">
+                                <h4 class="transfer-filter-section-title">Filter by To Warehouse</h4>
                 </div>
-                <div class="col-md-3 mt-3 @if(\Auth::user()->role_id > 2){{'d-none'}}@endif">
-                    <div class="d-flex">
-                        <label class="">{{__('db.To Warehouse')}} &nbsp;</label>
-                        <div class="">
-                            <select id="to_warehouse_id" name="to_warehouse_id" class="selectpicker form-control" data-live-search="true" data-live-search-style="begins" >
-                                <option value="0">{{__('db.All Warehouse')}}</option>
+                            <div class="transfer-filter-location-wrapper">
+                                <div class="transfer-filter-location-badges" id="transfer-filter-to-badges">
+                                    @if($to_warehouse_id == 0)
+                                        <span class="transfer-filter-location-badge" data-value="0">
+                                            <span class="transfer-filter-badge-text">{{__('db.All Warehouse')}}</span>
+                                            <span class="transfer-filter-badge-close">×</span>
+                                        </span>
+                                    @else
                                 @foreach($lims_warehouse_list as $warehouse)
                                     @if($warehouse->id == $to_warehouse_id)
-                                        <option selected value="{{$warehouse->id}}">{{$warehouse->name}}</option>
-                                    @else
-                                        <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
+                                                <span class="transfer-filter-location-badge" data-value="{{$warehouse->id}}">
+                                                    <span class="transfer-filter-badge-text">{{$warehouse->name}}</span>
+                                                    <span class="transfer-filter-badge-close">×</span>
+                                                </span>
                                     @endif
+                                        @endforeach
+                                    @endif
+                                </div>
+                                <select id="transfer-filter-to-warehouse-id" name="to_warehouse_id" class="selectpicker form-control transfer-filter-warehouse-select" data-live-search="true" data-live-search-style="begins" style="display: none;">
+                                    <option value="0" @if($to_warehouse_id == 0) selected @endif>{{__('db.All Warehouse')}}</option>
+                                    @foreach($lims_warehouse_list as $warehouse)
+                                        <option value="{{$warehouse->id}}" @if($warehouse->id == $to_warehouse_id) selected @endif>{{$warehouse->name}}</option>
                                 @endforeach
                             </select>
                         </div>
                     </div>
+                        
+                        <!-- Filter Submit Button -->
+                        <div class="transfer-filter-section">
+                            <button type="submit" class="transfer-filter-submit-btn">Apply Filter</button>
                 </div>
-                <div class="col-md-2 mt-3">
-                    <div class="form-group">
-                        <button class="btn btn-primary" id="filter-btn" type="submit">{{__('db.submit')}}</button>
+                        {!! Form::close() !!}
+                    </div>
+                </div>
+                
+                <!-- Show Row Dropdown -->
+                <div class="transfer-nav-dropdown transfer-show-row-container">
+                    <button class="transfer-nav-dropdown-btn transfer-nav-dropdown-btn-show" type="button" id="transfer-show-row-btn">
+                        <span class="transfer-nav-dropdown-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M11.7683 8.23312C12.7441 9.20896 12.7441 10.7931 11.7683 11.7706C10.7924 12.7465 9.20828 12.7465 8.23078 11.7706C7.25494 10.7948 7.25494 9.21062 8.23078 8.23312C9.20828 7.25563 10.7916 7.25563 11.7683 8.23312" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 9.99935C2.5 9.45018 2.62667 8.90685 2.87167 8.40602V8.40602C4.13417 5.82518 6.92417 4.16602 10 4.16602C13.0758 4.16602 15.8658 5.82518 17.1283 8.40602V8.40602C17.3733 8.90685 17.5 9.45018 17.5 9.99935C17.5 10.5485 17.3733 11.0918 17.1283 11.5927V11.5927C15.8658 14.1735 13.0758 15.8327 10 15.8327C6.92417 15.8327 4.13417 14.1735 2.87167 11.5927V11.5927C2.62667 11.0918 2.5 10.5485 2.5 9.99935Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="transfer-nav-dropdown-text">Show Row</span>
+                        <span class="transfer-nav-dropdown-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    
+                    <!-- Show Row Dropdown Menu -->
+                    <div class="transfer-show-row-dropdown" id="transfer-show-row-dropdown">
+                        <div class="transfer-show-row-option" data-column="all">
+                            <span class="transfer-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="transfer-show-row-text">Show all</span>
+            </div>
+                        <div class="transfer-show-row-option" data-column="date">
+                            <span class="transfer-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="transfer-show-row-text">Date</span>
+        </div>
+                        <div class="transfer-show-row-option" data-column="reference">
+                            <span class="transfer-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="transfer-show-row-text">Reference</span>
+    </div>
+                        <div class="transfer-show-row-option" data-column="from_warehouse">
+                            <span class="transfer-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="transfer-show-row-text">From Warehouse</span>
+                        </div>
+                        <div class="transfer-show-row-option" data-column="to_warehouse">
+                            <span class="transfer-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="transfer-show-row-text">To Warehouse</span>
+                        </div>
+                        <div class="transfer-show-row-option" data-column="total_cost">
+                            <span class="transfer-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="transfer-show-row-text">Product Cost</span>
+                        </div>
+                        <div class="transfer-show-row-option" data-column="total_tax">
+                            <span class="transfer-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="transfer-show-row-text">Product Tax</span>
+                        </div>
+                        <div class="transfer-show-row-option" data-column="grand_total">
+                            <span class="transfer-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="transfer-show-row-text">Grand Total</span>
+                        </div>
+                        <div class="transfer-show-row-option" data-column="status">
+                            <span class="transfer-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="transfer-show-row-text">Status</span>
+                        </div>
+                        <div class="transfer-show-row-option" data-column="is_sent">
+                            <span class="transfer-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="transfer-show-row-text">Email Sent</span>
+                        </div>
+                        <div class="transfer-show-row-option" data-column="actions">
+                            <span class="transfer-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="transfer-show-row-text">Actions</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Export/Print List Dropdown -->
+                <div class="transfer-nav-dropdown transfer-export-container">
+                    <button class="transfer-nav-dropdown-btn" type="button" id="transfer-export-btn">
+                        <span class="transfer-nav-dropdown-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 14.1667V2.5" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.6667 17.5007H3.33337" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M14.1667 10L9.99919 14.1675L5.83252 10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="transfer-nav-dropdown-text">Export/Print List</span>
+                        <span class="transfer-nav-dropdown-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    
+                    <!-- Export Dropdown Menu -->
+                    <div class="transfer-export-dropdown" id="transfer-export-dropdown">
+                        <div class="transfer-export-option" data-export="pdf">
+                            <span class="transfer-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="13" viewBox="0 0 12 13" fill="none">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 12.5H9.16667C10.2712 12.5 11.1667 11.6046 11.1667 10.5V4.08111C11.1667 3.55068 10.956 3.04197 10.5809 2.6669L8.99977 1.08579C8.62469 0.710714 8.11599 0.5 7.58555 0.5H2.5C1.39543 0.5 0.5 1.39543 0.5 2.5V10.5C0.5 11.6046 1.39543 12.5 2.5 12.5Z" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8.49984 9.83333H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8.49984 7.49935H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5.1665 5.16732H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11.1667 4.16667H8.83333C8.09695 4.16667 7.5 3.56971 7.5 2.83333V0.5" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="transfer-export-text">Export as .PDF</span>
+                        </div>
+                        <div class="transfer-export-option" data-export="xlsx">
+                            <span class="transfer-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M4.6687 4.66778V3.33389C4.6687 2.5972 5.2659 2 6.00259 2H12.672C13.4087 2 14.0059 2.5972 14.0059 3.33389V12.6711C14.0059 13.4078 13.4087 14.005 12.672 14.005H6.00259C5.2659 14.005 4.6687 13.4078 4.6687 12.6711V11.3372" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="2.66772" y="4.66797" width="6.66944" height="6.66944" rx="1.33333" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14.0058 6.05613H9.33716" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14.0058 10.0034H9.33716" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M9.33713 2V14.005" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M7.04771 9.17024L5.04688 6.83594" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5.04688 9.17024L7.04771 6.83594" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="transfer-export-text">Export as .XLSX</span>
+                        </div>
+                        <div class="transfer-export-option" data-export="csv">
+                            <span class="transfer-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="10" viewBox="0 0 13 10" fill="none">
+                                    <path d="M12.5 0H0.5C0.367392 0 0.240215 0.0526785 0.146447 0.146447C0.0526784 0.240215 0 0.367392 0 0.5V9C0 9.26522 0.105357 9.51957 0.292893 9.70711C0.48043 9.89464 0.734784 10 1 10H12C12.2652 10 12.5196 9.89464 12.7071 9.70711C12.8946 9.51957 13 9.26522 13 9V0.5C13 0.367392 12.9473 0.240215 12.8536 0.146447C12.7598 0.0526785 12.6326 0 12.5 0ZM1 4H3.5V6H1V4ZM4.5 4H12V6H4.5V4ZM12 1V3H1V1H12ZM1 7H3.5V9H1V7ZM12 9H4.5V7H12V9Z" fill="black"/>
+                                </svg>
+                            </span>
+                            <span class="transfer-export-text">Export as .CSV</span>
+                        </div>
+                        <div class="transfer-export-option" data-export="print">
+                            <span class="transfer-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                    <path d="M3.29175 3.95833V1.29167C3.29175 0.923667 3.59041 0.625 3.95841 0.625H9.29175C9.65975 0.625 9.95841 0.923667 9.95841 1.29167V3.95833" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M3.29167 9.95898H1.95833C1.22167 9.95898 0.625 9.36232 0.625 8.62565V5.29232C0.625 4.55565 1.22167 3.95898 1.95833 3.95898H11.2917C12.0283 3.95898 12.625 4.55565 12.625 5.29232V5.95898" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M3.29175 5.95833H3.95841" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5.95841 12.6257H3.95841C3.59041 12.6257 3.29175 12.335 3.29175 11.9777V7.95898H5.95841" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12.4504 12.2755C12.3537 12.2755 12.2757 12.3549 12.2757 12.4509C12.2757 12.5469 12.3544 12.6255 12.4504 12.6255C12.5464 12.6255 12.625 12.5469 12.6244 12.4502C12.625 12.3542 12.547 12.2755 12.4504 12.2755" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12.6251 10.291C11.2591 10.321 10.3217 11.2583 10.2917 12.6243" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M7.95825 12.6257C7.96492 12.0357 8.06492 11.4823 8.24359 10.9763C8.70092 9.68098 9.68025 8.70232 10.9756 8.24432C11.4816 8.06565 12.0349 7.96565 12.6249 7.95898" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="transfer-export-text">Print Transfer List</span>
+                        </div>
                     </div>
                 </div>
             </div>
-            {!! Form::close() !!}
         </div>
-        @if(in_array("transfers-add", $all_permission))
-            <a href="{{route('transfers.create')}}" class="btn btn-info"><i class="dripicons-plus"></i> {{__('db.Add Transfer')}}</a>&nbsp;
-        @endif
     </div>
+    
+    <!-- Transfer List Content -->
+    <div class="transfer-content-section" id="transfer-list-content">
     <div class="table-responsive">
-        <table id="transfer-table" class="table transfer-list" style="width: 100%">
+        <table id="transfer-table" class="table transfer-list modern-table" style="width: 100%">
             <thead>
                 <tr>
                     <th class="not-exported"></th>
@@ -99,6 +359,42 @@
                 <th></th>
             </tfoot>
         </table>
+    </div>
+    
+    <!-- Pagination Container -->
+    <div class="transfer-pagination-container">
+        <!-- Left: Page Info -->
+        <div class="transfer-pagination-left">
+            <span class="transfer-pagination-info">Page 1 of 1</span>
+        </div>
+        
+        <!-- Middle: Pagination Buttons -->
+        <div class="transfer-pagination-middle">
+            <button class="transfer-pagination-btn transfer-pagination-prev" type="button" disabled>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <!-- Page numbers will be dynamically generated -->
+            <button class="transfer-pagination-btn transfer-pagination-next" type="button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Right: Rows Per Page -->
+        <div class="transfer-pagination-right">
+            <div class="transfer-pagination-rows">
+                <span class="transfer-pagination-rows-text">10 data per row</span>
+                <span class="transfer-pagination-rows-arrow">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </div>
+        </div>
+    </div>
     </div>
 </section>
 
@@ -150,14 +446,15 @@
     $("ul#transfer").addClass("show");
     $("ul#transfer #transfer-list-menu").addClass("active");
 
-    $(".daterangepicker-field").daterangepicker({
+    // Initialize date range picker in filter dropdown
+    $(".transfer-filter-daterangepicker").daterangepicker({
       callback: function(startDate, endDate, period){
         var starting_date = startDate.format('YYYY-MM-DD');
         var ending_date = endDate.format('YYYY-MM-DD');
         var title = starting_date + ' To ' + ending_date;
         $(this).val(title);
-        $('input[name="starting_date"]').val(starting_date);
-        $('input[name="ending_date"]').val(ending_date);
+        $('#transfer-filter-form input[name="starting_date"]').val(starting_date);
+        $('#transfer-filter-form input[name="ending_date"]').val(ending_date);
       }
     });
 
@@ -205,6 +502,262 @@
     var ending_date = $("input[name=ending_date]").val();
     var from_warehouse_id = $("#from_warehouse_id").val();
     var to_warehouse_id = $("#to_warehouse_id").val();
+    
+    // Initialize warehouse selectpickers in filter dropdown
+    $('#transfer-filter-from-warehouse-id, #transfer-filter-to-warehouse-id').selectpicker({
+        liveSearch: true,
+        liveSearchStyle: 'begins'
+    });
+    
+    $(document).ready(function() {
+        // Filter Dropdown Toggle
+        $('#transfer-filter-btn').on('click', function(e) {
+            e.stopPropagation();
+            $('#transfer-filter-dropdown').toggleClass('show');
+        });
+
+        // Close filter dropdown when clicking outside
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.transfer-filter-container').length && 
+                !$(e.target).closest('.daterangepicker').length &&
+                !$(e.target).closest('.bootstrap-select').length) {
+                $('#transfer-filter-dropdown').removeClass('show');
+            }
+        });
+
+        // Prevent closing filter dropdown when date picker calendar is clicked
+        $(document).on('click', '.daterangepicker', function(e) {
+            e.stopPropagation();
+        });
+
+        // Prevent closing filter dropdown when selectpicker dropdown is clicked
+        $(document).on('click', '.bootstrap-select', function(e) {
+            e.stopPropagation();
+        });
+
+        // Handle from warehouse selection change
+        $('#transfer-filter-from-warehouse-id').on('changed.bs.select', function (e, clickedIndex, isSelected, previousValue) {
+            var selectedValue = $(this).val();
+            var selectedText = $(this).find('option:selected').text();
+            
+            $('#transfer-filter-from-badges').empty();
+            
+            if (selectedValue == '0' || selectedValue == null) {
+                addLocationBadge('transfer-filter-from-badges', '0', '{{__('db.All Warehouse')}}');
+            } else {
+                addLocationBadge('transfer-filter-from-badges', selectedValue, selectedText);
+            }
+        });
+
+        // Handle to warehouse selection change
+        $('#transfer-filter-to-warehouse-id').on('changed.bs.select', function (e, clickedIndex, isSelected, previousValue) {
+            var selectedValue = $(this).val();
+            var selectedText = $(this).find('option:selected').text();
+            
+            $('#transfer-filter-to-badges').empty();
+            
+            if (selectedValue == '0' || selectedValue == null) {
+                addLocationBadge('transfer-filter-to-badges', '0', '{{__('db.All Warehouse')}}');
+            } else {
+                addLocationBadge('transfer-filter-to-badges', selectedValue, selectedText);
+            }
+        });
+
+        // Location badge removal
+        $(document).on('click', '.transfer-filter-badge-close', function(e) {
+            e.stopPropagation();
+            var badge = $(this).closest('.transfer-filter-location-badge');
+            var containerId = badge.closest('.transfer-filter-location-badges').attr('id');
+            badge.remove();
+            
+            if (containerId === 'transfer-filter-from-badges') {
+                $('#transfer-filter-from-warehouse-id').val('0').selectpicker('refresh');
+                if ($('#transfer-filter-from-badges .transfer-filter-location-badge').length === 0) {
+                    addLocationBadge('transfer-filter-from-badges', '0', '{{__('db.All Warehouse')}}');
+                }
+            } else {
+                $('#transfer-filter-to-warehouse-id').val('0').selectpicker('refresh');
+                if ($('#transfer-filter-to-badges .transfer-filter-location-badge').length === 0) {
+                    addLocationBadge('transfer-filter-to-badges', '0', '{{__('db.All Warehouse')}}');
+                }
+            }
+        });
+
+        // Function to add location badge
+        function addLocationBadge(containerId, value, text) {
+            $('#' + containerId + ' .transfer-filter-location-badge[data-value="' + value + '"]').remove();
+            
+            var badge = $('<span>')
+                .addClass('transfer-filter-location-badge')
+                .attr('data-value', value)
+                .html('<span class="transfer-filter-badge-text">' + text + '</span><span class="transfer-filter-badge-close">×</span>');
+            
+            $('#' + containerId).append(badge);
+        }
+
+        // Open warehouse selector when clicking on badges container
+        $('#transfer-filter-from-badges, #transfer-filter-to-badges').on('click', function(e) {
+            if ($(e.target).hasClass('transfer-filter-badge-close') || $(e.target).closest('.transfer-filter-badge-close').length) {
+                return;
+            }
+            var containerId = $(this).attr('id');
+            if (containerId === 'transfer-filter-from-badges') {
+                $('#transfer-filter-from-warehouse-id').selectpicker('toggle');
+            } else {
+                $('#transfer-filter-to-warehouse-id').selectpicker('toggle');
+            }
+        });
+
+        // Close filter dropdown only when form is submitted
+        $('#transfer-filter-form').on('submit', function(e) {
+            setTimeout(function() {
+                $('#transfer-filter-dropdown').removeClass('show');
+            }, 100);
+        });
+
+        // Connect new search input to DataTables
+        var searchTimeout;
+        $('.transfer-nav-search-input').on('keyup', function() {
+            var value = $(this).val();
+            var table = $('#transfer-table').DataTable();
+            
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(function() {
+                table.search(value).draw();
+            }, 300);
+        });
+
+        // Clear search on escape key
+        $('.transfer-nav-search-input').on('keydown', function(e) {
+            if (e.key === 'Escape') {
+                $(this).val('');
+                var table = $('#transfer-table').DataTable();
+                table.search('').draw();
+            }
+        });
+
+        // Show Row Dropdown Toggle
+        $('#transfer-show-row-btn').on('click', function(e) {
+            e.stopPropagation();
+            $('#transfer-show-row-dropdown').toggleClass('show');
+        });
+
+        // Close show row dropdown when clicking outside
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.transfer-show-row-container').length) {
+                $('#transfer-show-row-dropdown').removeClass('show');
+            }
+        });
+
+        // Show Row Option Click Handler
+        $(document).on('click', '.transfer-show-row-option', function(e) {
+            e.stopPropagation();
+            var option = $(this);
+            var column = option.data('column');
+            var table = $('#transfer-table').DataTable();
+            
+            if (option.hasClass('unchecked')) {
+                option.removeClass('unchecked');
+            } else {
+                option.addClass('unchecked');
+            }
+            
+            if (column === 'all') {
+                if (!option.hasClass('unchecked')) {
+                    $('.transfer-show-row-option').removeClass('unchecked');
+                } else {
+                    $('.transfer-show-row-option').addClass('unchecked');
+                }
+            } else {
+                if (option.hasClass('unchecked')) {
+                    $('.transfer-show-row-option[data-column="all"]').addClass('unchecked');
+                } else {
+                    var allChecked = true;
+                    $('.transfer-show-row-option').not('[data-column="all"]').each(function() {
+                        if ($(this).hasClass('unchecked')) {
+                            allChecked = false;
+                            return false;
+                        }
+                    });
+                    if (allChecked) {
+                        $('.transfer-show-row-option[data-column="all"]').removeClass('unchecked');
+                    }
+                }
+            }
+            
+            var columnMap = {
+                'date': 1,
+                'reference': 2,
+                'from_warehouse': 3,
+                'to_warehouse': 4,
+                'total_cost': 5,
+                'total_tax': 6,
+                'grand_total': 7,
+                'status': 8,
+                'is_sent': 9,
+                'actions': -1 // Will be calculated dynamically
+            };
+            
+            var columnIndex = -1;
+            
+            if (column === 'all') {
+                var show = !option.hasClass('unchecked');
+                table.columns(':gt(0)').visible(show);
+            } else {
+                columnIndex = columnMap[column];
+                if (columnIndex !== undefined && columnIndex >= 0) {
+                    var show = !option.hasClass('unchecked');
+                    table.column(columnIndex).visible(show);
+                }
+            }
+        });
+
+        // Export Dropdown Toggle
+        $('#transfer-export-btn').on('click', function(e) {
+            e.stopPropagation();
+            $('#transfer-export-dropdown').toggleClass('show');
+        });
+
+        // Close export dropdown when clicking outside
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.transfer-export-container').length) {
+                $('#transfer-export-dropdown').removeClass('show');
+            }
+        });
+
+        // Export Option Click Handler
+        $(document).on('click', '.transfer-export-option', function(e) {
+            e.stopPropagation();
+            var option = $(this);
+            var exportType = option.data('export');
+            var table = $('#transfer-table').DataTable();
+            
+            $('#transfer-export-dropdown').removeClass('show');
+            
+            var buttonIndex = -1;
+            switch(exportType) {
+                case 'pdf':
+                    buttonIndex = 0;
+                    break;
+                case 'xlsx':
+                    buttonIndex = 1;
+                    break;
+                case 'csv':
+                    buttonIndex = 2;
+                    break;
+                case 'print':
+                    buttonIndex = 3;
+                    break;
+            }
+            
+            if (buttonIndex >= 0) {
+                var button = table.button(buttonIndex);
+                if (button && button[0] && button[0].action) {
+                    button[0].action.call(button[0], e, table, button[0].node, button[0].conf);
+                }
+            }
+        });
+    });
 
     $('#transfer-table').DataTable( {
         "processing": true,
@@ -239,15 +792,19 @@
             {"data": "options"}
         ],
         'language': {
-
             'lengthMenu': '_MENU_ {{__("db.records per page")}}',
-             "info":      '<small>{{__("db.Showing")}} _START_ - _END_ (_TOTAL_)</small>',
+            "info":      '<span class="page-info">Page _PAGE_ of _PAGES_</span>',
+            "infoEmpty": '<span class="page-info">Page 0 of 0</span>',
+            "infoFiltered": '',
             "search":  '{{__("db.Search")}}',
             'paginate': {
                     'previous': '<i class="dripicons-chevron-left"></i>',
                     'next': '<i class="dripicons-chevron-right"></i>'
             }
         },
+        'pageLength': 10,
+        'pagingType': 'simple_numbers',
+        dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f>>rt',
         order:[['1', 'desc']],
         'columnDefs': [
             {
@@ -271,7 +828,6 @@
         ],
         'select': { style: 'multi',  selector: 'td:first-child'},
         'lengthMenu': [[10, 25, 50, -1], [10, 25, 50, "All"]],
-        dom: '<"row"lfB>rtip',
         rowId: 'ObjectID',
         buttons: [
             {
@@ -373,8 +929,168 @@
         drawCallback: function () {
             var api = this.api();
             datatable_sum(api, false);
+            updateCustomPagination(api);
+        },
+        initComplete: function() {
+            var api = this.api();
+            updateCustomPagination(api);
         }
     } );
+
+    // Custom Pagination Functions
+    function updateCustomPagination(api) {
+        var pageInfo = api.page.info();
+        var currentPage = pageInfo.page + 1;
+        var totalPages = pageInfo.pages;
+        var pageLength = pageInfo.length;
+
+        $('.transfer-pagination-info').text('Page ' + currentPage + ' of ' + totalPages);
+
+        var rowsText = pageLength === -1 ? 'All' : pageLength;
+        $('.transfer-pagination-rows-text').text(rowsText + ' data per row');
+
+        $('.transfer-pagination-prev').prop('disabled', currentPage === 1);
+        $('.transfer-pagination-next').prop('disabled', currentPage === totalPages || totalPages === 0);
+
+        generatePageNumbers(currentPage, totalPages, api);
+    }
+
+    function generatePageNumbers(currentPage, totalPages, api) {
+        var $middle = $('.transfer-pagination-middle');
+        $middle.find('.transfer-pagination-page, .transfer-pagination-ellipsis').remove();
+
+        var prevBtn = $middle.find('.transfer-pagination-prev');
+        var nextBtn = $middle.find('.transfer-pagination-next');
+
+        if (totalPages === 0) {
+            return;
+        }
+
+        if (totalPages <= 7) {
+            for (var i = 1; i <= totalPages; i++) {
+                var $btn = $('<button>')
+                    .addClass('transfer-pagination-btn transfer-pagination-page')
+                    .attr('type', 'button')
+                    .attr('data-page', i)
+                    .text(i);
+                if (i === currentPage) {
+                    $btn.addClass('active');
+                }
+                prevBtn.after($btn);
+            }
+        } else {
+            var $first = $('<button>')
+                .addClass('transfer-pagination-btn transfer-pagination-page')
+                .attr('type', 'button')
+                .attr('data-page', 1)
+                .text('1');
+            if (currentPage === 1) $first.addClass('active');
+            prevBtn.after($first);
+
+            if (currentPage > 3) {
+                prevBtn.after($('<span>').addClass('transfer-pagination-ellipsis').text('...'));
+            }
+
+            var startPage = Math.max(2, currentPage - 1);
+            var endPage = Math.min(totalPages - 1, currentPage + 1);
+
+            for (var i = startPage; i <= endPage; i++) {
+                var $btn = $('<button>')
+                    .addClass('transfer-pagination-btn transfer-pagination-page')
+                    .attr('type', 'button')
+                    .attr('data-page', i)
+                    .text(i);
+                if (i === currentPage) {
+                    $btn.addClass('active');
+                }
+                prevBtn.after($btn);
+            }
+
+            if (currentPage < totalPages - 2) {
+                prevBtn.after($('<span>').addClass('transfer-pagination-ellipsis').text('...'));
+            }
+
+            var $last = $('<button>')
+                .addClass('transfer-pagination-btn transfer-pagination-page')
+                .attr('type', 'button')
+                .attr('data-page', totalPages)
+                .text(totalPages);
+            if (currentPage === totalPages) $last.addClass('active');
+            prevBtn.after($last);
+        }
+    }
+
+    // Pagination button click handlers
+    $(document).on('click', '.transfer-pagination-page', function() {
+        var page = parseInt($(this).data('page')) - 1;
+        var table = $('#transfer-table').DataTable();
+        table.page(page).draw('page');
+    });
+
+    $(document).on('click', '.transfer-pagination-prev', function() {
+        if (!$(this).prop('disabled')) {
+            var table = $('#transfer-table').DataTable();
+            table.page('previous').draw('page');
+        }
+    });
+
+    $(document).on('click', '.transfer-pagination-next', function() {
+        if (!$(this).prop('disabled')) {
+            var table = $('#transfer-table').DataTable();
+            table.page('next').draw('page');
+        }
+    });
+
+    // Rows per page dropdown
+    $(document).on('click', '.transfer-pagination-rows', function(e) {
+        e.stopPropagation();
+        
+        $('.transfer-pagination-rows-dropdown').remove();
+        
+        var $dropdown = $('<div>').addClass('transfer-pagination-rows-dropdown');
+        var options = [10, 25, 50, -1];
+        var labels = ['10', '25', '50', 'All'];
+        
+        var table = $('#transfer-table').DataTable();
+        var currentLength = table.page.len();
+        
+        options.forEach(function(opt, index) {
+            var $option = $('<div>')
+                .addClass('transfer-pagination-rows-option')
+                .text(labels[index])
+                .data('value', opt);
+            if (opt === currentLength) {
+                $option.addClass('active');
+            }
+            $dropdown.append($option);
+        });
+
+        var $rows = $(this);
+        var offset = $rows.offset();
+        var containerOffset = $('.transfer-pagination-container').offset();
+        
+        $dropdown.css({
+            position: 'absolute',
+            top: offset.top - containerOffset.top + $rows.outerHeight() + 4,
+            right: containerOffset.left + $('.transfer-pagination-container').outerWidth() - offset.left - $rows.outerWidth(),
+            zIndex: 1000
+        });
+
+        $('.transfer-pagination-container').append($dropdown);
+
+        $dropdown.on('click', '.transfer-pagination-rows-option', function(e) {
+            e.stopPropagation();
+            var value = $(this).data('value');
+            table.page.len(value).draw();
+            $dropdown.remove();
+        });
+
+        setTimeout(function() {
+            $(document).one('click', function() {
+                $dropdown.remove();
+            });
+        }, 0);
+    });
 
 
     function datatable_sum(dt_selector, is_calling_first) {
@@ -456,4 +1172,950 @@
 
 </script>
 <script type="text/javascript" src="https://js.stripe.com/v3/"></script>
+@endpush
+
+@push('css')
+<style>
+    /* Transfer Page Header Container */
+    .transfer-page-header {
+        display: flex;
+        padding: 20px;
+        align-items: center;
+        gap: 20px;
+        align-self: stretch;
+        margin-bottom: 20px;
+    }
+
+    /* Transfer Page Title */
+    .transfer-page-title {
+        align-self: stretch;
+        color: var(--text-black-900, #000);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 28px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.56px;
+        margin: 0;
+        flex: 1;
+    }
+
+    /* Transfer Add Button */
+    .transfer-add-btn {
+        display: flex;
+        height: 40px;
+        padding: 0 20px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        transition: all 0.2s ease;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+    .transfer-add-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+        color: var(--Greyscale-0, #FFF);
+        text-decoration: none;
+    }
+
+    /* Transfer Navigation Container */
+    .transfer-nav-container {
+        display: flex;
+        padding: 0 20px 16px 20px;
+        justify-content: flex-end;
+        align-items: center;
+        align-self: stretch;
+    }
+
+    /* Transfer Navigation Right Side */
+    .transfer-nav-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    /* Transfer Navigation Dropdown Container */
+    .transfer-nav-dropdown {
+        position: relative;
+    }
+
+    /* Transfer Navigation Dropdown Button */
+    .transfer-nav-dropdown-btn {
+        display: flex;
+        height: 40px;
+        padding: 0 20px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--bg-white-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .transfer-nav-dropdown-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .transfer-nav-dropdown-btn:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset, 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Dropdown Icon */
+    .transfer-nav-dropdown-icon {
+        display: flex;
+        width: 20px;
+        height: 20px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .transfer-nav-dropdown-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Dropdown Text */
+    .transfer-nav-dropdown-text {
+        white-space: nowrap;
+    }
+
+    /* Dropdown Arrow */
+    .transfer-nav-dropdown-arrow {
+        display: flex;
+        width: 20px;
+        height: 20px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .transfer-nav-dropdown-arrow svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Show Row Button - Different text color */
+    .transfer-nav-dropdown-btn-show {
+        color: var(--text-black-900, #000);
+    }
+
+    /* Filter Icon - Smaller size */
+    .transfer-nav-filter-icon {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        justify-content: center;
+        align-items: center;
+        aspect-ratio: 1/1;
+        flex-shrink: 0;
+    }
+
+    .transfer-nav-filter-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Transfer Navigation Search Container */
+    .transfer-nav-search {
+        display: flex;
+        width: 200px;
+        height: 40px;
+        padding: 0 12px 0 16px;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        position: relative;
+    }
+
+    /* Search Icon */
+    .transfer-nav-search-icon {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+        aspect-ratio: 1/1;
+    }
+
+    .transfer-nav-search-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Search Input */
+    .transfer-nav-search-input {
+        flex: 1;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        padding: 0;
+    }
+
+    .transfer-nav-search-input::placeholder {
+        color: var(--Greyscale-300, #99A1AF);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    .transfer-nav-search-input:focus {
+        outline: none;
+    }
+
+    .transfer-nav-search:focus-within {
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset, 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Transfer Filter Container */
+    .transfer-filter-container {
+        position: relative;
+    }
+
+    /* Transfer Filter Dropdown */
+    .transfer-filter-dropdown {
+        display: none;
+        position: absolute;
+        width: 400px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        top: calc(100% + 8px);
+        right: 0;
+        z-index: 1000;
+    }
+
+    .transfer-filter-dropdown.show {
+        display: flex;
+    }
+
+    /* Filter Form - Full Width */
+    #transfer-filter-form {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+    }
+
+    /* Filter Section */
+    .transfer-filter-section {
+        display: flex;
+        padding: 12px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 12px;
+        align-self: stretch;
+    }
+
+    /* Filter Section Header */
+    .transfer-filter-section-header {
+        display: flex;
+        padding: 0;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 12px;
+        align-self: stretch;
+    }
+
+    /* Filter Section Title */
+    .transfer-filter-section-title {
+        color: var(--text-black-900, #000);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        margin: 0;
+    }
+
+    /* Filter Date Wrapper */
+    .transfer-filter-date-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        align-self: stretch;
+    }
+
+    /* Filter Date Display */
+    .transfer-filter-date-display {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        position: relative;
+        align-self: stretch;
+    }
+
+    .transfer-filter-daterangepicker {
+        flex: 1;
+        padding: 8px 40px 8px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: -0.14px;
+        cursor: pointer;
+        width: 100%;
+        align-self: stretch;
+    }
+
+    .transfer-filter-daterangepicker:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .transfer-filter-date-icon {
+        position: absolute;
+        right: 12px;
+        pointer-events: none;
+        display: flex;
+        width: 24px;
+        height: 24px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .transfer-filter-date-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Filter Location Wrapper */
+    .transfer-filter-location-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        align-self: stretch;
+        width: 100%;
+    }
+
+    /* Filter Location Badges Container */
+    .transfer-filter-location-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+        min-height: 40px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        cursor: pointer;
+        align-self: stretch;
+    }
+
+    /* Filter Location Badge */
+    .transfer-filter-location-badge {
+        display: flex;
+        padding: 4px 8px;
+        align-items: center;
+        gap: 8px;
+        border-radius: 6px;
+        border: 1px solid var(--Greyscale-50, #F3F4F6);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    .transfer-filter-badge-text {
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.12px;
+    }
+
+    .transfer-filter-badge-close {
+        color: var(--Greyscale-600, #4B5563);
+        cursor: pointer;
+        font-size: 16px;
+        line-height: 1;
+        padding-left: 4px;
+        transition: color 0.2s ease;
+    }
+
+    .transfer-filter-badge-close:hover {
+        color: var(--Greyscale-900, #030712);
+    }
+
+    /* Filter Submit Button */
+    .transfer-filter-submit-btn {
+        display: flex;
+        height: 40px;
+        padding: 0 20px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: none;
+        background: var(--Primary-500---Base, #2D71F8);
+        color: var(--Greyscale-0, #FFF);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        width: 100%;
+    }
+
+    .transfer-filter-submit-btn:hover {
+        background: #1e5fd8;
+    }
+
+    /* Show Row Container */
+    .transfer-show-row-container {
+        position: relative;
+    }
+
+    /* Show Row Dropdown */
+    .transfer-show-row-dropdown {
+        display: none;
+        position: absolute;
+        width: 163px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        top: calc(100% + 8px);
+        right: 0;
+        z-index: 1000;
+    }
+
+    .transfer-show-row-dropdown.show {
+        display: flex;
+    }
+
+    /* Show Row Option */
+    .transfer-show-row-option {
+        display: flex;
+        height: 36px;
+        padding: 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 8px;
+        background: var(--Greyscale-0, #FFF);
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .transfer-show-row-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Show Row Checkmark */
+    .transfer-show-row-checkmark {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        padding: 2.667px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 5.333px;
+        background: var(--Primary-500---Base, #2D71F8);
+        flex-shrink: 0;
+    }
+
+    .transfer-show-row-checkmark svg {
+        width: 10.667px;
+        height: 10.667px;
+    }
+
+    /* Show Row Text */
+    .transfer-show-row-text {
+        flex: 1 0 0;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+    }
+
+    /* Show Row Option - Unchecked State */
+    .transfer-show-row-option.unchecked .transfer-show-row-checkmark {
+        background: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .transfer-show-row-option.unchecked .transfer-show-row-checkmark svg {
+        display: none;
+    }
+
+    /* Export Container */
+    .transfer-export-container {
+        position: relative;
+    }
+
+    /* Export Dropdown */
+    .transfer-export-dropdown {
+        display: none;
+        position: absolute;
+        width: 202px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        top: calc(100% + 8px);
+        right: 0;
+        z-index: 1000;
+    }
+
+    .transfer-export-dropdown.show {
+        display: flex;
+    }
+
+    /* Export Option */
+    .transfer-export-option {
+        display: flex;
+        height: 36px;
+        padding: 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 8px;
+        background: var(--Greyscale-0, #FFF);
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .transfer-export-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Export Icon */
+    .transfer-export-icon {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        padding: 2px 2.667px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .transfer-export-icon svg {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+    }
+
+    /* Specific icon sizes */
+    .transfer-export-option[data-export="pdf"] .transfer-export-icon svg {
+        width: 12px;
+        height: 13px;
+    }
+
+    .transfer-export-option[data-export="xlsx"] .transfer-export-icon svg {
+        width: 16.007px;
+        height: 16.007px;
+    }
+
+    .transfer-export-option[data-export="csv"] .transfer-export-icon svg {
+        width: 13px;
+        height: 10px;
+    }
+
+    .transfer-export-option[data-export="print"] .transfer-export-icon svg {
+        width: 12.158px;
+        height: 12.159px;
+    }
+
+    /* Export Text */
+    .transfer-export-text {
+        flex: 1 0 0;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+    }
+
+    /* Table Responsive Container - No border */
+    .table-responsive {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Modern Table Design */
+    .modern-table {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        position: relative;
+    }
+    
+    .modern-table tbody td:last-child,
+    .modern-table thead th:last-child {
+        overflow: visible;
+    }
+
+    .modern-table thead {
+        background: #f8f9fa;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .modern-table thead th {
+        font-weight: 600;
+        font-size: 13px;
+        color: #030712;
+        padding: 12px 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        text-transform: none;
+        letter-spacing: 0;
+        vertical-align: middle;
+    }
+
+    .modern-table thead th:not(.not-exported) {
+        cursor: pointer;
+        position: relative;
+        user-select: none;
+    }
+
+    .modern-table thead th:not(.not-exported):hover {
+        background: #f1f3f5;
+    }
+
+    .modern-table tbody td {
+        padding: 14px 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        font-size: 14px;
+        color: #374151;
+        vertical-align: middle;
+    }
+
+    .modern-table tbody tr {
+        transition: background-color 0.15s ease;
+    }
+
+    .modern-table tbody tr:hover {
+        background: #f9fafb;
+    }
+
+    .modern-table tbody tr.selected {
+        background: #eff6ff;
+    }
+
+    .modern-table tfoot th {
+        background: #f8f9fa;
+        font-weight: 600;
+        padding: 12px 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    /* Checkbox styling */
+    .modern-table .checkbox {
+        margin: 0;
+    }
+
+    .modern-table .checkbox input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        accent-color: #2d71f8;
+    }
+
+    /* Transfer Content Sections */
+    .transfer-content-section {
+        width: 100%;
+    }
+
+    /* Transfer Pagination Container */
+    .transfer-pagination-container {
+        display: flex;
+        padding: 16px 0;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-radius: 0 0 8px 8px;
+        position: relative;
+    }
+
+    /* Pagination Left - Page Info */
+    .transfer-pagination-left {
+        display: flex;
+        width: 200px;
+        align-items: flex-end;
+        gap: 10px;
+    }
+
+    .transfer-pagination-info {
+        color: var(--Greyscale-400, #6A7282);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    /* Pagination Middle - Buttons */
+    .transfer-pagination-middle {
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+    }
+
+    /* Pagination Button Base */
+    .transfer-pagination-btn {
+        display: flex;
+        width: 32px;
+        height: 32px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 6px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 0.5px 1px 0 rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+        border: none;
+    }
+
+    .transfer-pagination-btn:hover:not(:disabled) {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .transfer-pagination-btn:disabled {
+        background: var(--Greyscale-100, #E5E7EB);
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    /* Previous/Next Buttons */
+    .transfer-pagination-prev,
+    .transfer-pagination-next {
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .transfer-pagination-prev:disabled {
+        background: var(--Greyscale-100, #E5E7EB);
+    }
+
+    /* Page Number Buttons */
+    .transfer-pagination-page {
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    .transfer-pagination-page.active {
+        border: 1px solid var(--Primary-500---Base, #2D71F8);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    .transfer-pagination-page:hover:not(.active) {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Pagination Ellipsis */
+    .transfer-pagination-ellipsis {
+        color: var(--Greyscale-400, #6A7282);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 0 4px;
+    }
+
+    /* Pagination Right - Rows Per Page */
+    .transfer-pagination-right {
+        display: flex;
+        align-items: center;
+    }
+
+    .transfer-pagination-rows {
+        display: flex;
+        height: 32px;
+        padding: 0 12px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+        border-radius: 6px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 0.5px 1px 0 rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .transfer-pagination-rows:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .transfer-pagination-rows-text {
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.12px;
+    }
+
+    .transfer-pagination-rows-arrow {
+        display: flex;
+        width: 20px;
+        height: 20px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .transfer-pagination-rows-arrow svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Hide default DataTables pagination */
+    .dataTables_wrapper .dataTables_paginate {
+        display: none !important;
+    }
+
+    .dataTables_wrapper .dataTables_info {
+        display: none !important;
+    }
+
+    .dataTables_wrapper .dataTables_length {
+        display: none !important;
+    }
+
+    /* Hide default DataTables buttons toolbar */
+    .dataTables_wrapper .dt-buttons {
+        display: none !important;
+    }
+
+    /* Hide default DataTables search box */
+    .dataTables_wrapper .dataTables_filter {
+        display: none !important;
+    }
+
+    /* Rows Per Page Dropdown */
+    .transfer-pagination-rows-dropdown {
+        position: absolute;
+        background: var(--Greyscale-0, #FFF);
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        border-radius: 8px;
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        padding: 4px;
+        min-width: 120px;
+        z-index: 1000;
+    }
+
+    .transfer-pagination-rows-option {
+        padding: 8px 12px;
+        cursor: pointer;
+        border-radius: 6px;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        transition: background 0.2s ease;
+    }
+
+    .transfer-pagination-rows-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .transfer-pagination-rows-option.active {
+        background: var(--Primary-50, #EFF6FF);
+        color: var(--Primary-500---Base, #2D71F8);
+    }
+</style>
 @endpush
