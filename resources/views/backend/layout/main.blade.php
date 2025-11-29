@@ -808,10 +808,16 @@
         <div class="modal-content">
           <div class="modal-header">
             <h5 id="exampleModalLabel" class="modal-title">{{ __('Add Expense') }}</h5>
-            <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+            <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+              <span aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
           </div>
           <div class="modal-body">
-            <p class="italic"><small>{{ __('The field labels marked with * are required input fields') }}.</small></p>
             {!! Form::open(['route' => 'expenses.store', 'method' => 'post']) !!}
             <?php
             $lims_expense_category_list = DB::table('expense_categories')->where('is_active', true)->get();
@@ -826,48 +832,79 @@
             ?>
             <div class="row">
               <div class="col-md-6 form-group">
-                <label>{{ __('Date') }}</label>
-                <input type="text" name="created_at" class="form-control date" placeholder="{{__('db.Choose date')}}" />
+                <label class="expense-date-label">{{ __('Date') }}</label>
+                <div class="expense-date-input-wrapper">
+                  <input type="text" name="created_at" class="form-control date expense-date-input" placeholder="{{__('db.Choose date')}}" />
+                  <span class="expense-date-icon">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M6.25278 2.50195V5.00299" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M13.756 2.50195V5.00299" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M2.50122 7.92075H17.5075" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <rect x="2.50122" y="3.75195" width="15.0062" height="13.7557" rx="3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </div>
               </div>
               <div class="col-md-6 form-group">
-                <label>{{ __('Expense Category') }} *</label>
-                <select name="expense_category_id" class="selectpicker form-control" required data-live-search="true" data-live-search-style="begins" title="Select Expense Category...">
-                  @foreach($lims_expense_category_list as $expense_category)
-                  <option value="{{$expense_category->id}}">{{$expense_category->name . ' (' . $expense_category->code. ')'}}</option>
-                  @endforeach
-                </select>
+                <label class="expense-category-label">{{ __('Expense Category') }} *</label>
+                <div class="expense-category-wrapper">
+                  <select name="expense_category_id" class="selectpicker form-control expense-category-select" required data-live-search="true" data-live-search-style="begins" title="Select category ...">
+                    @foreach($lims_expense_category_list as $expense_category)
+                    <option value="{{$expense_category->id}}">{{$expense_category->name . ' (' . $expense_category->code. ')'}}</option>
+                    @endforeach
+                  </select>
+                  <span class="expense-category-arrow">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M6 9L12 15L18 9" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </div>
               </div>
               <div class="col-md-6 form-group">
-                <label>{{ __('Warehouse') }} *</label>
-                <select name="warehouse_id" class="selectpicker form-control" required data-live-search="true" data-live-search-style="begins" title="Select Warehouse...">
-                  @foreach($lims_warehouse_list as $warehouse)
-                  <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
-                  @endforeach
-                </select>
+                <label class="expense-warehouse-label">{{ __('Warehouse') }} *</label>
+                <div class="expense-warehouse-wrapper">
+                  <select name="warehouse_id" class="selectpicker form-control expense-warehouse-select" required data-live-search="true" data-live-search-style="begins" title="Select warehouse ...">
+                    @foreach($lims_warehouse_list as $warehouse)
+                    <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
+                    @endforeach
+                  </select>
+                  <span class="expense-warehouse-arrow">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M6 9L12 15L18 9" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </div>
               </div>
               <div class="col-md-6 form-group">
-                <label>{{ __('Amount') }} *</label>
-                <input type="number" name="amount" step="any" required class="form-control">
+                <label class="expense-amount-label">{{ __('Expense Amount') }} *</label>
+                <input type="number" name="amount" step="any" required class="form-control expense-amount-input">
               </div>
               <div class="col-md-6 form-group">
-                <label> {{ __('Account') }}</label>
-                <select class="form-control selectpicker" name="account_id">
-                  @foreach($lims_account_list as $account)
-                  @if($account->is_default)
-                  <option selected value="{{$account->id}}">{{$account->name}} [{{$account->account_no}}]</option>
-                  @else
-                  <option value="{{$account->id}}">{{$account->name}} [{{$account->account_no}}]</option>
-                  @endif
-                  @endforeach
-                </select>
+                <label class="expense-account-label"> {{ __('Account') }}</label>
+                <div class="expense-account-wrapper">
+                  <select class="form-control selectpicker expense-account-select" name="account_id" title="Select account ...">
+                    @foreach($lims_account_list as $account)
+                    @if($account->is_default)
+                    <option selected value="{{$account->id}}">{{$account->name}} [{{$account->account_no}}]</option>
+                    @else
+                    <option value="{{$account->id}}">{{$account->name}} [{{$account->account_no}}]</option>
+                    @endif
+                    @endforeach
+                  </select>
+                  <span class="expense-account-arrow">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M6 9L12 15L18 9" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </div>
               </div>
             </div>
             <div class="form-group">
-              <label>{{ __('Note') }}</label>
-              <textarea name="note" rows="3" class="form-control"></textarea>
+              <label class="expense-note-label">{{ __('Note') }}</label>
+              <textarea name="note" rows="3" class="form-control expense-note-input"></textarea>
             </div>
-            <div class="form-group">
-              <button type="submit" class="btn btn-primary">{{ __('submit') }}</button>
+            <div class="expense-submit-btn-container">
+              <button type="submit" class="expense-submit-btn">{{ __('Add New Expense') }}</button>
             </div>
             {{ Form::close() }}
           </div>

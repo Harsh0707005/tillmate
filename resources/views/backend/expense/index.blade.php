@@ -12,7 +12,7 @@
                 <button class="btn expense-add-btn" id="expense-add-btn" data-toggle="modal" data-target="#expense-modal">+ Add Expense</button>
             @endif
             <button class="btn expense-add-btn" id="expense-category-add-btn" data-toggle="modal" data-target="#expense-category-createModal" style="display: none;">+ Add Expense Category</button>
-            </div>
+        </div>
         
         <!-- Expense Navigation Container -->
         <div class="expense-nav-container">
@@ -260,119 +260,77 @@
                                     <path d="M7.95825 12.6257C7.96492 12.0357 8.06492 11.4823 8.24359 10.9763C8.70092 9.68098 9.68025 8.70232 10.9756 8.24432C11.4816 8.06565 12.0349 7.96565 12.6249 7.95898" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="expense-export-text">Print Purchase List</span>
+                            <span class="expense-export-text">Print Expense List</span>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-        
-        <!-- Old filter card - hidden, functionality moved to filter dropdown -->
-        <div class="card" style="display: none;">
-            {!! Form::open(['route' => 'expenses.index', 'method' => 'get', 'id' => 'old-filter-form']) !!}
-            <div class="row mb-3">
-                <div class="col-md-4 offset-md-2 mt-3">
-                    <div class="form-group row">
-                        <label class="d-tc mt-2"><strong>{{__('db.Choose Your Date')}}</strong> &nbsp;</label>
-                        <div class="d-tc">
-                            <div class="input-group">
-                                <input type="text" class="daterangepicker-field form-control" value="{{$starting_date}} To {{$ending_date}}" required />
-                                <input type="hidden" name="starting_date" value="{{$starting_date}}" />
-                                <input type="hidden" name="ending_date" value="{{$ending_date}}" />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4 mt-3 @if(\Auth::user()->role_id > 2){{'d-none'}}@endif">
-                    <div class="form-group row">
-                        <label class="d-tc mt-2"><strong>{{__('db.Choose Warehouse')}}</strong> &nbsp;</label>
-                        <div class="d-tc">
-                            <select id="warehouse_id" name="warehouse_id" class="selectpicker form-control" data-live-search="true" data-live-search-style="begins" >
-                                <option value="0">{{__('db.All Warehouse')}}</option>
-                                @foreach($lims_warehouse_list as $warehouse)
-                                    @if($warehouse->id == $warehouse_id)
-                                        <option selected value="{{$warehouse->id}}">{{$warehouse->name}}</option>
-                                    @else
-                                        <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
-                                    @endif
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-2 mt-3">
-                    <div class="form-group">
-                        <button class="btn btn-primary" type="submit">{{__('db.submit')}}</button>
-                    </div>
-                </div>
-            </div>
-            {!! Form::close() !!}
         </div>
     </div>
     
     <!-- Expense List Content -->
     <div class="expense-content-section" id="expense-list-content">
-    <div class="table-responsive">
-        <table id="expense-table" class="table expense-list modern-table" style="width: 100%">
-            <thead>
-                <tr>
-                    <th class="not-exported"></th>
-                    <th>{{__('db.date')}}</th>
-                    <th>{{__('db.reference')}} No</th>
-                    <th>{{__('db.Warehouse')}}</th>
-                    <th>{{__('db.category')}}</th>
-                    <th>{{__('db.Amount')}}</th>
-                    <th>{{__('db.Note')}}</th>
-                    <th class="not-exported">{{__('db.action')}}</th>
-                </tr>
-            </thead>
-            <tfoot class="tfoot active">
-                <th></th>
-                <th>{{__('db.Total')}}</th>
-                <th></th>
-                <th></th>
-                <th></th>
-                <th></th>
-                <th></th>
-                <th></th>
-            </tfoot>
-        </table>
-    </div>
-    
-    <!-- Pagination Container -->
-    <div class="expense-pagination-container">
-        <!-- Left: Page Info -->
-        <div class="expense-pagination-left">
-            <span class="expense-pagination-info">Page 1 of 1</span>
+        <div class="table-responsive">
+            <table id="expense-table" class="table expense-list modern-table" style="width: 100%">
+                <thead>
+                    <tr>
+                        <th class="not-exported"></th>
+                        <th>{{__('db.date')}}</th>
+                        <th>{{__('db.reference')}} No</th>
+                        <th>{{__('db.Warehouse')}}</th>
+                        <th>{{__('db.category')}}</th>
+                        <th>{{__('db.Amount')}}</th>
+                        <th>{{__('db.Note')}}</th>
+                        <th class="not-exported">{{__('db.action')}}</th>
+                    </tr>
+                </thead>
+                <tfoot class="tfoot active">
+                    <th></th>
+                    <th>{{__('db.Total')}}</th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                </tfoot>
+            </table>
         </div>
         
-        <!-- Middle: Pagination Buttons -->
-        <div class="expense-pagination-middle">
-            <button class="expense-pagination-btn expense-pagination-prev" type="button" disabled>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </button>
-            <!-- Page numbers will be dynamically generated -->
-            <button class="expense-pagination-btn expense-pagination-next" type="button">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </button>
-        </div>
-        
-        <!-- Right: Rows Per Page -->
-        <div class="expense-pagination-right">
-            <div class="expense-pagination-rows">
-                <span class="expense-pagination-rows-text">10 data per row</span>
-                <span class="expense-pagination-rows-arrow">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                        <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Pagination Container -->
+        <div class="expense-pagination-container">
+            <!-- Left: Page Info -->
+            <div class="expense-pagination-left">
+                <span class="expense-pagination-info">Page 1 of 1</span>
+            </div>
+            
+            <!-- Middle: Pagination Buttons -->
+            <div class="expense-pagination-middle">
+                <button class="expense-pagination-btn expense-pagination-prev" type="button" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
-                </span>
+                </button>
+                <!-- Page numbers will be dynamically generated -->
+                <button class="expense-pagination-btn expense-pagination-next" type="button">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Right: Rows Per Page -->
+            <div class="expense-pagination-right">
+                <div class="expense-pagination-rows">
+                    <span class="expense-pagination-rows-text">10 data per row</span>
+                    <span class="expense-pagination-rows-arrow">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </div>
             </div>
         </div>
-    </div>
     </div>
     
     <!-- Expense Categories Content -->
@@ -461,89 +419,89 @@
                     else
                         $lims_warehouse_list = DB::table('warehouses')->where('is_active', true)->get();
                 ?>
-                      <input type="hidden" name="expense_id">
-                  <div class="edit-modal-form-row">
-                        <div class="col-md-6 form-group">
-                          <label class="expense-date-label">{{__('db.date')}}</label>
-                          <div class="expense-date-input-wrapper">
-                              <input type="text" name="created_at" class="form-control date expense-date-input" placeholder="{{__('db.Choose date')}}"/>
-                              <span class="expense-date-icon">
-                                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                      <path d="M6.25278 2.50195V5.00299" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                                      <path d="M13.756 2.50195V5.00299" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                                      <path d="M2.50122 7.92075H17.5075" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                      <rect x="2.50122" y="3.75195" width="15.0062" height="13.7557" rx="3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                  </svg>
-                              </span>
-                          </div>
+                <input type="hidden" name="expense_id">
+                <div class="edit-modal-form-row">
+                    <div class="col-md-6 form-group">
+                        <label class="expense-date-label">{{__('db.date')}}</label>
+                        <div class="expense-date-input-wrapper">
+                            <input type="text" name="created_at" class="form-control date expense-date-input" placeholder="{{__('db.Choose date')}}"/>
+                            <span class="expense-date-icon">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M6.25278 2.50195V5.00299" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M13.756 2.50195V5.00299" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2.50122 7.92075H17.5075" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="2.50122" y="3.75195" width="15.0062" height="13.7557" rx="3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
                         </div>
-                        <div class="col-md-6 form-group">
-                          <label class="expense-category-label">{{__('db.Expense Category')}} *</label>
-                          <div class="expense-category-wrapper">
-                              <select name="expense_category_id" class="selectpicker form-control expense-category-select" required data-live-search="true" data-live-search-style="begins" title="Select category ...">
+                    </div>
+                    <div class="col-md-6 form-group">
+                        <label class="expense-category-label">{{__('db.Expense Category')}} *</label>
+                        <div class="expense-category-wrapper">
+                            <select name="expense_category_id" class="selectpicker form-control expense-category-select" required data-live-search="true" data-live-search-style="begins" title="Select category ...">
                                 @foreach($lims_expense_category_list as $expense_category)
                                 <option value="{{$expense_category->id}}">{{$expense_category->name . ' (' . $expense_category->code. ')'}}</option>
                                 @endforeach
                             </select>
-                              <span class="expense-category-arrow">
-                                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                      <path d="M6 9L12 15L18 9" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                  </svg>
-                              </span>
+                            <span class="expense-category-arrow">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M6 9L12 15L18 9" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
                         </div>
-                        </div>
-                  </div>
-                  <div class="edit-modal-form-row">
-                        <div class="col-md-6 form-group">
-                          <label class="expense-warehouse-label">{{__('db.Warehouse')}} *</label>
-                          <div class="expense-warehouse-wrapper">
-                              <select name="warehouse_id" class="selectpicker form-control expense-warehouse-select" required data-live-search="true" data-live-search-style="begins" title="Select warehouse ...">
+                    </div>
+                </div>
+                <div class="edit-modal-form-row">
+                    <div class="col-md-6 form-group">
+                        <label class="expense-warehouse-label">{{__('db.Warehouse')}} *</label>
+                        <div class="expense-warehouse-wrapper">
+                            <select name="warehouse_id" class="selectpicker form-control expense-warehouse-select" required data-live-search="true" data-live-search-style="begins" title="Select warehouse ...">
                                 @foreach($lims_warehouse_list as $warehouse)
                                 <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
                                 @endforeach
                             </select>
-                              <span class="expense-warehouse-arrow">
-                                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                      <path d="M6 9L12 15L18 9" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                  </svg>
-                              </span>
-                        </div>
-                        </div>
-                        <div class="col-md-6 form-group">
-                          <label class="expense-amount-label">{{__('Expense Amount')}} *</label>
-                          <input type="number" name="amount" step="any" required class="form-control expense-amount-input" style="width: 100%;">
-                      </div>
-                  </div>
-                  <div class="edit-modal-form-row">
-                      <div class="col-md-12 form-group">
-                          <label class="expense-account-label"> {{__('db.Account')}}</label>
-                          <div class="expense-account-wrapper">
-                              <select class="form-control selectpicker expense-account-select" name="account_id" title="Select account ...">
-                            @foreach($lims_account_list as $account)
-                                @if($account->is_default)
-                                <option selected value="{{$account->id}}">{{$account->name}} [{{$account->account_no}}]</option>
-                                @else
-                                <option value="{{$account->id}}">{{$account->name}} [{{$account->account_no}}]</option>
-                                @endif
-                            @endforeach
-                            </select>
-                              <span class="expense-account-arrow">
-                                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                      <path d="M6 9L12 15L18 9" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                  </svg>
-                              </span>
+                            <span class="expense-warehouse-arrow">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M6 9L12 15L18 9" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
                         </div>
                     </div>
-                  </div>
-                  <div class="edit-modal-form-row">
-                      <div class="col-md-12 form-group">
-                          <label class="expense-note-label">{{__('db.Note')}}</label>
-                          <textarea name="note" rows="3" class="form-control expense-note-input"></textarea>
-                      </div>
-                  </div>
-                  <div class="expense-submit-btn-container">
-                      <button type="submit" class="expense-submit-btn">{{__('Save Changes')}}</button>
-                  </div>
+                    <div class="col-md-6 form-group">
+                        <label class="expense-amount-label">{{__('Expense Amount')}} *</label>
+                        <input type="number" name="amount" step="any" required class="form-control expense-amount-input" style="width: 100%;">
+                    </div>
+                </div>
+                <div class="edit-modal-form-row">
+                    <div class="col-md-12 form-group">
+                        <label class="expense-account-label"> {{__('db.Account')}}</label>
+                        <div class="expense-account-wrapper">
+                            <select class="form-control selectpicker expense-account-select" name="account_id" title="Select account ...">
+                                @foreach($lims_account_list as $account)
+                                    @if($account->is_default)
+                                    <option selected value="{{$account->id}}">{{$account->name}} [{{$account->account_no}}]</option>
+                                    @else
+                                    <option value="{{$account->id}}">{{$account->name}} [{{$account->account_no}}]</option>
+                                    @endif
+                                @endforeach
+                            </select>
+                            <span class="expense-account-arrow">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M6 9L12 15L18 9" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="edit-modal-form-row">
+                    <div class="col-md-12 form-group">
+                        <label class="expense-note-label">{{__('db.Note')}}</label>
+                        <textarea name="note" rows="3" class="form-control expense-note-input"></textarea>
+                    </div>
+                </div>
+                <div class="expense-submit-btn-container">
+                    <button type="submit" class="expense-submit-btn">{{__('Save Changes')}}</button>
+                </div>
                 {{ Form::close() }}
             </div>
         </div>
@@ -631,6 +589,2017 @@
     </div>
 </div>
 
+@push('css')
+<style>
+    /* Expense Page Header Container */
+    .expense-page-header {
+        display: flex;
+        padding: 20px;
+        align-items: center;
+        gap: 20px;
+        align-self: stretch;
+        margin-bottom: 20px;
+    }
+
+    /* Expense Page Title */
+    .expense-page-title {
+        align-self: stretch;
+        color: var(--text-black-900, #000);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 28px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%; /* 33.6px */
+        letter-spacing: -0.56px;
+        margin: 0;
+        flex: 1;
+    }
+
+    /* Expense Add Button */
+    .expense-add-btn {
+        display: flex;
+        height: 40px;
+        padding: 0 20px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        transition: all 0.2s ease;
+        white-space: nowrap;
+    }
+
+    .expense-add-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+        color: var(--Greyscale-0, #FFF);
+    }
+
+    .expense-add-btn:active {
+        background: #1a5bc4;
+        box-shadow: 0 0 0 1px #164fa0, 0 0 0 2px #0c4088, 0 3px 1px 0 rgba(16, 24, 40, 0.1);
+    }
+
+    .expense-add-btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
+    }
+
+    /* Expense Navigation Container */
+    .expense-nav-container {
+        display: flex;
+        padding: 0 20px 16px 20px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+    }
+
+    /* Expense Navigation Tabs Container */
+    .expense-nav-tabs {
+        display: flex;
+        padding: 4px;
+        align-items: center;
+        gap: 4px;
+        border-radius: 8px;
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Expense Navigation Tab Button */
+    .expense-nav-tab {
+        display: flex;
+        padding: 8px 12px;
+        justify-content: center;
+        align-items: center;
+        gap: 2px;
+        border-radius: 6px;
+        opacity: 0.8;
+        color: #303030;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    /* Active Navigation Tab */
+    .expense-nav-tab-active {
+        border: 1px solid #F5F5F5;
+        opacity: 0.8;
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.10);
+        color: var(--Greyscale-900, #030712);
+    }
+
+    .expense-nav-tab:hover {
+        opacity: 1;
+    }
+
+    /* Expense Navigation Right Side */
+    .expense-nav-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    /* Expense Navigation Dropdown Container */
+    .expense-nav-dropdown {
+        position: relative;
+    }
+
+    /* Expense Navigation Dropdown Button */
+    .expense-nav-dropdown-btn {
+        display: flex;
+        height: 40px;
+        padding: 0 20px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--bg-white-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .expense-nav-dropdown-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .expense-nav-dropdown-btn:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset, 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Dropdown Icon */
+    .expense-nav-dropdown-icon {
+        display: flex;
+        width: 20px;
+        height: 20px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .expense-nav-dropdown-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Dropdown Text */
+    .expense-nav-dropdown-text {
+        white-space: nowrap;
+    }
+
+    /* Dropdown Arrow */
+    .expense-nav-dropdown-arrow {
+        display: flex;
+        width: 20px;
+        height: 20px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .expense-nav-dropdown-arrow svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Show Row Button - Different text color */
+    .expense-nav-dropdown-btn-show {
+        color: var(--text-black-900, #000);
+    }
+
+    /* Filter Icon - Smaller size */
+    .expense-nav-filter-icon {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        justify-content: center;
+        align-items: center;
+        aspect-ratio: 1/1;
+        flex-shrink: 0;
+    }
+
+    .expense-nav-filter-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Expense Navigation Search Container */
+    .expense-nav-search {
+        display: flex;
+        width: 200px;
+        height: 40px;
+        padding: 0 12px 0 16px;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        position: relative;
+    }
+
+    /* Search Icon */
+    .expense-nav-search-icon {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+        aspect-ratio: 1/1;
+    }
+
+    .expense-nav-search-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Search Input */
+    .expense-nav-search-input {
+        flex: 1;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        padding: 0;
+    }
+
+    .expense-nav-search-input::placeholder {
+        color: var(--Greyscale-300, #99A1AF);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    .expense-nav-search-input:focus {
+        outline: none;
+    }
+
+    .expense-nav-search:focus-within {
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset, 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Expense Filter Container */
+    .expense-filter-container {
+        position: relative;
+    }
+
+    /* Expense Filter Dropdown */
+    .expense-filter-dropdown {
+        display: none;
+        position: absolute;
+        width: 400px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        top: calc(100% + 8px);
+        right: 0;
+        z-index: 1000;
+    }
+
+    .expense-filter-dropdown.show {
+        display: flex;
+    }
+
+    /* Filter Form - Full Width */
+    #expense-filter-form {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+    }
+
+    /* Filter Section */
+    .expense-filter-section {
+        display: flex;
+        padding: 12px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 12px;
+        align-self: stretch;
+    }
+
+    /* Filter Section Header */
+    .expense-filter-section-header {
+        display: flex;
+        padding: 0;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 12px;
+        align-self: stretch;
+    }
+
+    /* Filter Section Title */
+    .expense-filter-section-title {
+        color: var(--text-black-900, #000);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        margin: 0;
+    }
+
+    /* Filter Date Wrapper */
+    .expense-filter-date-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        align-self: stretch;
+    }
+
+    /* Filter Date Display */
+    .expense-filter-date-display {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        position: relative;
+        align-self: stretch;
+    }
+
+    .expense-filter-daterangepicker {
+        flex: 1;
+        padding: 8px 40px 8px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 150%; /* 21px */
+        letter-spacing: -0.14px;
+        cursor: pointer;
+        width: 100%;
+        align-self: stretch;
+    }
+
+    .expense-filter-daterangepicker:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .expense-filter-date-icon {
+        position: absolute;
+        right: 12px;
+        pointer-events: none;
+        display: flex;
+        width: 24px;
+        height: 24px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .expense-filter-date-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Filter Location Wrapper */
+    .expense-filter-location-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        align-self: stretch;
+        width: 100%;
+    }
+
+    /* Filter Location Badges Container */
+    .expense-filter-location-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+        min-height: 40px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        cursor: pointer;
+        align-self: stretch;
+    }
+
+    /* Filter Location Badge */
+    .expense-filter-location-badge {
+        display: flex;
+        padding: 4px 8px;
+        align-items: center;
+        gap: 8px;
+        border-radius: 6px;
+        border: 1px solid var(--Greyscale-50, #F3F4F6);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    .expense-filter-badge-text {
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%; /* 18px */
+        letter-spacing: -0.12px;
+    }
+
+    .expense-filter-badge-close {
+        color: var(--Greyscale-600, #4B5563);
+        cursor: pointer;
+        font-size: 16px;
+        line-height: 1;
+        padding-left: 4px;
+        transition: color 0.2s ease;
+    }
+
+    .expense-filter-badge-close:hover {
+        color: var(--Greyscale-900, #030712);
+    }
+
+    /* Filter Location Select (Hidden) */
+    .expense-filter-location-select {
+        display: none;
+    }
+
+    /* Filter Submit Button */
+    .expense-filter-submit-btn {
+        display: flex;
+        height: 40px;
+        padding: 0 20px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: none;
+        background: var(--Primary-500---Base, #2D71F8);
+        color: var(--Greyscale-0, #FFF);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        width: 100%;
+    }
+
+    .expense-filter-submit-btn:hover {
+        background: #1e5fd8;
+    }
+
+    /* Show Row Container */
+    .expense-show-row-container {
+        position: relative;
+    }
+
+    /* Show Row Dropdown */
+    .expense-show-row-dropdown {
+        display: none;
+        position: absolute;
+        width: 163px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        top: calc(100% + 8px);
+        right: 0;
+        z-index: 1000;
+    }
+
+    .expense-show-row-dropdown.show {
+        display: flex;
+    }
+
+    /* Show Row Option */
+    .expense-show-row-option {
+        display: flex;
+        height: 36px;
+        padding: 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 8px;
+        background: var(--Greyscale-0, #FFF);
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .expense-show-row-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Show Row Checkmark */
+    .expense-show-row-checkmark {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        padding: 2.667px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 5.333px;
+        background: var(--Primary-500---Base, #2D71F8);
+        flex-shrink: 0;
+    }
+
+    .expense-show-row-checkmark svg {
+        width: 10.667px;
+        height: 10.667px;
+    }
+
+    /* Show Row Text */
+    .expense-show-row-text {
+        flex: 1 0 0;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+    }
+
+    /* Show Row Option - Unchecked State */
+    .expense-show-row-option.unchecked .expense-show-row-checkmark {
+        background: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .expense-show-row-option.unchecked .expense-show-row-checkmark svg {
+        display: none;
+    }
+
+    /* Export Container */
+    .expense-export-container {
+        position: relative;
+    }
+
+    /* Export Dropdown */
+    .expense-export-dropdown {
+        display: none;
+        position: absolute;
+        width: 202px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        top: calc(100% + 8px);
+        right: 0;
+        z-index: 1000;
+    }
+
+    .expense-export-dropdown.show {
+        display: flex;
+    }
+
+    /* Export Option */
+    .expense-export-option {
+        display: flex;
+        height: 36px;
+        padding: 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 8px;
+        background: var(--Greyscale-0, #FFF);
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .expense-export-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Export Icon */
+    .expense-export-icon {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        padding: 2px 2.667px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .expense-export-icon svg {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+    }
+
+    /* Specific icon sizes */
+    .expense-export-option[data-export="pdf"] .expense-export-icon svg {
+        width: 12px;
+        height: 13px;
+    }
+
+    .expense-export-option[data-export="xlsx"] .expense-export-icon svg {
+        width: 16.007px;
+        height: 16.007px;
+    }
+
+    .expense-export-option[data-export="csv"] .expense-export-icon svg {
+        width: 13px;
+        height: 10px;
+    }
+
+    .expense-export-option[data-export="print"] .expense-export-icon svg {
+        width: 12.158px;
+        height: 12.159px;
+    }
+
+    /* Export Text */
+    .expense-export-text {
+        flex: 1 0 0;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+    }
+
+    /* Table Responsive Container - No border */
+    .table-responsive {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Modern Table Design - Border on table itself */
+    .modern-table {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        position: relative;
+    }
+    
+    /* Ensure action menu cells allow overflow for dropdown */
+    .modern-table tbody td:last-child,
+    .modern-table thead th:last-child {
+        overflow: visible;
+    }
+
+    .modern-table thead {
+        background: #f8f9fa;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .modern-table thead th {
+        font-weight: 600;
+        font-size: 13px;
+        color: #030712;
+        padding: 12px 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        text-transform: none;
+        letter-spacing: 0;
+        vertical-align: middle;
+    }
+
+    .modern-table thead th:not(.not-exported) {
+        cursor: pointer;
+        position: relative;
+        user-select: none;
+    }
+
+    .modern-table thead th:not(.not-exported):hover {
+        background: #f1f3f5;
+    }
+
+    /* Sort icons */
+    .modern-table thead th.sorting:before,
+    .modern-table thead th.sorting:after,
+    .modern-table thead th.sorting_asc:before,
+    .modern-table thead th.sorting_asc:after,
+    .modern-table thead th.sorting_desc:before,
+    .modern-table thead th.sorting_desc:after {
+        opacity: 0.5;
+        font-size: 10px;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .modern-table thead th.sorting_asc:before,
+    .modern-table thead th.sorting_desc:after {
+        opacity: 1;
+    }
+
+    .modern-table tbody td {
+        padding: 14px 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        font-size: 14px;
+        color: #374151;
+        vertical-align: middle;
+    }
+
+    .modern-table tbody tr {
+        transition: background-color 0.15s ease;
+    }
+
+    .modern-table tbody tr:hover {
+        background: #f9fafb;
+    }
+
+    .modern-table tbody tr.selected {
+        background: #eff6ff;
+    }
+
+    .modern-table tfoot th {
+        background: #f8f9fa;
+        font-weight: 600;
+        padding: 12px 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    /* Checkbox styling */
+    .modern-table .checkbox {
+        margin: 0;
+    }
+
+    .modern-table .checkbox input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        accent-color: #2d71f8;
+    }
+
+    /* Expense Action Menu Container */
+    .expense-action-menu-container {
+        position: relative;
+        display: inline-block;
+        z-index: 1;
+    }
+
+    /* Action Menu Button (Three Dots) */
+    .expense-action-menu-btn {
+        display: flex;
+        width: 32px;
+        height: 32px;
+        justify-content: center;
+        align-items: center;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        color: var(--Greyscale-900, #030712);
+        padding: 0;
+        border-radius: 4px;
+        transition: background 0.2s ease;
+    }
+
+    .expense-action-menu-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .expense-action-menu-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Action Menu Dropdown */
+    .expense-action-menu-dropdown {
+        display: none;
+        position: fixed;
+        width: 202px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        z-index: 99999;
+    }
+
+    .expense-action-menu-dropdown.show {
+        display: flex;
+    }
+
+    /* Action Menu Option */
+    .expense-action-menu-option {
+        display: flex;
+        height: 36px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .expense-action-menu-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .expense-action-menu-option svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+
+    .expense-action-menu-option span {
+        flex: 1 0 0;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+    }
+
+    .expense-action-delete span {
+        color: var(--Alert-Error-100, #D54033);
+    }
+
+    /* Expense Content Sections */
+    .expense-content-section {
+        width: 100%;
+    }
+
+    /* Expense Categories Action Menu - Same styles as Expense Action Menu */
+    .expense-category-action-btn {
+        display: flex;
+        width: 32px;
+        height: 32px;
+        justify-content: center;
+        align-items: center;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        border-radius: 6px;
+        transition: background-color 0.2s ease;
+    }
+
+    .expense-category-action-btn:hover {
+        background: #f3f4f6;
+    }
+
+    .expense-category-action-dropdown {
+        display: none;
+        position: fixed;
+        width: 202px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        z-index: 99999;
+    }
+
+    .expense-category-action-dropdown.show {
+        display: flex;
+    }
+
+    .expense-category-action-menu-container {
+        position: relative;
+        display: inline-block;
+        z-index: 1;
+    }
+
+    /* Expense Category Table Styling */
+    .expense-category-list {
+        margin-top: 0;
+    }
+
+    .expense-category-list thead th {
+        background: #f8f9fa;
+        font-weight: 600;
+        padding: 12px 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        text-align: left;
+    }
+
+    .expense-category-list tbody td {
+        padding: 12px 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: normal;
+        vertical-align: middle;
+    }
+
+    /* Popup Blur - Expense Modal Backdrop */
+    .modal-backdrop.expense-modal-backdrop {
+        background: var(--Overlay, rgba(10, 10, 10, 0.40));
+        backdrop-filter: blur(8px);
+    }
+
+    /* Expense Modal Container */
+    #expense-modal .modal-content {
+        display: flex;
+        width: 656px;
+        flex-direction: column;
+        align-items: flex-start;
+        flex-shrink: 0;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    /* Center Expense Modal Horizontally and Vertically */
+    #expense-modal.show {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #expense-modal .modal-dialog {
+        max-width: 656px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        min-height: calc(100% - 1rem);
+    }
+
+    #expense-modal.show .modal-dialog {
+        transform: none;
+    }
+
+    /* Expense Modal Header */
+    #expense-modal .modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    /* Expense Modal Title */
+    #expense-modal .modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%; /* 21.6px */
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    /* Expense Modal Close Button */
+    #expense-modal .modal-header .close {
+        width: 20px;
+        height: 20px;
+        aspect-ratio: 1/1;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        opacity: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #expense-modal .modal-header .close span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+    }
+
+    #expense-modal .modal-header .close svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    #expense-modal .modal-header .close:hover {
+        opacity: 0.7;
+    }
+
+    /* Expense Modal Date Label */
+    #expense-modal .expense-date-label {
+        display: flex;
+        height: 21px;
+        flex-direction: column;
+        justify-content: center;
+        flex-shrink: 0;
+        align-self: stretch;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        margin-bottom: 8px;
+    }
+
+    /* Expense Modal Date Input Wrapper */
+    #expense-modal .expense-date-input-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Expense Modal Date Input */
+    #expense-modal .expense-date-input {
+        display: flex;
+        height: 48px;
+        padding: 8px 44px 8px 12px;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        width: 100%;
+    }
+
+    #expense-modal .expense-date-input:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Expense Modal Date Calendar Icon */
+    #expense-modal .expense-date-icon {
+        position: absolute;
+        right: 12px;
+        display: flex;
+        width: 20px;
+        height: 20px;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+    }
+
+    #expense-modal .expense-date-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Expense Modal Category Label */
+    #expense-modal .expense-category-label {
+        display: flex;
+        height: 21px;
+        flex-direction: column;
+        justify-content: center;
+        align-self: stretch;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        margin-bottom: 8px;
+    }
+
+    /* Expense Modal Category Wrapper */
+    #expense-modal .expense-category-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Expense Modal Category Select - Bootstrap Select styling */
+    #expense-modal .expense-category-wrapper .bootstrap-select {
+        width: 100% !important;
+        border: none !important;
+    }
+
+    #expense-modal .expense-category-wrapper .form-control,
+    #expense-modal .expense-category-wrapper .bootstrap-select .form-control {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    #expense-modal .expense-category-wrapper .bootstrap-select > .dropdown-toggle {
+        display: flex;
+        height: 48px;
+        padding: 8px 48px 8px 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB) !important;
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        width: 100%;
+    }
+
+    #expense-modal .expense-category-wrapper .bootstrap-select > .dropdown-toggle:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    #expense-modal .expense-category-wrapper .bootstrap-select .filter-option {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        flex: 1 0 0;
+        overflow: hidden;
+        color: var(--Greyscale-400, #6A7282);
+        text-overflow: ellipsis;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        text-align: left;
+    }
+
+    #expense-modal .expense-category-wrapper .bootstrap-select .dropdown-toggle::after {
+        display: none;
+    }
+
+    #expense-modal .expense-category-arrow {
+        position: absolute;
+        right: 12px;
+        display: flex;
+        width: 24px;
+        height: 24px;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    #expense-modal .expense-category-arrow svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    /* Expense Modal Warehouse Label */
+    #expense-modal .expense-warehouse-label {
+        display: flex;
+        height: 21px;
+        flex-direction: column;
+        justify-content: center;
+        align-self: stretch;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        margin-bottom: 8px;
+    }
+
+    /* Expense Modal Warehouse Wrapper */
+    #expense-modal .expense-warehouse-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Expense Modal Warehouse Select - Bootstrap Select styling */
+    #expense-modal .expense-warehouse-wrapper .bootstrap-select {
+        width: 100% !important;
+        border: none !important;
+    }
+
+    #expense-modal .expense-warehouse-wrapper .form-control,
+    #expense-modal .expense-warehouse-wrapper .bootstrap-select .form-control {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    #expense-modal .expense-warehouse-wrapper .bootstrap-select > .dropdown-toggle {
+        display: flex;
+        height: 48px;
+        padding: 8px 48px 8px 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB) !important;
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        width: 100%;
+    }
+
+    #expense-modal .expense-warehouse-wrapper .bootstrap-select > .dropdown-toggle:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    #expense-modal .expense-warehouse-wrapper .bootstrap-select .filter-option {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        flex: 1 0 0;
+        overflow: hidden;
+        color: var(--Greyscale-400, #6A7282);
+        text-overflow: ellipsis;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        text-align: left;
+    }
+
+    #expense-modal .expense-warehouse-wrapper .bootstrap-select .dropdown-toggle::after {
+        display: none;
+    }
+
+    #expense-modal .expense-warehouse-arrow {
+        position: absolute;
+        right: 12px;
+        display: flex;
+        width: 24px;
+        height: 24px;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    #expense-modal .expense-warehouse-arrow svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    /* Expense Modal Account Label */
+    #expense-modal .expense-account-label {
+        display: flex;
+        height: 21px;
+        flex-direction: column;
+        justify-content: center;
+        align-self: stretch;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        margin-bottom: 8px;
+    }
+
+    /* Expense Modal Account Wrapper */
+    #expense-modal .expense-account-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Expense Modal Account Select - Bootstrap Select styling */
+    #expense-modal .expense-account-wrapper .bootstrap-select {
+        width: 100% !important;
+        border: none !important;
+    }
+
+    #expense-modal .expense-account-wrapper .form-control,
+    #expense-modal .expense-account-wrapper .bootstrap-select .form-control {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    #expense-modal .expense-account-wrapper .bootstrap-select > .dropdown-toggle {
+        display: flex;
+        height: 48px;
+        padding: 8px 48px 8px 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB) !important;
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        width: 100%;
+    }
+
+    #expense-modal .expense-account-wrapper .bootstrap-select > .dropdown-toggle:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    #expense-modal .expense-account-wrapper .bootstrap-select .filter-option {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        flex: 1 0 0;
+        overflow: hidden;
+        color: var(--Greyscale-400, #6A7282);
+        text-overflow: ellipsis;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        text-align: left;
+    }
+
+    #expense-modal .expense-account-wrapper .bootstrap-select .dropdown-toggle::after {
+        display: none;
+    }
+
+    #expense-modal .expense-account-arrow {
+        position: absolute;
+        right: 12px;
+        display: flex;
+        width: 24px;
+        height: 24px;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    #expense-modal .expense-account-arrow svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    /* Expense Modal Amount Label */
+    #expense-modal .expense-amount-label {
+        display: flex;
+        height: 21px;
+        flex-direction: column;
+        justify-content: center;
+        flex-shrink: 0;
+        align-self: stretch;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        margin-bottom: 8px;
+    }
+
+    /* Expense Modal Amount Input */
+    #expense-modal .expense-amount-input {
+        display: flex;
+        height: 48px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        flex: 1 0 0;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        width: 100%;
+    }
+
+    #expense-modal .expense-amount-input:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Remove number input spinner arrows */
+    #expense-modal .expense-amount-input::-webkit-outer-spin-button,
+    #expense-modal .expense-amount-input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    #expense-modal .expense-amount-input[type=number] {
+        -moz-appearance: textfield;
+    }
+
+    /* Expense Modal Note Label */
+    #expense-modal .expense-note-label {
+        display: flex;
+        height: 21px;
+        flex-direction: column;
+        justify-content: center;
+        align-self: stretch;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        margin-bottom: 8px;
+    }
+
+    /* Expense Modal Note Input (Textarea) */
+    #expense-modal .expense-note-input {
+        display: flex;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        width: 100%;
+        min-height: 80px;
+        resize: none;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        color: var(--Greyscale-900, #030712);
+    }
+
+    #expense-modal .expense-note-input:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Expense Modal Submit Container */
+    #expense-modal .expense-submit-container {
+        display: flex;
+        padding: 24px;
+        align-items: flex-start;
+        gap: 16px;
+        align-self: stretch;
+        margin: 0;
+    }
+
+    /* Expense Modal Submit Button */
+    #expense-modal .expense-submit-btn {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+        border-radius: 12px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        transition: all 0.2s ease;
+    }
+
+    #expense-modal .expense-submit-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    #expense-modal .expense-submit-btn:active {
+        background: #1a5bc4;
+        box-shadow: 0 0 0 1px #164fa0, 0 0 0 2px #0c4088, 0 3px 1px 0 rgba(16, 24, 40, 0.1);
+    }
+
+    #expense-modal .expense-submit-btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
+    }
+
+    /* Edit Modal - Same styling as Add Expense Modal */
+    #editModal .modal-content {
+        display: flex;
+        width: 656px;
+        flex-direction: column;
+        align-items: flex-start;
+        flex-shrink: 0;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    #editModal.show {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #editModal .modal-dialog {
+        max-width: 656px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        min-height: calc(100% - 1rem);
+    }
+
+    #editModal.show .modal-dialog {
+        transform: none;
+    }
+
+    #editModal .modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    #editModal .modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+        display: flex;
+        flex: 1 0 0;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    #editModal .edit-modal-ref-number {
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 500;
+    }
+
+    #editModal .modal-header .close {
+        width: 20px;
+        height: 20px;
+        aspect-ratio: 1/1;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        opacity: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #editModal .modal-header .close span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+    }
+
+    #editModal .modal-header .close svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    #editModal .modal-header .close:hover {
+        opacity: 0.7;
+    }
+
+    /* Edit Modal Form Rows - 24px gap between rows */
+    #editModal .edit-modal-form-row {
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+        margin-bottom: 24px;
+    }
+
+    #editModal .edit-modal-form-row:last-child {
+        margin-bottom: 0;
+    }
+
+    /* Edit Modal Form Group - 75px height container for row items */
+    #editModal .edit-modal-form-row .form-group {
+        display: flex;
+        height: 75px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        flex: 1 0 0;
+        margin-bottom: 0;
+    }
+
+    /* Note field form group - no height restriction */
+    #editModal .edit-modal-form-row:has(.expense-note-input) .form-group {
+        height: auto;
+    }
+
+    /* Expense Category Modals - Same styling as Add Expense Modal */
+    #expense-category-createModal .modal-content,
+    #expense-category-editModal .modal-content {
+        display: flex;
+        width: 656px;
+        flex-direction: column;
+        align-items: flex-start;
+        flex-shrink: 0;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    #expense-category-createModal.show,
+    #expense-category-editModal.show {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #expense-category-createModal .modal-dialog,
+    #expense-category-editModal .modal-dialog {
+        max-width: 656px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        min-height: calc(100% - 1rem);
+    }
+
+    #expense-category-createModal.show .modal-dialog,
+    #expense-category-editModal.show .modal-dialog {
+        transform: none;
+    }
+
+    #expense-category-createModal .modal-header,
+    #expense-category-editModal .modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    #expense-category-createModal .modal-title,
+    #expense-category-editModal .modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    #expense-category-createModal .modal-header .close,
+    #expense-category-editModal .modal-header .close {
+        width: 20px;
+        height: 20px;
+        aspect-ratio: 1/1;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        opacity: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #expense-category-createModal .modal-header .close:hover,
+    #expense-category-editModal .modal-header .close:hover {
+        opacity: 0.7;
+    }
+
+    #expense-category-createModal .modal-body,
+    #expense-category-editModal .modal-body {
+        padding: 24px;
+        width: 100%;
+    }
+
+    /* Expense Category Modal Form Rows */
+    #expense-category-createModal .edit-modal-form-row,
+    #expense-category-editModal .edit-modal-form-row {
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+        margin-bottom: 24px;
+        width: 100%;
+    }
+
+    #expense-category-createModal .edit-modal-form-row:last-of-type,
+    #expense-category-editModal .edit-modal-form-row:last-of-type {
+        margin-bottom: 0;
+    }
+
+    #expense-category-createModal .edit-modal-form-row .form-group,
+    #expense-category-editModal .edit-modal-form-row .form-group {
+        display: flex;
+        height: 75px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        flex: 1 0 0;
+        margin-bottom: 0;
+    }
+
+    /* Hide default DataTables search and buttons */
+    .dataTables_wrapper .dataTables_filter {
+        display: none !important;
+    }
+
+    .dataTables_wrapper .dt-buttons {
+        display: none !important;
+    }
+
+    /* Expense Pagination Container */
+    .expense-pagination-container {
+        display: flex;
+        padding: 16px 0;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-radius: 0 0 8px 8px;
+        position: relative;
+    }
+
+    /* Pagination Left - Page Info */
+    .expense-pagination-left {
+        display: flex;
+        width: 200px;
+        align-items: flex-end;
+        gap: 10px;
+    }
+
+    .expense-pagination-info {
+        color: var(--Greyscale-400, #6A7282);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    /* Pagination Middle - Buttons */
+    .expense-pagination-middle {
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+    }
+
+    /* Pagination Button Base */
+    .expense-pagination-btn {
+        display: flex;
+        width: 32px;
+        height: 32px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 6px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 0.5px 1px 0 rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+        border: none;
+    }
+
+    .expense-pagination-btn:hover:not(:disabled) {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .expense-pagination-btn:disabled {
+        background: var(--Greyscale-100, #E5E7EB);
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    /* Previous/Next Buttons */
+    .expense-pagination-prev,
+    .expense-pagination-next {
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .expense-pagination-prev:disabled {
+        background: var(--Greyscale-100, #E5E7EB);
+    }
+
+    /* Page Number Buttons */
+    .expense-pagination-page {
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    .expense-pagination-page.active {
+        border: 1px solid var(--Primary-500---Base, #2D71F8);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    .expense-pagination-page:hover:not(.active) {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Pagination Ellipsis */
+    .expense-pagination-ellipsis {
+        color: var(--Greyscale-400, #6A7282);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 0 4px;
+    }
+
+    /* Pagination Right - Rows Per Page */
+    .expense-pagination-right {
+        display: flex;
+        align-items: center;
+    }
+
+    .expense-pagination-rows {
+        display: flex;
+        height: 32px;
+        padding: 0 12px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+        border-radius: 6px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 0.5px 1px 0 rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .expense-pagination-rows:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .expense-pagination-rows-text {
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%; /* 18px */
+        letter-spacing: -0.12px;
+    }
+
+    .expense-pagination-rows-arrow {
+        display: flex;
+        width: 20px;
+        height: 20px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .expense-pagination-rows-arrow svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Hide default DataTables pagination */
+    .dataTables_wrapper .dataTables_paginate {
+        display: none !important;
+    }
+
+    .dataTables_wrapper .dataTables_info {
+        display: none !important;
+    }
+
+    .dataTables_wrapper .dataTables_length {
+        display: none !important;
+    }
+
+    /* Rows Per Page Dropdown */
+    .expense-pagination-rows-dropdown {
+        position: absolute;
+        background: var(--Greyscale-0, #FFF);
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        border-radius: 8px;
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        padding: 4px;
+        min-width: 120px;
+        z-index: 1000;
+    }
+
+    .expense-pagination-rows-option {
+        padding: 8px 12px;
+        cursor: pointer;
+        border-radius: 6px;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        transition: background 0.2s ease;
+    }
+
+    .expense-pagination-rows-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .expense-pagination-rows-option.active {
+        background: var(--Primary-50, #EFF6FF);
+        color: var(--Primary-500---Base, #2D71F8);
+    }
+</style>
+@endpush
+
 
 @endsection
 
@@ -694,7 +2663,7 @@
             }
         });
 
-        // Add blur backdrop class when expense modal is shown (after backdrop is created)
+        // Add blur backdrop class when expense modal is shown
         $('#expense-modal').on('shown.bs.modal', function() {
             $('.modal-backdrop').addClass('expense-modal-backdrop');
         });
@@ -728,9 +2697,8 @@
             $('#expense-filter-dropdown').toggleClass('show');
         });
 
-        // Close filter dropdown when clicking outside (but not when clicking on date picker)
+        // Close filter dropdown when clicking outside
         $(document).on('click', function(e) {
-            // Don't close if clicking inside filter container or date picker calendar
             if (!$(e.target).closest('.expense-filter-container').length && 
                 !$(e.target).closest('.daterangepicker').length &&
                 !$(e.target).closest('.bootstrap-select').length) {
@@ -747,7 +2715,6 @@
                 $(this).val(title);
                 $('#expense-filter-form input[name="starting_date"]').val(starting_date);
                 $('#expense-filter-form input[name="ending_date"]').val(ending_date);
-                // Don't close the filter dropdown when date is selected
             }
         });
 
@@ -822,7 +2789,6 @@
 
         // Close filter dropdown only when form is submitted
         $('#expense-filter-form').on('submit', function(e) {
-            // Close dropdown after form submission
             setTimeout(function() {
                 $('#expense-filter-dropdown').removeClass('show');
             }, 100);
@@ -1351,6 +3317,16 @@
                 $("#editModal input[name='expense_id']").val(data['id']);
                 $("#editModal textarea[name='note']").val(data['note']);
                 $('#editModal .selectpicker').selectpicker('refresh');
+                
+                // Initialize date picker
+                if (!$("#editModal input[name='created_at']").hasClass('hasDatepicker')) {
+                    $("#editModal input[name='created_at']").datepicker({
+                        dateFormat: 'yy-mm-dd',
+                        autoclose: true
+                    });
+                }
+                
+                $('#editModal').modal('show');
             });
         });
 
@@ -1928,30 +3904,6 @@
         }
     });
 
-    // Connect new search input to DataTables
-    var searchTimeout;
-    $('.expense-nav-search-input').on('keyup', function() {
-        var value = $(this).val();
-        var table = $('#expense-table').DataTable();
-        
-        // Clear previous timeout
-        clearTimeout(searchTimeout);
-        
-        // Add delay for better performance (debounce)
-        searchTimeout = setTimeout(function() {
-            table.search(value).draw();
-        }, 300);
-    });
-
-    // Clear search on escape key
-    $('.expense-nav-search-input').on('keydown', function(e) {
-        if (e.key === 'Escape') {
-            $(this).val('');
-            var table = $('#expense-table').DataTable();
-            table.search('').draw();
-        }
-    });
-
     // Rows per page dropdown
     $(document).on('click', '.expense-pagination-rows', function(e) {
         e.stopPropagation();
@@ -2018,2716 +3970,8 @@
         }
     }
 
+    if(all_permission.indexOf("expenses-delete") == -1)
+        $('.buttons-delete').addClass('d-none');
 
 </script>
-@endpush
-
-@push('css')
-<style>
-    /* Expense Page Header Container */
-    .expense-page-header {
-        display: flex;
-        padding: 20px;
-        align-items: center;
-        gap: 20px;
-        align-self: stretch;
-        margin-bottom: 20px;
-    }
-
-    /* Expense Page Title */
-    .expense-page-title {
-        align-self: stretch;
-        color: var(--text-black-900, #000);
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 28px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: 120%; /* 33.6px */
-        letter-spacing: -0.56px;
-        margin: 0;
-        flex: 1;
-    }
-
-    /* Expense Add Button */
-    .expense-add-btn {
-        display: flex;
-        height: 40px;
-        padding: 0 20px;
-        justify-content: center;
-        align-items: center;
-        gap: 8px;
-        border-radius: 10px;
-        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
-        background: var(--Primary-500---Base, #2D71F8);
-        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
-        color: var(--Greyscale-0, #FFF);
-        text-align: center;
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.14px;
-        border: none;
-        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
-        transition: all 0.2s ease;
-        white-space: nowrap;
-    }
-
-    .expense-add-btn:hover {
-        background: #1e5fd8;
-        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
-        color: var(--Greyscale-0, #FFF);
-    }
-
-    .expense-add-btn:active {
-        background: #1a5bc4;
-        box-shadow: 0 0 0 1px #164fa0, 0 0 0 2px #0c4088, 0 3px 1px 0 rgba(16, 24, 40, 0.1);
-    }
-
-    .expense-add-btn:focus {
-        outline: none;
-        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
-    }
-
-    /* Expense Navigation Container */
-    .expense-nav-container {
-        display: flex;
-        padding: 0 20px 16px 20px;
-        justify-content: space-between;
-        align-items: center;
-        align-self: stretch;
-    }
-
-    /* Expense Navigation Tabs Container */
-    .expense-nav-tabs {
-        display: flex;
-        padding: 4px;
-        align-items: center;
-        gap: 4px;
-        border-radius: 8px;
-        background: var(--Greyscale-50, #F3F4F6);
-    }
-
-    /* Expense Navigation Tab Button */
-    .expense-nav-tab {
-        display: flex;
-        padding: 8px 12px;
-        justify-content: center;
-        align-items: center;
-        gap: 2px;
-        border-radius: 6px;
-        opacity: 0.8;
-        color: #303030;
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: normal;
-        letter-spacing: -0.14px;
-        border: none;
-        background: transparent;
-        cursor: pointer;
-        transition: all 0.2s ease;
-    }
-
-    /* Active Navigation Tab */
-    .expense-nav-tab-active {
-        border: 1px solid #F5F5F5;
-        opacity: 0.8;
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.10);
-        color: var(--Greyscale-900, #030712);
-    }
-
-    .expense-nav-tab:hover {
-        opacity: 1;
-    }
-
-    /* Expense Navigation Right Side */
-    .expense-nav-right {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-
-    /* Expense Navigation Dropdown Container */
-    .expense-nav-dropdown {
-        position: relative;
-    }
-
-    /* Expense Navigation Dropdown Button */
-    .expense-nav-dropdown-btn {
-        display: flex;
-        height: 40px;
-        padding: 0 20px;
-        justify-content: center;
-        align-items: center;
-        gap: 8px;
-        border-radius: 10px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--bg-white-0, #FFF);
-        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
-        color: var(--Greyscale-900, #030712);
-        text-align: center;
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.14px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        cursor: pointer;
-        transition: all 0.2s ease;
-    }
-
-    .expense-nav-dropdown-btn:hover {
-        background: var(--Greyscale-50, #F3F4F6);
-        border-color: var(--Greyscale-200, #D1D5DB);
-    }
-
-    .expense-nav-dropdown-btn:focus {
-        outline: none;
-        border-color: var(--Greyscale-200, #D1D5DB);
-        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset, 0 0 0 3px rgba(45, 113, 248, 0.1);
-    }
-
-    /* Dropdown Icon */
-    .expense-nav-dropdown-icon {
-        display: flex;
-        width: 20px;
-        height: 20px;
-        justify-content: center;
-        align-items: center;
-        flex-shrink: 0;
-    }
-
-    .expense-nav-dropdown-icon svg {
-        width: 20px;
-        height: 20px;
-    }
-
-    /* Dropdown Text */
-    .expense-nav-dropdown-text {
-        white-space: nowrap;
-    }
-
-    /* Dropdown Arrow */
-    .expense-nav-dropdown-arrow {
-        display: flex;
-        width: 20px;
-        height: 20px;
-        justify-content: center;
-        align-items: center;
-        flex-shrink: 0;
-    }
-
-    .expense-nav-dropdown-arrow svg {
-        width: 20px;
-        height: 20px;
-    }
-
-    /* Show Row Button - Different text color */
-    .expense-nav-dropdown-btn-show {
-        color: var(--text-black-900, #000);
-    }
-
-    /* Filter Icon - Smaller size */
-    .expense-nav-filter-icon {
-        display: flex;
-        width: 16px;
-        height: 16px;
-        justify-content: center;
-        align-items: center;
-        aspect-ratio: 1/1;
-        flex-shrink: 0;
-    }
-
-    .expense-nav-filter-icon svg {
-        width: 16px;
-        height: 16px;
-    }
-
-    /* Expense Navigation Search Container */
-    .expense-nav-search {
-        display: flex;
-        width: 200px;
-        height: 40px;
-        padding: 0 12px 0 16px;
-        align-items: center;
-        gap: 8px;
-        border-radius: 10px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
-        position: relative;
-    }
-
-    /* Search Icon */
-    .expense-nav-search-icon {
-        display: flex;
-        width: 16px;
-        height: 16px;
-        justify-content: center;
-        align-items: center;
-        flex-shrink: 0;
-        aspect-ratio: 1/1;
-    }
-
-    .expense-nav-search-icon svg {
-        width: 16px;
-        height: 16px;
-    }
-
-    /* Search Input */
-    .expense-nav-search-input {
-        flex: 1;
-        border: none;
-        outline: none;
-        background: transparent;
-        color: var(--Greyscale-900, #030712);
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.14px;
-        padding: 0;
-    }
-
-    .expense-nav-search-input::placeholder {
-        color: var(--Greyscale-300, #99A1AF);
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.14px;
-    }
-
-    .expense-nav-search-input:focus {
-        outline: none;
-    }
-
-    .expense-nav-search:focus-within {
-        border-color: var(--Greyscale-200, #D1D5DB);
-        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset, 0 0 0 3px rgba(45, 113, 248, 0.1);
-    }
-
-    /* Expense Filter Container */
-    .expense-filter-container {
-        position: relative;
-    }
-
-    /* Expense Filter Dropdown */
-    .expense-filter-dropdown {
-        display: none;
-        position: absolute;
-        width: 400px;
-        padding: 8px;
-        flex-direction: column;
-        justify-content: center;
-        align-items: flex-start;
-        border-radius: 12px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
-        top: calc(100% + 8px);
-        right: 0;
-        z-index: 1000;
-    }
-
-    .expense-filter-dropdown.show {
-        display: flex;
-    }
-
-    /* Filter Form - Full Width */
-    #expense-filter-form {
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0;
-    }
-
-    /* Filter Section */
-    .expense-filter-section {
-        display: flex;
-        padding: 12px;
-        flex-direction: column;
-        justify-content: center;
-        align-items: flex-start;
-        gap: 12px;
-        align-self: stretch;
-    }
-
-    /* Filter Section Header */
-    .expense-filter-section-header {
-        display: flex;
-        padding: 0;
-        flex-direction: column;
-        justify-content: center;
-        align-items: flex-start;
-        gap: 12px;
-        align-self: stretch;
-    }
-
-    /* Filter Section Title */
-    .expense-filter-section-title {
-        color: var(--text-black-900, #000);
-        text-align: center;
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.14px;
-        margin: 0;
-    }
-
-    /* Filter Date Wrapper */
-    .expense-filter-date-wrapper {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-        align-self: stretch;
-    }
-
-    /* Filter Date Display */
-    .expense-filter-date-display {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        width: 100%;
-        position: relative;
-        align-self: stretch;
-    }
-
-    .expense-filter-daterangepicker {
-        flex: 1;
-        padding: 8px 40px 8px 12px;
-        border-radius: 10px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-        color: var(--Greyscale-900, #030712);
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: 150%; /* 21px */
-        letter-spacing: -0.14px;
-        cursor: pointer;
-        width: 100%;
-        align-self: stretch;
-    }
-
-    .expense-filter-daterangepicker:focus {
-        outline: none;
-        border-color: var(--Greyscale-200, #D1D5DB);
-    }
-
-    .expense-filter-date-icon {
-        position: absolute;
-        right: 12px;
-        pointer-events: none;
-    }
-
-    .expense-filter-date-icon {
-        display: flex;
-        width: 24px;
-        height: 24px;
-        justify-content: center;
-        align-items: center;
-        flex-shrink: 0;
-    }
-
-    .expense-filter-date-icon svg {
-        width: 20px;
-        height: 20px;
-    }
-
-    /* Filter Location Wrapper */
-    .expense-filter-location-wrapper {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-        align-self: stretch;
-        width: 100%;
-    }
-
-    /* Filter Location Badges Container */
-    .expense-filter-location-badges {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        width: 100%;
-        min-height: 40px;
-        padding: 8px 12px;
-        border-radius: 10px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-        cursor: pointer;
-        align-self: stretch;
-    }
-
-    /* Filter Location Badge */
-    .expense-filter-location-badge {
-        display: flex;
-        padding: 4px 8px;
-        align-items: center;
-        gap: 8px;
-        border-radius: 6px;
-        border: 1px solid var(--Greyscale-50, #F3F4F6);
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
-    }
-
-    .expense-filter-badge-text {
-        color: var(--Greyscale-900, #030712);
-        text-align: center;
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 12px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: 150%; /* 18px */
-        letter-spacing: -0.12px;
-    }
-
-    .expense-filter-badge-close {
-        color: var(--Greyscale-600, #4B5563);
-        cursor: pointer;
-        font-size: 16px;
-        line-height: 1;
-        padding-left: 4px;
-        transition: color 0.2s ease;
-    }
-
-    .expense-filter-badge-close:hover {
-        color: var(--Greyscale-900, #030712);
-    }
-
-    /* Filter Location Select (Hidden) */
-    .expense-filter-location-select {
-        display: none;
-    }
-
-    /* Filter Submit Button */
-    .expense-filter-submit-btn {
-        display: flex;
-        height: 40px;
-        padding: 0 20px;
-        justify-content: center;
-        align-items: center;
-        gap: 8px;
-        border-radius: 10px;
-        border: none;
-        background: var(--Primary-500---Base, #2D71F8);
-        color: var(--Greyscale-0, #FFF);
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.14px;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        width: 100%;
-    }
-
-    .expense-filter-submit-btn:hover {
-        background: #1e5fd8;
-    }
-
-    /* Show Row Container */
-    .expense-show-row-container {
-        position: relative;
-    }
-
-    /* Show Row Dropdown */
-    .expense-show-row-dropdown {
-        display: none;
-        position: absolute;
-        width: 163px;
-        padding: 8px;
-        flex-direction: column;
-        justify-content: center;
-        align-items: flex-start;
-        border-radius: 12px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
-        top: calc(100% + 8px);
-        right: 0;
-        z-index: 1000;
-    }
-
-    .expense-show-row-dropdown.show {
-        display: flex;
-    }
-
-    /* Show Row Option */
-    .expense-show-row-option {
-        display: flex;
-        height: 36px;
-        padding: 12px;
-        align-items: center;
-        gap: 8px;
-        align-self: stretch;
-        border-radius: 8px;
-        background: var(--Greyscale-0, #FFF);
-        cursor: pointer;
-        transition: background 0.2s ease;
-    }
-
-    .expense-show-row-option:hover {
-        background: var(--Greyscale-50, #F3F4F6);
-    }
-
-    /* Show Row Checkmark */
-    .expense-show-row-checkmark {
-        display: flex;
-        width: 16px;
-        height: 16px;
-        padding: 2.667px;
-        justify-content: center;
-        align-items: center;
-        border-radius: 5.333px;
-        background: var(--Primary-500---Base, #2D71F8);
-        flex-shrink: 0;
-    }
-
-    .expense-show-row-checkmark svg {
-        width: 10.667px;
-        height: 10.667px;
-    }
-
-    /* Show Row Text */
-    .expense-show-row-text {
-        flex: 1 0 0;
-        color: var(--Greyscale-900, #030712);
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 12px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.12px;
-    }
-
-    /* Show Row Option - Unchecked State */
-    .expense-show-row-option.unchecked .expense-show-row-checkmark {
-        background: var(--Greyscale-200, #D1D5DB);
-    }
-
-    .expense-show-row-option.unchecked .expense-show-row-checkmark svg {
-        display: none;
-    }
-
-    /* Export Container */
-    .expense-export-container {
-        position: relative;
-    }
-
-    /* Export Dropdown */
-    .expense-export-dropdown {
-        display: none;
-        position: absolute;
-        width: 202px;
-        padding: 8px;
-        flex-direction: column;
-        justify-content: center;
-        align-items: flex-start;
-        border-radius: 12px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
-        top: calc(100% + 8px);
-        right: 0;
-        z-index: 1000;
-    }
-
-    .expense-export-dropdown.show {
-        display: flex;
-    }
-
-    /* Export Option */
-    .expense-export-option {
-        display: flex;
-        height: 36px;
-        padding: 12px;
-        align-items: center;
-        gap: 8px;
-        align-self: stretch;
-        border-radius: 8px;
-        background: var(--Greyscale-0, #FFF);
-        cursor: pointer;
-        transition: background 0.2s ease;
-    }
-
-    .expense-export-option:hover {
-        background: var(--Greyscale-50, #F3F4F6);
-    }
-
-    /* Export Icon */
-    .expense-export-icon {
-        display: flex;
-        width: 16px;
-        height: 16px;
-        padding: 2px 2.667px;
-        justify-content: center;
-        align-items: center;
-        flex-shrink: 0;
-    }
-
-    .expense-export-icon svg {
-        max-width: 100%;
-        max-height: 100%;
-        width: auto;
-        height: auto;
-    }
-
-    /* Specific icon sizes */
-    .expense-export-option[data-export="pdf"] .expense-export-icon svg {
-        width: 12px;
-        height: 13px;
-    }
-
-    .expense-export-option[data-export="xlsx"] .expense-export-icon svg {
-        width: 16.007px;
-        height: 16.007px;
-    }
-
-    .expense-export-option[data-export="csv"] .expense-export-icon svg {
-        width: 13px;
-        height: 10px;
-    }
-
-    .expense-export-option[data-export="print"] .expense-export-icon svg {
-        width: 12.158px;
-        height: 12.159px;
-    }
-
-    /* Export Text */
-    .expense-export-text {
-        flex: 1 0 0;
-        color: var(--Greyscale-900, #030712);
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 12px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.12px;
-    }
-
-    /* Table Responsive Container - No border */
-    .table-responsive {
-        border: none !important;
-        box-shadow: none !important;
-    }
-
-    /* Modern Table Design - Border on table itself */
-    .modern-table {
-        background: #fff;
-        border-radius: 12px;
-        overflow: hidden;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-        width: 100%;
-        border-collapse: separate;
-        border-spacing: 0;
-        position: relative;
-    }
-    
-    /* Ensure action menu cells allow overflow for dropdown */
-    .modern-table tbody td:last-child,
-    .modern-table thead th:last-child {
-        overflow: visible;
-    }
-
-    .modern-table thead {
-        background: #f8f9fa;
-        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
-    }
-
-    .modern-table thead th {
-        font-weight: 600;
-        font-size: 13px;
-        color: #030712;
-        padding: 12px 16px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        text-transform: none;
-        letter-spacing: 0;
-        vertical-align: middle;
-    }
-
-    .modern-table thead th:not(.not-exported) {
-        cursor: pointer;
-        position: relative;
-        user-select: none;
-    }
-
-    .modern-table thead th:not(.not-exported):hover {
-        background: #f1f3f5;
-    }
-
-    /* Sort icons */
-    .modern-table thead th.sorting:before,
-    .modern-table thead th.sorting:after,
-    .modern-table thead th.sorting_asc:before,
-    .modern-table thead th.sorting_asc:after,
-    .modern-table thead th.sorting_desc:before,
-    .modern-table thead th.sorting_desc:after {
-        opacity: 0.5;
-        font-size: 10px;
-        right: 8px;
-        top: 50%;
-        transform: translateY(-50%);
-    }
-
-    .modern-table thead th.sorting_asc:before,
-    .modern-table thead th.sorting_desc:after {
-        opacity: 1;
-    }
-
-    .modern-table tbody td {
-        padding: 14px 16px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        font-size: 14px;
-        color: #374151;
-        vertical-align: middle;
-    }
-
-    .modern-table tbody tr {
-        transition: background-color 0.15s ease;
-    }
-
-    .modern-table tbody tr:hover {
-        background: #f9fafb;
-    }
-
-    .modern-table tbody tr.selected {
-        background: #eff6ff;
-    }
-
-    .modern-table tfoot th {
-        background: #f8f9fa;
-        font-weight: 600;
-        padding: 12px 16px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-    }
-
-    /* Checkbox styling */
-    .modern-table .checkbox {
-        margin: 0;
-    }
-
-    .modern-table .checkbox input[type="checkbox"] {
-        width: 18px;
-        height: 18px;
-        cursor: pointer;
-        accent-color: #2d71f8;
-    }
-
-    /* Pagination styling */
-    .dataTables_wrapper .dataTables_paginate {
-        margin-top: 20px;
-        text-align: center;
-        float: none;
-        display: inline-block;
-    }
-
-    .dataTables_wrapper .dataTables_paginate .paginate_button {
-        padding: 6px 12px;
-        margin: 0 2px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        border-radius: 6px;
-        background: #fff;
-        color: #374151 !important;
-        font-size: 14px;
-        transition: all 0.2s ease;
-        cursor: pointer;
-    }
-
-    .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
-        background: #f8f9fa;
-        border-color: var(--Greyscale-100, #E5E7EB);
-        color: #030712 !important;
-    }
-
-    .dataTables_wrapper .dataTables_paginate .paginate_button.current {
-        background: #2d71f8 !important;
-        border-color: #2d71f8 !important;
-        color: #fff !important;
-    }
-
-    .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
-        background: #1e5fd8 !important;
-        border-color: #1e5fd8 !important;
-        color: #fff !important;
-    }
-
-    .dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-    }
-
-    .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover {
-        background: #fff;
-        border-color: var(--Greyscale-100, #E5E7EB);
-    }
-
-    /* Page info styling */
-    .dataTables_wrapper .dataTables_info {
-        padding-top: 20px;
-        font-size: 14px;
-        color: #6b7280;
-        float: left;
-    }
-
-    .page-info {
-        font-weight: 500;
-        color: #374151;
-    }
-
-    /* Length menu styling */
-    .dataTables_wrapper .dataTables_length {
-        margin-bottom: 20px;
-        float: right;
-    }
-
-    .dataTables_wrapper .table-footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-top: 20px;
-        padding: 0 16px;
-    }
-
-    .dataTables_wrapper .table-footer > div {
-        flex: 1;
-    }
-
-    .dataTables_wrapper .table-footer > div:first-child {
-        text-align: left;
-    }
-
-    .dataTables_wrapper .table-footer > div:nth-child(2) {
-        text-align: center;
-    }
-
-    .dataTables_wrapper .table-footer > div:last-child {
-        text-align: right;
-    }
-
-    .dataTables_wrapper .table-footer .dataTables_length {
-        margin-bottom: 0;
-    }
-
-    .dataTables_wrapper .dataTables_length label {
-        font-size: 14px;
-        color: #374151;
-        font-weight: 500;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-
-    .dataTables_wrapper .dataTables_length select {
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        border-radius: 6px;
-        padding: 6px 32px 6px 12px;
-        font-size: 14px;
-        color: #374151;
-        background: #fff;
-        cursor: pointer;
-        transition: all 0.2s ease;
-    }
-
-    .dataTables_wrapper .dataTables_length select:hover {
-        border-color: var(--Greyscale-100, #E5E7EB);
-    }
-
-    .dataTables_wrapper .dataTables_length select:focus {
-        outline: none;
-        border-color: #2d71f8;
-        box-shadow: 0 0 0 3px rgba(45, 113, 248, 0.1);
-    }
-
-    /* Search box styling */
-    .dataTables_wrapper .dataTables_filter {
-        margin-bottom: 20px;
-    }
-
-    .dataTables_wrapper .dataTables_filter label {
-        font-size: 14px;
-        color: #374151;
-        font-weight: 500;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-
-    .dataTables_wrapper .dataTables_filter input {
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        border-radius: 6px;
-        padding: 8px 12px;
-        font-size: 14px;
-        color: #374151;
-        transition: all 0.2s ease;
-    }
-
-    .dataTables_wrapper .dataTables_filter input:focus {
-        outline: none;
-        border-color: #2d71f8;
-        box-shadow: 0 0 0 3px rgba(45, 113, 248, 0.1);
-    }
-
-    /* Expense Action Menu Container */
-    .expense-action-menu-container {
-        position: relative;
-        display: inline-block;
-        z-index: 1;
-    }
-
-    /* Action Menu Button (Three Dots) */
-    .expense-action-menu-btn {
-        display: flex;
-        width: 32px;
-        height: 32px;
-        justify-content: center;
-        align-items: center;
-        background: transparent;
-        border: none;
-        cursor: pointer;
-        color: var(--Greyscale-900, #030712);
-        padding: 0;
-        border-radius: 4px;
-        transition: background 0.2s ease;
-    }
-
-    .expense-action-menu-btn:hover {
-        background: var(--Greyscale-50, #F3F4F6);
-    }
-
-    .expense-action-menu-btn svg {
-        width: 20px;
-        height: 20px;
-    }
-
-    /* Action Menu Dropdown */
-    .expense-action-menu-dropdown {
-        display: none;
-        position: fixed;
-        width: 202px;
-        padding: 8px;
-        flex-direction: column;
-        justify-content: center;
-        align-items: flex-start;
-        border-radius: 12px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
-        z-index: 99999;
-    }
-
-    .expense-action-menu-dropdown.show {
-        display: flex;
-    }
-
-    /* Action Menu Option */
-    .expense-action-menu-option {
-        display: flex;
-        height: 36px;
-        padding: 8px 12px;
-        align-items: center;
-        gap: 8px;
-        align-self: stretch;
-        border-radius: 8px;
-        cursor: pointer;
-        transition: background 0.2s ease;
-    }
-
-    .expense-action-menu-option:hover {
-        background: var(--Greyscale-50, #F3F4F6);
-    }
-
-    .expense-action-menu-option svg {
-        width: 16px;
-        height: 16px;
-        flex-shrink: 0;
-    }
-
-    .expense-action-menu-option span {
-        flex: 1 0 0;
-        color: var(--Greyscale-900, #030712);
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 12px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.12px;
-    }
-
-    .expense-action-delete span {
-        color: var(--Alert-Error-100, #D54033);
-    }
-
-    /* Expense Content Sections */
-    .expense-content-section {
-        width: 100%;
-    }
-
-    /* Expense Categories Action Menu - Same styles as Expense Action Menu */
-    .expense-category-action-btn {
-        display: flex;
-        width: 32px;
-        height: 32px;
-        justify-content: center;
-        align-items: center;
-        border: none;
-        background: transparent;
-        cursor: pointer;
-        border-radius: 6px;
-        transition: background-color 0.2s ease;
-    }
-
-    .expense-category-action-btn:hover {
-        background: #f3f4f6;
-    }
-
-    .expense-category-action-dropdown {
-        display: none;
-        position: fixed;
-        width: 202px;
-        padding: 8px;
-        flex-direction: column;
-        justify-content: center;
-        align-items: flex-start;
-        border-radius: 12px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
-        z-index: 99999;
-    }
-
-    .expense-category-action-dropdown.show {
-        display: flex;
-    }
-
-    .expense-category-action-menu-container {
-        position: relative;
-        display: inline-block;
-        z-index: 1;
-    }
-
-    /* Expense Category Table Styling */
-    .expense-category-list {
-        margin-top: 0;
-    }
-
-    .expense-category-list thead th {
-        background: #f8f9fa;
-        font-weight: 600;
-        padding: 12px 16px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        color: var(--Greyscale-900, #030712);
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.14px;
-        text-align: left;
-    }
-
-    .expense-category-list tbody td {
-        padding: 12px 16px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        color: var(--Greyscale-900, #030712);
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
-        font-weight: 400;
-        line-height: normal;
-        vertical-align: middle;
-    }
-
-    /* Action column ellipsis - Legacy support */
-    .modern-table .dropdown-toggle {
-        background: none;
-        border: none;
-        color: #6b7280;
-        font-size: 18px;
-        padding: 4px 8px;
-        cursor: pointer;
-        transition: color 0.2s ease;
-    }
-
-    .modern-table .dropdown-toggle:hover {
-        color: #030712;
-    }
-
-    /* Buttons toolbar */
-    .dataTables_wrapper .dt-buttons {
-        margin-bottom: 20px;
-    }
-
-    .dataTables_wrapper .dt-buttons .btn {
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        border-radius: 6px;
-        padding: 6px 12px;
-        font-size: 14px;
-        color: #374151;
-        background: #fff;
-        transition: all 0.2s ease;
-    }
-
-    .dataTables_wrapper .dt-buttons .btn:hover {
-        background: #f8f9fa;
-        border-color: var(--Greyscale-100, #E5E7EB);
-        color: #030712;
-    }
-
-    /* Responsive adjustments */
-    @media (max-width: 768px) {
-        .dataTables_wrapper .dataTables_length,
-        .dataTables_wrapper .dataTables_filter {
-            margin-bottom: 15px;
-        }
-
-        .dataTables_wrapper .dataTables_info {
-            text-align: center;
-            margin-bottom: 10px;
-            float: none;
-        }
-
-        .dataTables_wrapper .dataTables_paginate {
-            text-align: center;
-        }
-
-        .dataTables_wrapper .table-footer {
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .dataTables_wrapper .table-footer > div {
-            text-align: center !important;
-        }
-    }
-
-    /* Dark mode support */
-    .dark-mode .modern-table {
-        background: #283046;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-    }
-
-    .dark-mode .modern-table thead {
-        background: #1f2937;
-        border-bottom-color: #3b4253;
-    }
-
-    .dark-mode .modern-table thead th {
-        color: #d0d2d6;
-    }
-
-    .dark-mode .modern-table tbody td {
-        color: #b4b7bd;
-        border-bottom-color: #3b4253;
-    }
-
-    .dark-mode .modern-table tbody tr:hover {
-        background: #1f2937;
-    }
-
-    .dark-mode .modern-table tfoot th {
-        background: #1f2937;
-        border-top-color: #3b4253;
-    }
-
-    /* Popup Blur - Expense Modal Backdrop */
-    .modal-backdrop.expense-modal-backdrop {
-        background: var(--Overlay, rgba(10, 10, 10, 0.40));
-        backdrop-filter: blur(8px);
-    }
-
-    /* Expense Modal Container */
-    #expense-modal .modal-content {
-        display: flex;
-        width: 656px;
-        flex-direction: column;
-        align-items: flex-start;
-        flex-shrink: 0;
-        border-radius: 12px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-    }
-
-    /* Center Expense Modal Horizontally and Vertically */
-    #expense-modal.show {
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-    }
-
-    #expense-modal .modal-dialog {
-        max-width: 656px;
-        margin: auto;
-        display: flex;
-        align-items: center;
-        min-height: calc(100% - 1rem);
-    }
-
-    #expense-modal.show .modal-dialog {
-        transform: none;
-    }
-
-    /* Expense Modal Header */
-    #expense-modal .modal-header {
-        display: flex;
-        padding: 24px;
-        justify-content: space-between;
-        align-items: center;
-        align-self: stretch;
-        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
-    }
-
-    /* Expense Modal Title */
-    #expense-modal .modal-title {
-        color: var(--Greyscale-900, #030712);
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 18px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: 120%; /* 21.6px */
-        letter-spacing: -0.36px;
-        margin: 0;
-    }
-
-    /* Expense Modal Close Button */
-    #expense-modal .modal-header .close {
-        width: 20px;
-        height: 20px;
-        aspect-ratio: 1/1;
-        padding: 0;
-        margin: 0;
-        border: none;
-        background: transparent;
-        opacity: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    #expense-modal .modal-header .close span {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        height: 100%;
-    }
-
-    #expense-modal .modal-header .close svg {
-        width: 20px;
-        height: 20px;
-    }
-
-    #expense-modal .modal-header .close:hover {
-        opacity: 0.7;
-    }
-
-    /* Expense Modal Date Label */
-    #expense-modal .expense-date-label {
-        display: flex;
-        height: 21px;
-        flex-direction: column;
-        justify-content: center;
-        flex-shrink: 0;
-        align-self: stretch;
-        color: var(--Greyscale-900, #030712);
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.14px;
-        margin-bottom: 8px;
-    }
-
-    /* Expense Modal Date Input Wrapper */
-    #expense-modal .expense-date-input-wrapper {
-        position: relative;
-        display: flex;
-        align-items: center;
-    }
-
-    /* Expense Modal Date Input */
-    #expense-modal .expense-date-input {
-        display: flex;
-        height: 48px;
-        padding: 8px 44px 8px 12px;
-        align-items: center;
-        gap: 12px;
-        flex-shrink: 0;
-        align-self: stretch;
-        border-radius: 10px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
-        color: var(--Greyscale-900, #030712);
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: normal;
-        letter-spacing: -0.16px;
-        width: 100%;
-    }
-
-    #expense-modal .expense-date-input:focus {
-        outline: none;
-        border-color: var(--Greyscale-200, #D1D5DB);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
-    }
-
-    /* Expense Modal Date Calendar Icon */
-    #expense-modal .expense-date-icon {
-        position: absolute;
-        right: 12px;
-        display: flex;
-        width: 20px;
-        height: 20px;
-        justify-content: center;
-        align-items: center;
-        pointer-events: none;
-    }
-
-    #expense-modal .expense-date-icon svg {
-        width: 20px;
-        height: 20px;
-    }
-
-    /* Expense Modal Category Label */
-    #expense-modal .expense-category-label {
-        display: flex;
-        height: 21px;
-        flex-direction: column;
-        justify-content: center;
-        align-self: stretch;
-        color: var(--Greyscale-900, #030712);
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.14px;
-        margin-bottom: 8px;
-    }
-
-    /* Expense Modal Category Wrapper */
-    #expense-modal .expense-category-wrapper {
-        position: relative;
-        display: flex;
-        align-items: center;
-    }
-
-    /* Expense Modal Category Select - Bootstrap Select styling */
-    #expense-modal .expense-category-wrapper .bootstrap-select {
-        width: 100% !important;
-        border: none !important;
-    }
-
-    /* Remove border from form-control class */
-    #expense-modal .expense-category-wrapper .form-control,
-    #expense-modal .expense-category-wrapper .bootstrap-select .form-control {
-        border: none !important;
-        box-shadow: none !important;
-    }
-
-    #expense-modal .expense-category-wrapper .bootstrap-select > .dropdown-toggle {
-        display: flex;
-        height: 48px;
-        padding: 8px 48px 8px 12px;
-        align-items: center;
-        gap: 8px;
-        align-self: stretch;
-        border-radius: 10px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB) !important;
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
-        width: 100%;
-    }
-
-    #expense-modal .expense-category-wrapper .bootstrap-select > .dropdown-toggle:focus {
-        outline: none;
-        border-color: var(--Greyscale-200, #D1D5DB);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
-    }
-
-    /* Selected text inside dropdown */
-    #expense-modal .expense-category-wrapper .bootstrap-select .filter-option {
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 1;
-        flex: 1 0 0;
-        overflow: hidden;
-        color: var(--Greyscale-400, #6A7282);
-        text-overflow: ellipsis;
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: normal;
-        letter-spacing: -0.16px;
-        text-align: left;
-    }
-
-    /* Hide default Bootstrap Select arrow */
-    #expense-modal .expense-category-wrapper .bootstrap-select .dropdown-toggle::after {
-        display: none;
-    }
-
-    /* Custom arrow icon */
-    #expense-modal .expense-category-arrow {
-        position: absolute;
-        right: 12px;
-        display: flex;
-        width: 24px;
-        height: 24px;
-        justify-content: center;
-        align-items: center;
-        pointer-events: none;
-        z-index: 1;
-    }
-
-    #expense-modal .expense-category-arrow svg {
-        width: 24px;
-        height: 24px;
-    }
-
-    /* Expense Modal Warehouse Label */
-    #expense-modal .expense-warehouse-label {
-        display: flex;
-        height: 21px;
-        flex-direction: column;
-        justify-content: center;
-        align-self: stretch;
-        color: var(--Greyscale-900, #030712);
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.14px;
-        margin-bottom: 8px;
-    }
-
-    /* Expense Modal Warehouse Wrapper */
-    #expense-modal .expense-warehouse-wrapper {
-        position: relative;
-        display: flex;
-        align-items: center;
-    }
-
-    /* Expense Modal Warehouse Select - Bootstrap Select styling */
-    #expense-modal .expense-warehouse-wrapper .bootstrap-select {
-        width: 100% !important;
-        border: none !important;
-    }
-
-    #expense-modal .expense-warehouse-wrapper .form-control,
-    #expense-modal .expense-warehouse-wrapper .bootstrap-select .form-control {
-        border: none !important;
-        box-shadow: none !important;
-    }
-
-    #expense-modal .expense-warehouse-wrapper .bootstrap-select > .dropdown-toggle {
-        display: flex;
-        height: 48px;
-        padding: 8px 48px 8px 12px;
-        align-items: center;
-        gap: 8px;
-        align-self: stretch;
-        border-radius: 10px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB) !important;
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
-        width: 100%;
-    }
-
-    #expense-modal .expense-warehouse-wrapper .bootstrap-select > .dropdown-toggle:focus {
-        outline: none;
-        border-color: var(--Greyscale-200, #D1D5DB);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
-    }
-
-    #expense-modal .expense-warehouse-wrapper .bootstrap-select .filter-option {
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 1;
-        flex: 1 0 0;
-        overflow: hidden;
-        color: var(--Greyscale-400, #6A7282);
-        text-overflow: ellipsis;
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: normal;
-        letter-spacing: -0.16px;
-        text-align: left;
-    }
-
-    #expense-modal .expense-warehouse-wrapper .bootstrap-select .dropdown-toggle::after {
-        display: none;
-    }
-
-    #expense-modal .expense-warehouse-arrow {
-        position: absolute;
-        right: 12px;
-        display: flex;
-        width: 24px;
-        height: 24px;
-        justify-content: center;
-        align-items: center;
-        pointer-events: none;
-        z-index: 1;
-    }
-
-    #expense-modal .expense-warehouse-arrow svg {
-        width: 24px;
-        height: 24px;
-    }
-
-    /* Expense Modal Account Label */
-    #expense-modal .expense-account-label {
-        display: flex;
-        height: 21px;
-        flex-direction: column;
-        justify-content: center;
-        align-self: stretch;
-        color: var(--Greyscale-900, #030712);
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.14px;
-        margin-bottom: 8px;
-    }
-
-    /* Expense Modal Account Wrapper */
-    #expense-modal .expense-account-wrapper {
-        position: relative;
-        display: flex;
-        align-items: center;
-    }
-
-    /* Expense Modal Account Select - Bootstrap Select styling */
-    #expense-modal .expense-account-wrapper .bootstrap-select {
-        width: 100% !important;
-        border: none !important;
-    }
-
-    #expense-modal .expense-account-wrapper .form-control,
-    #expense-modal .expense-account-wrapper .bootstrap-select .form-control {
-        border: none !important;
-        box-shadow: none !important;
-    }
-
-    #expense-modal .expense-account-wrapper .bootstrap-select > .dropdown-toggle {
-        display: flex;
-        height: 48px;
-        padding: 8px 48px 8px 12px;
-        align-items: center;
-        gap: 8px;
-        align-self: stretch;
-        border-radius: 10px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB) !important;
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
-        width: 100%;
-    }
-
-    #expense-modal .expense-account-wrapper .bootstrap-select > .dropdown-toggle:focus {
-        outline: none;
-        border-color: var(--Greyscale-200, #D1D5DB);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
-    }
-
-    #expense-modal .expense-account-wrapper .bootstrap-select .filter-option {
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 1;
-        flex: 1 0 0;
-        overflow: hidden;
-        color: var(--Greyscale-400, #6A7282);
-        text-overflow: ellipsis;
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: normal;
-        letter-spacing: -0.16px;
-        text-align: left;
-    }
-
-    #expense-modal .expense-account-wrapper .bootstrap-select .dropdown-toggle::after {
-        display: none;
-    }
-
-    #expense-modal .expense-account-arrow {
-        position: absolute;
-        right: 12px;
-        display: flex;
-        width: 24px;
-        height: 24px;
-        justify-content: center;
-        align-items: center;
-        pointer-events: none;
-        z-index: 1;
-    }
-
-    #expense-modal .expense-account-arrow svg {
-        width: 24px;
-        height: 24px;
-    }
-
-    /* Expense Modal Amount Label */
-    #expense-modal .expense-amount-label {
-        display: flex;
-        height: 21px;
-        flex-direction: column;
-        justify-content: center;
-        flex-shrink: 0;
-        align-self: stretch;
-        color: var(--Greyscale-900, #030712);
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.14px;
-        margin-bottom: 8px;
-    }
-
-    /* Expense Modal Amount Input */
-    #expense-modal .expense-amount-input {
-        display: flex;
-        height: 48px;
-        padding: 8px 12px;
-        align-items: center;
-        gap: 12px;
-        flex-shrink: 0;
-        align-self: stretch;
-        border-radius: 10px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
-        flex: 1 0 0;
-        color: var(--Greyscale-900, #030712);
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: normal;
-        letter-spacing: -0.16px;
-        width: 100%;
-    }
-
-    #expense-modal .expense-amount-input:focus {
-        outline: none;
-        border-color: var(--Greyscale-200, #D1D5DB);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
-    }
-
-    /* Remove number input spinner arrows */
-    #expense-modal .expense-amount-input::-webkit-outer-spin-button,
-    #expense-modal .expense-amount-input::-webkit-inner-spin-button {
-        -webkit-appearance: none;
-        margin: 0;
-    }
-
-    #expense-modal .expense-amount-input[type=number] {
-        -moz-appearance: textfield;
-    }
-
-    /* Expense Modal Note Label */
-    #expense-modal .expense-note-label {
-        display: flex;
-        height: 21px;
-        flex-direction: column;
-        justify-content: center;
-        align-self: stretch;
-        color: var(--Greyscale-900, #030712);
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.14px;
-        margin-bottom: 8px;
-    }
-
-    /* Expense Modal Note Input (Textarea) */
-    #expense-modal .expense-note-input {
-        display: flex;
-        padding: 8px 12px;
-        align-items: center;
-        gap: 12px;
-        align-self: stretch;
-        border-radius: 10px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
-        width: 100%;
-        min-height: 80px;
-        resize: none;
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 16px;
-        color: var(--Greyscale-900, #030712);
-    }
-
-    #expense-modal .expense-note-input:focus {
-        outline: none;
-        border-color: var(--Greyscale-200, #D1D5DB);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
-    }
-
-    /* Expense Modal Submit Container */
-    #expense-modal .expense-submit-container {
-        display: flex;
-        padding: 24px;
-        align-items: flex-start;
-        gap: 16px;
-        align-self: stretch;
-        margin: 0;
-    }
-
-    /* Expense Modal Submit Button */
-    #expense-modal .expense-submit-btn {
-        display: flex;
-        height: 48px;
-        padding: 0 24px;
-        justify-content: center;
-        align-items: center;
-        gap: 8px;
-        flex: 1 0 0;
-        border-radius: 12px;
-        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
-        background: var(--Primary-500---Base, #2D71F8);
-        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
-        color: var(--Greyscale-0, #FFF);
-        text-align: center;
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.16px;
-        border: none;
-        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
-        transition: all 0.2s ease;
-    }
-
-    #expense-modal .expense-submit-btn:hover {
-        background: #1e5fd8;
-        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
-    }
-
-    #expense-modal .expense-submit-btn:active {
-        background: #1a5bc4;
-        box-shadow: 0 0 0 1px #164fa0, 0 0 0 2px #0c4088, 0 3px 1px 0 rgba(16, 24, 40, 0.1);
-    }
-
-    #expense-modal .expense-submit-btn:focus {
-        outline: none;
-        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
-    }
-
-    /* Edit Modal - Same styling as Add Expense Modal */
-    #editModal .modal-content {
-        display: flex;
-        width: 656px;
-        flex-direction: column;
-        align-items: flex-start;
-        flex-shrink: 0;
-        border-radius: 12px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
-    }
-
-    #editModal.show {
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-    }
-
-    #editModal .modal-dialog {
-        max-width: 656px;
-        margin: auto;
-        display: flex;
-        align-items: center;
-        min-height: calc(100% - 1rem);
-    }
-
-    #editModal.show .modal-dialog {
-        transform: none;
-    }
-
-    #editModal .modal-header {
-        display: flex;
-        padding: 24px;
-        justify-content: space-between;
-        align-items: center;
-        align-self: stretch;
-        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
-    }
-
-    #editModal .modal-title {
-        color: var(--Greyscale-900, #030712);
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 18px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: 120%;
-        letter-spacing: -0.36px;
-        margin: 0;
-        display: flex;
-        flex: 1 0 0;
-        flex-direction: column;
-        justify-content: center;
-    }
-
-    #editModal .edit-modal-ref-number {
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-weight: 500;
-    }
-
-    #editModal .modal-header .close {
-        width: 20px;
-        height: 20px;
-        aspect-ratio: 1/1;
-        padding: 0;
-        margin: 0;
-        border: none;
-        background: transparent;
-        opacity: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    #editModal .modal-header .close span {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        height: 100%;
-    }
-
-    #editModal .modal-header .close svg {
-        width: 20px;
-        height: 20px;
-    }
-
-    #editModal .modal-header .close:hover {
-        opacity: 0.7;
-    }
-
-    /* Edit Modal Form Rows - 24px gap between rows */
-    #editModal .edit-modal-form-row {
-        display: flex;
-        gap: 24px;
-        align-items: flex-start;
-        margin-bottom: 24px;
-    }
-
-    #editModal .edit-modal-form-row:last-child {
-        margin-bottom: 0;
-    }
-
-    /* Edit Modal Form Group - 75px height container for row items */
-    #editModal .edit-modal-form-row .form-group {
-        display: flex;
-        height: 75px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-        flex: 1 0 0;
-        margin-bottom: 0;
-    }
-
-    /* Note field form group - no height restriction */
-    #editModal .edit-modal-form-row:has(.expense-note-input) .form-group {
-        height: auto;
-    }
-
-    /* Edit Modal Labels */
-    #editModal .expense-date-label,
-    #editModal .expense-category-label,
-    #editModal .expense-warehouse-label,
-    #editModal .expense-amount-label,
-    #editModal .expense-account-label,
-    #editModal .expense-note-label {
-        display: flex;
-        height: 21px;
-        flex-direction: column;
-        justify-content: center;
-        align-self: stretch;
-        color: var(--Greyscale-900, #030712);
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.14px;
-    }
-
-    /* Edit Modal Date Input Wrapper */
-    #editModal .expense-date-input-wrapper {
-        position: relative;
-        display: flex;
-        align-items: center;
-        width: 100%;
-    }
-
-    /* Edit Modal Date Input */
-    #editModal .expense-date-input {
-        display: flex;
-        height: 48px;
-        padding: 8px 44px 8px 12px;
-        align-items: center;
-        gap: 12px;
-        flex-shrink: 0;
-        align-self: stretch;
-        border-radius: 10px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
-        color: var(--Greyscale-900, #030712);
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: normal;
-        letter-spacing: -0.16px;
-        width: 100%;
-    }
-
-    #editModal .expense-date-input:focus {
-        outline: none;
-        border-color: var(--Greyscale-200, #D1D5DB);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
-    }
-
-    /* Edit Modal Date Calendar Icon */
-    #editModal .expense-date-icon {
-        position: absolute;
-        right: 12px;
-        display: flex;
-        width: 16.667px;
-        height: 16.667px;
-        justify-content: center;
-        align-items: center;
-        pointer-events: none;
-    }
-
-    #editModal .expense-date-icon svg {
-        width: 16.667px;
-        height: 16.667px;
-    }
-
-    /* Edit Modal Category, Warehouse, Account Wrappers */
-    #editModal .expense-category-wrapper,
-    #editModal .expense-warehouse-wrapper,
-    #editModal .expense-account-wrapper {
-        position: relative;
-        display: flex;
-        align-items: center;
-        width: 100%;
-    }
-
-    /* Edit Modal Amount Input */
-    #editModal .expense-amount-input {
-        display: flex;
-        height: 48px;
-        padding: 8px 12px;
-        align-items: center;
-        gap: 12px;
-        flex-shrink: 0;
-        align-self: stretch;
-        border-radius: 10px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
-        color: var(--Greyscale-900, #030712);
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: normal;
-        letter-spacing: -0.16px;
-        width: 100%;
-    }
-
-    #editModal .expense-amount-input:focus {
-        outline: none;
-        border-color: var(--Greyscale-200, #D1D5DB);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
-    }
-
-
-    #editModal .expense-note-input {
-        width: 100%;
-        min-height: 80px;
-        padding: 8px 12px;
-        border-radius: 10px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
-        color: var(--Greyscale-900, #030712);
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: normal;
-        letter-spacing: -0.16px;
-        resize: none;
-    }
-
-    #editModal .expense-submit-btn-container {
-        display: flex;
-        padding: 24px;
-        align-items: flex-start;
-        gap: 16px;
-        align-self: stretch;
-    }
-
-    #editModal .expense-submit-btn {
-        display: flex;
-        height: 48px;
-        padding: 0 24px;
-        justify-content: center;
-        align-items: center;
-        gap: 8px;
-        flex: 1 0 0;
-        border-radius: 12px;
-        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
-        background: var(--Primary-500---Base, #2D71F8);
-        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
-        color: var(--Greyscale-0, #FFF);
-        text-align: center;
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.16px;
-        border: none;
-        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
-        transition: all 0.2s ease;
-    }
-
-    #editModal .expense-submit-btn:hover {
-        background: #1e5fd8;
-        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
-    }
-
-    #editModal .expense-submit-btn:active {
-        background: #1a5bc4;
-        box-shadow: 0 0 0 1px #164fa0, 0 0 0 2px #0c4088, 0 3px 1px 0 rgba(16, 24, 40, 0.1);
-    }
-
-    #editModal .expense-submit-btn:focus {
-        outline: none;
-        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
-    }
-
-    /* Expense Category Modals - Same styling as Add Expense Modal */
-    #expense-category-createModal .modal-content,
-    #expense-category-editModal .modal-content {
-        display: flex;
-        width: 656px;
-        flex-direction: column;
-        align-items: flex-start;
-        flex-shrink: 0;
-        border-radius: 12px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
-    }
-
-    #expense-category-createModal.show,
-    #expense-category-editModal.show {
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-    }
-
-    #expense-category-createModal .modal-dialog,
-    #expense-category-editModal .modal-dialog {
-        max-width: 656px;
-        margin: auto;
-        display: flex;
-        align-items: center;
-        min-height: calc(100% - 1rem);
-    }
-
-    #expense-category-createModal.show .modal-dialog,
-    #expense-category-editModal.show .modal-dialog {
-        transform: none;
-    }
-
-    #expense-category-createModal .modal-header,
-    #expense-category-editModal .modal-header {
-        display: flex;
-        padding: 24px;
-        justify-content: space-between;
-        align-items: center;
-        align-self: stretch;
-        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
-    }
-
-    #expense-category-createModal .modal-title,
-    #expense-category-editModal .modal-title {
-        color: var(--Greyscale-900, #030712);
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 18px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: 120%;
-        letter-spacing: -0.36px;
-        margin: 0;
-    }
-
-    #expense-category-createModal .modal-header .close,
-    #expense-category-editModal .modal-header .close {
-        width: 20px;
-        height: 20px;
-        aspect-ratio: 1/1;
-        padding: 0;
-        margin: 0;
-        border: none;
-        background: transparent;
-        opacity: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    #expense-category-createModal .modal-header .close:hover,
-    #expense-category-editModal .modal-header .close:hover {
-        opacity: 0.7;
-    }
-
-    #expense-category-createModal .modal-body,
-    #expense-category-editModal .modal-body {
-        padding: 24px;
-        width: 100%;
-    }
-
-    /* Expense Category Modal Form Rows */
-    #expense-category-createModal .edit-modal-form-row,
-    #expense-category-editModal .edit-modal-form-row {
-        display: flex;
-        gap: 24px;
-        align-items: flex-start;
-        margin-bottom: 24px;
-        width: 100%;
-    }
-
-    #expense-category-createModal .edit-modal-form-row:last-of-type,
-    #expense-category-editModal .edit-modal-form-row:last-of-type {
-        margin-bottom: 0;
-    }
-
-    #expense-category-createModal .edit-modal-form-row .form-group,
-    #expense-category-editModal .edit-modal-form-row .form-group {
-        display: flex;
-        height: 75px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-        flex: 1 0 0;
-        margin-bottom: 0;
-    }
-
-    /* Expense Category Labels */
-    #expense-category-createModal .expense-category-label,
-    #expense-category-editModal .expense-category-label {
-        display: flex;
-        height: 21px;
-        flex-direction: column;
-        justify-content: center;
-        align-self: stretch;
-        color: var(--Greyscale-900, #030712);
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.14px;
-    }
-
-    /* Expense Category Code Input Wrapper */
-    #expense-category-createModal .expense-code-input-wrapper {
-        position: relative;
-        display: flex;
-        align-items: center;
-        width: 100%;
-    }
-
-    /* Expense Category Code Input */
-    #expense-category-createModal .expense-code-input,
-    #expense-category-editModal .expense-code-input {
-        display: flex;
-        height: 48px;
-        padding: 8px 100px 8px 12px;
-        align-items: center;
-        gap: 12px;
-        flex-shrink: 0;
-        align-self: stretch;
-        border-radius: 10px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
-        color: var(--Greyscale-900, #030712);
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: normal;
-        letter-spacing: -0.16px;
-        width: 100%;
-    }
-
-    #expense-category-createModal .expense-code-input:focus,
-    #expense-category-editModal .expense-code-input:focus {
-        outline: none;
-        border-color: var(--Greyscale-200, #D1D5DB);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
-    }
-
-    /* Generate Button */
-    #expense-category-createModal .expense-generate-btn {
-        position: absolute;
-        right: 12px;
-        height: 32px;
-        padding: 0 12px;
-        border-radius: 6px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-        color: var(--Greyscale-900, #030712);
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
-        font-weight: 500;
-        cursor: pointer;
-        transition: all 0.2s ease;
-    }
-
-    #expense-category-createModal .expense-generate-btn:hover {
-        background: var(--Greyscale-50, #F3F4F6);
-    }
-
-    /* Expense Category Name Input */
-    #expense-category-createModal .expense-name-input,
-    #expense-category-editModal .expense-name-input {
-        display: flex;
-        height: 48px;
-        padding: 8px 12px;
-        align-items: center;
-        gap: 12px;
-        flex-shrink: 0;
-        align-self: stretch;
-        border-radius: 10px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
-        color: var(--Greyscale-900, #030712);
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: normal;
-        letter-spacing: -0.16px;
-        width: 100%;
-    }
-
-    #expense-category-createModal .expense-name-input:focus,
-    #expense-category-editModal .expense-name-input:focus {
-        outline: none;
-        border-color: var(--Greyscale-200, #D1D5DB);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
-    }
-
-    /* Expense Category Submit Button Container */
-    #expense-category-createModal .expense-submit-btn-container,
-    #expense-category-editModal .expense-submit-btn-container {
-        display: flex;
-        padding: 24px;
-        align-items: flex-start;
-        gap: 16px;
-        align-self: stretch;
-    }
-
-    /* Expense Category Submit Button */
-    #expense-category-createModal .expense-submit-btn,
-    #expense-category-editModal .expense-submit-btn {
-        display: flex;
-        height: 48px;
-        padding: 0 24px;
-        justify-content: center;
-        align-items: center;
-        gap: 8px;
-        flex: 1 0 0;
-        border-radius: 12px;
-        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
-        background: var(--Primary-500---Base, #2D71F8);
-        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
-        color: var(--Greyscale-0, #FFF);
-        text-align: center;
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.16px;
-        border: none;
-        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
-        transition: all 0.2s ease;
-    }
-
-    #expense-category-createModal .expense-submit-btn:hover,
-    #expense-category-editModal .expense-submit-btn:hover {
-        background: #1e5fd8;
-        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
-    }
-
-    #expense-category-createModal .expense-submit-btn:active,
-    #expense-category-editModal .expense-submit-btn:active {
-        background: #1a5bc4;
-        box-shadow: 0 0 0 1px #164fa0, 0 0 0 2px #0c4088, 0 3px 1px 0 rgba(16, 24, 40, 0.1);
-    }
-
-    #expense-category-createModal .expense-submit-btn:focus,
-    #expense-category-editModal .expense-submit-btn:focus {
-        outline: none;
-        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
-    }
-
-    /* Edit Modal Bootstrap Select styling - Match Add Expense Modal */
-    #editModal .expense-category-wrapper .bootstrap-select,
-    #editModal .expense-warehouse-wrapper .bootstrap-select,
-    #editModal .expense-account-wrapper .bootstrap-select {
-        width: 100% !important;
-        border: none !important;
-    }
-
-    #editModal .expense-category-wrapper .form-control,
-    #editModal .expense-warehouse-wrapper .form-control,
-    #editModal .expense-account-wrapper .form-control,
-    #editModal .expense-category-wrapper .bootstrap-select .form-control,
-    #editModal .expense-warehouse-wrapper .bootstrap-select .form-control,
-    #editModal .expense-account-wrapper .bootstrap-select .form-control {
-        border: none !important;
-        box-shadow: none !important;
-    }
-
-    #editModal .expense-category-wrapper .bootstrap-select > .dropdown-toggle,
-    #editModal .expense-warehouse-wrapper .bootstrap-select > .dropdown-toggle,
-    #editModal .expense-account-wrapper .bootstrap-select > .dropdown-toggle {
-        display: flex;
-        height: 48px;
-        padding: 8px 48px 8px 12px;
-        align-items: center;
-        gap: 8px;
-        align-self: stretch;
-        border-radius: 10px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB) !important;
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
-        width: 100%;
-    }
-
-    #editModal .expense-category-wrapper .bootstrap-select > .dropdown-toggle:focus,
-    #editModal .expense-warehouse-wrapper .bootstrap-select > .dropdown-toggle:focus,
-    #editModal .expense-account-wrapper .bootstrap-select > .dropdown-toggle:focus {
-        outline: none;
-        border-color: var(--Greyscale-200, #D1D5DB);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
-    }
-
-    #editModal .expense-category-wrapper .bootstrap-select .filter-option,
-    #editModal .expense-warehouse-wrapper .bootstrap-select .filter-option,
-    #editModal .expense-account-wrapper .bootstrap-select .filter-option {
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 1;
-        flex: 1 0 0;
-        overflow: hidden;
-        color: var(--Greyscale-400, #6A7282);
-        text-overflow: ellipsis;
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: normal;
-        letter-spacing: -0.16px;
-        text-align: left;
-    }
-
-    #editModal .expense-category-wrapper .bootstrap-select .dropdown-toggle::after,
-    #editModal .expense-warehouse-wrapper .bootstrap-select .dropdown-toggle::after,
-    #editModal .expense-account-wrapper .bootstrap-select .dropdown-toggle::after {
-        display: none;
-    }
-
-    #editModal .expense-category-arrow,
-    #editModal .expense-warehouse-arrow,
-    #editModal .expense-account-arrow {
-        position: absolute;
-        right: 12px;
-        top: 50%;
-        transform: translateY(-50%);
-        pointer-events: none;
-        z-index: 1;
-        display: flex;
-        width: 24px;
-        height: 24px;
-        justify-content: center;
-        align-items: center;
-    }
-
-    #editModal .expense-category-arrow svg,
-    #editModal .expense-warehouse-arrow svg,
-    #editModal .expense-account-arrow svg {
-        width: 24px;
-        height: 24px;
-    }
-
-    /* Remove spinner arrows for amount input in edit modal */
-    #editModal .expense-amount-input::-webkit-outer-spin-button,
-    #editModal .expense-amount-input::-webkit-inner-spin-button {
-        -webkit-appearance: none;
-        margin: 0;
-    }
-
-    #editModal .expense-amount-input[type=number] {
-        -moz-appearance: textfield;
-    }
-
-    /* Expense Pagination Container */
-    .expense-pagination-container {
-        display: flex;
-        padding: 16px 0;
-        justify-content: space-between;
-        align-items: center;
-        align-self: stretch;
-        border-radius: 0 0 8px 8px;
-        position: relative;
-    }
-
-    /* Pagination Left - Page Info */
-    .expense-pagination-left {
-        display: flex;
-        width: 200px;
-        align-items: flex-end;
-        gap: 10px;
-    }
-
-    .expense-pagination-info {
-        color: var(--Greyscale-400, #6A7282);
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.14px;
-    }
-
-    /* Pagination Middle - Buttons */
-    .expense-pagination-middle {
-        display: flex;
-        align-items: flex-end;
-        gap: 12px;
-    }
-
-    /* Pagination Button Base */
-    .expense-pagination-btn {
-        display: flex;
-        width: 32px;
-        height: 32px;
-        justify-content: center;
-        align-items: center;
-        gap: 8px;
-        border-radius: 6px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 0.5px 1px 0 rgba(0, 0, 0, 0.05);
-        cursor: pointer;
-        transition: all 0.2s ease;
-        color: var(--Greyscale-900, #030712);
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 12px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.12px;
-        border: none;
-    }
-
-    .expense-pagination-btn:hover:not(:disabled) {
-        background: var(--Greyscale-50, #F3F4F6);
-        border-color: var(--Greyscale-200, #D1D5DB);
-    }
-
-    .expense-pagination-btn:disabled {
-        background: var(--Greyscale-100, #E5E7EB);
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        cursor: not-allowed;
-        opacity: 0.6;
-    }
-
-    /* Previous/Next Buttons */
-    .expense-pagination-prev,
-    .expense-pagination-next {
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-    }
-
-    .expense-pagination-prev:disabled {
-        background: var(--Greyscale-100, #E5E7EB);
-    }
-
-    /* Page Number Buttons */
-    .expense-pagination-page {
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-    }
-
-    .expense-pagination-page.active {
-        border: 1px solid var(--Primary-500---Base, #2D71F8);
-        background: var(--Greyscale-0, #FFF);
-        color: var(--Primary-500---Base, #2D71F8);
-    }
-
-    .expense-pagination-page:hover:not(.active) {
-        background: var(--Greyscale-50, #F3F4F6);
-    }
-
-    /* Pagination Ellipsis */
-    .expense-pagination-ellipsis {
-        color: var(--Greyscale-400, #6A7282);
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 12px;
-        font-weight: 500;
-        padding: 0 4px;
-    }
-
-    /* Pagination Right - Rows Per Page */
-    .expense-pagination-right {
-        display: flex;
-        align-items: center;
-    }
-
-    .expense-pagination-rows {
-        display: flex;
-        height: 32px;
-        padding: 0 12px;
-        justify-content: center;
-        align-items: center;
-        gap: 8px;
-        flex-shrink: 0;
-        border-radius: 6px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 0.5px 1px 0 rgba(0, 0, 0, 0.05);
-        cursor: pointer;
-        transition: all 0.2s ease;
-    }
-
-    .expense-pagination-rows:hover {
-        background: var(--Greyscale-50, #F3F4F6);
-        border-color: var(--Greyscale-200, #D1D5DB);
-    }
-
-    .expense-pagination-rows-text {
-        color: var(--Greyscale-900, #030712);
-        text-align: center;
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 12px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: 150%; /* 18px */
-        letter-spacing: -0.12px;
-    }
-
-    .expense-pagination-rows-arrow {
-        display: flex;
-        width: 20px;
-        height: 20px;
-        justify-content: center;
-        align-items: center;
-        flex-shrink: 0;
-    }
-
-    .expense-pagination-rows-arrow svg {
-        width: 20px;
-        height: 20px;
-    }
-
-    /* Hide default DataTables pagination */
-    .dataTables_wrapper .dataTables_paginate {
-        display: none !important;
-    }
-
-    .dataTables_wrapper .dataTables_info {
-        display: none !important;
-    }
-
-    .dataTables_wrapper .dataTables_length {
-        display: none !important;
-    }
-
-    /* Hide default DataTables buttons toolbar */
-    .dataTables_wrapper .dt-buttons {
-        display: none !important;
-    }
-
-    /* Hide default DataTables search box */
-    .dataTables_wrapper .dataTables_filter {
-        display: none !important;
-    }
-
-    /* Rows Per Page Dropdown */
-    .expense-pagination-rows-dropdown {
-        position: absolute;
-        background: var(--Greyscale-0, #FFF);
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        border-radius: 8px;
-        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
-        padding: 4px;
-        min-width: 120px;
-        z-index: 1000;
-    }
-
-    .expense-pagination-rows-option {
-        padding: 8px 12px;
-        cursor: pointer;
-        border-radius: 6px;
-        color: var(--Greyscale-900, #030712);
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 12px;
-        font-weight: 500;
-        transition: background 0.2s ease;
-    }
-
-    .expense-pagination-rows-option:hover {
-        background: var(--Greyscale-50, #F3F4F6);
-    }
-
-    .expense-pagination-rows-option.active {
-        background: var(--Primary-50, #EFF6FF);
-        color: var(--Primary-500---Base, #2D71F8);
-    }
-</style>
 @endpush
