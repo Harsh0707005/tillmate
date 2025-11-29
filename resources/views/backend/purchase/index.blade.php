@@ -5,68 +5,332 @@
 
 <section>
     <div class="container-fluid">
-        <div class="card">
-            <div class="card-header mt-2">
-                <h3 class="text-center">{{__('db.Purchase List')}}</h3>
-            </div>
-            {!! Form::open(['route' => 'purchases.index', 'method' => 'get']) !!}
-            <div class="row ml-1 mt-2">
-                <div class="col-md-3">
-                    <div class="form-group">
-                        <label><strong>{{__('db.date')}}</strong></label>
-                        <input type="text" class="daterangepicker-field form-control" value="{{$starting_date}} To {{$ending_date}}" required />
-                        <input type="hidden" name="starting_date" value="{{$starting_date}}" />
-                        <input type="hidden" name="ending_date" value="{{$ending_date}}" />
-                    </div>
-                </div>
-                <div class="col-md-3 @if(\Auth::user()->role_id > 2){{'d-none'}}@endif">
-                    <div class="form-group">
-                        <label><strong>{{__('db.Warehouse')}}</strong></label>
-                        <select id="warehouse_id" name="warehouse_id" class="selectpicker form-control" data-live-search="true" data-live-search-style="begins" >
-                            <option value="0">{{__('db.All Warehouse')}}</option>
-                            @foreach($lims_warehouse_list as $warehouse)
-                                <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="form-group">
-                        <label><strong>{{__('db.Purchase Status')}}</strong></label>
-                        <select id="purchase-status" class="form-control" name="purchase_status">
-                            <option value="0">{{__('db.All')}}</option>
-                            <option value="1">{{__('db.Recieved')}}</option>
-                            <option value="2">{{__('db.Partial')}}</option>
-                            <option value="3">{{__('db.Pending')}}</option>
-                            <option value="4">{{__('db.Ordered')}}</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="form-group">
-                        <label><strong>{{__('db.Payment Status')}}</strong></label>
-                        <select id="payment-status" class="form-control" name="payment_status">
-                            <option value="0">{{__('db.All')}}</option>
-                            <option value="1">{{__('db.Due')}}</option>
-                            <option value="2">{{__('db.Paid')}}</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="col-md-2 mt-3">
-                    <div class="form-group">
-                        <button class="btn btn-primary" id="filter-btn" type="submit">{{__('db.submit')}}</button>
-                    </div>
-                </div>
-            </div>
-            {!! Form::close() !!}
+        <!-- Purchase Page Header Container -->
+        <div class="purchase-page-header">
+            <h1 class="purchase-page-title">Purchases</h1>
+            <div class="purchase-header-buttons">
+                @if(in_array("purchases-add", $all_permission))
+                    <a href="{{route('purchases.create')}}" class="btn purchase-add-btn">+ Add Purchase</a>
+                    <a href="{{url('purchases/purchase_by_csv')}}" class="btn purchase-import-btn">+ Import Purchase</a>
+                @endif
         </div>
-        @if(in_array("purchases-add", $all_permission))
-            <a href="{{route('purchases.create')}}" class="btn btn-info"><i class="dripicons-plus"></i> {{__('db.Add Purchase')}}</a>&nbsp;
-            <a href="{{url('purchases/purchase_by_csv')}}" class="btn btn-primary"><i class="dripicons-copy"></i> {{__('db.Import Purchase')}}</a>
-        @endif
+        
+        <!-- Purchase Navigation Container -->
+        <div class="purchase-nav-container">
+            <div class="purchase-nav-right">
+                <!-- Search Input -->
+                <div class="purchase-nav-search">
+                    <span class="purchase-nav-search-icon">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="7.37593" cy="7.37593" r="4.70796" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M13.3415 13.339L10.707 10.7046" stroke="black" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <input type="text" class="purchase-nav-search-input" placeholder="Search by name or ID">
+                </div>
+                
+                <!-- Filter Button -->
+                <div class="purchase-nav-dropdown purchase-filter-container">
+                    <button class="purchase-nav-dropdown-btn purchase-nav-filter-btn" type="button" id="purchase-filter-btn">
+                        <span class="purchase-nav-filter-icon">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 3.33333H14" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 3.33333H9.33333" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M6.66669 7.99935H14" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 7.99935H4" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12.6673H14" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 12.6673H9.33333" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M11.6095 2.39052C12.1302 2.91122 12.1302 3.75544 11.6095 4.27614C11.0888 4.79684 10.2445 4.79684 9.72384 4.27614C9.20314 3.75545 9.20314 2.91122 9.72384 2.39052C10.2445 1.86983 11.0888 1.86983 11.6095 2.39052" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M6.27614 7.05654C6.79684 7.57724 6.79684 8.42146 6.27614 8.94216C5.75545 9.46286 4.91122 9.46286 4.39052 8.94216C3.86983 8.42146 3.86983 7.57724 4.39052 7.05654C4.91122 6.53584 5.75544 6.53584 6.27614 7.05654" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M11.6095 11.7245C12.1302 12.2452 12.1302 13.0894 11.6095 13.6101C11.0888 14.1308 10.2445 14.1308 9.72384 13.6101C9.20314 13.0894 9.20314 12.2452 9.72384 11.7245C10.2445 11.2038 11.0888 11.2038 11.6095 11.7245" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="purchase-nav-dropdown-text">Filter</span>
+                    </button>
+                    
+                    <!-- Filter Dropdown -->
+                    <div class="purchase-filter-dropdown" id="purchase-filter-dropdown">
+                        {!! Form::open(['route' => 'purchases.index', 'method' => 'get', 'id' => 'purchase-filter-form']) !!}
+                        <!-- Filter by Date Section -->
+                        <div class="purchase-filter-section">
+                            <div class="purchase-filter-section-header">
+                                <h4 class="purchase-filter-section-title">Filter by Date</h4>
+                            </div>
+                            <div class="purchase-filter-date-wrapper">
+                                <div class="purchase-filter-date-display">
+                                    <input type="text" class="purchase-filter-daterangepicker form-control" value="{{$starting_date}} To {{$ending_date}}" required />
+                                    <input type="hidden" name="starting_date" value="{{$starting_date}}" />
+                                    <input type="hidden" name="ending_date" value="{{$ending_date}}" />
+                                    <span class="purchase-filter-date-icon">
+                                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M6.25278 2.50195V5.00299" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M13.756 2.50195V5.00299" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M2.50122 7.92075H17.5075" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <rect x="2.50122" y="3.75195" width="15.0062" height="13.7557" rx="3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Filter by Location Section -->
+                        <div class="purchase-filter-section @if(\Auth::user()->role_id > 2){{'d-none'}}@endif">
+                            <div class="purchase-filter-section-header">
+                                <h4 class="purchase-filter-section-title">Filter by Location</h4>
+                            </div>
+                            <div class="purchase-filter-location-wrapper">
+                                <div class="purchase-filter-location-badges" id="purchase-filter-location-badges">
+                                    @if($warehouse_id == 0)
+                                        <span class="purchase-filter-location-badge" data-value="0">
+                                            <span class="purchase-filter-badge-text">{{__('db.All Warehouse')}}</span>
+                                            <span class="purchase-filter-badge-close">×</span>
+                                        </span>
+                                    @else
+                                        @foreach($lims_warehouse_list as $warehouse)
+                                            @if($warehouse->id == $warehouse_id)
+                                                <span class="purchase-filter-location-badge" data-value="{{$warehouse->id}}">
+                                                    <span class="purchase-filter-badge-text">{{$warehouse->name}}</span>
+                                                    <span class="purchase-filter-badge-close">×</span>
+                                                </span>
+                                            @endif
+                                        @endforeach
+                                    @endif
+                                </div>
+                                <select id="purchase-filter-warehouse-id" name="warehouse_id" class="selectpicker form-control purchase-filter-warehouse-select" data-live-search="true" data-live-search-style="begins" style="display: none;">
+                                    <option value="0" @if($warehouse_id == 0) selected @endif>{{__('db.All Warehouse')}}</option>
+                                    @foreach($lims_warehouse_list as $warehouse)
+                                        <option value="{{$warehouse->id}}" @if($warehouse->id == $warehouse_id) selected @endif>{{$warehouse->name}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Filter by Purchase Status Section -->
+                        <div class="purchase-filter-section">
+                            <div class="purchase-filter-section-header">
+                                <h4 class="purchase-filter-section-title">Filter by Purchase Status</h4>
+                            </div>
+                            <div class="purchase-filter-status-wrapper">
+                                <select id="purchase-filter-purchase-status" name="purchase_status" class="form-control purchase-filter-status-select">
+                                    <option value="0" @if($purchase_status == 0) selected @endif>{{__('db.All')}}</option>
+                                    <option value="1" @if($purchase_status == 1) selected @endif>{{__('db.Recieved')}}</option>
+                                    <option value="2" @if($purchase_status == 2) selected @endif>{{__('db.Partial')}}</option>
+                                    <option value="3" @if($purchase_status == 3) selected @endif>{{__('db.Pending')}}</option>
+                                    <option value="4" @if($purchase_status == 4) selected @endif>{{__('db.Ordered')}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Filter by Payment Status Section -->
+                        <div class="purchase-filter-section">
+                            <div class="purchase-filter-section-header">
+                                <h4 class="purchase-filter-section-title">Filter by Payment Status</h4>
+                            </div>
+                            <div class="purchase-filter-status-wrapper">
+                                <select id="purchase-filter-payment-status" name="payment_status" class="form-control purchase-filter-status-select">
+                                    <option value="0" @if($payment_status == 0) selected @endif>{{__('db.All')}}</option>
+                                    <option value="1" @if($payment_status == 1) selected @endif>{{__('db.Due')}}</option>
+                                    <option value="2" @if($payment_status == 2) selected @endif>{{__('db.Paid')}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Filter Submit Button -->
+                        <div class="purchase-filter-section">
+                            <button type="submit" class="purchase-filter-submit-btn">Apply Filter</button>
+                        </div>
+                        {!! Form::close() !!}
+                    </div>
+                </div>
+                
+                <!-- Show Row Dropdown -->
+                <div class="purchase-nav-dropdown purchase-show-row-container">
+                    <button class="purchase-nav-dropdown-btn purchase-nav-dropdown-btn-show" type="button" id="purchase-show-row-btn">
+                        <span class="purchase-nav-dropdown-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M11.7683 8.23312C12.7441 9.20896 12.7441 10.7931 11.7683 11.7706C10.7924 12.7465 9.20828 12.7465 8.23078 11.7706C7.25494 10.7948 7.25494 9.21062 8.23078 8.23312C9.20828 7.25563 10.7916 7.25563 11.7683 8.23312" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 9.99935C2.5 9.45018 2.62667 8.90685 2.87167 8.40602V8.40602C4.13417 5.82518 6.92417 4.16602 10 4.16602C13.0758 4.16602 15.8658 5.82518 17.1283 8.40602V8.40602C17.3733 8.90685 17.5 9.45018 17.5 9.99935C17.5 10.5485 17.3733 11.0918 17.1283 11.5927V11.5927C15.8658 14.1735 13.0758 15.8327 10 15.8327C6.92417 15.8327 4.13417 14.1735 2.87167 11.5927V11.5927C2.62667 11.0918 2.5 10.5485 2.5 9.99935Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="purchase-nav-dropdown-text">Show Row</span>
+                        <span class="purchase-nav-dropdown-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    
+                    <!-- Show Row Dropdown Menu -->
+                    <div class="purchase-show-row-dropdown" id="purchase-show-row-dropdown">
+                        <div class="purchase-show-row-option" data-column="all">
+                            <span class="purchase-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="purchase-show-row-text">Show all</span>
+                        </div>
+                        <div class="purchase-show-row-option" data-column="date">
+                            <span class="purchase-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="purchase-show-row-text">Date</span>
+                        </div>
+                        <div class="purchase-show-row-option" data-column="reference">
+                            <span class="purchase-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="purchase-show-row-text">Reference</span>
+                        </div>
+                        <div class="purchase-show-row-option" data-column="supplier">
+                            <span class="purchase-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="purchase-show-row-text">Supplier</span>
+                        </div>
+                        <div class="purchase-show-row-option" data-column="purchase_status">
+                            <span class="purchase-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="purchase-show-row-text">Purchase Status</span>
+                        </div>
+                        <div class="purchase-show-row-option" data-column="grand_total">
+                            <span class="purchase-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="purchase-show-row-text">Grand Total</span>
+                        </div>
+                        <div class="purchase-show-row-option" data-column="returned">
+                            <span class="purchase-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="purchase-show-row-text">Returned Amount</span>
+                        </div>
+                        <div class="purchase-show-row-option" data-column="paid">
+                            <span class="purchase-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="purchase-show-row-text">Paid</span>
+                        </div>
+                        <div class="purchase-show-row-option" data-column="due">
+                            <span class="purchase-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="purchase-show-row-text">Due</span>
+                        </div>
+                        <div class="purchase-show-row-option" data-column="payment_status">
+                            <span class="purchase-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="purchase-show-row-text">Payment Status</span>
+                        </div>
+                        <div class="purchase-show-row-option" data-column="actions">
+                            <span class="purchase-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="purchase-show-row-text">Actions</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Export/Print List Dropdown -->
+                <div class="purchase-nav-dropdown purchase-export-container">
+                    <button class="purchase-nav-dropdown-btn" type="button" id="purchase-export-btn">
+                        <span class="purchase-nav-dropdown-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 14.1667V2.5" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.6667 17.5007H3.33337" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M14.1667 10L9.99919 14.1675L5.83252 10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="purchase-nav-dropdown-text">Export/Print List</span>
+                        <span class="purchase-nav-dropdown-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    
+                    <!-- Export Dropdown Menu -->
+                    <div class="purchase-export-dropdown" id="purchase-export-dropdown">
+                        <div class="purchase-export-option" data-export="pdf">
+                            <span class="purchase-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="13" viewBox="0 0 12 13" fill="none">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 12.5H9.16667C10.2712 12.5 11.1667 11.6046 11.1667 10.5V4.08111C11.1667 3.55068 10.956 3.04197 10.5809 2.6669L8.99977 1.08579C8.62469 0.710714 8.11599 0.5 7.58555 0.5H2.5C1.39543 0.5 0.5 1.39543 0.5 2.5V10.5C0.5 11.6046 1.39543 12.5 2.5 12.5Z" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8.49984 9.83333H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8.49984 7.49935H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5.1665 5.16732H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11.1667 4.16667H8.83333C8.09695 4.16667 7.5 3.56971 7.5 2.83333V0.5" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="purchase-export-text">Export as .PDF</span>
+                        </div>
+                        <div class="purchase-export-option" data-export="xlsx">
+                            <span class="purchase-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M4.6687 4.66778V3.33389C4.6687 2.5972 5.2659 2 6.00259 2H12.672C13.4087 2 14.0059 2.5972 14.0059 3.33389V12.6711C14.0059 13.4078 13.4087 14.005 12.672 14.005H6.00259C5.2659 14.005 4.6687 13.4078 4.6687 12.6711V11.3372" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="2.66772" y="4.66797" width="6.66944" height="6.66944" rx="1.33333" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14.0058 6.05613H9.33716" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14.0058 10.0034H9.33716" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M9.33713 2V14.005" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M7.04771 9.17024L5.04688 6.83594" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5.04688 9.17024L7.04771 6.83594" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="purchase-export-text">Export as .XLSX</span>
+                        </div>
+                        <div class="purchase-export-option" data-export="csv">
+                            <span class="purchase-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="10" viewBox="0 0 13 10" fill="none">
+                                    <path d="M12.5 0H0.5C0.367392 0 0.240215 0.0526785 0.146447 0.146447C0.0526784 0.240215 0 0.367392 0 0.5V9C0 9.26522 0.105357 9.51957 0.292893 9.70711C0.48043 9.89464 0.734784 10 1 10H12C12.2652 10 12.5196 9.89464 12.7071 9.70711C12.8946 9.51957 13 9.26522 13 9V0.5C13 0.367392 12.9473 0.240215 12.8536 0.146447C12.7598 0.0526785 12.6326 0 12.5 0ZM1 4H3.5V6H1V4ZM4.5 4H12V6H4.5V4ZM12 1V3H1V1H12ZM1 7H3.5V9H1V7ZM12 9H4.5V7H12V9Z" fill="black"/>
+                                </svg>
+                            </span>
+                            <span class="purchase-export-text">Export as .CSV</span>
+                        </div>
+                        <div class="purchase-export-option" data-export="print">
+                            <span class="purchase-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                    <path d="M3.29175 3.95833V1.29167C3.29175 0.923667 3.59041 0.625 3.95841 0.625H9.29175C9.65975 0.625 9.95841 0.923667 9.95841 1.29167V3.95833" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M3.29167 9.95898H1.95833C1.22167 9.95898 0.625 9.36232 0.625 8.62565V5.29232C0.625 4.55565 1.22167 3.95898 1.95833 3.95898H11.2917C12.0283 3.95898 12.625 4.55565 12.625 5.29232V5.95898" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M3.29175 5.95833H3.95841" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5.95841 12.6257H3.95841C3.59041 12.6257 3.29175 12.335 3.29175 11.9777V7.95898H5.95841" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12.4504 12.2755C12.3537 12.2755 12.2757 12.3549 12.2757 12.4509C12.2757 12.5469 12.3544 12.6255 12.4504 12.6255C12.5464 12.6255 12.625 12.5469 12.6244 12.4502C12.625 12.3542 12.547 12.2755 12.4504 12.2755" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12.6251 10.291C11.2591 10.321 10.3217 11.2583 10.2917 12.6243" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M7.95825 12.6257C7.96492 12.0357 8.06492 11.4823 8.24359 10.9763C8.70092 9.68098 9.68025 8.70232 10.9756 8.24432C11.4816 8.06565 12.0349 7.96565 12.6249 7.95898" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="purchase-export-text">Print Purchase List</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
+    
+    <!-- Purchase List Content -->
+    <div class="purchase-content-section" id="purchase-list-content">
     <div class="table-responsive">
-        <table id="purchase-table" class="table purchase-list" style="width: 100%">
+        <table id="purchase-table" class="table purchase-list modern-table" style="width: 100%">
             <thead>
                 <tr>
                     <th class="not-exported"></th>
@@ -103,6 +367,42 @@
                 <th></th>
             </tfoot>
         </table>
+    </div>
+    
+    <!-- Pagination Container -->
+    <div class="purchase-pagination-container">
+        <!-- Left: Page Info -->
+        <div class="purchase-pagination-left">
+            <span class="purchase-pagination-info">Page 1 of 1</span>
+        </div>
+        
+        <!-- Middle: Pagination Buttons -->
+        <div class="purchase-pagination-middle">
+            <button class="purchase-pagination-btn purchase-pagination-prev" type="button" disabled>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <!-- Page numbers will be dynamically generated -->
+            <button class="purchase-pagination-btn purchase-pagination-next" type="button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Right: Rows Per Page -->
+        <div class="purchase-pagination-right">
+            <div class="purchase-pagination-rows">
+                <span class="purchase-pagination-rows-text">10 data per row</span>
+                <span class="purchase-pagination-rows-arrow">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </div>
+        </div>
+    </div>
     </div>
 </section>
 
@@ -312,14 +612,15 @@
 @push('scripts')
 <script type="text/javascript">
 
-    $(".daterangepicker-field").daterangepicker({
+    // Initialize date range picker in filter dropdown
+    $(".purchase-filter-daterangepicker").daterangepicker({
       callback: function(startDate, endDate, period){
         var starting_date = startDate.format('YYYY-MM-DD');
         var ending_date = endDate.format('YYYY-MM-DD');
         var title = starting_date + ' To ' + ending_date;
         $(this).val(title);
-        $('input[name="starting_date"]').val(starting_date);
-        $('input[name="ending_date"]').val(ending_date);
+        $('#purchase-filter-form input[name="starting_date"]').val(starting_date);
+        $('#purchase-filter-form input[name="ending_date"]').val(ending_date);
       }
     });
 
@@ -368,8 +669,237 @@
     $("#warehouse_id").val(warehouse_id);
     $("#purchase-status").val(purchase_status);
     $("#payment-status").val(payment_status);
+    
+    // Initialize warehouse selectpicker in filter dropdown
+    $('#purchase-filter-warehouse-id').selectpicker({
+        liveSearch: true,
+        liveSearchStyle: 'begins'
+    });
 
     $('.selectpicker').selectpicker('refresh');
+    
+    $(document).ready(function() {
+        // Filter Dropdown Toggle
+        $('#purchase-filter-btn').on('click', function(e) {
+            e.stopPropagation();
+            $('#purchase-filter-dropdown').toggleClass('show');
+        });
+
+        // Close filter dropdown when clicking outside
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.purchase-filter-container').length && 
+                !$(e.target).closest('.daterangepicker').length &&
+                !$(e.target).closest('.bootstrap-select').length) {
+                $('#purchase-filter-dropdown').removeClass('show');
+            }
+        });
+
+        // Prevent closing filter dropdown when date picker calendar is clicked
+        $(document).on('click', '.daterangepicker', function(e) {
+            e.stopPropagation();
+        });
+
+        // Prevent closing filter dropdown when selectpicker dropdown is clicked
+        $(document).on('click', '.bootstrap-select', function(e) {
+            e.stopPropagation();
+        });
+
+        // Handle warehouse selection change
+        $('#purchase-filter-warehouse-id').on('changed.bs.select', function (e, clickedIndex, isSelected, previousValue) {
+            var selectedValue = $(this).val();
+            var selectedText = $(this).find('option:selected').text();
+            
+            $('#purchase-filter-location-badges').empty();
+            
+            if (selectedValue == '0' || selectedValue == null) {
+                addLocationBadge('0', '{{__('db.All Warehouse')}}');
+            } else {
+                addLocationBadge(selectedValue, selectedText);
+            }
+        });
+
+        // Location badge removal
+        $(document).on('click', '.purchase-filter-badge-close', function(e) {
+            e.stopPropagation();
+            var badge = $(this).closest('.purchase-filter-location-badge');
+            badge.remove();
+            
+            $('#purchase-filter-warehouse-id').val('0').selectpicker('refresh');
+            if ($('#purchase-filter-location-badges .purchase-filter-location-badge').length === 0) {
+                addLocationBadge('0', '{{__('db.All Warehouse')}}');
+            }
+        });
+
+        // Function to add location badge
+        function addLocationBadge(value, text) {
+            $('.purchase-filter-location-badge[data-value="' + value + '"]').remove();
+            
+            var badge = $('<span>')
+                .addClass('purchase-filter-location-badge')
+                .attr('data-value', value)
+                .html('<span class="purchase-filter-badge-text">' + text + '</span><span class="purchase-filter-badge-close">×</span>');
+            
+            $('#purchase-filter-location-badges').append(badge);
+        }
+
+        // Open warehouse selector when clicking on badges container
+        $('#purchase-filter-location-badges').on('click', function(e) {
+            if ($(e.target).hasClass('purchase-filter-badge-close') || $(e.target).closest('.purchase-filter-badge-close').length) {
+                return;
+            }
+            $('#purchase-filter-warehouse-id').selectpicker('toggle');
+        });
+
+        // Close filter dropdown only when form is submitted
+        $('#purchase-filter-form').on('submit', function(e) {
+            setTimeout(function() {
+                $('#purchase-filter-dropdown').removeClass('show');
+            }, 100);
+        });
+
+        // Connect new search input to DataTables
+        var searchTimeout;
+        $('.purchase-nav-search-input').on('keyup', function() {
+            var value = $(this).val();
+            var table = $('#purchase-table').DataTable();
+            
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(function() {
+                table.search(value).draw();
+            }, 300);
+        });
+
+        // Clear search on escape key
+        $('.purchase-nav-search-input').on('keydown', function(e) {
+            if (e.key === 'Escape') {
+                $(this).val('');
+                var table = $('#purchase-table').DataTable();
+                table.search('').draw();
+            }
+        });
+
+        // Show Row Dropdown Toggle
+        $('#purchase-show-row-btn').on('click', function(e) {
+            e.stopPropagation();
+            $('#purchase-show-row-dropdown').toggleClass('show');
+        });
+
+        // Close show row dropdown when clicking outside
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.purchase-show-row-container').length) {
+                $('#purchase-show-row-dropdown').removeClass('show');
+            }
+        });
+
+        // Show Row Option Click Handler
+        $(document).on('click', '.purchase-show-row-option', function(e) {
+            e.stopPropagation();
+            var option = $(this);
+            var column = option.data('column');
+            var table = $('#purchase-table').DataTable();
+            
+            if (option.hasClass('unchecked')) {
+                option.removeClass('unchecked');
+            } else {
+                option.addClass('unchecked');
+            }
+            
+            if (column === 'all') {
+                if (!option.hasClass('unchecked')) {
+                    $('.purchase-show-row-option').removeClass('unchecked');
+                } else {
+                    $('.purchase-show-row-option').addClass('unchecked');
+                }
+            } else {
+                if (option.hasClass('unchecked')) {
+                    $('.purchase-show-row-option[data-column="all"]').addClass('unchecked');
+                } else {
+                    var allChecked = true;
+                    $('.purchase-show-row-option').not('[data-column="all"]').each(function() {
+                        if ($(this).hasClass('unchecked')) {
+                            allChecked = false;
+                            return false;
+                        }
+                    });
+                    if (allChecked) {
+                        $('.purchase-show-row-option[data-column="all"]').removeClass('unchecked');
+                    }
+                }
+            }
+            
+            var columnMap = {
+                'date': 1,
+                'reference': 2,
+                'supplier': 3,
+                'purchase_status': 4,
+                'grand_total': 5,
+                'returned': 6,
+                'paid': 7,
+                'due': 8,
+                'payment_status': 9,
+                'actions': -1 // Will be calculated dynamically
+            };
+            
+            var columnIndex = -1;
+            
+            if (column === 'all') {
+                var show = !option.hasClass('unchecked');
+                table.columns(':gt(0)').visible(show);
+            } else {
+                columnIndex = columnMap[column];
+                if (columnIndex !== undefined && columnIndex >= 0) {
+                    var show = !option.hasClass('unchecked');
+                    table.column(columnIndex).visible(show);
+                }
+            }
+        });
+
+        // Export Dropdown Toggle
+        $('#purchase-export-btn').on('click', function(e) {
+            e.stopPropagation();
+            $('#purchase-export-dropdown').toggleClass('show');
+        });
+
+        // Close export dropdown when clicking outside
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.purchase-export-container').length) {
+                $('#purchase-export-dropdown').removeClass('show');
+            }
+        });
+
+        // Export Option Click Handler
+        $(document).on('click', '.purchase-export-option', function(e) {
+            e.stopPropagation();
+            var option = $(this);
+            var exportType = option.data('export');
+            var table = $('#purchase-table').DataTable();
+            
+            $('#purchase-export-dropdown').removeClass('show');
+            
+            var buttonIndex = -1;
+            switch(exportType) {
+                case 'pdf':
+                    buttonIndex = 0;
+                    break;
+                case 'xlsx':
+                    buttonIndex = 1;
+                    break;
+                case 'csv':
+                    buttonIndex = 2;
+                    break;
+                case 'print':
+                    buttonIndex = 3;
+                    break;
+            }
+            
+            if (buttonIndex >= 0) {
+                var button = table.button(buttonIndex);
+                if (button && button[0] && button[0].action) {
+                    button[0].action.call(button[0], e, table, button[0].node, button[0].conf);
+                }
+            }
+        });
+    });
 
     function confirmDelete() {
         if (confirm("Are you sure want to delete?")) {
@@ -591,15 +1121,19 @@
         },
         "columns": columns,
         'language': {
-            /*'searchPlaceholder': "{{__('db.Type date or purchase reference')}}",*/
             'lengthMenu': '_MENU_ {{__("db.records per page")}}',
-             "info":      '<small>{{__("db.Showing")}} _START_ - _END_ (_TOTAL_)</small>',
+            "info":      '<span class="page-info">Page _PAGE_ of _PAGES_</span>',
+            "infoEmpty": '<span class="page-info">Page 0 of 0</span>',
+            "infoFiltered": '',
             "search":  '{{__("db.Search")}}',
             'paginate': {
                     'previous': '<i class="dripicons-chevron-left"></i>',
                     'next': '<i class="dripicons-chevron-right"></i>'
             }
         },
+        'pageLength': 10,
+        'pagingType': 'simple_numbers',
+        dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f>>rt',
         order:[['1', 'desc']],
         'columnDefs': [
             {
@@ -623,7 +1157,6 @@
         ],
         'select': { style: 'multi',  selector: 'td:first-child'},
         'lengthMenu': [[10, 25, 50, -1], [10, 25, 50, "All"]],
-        dom: '<"row"lfB>rtip',
         buttons: [
             {
                 extend: 'pdf',
@@ -724,7 +1257,167 @@
         drawCallback: function () {
             var api = this.api();
             datatable_sum(api, false);
+            updateCustomPagination(api);
+        },
+        initComplete: function() {
+            var api = this.api();
+            updateCustomPagination(api);
         }
+    });
+
+    // Custom Pagination Functions
+    function updateCustomPagination(api) {
+        var pageInfo = api.page.info();
+        var currentPage = pageInfo.page + 1;
+        var totalPages = pageInfo.pages;
+        var pageLength = pageInfo.length;
+
+        $('.purchase-pagination-info').text('Page ' + currentPage + ' of ' + totalPages);
+
+        var rowsText = pageLength === -1 ? 'All' : pageLength;
+        $('.purchase-pagination-rows-text').text(rowsText + ' data per row');
+
+        $('.purchase-pagination-prev').prop('disabled', currentPage === 1);
+        $('.purchase-pagination-next').prop('disabled', currentPage === totalPages || totalPages === 0);
+
+        generatePageNumbers(currentPage, totalPages, api);
+    }
+
+    function generatePageNumbers(currentPage, totalPages, api) {
+        var $middle = $('.purchase-pagination-middle');
+        $middle.find('.purchase-pagination-page, .purchase-pagination-ellipsis').remove();
+
+        var prevBtn = $middle.find('.purchase-pagination-prev');
+        var nextBtn = $middle.find('.purchase-pagination-next');
+
+        if (totalPages === 0) {
+            return;
+        }
+
+        if (totalPages <= 7) {
+            for (var i = 1; i <= totalPages; i++) {
+                var $btn = $('<button>')
+                    .addClass('purchase-pagination-btn purchase-pagination-page')
+                    .attr('type', 'button')
+                    .attr('data-page', i)
+                    .text(i);
+                if (i === currentPage) {
+                    $btn.addClass('active');
+                }
+                prevBtn.after($btn);
+            }
+        } else {
+            var $first = $('<button>')
+                .addClass('purchase-pagination-btn purchase-pagination-page')
+                .attr('type', 'button')
+                .attr('data-page', 1)
+                .text('1');
+            if (currentPage === 1) $first.addClass('active');
+            prevBtn.after($first);
+
+            if (currentPage > 3) {
+                prevBtn.after($('<span>').addClass('purchase-pagination-ellipsis').text('...'));
+            }
+
+            var startPage = Math.max(2, currentPage - 1);
+            var endPage = Math.min(totalPages - 1, currentPage + 1);
+
+            for (var i = startPage; i <= endPage; i++) {
+                var $btn = $('<button>')
+                    .addClass('purchase-pagination-btn purchase-pagination-page')
+                    .attr('type', 'button')
+                    .attr('data-page', i)
+                    .text(i);
+                if (i === currentPage) {
+                    $btn.addClass('active');
+                }
+                prevBtn.after($btn);
+            }
+
+            if (currentPage < totalPages - 2) {
+                prevBtn.after($('<span>').addClass('purchase-pagination-ellipsis').text('...'));
+            }
+
+            var $last = $('<button>')
+                .addClass('purchase-pagination-btn purchase-pagination-page')
+                .attr('type', 'button')
+                .attr('data-page', totalPages)
+                .text(totalPages);
+            if (currentPage === totalPages) $last.addClass('active');
+            prevBtn.after($last);
+        }
+    }
+
+    // Pagination button click handlers
+    $(document).on('click', '.purchase-pagination-page', function() {
+        var page = parseInt($(this).data('page')) - 1;
+        var table = $('#purchase-table').DataTable();
+        table.page(page).draw('page');
+    });
+
+    $(document).on('click', '.purchase-pagination-prev', function() {
+        if (!$(this).prop('disabled')) {
+            var table = $('#purchase-table').DataTable();
+            table.page('previous').draw('page');
+        }
+    });
+
+    $(document).on('click', '.purchase-pagination-next', function() {
+        if (!$(this).prop('disabled')) {
+            var table = $('#purchase-table').DataTable();
+            table.page('next').draw('page');
+        }
+    });
+
+    // Rows per page dropdown
+    $(document).on('click', '.purchase-pagination-rows', function(e) {
+        e.stopPropagation();
+        
+        $('.purchase-pagination-rows-dropdown').remove();
+        
+        var $dropdown = $('<div>').addClass('purchase-pagination-rows-dropdown');
+        var options = [10, 25, 50, -1];
+        var labels = ['10', '25', '50', 'All'];
+        
+        var table = $('#purchase-table').DataTable();
+        var currentLength = table.page.len();
+        
+        options.forEach(function(opt, index) {
+            var $option = $('<div>')
+                .addClass('purchase-pagination-rows-option')
+                .text(labels[index])
+                .data('value', opt);
+            if (opt === currentLength) {
+                $option.addClass('active');
+            }
+            $dropdown.append($option);
+        });
+
+        var $rows = $(this);
+        var offset = $rows.offset();
+        var containerOffset = $('.purchase-pagination-container').offset();
+        
+        $dropdown.css({
+            position: 'absolute',
+            top: offset.top - containerOffset.top + $rows.outerHeight() + 4,
+            right: containerOffset.left + $('.purchase-pagination-container').outerWidth() - offset.left - $rows.outerWidth(),
+            zIndex: 1000
+        });
+
+        $('.purchase-pagination-container').append($dropdown);
+
+        $dropdown.on('click', '.purchase-pagination-rows-option', function(e) {
+            e.stopPropagation();
+            var value = $(this).data('value');
+            table.page.len(value).draw();
+            $dropdown.remove();
+        });
+
+        setTimeout(function() {
+            $(document).one('click', function() {
+                $dropdown.remove();
+            });
+        }, 0);
     });
 
     function datatable_sum(dt_selector, is_calling_first) {
@@ -875,4 +1568,1010 @@
 
 </script>
 <script type="text/javascript" src="https://js.stripe.com/v3/"></script>
+@endpush
+
+@push('css')
+<style>
+    /* Purchase Page Header Container */
+    .purchase-page-header {
+        display: flex;
+        padding: 20px;
+        align-items: center;
+        gap: 20px;
+        align-self: stretch;
+        margin-bottom: 20px;
+    }
+
+    /* Purchase Page Title */
+    .purchase-page-title {
+        align-self: stretch;
+        color: var(--text-black-900, #000);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 28px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.56px;
+        margin: 0;
+        flex: 1;
+    }
+
+    /* Purchase Header Buttons Container */
+    .purchase-header-buttons {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    /* Purchase Add Button */
+    .purchase-add-btn,
+    .purchase-import-btn {
+        display: flex;
+        height: 40px;
+        padding: 0 20px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        transition: all 0.2s ease;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+    .purchase-add-btn:hover,
+    .purchase-import-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+        color: var(--Greyscale-0, #FFF);
+        text-decoration: none;
+    }
+
+    .purchase-import-btn {
+        background: var(--Greyscale-0, #FFF);
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        color: var(--Greyscale-900, #030712);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+    }
+
+    .purchase-import-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+        color: var(--Greyscale-900, #030712);
+    }
+
+    /* Purchase Navigation Container */
+    .purchase-nav-container {
+        display: flex;
+        padding: 0 20px 16px 20px;
+        justify-content: flex-end;
+        align-items: center;
+        align-self: stretch;
+    }
+
+    /* Purchase Navigation Right Side */
+    .purchase-nav-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    /* Purchase Navigation Dropdown Container */
+    .purchase-nav-dropdown {
+        position: relative;
+    }
+
+    /* Purchase Navigation Dropdown Button */
+    .purchase-nav-dropdown-btn {
+        display: flex;
+        height: 40px;
+        padding: 0 20px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--bg-white-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .purchase-nav-dropdown-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .purchase-nav-dropdown-btn:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset, 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Dropdown Icon */
+    .purchase-nav-dropdown-icon {
+        display: flex;
+        width: 20px;
+        height: 20px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .purchase-nav-dropdown-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Dropdown Text */
+    .purchase-nav-dropdown-text {
+        white-space: nowrap;
+    }
+
+    /* Dropdown Arrow */
+    .purchase-nav-dropdown-arrow {
+        display: flex;
+        width: 20px;
+        height: 20px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .purchase-nav-dropdown-arrow svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Show Row Button - Different text color */
+    .purchase-nav-dropdown-btn-show {
+        color: var(--text-black-900, #000);
+    }
+
+    /* Filter Icon - Smaller size */
+    .purchase-nav-filter-icon {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        justify-content: center;
+        align-items: center;
+        aspect-ratio: 1/1;
+        flex-shrink: 0;
+    }
+
+    .purchase-nav-filter-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Purchase Navigation Search Container */
+    .purchase-nav-search {
+        display: flex;
+        width: 200px;
+        height: 40px;
+        padding: 0 12px 0 16px;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        position: relative;
+    }
+
+    /* Search Icon */
+    .purchase-nav-search-icon {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+        aspect-ratio: 1/1;
+    }
+
+    .purchase-nav-search-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Search Input */
+    .purchase-nav-search-input {
+        flex: 1;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        padding: 0;
+    }
+
+    .purchase-nav-search-input::placeholder {
+        color: var(--Greyscale-300, #99A1AF);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    .purchase-nav-search-input:focus {
+        outline: none;
+    }
+
+    .purchase-nav-search:focus-within {
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset, 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Purchase Filter Container */
+    .purchase-filter-container {
+        position: relative;
+    }
+
+    /* Purchase Filter Dropdown */
+    .purchase-filter-dropdown {
+        display: none;
+        position: absolute;
+        width: 400px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        top: calc(100% + 8px);
+        right: 0;
+        z-index: 1000;
+    }
+
+    .purchase-filter-dropdown.show {
+        display: flex;
+    }
+
+    /* Filter Form - Full Width */
+    #purchase-filter-form {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+    }
+
+    /* Filter Section */
+    .purchase-filter-section {
+        display: flex;
+        padding: 12px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 12px;
+        align-self: stretch;
+    }
+
+    /* Filter Section Header */
+    .purchase-filter-section-header {
+        display: flex;
+        padding: 0;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 12px;
+        align-self: stretch;
+    }
+
+    /* Filter Section Title */
+    .purchase-filter-section-title {
+        color: var(--text-black-900, #000);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        margin: 0;
+    }
+
+    /* Filter Date Wrapper */
+    .purchase-filter-date-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        align-self: stretch;
+    }
+
+    /* Filter Date Display */
+    .purchase-filter-date-display {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        position: relative;
+        align-self: stretch;
+    }
+
+    .purchase-filter-daterangepicker {
+        flex: 1;
+        padding: 8px 40px 8px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: -0.14px;
+        cursor: pointer;
+        width: 100%;
+        align-self: stretch;
+    }
+
+    .purchase-filter-daterangepicker:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .purchase-filter-date-icon {
+        position: absolute;
+        right: 12px;
+        pointer-events: none;
+        display: flex;
+        width: 24px;
+        height: 24px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .purchase-filter-date-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Filter Location Wrapper */
+    .purchase-filter-location-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        align-self: stretch;
+        width: 100%;
+    }
+
+    /* Filter Location Badges Container */
+    .purchase-filter-location-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+        min-height: 40px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        cursor: pointer;
+        align-self: stretch;
+    }
+
+    /* Filter Location Badge */
+    .purchase-filter-location-badge {
+        display: flex;
+        padding: 4px 8px;
+        align-items: center;
+        gap: 8px;
+        border-radius: 6px;
+        border: 1px solid var(--Greyscale-50, #F3F4F6);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    .purchase-filter-badge-text {
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.12px;
+    }
+
+    .purchase-filter-badge-close {
+        color: var(--Greyscale-600, #4B5563);
+        cursor: pointer;
+        font-size: 16px;
+        line-height: 1;
+        padding-left: 4px;
+        transition: color 0.2s ease;
+    }
+
+    .purchase-filter-badge-close:hover {
+        color: var(--Greyscale-900, #030712);
+    }
+
+    /* Filter Status Wrapper */
+    .purchase-filter-status-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        align-self: stretch;
+        width: 100%;
+    }
+
+    .purchase-filter-status-select {
+        display: flex;
+        height: 48px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        width: 100%;
+    }
+
+    .purchase-filter-status-select:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Filter Submit Button */
+    .purchase-filter-submit-btn {
+        display: flex;
+        height: 40px;
+        padding: 0 20px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: none;
+        background: var(--Primary-500---Base, #2D71F8);
+        color: var(--Greyscale-0, #FFF);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        width: 100%;
+    }
+
+    .purchase-filter-submit-btn:hover {
+        background: #1e5fd8;
+    }
+
+    /* Show Row Container */
+    .purchase-show-row-container {
+        position: relative;
+    }
+
+    /* Show Row Dropdown */
+    .purchase-show-row-dropdown {
+        display: none;
+        position: absolute;
+        width: 163px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        top: calc(100% + 8px);
+        right: 0;
+        z-index: 1000;
+    }
+
+    .purchase-show-row-dropdown.show {
+        display: flex;
+    }
+
+    /* Show Row Option */
+    .purchase-show-row-option {
+        display: flex;
+        height: 36px;
+        padding: 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 8px;
+        background: var(--Greyscale-0, #FFF);
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .purchase-show-row-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Show Row Checkmark */
+    .purchase-show-row-checkmark {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        padding: 2.667px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 5.333px;
+        background: var(--Primary-500---Base, #2D71F8);
+        flex-shrink: 0;
+    }
+
+    .purchase-show-row-checkmark svg {
+        width: 10.667px;
+        height: 10.667px;
+    }
+
+    /* Show Row Text */
+    .purchase-show-row-text {
+        flex: 1 0 0;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+    }
+
+    /* Show Row Option - Unchecked State */
+    .purchase-show-row-option.unchecked .purchase-show-row-checkmark {
+        background: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .purchase-show-row-option.unchecked .purchase-show-row-checkmark svg {
+        display: none;
+    }
+
+    /* Export Container */
+    .purchase-export-container {
+        position: relative;
+    }
+
+    /* Export Dropdown */
+    .purchase-export-dropdown {
+        display: none;
+        position: absolute;
+        width: 202px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        top: calc(100% + 8px);
+        right: 0;
+        z-index: 1000;
+    }
+
+    .purchase-export-dropdown.show {
+        display: flex;
+    }
+
+    /* Export Option */
+    .purchase-export-option {
+        display: flex;
+        height: 36px;
+        padding: 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 8px;
+        background: var(--Greyscale-0, #FFF);
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .purchase-export-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Export Icon */
+    .purchase-export-icon {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        padding: 2px 2.667px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .purchase-export-icon svg {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+    }
+
+    /* Specific icon sizes */
+    .purchase-export-option[data-export="pdf"] .purchase-export-icon svg {
+        width: 12px;
+        height: 13px;
+    }
+
+    .purchase-export-option[data-export="xlsx"] .purchase-export-icon svg {
+        width: 16.007px;
+        height: 16.007px;
+    }
+
+    .purchase-export-option[data-export="csv"] .purchase-export-icon svg {
+        width: 13px;
+        height: 10px;
+    }
+
+    .purchase-export-option[data-export="print"] .purchase-export-icon svg {
+        width: 12.158px;
+        height: 12.159px;
+    }
+
+    /* Export Text */
+    .purchase-export-text {
+        flex: 1 0 0;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+    }
+
+    /* Table Responsive Container - No border */
+    .table-responsive {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Modern Table Design */
+    .modern-table {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        position: relative;
+    }
+    
+    .modern-table tbody td:last-child,
+    .modern-table thead th:last-child {
+        overflow: visible;
+    }
+
+    .modern-table thead {
+        background: #f8f9fa;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .modern-table thead th {
+        font-weight: 600;
+        font-size: 13px;
+        color: #030712;
+        padding: 12px 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        text-transform: none;
+        letter-spacing: 0;
+        vertical-align: middle;
+    }
+
+    .modern-table thead th:not(.not-exported) {
+        cursor: pointer;
+        position: relative;
+        user-select: none;
+    }
+
+    .modern-table thead th:not(.not-exported):hover {
+        background: #f1f3f5;
+    }
+
+    .modern-table tbody td {
+        padding: 14px 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        font-size: 14px;
+        color: #374151;
+        vertical-align: middle;
+    }
+
+    .modern-table tbody tr {
+        transition: background-color 0.15s ease;
+    }
+
+    .modern-table tbody tr:hover {
+        background: #f9fafb;
+    }
+
+    .modern-table tbody tr.selected {
+        background: #eff6ff;
+    }
+
+    .modern-table tfoot th {
+        background: #f8f9fa;
+        font-weight: 600;
+        padding: 12px 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    /* Checkbox styling */
+    .modern-table .checkbox {
+        margin: 0;
+    }
+
+    .modern-table .checkbox input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        accent-color: #2d71f8;
+    }
+
+    /* Purchase Content Sections */
+    .purchase-content-section {
+        width: 100%;
+    }
+
+    /* Purchase Pagination Container */
+    .purchase-pagination-container {
+        display: flex;
+        padding: 16px 0;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-radius: 0 0 8px 8px;
+        position: relative;
+    }
+
+    /* Pagination Left - Page Info */
+    .purchase-pagination-left {
+        display: flex;
+        width: 200px;
+        align-items: flex-end;
+        gap: 10px;
+    }
+
+    .purchase-pagination-info {
+        color: var(--Greyscale-400, #6A7282);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    /* Pagination Middle - Buttons */
+    .purchase-pagination-middle {
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+    }
+
+    /* Pagination Button Base */
+    .purchase-pagination-btn {
+        display: flex;
+        width: 32px;
+        height: 32px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 6px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 0.5px 1px 0 rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+        border: none;
+    }
+
+    .purchase-pagination-btn:hover:not(:disabled) {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .purchase-pagination-btn:disabled {
+        background: var(--Greyscale-100, #E5E7EB);
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    /* Previous/Next Buttons */
+    .purchase-pagination-prev,
+    .purchase-pagination-next {
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .purchase-pagination-prev:disabled {
+        background: var(--Greyscale-100, #E5E7EB);
+    }
+
+    /* Page Number Buttons */
+    .purchase-pagination-page {
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    .purchase-pagination-page.active {
+        border: 1px solid var(--Primary-500---Base, #2D71F8);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    .purchase-pagination-page:hover:not(.active) {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Pagination Ellipsis */
+    .purchase-pagination-ellipsis {
+        color: var(--Greyscale-400, #6A7282);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 0 4px;
+    }
+
+    /* Pagination Right - Rows Per Page */
+    .purchase-pagination-right {
+        display: flex;
+        align-items: center;
+    }
+
+    .purchase-pagination-rows {
+        display: flex;
+        height: 32px;
+        padding: 0 12px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+        border-radius: 6px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 0.5px 1px 0 rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .purchase-pagination-rows:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .purchase-pagination-rows-text {
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.12px;
+    }
+
+    .purchase-pagination-rows-arrow {
+        display: flex;
+        width: 20px;
+        height: 20px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .purchase-pagination-rows-arrow svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Hide default DataTables pagination */
+    .dataTables_wrapper .dataTables_paginate {
+        display: none !important;
+    }
+
+    .dataTables_wrapper .dataTables_info {
+        display: none !important;
+    }
+
+    .dataTables_wrapper .dataTables_length {
+        display: none !important;
+    }
+
+    /* Hide default DataTables buttons toolbar */
+    .dataTables_wrapper .dt-buttons {
+        display: none !important;
+    }
+
+    /* Hide default DataTables search box */
+    .dataTables_wrapper .dataTables_filter {
+        display: none !important;
+    }
+
+    /* Rows Per Page Dropdown */
+    .purchase-pagination-rows-dropdown {
+        position: absolute;
+        background: var(--Greyscale-0, #FFF);
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        border-radius: 8px;
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        padding: 4px;
+        min-width: 120px;
+        z-index: 1000;
+    }
+
+    .purchase-pagination-rows-option {
+        padding: 8px 12px;
+        cursor: pointer;
+        border-radius: 6px;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        transition: background 0.2s ease;
+    }
+
+    .purchase-pagination-rows-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .purchase-pagination-rows-option.active {
+        background: var(--Primary-50, #EFF6FF);
+        color: var(--Primary-500---Base, #2D71F8);
+    }
+</style>
 @endpush
