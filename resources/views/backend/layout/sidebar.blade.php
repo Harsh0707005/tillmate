@@ -129,6 +129,36 @@
 (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="UCJTVHo1gFnUkiLeIEGT4";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
 </script>
         <ul id="side-main-menu" class="side-menu list-unstyled d-print-none">
+            <li><a href="{{url('/dashboard')}}"> <i class="dripicons-meter"></i><span>Dashboard</span></a></li>
+            <li><a href="{{ route('wholesale.index') }}"> <i class="dripicons-store"></i><span>Wholesale Marketplace</span></a></li>
+            <li><a href="{{ route('digital-items.index') }}"> <i class="dripicons-cart"></i><span>Digital Items</span></a></li>
+            <li class="menu-section-title">Core Modules</li>
+            <li><a href="#staff-hr" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-user-group"></i><span>Staff & HR</span></a>
+            <ul id="staff-hr" class="collapse list-unstyled ">
+                <li id="employee-menu"><a href="{{route('employees.index')}}">Employees</a></li>
+                <li id="dept-menu"><a href="{{route('departments.index')}}">Departments</a></li>
+                <li id="payroll-menu"><a href="{{route('payroll.index')}}">Payroll</a></li>
+            </ul>
+            </li>
+            <li><a href="#products-menu" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-list"></i><span>Products</span></a>
+            <ul id="products-menu" class="collapse list-unstyled ">
+                <li id="product-list-menu"><a href="{{route('products.index')}}">Product List</a></li>
+                <li id="category-menu"><a href="{{route('category.index')}}">Product Categories</a></li>
+            </ul>
+            </li>
+            <li><a href="{{route('coupons.index')}}"> <i class="dripicons-tag"></i><span>Coupon</span></a></li>
+            <li><a href="#digital-wallet" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-wallet"></i><span>Digital Wallet</span></a>
+            <ul id="digital-wallet" class="collapse list-unstyled ">
+                <li id="wallet-overview-menu"><a href="{{route('wallet.index')}}">Wallet Overview</a></li>
+                <li id="wallet-transactions-menu"><a href="{{route('wallet.index')}}">Wallet Transactions</a></li>
+            </ul>
+            </li>
+            <li><a href="#purchases-menu" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-card"></i><span>Purchases</span></a>
+            <ul id="purchases-menu" class="collapse list-unstyled ">
+                <li id="purchase-list-menu"><a href="{{route('purchases.index')}}">Purchase List</a></li>
+                <li id="purchase-refund-menu"><a href="{{route('return-purchase.index')}}">Purchase Refunds</a></li>
+            </ul>
+            </li>
             <li class="menu-section-title">Core Modules</li>
             <li><a href="{{url('/dashboard')}}"> <i class="dripicons-meter"></i><span>{{__('db.dashboard')}}</span></a></li>
 
