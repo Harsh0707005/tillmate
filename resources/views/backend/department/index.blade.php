@@ -6,98 +6,874 @@
 
 <section>
     <div class="container-fluid">
-        <button type="button" class="btn btn-info" data-toggle="modal" data-target="#createModal"><i class="dripicons-plus"></i> {{__('db.Add Department')}}</button>
-    </div>
-    <div class="table-responsive">
-        <table id="department-table" class="table">
-            <thead>
-                <tr>
-                    <th class="not-exported"></th>
-                    <th>{{__('db.Department')}}</th>
-                    <th class="not-exported">{{__('db.action')}}</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($lims_department_all as $key=>$department)
-                <tr data-id="{{$department->id}}">
-                    <td>{{$key}}</td>
-                    <td>{{ $department->name }}</td>
-                    <td>
-                        <div class="btn-group">
-                            <button type="button" class="btn btn-default btn-sm dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{__('db.action')}}
-                              <span class="caret"></span>
-                              <span class="sr-only">Toggle Dropdown</span>
-                            </button>
-                            <ul class="dropdown-menu edit-options dropdown-menu-right dropdown-default" user="menu">
-                                <li>
-                                    <button type="button" data-id="{{$department->id}}" data-name="{{$department->name}}" class="edit-btn btn btn-link" data-toggle="modal" data-target="#editModal" ><i class="dripicons-document-edit"></i>  {{__('db.edit')}}</button>
-                                </li>
-                                <li class="divider"></li>
-                                {{ Form::open(['route' => ['departments.destroy', $department->id], 'method' => 'DELETE'] ) }}
-                                <li>
-                                  <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{__('db.delete')}}</button>
-                                </li>
-                                {{ Form::close() }}
-                            </ul>
+        <!-- Department Page Header Container -->
+        <div class="department-page-header">
+            <h1 class="department-page-title">Departments</h1>
+            <button class="btn department-add-btn" id="department-add-btn" data-toggle="modal" data-target="#createModal">+ Add Department</button>
+        </div>
+        
+        <!-- Department Navigation Container -->
+        <div class="department-nav-container">
+            <div class="department-nav-right">
+                <!-- Search Input -->
+                <div class="department-nav-search">
+                    <span class="department-nav-search-icon">
+                        <img src="/landlord/images/search_icon.svg" alt="Search">
+                    </span>
+                    <input type="text" class="department-nav-search-input" placeholder="Search by name or ID">
+                </div>
+                
+                <!-- Export/Print List Dropdown -->
+                <div class="department-nav-dropdown department-export-container">
+                    <button class="department-nav-dropdown-btn" type="button" id="department-export-btn">
+                        <span class="department-nav-dropdown-icon">
+                            <img src="/landlord/images/download_icon.svg" alt="Download">
+                        </span>
+                        <span class="department-nav-dropdown-text">Export/Print List</span>
+                        <span class="department-nav-dropdown-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    
+                    <!-- Export Dropdown Menu -->
+                    <div class="department-export-dropdown" id="department-export-dropdown">
+                        <div class="department-export-option" data-export="pdf">
+                            <span class="department-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="13" viewBox="0 0 12 13" fill="none">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 12.5H9.16667C10.2712 12.5 11.1667 11.6046 11.1667 10.5V4.08111C11.1667 3.55068 10.956 3.04197 10.5809 2.6669L8.99977 1.08579C8.62469 0.710714 8.11599 0.5 7.58555 0.5H2.5C1.39543 0.5 0.5 1.39543 0.5 2.5V10.5C0.5 11.6046 1.39543 12.5 2.5 12.5Z" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8.49984 9.83333H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8.49984 7.49935H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5.1665 5.16732H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11.1667 4.16667H8.83333C8.09695 4.16667 7.5 3.56971 7.5 2.83333V0.5" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="department-export-text">Export as .PDF</span>
                         </div>
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
+                        <div class="department-export-option" data-export="xlsx">
+                            <span class="department-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M4.6687 4.66778V3.33389C4.6687 2.5972 5.2659 2 6.00259 2H12.672C13.4087 2 14.0059 2.5972 14.0059 3.33389V12.6711C14.0059 13.4078 13.4087 14.005 12.672 14.005H6.00259C5.2659 14.005 4.6687 13.4078 4.6687 12.6711V11.3372" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="2.66772" y="4.66797" width="6.66944" height="6.66944" rx="1.33333" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14.0058 6.05613H9.33716" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14.0058 10.0034H9.33716" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M9.33713 2V14.005" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M7.04771 9.17024L5.04688 6.83594" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5.04688 9.17024L7.04771 6.83594" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="department-export-text">Export as .XLSX</span>
+                        </div>
+                        <div class="department-export-option" data-export="csv">
+                            <span class="department-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="10" viewBox="0 0 13 10" fill="none">
+                                    <path d="M12.5 0H0.5C0.367392 0 0.240215 0.0526785 0.146447 0.146447C0.0526784 0.240215 0 0.367392 0 0.5V9C0 9.26522 0.105357 9.51957 0.292893 9.70711C0.48043 9.89464 0.734784 10 1 10H12C12.2652 10 12.5196 9.89464 12.7071 9.70711C12.8946 9.51957 13 9.26522 13 9V0.5C13 0.367392 12.9473 0.240215 12.8536 0.146447C12.7598 0.0526785 12.6326 0 12.5 0ZM1 4H3.5V6H1V4ZM4.5 4H12V6H4.5V4ZM12 1V3H1V1H12ZM1 7H3.5V9H1V7ZM12 9H4.5V7H12V9Z" fill="black"/>
+                                </svg>
+                            </span>
+                            <span class="department-export-text">Export as .CSV</span>
+                        </div>
+                        <div class="department-export-option" data-export="print">
+                            <span class="department-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                    <path d="M3.29175 3.95833V1.29167C3.29175 0.923667 3.59041 0.625 3.95841 0.625H9.29175C9.65975 0.625 9.95841 0.923667 9.95841 1.29167V3.95833" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M3.29167 9.95898H1.95833C1.22167 9.95898 0.625 9.36232 0.625 8.62565V5.29232C0.625 4.55565 1.22167 3.95898 1.95833 3.95898H11.2917C12.0283 3.95898 12.625 4.55565 12.625 5.29232V5.95898" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M3.29175 5.95833H3.95841" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5.95841 12.6257H3.95841C3.59041 12.6257 3.29175 12.335 3.29175 11.9777V7.95898H5.95841" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12.4504 12.2755C12.3537 12.2755 12.2757 12.3549 12.2757 12.4509C12.2757 12.5469 12.3544 12.6255 12.4504 12.6255C12.5464 12.6255 12.625 12.5469 12.6244 12.4502C12.625 12.3542 12.547 12.2755 12.4504 12.2755" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12.6251 10.291C11.2591 10.321 10.3217 11.2583 10.2917 12.6243" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M7.95825 12.6257C7.96492 12.0357 8.06492 11.4823 8.24359 10.9763C8.70092 9.68098 9.68025 8.70232 10.9756 8.24432C11.4816 8.06565 12.0349 7.96565 12.6249 7.95898" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="department-export-text">Print Department List</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Department Cards Container -->
+    <div class="department-cards-container">
+        @foreach($lims_department_all as $key=>$department)
+        @php
+            $employee_count = \App\Models\Employee::where('department_id', $department->id)->count();
+        @endphp
+        <div class="department-card" data-id="{{$department->id}}" style="display: flex; padding: 16px; align-items: center; gap: 8px; border-radius: 8px; border: 1px solid #E5E7EB; background: #FFF;">
+            <div class="department-card-left" style="display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; flex: 1 0 0;">
+                <div class="department-name" style="display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: #030712; text-overflow: ellipsis; font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.36px;">
+                    {{ $department->name }}
+                </div>
+                <div class="employee-count" style="display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; align-self: stretch; overflow: hidden; color: #707070; text-overflow: ellipsis; font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.14px;">
+                    {{ $employee_count }} employees
+                </div>
+            </div>
+            <div class="department-card-right" style="display: flex; width: 16px; height: 16px; padding: 0 3.665px; justify-content: center; align-items: center; position: relative;">
+                <button type="button" class="department-action-menu-btn" data-department-id="{{$department->id}}">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="2" viewBox="0 0 10 2" fill="none" style="width: 8.67px; height: 1.73px;">
+                        <path d="M9.08696 0.75022C9.08696 0.934392 8.93766 1.08369 8.75349 1.08369C8.56931 1.08369 8.42001 0.934392 8.42001 0.75022C8.42001 0.566049 8.56931 0.416748 8.75349 0.416748C8.93766 0.416748 9.08696 0.566049 9.08696 0.75022" stroke="#707070" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5.08528 0.75022C5.08528 0.934392 4.93598 1.08369 4.75181 1.08369C4.56764 1.08369 4.41833 0.934392 4.41833 0.75022C4.41833 0.566049 4.56764 0.416748 4.75181 0.416748C4.93598 0.416748 5.08528 0.566049 5.08528 0.75022" stroke="#707070" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M1.0836 0.75022C1.0836 0.934392 0.9343 1.08369 0.750129 1.08369C0.565957 1.08369 0.416656 0.934392 0.416656 0.75022C0.416656 0.566049 0.565957 0.416748 0.750129 0.416748C0.9343 0.416748 1.0836 0.566049 1.0836 0.75022" stroke="#707070" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div class="department-action-menu-dropdown">
+                    <div class="department-action-menu-option department-action-edit" data-department-id="{{$department->id}}" data-department-name="{{$department->name}}">
+                        <span class="department-action-menu-icon">
+                            <img src="/landlord/images/logo/edit_icon.svg" alt="Edit">
+                        </span>
+                        <span class="department-action-menu-text">Edit Department</span>
+                    </div>
+                    <div class="department-action-menu-option department-action-delete" data-department-id="{{$department->id}}" data-department-name="{{$department->name}}">
+                        <span class="department-action-menu-icon">
+                            <img src="/landlord/images/logo/delete_icon.svg" alt="Delete">
+                        </span>
+                        <span class="department-action-menu-text department-action-delete-text">Delete Department</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @endforeach
     </div>
 </section>
 
 <!-- Create Modal -->
 <div id="createModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
-      <div class="modal-content">
-        {!! Form::open(['route' => 'departments.store', 'method' => 'post']) !!}
-        <div class="modal-header">
-          <h5 id="exampleModalLabel" class="modal-title">{{__('db.Add Department')}}</h5>
-          <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
-        </div>
-        <div class="modal-body">
-          <p class="italic"><small>{{__('db.The field labels marked with * are required input fields')}}.</small></p>
-          <form>
-            <div class="form-group">
-                <label>{{__('db.name')}} *</label>
-                {{Form::text('name',null,array('required' => 'required', 'class' => 'form-control', 'placeholder' => __('db.Type department name')))}}
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="exampleModalLabel" class="modal-title">{{__('db.Add Department')}}</h5>
+                <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                    <span aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
             </div>
-            <div class="form-group">
-              <input type="submit" value="{{__('db.submit')}}" class="btn btn-primary">
+            <div class="modal-body" style="width: 100%; padding: 0;">
+                {!! Form::open(['route' => 'departments.store', 'method' => 'post']) !!}
+                
+                <!-- Form Fields Section -->
+                <div class="department-form-fields-section">
+                    <div class="edit-modal-form-row">
+                        <div class="col-md-12 form-group">
+                            <label class="department-name-label">{{__('db.name')}} *</label>
+                            <input type="text" name="name" required class="form-control department-name-input" placeholder="Enter department name, e.g: Cashier">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Submit Button Section -->
+                <div class="department-submit-btn-container">
+                    <button type="submit" class="department-submit-btn">{{__('Add New Department')}}</button>
+                </div>
+                {{ Form::close() }}
             </div>
-          </form>
         </div>
-        {{ Form::close() }}
-      </div>
     </div>
 </div>
 <!-- Edit Modal -->
 <div id="editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
-  <div role="document" class="modal-dialog">
-    <div class="modal-content">
-        {{ Form::open(['route' => ['departments.update', 1], 'method' => 'PUT'] ) }}
-      <div class="modal-header">
-        <h5 id="exampleModalLabel" class="modal-title">{{__('db.Update Department')}}</h5>
-        <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
-      </div>
-      <div class="modal-body">
-        <p class="italic"><small>{{__('db.The field labels marked with * are required input fields')}}.</small></p>
-            <div class="form-group">
-                <label>{{__('db.name')}} *</label>
-                {{Form::text('name',null, array('required' => 'required', 'class' => 'form-control'))}}
+    <div role="document" class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="exampleModalLabel" class="modal-title">{{__('db.Update Department')}}</h5>
+                <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                    <span aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
             </div>
-            <input type="hidden" name="department_id">
-            <div class="form-group">
-                <input type="submit" value="{{__('db.submit')}}" class="btn btn-primary">
-              </div>
+            <div class="modal-body" style="width: 100%; padding: 0;">
+                {{ Form::open(['route' => ['departments.update', 1], 'method' => 'PUT'] ) }}
+                <input type="hidden" name="department_id">
+                
+                <!-- Form Fields Section -->
+                <div class="department-form-fields-section">
+                    <div class="edit-modal-form-row">
+                        <div class="col-md-12 form-group">
+                            <label class="department-name-label">{{__('db.name')}} *</label>
+                            <input type="text" name="name" required class="form-control department-name-input" placeholder="Enter department name, e.g: Cashier">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Submit Button Section -->
+                <div class="department-submit-btn-container">
+                    <button type="submit" class="department-submit-btn">{{__('Save Changes')}}</button>
+                </div>
+                {{ Form::close() }}
             </div>
-      {{ Form::close() }}
+        </div>
     </div>
-  </div>
 </div>
 
+@push('css')
+<style>
+    /* Department Page Header Container */
+    .department-page-header {
+        display: flex;
+        padding: 20px;
+        align-items: center;
+        gap: 20px;
+        align-self: stretch;
+        margin-bottom: 20px;
+    }
+
+    /* Department Page Title */
+    .department-page-title {
+        align-self: stretch;
+        color: var(--text-black-900, #000);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 28px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.56px;
+        margin: 0;
+        flex: 1;
+    }
+
+    /* Department Add Button */
+    .department-add-btn {
+        display: flex;
+        height: 40px;
+        padding: 0 20px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        transition: all 0.2s ease;
+        white-space: nowrap;
+    }
+
+    .department-add-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+        color: var(--Greyscale-0, #FFF);
+    }
+
+    .department-add-btn:active {
+        background: #1a5bc4;
+        box-shadow: 0 0 0 1px #164fa0, 0 0 0 2px #0c4088, 0 3px 1px 0 rgba(16, 24, 40, 0.1);
+    }
+
+    .department-add-btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
+    }
+
+    /* Department Navigation Container */
+    .department-nav-container {
+        display: flex;
+        padding: 0 20px 16px 20px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+    }
+
+    /* Department Navigation Right Side */
+    .department-nav-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-left: auto;
+    }
+
+    /* Department Navigation Dropdown Container */
+    .department-nav-dropdown {
+        position: relative;
+    }
+
+    /* Department Navigation Dropdown Button */
+    .department-nav-dropdown-btn {
+        display: flex;
+        height: 40px;
+        padding: 0 20px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--bg-white-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .department-nav-dropdown-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .department-nav-dropdown-btn:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset, 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Dropdown Icon */
+    .department-nav-dropdown-icon {
+        display: flex;
+        width: 20px;
+        height: 20px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .department-nav-dropdown-icon img {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Dropdown Text */
+    .department-nav-dropdown-text {
+        white-space: nowrap;
+    }
+
+    /* Dropdown Arrow */
+    .department-nav-dropdown-arrow {
+        display: flex;
+        width: 20px;
+        height: 20px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .department-nav-dropdown-arrow svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Department Navigation Search Container */
+    .department-nav-search {
+        display: flex;
+        width: 200px;
+        height: 40px;
+        padding: 0 12px 0 16px;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        position: relative;
+    }
+
+    /* Search Icon */
+    .department-nav-search-icon {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+        aspect-ratio: 1/1;
+    }
+
+    .department-nav-search-icon img {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Search Input */
+    .department-nav-search-input {
+        flex: 1;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        padding: 0;
+    }
+
+    .department-nav-search-input::placeholder {
+        color: var(--Greyscale-300, #99A1AF);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    .department-nav-search-input:focus {
+        outline: none;
+    }
+
+    .department-nav-search:focus-within {
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset, 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Export Container */
+    .department-export-container {
+        position: relative;
+    }
+
+    /* Export Dropdown */
+    .department-export-dropdown {
+        display: none;
+        position: absolute;
+        width: 202px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        top: calc(100% + 8px);
+        right: 0;
+        z-index: 1000;
+    }
+
+    .department-export-dropdown.show {
+        display: flex;
+    }
+
+    /* Export Option */
+    .department-export-option {
+        display: flex;
+        height: 36px;
+        padding: 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 8px;
+        background: var(--Greyscale-0, #FFF);
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .department-export-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Export Icon */
+    .department-export-icon {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        padding: 2px 2.667px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .department-export-icon svg {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+    }
+
+    /* Specific icon sizes */
+    .department-export-option[data-export="pdf"] .department-export-icon svg {
+        width: 12px;
+        height: 13px;
+    }
+
+    .department-export-option[data-export="xlsx"] .department-export-icon svg {
+        width: 16.007px;
+        height: 16.007px;
+    }
+
+    .department-export-option[data-export="csv"] .department-export-icon svg {
+        width: 13px;
+        height: 10px;
+    }
+
+    .department-export-option[data-export="print"] .department-export-icon svg {
+        width: 12.158px;
+        height: 12.159px;
+    }
+
+    /* Export Text */
+    .department-export-text {
+        flex: 1 0 0;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+    }
+
+    /* Department Cards Container */
+    .department-cards-container {
+        display: grid;
+        height: 237px;
+        padding: 24px;
+        row-gap: 24px;
+        column-gap: 24px;
+        align-self: stretch;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    /* Department Action Menu Button */
+    .department-action-menu-btn {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        justify-content: center;
+        align-items: center;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        color: var(--Greyscale-900, #030712);
+        padding: 0;
+        border-radius: 4px;
+        transition: background 0.2s ease;
+    }
+
+    .department-action-menu-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Department Action Menu Dropdown */
+    .department-action-menu-dropdown {
+        display: none;
+        position: fixed;
+        width: 202px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        z-index: 99999;
+    }
+
+    .department-action-menu-dropdown.show {
+        display: flex;
+    }
+
+    /* Department Action Menu Option */
+    .department-action-menu-option {
+        display: flex;
+        height: 36px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .department-action-menu-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Department Action Menu Icon */
+    .department-action-menu-icon {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .department-action-menu-icon img {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Department Action Menu Text */
+    .department-action-menu-text {
+        flex: 1 0 0;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+    }
+
+    .department-action-delete-text {
+        color: var(--Alert-Error-100, #D54033);
+    }
+
+    /* Department Modal Backdrop Blur */
+    .modal-backdrop.department-modal-backdrop {
+        background: var(--Overlay, rgba(10, 10, 10, 0.40));
+        backdrop-filter: blur(8px);
+    }
+
+    /* Center Department Modal Horizontally and Vertically */
+    #createModal.show,
+    #editModal.show {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #createModal .modal-dialog,
+    #editModal .modal-dialog {
+        max-width: 656px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        min-height: calc(100% - 1rem);
+    }
+
+    #createModal.show .modal-dialog,
+    #editModal.show .modal-dialog {
+        transform: none;
+    }
+
+    #createModal .modal-content,
+    #editModal .modal-content {
+        display: flex;
+        width: 656px;
+        flex-direction: column;
+        align-items: flex-start;
+        flex-shrink: 0;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    /* Department Modal Header */
+    #createModal .modal-header,
+    #editModal .modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    /* Department Modal Title */
+    #createModal .modal-title,
+    #editModal .modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    /* Department Modal Close Button */
+    #createModal .modal-header .close,
+    #editModal .modal-header .close {
+        width: 20px;
+        height: 20px;
+        aspect-ratio: 1/1;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        opacity: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #createModal .modal-header .close span,
+    #editModal .modal-header .close span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+    }
+
+    #createModal .modal-header .close svg,
+    #editModal .modal-header .close svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    #createModal .modal-header .close:hover,
+    #editModal .modal-header .close:hover {
+        opacity: 0.7;
+    }
+
+    /* Department Form Fields Section */
+    .department-form-fields-section {
+        padding: 24px;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    /* Edit Modal Form Rows */
+    #createModal .edit-modal-form-row,
+    #editModal .edit-modal-form-row {
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+        margin-bottom: 24px;
+    }
+
+    #createModal .edit-modal-form-row:last-child,
+    #editModal .edit-modal-form-row:last-child {
+        margin-bottom: 0;
+    }
+
+    /* Edit Modal Form Group */
+    #createModal .edit-modal-form-row .form-group,
+    #editModal .edit-modal-form-row .form-group {
+        display: flex;
+        height: 75px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        flex: 1 1 0;
+        min-width: 0;
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+    /* Department Name Label */
+    .department-name-label {
+        display: flex;
+        height: 21px;
+        flex-direction: column;
+        justify-content: center;
+        align-self: stretch;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        margin-bottom: 8px;
+    }
+
+    /* Department Name Input */
+    .department-name-input {
+        display: flex;
+        height: 48px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .department-name-input::placeholder {
+        color: var(--Greyscale-400, #6A7282);
+    }
+
+    .department-name-input:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Department Submit Button Container */
+    .department-submit-btn-container {
+        display: flex;
+        padding: 24px;
+        align-items: flex-start;
+        gap: 16px;
+        align-self: stretch;
+        margin: 0;
+    }
+
+    /* Department Submit Button */
+    .department-submit-btn {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+        border-radius: 12px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+
+    .department-submit-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    .department-submit-btn:active {
+        background: #1a5bc4;
+        box-shadow: 0 0 0 1px #164fa0, 0 0 0 2px #0c4088, 0 3px 1px 0 rgba(16, 24, 40, 0.1);
+    }
+
+    .department-submit-btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
+    }
+</style>
+@endpush
 
 @endsection
 
@@ -123,120 +899,132 @@
       return false;
     }
 $(document).ready(function() {
-    $('.edit-btn').on('click', function(){
-        $("#editModal input[name='department_id']").val($(this).data('id'));
-        $("#editModal input[name='name']").val($(this).data('name'));
+    // Add blur backdrop class when create modal is shown
+    $('#createModal').on('shown.bs.modal', function() {
+        $('.modal-backdrop').addClass('department-modal-backdrop');
+    });
+
+    // Remove blur backdrop class when create modal closes
+    $('#createModal').on('hidden.bs.modal', function() {
+        $('.modal-backdrop').removeClass('department-modal-backdrop');
+    });
+
+    // Edit Modal backdrop blur
+    $('#editModal').on('shown.bs.modal', function() {
+        $('.modal-backdrop').addClass('department-modal-backdrop');
+    });
+
+    $('#editModal').on('hidden.bs.modal', function() {
+        $('.modal-backdrop').removeClass('department-modal-backdrop');
+    });
+
+    // Action Menu Dropdown Toggle
+    $(document).on('click', '.department-action-menu-btn', function(e) {
+        e.stopPropagation();
+        var $btn = $(this);
+        var $menu = $btn.siblings('.department-action-menu-dropdown');
+        var $card = $btn.closest('.department-card');
+        
+        // Close all other menus
+        $('.department-action-menu-dropdown').not($menu).removeClass('show');
+        
+        // Calculate position for fixed positioning
+        var btnOffset = $btn.offset();
+        var btnHeight = $btn.outerHeight();
+        
+        // Position dropdown absolutely relative to viewport
+        $menu.css({
+            'position': 'fixed',
+            'top': (btnOffset.top + btnHeight + 4) + 'px',
+            'right': ($(window).width() - btnOffset.left - $btn.outerWidth()) + 'px',
+            'left': 'auto',
+            'bottom': 'auto'
+        });
+        
+        // Toggle current menu
+        $menu.toggleClass('show');
+    });
+    
+    // Close action menu when clicking outside
+    $(document).on('click', function(e) {
+        if (!$(e.target).closest('.department-card-right').length) {
+            $('.department-action-menu-dropdown').removeClass('show');
+        }
+    });
+    
+    // Edit Department Action
+    $(document).on('click', '.department-action-edit', function(e) {
+        e.stopPropagation();
+        var departmentId = $(this).data('department-id');
+        var departmentName = $(this).data('department-name');
+        
+        // Close menu
+        $(this).closest('.department-action-menu-dropdown').removeClass('show');
+        
+        // Populate edit modal
+        $("#editModal input[name='department_id']").val(departmentId);
+        $("#editModal input[name='name']").val(departmentName);
+        
+        // Update form action with correct department ID
+        var form = $('#editModal form');
+        var currentAction = form.attr('action');
+        // Replace the ID in the route (handles both /departments/1 and /departments/123)
+        var newAction = currentAction.replace(/\/departments\/\d+/, '/departments/' + departmentId);
+        form.attr('action', newAction);
+        
+        $('#editModal').modal('show');
+    });
+    
+    // Delete Department Action
+    $(document).on('click', '.department-action-delete', function(e) {
+        e.stopPropagation();
+        var departmentId = $(this).data('department-id');
+        var departmentName = $(this).data('department-name');
+        
+        // Close menu
+        $(this).closest('.department-action-menu-dropdown').removeClass('show');
+        
+        // Confirm delete
+        if (confirmDelete()) {
+            // Create and submit form
+            var form = $('<form>', {
+                'method': 'POST',
+                'action': 'departments/' + departmentId
+            });
+            form.append($('<input>', {
+                'type': 'hidden',
+                'name': '_method',
+                'value': 'DELETE'
+            }));
+            form.append($('<input>', {
+                'type': 'hidden',
+                'name': '_token',
+                'value': $('meta[name="csrf-token"]').attr('content')
+            }));
+            $('body').append(form);
+            form.submit();
+        }
+    });
+    
+    // Export Dropdown Toggle
+    $('#department-export-btn').on('click', function(e) {
+        e.stopPropagation();
+        $('#department-export-dropdown').toggleClass('show');
+    });
+    
+    // Close export dropdown when clicking outside
+    $(document).on('click', function(e) {
+        if (!$(e.target).closest('.department-export-container').length) {
+            $('#department-export-dropdown').removeClass('show');
+        }
+    });
+    
+    // Handle export option clicks
+    $('.department-export-option').on('click', function() {
+        var exportType = $(this).data('export');
+        // Add export functionality here if needed
+        $('#department-export-dropdown').removeClass('show');
     });
 });
-
-    $('#department-table').DataTable( {
-        "order": [],
-        'language': {
-            'lengthMenu': '_MENU_ {{__("db.records per page")}}',
-             "info":      '<small>{{__("db.Showing")}} _START_ - _END_ (_TOTAL_)</small>',
-            "search":  '{{__("db.Search")}}',
-            'paginate': {
-                    'previous': '<i class="dripicons-chevron-left"></i>',
-                    'next': '<i class="dripicons-chevron-right"></i>'
-            }
-        },
-        'columnDefs': [
-            {
-                "orderable": false,
-                'targets': [0, 2]
-            },
-            {
-                'render': function(data, type, row, meta){
-                    if(type === 'display'){
-                        data = '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>';
-                    }
-
-                   return data;
-                },
-                'checkboxes': {
-                   'selectRow': true,
-                   'selectAllRender': '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>'
-                },
-                'targets': [0]
-            }
-        ],
-        'select': { style: 'multi',  selector: 'td:first-child'},
-        'lengthMenu': [[10, 25, 50, -1], [10, 25, 50, "All"]],
-        dom: '<"row"lfB>rtip',
-        buttons: [
-            {
-                extend: 'pdf',
-                text: '<i title="export to pdf" class="fa fa-file-pdf-o"></i>',
-                exportOptions: {
-                    columns: ':visible:Not(.not-exported)',
-                    rows: ':visible'
-                },
-                footer:true
-            },
-            {
-                extend: 'excel',
-                text: '<i title="export to excel" class="dripicons-document-new"></i>',
-                exportOptions: {
-                    columns: ':visible:Not(.not-exported)',
-                    rows: ':visible'
-                },
-                footer:true
-            },
-            {
-                extend: 'csv',
-                text: '<i title="export to csv" class="fa fa-file-text-o"></i>',
-                exportOptions: {
-                    columns: ':visible:Not(.not-exported)',
-                    rows: ':visible'
-                },
-                footer:true
-            },
-            {
-                extend: 'print',
-                text: '<i title="print" class="fa fa-print"></i>',
-                exportOptions: {
-                    columns: ':visible:Not(.not-exported)',
-                    rows: ':visible'
-                },
-                footer:true
-            },
-            {
-                text: '<i title="delete" class="dripicons-cross"></i>',
-                className: 'buttons-delete',
-                action: function ( e, dt, node, config ) {
-                    if(user_verified == '1') {
-                        department_id.length = 0;
-                        $(':checkbox:checked').each(function(i){
-                            if(i){
-                                department_id[i-1] = $(this).closest('tr').data('id');
-                            }
-                        });
-                        if(department_id.length && confirm("Are you sure want to delete?")) {
-                            $.ajax({
-                                type:'POST',
-                                url:'departments/deletebyselection',
-                                data:{
-                                    departmentIdArray: department_id
-                                },
-                                success:function(data){
-                                    alert(data);
-                                }
-                            });
-                            dt.rows({ page: 'current', selected: true }).remove().draw(false);
-                        }
-                        else if(!department_id.length)
-                            alert('No department is selected!');
-                    }
-                    else
-                        alert('This feature is disable for demo!');
-                }
-            },
-            {
-                extend: 'colvis',
-                text: '<i title="column visibility" class="fa fa-eye"></i>',
-                columns: ':gt(0)'
-            },
-        ],
-    } );
 </script>
 @endpush
