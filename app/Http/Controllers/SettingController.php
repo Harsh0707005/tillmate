@@ -793,13 +793,14 @@ class SettingController extends Controller
 
         $pos_setting = PosSetting::firstOrNew(['id' => 1]);
         $pos_setting->id = 1;
-        $pos_setting->customer_id = $data['customer_id'];
-        $pos_setting->warehouse_id = $data['warehouse_id'];
-        $pos_setting->biller_id = $data['biller_id'];
-        $pos_setting->product_number = $data['product_number'];
+        $pos_setting->customer_id = $data['customer_id'] ?? null;
+        $pos_setting->warehouse_id = $data['warehouse_id'] ?? null;
+        $pos_setting->biller_id = $data['biller_id'] ?? null;
+        $pos_setting->product_number = $data['product_number'] ?? null;
         $pos_setting->payment_options = $options;
-        $pos_setting->invoice_option = $data['invoice_size'];
-        $pos_setting->thermal_invoice_size = $data['thermal_invoice_size'];
+        // Use existing values if not provided (for backward compatibility)
+        $pos_setting->invoice_option = $data['invoice_size'] ?? $pos_setting->invoice_option ?? 'A4';
+        $pos_setting->thermal_invoice_size = $data['thermal_invoice_size'] ?? $pos_setting->thermal_invoice_size ?? null;
 
         if(!isset($data['keybord_active']))
             $pos_setting->keybord_active = false;

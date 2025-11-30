@@ -5,6 +5,10 @@ namespace App\Http\Controllers;
 use Auth;
 use App\Models\InvoiceSchema;
 use App\Models\InvoiceSetting;
+use App\Models\PosSetting;
+use App\Models\Customer;
+use App\Models\Warehouse;
+use App\Models\Biller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -23,6 +27,18 @@ class InvoiceSettingController extends Controller
             return redirect()->back()->with('not_permitted', __('db.Sorry! You are not allowed to access this module'));
         
         $data['invoiceSettings'] = InvoiceSetting::all();
+        
+        // POS Settings data
+        $data['lims_customer_list'] = Customer::where('is_active', true)->get();
+        $data['lims_warehouse_list'] = Warehouse::where('is_active', true)->get();
+        $data['lims_biller_list'] = Biller::where('is_active', true)->get();
+        $data['lims_pos_setting_data'] = PosSetting::latest()->first();
+        
+        if($data['lims_pos_setting_data'])
+            $data['options'] = explode(',', $data['lims_pos_setting_data']->payment_options);
+        else
+            $data['options'] = [];
+        
         return view('backend.setting.invoice_setting.index')->with($data);
     }
 

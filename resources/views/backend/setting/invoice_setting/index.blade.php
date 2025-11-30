@@ -1387,6 +1387,471 @@
     #invoice-template-create-modal .invoice-create-success.show {
         display: block;
     }
+
+    /* POS Settings Section */
+    .pos-settings-section-header {
+        align-self: stretch;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 16px;
+        display: flex;
+        margin-bottom: 24px;
+    }
+
+    .pos-settings-section-content {
+        flex: 1 1 0;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 8px;
+        display: flex;
+    }
+
+    .pos-settings-section-title {
+        align-self: stretch;
+        color: var(--Text-Black-900, #000);
+        font-size: 20px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 500;
+        line-height: 24px;
+        word-wrap: break-word;
+        margin: 0;
+    }
+
+    .pos-settings-section-subtitle {
+        align-self: stretch;
+        color: var(--Text-Normal-600, #707070);
+        font-size: 14px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 400;
+        line-height: 21px;
+        word-wrap: break-word;
+        margin: 0;
+    }
+
+    .pos-settings-card {
+        width: 100%;
+        padding: 24px;
+        background: white;
+        border-radius: 8px;
+        outline: 1px solid var(--Border-Normal-100, #EFEFEF);
+        outline-offset: -1px;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 24px;
+        display: flex;
+    }
+
+    .pos-settings-form-row {
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .pos-settings-form-group {
+        flex: 1 0 0;
+        min-width: 200px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .pos-settings-label {
+        font-family: 'Public Sans', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 21px;
+        color: var(--Greyscale-900, #030712);
+        letter-spacing: -0.14px;
+    }
+    
+    .pos-settings-label span {
+        display: inline;
+        white-space: nowrap;
+    }
+
+    .pos-settings-select,
+    .pos-settings-input {
+        height: 48px;
+        padding: 8px 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        border-radius: 10px;
+        background: white;
+        font-family: Geist, sans-serif;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: normal;
+        color: var(--Greyscale-900, #030712);
+        letter-spacing: -0.16px;
+        box-shadow: 0px 1px 1.5px 0px rgba(44, 54, 53, 0.03);
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .pos-settings-select:focus,
+    .pos-settings-input:focus {
+        outline: none;
+        border-color: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0px 1px 1.5px 0px rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    .pos-settings-toggle-row {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .pos-settings-toggle-item {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 8px 0;
+        border-radius: 10px;
+        box-shadow: 0px 1px 1.5px 0px rgba(44, 54, 53, 0.03);
+    }
+
+    .pos-settings-toggle {
+        width: 44px;
+        height: 24px;
+        border-radius: 12px;
+        background: var(--Greyscale-100, #F3F4F6);
+        padding: 2px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        position: relative;
+        flex-shrink: 0;
+    }
+
+    .pos-settings-toggle.active {
+        background: var(--Primary-500---Base, #2D71F8);
+        opacity: 0.9;
+    }
+
+    .pos-settings-toggle-handle {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: white;
+        transition: transform 0.2s ease;
+        transform: translateX(0);
+    }
+
+    .pos-settings-toggle.active .pos-settings-toggle-handle {
+        transform: translateX(20px);
+    }
+
+    .pos-settings-toggle-label {
+        font-family: Geist, sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 24px;
+        color: var(--Text-Normal-600, #707070);
+        letter-spacing: -0.16px;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    /* Payment Options Section */
+    .payment-options-section-header {
+        align-self: stretch;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 16px;
+        display: flex;
+        margin-bottom: 24px;
+    }
+
+    .payment-options-section-content {
+        flex: 1 1 0;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 8px;
+        display: flex;
+    }
+
+    .payment-options-section-title {
+        align-self: stretch;
+        color: var(--Text-Black-900, #000);
+        font-size: 20px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 500;
+        line-height: 24px;
+        word-wrap: break-word;
+        margin: 0;
+    }
+
+    .payment-options-section-subtitle {
+        align-self: stretch;
+        color: var(--Text-Normal-600, #707070);
+        font-size: 14px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 400;
+        line-height: 21px;
+        word-wrap: break-word;
+        margin: 0;
+    }
+
+    .payment-options-card {
+        width: 100%;
+        padding: 24px;
+        background: white;
+        border-radius: 8px;
+        outline: 1px solid var(--Border-Normal-100, #EFEFEF);
+        outline-offset: -1px;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 24px;
+        display: flex;
+    }
+
+    .payment-options-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(2, auto);
+        gap: 24px;
+        width: 100%;
+    }
+
+    @media (max-width: 1200px) {
+        .payment-options-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media (max-width: 900px) {
+        .payment-options-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .payment-options-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .payment-option-item {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 8px 0;
+        border-radius: 10px;
+        box-shadow: 0px 1px 1.5px 0px rgba(44, 54, 53, 0.03);
+    }
+
+    .payment-option-toggle {
+        width: 44px;
+        height: 24px;
+        border-radius: 12px;
+        background: var(--Greyscale-100, #F3F4F6);
+        padding: 2px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        position: relative;
+        flex-shrink: 0;
+    }
+
+    .payment-option-toggle.active {
+        background: var(--Primary-500---Base, #2D71F8);
+        opacity: 0.9;
+    }
+
+    .payment-option-toggle-handle {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: white;
+        transition: transform 0.2s ease;
+        transform: translateX(0);
+    }
+
+    .payment-option-toggle.active .payment-option-toggle-handle {
+        transform: translateX(20px);
+    }
+
+    .payment-option-label {
+        font-family: Geist, sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 24px;
+        color: var(--Text-Normal-600, #707070);
+        letter-spacing: -0.16px;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .payment-option-add-new {
+        cursor: pointer;
+        border: none;
+        background: transparent;
+    }
+
+    .payment-option-add-icon {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .payment-option-add-label {
+        font-family: Geist, sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 24px;
+        color: var(--Primary-500---Base, #2D71F8);
+        letter-spacing: -0.16px;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .payment-option-custom-item {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+
+    .payment-option-custom-input {
+        flex: 1;
+        height: 40px;
+        padding: 8px 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        border-radius: 10px;
+        font-family: Geist, sans-serif;
+        font-size: 14px;
+    }
+
+    .payment-option-custom-remove {
+        width: 32px;
+        height: 32px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        border-radius: 8px;
+        background: white;
+        color: #D54033;
+        font-size: 20px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .payment-option-custom-remove:hover {
+        background: #FEE2E2;
+    }
+
+    /* Toast Notification Styles */
+    .toast-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 100000;
+        min-width: 300px;
+    }
+
+    .toast-notification {
+        display: none;
+        padding: 16px 20px;
+        margin-bottom: 12px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        animation: slideInRight 0.3s ease-out;
+        position: relative;
+    }
+
+    .toast-notification.show {
+        display: block;
+    }
+
+    .toast-notification.success {
+        background: #10B981;
+        color: white;
+    }
+
+    .toast-notification.error {
+        background: #EF4444;
+        color: white;
+    }
+
+    .toast-notification.info {
+        background: #3B82F6;
+        color: white;
+    }
+
+    .toast-content {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .toast-icon {
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+
+    .toast-message {
+        flex: 1;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.5;
+    }
+
+    .toast-close {
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+        padding: 0;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0.8;
+        transition: opacity 0.2s;
+    }
+
+    .toast-close:hover {
+        opacity: 1;
+    }
+
+    @keyframes slideInRight {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    /* Save button loading state */
+    .invoice-settings-save-btn.loading {
+        opacity: 0.7;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    .invoice-settings-save-btn.loading .invoice-settings-save-btn-text::after {
+        content: '...';
+        animation: dots 1.5s steps(4, end) infinite;
+    }
+
+    @keyframes dots {
+        0%, 20% { content: '.'; }
+        40% { content: '..'; }
+        60%, 100% { content: '...'; }
+    }
     </style>
 @endpush
 @section('content')
@@ -1399,9 +1864,9 @@
                 <div class="invoice-settings-title">Invoice & POS Settings</div>
                 <div class="invoice-settings-subtitle">Manage your invoice and POS settings</div>
         </div>
-            <a class="invoice-settings-save-btn" href="{{ route('settings.invoice.create') }}">
+            <button type="button" class="invoice-settings-save-btn" id="save-all-changes-btn">
                 <span class="invoice-settings-save-btn-text">Save Changes</span>
-            </a>
+            </button>
         </div>
 
 
@@ -1487,7 +1952,7 @@
                             </svg>
                             <span class="invoice-template-action-menu-text">Set as Default</span>
                         </div>
-                        @endif
+                            @endif
                         <div class="invoice-template-action-menu-option invoice-template-action-delete" data-invoice-id="{{ $invoice->id }}" data-url="{{ route('settings.invoice.destroy', $invoice->id) }}">
                             <img src="/landlord/images/logo/delete_icon.svg" alt="Delete" width="16" height="16" style="flex-shrink: 0;">
                             <span class="invoice-template-action-menu-text invoice-template-action-delete-text">Delete</span>
@@ -1496,6 +1961,162 @@
                 </div>
                 @empty
                 @endforelse
+            </div>
+        </div>
+
+        <!-- POS Settings Section -->
+        <div class="invoice-settings-main-container" style="margin-top: 24px;">
+            <div class="pos-settings-section-header">
+                <div class="pos-settings-section-content">
+                    <div class="pos-settings-section-title">POS Settings</div>
+                    <div class="pos-settings-section-subtitle">Basic settings for your POS</div>
+                </div>
+            </div>
+
+            <div class="pos-settings-card">
+                <form id="pos-settings-form" method="POST" action="{{ route('setting.posStore') }}">
+                    @csrf
+                    <div class="pos-settings-form-row">
+                        <div class="pos-settings-form-group">
+                            <label class="pos-settings-label">Default Customer <span style="color: red;">*</span></label>
+                            @if($lims_pos_setting_data)
+                            <input type="hidden" name="customer_id_hidden" value="{{ $lims_pos_setting_data->customer_id }}">
+                            @endif
+                            <select required name="customer_id" id="pos-customer-id" class="pos-settings-select selectpicker" data-live-search="true" data-live-search-style="begins" title="Select customer...">
+                                @foreach($lims_customer_list as $customer)
+                                <option value="{{ $customer->id }}" @if($lims_pos_setting_data && $lims_pos_setting_data->customer_id == $customer->id) selected @endif>{{ $customer->name . ' (' . $customer->phone_number . ')' }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="pos-settings-form-group">
+                            <label class="pos-settings-label">Default Cashier <span style="color: red;">*</span></label>
+                            @if($lims_pos_setting_data)
+                            <input type="hidden" name="biller_id_hidden" value="{{ $lims_pos_setting_data->biller_id }}">
+                            @endif
+                            <select required name="biller_id" id="pos-biller-id" class="pos-settings-select selectpicker" data-live-search="true" data-live-search-style="begins" title="Select Biller...">
+                                @foreach($lims_biller_list as $biller)
+                                <option value="{{ $biller->id }}" @if($lims_pos_setting_data && $lims_pos_setting_data->biller_id == $biller->id) selected @endif>{{ $biller->name . ' (' . $biller->company_name . ')' }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="pos-settings-form-group">
+                            <label class="pos-settings-label">Default Location <span style="color: red;">*</span></label>
+                            @if($lims_pos_setting_data)
+                            <input type="hidden" name="warehouse_id_hidden" value="{{ $lims_pos_setting_data->warehouse_id }}">
+                            @endif
+                            <select required name="warehouse_id" id="pos-warehouse-id" class="pos-settings-select selectpicker" data-live-search="true" data-live-search-style="begins" title="Select warehouse...">
+                                @foreach($lims_warehouse_list as $warehouse)
+                                <option value="{{ $warehouse->id }}" @if($lims_pos_setting_data && $lims_pos_setting_data->warehouse_id == $warehouse->id) selected @endif>{{ $warehouse->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="pos-settings-form-group">
+                            <label class="pos-settings-label">Displayed Number of Product Row&nbsp;<span style="color: red;">*</span></label>
+                            <input type="number" name="product_number" id="pos-product-number" class="pos-settings-input" value="@if($lims_pos_setting_data){{ $lims_pos_setting_data->product_number }}@endif" required placeholder="Enter number">
+                        </div>
+                    </div>
+
+                    <div class="pos-settings-toggle-row">
+                        <div class="pos-settings-toggle-item">
+                            <div class="pos-settings-toggle @if($lims_pos_setting_data && $lims_pos_setting_data->keybord_active) active @endif" id="pos-keyboard-toggle">
+                                <div class="pos-settings-toggle-handle"></div>
+                            </div>
+                            <label class="pos-settings-toggle-label">Use touchscreen keyboard as default</label>
+                            <input type="hidden" name="keybord_active" id="pos-keyboard-active" value="@if($lims_pos_setting_data && $lims_pos_setting_data->keybord_active) 1 @else 0 @endif">
+                        </div>
+                        <div class="pos-settings-toggle-item">
+                            <div class="pos-settings-toggle @if($lims_pos_setting_data && $lims_pos_setting_data->is_table) active @endif" id="pos-table-toggle">
+                                <div class="pos-settings-toggle-handle"></div>
+                            </div>
+                            <label class="pos-settings-toggle-label">Table management</label>
+                            <input type="hidden" name="is_table" id="pos-table-active" value="@if($lims_pos_setting_data && $lims_pos_setting_data->is_table) 1 @else 0 @endif">
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Payment Options Section -->
+        <div class="invoice-settings-main-container" style="margin-top: 24px;">
+            <div class="payment-options-section-header">
+                <div class="payment-options-section-content">
+                    <div class="payment-options-section-title">Payment Options</div>
+                    <div class="payment-options-section-subtitle">Select payment options that can be used with your POS</div>
+                </div>
+            </div>
+
+            <div class="payment-options-card">
+                <form id="payment-options-form" method="POST" action="{{ route('setting.posStore') }}">
+                    @csrf
+                    <input type="hidden" name="customer_id" value="@if($lims_pos_setting_data){{ $lims_pos_setting_data->customer_id }}@endif">
+                    <input type="hidden" name="biller_id" value="@if($lims_pos_setting_data){{ $lims_pos_setting_data->biller_id }}@endif">
+                    <input type="hidden" name="warehouse_id" value="@if($lims_pos_setting_data){{ $lims_pos_setting_data->warehouse_id }}@endif">
+                    <input type="hidden" name="product_number" value="@if($lims_pos_setting_data){{ $lims_pos_setting_data->product_number }}@endif">
+                    <input type="hidden" name="keybord_active" value="@if($lims_pos_setting_data && $lims_pos_setting_data->keybord_active) 1 @else 0 @endif">
+                    <input type="hidden" name="is_table" value="@if($lims_pos_setting_data && $lims_pos_setting_data->is_table) 1 @else 0 @endif">
+                    
+                    <div class="payment-options-grid">
+                        <div class="payment-option-item">
+                            <div class="payment-option-toggle @if(in_array('cash', $options)) active @endif" data-option="cash">
+                                <div class="payment-option-toggle-handle"></div>
+                            </div>
+                            <label class="payment-option-label">Cash</label>
+                            <input type="checkbox" name="options[]" value="cash" class="payment-option-input" style="display: none;" @if(in_array('cash', $options)) checked @endif>
+                        </div>
+                        <div class="payment-option-item">
+                            <div class="payment-option-toggle @if(in_array('card', $options)) active @endif" data-option="card">
+                                <div class="payment-option-toggle-handle"></div>
+                            </div>
+                            <label class="payment-option-label">Card</label>
+                            <input type="checkbox" name="options[]" value="card" class="payment-option-input" style="display: none;" @if(in_array('card', $options)) checked @endif>
+                        </div>
+                        <div class="payment-option-item">
+                            <div class="payment-option-toggle @if(in_array('cheque', $options)) active @endif" data-option="cheque">
+                                <div class="payment-option-toggle-handle"></div>
+                            </div>
+                            <label class="payment-option-label">Cheque</label>
+                            <input type="checkbox" name="options[]" value="cheque" class="payment-option-input" style="display: none;" @if(in_array('cheque', $options)) checked @endif>
+                        </div>
+                        <div class="payment-option-item">
+                            <div class="payment-option-toggle @if(in_array('gift_card', $options)) active @endif" data-option="gift_card">
+                                <div class="payment-option-toggle-handle"></div>
+                            </div>
+                            <label class="payment-option-label">Gift Card</label>
+                            <input type="checkbox" name="options[]" value="gift_card" class="payment-option-input" style="display: none;" @if(in_array('gift_card', $options)) checked @endif>
+                        </div>
+                        <div class="payment-option-item">
+                            <div class="payment-option-toggle @if(in_array('deposit', $options)) active @endif" data-option="deposit">
+                                <div class="payment-option-toggle-handle"></div>
+                            </div>
+                            <label class="payment-option-label">Deposit</label>
+                            <input type="checkbox" name="options[]" value="deposit" class="payment-option-input" style="display: none;" @if(in_array('deposit', $options)) checked @endif>
+                        </div>
+                        <div class="payment-option-item">
+                            <div class="payment-option-toggle @if(in_array('pesapal', $options)) active @endif" data-option="pesapal">
+                                <div class="payment-option-toggle-handle"></div>
+                            </div>
+                            <label class="payment-option-label">Pesapal</label>
+                            <input type="checkbox" name="options[]" value="pesapal" class="payment-option-input" style="display: none;" @if(in_array('pesapal', $options)) checked @endif>
+                        </div>
+                        <div class="payment-option-item payment-option-add-new" id="payment-option-add-new">
+                            <div class="payment-option-add-icon">
+                                <img src="/landlord/images/logo/blue_plus_icon.svg" alt="Add" width="24" height="24">
+                            </div>
+                            <label class="payment-option-add-label">Add new payment option</label>
+                        </div>
+                    </div>
+
+                    <div id="payment-options-custom" style="margin-top: 16px; display: none;">
+                        @foreach($options as $option)
+                        @if($option !== 'cash' && $option !== 'card' && $option !== 'cheque' && $option !== 'gift_card' && $option !== 'deposit' && $option !== 'paypal' && $option !== 'pesapal')
+                        <div class="payment-option-custom-item">
+                            <input type="text" value="{{ $option }}" class="payment-option-custom-input" name="options[]" placeholder="Payment option name">
+                            <button type="button" class="payment-option-custom-remove">×</button>
+                        </div>
+                        @endif
+                        @endforeach
+                    </div>
+                </form>
             </div>
         </div>
     </div>
@@ -1953,10 +2574,37 @@
             </div>
         </div>
     </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
 @endsection
 
 @push('scripts')
     <script>
+        // Toast Notification Function - Defined globally for use throughout
+        function showToast(message, type = 'success') {
+            var toast = $('<div class="toast-notification ' + type + '">' +
+                '<div class="toast-content">' +
+                '<span class="toast-icon">' + (type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ') + '</span>' +
+                '<span class="toast-message">' + message + '</span>' +
+                '<button type="button" class="toast-close" onclick="$(this).closest(\'.toast-notification\').remove()">×</button>' +
+                '</div>' +
+                '</div>');
+            
+            $('#toast-container').append(toast);
+            setTimeout(function() {
+                toast.addClass('show');
+            }, 10);
+            
+            // Auto remove after 5 seconds
+            setTimeout(function() {
+                toast.removeClass('show');
+                setTimeout(function() {
+                    toast.remove();
+                }, 300);
+            }, 5000);
+        }
+
         $(document).ready(function() {
             // Action Menu Dropdown Toggle
             $(document).on('click', '.invoice-template-action-menu-btn', function(e) {
@@ -1970,14 +2618,28 @@
                 
                 // Calculate position for fixed positioning
                 var btnOffset = $btn.offset();
+                var btnWidth = $btn.outerWidth();
                 var btnHeight = $btn.outerHeight();
+                var menuWidth = 202; // Fixed width from CSS
+                var scrollTop = $(window).scrollTop();
+                var scrollLeft = $(window).scrollLeft();
                 
-                // Position dropdown absolutely relative to viewport
+                // Align dropdown's right edge with button's right edge
+                // Calculate left position: button right edge - menu width
+                var leftPosition = btnOffset.left + btnWidth - menuWidth;
+                
+                // Ensure menu doesn't go off-screen on the left
+                var minLeft = scrollLeft + 10;
+                if (leftPosition < minLeft) {
+                    leftPosition = minLeft;
+                }
+                
+                // Position dropdown fixed relative to viewport, aligned with button
                 $menu.css({
                     'position': 'fixed',
-                    'top': (btnOffset.top + btnHeight + 4) + 'px',
-                    'right': ($(window).width() - btnOffset.left - $btn.outerWidth()) + 'px',
-                    'left': 'auto',
+                    'top': (btnOffset.top - scrollTop + btnHeight + 4) + 'px',
+                    'left': (leftPosition - scrollLeft) + 'px',
+                    'right': 'auto',
                     'bottom': 'auto'
                 });
                 
@@ -1990,6 +2652,11 @@
                 if (!$(e.target).closest('.invoice-template-card').length) {
                     $('.invoice-template-action-menu-dropdown').removeClass('show');
                 }
+            });
+            
+            // Close dropdown on scroll to prevent positioning issues
+            $(window).on('scroll', function() {
+                $('.invoice-template-action-menu-dropdown').removeClass('show');
             });
 
             // Set Default Action
@@ -2015,10 +2682,17 @@
                             column: 'is_default'
                         },
                         success: function() {
-                            location.reload();
+                            showToast('Invoice template set as default successfully!', 'success');
+                            setTimeout(function() {
+                                location.reload();
+                            }, 1000);
                         },
-                        error: function() {
-                            alert("Failed to update status.");
+                        error: function(xhr) {
+                            var errorMessage = 'Failed to update status. Please try again.';
+                            if (xhr.responseJSON && xhr.responseJSON.message) {
+                                errorMessage = xhr.responseJSON.message;
+                            }
+                            showToast(errorMessage, 'error');
                             $('#table-loader').hide();
                         }
                     });
@@ -2247,24 +2921,45 @@
                     contentType: false,
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                        },
-                        success: function(response) {
+                    },
+                    dataType: 'html', // Controller returns redirect
+                    success: function(response, textStatus, xhr) {
                         $('#invoice-template-edit-modal').modal('hide');
-                        location.reload();
+                        showToast('Invoice template updated successfully!', 'success');
+                        // Reload after a short delay to show toast
+                        setTimeout(function() {
+                            location.reload();
+                        }, 1000);
                     },
                     error: function(xhr) {
+                        var errorMessage = 'Error updating invoice template. Please try again.';
+                        
                         if (xhr.responseJSON && xhr.responseJSON.errors) {
                             var errors = xhr.responseJSON.errors;
+                            var firstError = '';
                             $.each(errors, function(field, messages) {
                                 var fieldId = 'edit-' + field.replace(/_/g, '-');
                                 var errorDiv = $('#' + fieldId + '-error');
                                 if (errorDiv.length) {
                                     errorDiv.text(messages[0]).addClass('show');
                                 }
+                                if (!firstError) {
+                                    firstError = messages[0];
+                                }
                             });
-                            } else {
-                            alert('Error updating invoice template.');
+                            if (firstError) {
+                                errorMessage = firstError;
+                            }
+                        } else if (xhr.responseText) {
+                            // Try to extract error from HTML response
+                            var $response = $(xhr.responseText);
+                            var alertText = $response.find('.alert-danger, .not_permitted, .customMessage').text();
+                            if (alertText) {
+                                errorMessage = alertText.trim();
+                            }
                         }
+                        
+                        showToast(errorMessage, 'error');
                         submitBtn.prop('disabled', false).text('Update Invoice Template');
                         validateEditForm(); // Re-validate to update button state
                     }
@@ -2466,23 +3161,44 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    success: function(response) {
+                    dataType: 'html', // Controller returns redirect
+                    success: function(response, textStatus, xhr) {
                         $('#invoice-template-create-modal').modal('hide');
-                        location.reload();
+                        showToast('Invoice template created successfully!', 'success');
+                        // Reload after a short delay to show toast
+                        setTimeout(function() {
+                            location.reload();
+                        }, 1000);
                     },
                     error: function(xhr) {
+                        var errorMessage = 'Error creating invoice template. Please try again.';
+                        
                         if (xhr.responseJSON && xhr.responseJSON.errors) {
                             var errors = xhr.responseJSON.errors;
+                            var firstError = '';
                             $.each(errors, function(field, messages) {
                                 var fieldId = 'create-' + field.replace(/_/g, '-');
                                 var errorDiv = $('#' + fieldId + '-error');
                                 if (errorDiv.length) {
                                     errorDiv.text(messages[0]).addClass('show');
                                 }
+                                if (!firstError) {
+                                    firstError = messages[0];
+                                }
                             });
-                        } else {
-                            alert('Error creating invoice template.');
+                            if (firstError) {
+                                errorMessage = firstError;
+                            }
+                        } else if (xhr.responseText) {
+                            // Try to extract error from HTML response
+                            var $response = $(xhr.responseText);
+                            var alertText = $response.find('.alert-danger, .not_permitted, .customMessage').text();
+                            if (alertText) {
+                                errorMessage = alertText.trim();
+                            }
                         }
+                        
+                        showToast(errorMessage, 'error');
                         submitBtn.prop('disabled', false).text('Add New Invoice Template');
                         validateCreateForm(); // Re-validate to update button state
                     }
@@ -2548,23 +3264,286 @@
                         },
                         success: function(response) {
                             if (response.success == true) {
+                                showToast('Invoice template deleted successfully!', 'success');
                                 card.fadeOut(400, function() {
                                     $(this).remove();
                                 });
                             } else if (response.success == false) {
-                                alert('Default invoice cannot be deleted');
+                                showToast('Default invoice cannot be deleted', 'error');
+                            } else if (response.not_permitted) {
+                                showToast(response.not_permitted, 'error');
                             } else {
-                                alert(response.not_permitted);
+                                showToast('Invoice template deleted successfully!', 'success');
+                                card.fadeOut(400, function() {
+                                    $(this).remove();
+                                });
                             }
                         },
-                        error: function() {
-                            alert('Error deleting invoice.');
+                        error: function(xhr) {
+                            var errorMessage = 'Error deleting invoice template. Please try again.';
+                            if (xhr.responseJSON && xhr.responseJSON.message) {
+                                errorMessage = xhr.responseJSON.message;
+                            } else if (xhr.responseJSON && xhr.responseJSON.not_permitted) {
+                                errorMessage = xhr.responseJSON.not_permitted;
+                            }
+                            showToast(errorMessage, 'error');
                         },
                         complete: function() {
                             $('#table-loader').hide();
                         }
                     });
                 }
+            });
+        });
+
+        // POS Settings Toggle Functionality
+        $(document).ready(function() {
+            // Initialize selectpicker for POS settings
+            if (typeof $().selectpicker !== 'undefined') {
+                $('.pos-settings-select').selectpicker();
+                
+                // Set selected values
+                if ($('input[name="customer_id_hidden"]').length) {
+                    $('select[name="customer_id"]').val($('input[name="customer_id_hidden"]').val());
+                }
+                if ($('input[name="biller_id_hidden"]').length) {
+                    $('select[name="biller_id"]').val($('input[name="biller_id_hidden"]').val());
+                }
+                if ($('input[name="warehouse_id_hidden"]').length) {
+                    $('select[name="warehouse_id"]').val($('input[name="warehouse_id_hidden"]').val());
+                }
+                $('.selectpicker').selectpicker('refresh');
+            }
+
+            // Unified Save Function - Only called when Save Changes button is clicked
+            function saveAllSettings() {
+                var formData = new FormData();
+                var $saveBtn = $('#save-all-changes-btn');
+                
+                // Validate required fields before saving
+                var customerId = '';
+                var billerId = '';
+                var warehouseId = '';
+                var productNumber = $('#pos-product-number').val();
+                
+                try {
+                    customerId = $('#pos-customer-id').selectpicker('val') || $('#pos-customer-id').val() || '';
+                } catch(e) {
+                    customerId = $('#pos-customer-id').val() || '';
+                }
+                
+                try {
+                    billerId = $('#pos-biller-id').selectpicker('val') || $('#pos-biller-id').val() || '';
+                } catch(e) {
+                    billerId = $('#pos-biller-id').val() || '';
+                }
+                
+                try {
+                    warehouseId = $('#pos-warehouse-id').selectpicker('val') || $('#pos-warehouse-id').val() || '';
+                } catch(e) {
+                    warehouseId = $('#pos-warehouse-id').val() || '';
+                }
+                
+                // Validate required fields
+                if (!customerId) {
+                    showToast('Please select a default customer', 'error');
+                    return;
+                }
+                if (!billerId) {
+                    showToast('Please select a default cashier', 'error');
+                    return;
+                }
+                if (!warehouseId) {
+                    showToast('Please select a default location', 'error');
+                    return;
+                }
+                if (!productNumber || productNumber <= 0) {
+                    showToast('Please enter a valid product number', 'error');
+                    return;
+                }
+                
+                // Disable button and show loading state
+                $saveBtn.addClass('loading').prop('disabled', true);
+                
+                // Add CSRF Token
+                formData.append('_token', $('input[name="_token"]').first().val());
+                
+                // --- Collect POS Settings ---
+                // Values already retrieved during validation
+                formData.append('customer_id', customerId);
+                formData.append('biller_id', billerId);
+                formData.append('warehouse_id', warehouseId);
+                formData.append('product_number', productNumber);
+                
+                // Handle toggles - Controller checks isset(), so only send key if value should be true
+                // If value is '1', send the key (controller will set to true)
+                // If value is '0', don't send the key (controller will set to false)
+                var keyboardActive = $('#pos-keyboard-active').val();
+                var isTable = $('#pos-table-active').val();
+                
+                if (keyboardActive === '1' || keyboardActive === 1) {
+                    formData.append('keybord_active', '1');
+                }
+                if (isTable === '1' || isTable === 1) {
+                    formData.append('is_table', '1');
+                }
+                
+                // --- Collect Payment Options ---
+                // Standard options (toggles)
+                $('.payment-option-input:checked').each(function() {
+                    formData.append('options[]', $(this).val());
+                });
+                
+                // Custom options (text inputs)
+                $('.payment-option-custom-input').each(function() {
+                    var value = $(this).val().trim();
+                    if (value) {
+                        formData.append('options[]', value);
+                    }
+                });
+
+                // Debug: Log what we're sending
+                console.log('Saving POS Settings:', {
+                    customer_id: customerId,
+                    biller_id: billerId,
+                    warehouse_id: warehouseId,
+                    product_number: productNumber,
+                    keybord_active: keyboardActive,
+                    is_table: isTable,
+                    options: $('.payment-option-input:checked').map(function() { return $(this).val(); }).get()
+                });
+
+                $.ajax({
+                    url: "{{ route('setting.posStore') }}",
+                    method: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    dataType: 'html', // Controller returns redirect, so we get HTML
+                    success: function(response, textStatus, xhr) {
+                        // Controller returns redirect with success message
+                        // Check if response contains success indicators
+                        if (xhr.status === 200 || xhr.status === 302) {
+                            showToast('Settings saved successfully!', 'success');
+                            // Update hidden fields to reflect saved state
+                            if ($('input[name="customer_id_hidden"]').length) {
+                                $('input[name="customer_id_hidden"]').val(customerId);
+                            }
+                            if ($('input[name="biller_id_hidden"]').length) {
+                                $('input[name="biller_id_hidden"]').val(billerId);
+                            }
+                            if ($('input[name="warehouse_id_hidden"]').length) {
+                                $('input[name="warehouse_id_hidden"]').val(warehouseId);
+                            }
+                        } else {
+                            showToast('Settings saved, but there may have been an issue.', 'info');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Save error:', xhr, status, error);
+                        var errorMessage = 'Error saving settings. Please try again.';
+                        
+                        // Handle different error scenarios
+                        if (xhr.status === 422) {
+                            errorMessage = 'Validation error. Please check all required fields are filled.';
+                        } else if (xhr.status === 403 || xhr.status === 401) {
+                            errorMessage = 'You do not have permission to perform this action.';
+                        } else if (xhr.status === 500) {
+                            errorMessage = 'Server error. Please try again later.';
+                        } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMessage = xhr.responseJSON.message;
+                        } else if (xhr.responseText) {
+                            // Try to extract error message from HTML response
+                            var $response = $(xhr.responseText);
+                            var alertText = $response.find('.alert-danger, .not_permitted').text();
+                            if (alertText) {
+                                errorMessage = alertText.trim();
+                            }
+                        }
+                        
+                        showToast(errorMessage, 'error');
+                    },
+                    complete: function() {
+                        // Re-enable button
+                        $saveBtn.removeClass('loading').prop('disabled', false);
+                    }
+                });
+            }
+
+            // Save All Changes Button Click Handler
+            $('#save-all-changes-btn').on('click', function(e) {
+                e.preventDefault();
+                saveAllSettings();
+            });
+
+            // POS Settings - Inputs & Selects (NO AUTO-SAVE - just track changes locally)
+            $('#pos-settings-form .selectpicker').on('changed.bs.select', function (e, clickedIndex, isSelected, previousValue) {
+                // Changes are tracked locally, no auto-save
+            });
+            
+            $('#pos-settings-form input[type="number"]').on('change blur', function() {
+                // Changes are tracked locally, no auto-save
+            });
+
+            // POS Settings - Toggles (NO AUTO-SAVE - just track changes locally)
+            $('#pos-keyboard-toggle').on('click', function() {
+                $(this).toggleClass('active');
+                var isActive = $(this).hasClass('active');
+                $('#pos-keyboard-active').val(isActive ? '1' : '0');
+                // Changes are tracked locally, no auto-save
+            });
+
+            $('#pos-table-toggle').on('click', function() {
+                $(this).toggleClass('active');
+                var isActive = $(this).hasClass('active');
+                $('#pos-table-active').val(isActive ? '1' : '0');
+                // Changes are tracked locally, no auto-save
+            });
+
+            // POS Settings - Form Submit (prevent default - save only on Save Changes button)
+            $('#pos-settings-form').on('submit', function(e) {
+                e.preventDefault();
+            });
+
+            // Payment Options - Toggles (NO AUTO-SAVE - just track changes locally)
+            $('.payment-option-toggle').on('click', function() {
+                var $toggle = $(this);
+                var $item = $toggle.closest('.payment-option-item');
+                var $input = $item.find('.payment-option-input');
+                
+                $toggle.toggleClass('active');
+                var isActive = $toggle.hasClass('active');
+                
+                $input.prop('checked', isActive);
+                // Changes are tracked locally, no auto-save
+            });
+
+            // Payment Options - Add New Custom Option
+            $('#payment-option-add-new').on('click', function() {
+                var customContainer = $('#payment-options-custom');
+                if (customContainer.is(':hidden')) {
+                    customContainer.show();
+                }
+                
+                var newInput = $('<div class="payment-option-custom-item">' +
+                    '<input type="text" class="payment-option-custom-input" name="options[]" placeholder="Payment option name">' +
+                    '<button type="button" class="payment-option-custom-remove">×</button>' +
+                    '</div>');
+                
+                customContainer.append(newInput);
+                // Focus the new input
+                newInput.find('input').focus();
+            });
+
+            // Payment Options - Remove Custom Option (NO AUTO-SAVE)
+            $(document).on('click', '.payment-option-custom-remove', function() {
+                $(this).closest('.payment-option-custom-item').remove();
+                // Changes are tracked locally, no auto-save
+            });
+
+            // Payment Options - Form Submit (prevent default - save only on Save Changes button)
+            $('#payment-options-form').on('submit', function(e) {
+                e.preventDefault();
             });
         });
     </script>
