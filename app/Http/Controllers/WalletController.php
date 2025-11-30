@@ -177,4 +177,97 @@ class WalletController extends Controller
             'reference' => $reference,
         ]);
 	}
+
+	public function transactions(Request $request)
+	{
+		$tenantId = tenant()->id;
+		$wallet = Wallet::where('tenant_id', $tenantId)->first();
+
+		if (!$wallet) {
+			$wallet = Wallet::create([
+				'tenant_id' => $tenantId,
+				'balance' => 0,
+				'currency' => 'USD',
+			]);
+		}
+
+		// Get search and filter parameters
+		$search = $request->get('search', '');
+		$status = $request->get('status', '');
+		$perPage = $request->get('per_page', 10);
+
+		// Build query for wallet transactions
+		$query = WalletTransaction::where('tenant_id', $tenantId)
+			->where('wallet_id', $wallet->id);
+
+		// Apply search filter
+		if ($search) {
+			$query->where(function ($q) use ($search) {
+				$q->where('reference', 'like', '%' . $search . '%')
+					->orWhere('description', 'like', '%' . $search . '%');
+			});
+		}
+
+		// Apply status filter
+		if ($status) {
+			$query->where('status', $status);
+		}
+
+		// Get paginated transactions
+		$transactions = $query->orderBy('created_at', 'desc')->paginate($perPage);
+
+		// Calculate summary statistics
+		$totalTransactions = WalletTransaction::where('tenant_id', $tenantId)
+			->where('wallet_id', $wallet->id)
+			->count();
+
+		$totalAmount = WalletTransaction::where('tenant_id', $tenantId)
+			->where('wallet_id', $wallet->id)
+			->sum('amount');
+
+		$pendingCount = WalletTransaction::where('tenant_id', $tenantId)
+			->where('wallet_id', $wallet->id)
+			->where('status', 'pending')
+			->count();
+
+		$processingCount = WalletTransaction::where('tenant_id', $tenantId)
+			->where('wallet_id', $wallet->id)
+			->where('status', 'processing')
+			->count();
+
+		$completedCount = WalletTransaction::where('tenant_id', $tenantId)
+			->where('wallet_id', $wallet->id)
+			->where('status', 'completed')
+			->count();
+
+		$pendingAmount = WalletTransaction::where('tenant_id', $tenantId)
+			->where('wallet_id', $wallet->id)
+			->where('status', 'pending')
+			->sum('amount');
+
+		$processingAmount = WalletTransaction::where('tenant_id', $tenantId)
+			->where('wallet_id', $wallet->id)
+			->where('status', 'processing')
+			->sum('amount');
+
+		$completedAmount = WalletTransaction::where('tenant_id', $tenantId)
+			->where('wallet_id', $wallet->id)
+			->where('status', 'completed')
+			->sum('amount');
+
+		return view('backend.wallet.transactions', [
+			'wallet' => $wallet,
+			'transactions' => $transactions,
+			'totalTransactions' => $totalTransactions,
+			'totalAmount' => $totalAmount,
+			'pendingCount' => $pendingCount,
+			'processingCount' => $processingCount,
+			'completedCount' => $completedCount,
+			'pendingAmount' => $pendingAmount,
+			'processingAmount' => $processingAmount,
+			'completedAmount' => $completedAmount,
+			'search' => $search,
+			'status' => $status,
+		]);
+	}
 }

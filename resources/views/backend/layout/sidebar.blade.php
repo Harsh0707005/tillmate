@@ -150,7 +150,7 @@
             <li><a href="#digital-wallet" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-wallet"></i><span>Digital Wallet</span></a>
             <ul id="digital-wallet" class="collapse list-unstyled ">
                 <li id="wallet-overview-menu"><a href="{{route('wallet.index')}}">Wallet Overview</a></li>
-                <li id="wallet-transactions-menu"><a href="{{route('wallet.index')}}">Wallet Transactions</a></li>
+                <li id="wallet-transactions-menu"><a href="{{route('wallet.transactions')}}">Wallet Transactions</a></li>
             </ul>
             </li>
             <li><a href="#purchases-menu" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-card"></i><span>Purchases</span></a>

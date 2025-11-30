@@ -160,6 +160,7 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
             Route::get('wholesale/wallet-balance', [\App\Http\Controllers\WholesaleController::class, 'getWalletBalanceAjax'])->name('wholesale.wallet.balance');
             
             Route::get('wallet', [WalletController::class, 'index'])->name('wallet.index');
+            Route::get('wallet/transactions', [WalletController::class, 'transactions'])->name('wallet.transactions');
             Route::post('wallet/create-payment-intent', [WalletController::class, 'createPaymentIntent'])->name('wallet.createPaymentIntent');
 
             Route::get('/languages', [LanguageController::class, 'index'])->name('languages');
