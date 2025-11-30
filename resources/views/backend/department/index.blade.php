@@ -205,11 +205,11 @@
                 <!-- Submit Button Section -->
                 <div class="department-submit-btn-container">
                     <button type="submit" class="department-submit-btn">{{__('Save Changes')}}</button>
-                </div>
+            </div>
       {{ Form::close() }}
     </div>
   </div>
-    </div>
+</div>
 </div>
 
 <!-- Delete Department Confirmation Modal -->

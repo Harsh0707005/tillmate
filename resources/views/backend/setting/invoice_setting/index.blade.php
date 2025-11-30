@@ -4,85 +4,2540 @@
         #table-loader {
             background-color: #f9f9f9;
         }
+
+    /* Container Fluid */
+    .container-fluid {
+        width: 100%;
+        padding: 0;
+        overflow-x: hidden;
+        box-sizing: border-box;
+    }
+
+    /* Invoice Settings Header */
+    .invoice-settings-header {
+        align-self: stretch;
+        padding: 20px;
+        border-bottom: 1px solid var(--Border-Normal-100, #EFEFEF);
+        justify-content: flex-start;
+        align-items: center;
+        gap: 20px;
+        display: flex;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+    }
+
+    /* Invoice Settings Header Content */
+    .invoice-settings-header-content {
+        flex: 1 1 0;
+        align-self: stretch;
+        overflow: hidden;
+        border-radius: 12px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 8px;
+        display: flex;
+    }
+
+    /* Invoice Settings Title */
+    .invoice-settings-title {
+        align-self: stretch;
+        color: var(--Text-Black-900, #000);
+        font-size: 28px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 500;
+        line-height: 33.60px;
+        word-wrap: break-word;
+        margin: 0;
+    }
+
+    /* Invoice Settings Subtitle */
+    .invoice-settings-subtitle {
+        align-self: stretch;
+        color: var(--Text-Normal-600, #707070);
+        font-size: 16px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 500;
+        word-wrap: break-word;
+        margin: 0;
+    }
+
+    /* Invoice Settings Save Button */
+    .invoice-settings-save-btn {
+        height: 40px;
+        padding-left: 20px;
+        padding-right: 20px;
+        background: #2D71F8;
+        box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05);
+        overflow: hidden;
+        border-radius: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.30);
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        display: flex;
+        text-decoration: none;
+        border: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.30);
+        transition: all 0.2s ease;
+        white-space: nowrap;
+    }
+
+    .invoice-settings-save-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.08);
+        text-decoration: none;
+    }
+
+    .invoice-settings-save-btn:active {
+        background: #1a5bc4;
+        box-shadow: 0px 3px 1px rgba(16, 24, 40, 0.1);
+    }
+
+    .invoice-settings-save-btn:focus {
+        outline: none;
+        box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
+    }
+
+    /* Invoice Settings Save Button Text */
+    .invoice-settings-save-btn-text {
+        text-align: center;
+        color: white;
+        font-size: 14px;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 500;
+        word-wrap: break-word;
+    }
+
+    /* Invoice Settings Main Container */
+    .invoice-settings-main-container {
+        width: calc(100% - 40px);
+        max-width: 100%;
+        padding: 24px;
+        background: white;
+        border-radius: 8px;
+        outline: 1px solid var(--Border-Normal-100, #EFEFEF);
+        outline-offset: -1px;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 24px;
+        display: flex;
+        margin: 20px;
+        box-sizing: border-box;
+        overflow-x: hidden;
+    }
+
+    /* Invoice Templates Section Header */
+    .invoice-templates-section-header {
+        align-self: stretch;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 16px;
+        display: flex;
+    }
+
+    .invoice-templates-section-content {
+        flex: 1 1 0;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 8px;
+        display: flex;
+    }
+
+    .invoice-templates-section-title {
+        align-self: stretch;
+        color: var(--Text-Black-900, #000);
+        font-size: 20px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 500;
+        line-height: 24px;
+        word-wrap: break-word;
+        margin: 0;
+    }
+
+    .invoice-templates-section-subtitle {
+        align-self: stretch;
+        color: var(--Text-Normal-600, #707070);
+        font-size: 14px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 400;
+        line-height: 21px;
+        word-wrap: break-word;
+        margin: 0;
+    }
+
+    /* Invoice Templates List Container */
+    .invoice-templates-list-container {
+        align-self: stretch;
+        min-height: 189px;
+        border-top: 1px solid #E5E7EB;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-items: flex-start;
+        display: flex;
+        gap: 24px;
+        padding-top: 24px;
+        width: 100%;
+        box-sizing: border-box;
+        overflow-x: hidden;
+    }
+
+    /* Invoice Template Card */
+    .invoice-template-card {
+        display: flex;
+        padding: 16px;
+        align-items: center;
+        gap: 8px;
+        justify-self: stretch;
+        border-radius: 8px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--bg-white-0, #FFF);
+        position: relative;
+        flex: 0 0 calc((100% - (3 * 24px)) / 4);
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    @media (max-width: 1200px) {
+        .invoice-template-card {
+            flex: 0 0 calc((100% - (2 * 24px)) / 3);
+        }
+    }
+
+    @media (max-width: 900px) {
+        .invoice-template-card {
+            flex: 0 0 calc((100% - 24px) / 2);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .invoice-template-card {
+            flex: 0 0 100%;
+        }
+    }
+
+    .invoice-template-card-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 4px;
+        flex: 1 0 0;
+    }
+
+    .invoice-template-name {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        color: var(--Greyscale-900, #030712);
+        text-overflow: ellipsis;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 120%;
+        letter-spacing: -0.32px;
+        margin: 0 0 8px 0;
+    }
+
+    .invoice-template-card-footer {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .invoice-template-size {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        color: var(--text-normal-600, #707070);
+        text-overflow: ellipsis;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        margin: 0;
+    }
+
+    /* Default Badge */
+    .invoice-template-default-badge {
+        display: flex;
+        padding: 0 8px;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        align-self: stretch;
+        border-radius: 999px;
+        border: 1px solid var(--Primary-500---Base, #2D71F8);
+        background: var(--Primary-100, #DBE8FE);
+    }
+
+    .invoice-template-default-badge-text {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        color: var(--Primary-500---Base, #2D71F8);
+        text-overflow: ellipsis;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 10px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 150%;
+        letter-spacing: -0.3px;
+        margin: 0;
+    }
+
+    /* Invoice Template Action Menu */
+    .invoice-template-action-menu {
+        display: flex;
+        width: 32px;
+        height: 32px;
+        justify-content: center;
+        align-items: center;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        color: var(--Greyscale-900, #030712);
+        padding: 0;
+        border-radius: 4px;
+        transition: background 0.2s ease;
+        flex-shrink: 0;
+    }
+
+    .invoice-template-action-menu:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .invoice-template-action-menu svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Create Template Card */
+    .invoice-template-create-card {
+        display: flex;
+        padding: 16px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 8px;
+        border: 1px dashed var(--Primary-500---Base, #2D71F8);
+        background: var(--Primary-50, #EFF5FF);
+        cursor: pointer;
+        text-decoration: none;
+        flex: 0 0 calc((100% - (3 * 24px)) / 4);
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    @media (max-width: 1200px) {
+        .invoice-template-create-card {
+            flex: 0 0 calc((100% - (2 * 24px)) / 3);
+        }
+    }
+
+    @media (max-width: 900px) {
+        .invoice-template-create-card {
+            flex: 0 0 calc((100% - 24px) / 2);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .invoice-template-create-card {
+            flex: 0 0 100%;
+        }
+    }
+
+    .invoice-template-create-card:hover {
+        background: #DBE8FE;
+        text-decoration: none;
+    }
+
+    .invoice-template-create-icon {
+        display: flex;
+        width: 24px;
+        height: 24px;
+        justify-content: center;
+        align-items: center;
+        aspect-ratio: 1/1;
+    }
+
+    .invoice-template-create-icon img {
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+    }
+
+    .invoice-template-create-text {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        color: var(--Primary-500---Base, #2D71F8);
+        text-overflow: ellipsis;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 150%;
+        letter-spacing: -0.12px;
+        margin: 0;
+    }
+
+    /* Invoice Template Action Menu Dropdown */
+    .invoice-template-action-menu-dropdown {
+        display: none;
+        position: fixed;
+        width: 202px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        z-index: 99999;
+    }
+
+    .invoice-template-action-menu-dropdown.show {
+        display: flex;
+    }
+
+    /* Invoice Template Action Menu Option */
+    .invoice-template-action-menu-option {
+        display: flex;
+        height: 36px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .invoice-template-action-menu-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Invoice Template Action Menu Text */
+    .invoice-template-action-menu-text {
+        flex: 1 0 0;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+    }
+
+    .invoice-template-action-delete-text {
+        color: var(--Alert-Error-100, #D54033);
+    }
+
+    /* Invoice Template Edit Modal Backdrop */
+    .modal-backdrop.invoice-template-modal-backdrop {
+        background: var(--Overlay, rgba(10, 10, 10, 0.40));
+        backdrop-filter: blur(8px);
+    }
+
+    /* Invoice Template Edit Modal Container */
+    #invoice-template-edit-modal .modal-content {
+        display: flex;
+        width: 800px;
+        max-width: 90vw;
+        flex-direction: column;
+        align-items: flex-start;
+        flex-shrink: 0;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    /* Center Invoice Template Edit Modal Horizontally and Vertically */
+    #invoice-template-edit-modal.show {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #invoice-template-edit-modal .modal-dialog {
+        max-width: 800px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        min-height: calc(100% - 1rem);
+    }
+
+    #invoice-template-edit-modal.show .modal-dialog {
+        transform: none;
+    }
+
+    /* Invoice Template Edit Modal Header */
+    #invoice-template-edit-modal .modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    /* Invoice Template Edit Modal Title */
+    #invoice-template-edit-modal .modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    /* Invoice Template Edit Modal Close Button */
+    #invoice-template-edit-modal .modal-header .close {
+        width: 20px;
+        height: 20px;
+        aspect-ratio: 1/1;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        opacity: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    #invoice-template-edit-modal .modal-header .close span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+    }
+
+    #invoice-template-edit-modal .modal-header .close svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    #invoice-template-edit-modal .modal-header .close:hover {
+        opacity: 0.7;
+    }
+
+    /* Invoice Template Edit Modal Body */
+    #invoice-template-edit-modal .modal-body {
+        padding: 24px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Invoice Template Edit Modal Form Rows */
+    #invoice-template-edit-modal .invoice-edit-form-row {
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+        margin-bottom: 24px;
+    }
+
+    #invoice-template-edit-modal .invoice-edit-form-row:last-child {
+        margin-bottom: 0;
+    }
+
+    /* Invoice Template Edit Modal Form Group */
+    #invoice-template-edit-modal .invoice-edit-form-group {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        flex: 1 0 0;
+        min-width: 0;
+    }
+
+    /* Invoice Template Edit Modal Labels */
+    #invoice-template-edit-modal .invoice-edit-label {
+        display: flex;
+        height: 21px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        align-self: stretch;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        margin: 0;
+        gap: 4px;
+    }
+
+    #invoice-template-edit-modal .invoice-edit-label span {
+        display: inline;
+    }
+
+    /* Invoice Template Edit Modal Inputs */
+    #invoice-template-edit-modal .invoice-edit-input,
+    #invoice-template-edit-modal .invoice-edit-select {
+        display: flex;
+        height: 48px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #invoice-template-edit-modal .invoice-edit-input:focus,
+    #invoice-template-edit-modal .invoice-edit-select:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Invoice Template Edit Modal Color Input */
+    #invoice-template-edit-modal .invoice-edit-color-input {
+        width: 100%;
+        height: 48px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        cursor: pointer;
+    }
+
+    /* Invoice Template Edit Modal File Input */
+    #invoice-template-edit-modal .invoice-edit-file-input {
+        display: flex;
+        height: 48px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Invoice Template Edit Modal Checkbox Container */
+    #invoice-template-edit-modal .invoice-edit-checkbox-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 16px;
+        padding-top: 24px;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    #invoice-template-edit-modal .invoice-edit-checkbox-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 0 0 calc(33.333% - 11px);
+        min-width: 200px;
+    }
+
+    #invoice-template-edit-modal .invoice-edit-checkbox-item input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+    }
+
+    #invoice-template-edit-modal .invoice-edit-checkbox-item label {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        cursor: pointer;
+        margin: 0;
+    }
+
+    /* Invoice Template Edit Modal Submit Container */
+    #invoice-template-edit-modal .invoice-edit-submit-container {
+        display: flex;
+        padding: 24px;
+        align-items: flex-start;
+        gap: 16px;
+        align-self: stretch;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    /* Invoice Template Edit Modal Submit Button */
+    #invoice-template-edit-modal .invoice-edit-submit-btn {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+        border-radius: 12px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+
+    #invoice-template-edit-modal .invoice-edit-submit-btn:hover:not(:disabled) {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    #invoice-template-edit-modal .invoice-edit-submit-btn:active:not(:disabled) {
+        background: #1a5bc4;
+        box-shadow: 0 0 0 1px #164fa0, 0 0 0 2px #0c4088, 0 3px 1px 0 rgba(16, 24, 40, 0.1);
+    }
+
+    #invoice-template-edit-modal .invoice-edit-submit-btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
+    }
+
+    #invoice-template-edit-modal .invoice-edit-submit-btn:disabled {
+        background: var(--Greyscale-200, #D1D5DB);
+        color: var(--Greyscale-400, #6A7282);
+        cursor: not-allowed;
+        box-shadow: none;
+        border-top: none;
+    }
+
+    /* Invoice Template Edit Modal Error Message */
+    #invoice-template-edit-modal .invoice-edit-error {
+        color: var(--Alert-Error-100, #D54033);
+        font-size: 12px;
+        margin-top: 4px;
+        display: none;
+    }
+
+    #invoice-template-edit-modal .invoice-edit-error.show {
+        display: block;
+    }
+
+    /* Invoice Template Edit Modal Success Message */
+    #invoice-template-edit-modal .invoice-edit-success {
+        color: green;
+        font-size: 12px;
+        margin-top: 4px;
+        display: none;
+    }
+
+    #invoice-template-edit-modal .invoice-edit-success.show {
+        display: block;
+    }
+
+    /* Invoice Template Create Modal - Same styling as Edit Modal */
+    .modal-backdrop.invoice-template-create-modal-backdrop {
+        background: var(--Overlay, rgba(10, 10, 10, 0.40));
+        backdrop-filter: blur(8px);
+    }
+
+    #invoice-template-create-modal .modal-content {
+        display: flex;
+        width: 800px;
+        max-width: 90vw;
+        flex-direction: column;
+        align-items: flex-start;
+        flex-shrink: 0;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        max-height: 90vh;
+        overflow: hidden;
+    }
+
+    #invoice-template-create-modal.show {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #invoice-template-create-modal .modal-dialog {
+        max-width: 800px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        min-height: calc(100% - 1rem);
+    }
+
+    #invoice-template-create-modal.show .modal-dialog {
+        transform: none;
+    }
+
+    #invoice-template-create-modal .modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    #invoice-template-create-modal .modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    #invoice-template-create-modal .modal-header .close {
+        width: 20px;
+        height: 20px;
+        aspect-ratio: 1/1;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        opacity: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    #invoice-template-create-modal .modal-header .close:hover {
+        opacity: 0.7;
+    }
+
+    #invoice-template-create-modal .modal-body {
+        padding: 24px;
+        width: 100%;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    #invoice-template-create-modal .invoice-create-form-row {
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+        margin-bottom: 24px;
+    }
+
+    #invoice-template-create-modal .invoice-create-form-row:last-child {
+        margin-bottom: 0;
+    }
+
+    #invoice-template-create-modal .invoice-create-form-group {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        flex: 1 0 0;
+        min-width: 0;
+    }
+
+    #invoice-template-create-modal .invoice-create-form-group.full-width {
+        flex: 1 0 0;
+        width: 100%;
+    }
+
+    #invoice-template-create-modal .invoice-create-label {
+        display: flex;
+        height: 21px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        align-self: stretch;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        margin: 0;
+        gap: 4px;
+    }
+
+    #invoice-template-create-modal .invoice-create-label span {
+        display: inline;
+    }
+
+    #invoice-template-create-modal .invoice-create-input,
+    #invoice-template-create-modal .invoice-create-select {
+        display: flex;
+        height: 48px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #invoice-template-create-modal .invoice-create-select {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        line-height: 1.5;
+        vertical-align: middle;
+    }
+
+    #invoice-template-create-modal .invoice-create-select option {
+        padding: 8px 12px;
+        line-height: 1.5;
+    }
+
+    #invoice-template-create-modal .invoice-create-input::placeholder {
+        color: var(--Greyscale-400, #6A7282);
+    }
+
+    #invoice-template-create-modal .invoice-create-input:focus,
+    #invoice-template-create-modal .invoice-create-select:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    #invoice-template-create-modal .invoice-create-color-wrapper {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        width: 100%;
+        position: relative;
+    }
+
+    #invoice-template-create-modal .invoice-create-color-preview {
+        width: 48px;
+        height: 48px;
+        border-radius: 6px;
+        background: #0036B3;
+        flex-shrink: 0;
+        cursor: pointer;
+        position: relative;
+    }
+
+    #invoice-template-create-modal .invoice-create-color-input {
+        flex: 1;
+        height: 48px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        color: var(--Greyscale-900, #030712);
+    }
+
+    #invoice-template-create-modal .invoice-create-color-picker {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 48px;
+        height: 48px;
+        opacity: 0;
+        cursor: pointer;
+        z-index: 1;
+    }
+
+    #invoice-template-create-modal .invoice-create-checkbox-wrapper {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-top: 8px;
+    }
+
+    #invoice-template-create-modal .invoice-create-checkbox-wrapper input[type="checkbox"] {
+        width: 24px;
+        height: 24px;
+        cursor: pointer;
+        border-radius: 8px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    #invoice-template-create-modal .invoice-create-checkbox-wrapper label {
+        color: var(--Greyscale-500, #4A5565);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.5;
+        letter-spacing: -0.14px;
+        cursor: pointer;
+        margin: 0;
+    }
+
+    #invoice-template-create-modal .invoice-create-toggle-section {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        padding: 24px;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+        width: 100%;
+    }
+
+    #invoice-template-create-modal .invoice-create-toggle-item {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+    }
+
+    #invoice-template-create-modal .invoice-create-toggle {
+        width: 44px;
+        height: 24px;
+        background: var(--Greyscale-100, #E5E7EB);
+        border-radius: 12px;
+        position: relative;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background 0.2s ease;
+    }
+
+    #invoice-template-create-modal .invoice-create-toggle.active {
+        background: var(--Primary-500---Base, #2D71F8);
+        opacity: 0.9;
+    }
+
+    #invoice-template-create-modal .invoice-create-toggle-handle {
+        width: 20px;
+        height: 20px;
+        background: white;
+        border-radius: 50%;
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        transition: transform 0.2s ease;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    #invoice-template-create-modal .invoice-create-toggle.active .invoice-create-toggle-handle {
+        transform: translateX(20px);
+    }
+
+    #invoice-template-create-modal .invoice-create-toggle-label {
+        color: var(--text-normal-600, #707070);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: -0.16px;
+        flex: 1;
+    }
+
+    #invoice-template-create-modal .invoice-create-customize-fields {
+        display: none;
+        padding: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        align-self: stretch;
+    }
+
+    #invoice-template-create-modal .invoice-create-customize-fields.show {
+        display: flex;
+    }
+
+    #invoice-template-create-modal .invoice-create-customize-checkbox-container {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 16px;
+        width: 100%;
+    }
+
+    #invoice-template-create-modal .invoice-create-customize-checkbox-row {
+        display: flex;
+        padding: 8px 0;
+        align-items: center;
+        gap: 8px;
+        flex: 0 0 calc((100% - 32px) / 3);
+        min-width: 200px;
+        border-radius: 10px;
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    @media (max-width: 900px) {
+        #invoice-template-create-modal .invoice-create-customize-checkbox-row {
+            flex: 0 0 calc((100% - 16px) / 2);
+        }
+    }
+
+    @media (max-width: 600px) {
+        #invoice-template-create-modal .invoice-create-customize-checkbox-row {
+            flex: 0 0 100%;
+        }
+    }
+
+    #invoice-template-create-modal .invoice-create-customize-checkbox {
+        width: 24px;
+        height: 24px;
+        border-radius: 8px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        cursor: pointer;
+        flex-shrink: 0;
+        margin: 0;
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        position: relative;
+    }
+
+    #invoice-template-create-modal .invoice-create-customize-checkbox:checked {
+        background: var(--Primary-500---Base, #2D71F8);
+        border-color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    #invoice-template-create-modal .invoice-create-customize-checkbox:checked::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 6px;
+        height: 10px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: translate(-50%, -60%) rotate(45deg);
+    }
+
+    #invoice-template-create-modal .invoice-create-customize-checkbox-label {
+        color: var(--text-normal-600, #707070);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.14px;
+        cursor: pointer;
+        margin: 0;
+        flex: 1 0 0;
+    }
+
+    /* Logo Upload Section */
+    #invoice-template-create-modal .invoice-create-logo-upload-section {
+        display: none;
+        padding: 24px;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+        width: 100%;
+    }
+
+    #invoice-template-create-modal .invoice-create-logo-upload-section.show {
+        display: block;
+    }
+
+    #invoice-template-create-modal .invoice-create-logo-upload-container {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        padding: 16px 24px 16px 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        border-radius: 16px;
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    #invoice-template-create-modal .invoice-create-logo-avatar {
+        width: 48px;
+        height: 48px;
+        background: var(--Greyscale-100, #E5E7EB);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        overflow: hidden;
+    }
+
+    #invoice-template-create-modal .invoice-create-logo-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    #invoice-template-create-modal .invoice-create-logo-avatar svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    #invoice-template-create-modal .invoice-create-logo-avatar svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    #invoice-template-create-modal .invoice-create-logo-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    #invoice-template-create-modal .invoice-create-logo-title {
+        color: var(--Greyscale-800, #161924);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: -0.16px;
+        margin: 0;
+    }
+
+    #invoice-template-create-modal .invoice-create-logo-description {
+        color: var(--Greyscale-600, #5A5C66);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.5;
+        letter-spacing: -0.12px;
+        margin: 0;
+    }
+
+    #invoice-template-create-modal .invoice-create-logo-upload-btn {
+        height: 36px;
+        padding: 0 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        border-radius: 9px;
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+        cursor: pointer;
+        box-shadow: inset 0px 1.5px 0.5px 0px rgba(255, 255, 255, 0.3);
+        transition: all 0.2s ease;
+    }
+
+    #invoice-template-create-modal .invoice-create-logo-upload-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    #invoice-template-create-modal .invoice-create-logo-dimensions {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 24px;
+    }
+
+    #invoice-template-create-modal .invoice-create-logo-dimension-separator {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    #invoice-template-create-modal .invoice-create-logo-dimension-separator svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    #invoice-template-create-modal .invoice-create-checkbox-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    #invoice-template-create-modal .invoice-create-checkbox-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 0 0 calc(33.333% - 11px);
+        min-width: 200px;
+    }
+
+    #invoice-template-create-modal .invoice-create-checkbox-item input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+    }
+
+    #invoice-template-create-modal .invoice-create-checkbox-item label {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        cursor: pointer;
+        margin: 0;
+    }
+
+    #invoice-template-create-modal .invoice-create-submit-container {
+        display: flex;
+        padding: 24px;
+        align-items: flex-start;
+        gap: 16px;
+        align-self: stretch;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+        position: sticky;
+        bottom: 0;
+        background: var(--Greyscale-0, #FFF);
+        z-index: 10;
+        margin-top: auto;
+    }
+
+    #invoice-template-create-modal .invoice-create-submit-btn {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+        border-radius: 12px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+
+    #invoice-template-create-modal .invoice-create-submit-btn:hover:not(:disabled) {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    #invoice-template-create-modal .invoice-create-submit-btn:disabled {
+        background: var(--Greyscale-200, #D1D5DB);
+        color: var(--Greyscale-400, #6A7282);
+        cursor: not-allowed;
+        box-shadow: none;
+        border-top: none;
+    }
+
+    #invoice-template-create-modal .invoice-create-error {
+        color: var(--Alert-Error-100, #D54033);
+        font-size: 12px;
+        margin-top: 4px;
+        display: none;
+    }
+
+    #invoice-template-create-modal .invoice-create-error.show {
+        display: block;
+    }
+
+    #invoice-template-create-modal .invoice-create-success {
+        color: green;
+        font-size: 12px;
+        margin-top: 4px;
+        display: none;
+    }
+
+    #invoice-template-create-modal .invoice-create-success.show {
+        display: block;
+    }
     </style>
 @endpush
 @section('content')
     @include('includes.session_message')
     
-    <div class="container mt-5">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2>{{ __('db.Invoice Settings') }}</h2>
+    <div class="container-fluid">
+        <!-- Invoice Settings Header -->
+        <div class="invoice-settings-header">
+            <div class="invoice-settings-header-content">
+                <div class="invoice-settings-title">Invoice & POS Settings</div>
+                <div class="invoice-settings-subtitle">Manage your invoice and POS settings</div>
+        </div>
+            <a class="invoice-settings-save-btn" href="{{ route('settings.invoice.create') }}">
+                <span class="invoice-settings-save-btn-text">Save Changes</span>
+            </a>
         </div>
 
-        <div class=" mb-3 ">
-            <a class="btn btn-primary float-end" href="{{ route('settings.invoice.create') }}"> <i class="dripicons-plus"></i>
-                {{ __('db.Add New Invoice Setting') }}</a>
-        </div>
 
 
+        <!-- Invoice Settings Main Container -->
+        <div class="invoice-settings-main-container">
+            <!-- Invoice Templates Section Header -->
+            <div class="invoice-templates-section-header">
+                <div class="invoice-templates-section-content">
+                    <div class="invoice-templates-section-title">Invoice Templates</div>
+                    <div class="invoice-templates-section-subtitle">List of invoice templates options</div>
+                </div>
+            </div>
 
-        <table class="table table-bordered">
-            <thead class="table-secondary">
-                <tr>
-                    <th class="col-3">{{ __('db.Template Name') }}</th>
-                    <th class="col-2">{{ __('db.Size') }}</th>
-                    <th class="col-2  text-center">{{ __('db.Default') }}</th>
-                    <th class="col-3 text-center">{{ __('db.action') }}</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr id="table-loader" style="display: none;">
-                    <td colspan="5" class="text-center">
+            <!-- Invoice Templates List Container -->
+            <div class="invoice-templates-list-container">
+                <div id="table-loader" style="display: none; padding: 20px; text-align: center;">
                         <div class="spinner-border text-primary" role="status">
                             <span class="visually-hidden"></span>
                         </div>
-                    </td>
-                </tr>
+                </div>
+                
+                <!-- Create New Template Card -->
+                <div class="invoice-template-create-card" id="invoice-template-create-card-btn" style="cursor: pointer;">
+                    <div class="invoice-template-create-icon">
+                        <img src="/landlord/images/logo/blue_plus_icon.svg" alt="Add">
+                    </div>
+                    <div class="invoice-template-create-text">Create a new template</div>
+                </div>
+                
                 @forelse ($invoiceSettings as $invoice)
-                    <tr>
-                        <td>{{ $invoice->template_name }}</td>
-                        <td>{{ $invoice->size }}</td>
-                        <td class="text-center align-middle">
+                @php
+                    $show_column = is_string($invoice->show_column) ? json_decode($invoice->show_column, true) : ($invoice->show_column ?? []);
+                @endphp
+                <div class="invoice-template-card" 
+                     data-invoice-id="{{ $invoice->id }}"
+                     data-invoice-data="{{ json_encode([
+                         'id' => $invoice->id,
+                         'size' => $invoice->size,
+                         'template_name' => $invoice->template_name,
+                         'prefix' => $invoice->prefix,
+                         'numbering_type' => $invoice->numbering_type,
+                         'number_of_digit' => $invoice->number_of_digit,
+                         'start_number' => $invoice->start_number,
+                         'header_text' => $invoice->header_text,
+                         'footer_text' => $invoice->footer_text,
+                         'logo_height' => $invoice->logo_height,
+                         'logo_width' => $invoice->logo_width,
+                         'primary_color' => $invoice->primary_color ?? '#0036B3',
+                         'invoice_date_format' => $invoice->invoice_date_format,
+                         'company_logo' => $invoice->company_logo,
+                         'is_default' => $invoice->is_default,
+                         'show_column' => $show_column
+                     ]) }}">
+                    <div class="invoice-template-card-content">
+                        <div class="invoice-template-name">{{ $invoice->template_name }}</div>
+                        <div class="invoice-template-card-footer">
+                            <div class="invoice-template-size">Size: {{ $invoice->size }}</div>
                             @if ($invoice->is_default)
-                                <span class="badge bg-success">{{ __('db.Default')}}</span>
-                            @else
-                                <button class="btn btn-sm btn-outline-secondary change-status" data-id="{{ $invoice->id }}"
-                                    data-column="is_default" data-url="{{ route('settings.invoice.update', $invoice->id) }}">
-                                    {{ __('db.Set Default')}}
-                                </button>
+                            <div class="invoice-template-default-badge">
+                                <div class="invoice-template-default-badge-text">Default</div>
+                            </div>
                             @endif
-                        </td>
-
-
-
-                        <td class="text-center align-middle">
-                            <a class="btn btn-warning btn-sm"
-                                href="{{ route('settings.invoice.edit', $invoice->id) }}"></i>{{ __('db.update')}}</a>
-                            <button class="btn btn-danger btn-sm delete-invoice" data-id="{{ $invoice->id }}"
-                                data-url="{{ route('settings.invoice.destroy', $invoice->id) }}">{{ __('db.delete')}}</button>
-                            {{-- <a href="{{ route('settings.invoice.show', $invoice->id) }}" class="btn btn-outline-primary">Show
-                            </a> --}}
-                        </td>
-                    </tr>
+                        </div>
+                    </div>
+                    <button type="button" class="invoice-template-action-menu invoice-template-action-menu-btn" data-invoice-id="{{ $invoice->id }}" data-invoice-name="{{ $invoice->template_name }}" data-invoice-size="{{ $invoice->size }}" data-is-default="{{ $invoice->is_default ? '1' : '0' }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="4" cy="10" r="1.5" fill="currentColor"/>
+                            <circle cx="10" cy="10" r="1.5" fill="currentColor"/>
+                            <circle cx="16" cy="10" r="1.5" fill="currentColor"/>
+                        </svg>
+                                </button>
+                    <!-- Action Menu Dropdown -->
+                    <div class="invoice-template-action-menu-dropdown">
+                        <div class="invoice-template-action-menu-option invoice-template-action-edit" data-invoice-id="{{ $invoice->id }}">
+                            <img src="/landlord/images/logo/edit_icon.svg" alt="Edit" width="16" height="16" style="flex-shrink: 0;">
+                            <span class="invoice-template-action-menu-text">Edit</span>
+                        </div>
+                        @if (!$invoice->is_default)
+                        <div class="invoice-template-action-menu-option invoice-template-action-set-default" data-invoice-id="{{ $invoice->id }}" data-url="{{ route('settings.invoice.update', $invoice->id) }}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink: 0;">
+                                <path d="M8.00062 11.8336L3.88596 13.997L4.67196 9.41496L1.33862 6.17029L5.93862 5.50363L7.99596 1.33496L10.0533 5.50363L14.6533 6.17029L11.32 9.41496L12.106 13.997L8.00062 11.8336Z" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span class="invoice-template-action-menu-text">Set as Default</span>
+                        </div>
+                        @endif
+                        <div class="invoice-template-action-menu-option invoice-template-action-delete" data-invoice-id="{{ $invoice->id }}" data-url="{{ route('settings.invoice.destroy', $invoice->id) }}">
+                            <img src="/landlord/images/logo/delete_icon.svg" alt="Delete" width="16" height="16" style="flex-shrink: 0;">
+                            <span class="invoice-template-action-menu-text invoice-template-action-delete-text">Delete</span>
+                        </div>
+                    </div>
+                </div>
                 @empty
                 @endforelse
+            </div>
+        </div>
+    </div>
 
-            </tbody>
-        </table>
+    <!-- Edit Invoice Template Modal -->
+    <div id="invoice-template-edit-modal" tabindex="-1" role="dialog" aria-labelledby="invoice-template-edit-modal-label" aria-hidden="true" class="modal fade text-left">
+        <div role="document" class="modal-dialog">
+            <div class="modal-content">
+                <!-- Header -->
+                <div class="modal-header">
+                    <h5 class="modal-title" id="invoice-template-edit-modal-label">Edit Invoice Template</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+                
+                <!-- Body -->
+                <div class="modal-body">
+                    <form id="invoice-template-edit-form" enctype="multipart/form-data">
+                        @csrf
+                        @method('PUT')
+                        <input type="hidden" name="invoice_id" id="edit-invoice-id">
+                        <input type="hidden" name="is_default" id="edit-is-default">
+                        
+                        <!-- Row 1: Invoice Type, Template Name, Prefix -->
+                        <div class="invoice-edit-form-row">
+                            <div class="invoice-edit-form-group">
+                                <label class="invoice-edit-label">Invoice Paper Type <span style="color: red;">*</span></label>
+                                <select name="size" id="edit-size" class="invoice-edit-select" required>
+                                    <option value="a4">A4</option>
+                                    <option value="58mm">58mm (Thermal receipt)</option>
+                                    <option value="80mm">80mm (Thermal receipt)</option>
+                                </select>
+                                <div class="invoice-edit-error" id="edit-size-error"></div>
+                            </div>
+                            <div class="invoice-edit-form-group">
+                                <label class="invoice-edit-label">Template Name <span style="color: red;">*</span></label>
+                                <input type="text" name="template_name" id="edit-template-name" class="invoice-edit-input" required placeholder="Enter template name">
+                                <div class="invoice-edit-error" id="edit-template-name-error"></div>
+                            </div>
+                            <div class="invoice-edit-form-group">
+                                <label class="invoice-edit-label">Prefix <span style="color: red;">*</span></label>
+                                <input type="text" name="prefix" id="edit-prefix" class="invoice-edit-input" required minlength="2" maxlength="10" placeholder="Enter item prefix">
+                                <div class="invoice-edit-error" id="edit-prefix-error"></div>
+                                <small id="edit-prefix-message" style="display: block; margin-top: 4px; color: #707070;"></small>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Numbering Type, Number Of Digit, Start Number -->
+                        <div class="invoice-edit-form-row">
+                            <div class="invoice-edit-form-group">
+                                <label class="invoice-edit-label">Numbering Order <span style="color: red;">*</span></label>
+                                <select name="numbering_type" id="edit-numbering-type" class="invoice-edit-select numberingType" required>
+                                    <option value="sequential">Sequential</option>
+                                    <option value="random">Random</option>
+                                    <option value="datewise">Date Wise</option>
+                                </select>
+                                <div class="invoice-edit-error" id="edit-numbering-type-error"></div>
+                            </div>
+                            <div class="invoice-edit-form-group digit_number" style="display: none;">
+                                <label class="invoice-edit-label">Number Of Digit <span style="color: red;">*</span></label>
+                                <input type="number" name="number_of_digit" id="edit-number-of-digit" class="invoice-edit-input" min="6" max="12" placeholder="Enter number of digits">
+                                <div class="invoice-edit-error" id="edit-number-of-digit-error"></div>
+                            </div>
+                            <div class="invoice-edit-form-group start_number" style="display: none;">
+                                <label class="invoice-edit-label">Start Number</label>
+                                <input type="text" name="start_number" id="edit-start-number" class="invoice-edit-input" placeholder="Enter start number">
+                                <div class="invoice-edit-error" id="edit-start-number-error"></div>
+                            </div>
+                        </div>
+
+                        <!-- Row 3: Header Text, Footer Text, Company Logo -->
+                        <div class="invoice-edit-form-row">
+                            <div class="invoice-edit-form-group">
+                                <label class="invoice-edit-label">Header Text</label>
+                                <input type="text" name="header_text" id="edit-header-text" class="invoice-edit-input validate-input" data-min="2" data-max="100" data-target="#edit-header-text-message" placeholder="Enter header text">
+                                <small id="edit-header-text-message" style="display: block; margin-top: 4px; color: #707070;"></small>
+                            </div>
+                            <div class="invoice-edit-form-group">
+                                <label class="invoice-edit-label">Footer Text</label>
+                                <input type="text" name="footer_text" id="edit-footer-text" class="invoice-edit-input validate-input" data-min="2" data-max="100" data-target="#edit-footer-text-message" placeholder="Enter footer text">
+                                <small id="edit-footer-text-message" style="display: block; margin-top: 4px; color: #707070;"></small>
+                            </div>
+                            <div class="invoice-edit-form-group">
+                                <label class="invoice-edit-label">Company Logo</label>
+                                <input type="file" name="company_logo" id="edit-company-logo" class="invoice-edit-file-input" accept="image/*">
+                                <div id="edit-company-logo-preview" style="margin-top: 8px;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Row 4: Logo Height, Logo Width, Primary Color -->
+                        <div class="invoice-edit-form-row">
+                            <div class="invoice-edit-form-group">
+                                <label class="invoice-edit-label">Logo Height</label>
+                                <input type="number" name="logo_height" id="edit-logo-height" class="invoice-edit-input" placeholder="Enter logo height">
+                            </div>
+                            <div class="invoice-edit-form-group">
+                                <label class="invoice-edit-label">Logo Width</label>
+                                <input type="number" name="logo_width" id="edit-logo-width" class="invoice-edit-input" placeholder="Enter logo width">
+                            </div>
+                            <div class="invoice-edit-form-group">
+                                <label class="invoice-edit-label">Brand Color</label>
+                                <input type="color" name="primary_color" id="edit-primary-color" class="invoice-edit-color-input" value="#0036B3">
+                            </div>
+                        </div>
+
+                        <!-- Row 5: Invoice Date Format -->
+                        <div class="invoice-edit-form-row">
+                            <div class="invoice-edit-form-group">
+                                <label class="invoice-edit-label">Invoice Date Format</label>
+                                <select name="invoice_date_format" id="edit-invoice-date-format" class="invoice-edit-select">
+                                    <option value="d.m.y h:m A">d.m.y h:m A</option>
+                                    <option value="m.d.y h:m A">m.d.y h:m A</option>
+                                    <option value="y.m.d h:m A">y.m.d h:m A</option>
+                                    <option value="d-m-y h:m A">d-m-y h:m A</option>
+                                    <option value="y-m-d h:m A">y-m-d h:m A</option>
+                                    <option value="d/m/y h:m A">d/m/y h:m A</option>
+                                </select>
+                            </div>
+                            <div class="invoice-edit-form-group"></div>
+                            <div class="invoice-edit-form-group"></div>
+                        </div>
+
+                        <!-- Checkboxes -->
+                        <div class="invoice-edit-checkbox-container">
+                            <div class="invoice-edit-checkbox-item">
+                                <input type="checkbox" id="edit-select-all">
+                                <label for="edit-select-all"><strong>Select All</strong></label>
+                            </div>
+                            <div class="invoice-edit-checkbox-item">
+                                <input type="checkbox" name="show_column[show_barcode]" id="edit-show-barcode" value="1">
+                                <label for="edit-show-barcode">Show Barcode</label>
+                            </div>
+                            <div class="invoice-edit-checkbox-item">
+                                <input type="checkbox" name="show_column[show_qr_code]" id="edit-show-qr-code" value="1">
+                                <label for="edit-show-qr-code">Show QR Code</label>
+                            </div>
+                            <div class="invoice-edit-checkbox-item">
+                                <input type="checkbox" name="show_column[show_description]" id="edit-show-description" value="1">
+                                <label for="edit-show-description">Show Description (Only 58mm,80mm)</label>
+                            </div>
+                            <div class="invoice-edit-checkbox-item">
+                                <input type="checkbox" name="show_column[show_in_words]" id="edit-show-in-words" value="1">
+                                <label for="edit-show-in-words">Show In Words</label>
+                            </div>
+                            <div class="invoice-edit-checkbox-item">
+                                <input type="checkbox" name="show_column[active_primary_color]" id="edit-active-primary-color" value="1">
+                                <label for="edit-active-primary-color">Active Primary Color</label>
+                            </div>
+                            <div class="invoice-edit-checkbox-item">
+                                <input type="checkbox" name="show_column[show_warehouse_info]" id="edit-show-warehouse-info" value="1">
+                                <label for="edit-show-warehouse-info">Show Warehouse Info</label>
+                            </div>
+                            <div class="invoice-edit-checkbox-item">
+                                <input type="checkbox" name="show_column[show_bill_to_info]" id="edit-show-bill-to-info" value="1">
+                                <label for="edit-show-bill-to-info">Show Bill TO Info</label>
+                            </div>
+                            <div class="invoice-edit-checkbox-item">
+                                <input type="checkbox" name="show_column[show_biller_info]" id="edit-show-biller-info" value="1">
+                                <label for="edit-show-biller-info">Received By Info</label>
+                            </div>
+                            <div class="invoice-edit-checkbox-item">
+                                <input type="checkbox" name="show_column[show_footer_text]" id="edit-show-footer-text" value="1">
+                                <label for="edit-show-footer-text">Show Footer Text</label>
+                            </div>
+                            <div class="invoice-edit-checkbox-item">
+                                <input type="checkbox" name="show_column[show_payment_note]" id="edit-show-payment-note" value="1">
+                                <label for="edit-show-payment-note">Show Payment Note</label>
+                            </div>
+                            <div class="invoice-edit-checkbox-item">
+                                <input type="checkbox" name="show_column[show_ref_number]" id="edit-show-ref-number" value="1">
+                                <label for="edit-show-ref-number">Show Reference No</label>
+                            </div>
+                            <div class="invoice-edit-checkbox-item">
+                                <input type="checkbox" name="show_column[active_date_format]" id="edit-active-date-format" value="1">
+                                <label for="edit-active-date-format">Active Date Format</label>
+                            </div>
+                            <div class="invoice-edit-checkbox-item">
+                                <input type="checkbox" name="show_column[active_generat_settings]" id="edit-active-generat-settings" value="1">
+                                <label for="edit-active-generat-settings">Invoice Generate Setting</label>
+                            </div>
+                            <div class="invoice-edit-checkbox-item">
+                                <input type="checkbox" name="show_column[active_logo_height_width]" id="edit-active-logo-height-width" value="1">
+                                <label for="edit-active-logo-height-width">Active Logo Height Width</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Footer -->
+                <div class="invoice-edit-submit-container">
+                    <button type="button" class="invoice-edit-submit-btn" id="invoice-template-edit-submit-btn" disabled>Update Invoice Template</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Invoice Template Modal -->
+    <div id="invoice-template-create-modal" tabindex="-1" role="dialog" aria-labelledby="invoice-template-create-modal-label" aria-hidden="true" class="modal fade text-left">
+        <div role="document" class="modal-dialog">
+            <div class="modal-content">
+                <!-- Header -->
+                <div class="modal-header">
+                    <h5 class="modal-title" id="invoice-template-create-modal-label">Create New Invoice Template</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+                
+                <!-- Body -->
+                <div class="modal-body">
+                    <form id="invoice-template-create-form" enctype="multipart/form-data">
+                        @csrf
+                        
+                        <!-- Template Name (Full Width) -->
+                        <div class="invoice-create-form-row">
+                            <div class="invoice-create-form-group full-width">
+                                <label class="invoice-create-label">Template Name <span style="color: red;">*</span></label>
+                                <input type="text" name="template_name" id="create-template-name" class="invoice-create-input" required placeholder="Enter template name">
+                                <div class="invoice-create-error" id="create-template-name-error"></div>
+                            </div>
+                        </div>
+
+                        <!-- Invoice Paper Type and Prefix -->
+                        <div class="invoice-create-form-row">
+                            <div class="invoice-create-form-group">
+                                <label class="invoice-create-label">Invoice Paper Type <span style="color: red;">*</span></label>
+                                <select name="size" id="create-size" class="invoice-create-select" required>
+                                    <option value="a4">A4</option>
+                                    <option value="58mm">58mm (Thermal receipt)</option>
+                                    <option value="80mm">80mm (Thermal receipt)</option>
+                                </select>
+                                <div class="invoice-create-error" id="create-size-error"></div>
+                            </div>
+                            <div class="invoice-create-form-group">
+                                <label class="invoice-create-label">Prefix <span style="color: red;">*</span></label>
+                                <input type="text" name="prefix" id="create-prefix" class="invoice-create-input" required minlength="2" maxlength="10" placeholder="Enter item prefix">
+                                <div class="invoice-create-error" id="create-prefix-error"></div>
+                                <small id="create-prefix-message" style="display: block; margin-top: 4px; color: #707070;"></small>
+                            </div>
+                        </div>
+
+                        <!-- Invoice Date Format and Numbering Order -->
+                        <div class="invoice-create-form-row">
+                            <div class="invoice-create-form-group">
+                                <label class="invoice-create-label">Invoice Date Format</label>
+                                <select name="invoice_date_format" id="create-invoice-date-format" class="invoice-create-select">
+                                    <option value="d.m.y h:m A">d.m.y h:m A</option>
+                                    <option value="m.d.y h:m A">m.d.y h:m A</option>
+                                    <option value="y.m.d h:m A">y.m.d h:m A</option>
+                                    <option value="d-m-y h:m A">d-m-y h:m A</option>
+                                    <option value="y-m-d h:m A">y-m-d h:m A</option>
+                                    <option value="d/m/y h:m A">d/m/y h:m A</option>
+                                </select>
+                            </div>
+                            <div class="invoice-create-form-group">
+                                <label class="invoice-create-label">Numbering Order <span style="color: red;">*</span></label>
+                                <select name="numbering_type" id="create-numbering-type" class="invoice-create-select numberingType" required>
+                                    <option value="sequential">Sequential</option>
+                                    <option value="random">Random</option>
+                                    <option value="datewise">Date Wise</option>
+                                </select>
+                                <div class="invoice-create-error" id="create-numbering-type-error"></div>
+                            </div>
+                        </div>
+
+                        <!-- Conditional Fields for Numbering Type -->
+                        <div class="invoice-create-form-row digit_number" style="display: none;">
+                            <div class="invoice-create-form-group">
+                                <label class="invoice-create-label">Number Of Digit <span style="color: red;">*</span></label>
+                                <input type="number" name="number_of_digit" id="create-number-of-digit" class="invoice-create-input" min="6" max="12" value="6" placeholder="Enter number of digits">
+                                <div class="invoice-create-error" id="create-number-of-digit-error"></div>
+                            </div>
+                            <div class="invoice-create-form-group"></div>
+                        </div>
+
+                        <div class="invoice-create-form-row start_number" style="display: none;">
+                            <div class="invoice-create-form-group">
+                                <label class="invoice-create-label">Start Number <span style="color: red;">*</span></label>
+                                <input type="text" name="start_number" id="create-start-number" class="invoice-create-input" placeholder="Enter start number">
+                                <div class="invoice-create-error" id="create-start-number-error"></div>
+                            </div>
+                            <div class="invoice-create-form-group"></div>
+                        </div>
+
+                        <!-- Header Text, Footer Text, Brand Color -->
+                        <div class="invoice-create-form-row">
+                            <div class="invoice-create-form-group">
+                                <label class="invoice-create-label">Header Text</label>
+                                <input type="text" name="header_text" id="create-header-text" class="invoice-create-input validate-input" data-min="2" data-max="100" data-target="#create-header-text-message" placeholder="Enter header text">
+                                <small id="create-header-text-message" style="display: block; margin-top: 4px; color: #707070;"></small>
+                            </div>
+                            <div class="invoice-create-form-group">
+                                <label class="invoice-create-label">Footer Text</label>
+                                <input type="text" name="footer_text" id="create-footer-text" class="invoice-create-input validate-input" data-min="2" data-max="100" data-target="#create-footer-text-message" placeholder="Enter footer text">
+                                <small id="create-footer-text-message" style="display: block; margin-top: 4px; color: #707070;"></small>
+                                <div class="invoice-create-checkbox-wrapper">
+                                    <input type="checkbox" name="show_column[show_footer_text]" id="create-show-footer-text" value="1">
+                                    <label for="create-show-footer-text">Show footer text</label>
+                                </div>
+                            </div>
+                            <div class="invoice-create-form-group">
+                                <label class="invoice-create-label">Brand Color</label>
+                                <div class="invoice-create-color-wrapper">
+                                    <div class="invoice-create-color-preview" id="create-color-preview">
+                                        <input type="color" name="primary_color" id="create-primary-color" value="#0036B3" class="invoice-create-color-picker">
+                                    </div>
+                                    <input type="text" name="primary_color_display" id="create-primary-color-display" class="invoice-create-color-input" value="#0036B3" readonly>
+                                </div>
+                                <div class="invoice-create-checkbox-wrapper">
+                                    <input type="checkbox" name="show_column[active_primary_color]" id="create-active-primary-color" value="1">
+                                    <label for="create-active-primary-color">Apply color to invoice</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Toggle Sections -->
+                        <div class="invoice-create-toggle-section">
+                            <div class="invoice-create-toggle-item">
+                                <div class="invoice-create-toggle" id="create-show-logo-toggle">
+                                    <div class="invoice-create-toggle-handle"></div>
+                                </div>
+                                <div class="invoice-create-toggle-label">Show logo on invoice</div>
+                                <input type="hidden" name="show_logo" id="create-show-logo" value="0">
+                            </div>
+                        </div>
+
+                        <!-- Logo Upload Section (Shown when toggle is active) -->
+                        <div class="invoice-create-logo-upload-section" id="create-logo-upload-section">
+                            <div class="invoice-create-logo-upload-container">
+                                <div class="invoice-create-logo-avatar" id="create-logo-avatar">
+                                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <rect x="4" y="6" width="24" height="20" rx="2" fill="#6A7282"/>
+                                        <path d="M4 12L16 18L28 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <div class="invoice-create-logo-info">
+                                    <div class="invoice-create-logo-title">Upload Your Company Logo</div>
+                                    <div class="invoice-create-logo-description">Formats allowed are .png, .jpg, .jpeg, .gif</div>
+                                </div>
+                                <button type="button" class="invoice-create-logo-upload-btn" id="create-logo-upload-btn">Upload</button>
+                                <input type="file" name="company_logo" id="create-company-logo" accept="image/png,image/jpg,image/jpeg,image/gif" style="display: none;">
+                            </div>
+                            <div class="invoice-create-logo-dimensions">
+                                <div class="invoice-create-form-group" style="flex: 1;">
+                                    <label class="invoice-create-label">Logo Height</label>
+                                    <input type="number" name="logo_height" id="create-logo-height" class="invoice-create-input" value="80" placeholder="Enter logo height">
+                                </div>
+                                <div class="invoice-create-logo-dimension-separator">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <path d="M18 6L6 18M6 6L18 18" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <div class="invoice-create-form-group" style="flex: 1;">
+                                    <label class="invoice-create-label">Logo Width</label>
+                                    <input type="number" name="logo_width" id="create-logo-width" class="invoice-create-input" value="120" placeholder="Enter logo width">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="invoice-create-toggle-section">
+                            <div class="invoice-create-toggle-item">
+                                <div class="invoice-create-toggle" id="create-customize-fields-toggle">
+                                    <div class="invoice-create-toggle-handle"></div>
+                                </div>
+                                <div class="invoice-create-toggle-label">Customize invoice fields</div>
+                                <input type="hidden" name="customize_fields" id="create-customize-fields" value="0">
+                            </div>
+                        </div>
+
+                        <!-- Default Checkbox -->
+                        <div class="invoice-create-form-row">
+                            <div class="invoice-create-form-group">
+                                <div class="invoice-create-checkbox-wrapper">
+                                    <input type="checkbox" name="is_default" id="create-is-default" value="1">
+                                    <label for="create-is-default"><strong>Default</strong></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Customize Fields Section (Hidden by default) -->
+                        <div class="invoice-create-customize-fields" id="create-customize-fields-section">
+                            <div class="invoice-create-customize-checkbox-container">
+                                <div class="invoice-create-customize-checkbox-row">
+                                    <input type="checkbox" id="create-select-all" class="invoice-create-customize-checkbox">
+                                    <label for="create-select-all" class="invoice-create-customize-checkbox-label"><strong>Select All</strong></label>
+                                </div>
+                                <div class="invoice-create-customize-checkbox-row">
+                                    <input type="checkbox" name="show_column[show_barcode]" id="create-show-barcode" value="1" class="invoice-create-customize-checkbox">
+                                    <label for="create-show-barcode" class="invoice-create-customize-checkbox-label">Show Barcode</label>
+                                </div>
+                                <div class="invoice-create-customize-checkbox-row">
+                                    <input type="checkbox" name="show_column[show_qr_code]" id="create-show-qr-code" value="1" class="invoice-create-customize-checkbox">
+                                    <label for="create-show-qr-code" class="invoice-create-customize-checkbox-label">Show QR Code</label>
+                                </div>
+                                <div class="invoice-create-customize-checkbox-row">
+                                    <input type="checkbox" name="show_column[show_description]" id="create-show-description" value="1" class="invoice-create-customize-checkbox">
+                                    <label for="create-show-description" class="invoice-create-customize-checkbox-label">Show Description (Only 58mm,80mm)</label>
+                                </div>
+                                <div class="invoice-create-customize-checkbox-row">
+                                    <input type="checkbox" name="show_column[show_in_words]" id="create-show-in-words" value="1" class="invoice-create-customize-checkbox">
+                                    <label for="create-show-in-words" class="invoice-create-customize-checkbox-label">Show In Words</label>
+                                </div>
+                                <div class="invoice-create-customize-checkbox-row">
+                                    <input type="checkbox" name="show_column[show_warehouse_info]" id="create-show-warehouse-info" value="1" class="invoice-create-customize-checkbox">
+                                    <label for="create-show-warehouse-info" class="invoice-create-customize-checkbox-label">Show Warehouse Info</label>
+                                </div>
+                                <div class="invoice-create-customize-checkbox-row">
+                                    <input type="checkbox" name="show_column[show_bill_to_info]" id="create-show-bill-to-info" value="1" class="invoice-create-customize-checkbox">
+                                    <label for="create-show-bill-to-info" class="invoice-create-customize-checkbox-label">Show Bill TO Info</label>
+                                </div>
+                                <div class="invoice-create-customize-checkbox-row">
+                                    <input type="checkbox" name="show_column[show_biller_info]" id="create-show-biller-info" value="1" class="invoice-create-customize-checkbox">
+                                    <label for="create-show-biller-info" class="invoice-create-customize-checkbox-label">Received By Info</label>
+                                </div>
+                                <div class="invoice-create-customize-checkbox-row">
+                                    <input type="checkbox" name="show_column[show_payment_note]" id="create-show-payment-note" value="1" class="invoice-create-customize-checkbox">
+                                    <label for="create-show-payment-note" class="invoice-create-customize-checkbox-label">Show Payment Note</label>
+                                </div>
+                                <div class="invoice-create-customize-checkbox-row">
+                                    <input type="checkbox" name="show_column[show_ref_number]" id="create-show-ref-number" value="1" class="invoice-create-customize-checkbox">
+                                    <label for="create-show-ref-number" class="invoice-create-customize-checkbox-label">Show Reference No</label>
+                                </div>
+                                <div class="invoice-create-customize-checkbox-row">
+                                    <input type="checkbox" name="show_column[active_date_format]" id="create-active-date-format" value="1" class="invoice-create-customize-checkbox">
+                                    <label for="create-active-date-format" class="invoice-create-customize-checkbox-label">Active Date Format</label>
+                                </div>
+                                <div class="invoice-create-customize-checkbox-row">
+                                    <input type="checkbox" name="show_column[active_generat_settings]" id="create-active-generat-settings" value="1" class="invoice-create-customize-checkbox">
+                                    <label for="create-active-generat-settings" class="invoice-create-customize-checkbox-label">Invoice Generate Setting</label>
+                                </div>
+                                <div class="invoice-create-customize-checkbox-row">
+                                    <input type="checkbox" name="show_column[active_logo_height_width]" id="create-active-logo-height-width" value="1" class="invoice-create-customize-checkbox">
+                                    <label for="create-active-logo-height-width" class="invoice-create-customize-checkbox-label">Active Logo Height Width</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Footer -->
+                <div class="invoice-create-submit-container">
+                    <button type="button" class="invoice-create-submit-btn" id="invoice-template-create-submit-btn" disabled>Add New Invoice Template</button>
+                </div>
+            </div>
+        </div>
     </div>
 @endsection
 
 @push('scripts')
     <script>
         $(document).ready(function() {
-            $('.delete-invoice').on('click', function() {
+            // Action Menu Dropdown Toggle
+            $(document).on('click', '.invoice-template-action-menu-btn', function(e) {
+                e.stopPropagation();
+                var $btn = $(this);
+                var $menu = $btn.siblings('.invoice-template-action-menu-dropdown');
+                var $card = $btn.closest('.invoice-template-card');
+                
+                // Close all other menus
+                $('.invoice-template-action-menu-dropdown').not($menu).removeClass('show');
+                
+                // Calculate position for fixed positioning
+                var btnOffset = $btn.offset();
+                var btnHeight = $btn.outerHeight();
+                
+                // Position dropdown absolutely relative to viewport
+                $menu.css({
+                    'position': 'fixed',
+                    'top': (btnOffset.top + btnHeight + 4) + 'px',
+                    'right': ($(window).width() - btnOffset.left - $btn.outerWidth()) + 'px',
+                    'left': 'auto',
+                    'bottom': 'auto'
+                });
+                
+                // Toggle current menu
+                $menu.toggleClass('show');
+            });
+            
+            // Close action menu when clicking outside
+            $(document).on('click', function(e) {
+                if (!$(e.target).closest('.invoice-template-card').length) {
+                    $('.invoice-template-action-menu-dropdown').removeClass('show');
+                }
+            });
+
+            // Set Default Action
+            $(document).on('click', '.invoice-template-action-set-default', function(e) {
+                e.stopPropagation();
                 var button = $(this);
-                var id = button.data('id');
+                var id = button.data('invoice-id');
                 var url = button.data('url');
-                var row = button.closest('tr');
+                
+                // Close menu
+                $(this).closest('.invoice-template-action-menu-dropdown').removeClass('show');
+                
+                if (confirm('Are you sure you want to set this as default?')) {
+                    $('#table-loader').show();
+
+                    $.ajax({
+                        url: url,
+                        method: 'POST',
+                        data: {
+                            _token: '{{ csrf_token() }}',
+                            _method: 'PUT',
+                            id: id,
+                            column: 'is_default'
+                        },
+                        success: function() {
+                            location.reload();
+                        },
+                        error: function() {
+                            alert("Failed to update status.");
+                            $('#table-loader').hide();
+                        }
+                    });
+                }
+            });
+
+            // Edit Action - Open Modal
+            $(document).on('click', '.invoice-template-action-edit', function(e) {
+                e.stopPropagation();
+                var invoiceId = $(this).data('invoice-id');
+                
+                // Close menu
+                $(this).closest('.invoice-template-action-menu-dropdown').removeClass('show');
+                
+                // Get invoice data from card data attribute
+                var $card = $(this).closest('.invoice-template-card');
+                var invoiceDataAttr = $card.attr('data-invoice-data');
+                
+                if (invoiceDataAttr) {
+                    try {
+                        // Parse JSON string
+                        var invoiceData = typeof invoiceDataAttr === 'string' ? JSON.parse(invoiceDataAttr) : invoiceDataAttr;
+                        // Populate modal
+                        populateEditModal(invoiceData);
+                        // Show modal
+                        $('#invoice-template-edit-modal').modal('show');
+                    } catch (e) {
+                        console.error('Error parsing invoice data:', e);
+                        alert('Error loading invoice template data.');
+                    }
+                } else {
+                    alert('Error loading invoice template data.');
+                }
+            });
+
+            // Populate Edit Modal
+            function populateEditModal(data) {
+                // Set invoice ID
+                $('#edit-invoice-id').val(data.id);
+                
+                // Set form values
+                $('#edit-size').val(data.size || 'a4');
+                $('#edit-template-name').val(data.template_name || '');
+                $('#edit-prefix').val(data.prefix || '');
+                $('#edit-numbering-type').val(data.numbering_type || 'sequential');
+                $('#edit-number-of-digit').val(data.number_of_digit || '');
+                $('#edit-start-number').val(data.start_number || '');
+                $('#edit-header-text').val(data.header_text || '');
+                $('#edit-footer-text').val(data.footer_text || '');
+                $('#edit-logo-height').val(data.logo_height || '');
+                $('#edit-logo-width').val(data.logo_width || '');
+                $('#edit-primary-color').val(data.primary_color || '#0036B3');
+                $('#edit-invoice-date-format').val(data.invoice_date_format || 'd.m.y h:m A');
+                $('#edit-is-default').val(data.is_default || '0');
+
+                // Handle numbering type visibility
+                handleNumberingType(data.numbering_type || 'sequential');
+
+                // Populate checkboxes
+                if (data.show_column) {
+                    $('#edit-show-barcode').prop('checked', data.show_column.show_barcode == 1);
+                    $('#edit-show-qr-code').prop('checked', data.show_column.show_qr_code == 1);
+                    $('#edit-show-description').prop('checked', data.show_column.show_description == 1);
+                    $('#edit-show-in-words').prop('checked', data.show_column.show_in_words == 1);
+                    $('#edit-active-primary-color').prop('checked', data.show_column.active_primary_color == 1);
+                    $('#edit-show-warehouse-info').prop('checked', data.show_column.show_warehouse_info == 1);
+                    $('#edit-show-bill-to-info').prop('checked', data.show_column.show_bill_to_info == 1);
+                    $('#edit-show-biller-info').prop('checked', data.show_column.show_biller_info == 1);
+                    $('#edit-show-footer-text').prop('checked', data.show_column.show_footer_text == 1);
+                    $('#edit-show-payment-note').prop('checked', data.show_column.show_payment_note == 1);
+                    $('#edit-show-ref-number').prop('checked', data.show_column.show_ref_number == 1);
+                    $('#edit-active-date-format').prop('checked', data.show_column.active_date_format == 1);
+                    $('#edit-active-generat-settings').prop('checked', data.show_column.active_generat_settings == 1);
+                    $('#edit-active-logo-height-width').prop('checked', data.show_column.active_logo_height_width == 1);
+                } else {
+                    // Uncheck all if no show_column data
+                    $('#invoice-template-edit-form input[name^="show_column"]').prop('checked', false);
+                }
+
+                // Show company logo preview if exists
+                if (data.company_logo) {
+                    $('#edit-company-logo-preview').html('<img src="' + data.company_logo + '" height="50" class="mt-2">');
+                } else {
+                    $('#edit-company-logo-preview').html('');
+                }
+
+                // Trigger prefix validation
+                $('#edit-prefix').trigger('input');
+
+                // Validate form
+                validateEditForm();
+            }
+
+            // Handle Numbering Type Change
+            function handleNumberingType(type) {
+                if (type == 'sequential') {
+                    $('.digit_number').hide();
+                    $('.start_number').show();
+                    $('#edit-number-of-digit').removeAttr('required');
+                    $('#edit-start-number').attr('required', 'required');
+                } else if (type == 'random') {
+                    $('.digit_number').show();
+                    $('.start_number').hide();
+                    $('#edit-number-of-digit').attr('required', 'required');
+                    $('#edit-start-number').removeAttr('required');
+                } else {
+                    $('.digit_number').hide();
+                    $('.start_number').hide();
+                    $('#edit-number-of-digit').removeAttr('required');
+                    $('#edit-start-number').removeAttr('required');
+                }
+            }
+
+            // Numbering Type Change Handler
+            $(document).on('change', '#edit-numbering-type', function() {
+                handleNumberingType($(this).val());
+                validateEditForm();
+            });
+
+            // Form Validation
+            function validateEditForm() {
+                var isValid = true;
+                
+                // Required fields
+                if (!$('#edit-size').val()) isValid = false;
+                if (!$('#edit-template-name').val().trim()) isValid = false;
+                if (!$('#edit-prefix').val().trim() || $('#edit-prefix').val().length < 2 || $('#edit-prefix').val().length > 10) isValid = false;
+                if (!$('#edit-numbering-type').val()) isValid = false;
+                
+                // Conditional required fields
+                if ($('#edit-numbering-type').val() == 'random' && (!$('#edit-number-of-digit').val() || $('#edit-number-of-digit').val() < 6 || $('#edit-number-of-digit').val() > 12)) {
+                    isValid = false;
+                }
+                if ($('#edit-numbering-type').val() == 'sequential' && !$('#edit-start-number').val().trim()) {
+                    isValid = false;
+                }
+
+                // Enable/disable submit button
+                $('#invoice-template-edit-submit-btn').prop('disabled', !isValid);
+                
+                return isValid;
+            }
+
+            // Real-time validation
+            $(document).on('input change', '#invoice-template-edit-form input[required], #invoice-template-edit-form select[required]', function() {
+                validateEditForm();
+            });
+
+            // Prefix validation
+            $(document).on('input', '#edit-prefix', function() {
+                var length = $(this).val().length;
+                var $message = $('#edit-prefix-message');
+                
+                if (length == 0) {
+                    $message.text('').css('color', '');
+                } else if (length < 2) {
+                    $message.text('Minimum 2 characters required.').css('color', 'red');
+                } else if (length > 10) {
+                    $message.text('Maximum 10 characters allowed.').css('color', 'red');
+                } else {
+                    $message.text('Good input ✅').css('color', 'green');
+                }
+                validateEditForm();
+            });
+
+            // Number of digit validation
+            $(document).on('input', '#edit-number-of-digit', function() {
+                var value = parseInt($(this).val(), 10);
+                if (value < 6 || value > 12) {
+                    $(this).css('border-color', 'red');
+                } else {
+                    $(this).css('border-color', 'green');
+                }
+                validateEditForm();
+            });
+
+            // Validate input fields
+            $(document).on('input', '.validate-input', function() {
+                let $this = $(this);
+                let min = parseInt($this.data('min'));
+                let max = parseInt($this.data('max'));
+                let target = $this.data('target');
+                let value = $this.val();
+                let message = '';
+                let color = 'red';
+
+                if (value.length > max) {
+                    $this.val(value.substring(0, max));
+                    message = `Maximum ${max} characters allowed.`;
+                } else if (value.length > 0 && value.length < min) {
+                    message = `Must be at least ${min} characters.`;
+                } else if (value.length >= min) {
+                    message = 'Looks good!';
+                    color = 'green';
+                }
+
+                $(target).text(message).css('color', color);
+            });
+
+            // Select All Checkbox
+            $(document).on('change', '#edit-select-all', function() {
+                var isChecked = $(this).is(':checked');
+                $('#invoice-template-edit-form input[name^="show_column"]').prop('checked', isChecked);
+            });
+
+            // Form Submit
+            $(document).on('click', '#invoice-template-edit-submit-btn', function(e) {
+                e.preventDefault();
+                
+                if (!validateEditForm()) {
+                    alert('Please fill in all required fields correctly.');
+                    return;
+                }
+
+                var formData = new FormData($('#invoice-template-edit-form')[0]);
+                var invoiceId = $('#edit-invoice-id').val();
+                var submitBtn = $(this);
+                
+                submitBtn.prop('disabled', true).text('Updating...');
+
+                $.ajax({
+                    url: '{{ route("settings.invoice.update", ":id") }}'.replace(':id', invoiceId),
+                    method: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
+                        $('#invoice-template-edit-modal').modal('hide');
+                        location.reload();
+                    },
+                    error: function(xhr) {
+                        if (xhr.responseJSON && xhr.responseJSON.errors) {
+                            var errors = xhr.responseJSON.errors;
+                            $.each(errors, function(field, messages) {
+                                var fieldId = 'edit-' + field.replace(/_/g, '-');
+                                var errorDiv = $('#' + fieldId + '-error');
+                                if (errorDiv.length) {
+                                    errorDiv.text(messages[0]).addClass('show');
+                                }
+                            });
+                            } else {
+                            alert('Error updating invoice template.');
+                        }
+                        submitBtn.prop('disabled', false).text('Update Invoice Template');
+                        validateEditForm(); // Re-validate to update button state
+                    }
+                });
+            });
+
+            // Modal Backdrop Blur
+            $('#invoice-template-edit-modal').on('shown.bs.modal', function() {
+                $('.modal-backdrop').addClass('invoice-template-modal-backdrop');
+                // Trigger numbering type change to ensure fields are shown/hidden correctly
+                $('#edit-numbering-type').trigger('change');
+            });
+
+            $('#invoice-template-edit-modal').on('hidden.bs.modal', function() {
+                $('.modal-backdrop').removeClass('invoice-template-modal-backdrop');
+                // Reset form
+                $('#invoice-template-edit-form')[0].reset();
+                $('#edit-company-logo-preview').html('');
+                $('.invoice-edit-error').removeClass('show').text('');
+                $('#invoice-template-edit-submit-btn').prop('disabled', true);
+            });
+
+            // Create Modal - Open on card click
+            $(document).on('click', '#invoice-template-create-card-btn', function(e) {
+                e.preventDefault();
+                $('#invoice-template-create-modal').modal('show');
+            });
+
+            // Create Modal - Handle Numbering Type Change
+            function handleCreateNumberingType(type) {
+                if (type == 'sequential') {
+                    $('.digit_number').hide();
+                    $('.start_number').show();
+                    $('#create-number-of-digit').removeAttr('required');
+                    $('#create-start-number').attr('required', 'required');
+                } else if (type == 'random') {
+                    $('.digit_number').show();
+                    $('.start_number').hide();
+                    $('#create-number-of-digit').attr('required', 'required');
+                    $('#create-start-number').removeAttr('required');
+                } else {
+                    $('.digit_number').hide();
+                    $('.start_number').hide();
+                    $('#create-number-of-digit').removeAttr('required');
+                    $('#create-start-number').removeAttr('required');
+                }
+            }
+
+            $(document).on('change', '#create-numbering-type', function() {
+                handleCreateNumberingType($(this).val());
+                validateCreateForm();
+            });
+
+            // Create Modal - Toggle Functionality
+            $(document).on('click', '#create-show-logo-toggle', function() {
+                $(this).toggleClass('active');
+                var isActive = $(this).hasClass('active');
+                $('#create-show-logo').val(isActive ? '1' : '0');
+                $('#create-logo-upload-section').toggleClass('show', isActive);
+            });
+
+            // Create Modal - Logo Upload Button
+            $(document).on('click', '#create-logo-upload-btn', function() {
+                $('#create-company-logo').click();
+            });
+
+            // Create Modal - Logo File Change
+            $(document).on('change', '#create-company-logo', function() {
+                var file = this.files[0];
+                if (file) {
+                    var reader = new FileReader();
+                    reader.onload = function(e) {
+                        var img = $('<img>').attr('src', e.target.result);
+                        $('#create-logo-avatar').html(img);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            $(document).on('click', '#create-customize-fields-toggle', function() {
+                $(this).toggleClass('active');
+                $('#create-customize-fields').val($(this).hasClass('active') ? '1' : '0');
+                $('#create-customize-fields-section').toggleClass('show');
+            });
+
+            // Create Modal - Color Picker
+            $(document).on('change input', '#create-primary-color', function() {
+                var color = $(this).val();
+                $('#create-color-preview').css('background', color);
+                $('#create-primary-color-display').val(color.toUpperCase());
+            });
+
+            // Create Modal - Form Validation
+            function validateCreateForm() {
+                var isValid = true;
+                
+                // Required fields
+                if (!$('#create-size').val()) isValid = false;
+                if (!$('#create-template-name').val().trim()) isValid = false;
+                if (!$('#create-prefix').val().trim() || $('#create-prefix').val().length < 2 || $('#create-prefix').val().length > 10) isValid = false;
+                if (!$('#create-numbering-type').val()) isValid = false;
+                
+                // Conditional required fields
+                if ($('#create-numbering-type').val() == 'random' && (!$('#create-number-of-digit').val() || $('#create-number-of-digit').val() < 6 || $('#create-number-of-digit').val() > 12)) {
+                    isValid = false;
+                }
+                if ($('#create-numbering-type').val() == 'sequential' && !$('#create-start-number').val().trim()) {
+                    isValid = false;
+                }
+
+                // Enable/disable submit button
+                $('#invoice-template-create-submit-btn').prop('disabled', !isValid);
+                
+                return isValid;
+            }
+
+            // Real-time validation for create form
+            $(document).on('input change', '#invoice-template-create-form input[required], #invoice-template-create-form select[required]', function() {
+                validateCreateForm();
+            });
+
+            // Create Modal - Prefix validation
+            $(document).on('input', '#create-prefix', function() {
+                var length = $(this).val().length;
+                var $message = $('#create-prefix-message');
+                
+                if (length == 0) {
+                    $message.text('').css('color', '');
+                } else if (length < 2) {
+                    $message.text('Minimum 2 characters required.').css('color', 'red');
+                } else if (length > 10) {
+                    $message.text('Maximum 10 characters allowed.').css('color', 'red');
+                } else {
+                    $message.text('Good input ✅').css('color', 'green');
+                }
+                validateCreateForm();
+            });
+
+            // Create Modal - Number of digit validation
+            $(document).on('input', '#create-number-of-digit', function() {
+                var value = parseInt($(this).val(), 10);
+                if (value < 6 || value > 12) {
+                    $(this).css('border-color', 'red');
+                } else {
+                    $(this).css('border-color', 'green');
+                }
+                validateCreateForm();
+            });
+
+            // Create Modal - Validate input fields
+            $(document).on('input', '#invoice-template-create-form .validate-input', function() {
+                let $this = $(this);
+                let min = parseInt($this.data('min'));
+                let max = parseInt($this.data('max'));
+                let target = $this.data('target');
+                let value = $this.val();
+                let message = '';
+                let color = 'red';
+
+                if (value.length > max) {
+                    $this.val(value.substring(0, max));
+                    message = `Maximum ${max} characters allowed.`;
+                } else if (value.length > 0 && value.length < min) {
+                    message = `Must be at least ${min} characters.`;
+                } else if (value.length >= min) {
+                    message = 'Looks good!';
+                    color = 'green';
+                }
+
+                $(target).text(message).css('color', color);
+            });
+
+            // Create Modal - Select All Checkbox
+            $(document).on('change', '#create-select-all', function() {
+                var isChecked = $(this).is(':checked');
+                $('#invoice-template-create-form input[name^="show_column"]').prop('checked', isChecked);
+            });
+
+            // Create Modal - Form Submit
+            $(document).on('click', '#invoice-template-create-submit-btn', function(e) {
+                e.preventDefault();
+                
+                if (!validateCreateForm()) {
+                    alert('Please fill in all required fields correctly.');
+                    return;
+                }
+
+                var formData = new FormData($('#invoice-template-create-form')[0]);
+                var submitBtn = $(this);
+                
+                submitBtn.prop('disabled', true).text('Creating...');
+
+                $.ajax({
+                    url: '{{ route("settings.invoice.store") }}',
+                    method: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(response) {
+                        $('#invoice-template-create-modal').modal('hide');
+                        location.reload();
+                    },
+                    error: function(xhr) {
+                        if (xhr.responseJSON && xhr.responseJSON.errors) {
+                            var errors = xhr.responseJSON.errors;
+                            $.each(errors, function(field, messages) {
+                                var fieldId = 'create-' + field.replace(/_/g, '-');
+                                var errorDiv = $('#' + fieldId + '-error');
+                                if (errorDiv.length) {
+                                    errorDiv.text(messages[0]).addClass('show');
+                                }
+                            });
+                        } else {
+                            alert('Error creating invoice template.');
+                        }
+                        submitBtn.prop('disabled', false).text('Add New Invoice Template');
+                        validateCreateForm(); // Re-validate to update button state
+                    }
+                });
+            });
+
+            // Create Modal - Backdrop Blur
+            $('#invoice-template-create-modal').on('shown.bs.modal', function() {
+                $('.modal-backdrop').addClass('invoice-template-create-modal-backdrop');
+                // Initialize numbering type (trigger change to show/hide fields)
+                handleCreateNumberingType($('#create-numbering-type').val());
+                $('#create-numbering-type').trigger('change');
+                // Initialize color preview
+                var color = $('#create-primary-color').val();
+                $('#create-color-preview').css('background', color);
+                $('#create-primary-color-display').val(color.toUpperCase());
+            });
+
+            $('#invoice-template-create-modal').on('hidden.bs.modal', function() {
+                $('.modal-backdrop').removeClass('invoice-template-create-modal-backdrop');
+                // Reset form
+                $('#invoice-template-create-form')[0].reset();
+                $('.invoice-create-error').removeClass('show').text('');
+                $('#invoice-template-create-submit-btn').prop('disabled', true);
+                // Reset toggles (both OFF by default)
+                $('#create-show-logo-toggle').removeClass('active');
+                $('#create-customize-fields-toggle').removeClass('active');
+                $('#create-customize-fields-section').removeClass('show');
+                $('#create-logo-upload-section').removeClass('show');
+                $('#create-show-logo').val('0');
+                $('#create-customize-fields').val('0');
+                // Reset logo upload
+                $('#create-company-logo').val('');
+                $('#create-logo-avatar').html('<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="6" width="24" height="20" rx="2" fill="#6A7282"/><path d="M4 12L16 18L28 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+                // Reset color
+                $('#create-primary-color').val('#0036B3');
+                $('#create-color-preview').css('background', '#0036B3');
+                $('#create-primary-color-display').val('#0036B3');
+                // Reset numbering type visibility
+                $('.digit_number, .start_number').hide();
+            });
+
+            // Delete Action
+            $(document).on('click', '.invoice-template-action-delete', function(e) {
+                e.stopPropagation();
+                var button = $(this);
+                var id = button.data('invoice-id');
+                var url = button.data('url');
+                var card = button.closest('.invoice-template-card');
+
+                // Close menu
+                $(this).closest('.invoice-template-action-menu-dropdown').removeClass('show');
 
                 if (confirm('Are you sure you want to delete this invoice setting?')) {
-                    $('#table-loader').show(); // Show loader row
+                    $('#table-loader').show();
 
                     $.ajax({
                         url: url,
@@ -93,15 +2548,14 @@
                         },
                         success: function(response) {
                             if (response.success == true) {
-                                row.fadeOut(400, function() {
+                                card.fadeOut(400, function() {
                                     $(this).remove();
                                 });
-                            }else if (response.success == false){
+                            } else if (response.success == false) {
                                 alert('Default invoice cannot be deleted');
                             } else {
                                 alert(response.not_permitted);
                             }
-
                         },
                         error: function() {
                             alert('Error deleting invoice.');
@@ -112,33 +2566,6 @@
                     });
                 }
             });
-
-            $('.change-status').on('click', function() {
-                var button = $(this);
-                var id = button.data('id');
-                var url = button.data('url');
-                var column = button.data('column');
-                console.log(id, url, column)
-                if (confirm('Are you sure you want to change the status?')) {
-                    $.ajax({
-                        url: url,
-                        method: 'POST',
-                        data: {
-                            _token: '{{ csrf_token() }}',
-                            _method: 'PUT', // important if you're using Laravel's resourceful routes
-                            id: id,
-                            column: column
-                        },
-                        success: function() {
-                            location.reload();
-                        },
-                        error: function() {
-                            alert("Failed to update status.");
-                        }
-                    });
-                }
-            })
-
         });
     </script>
 @endpush
