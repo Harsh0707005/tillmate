@@ -21,7 +21,7 @@
                         <img src="/landlord/images/search_icon.svg" alt="Search">
                     </span>
                     <input type="text" class="department-nav-search-input" placeholder="Search by name or ID">
-                </div>
+    </div>
                 
                 <!-- Export/Print List Dropdown -->
                 <div class="department-nav-dropdown department-export-container">
@@ -35,7 +35,7 @@
                                 <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </span>
-                    </button>
+                            </button>
                     
                     <!-- Export Dropdown Menu -->
                     <div class="department-export-dropdown" id="department-export-dropdown">
@@ -123,7 +123,7 @@
                         </span>
                         <span class="department-action-menu-text">Edit Department</span>
                     </div>
-                    <div class="department-action-menu-option department-action-delete" data-department-id="{{$department->id}}" data-department-name="{{$department->name}}">
+                    <div class="department-action-menu-option department-action-delete" data-department-id="{{$department->id}}" data-department-name="{{$department->name}}" data-employee-count="{{$employee_count}}">
                         <span class="department-action-menu-icon">
                             <img src="/landlord/images/logo/delete_icon.svg" alt="Delete">
                         </span>
@@ -132,16 +132,16 @@
                 </div>
             </div>
         </div>
-        @endforeach
+                @endforeach
     </div>
 </section>
 
 <!-- Create Modal -->
 <div id="createModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 id="exampleModalLabel" class="modal-title">{{__('db.Add Department')}}</h5>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 id="exampleModalLabel" class="modal-title">{{__('db.Add Department')}}</h5>
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close">
                     <span aria-hidden="true">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -162,23 +162,23 @@
                             <input type="text" name="name" required class="form-control department-name-input" placeholder="Enter department name, e.g: Cashier">
                         </div>
                     </div>
-                </div>
+            </div>
                 
                 <!-- Submit Button Section -->
                 <div class="department-submit-btn-container">
                     <button type="submit" class="department-submit-btn">{{__('Add New Department')}}</button>
-                </div>
-                {{ Form::close() }}
-            </div>
         </div>
+        {{ Form::close() }}
+            </div>
+      </div>
     </div>
 </div>
 <!-- Edit Modal -->
 <div id="editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
-    <div role="document" class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 id="exampleModalLabel" class="modal-title">{{__('db.Update Department')}}</h5>
+  <div role="document" class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 id="exampleModalLabel" class="modal-title">{{__('db.Update Department')}}</h5>
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close">
                     <span aria-hidden="true">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -190,7 +190,7 @@
             </div>
             <div class="modal-body" style="width: 100%; padding: 0;">
                 {{ Form::open(['route' => ['departments.update', 1], 'method' => 'PUT'] ) }}
-                <input type="hidden" name="department_id">
+            <input type="hidden" name="department_id">
                 
                 <!-- Form Fields Section -->
                 <div class="department-form-fields-section">
@@ -199,14 +199,68 @@
                             <label class="department-name-label">{{__('db.name')}} *</label>
                             <input type="text" name="name" required class="form-control department-name-input" placeholder="Enter department name, e.g: Cashier">
                         </div>
-                    </div>
-                </div>
+              </div>
+            </div>
                 
                 <!-- Submit Button Section -->
                 <div class="department-submit-btn-container">
                     <button type="submit" class="department-submit-btn">{{__('Save Changes')}}</button>
                 </div>
-                {{ Form::close() }}
+      {{ Form::close() }}
+    </div>
+  </div>
+    </div>
+</div>
+
+<!-- Delete Department Confirmation Modal -->
+<div id="deleteDepartmentModal" tabindex="-1" role="dialog" aria-labelledby="deleteDepartmentModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog">
+        <div class="modal-content delete-department-modal-content">
+            <!-- Header -->
+            <div class="delete-department-modal-header">
+                <button type="button" class="delete-department-modal-close" data-dismiss="modal" aria-label="Close">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Bottom Content -->
+            <div class="delete-department-modal-body">
+                <!-- Delete Icon -->
+                <div class="delete-department-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <path d="M47.5 4.42578C49.6415 4.42578 51.6957 5.27576 53.21 6.79004C54.7242 8.30431 55.5742 10.3585 55.5742 12.5V14.4258L67.5 14.4258C68.3154 14.4258 69.0972 14.7496 69.6738 15.3262C70.2504 15.9028 70.5742 16.6846 70.5742 17.5C70.5742 18.3154 70.2504 19.0972 69.6738 19.6738C69.0972 20.2504 68.3154 20.5742 67.5 20.5742H65.5742V65C65.5742 66.4785 64.9868 67.896 63.9414 68.9414C62.896 69.9868 61.4785 70.5742 60 70.5742H20C18.5215 70.5742 17.104 69.9868 16.0586 68.9414C15.0132 67.896 14.4258 66.4785 14.4258 65L14.4258 20.5742H12.5C11.6846 20.5742 10.9028 20.2504 10.3262 19.6738C9.74958 19.0972 9.42578 18.3154 9.42578 17.5L9.42969 17.3477C9.46737 16.5877 9.78559 15.8668 10.3262 15.3262C10.9028 14.7496 11.6846 14.4258 12.5 14.4258H24.4258V12.5C24.4258 10.3585 25.2758 8.30432 26.79 6.79004C28.3043 5.27576 30.3585 4.42578 32.5 4.42578L47.5 4.42578ZM32.5 30.5742C31.9893 30.5742 31.4998 30.7776 31.1387 31.1387C30.7776 31.4998 30.5742 31.9893 30.5742 32.5L30.5742 52.5C30.5742 53.0107 30.7776 53.5002 31.1387 53.8613C31.4998 54.2224 31.9893 54.4258 32.5 54.4258C33.0107 54.4258 33.5002 54.2224 33.8613 53.8613C34.2224 53.5002 34.4258 53.0107 34.4258 52.5V32.5C34.4258 31.9893 34.2224 31.4998 33.8613 31.1387C33.5002 30.7776 33.0107 30.5742 32.5 30.5742ZM47.5 30.5742C46.9893 30.5742 46.4998 30.7776 46.1387 31.1387C45.7776 31.4998 45.5742 31.9893 45.5742 32.5V52.5C45.5742 53.0107 45.7776 53.5002 46.1387 53.8613C46.4998 54.2224 46.9893 54.4258 47.5 54.4258C48.0107 54.4258 48.5002 54.2224 48.8613 53.8613C49.2224 53.5002 49.4258 53.0107 49.4258 52.5V32.5C49.4258 31.9893 49.2224 31.4998 48.8613 31.1387C48.5002 30.7776 48.0107 30.5742 47.5 30.5742ZM32.5 10.5742C31.9893 10.5742 31.4998 10.7776 31.1387 11.1387C30.7776 11.4998 30.5742 11.9893 30.5742 12.5V14.4258H49.4258V12.5C49.4258 11.9893 49.2224 11.4998 48.8613 11.1387C48.5002 10.7776 48.0107 10.5742 47.5 10.5742L32.5 10.5742Z" fill="#D54033" stroke="white" stroke-width="1.14914"/>
+                    </svg>
+                </div>
+                
+                <!-- Title -->
+                <h3 class="delete-department-title">Delete Department</h3>
+                
+                <!-- Description -->
+                <p class="delete-department-description">This action is irreversible.<br>Are you sure you want to delete this department?</p>
+                
+                <!-- Department Info Container -->
+                <div class="delete-department-info-container">
+                    <!-- Department Name Row -->
+                    <div class="delete-department-info-row">
+                        <span class="delete-department-info-label">Department Name</span>
+                        <span class="delete-department-info-value-text" id="delete-department-name"></span>
+</div>
+
+                    <!-- Employee Count Row -->
+                    <div class="delete-department-info-row">
+                        <span class="delete-department-info-label">Number of Employees</span>
+                        <span class="delete-department-info-value-text" id="delete-department-employee-count"></span>
+                    </div>
+                </div>
+                
+                <!-- Buttons Container -->
+                <div class="delete-department-buttons">
+                    <button type="button" class="delete-department-cancel-btn" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="delete-department-delete-btn" id="delete-department-confirm-btn">Delete</button>
+                </div>
             </div>
         </div>
     </div>
@@ -872,6 +926,255 @@
         outline: none;
         box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
     }
+
+    /* Delete Department Modal */
+    #deleteDepartmentModal .modal-dialog {
+        max-width: 620px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        min-height: calc(100% - 1rem);
+    }
+
+    #deleteDepartmentModal.show {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #deleteDepartmentModal.show .modal-dialog {
+        transform: none;
+    }
+
+    .delete-department-modal-content {
+        display: flex;
+        width: 620px;
+        flex-direction: column;
+        align-items: center;
+        flex-shrink: 0;
+        border-radius: 16px;
+        background: var(--Greyscale-0, #FFF);
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    /* Delete Modal Header */
+    .delete-department-modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 10px;
+        align-self: stretch;
+    }
+
+    .delete-department-modal-close {
+        display: flex;
+        width: 20px;
+        height: 20px;
+        justify-content: center;
+        align-items: center;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        opacity: 1;
+    }
+
+    .delete-department-modal-close:hover {
+        opacity: 0.7;
+    }
+
+    .delete-department-modal-close svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Delete Modal Body */
+    .delete-department-modal-body {
+        display: flex;
+        padding: 0 48px 40px 48px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 32px;
+        align-self: stretch;
+    }
+
+    /* Delete Icon */
+    .delete-department-icon {
+        width: 80px;
+        height: 80px;
+        aspect-ratio: 1/1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .delete-department-icon svg {
+        width: 80px;
+        height: 80px;
+    }
+
+    /* Delete Title */
+    .delete-department-title {
+        width: 342px;
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 28px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 120%;
+        letter-spacing: -0.56px;
+        margin: 0;
+    }
+
+    /* Delete Description */
+    .delete-department-description {
+        align-self: stretch;
+        color: var(--Greyscale-600, #364153);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: -0.16px;
+        margin: 0;
+    }
+
+    /* Department Info Container */
+    .delete-department-info-container {
+        display: flex;
+        padding: 24px 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        align-self: stretch;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    /* Department Info Row */
+    .delete-department-info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+    }
+
+    /* Department Info Label */
+    .delete-department-info-label {
+        color: var(--Greyscale-400, #6A7282);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+    }
+
+    /* Department Info Value Text */
+    .delete-department-info-value-text {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        color: var(--Greyscale-900, #030712);
+        text-overflow: ellipsis;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        text-align: right;
+    }
+
+    /* Delete Buttons Container */
+    .delete-department-buttons {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        align-self: stretch;
+    }
+
+    /* Cancel Button */
+    .delete-department-cancel-btn {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .delete-department-cancel-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .delete-department-cancel-btn:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset, 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Delete Button */
+    .delete-department-delete-btn {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+        border-radius: 12px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Alert-Error-100, #D54033);
+        box-shadow: 0 0 0 1px #D54033, 0 0 0 2px #B22E23, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .delete-department-delete-btn:hover {
+        background: #c0392b;
+        box-shadow: 0 0 0 1px #c0392b, 0 0 0 2px #a93226, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    .delete-department-delete-btn:active {
+        background: #a93226;
+        box-shadow: 0 0 0 1px #922b21, 0 0 0 2px #7d2419, 0 3px 1px 0 rgba(16, 24, 40, 0.1);
+    }
+
+    .delete-department-delete-btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 1px #D54033, 0 0 0 2px #B22E23, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(213, 64, 51, 0.2);
+    }
 </style>
 @endpush
 
@@ -892,12 +1195,6 @@
         }
     });
 
-    function confirmDelete() {
-      if (confirm("Are you sure want to delete?")) {
-          return true;
-      }
-      return false;
-    }
 $(document).ready(function() {
     // Add blur backdrop class when create modal is shown
     $('#createModal').on('shown.bs.modal', function() {
@@ -980,30 +1277,53 @@ $(document).ready(function() {
         e.stopPropagation();
         var departmentId = $(this).data('department-id');
         var departmentName = $(this).data('department-name');
+        var employeeCount = $(this).data('employee-count') || 0;
         
         // Close menu
         $(this).closest('.department-action-menu-dropdown').removeClass('show');
         
-        // Confirm delete
-        if (confirmDelete()) {
-            // Create and submit form
-            var form = $('<form>', {
-                'method': 'POST',
-                'action': 'departments/' + departmentId
-            });
-            form.append($('<input>', {
-                'type': 'hidden',
-                'name': '_method',
-                'value': 'DELETE'
-            }));
-            form.append($('<input>', {
-                'type': 'hidden',
-                'name': '_token',
-                'value': $('meta[name="csrf-token"]').attr('content')
-            }));
-            $('body').append(form);
-            form.submit();
-        }
+        // Populate delete modal
+        $('#delete-department-name').text(departmentName || '');
+        $('#delete-department-employee-count').text(employeeCount + ' employee' + (employeeCount !== 1 ? 's' : ''));
+        
+        // Store delete URL and department ID for confirmation
+        $('#delete-department-confirm-btn').data('department-id', departmentId);
+        
+        // Show delete modal
+        $('#deleteDepartmentModal').modal('show');
+    });
+    
+    // Delete Department Confirmation
+    $(document).on('click', '#delete-department-confirm-btn', function(e) {
+        e.preventDefault();
+        var departmentId = $(this).data('department-id');
+        
+        // Create and submit form
+        var form = $('<form>', {
+            'method': 'POST',
+            'action': 'departments/' + departmentId
+        });
+        form.append($('<input>', {
+            'type': 'hidden',
+            'name': '_method',
+            'value': 'DELETE'
+        }));
+        form.append($('<input>', {
+            'type': 'hidden',
+            'name': '_token',
+            'value': $('meta[name="csrf-token"]').attr('content')
+        }));
+        $('body').append(form);
+        form.submit();
+    });
+    
+    // Delete Modal backdrop blur
+    $('#deleteDepartmentModal').on('shown.bs.modal', function() {
+        $('.modal-backdrop').addClass('department-modal-backdrop');
+    });
+
+    $('#deleteDepartmentModal').on('hidden.bs.modal', function() {
+        $('.modal-backdrop').removeClass('department-modal-backdrop');
     });
     
     // Export Dropdown Toggle
