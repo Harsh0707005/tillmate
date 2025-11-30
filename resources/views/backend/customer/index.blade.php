@@ -7,13 +7,198 @@
 
 <section>
     <div class="container-fluid">
-        @if(in_array("customers-add", $all_permission))
-            <a href="{{route('customer.create')}}" class="btn btn-info"><i class="dripicons-plus"></i> {{__('db.Add Customer')}}</a>&nbsp;
-            <a href="#" data-toggle="modal" data-target="#importCustomer" class="btn btn-primary"><i class="dripicons-copy"></i> {{__('db.Import Customer')}}</a>
-        @endif
+        <!-- Customer Page Header Container -->
+        <div class="customer-page-header">
+            <h1 class="customer-page-title">Customers</h1>
+            @if(in_array("customers-add", $all_permission))
+                <button class="btn customer-add-btn" id="customer-add-btn" data-toggle="modal" data-target="#customer-modal">+ Add Customer</button>
+                <a href="#" data-toggle="modal" data-target="#importCustomer" class="btn customer-import-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M8 2V14M2 8H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Import Customer
+                </a>
+            @endif
+        </div>
+        
+        <!-- Customer Navigation Container -->
+        <div class="customer-nav-container">
+            <div class="customer-nav-right">
+                <!-- Search Input -->
+                <div class="customer-nav-search">
+                    <span class="customer-nav-search-icon">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="7.37593" cy="7.37593" r="4.70796" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M13.3415 13.339L10.707 10.7046" stroke="black" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <input type="text" class="customer-nav-search-input" placeholder="Search by name or ID">
+                </div>
+                
+                <!-- Show Row Dropdown -->
+                <div class="customer-nav-dropdown customer-show-row-container">
+                    <button class="customer-nav-dropdown-btn customer-nav-dropdown-btn-show" type="button" id="customer-show-row-btn">
+                        <span class="customer-nav-dropdown-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M11.7683 8.23312C12.7441 9.20896 12.7441 10.7931 11.7683 11.7706C10.7924 12.7465 9.20828 12.7465 8.23078 11.7706C7.25494 10.7948 7.25494 9.21062 8.23078 8.23312C9.20828 7.25563 10.7916 7.25563 11.7683 8.23312" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 9.99935C2.5 9.45018 2.62667 8.90685 2.87167 8.40602V8.40602C4.13417 5.82518 6.92417 4.16602 10 4.16602C13.0758 4.16602 15.8658 5.82518 17.1283 8.40602V8.40602C17.3733 8.90685 17.5 9.45018 17.5 9.99935C17.5 10.5485 17.3733 11.0918 17.1283 11.5927V11.5927C15.8658 14.1735 13.0758 15.8327 10 15.8327C6.92417 15.8327 4.13417 14.1735 2.87167 11.5927V11.5927C2.62667 11.0918 2.5 10.5485 2.5 9.99935Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="customer-nav-dropdown-text">Show Row</span>
+                        <span class="customer-nav-dropdown-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    
+                    <!-- Show Row Dropdown Menu -->
+                    <div class="customer-show-row-dropdown" id="customer-show-row-dropdown">
+                        <div class="customer-show-row-option" data-column="all">
+                            <span class="customer-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="customer-show-row-text">Show all</span>
+                        </div>
+                        <div class="customer-show-row-option" data-column="customer_group">
+                            <span class="customer-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="customer-show-row-text">Customer Group</span>
+                        </div>
+                        <div class="customer-show-row-option" data-column="customer_details">
+                            <span class="customer-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="customer-show-row-text">Customer Details</span>
+                        </div>
+                        <div class="customer-show-row-option" data-column="discount_plan">
+                            <span class="customer-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="customer-show-row-text">Discount Plan</span>
+                        </div>
+                        <div class="customer-show-row-option" data-column="reward_point">
+                            <span class="customer-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="customer-show-row-text">Reward Points</span>
+                        </div>
+                        <div class="customer-show-row-option" data-column="deposited_balance">
+                            <span class="customer-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="customer-show-row-text">Deposited Balance</span>
+                        </div>
+                        <div class="customer-show-row-option" data-column="total_due">
+                            <span class="customer-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="customer-show-row-text">Total Due</span>
+                        </div>
+                        <div class="customer-show-row-option" data-column="actions">
+                            <span class="customer-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="customer-show-row-text">Actions</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Export/Print List Dropdown -->
+                <div class="customer-nav-dropdown customer-export-container">
+                    <button class="customer-nav-dropdown-btn" type="button" id="customer-export-btn">
+                        <span class="customer-nav-dropdown-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 14.1667V2.5" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.6667 17.5007H3.33337" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M14.1667 10L9.99919 14.1675L5.83252 10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="customer-nav-dropdown-text">Export/Print List</span>
+                        <span class="customer-nav-dropdown-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    
+                    <!-- Export Dropdown Menu -->
+                    <div class="customer-export-dropdown" id="customer-export-dropdown">
+                        <div class="customer-export-option" data-export="pdf">
+                            <span class="customer-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="13" viewBox="0 0 12 13" fill="none">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 12.5H9.16667C10.2712 12.5 11.1667 11.6046 11.1667 10.5V4.08111C11.1667 3.55068 10.956 3.04197 10.5809 2.6669L8.99977 1.08579C8.62469 0.710714 8.11599 0.5 7.58555 0.5H2.5C1.39543 0.5 0.5 1.39543 0.5 2.5V10.5C0.5 11.6046 1.39543 12.5 2.5 12.5Z" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8.49984 9.83333H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8.49984 7.49935H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5.1665 5.16732H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11.1667 4.16667H8.83333C8.09695 4.16667 7.5 3.56971 7.5 2.83333V0.5" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="customer-export-text">Export as .PDF</span>
+                        </div>
+                        <div class="customer-export-option" data-export="xlsx">
+                            <span class="customer-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M4.6687 4.66778V3.33389C4.6687 2.5972 5.2659 2 6.00259 2H12.672C13.4087 2 14.0059 2.5972 14.0059 3.33389V12.6711C14.0059 13.4078 13.4087 14.005 12.672 14.005H6.00259C5.2659 14.005 4.6687 13.4078 4.6687 12.6711V11.3372" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="2.66772" y="4.66797" width="6.66944" height="6.66944" rx="1.33333" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14.0058 6.05613H9.33716" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14.0058 10.0034H9.33716" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M9.33713 2V14.005" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M7.04771 9.17024L5.04688 6.83594" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5.04688 9.17024L7.04771 6.83594" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="customer-export-text">Export as .XLSX</span>
+                        </div>
+                        <div class="customer-export-option" data-export="csv">
+                            <span class="customer-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="10" viewBox="0 0 13 10" fill="none">
+                                    <path d="M12.5 0H0.5C0.367392 0 0.240215 0.0526785 0.146447 0.146447C0.0526784 0.240215 0 0.367392 0 0.5V9C0 9.26522 0.105357 9.51957 0.292893 9.70711C0.48043 9.89464 0.734784 10 1 10H12C12.2652 10 12.5196 9.89464 12.7071 9.70711C12.8946 9.51957 13 9.26522 13 9V0.5C13 0.367392 12.9473 0.240215 12.8536 0.146447C12.7598 0.0526785 12.6326 0 12.5 0ZM1 4H3.5V6H1V4ZM4.5 4H12V6H4.5V4ZM12 1V3H1V1H12ZM1 7H3.5V9H1V7ZM12 9H4.5V7H12V9Z" fill="black"/>
+                                </svg>
+                            </span>
+                            <span class="customer-export-text">Export as .CSV</span>
+                        </div>
+                        <div class="customer-export-option" data-export="print">
+                            <span class="customer-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                    <path d="M3.29175 3.95833V1.29167C3.29175 0.923667 3.59041 0.625 3.95841 0.625H9.29175C9.65975 0.625 9.95841 0.923667 9.95841 1.29167V3.95833" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M3.29167 9.95898H1.95833C1.22167 9.95898 0.625 9.36232 0.625 8.62565V5.29232C0.625 4.55565 1.22167 3.95898 1.95833 3.95898H11.2917C12.0283 3.95898 12.625 4.55565 12.625 5.29232V5.95898" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M3.29175 5.95833H3.95841" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5.95841 12.6257H3.95841C3.59041 12.6257 3.29175 12.335 3.29175 11.9777V7.95898H5.95841" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12.4504 12.2755C12.3537 12.2755 12.2757 12.3549 12.2757 12.4509C12.2757 12.5469 12.3544 12.6255 12.4504 12.6255C12.5464 12.6255 12.625 12.5469 12.6244 12.4502C12.625 12.3542 12.547 12.2755 12.4504 12.2755" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12.6251 10.291C11.2591 10.321 10.3217 11.2583 10.2917 12.6243" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M7.95825 12.6257C7.96492 12.0357 8.06492 11.4823 8.24359 10.9763C8.70092 9.68098 9.68025 8.70232 10.9756 8.24432C11.4816 8.06565 12.0349 7.96565 12.6249 7.95898" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="customer-export-text">Print Customer List</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
+    
+    <!-- Customer List Content -->
+    <div class="customer-content-section" id="customer-list-content">
     <div class="table-responsive">
-        <table id="customer-table" class="table customer-list">
+            <table id="customer-table" class="table customer-list modern-table" style="width: 100%">
             <thead>
                 <tr>
                     <th class="not-exported"></th>
@@ -29,7 +214,45 @@
                     <th class="not-exported">{{__('db.action')}}</th>
                 </tr>
             </thead>
+            <tbody>
+            </tbody>
         </table>
+        </div>
+        
+        <!-- Pagination Container -->
+        <div class="customer-pagination-container">
+            <!-- Left: Page Info -->
+            <div class="customer-pagination-left">
+                <span class="customer-pagination-info">Page 1 of 1</span>
+            </div>
+            
+            <!-- Middle: Pagination Buttons -->
+            <div class="customer-pagination-middle">
+                <button class="customer-pagination-btn customer-pagination-prev" type="button" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <!-- Page numbers will be dynamically generated -->
+                <button class="customer-pagination-btn customer-pagination-next" type="button">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Right: Rows Per Page -->
+            <div class="customer-pagination-right">
+                <div class="customer-pagination-rows">
+                    <span class="customer-pagination-rows-text">10 data per row</span>
+                    <span class="customer-pagination-rows-arrow">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -62,6 +285,283 @@
         </div>
         {!! Form::close() !!}
       </div>
+    </div>
+</div>
+
+<!-- Add Customer Modal -->
+<div id="customer-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="exampleModalLabel" class="modal-title">{{__('db.Add Customer')}}</h5>
+                <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                    <span aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+            <div class="modal-body" style="width: 100%; padding: 0;">
+                {!! Form::open(['route' => 'customer.store', 'method' => 'post', 'files' => true]) !!}
+                
+                <!-- Form Fields Section -->
+                <div class="customer-form-fields-section">
+                    <!-- Row 1: Customer Group and Name -->
+                    <div class="edit-modal-form-row">
+                        <div class="col-md-6 form-group">
+                            <label class="customer-group-label">{{__('db.Customer Group')}} *</label>
+                            <div class="customer-group-wrapper">
+                                <select class="form-control selectpicker customer-group-select" name="customer_group_id" required data-live-search="true" data-live-search-style="begins" title="Select customer group">
+                                    <!-- Options will be loaded dynamically -->
+                                </select>
+                                <span class="customer-group-arrow">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M6 9L12 15L18 9" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label class="customer-name-label">{{__('db.name')}} *</label>
+                            <input type="text" name="customer_name" required class="form-control customer-name-input" placeholder="Enter customer name">
+                        </div>
+                    </div>
+                    
+                    <!-- Row 2: Company Name and Email -->
+                    <div class="edit-modal-form-row">
+                        <div class="col-md-6 form-group">
+                            <label class="customer-company-label">{{__('db.Company Name')}}</label>
+                            <input type="text" name="company_name" class="form-control customer-company-input" placeholder="Enter company name">
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label class="customer-email-label">{{__('db.Email')}}</label>
+                            <input type="email" name="email" class="form-control customer-email-input" placeholder="example@example.com">
+                        </div>
+                    </div>
+                    
+                    <!-- Row 3: Phone Number and Tax Number -->
+                    <div class="edit-modal-form-row">
+                        <div class="col-md-6 form-group">
+                            <label class="customer-phone-label">{{__('db.Phone Number')}} *</label>
+                            <input type="text" name="phone_number" required class="form-control customer-phone-input" placeholder="Enter phone number">
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label class="customer-tax-label">{{__('db.Tax Number')}}</label>
+                            <input type="text" name="tax_no" class="form-control customer-tax-input" placeholder="Enter tax number">
+                        </div>
+                    </div>
+                    
+                    <!-- Row 4: Address and City -->
+                    <div class="edit-modal-form-row">
+                        <div class="col-md-6 form-group">
+                            <label class="customer-address-label">{{__('db.Address')}}</label>
+                            <input type="text" name="address" class="form-control customer-address-input" placeholder="Enter address">
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label class="customer-city-label">{{__('db.City')}}</label>
+                            <input type="text" name="city" class="form-control customer-city-input" placeholder="Enter city">
+                        </div>
+                    </div>
+                    
+                    <!-- Row 5: State and Postal Code -->
+                    <div class="edit-modal-form-row">
+                        <div class="col-md-6 form-group">
+                            <label class="customer-state-label">{{__('db.State')}}</label>
+                            <input type="text" name="state" class="form-control customer-state-input" placeholder="Enter state">
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label class="customer-postal-label">{{__('db.Postal Code')}}</label>
+                            <input type="text" name="postal_code" class="form-control customer-postal-input" placeholder="Enter postal code">
+                        </div>
+                    </div>
+                    
+                    <!-- Row 6: Country -->
+                    <div class="edit-modal-form-row">
+                        <div class="col-md-6 form-group">
+                            <label class="customer-country-label">{{__('db.Country')}}</label>
+                            <input type="text" name="country" class="form-control customer-country-input" placeholder="Enter country">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Submit Button Section -->
+                <div class="customer-submit-btn-container">
+                    <button type="submit" class="customer-submit-btn">{{__('Add New Customer')}}</button>
+                </div>
+                {{ Form::close() }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Customer Modal -->
+<div id="editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="exampleModalLabel" class="modal-title">{{__('db.Update Customer')}}</h5>
+                <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                    <span aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+            <div class="modal-body" style="width: 100%; padding: 0;">
+                {!! Form::open(['route' => ['customer.update', 1], 'method' => 'put', 'files' => true]) !!}
+                <input type="hidden" name="customer_id">
+                
+                <!-- Form Fields Section -->
+                <div class="customer-form-fields-section">
+                    <!-- Row 1: Customer Group and Name -->
+                    <div class="edit-modal-form-row">
+                        <div class="col-md-6 form-group">
+                            <label class="customer-group-label">{{__('db.Customer Group')}} *</label>
+                            <div class="customer-group-wrapper">
+                                <select class="form-control selectpicker customer-group-select" name="customer_group_id" required data-live-search="true" data-live-search-style="begins" title="Select customer group">
+                                    <!-- Options will be loaded dynamically -->
+                                </select>
+                                <span class="customer-group-arrow">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M6 9L12 15L18 9" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label class="customer-name-label">{{__('db.name')}} *</label>
+                            <input type="text" name="customer_name" required class="form-control customer-name-input" placeholder="Enter customer name">
+                        </div>
+                    </div>
+                    
+                    <!-- Row 2: Company Name and Email -->
+                    <div class="edit-modal-form-row">
+                        <div class="col-md-6 form-group">
+                            <label class="customer-company-label">{{__('db.Company Name')}}</label>
+                            <input type="text" name="company_name" class="form-control customer-company-input" placeholder="Enter company name">
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label class="customer-email-label">{{__('db.Email')}}</label>
+                            <input type="email" name="email" class="form-control customer-email-input" placeholder="example@example.com">
+                        </div>
+                    </div>
+                    
+                    <!-- Row 3: Phone Number and Tax Number -->
+                    <div class="edit-modal-form-row">
+                        <div class="col-md-6 form-group">
+                            <label class="customer-phone-label">{{__('db.Phone Number')}} *</label>
+                            <input type="text" name="phone_number" required class="form-control customer-phone-input" placeholder="Enter phone number">
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label class="customer-tax-label">{{__('db.Tax Number')}}</label>
+                            <input type="text" name="tax_no" class="form-control customer-tax-input" placeholder="Enter tax number">
+                        </div>
+                    </div>
+                    
+                    <!-- Row 4: Address and City -->
+                    <div class="edit-modal-form-row">
+                        <div class="col-md-6 form-group">
+                            <label class="customer-address-label">{{__('db.Address')}}</label>
+                            <input type="text" name="address" class="form-control customer-address-input" placeholder="Enter address">
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label class="customer-city-label">{{__('db.City')}}</label>
+                            <input type="text" name="city" class="form-control customer-city-input" placeholder="Enter city">
+                        </div>
+                    </div>
+                    
+                    <!-- Row 5: State and Postal Code -->
+                    <div class="edit-modal-form-row">
+                        <div class="col-md-6 form-group">
+                            <label class="customer-state-label">{{__('db.State')}}</label>
+                            <input type="text" name="state" class="form-control customer-state-input" placeholder="Enter state">
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label class="customer-postal-label">{{__('db.Postal Code')}}</label>
+                            <input type="text" name="postal_code" class="form-control customer-postal-input" placeholder="Enter postal code">
+                        </div>
+                    </div>
+                    
+                    <!-- Row 6: Country -->
+                    <div class="edit-modal-form-row">
+                        <div class="col-md-6 form-group">
+                            <label class="customer-country-label">{{__('db.Country')}}</label>
+                            <input type="text" name="country" class="form-control customer-country-input" placeholder="Enter country">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Submit Button Section -->
+                <div class="customer-submit-btn-container">
+                    <button type="submit" class="customer-submit-btn">{{__('Save Changes')}}</button>
+                </div>
+                {{ Form::close() }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Customer Confirmation Modal -->
+<div id="deleteCustomerModal" tabindex="-1" role="dialog" aria-labelledby="deleteCustomerModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog">
+        <div class="modal-content delete-customer-modal-content">
+            <!-- Header -->
+            <div class="delete-customer-modal-header">
+                <button type="button" class="delete-customer-modal-close" data-dismiss="modal" aria-label="Close">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Bottom Content -->
+            <div class="delete-customer-modal-body">
+                <!-- Delete Icon -->
+                <div class="delete-customer-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <path d="M47.5 4.42578C49.6415 4.42578 51.6957 5.27576 53.21 6.79004C54.7242 8.30431 55.5742 10.3585 55.5742 12.5V14.4258L67.5 14.4258C68.3154 14.4258 69.0972 14.7496 69.6738 15.3262C70.2504 15.9028 70.5742 16.6846 70.5742 17.5C70.5742 18.3154 70.2504 19.0972 69.6738 19.6738C69.0972 20.2504 68.3154 20.5742 67.5 20.5742H65.5742V65C65.5742 66.4785 64.9868 67.896 63.9414 68.9414C62.896 69.9868 61.4785 70.5742 60 70.5742H20C18.5215 70.5742 17.104 69.9868 16.0586 68.9414C15.0132 67.896 14.4258 66.4785 14.4258 65L14.4258 20.5742H12.5C11.6846 20.5742 10.9028 20.2504 10.3262 19.6738C9.74958 19.0972 9.42578 18.3154 9.42578 17.5L9.42969 17.3477C9.46737 16.5877 9.78559 15.8668 10.3262 15.3262C10.9028 14.7496 11.6846 14.4258 12.5 14.4258H24.4258V12.5C24.4258 10.3585 25.2758 8.30432 26.79 6.79004C28.3043 5.27576 30.3585 4.42578 32.5 4.42578L47.5 4.42578ZM32.5 30.5742C31.9893 30.5742 31.4998 30.7776 31.1387 31.1387C30.7776 31.4998 30.5742 31.9893 30.5742 32.5L30.5742 52.5C30.5742 53.0107 30.7776 53.5002 31.1387 53.8613C31.4998 54.2224 31.9893 54.4258 32.5 54.4258C33.0107 54.4258 33.5002 54.2224 33.8613 53.8613C34.2224 53.5002 34.4258 53.0107 34.4258 52.5V32.5C34.4258 31.9893 34.2224 31.4998 33.8613 31.1387C33.5002 30.7776 33.0107 30.5742 32.5 30.5742ZM47.5 30.5742C46.9893 30.5742 46.4998 30.7776 46.1387 31.1387C45.7776 31.4998 45.5742 31.9893 45.5742 32.5V52.5C45.5742 53.0107 45.7776 53.5002 46.1387 53.8613C46.4998 54.2224 46.9893 54.4258 47.5 54.4258C48.0107 54.4258 48.5002 54.2224 48.8613 53.8613C49.2224 53.5002 49.4258 53.0107 49.4258 52.5V32.5C49.4258 31.9893 49.2224 31.4998 48.8613 31.1387C48.5002 30.7776 48.0107 30.5742 47.5 30.5742ZM32.5 10.5742C31.9893 10.5742 31.4998 10.7776 31.1387 11.1387C30.7776 11.4998 30.5742 11.9893 30.5742 12.5V14.4258H49.4258V12.5C49.4258 11.9893 49.2224 11.4998 48.8613 11.1387C48.5002 10.7776 48.0107 10.5742 47.5 10.5742L32.5 10.5742Z" fill="#D54033" stroke="white" stroke-width="1.14914"/>
+                    </svg>
+                </div>
+                
+                <!-- Title -->
+                <h3 class="delete-customer-title">Delete Customer</h3>
+                
+                <!-- Description -->
+                <p class="delete-customer-description">This action is irreversible.<br>Are you sure you want to delete this customer?</p>
+                
+                <!-- Customer Info Container -->
+                <div class="delete-customer-info-container">
+                    <!-- Customer Name Row -->
+                    <div class="delete-customer-info-row">
+                        <span class="delete-customer-info-label">Customer Name</span>
+                        <span class="delete-customer-info-value-text" id="delete-customer-name"></span>
+                    </div>
+                    
+                    <!-- Phone Number Row -->
+                    <div class="delete-customer-info-row">
+                        <span class="delete-customer-info-label">Phone Number</span>
+                        <span class="delete-customer-info-value-text" id="delete-customer-phone"></span>
+                    </div>
+                    
+                    <!-- Email Row -->
+                    <div class="delete-customer-info-row">
+                        <span class="delete-customer-info-label">Email</span>
+                        <span class="delete-customer-info-value-text" id="delete-customer-email"></span>
+                    </div>
+                </div>
+                
+                <!-- Buttons Container -->
+                <div class="delete-customer-buttons">
+                    <button type="button" class="delete-customer-cancel-btn" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="delete-customer-delete-btn" id="delete-customer-confirm-btn">Delete</button>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -272,6 +772,975 @@
     </div>
 </div>
 
+@push('css')
+<style>
+    /* Customer Page Header Container */
+    .customer-page-header {
+        display: flex;
+        padding: 20px;
+        align-items: center;
+        gap: 20px;
+        align-self: stretch;
+        margin-bottom: 20px;
+    }
+
+    /* Customer Page Title */
+    .customer-page-title {
+        align-self: stretch;
+        color: var(--text-black-900, #000);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 28px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.56px;
+        margin: 0;
+        flex: 1;
+    }
+
+    /* Customer Add Button */
+    .customer-add-btn {
+        display: flex;
+        height: 40px;
+        padding: 0 20px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        transition: all 0.2s ease;
+        white-space: nowrap;
+    }
+
+    .customer-add-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+        color: var(--Greyscale-0, #FFF);
+    }
+
+    /* Customer Import Button */
+    .customer-import-btn {
+        display: flex;
+        height: 40px;
+        padding: 0 20px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--bg-white-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+    .customer-import-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+        text-decoration: none;
+        color: var(--Greyscale-900, #030712);
+    }
+
+    /* Customer Navigation Container */
+    .customer-nav-container {
+        display: flex;
+        padding: 0 20px 16px 20px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+    }
+
+    /* Customer Navigation Right Side */
+    .customer-nav-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-left: auto;
+    }
+
+    /* Customer Navigation Dropdown Container */
+    .customer-nav-dropdown {
+        position: relative;
+    }
+
+    /* Customer Navigation Dropdown Button */
+    .customer-nav-dropdown-btn {
+        display: flex;
+        height: 40px;
+        padding: 0 20px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--bg-white-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .customer-nav-dropdown-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    /* Customer Navigation Search Container */
+    .customer-nav-search {
+        display: flex;
+        width: 200px;
+        height: 40px;
+        padding: 0 12px 0 16px;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        position: relative;
+    }
+
+    .customer-nav-search-input {
+        flex: 1;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        padding: 0;
+    }
+
+    .customer-nav-search-input::placeholder {
+        color: var(--Greyscale-300, #99A1AF);
+    }
+
+    /* Show Row and Export Dropdowns - Same as employee */
+    .customer-show-row-dropdown,
+    .customer-export-dropdown {
+        display: none;
+        position: absolute;
+        width: 163px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        top: calc(100% + 8px);
+        right: 0;
+        z-index: 1000;
+    }
+
+    .customer-export-dropdown {
+        width: 202px;
+    }
+
+    .customer-show-row-dropdown.show,
+    .customer-export-dropdown.show {
+        display: flex;
+    }
+
+    .customer-show-row-option,
+    .customer-export-option {
+        display: flex;
+        height: 36px;
+        padding: 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 8px;
+        background: var(--Greyscale-0, #FFF);
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .customer-show-row-option:hover,
+    .customer-export-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .customer-show-row-checkmark {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        padding: 2.667px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 5.333px;
+        background: var(--Primary-500---Base, #2D71F8);
+        flex-shrink: 0;
+    }
+
+    .customer-show-row-option.unchecked .customer-show-row-checkmark {
+        background: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .customer-show-row-option.unchecked .customer-show-row-checkmark svg {
+        display: none;
+    }
+
+    /* Modern Table Design */
+    .modern-table {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .modern-table thead {
+        background: #f8f9fa;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .modern-table thead th {
+        font-weight: 600;
+        font-size: 13px;
+        color: #030712;
+        padding: 12px 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        text-transform: none;
+        letter-spacing: 0;
+        vertical-align: middle;
+    }
+
+    .modern-table tbody td {
+        padding: 14px 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        font-size: 14px;
+        color: #374151;
+        vertical-align: middle;
+    }
+
+    .modern-table tbody tr:hover {
+        background: #f9fafb;
+    }
+
+    /* Customer Action Menu - Same as employee */
+    .customer-action-menu-container {
+        position: relative;
+        display: inline-block;
+        z-index: 1;
+    }
+
+    .customer-action-menu-btn {
+        display: flex;
+        width: 32px;
+        height: 32px;
+        justify-content: center;
+        align-items: center;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        color: var(--Greyscale-900, #030712);
+        padding: 0;
+        border-radius: 4px;
+        transition: background 0.2s ease;
+    }
+
+    .customer-action-menu-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .customer-action-menu-dropdown {
+        display: none;
+        position: fixed;
+        width: 202px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        z-index: 99999;
+    }
+
+    .customer-action-menu-dropdown.show {
+        display: flex;
+    }
+
+    .customer-action-menu-option {
+        display: flex;
+        height: 36px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .customer-action-menu-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Customer Modal Styling - Same as employee */
+    .modal-backdrop.customer-modal-backdrop {
+        background: var(--Overlay, rgba(10, 10, 10, 0.40));
+        backdrop-filter: blur(8px);
+    }
+
+    #customer-modal .modal-content,
+    #editModal .modal-content {
+        display: flex;
+        width: 656px;
+        flex-direction: column;
+        align-items: flex-start;
+        flex-shrink: 0;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    #customer-modal .modal-header,
+    #editModal .modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    #customer-modal .modal-title,
+    #editModal .modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    #customer-modal .modal-header .close,
+    #editModal .modal-header .close {
+        width: 20px;
+        height: 20px;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        opacity: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Customer Form Fields Section */
+    .customer-form-fields-section {
+        padding: 24px;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .edit-modal-form-row {
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+        margin-bottom: 24px;
+    }
+
+    .edit-modal-form-row:last-child {
+        margin-bottom: 0;
+    }
+
+    .edit-modal-form-row .form-group {
+        display: flex;
+        height: 75px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        flex: 1 1 0;
+        min-width: 0;
+        width: 50%;
+        margin-bottom: 0;
+    }
+
+    /* Customer Input Labels */
+    .customer-group-label,
+    .customer-name-label,
+    .customer-company-label,
+    .customer-email-label,
+    .customer-phone-label,
+    .customer-tax-label,
+    .customer-address-label,
+    .customer-city-label,
+    .customer-state-label,
+    .customer-postal-label,
+    .customer-country-label {
+        display: flex;
+        height: 21px;
+        flex-direction: column;
+        justify-content: center;
+        align-self: stretch;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        margin-bottom: 8px;
+    }
+
+    /* Customer Inputs */
+    .customer-name-input,
+    .customer-company-input,
+    .customer-email-input,
+    .customer-phone-input,
+    .customer-tax-input,
+    .customer-address-input,
+    .customer-city-input,
+    .customer-state-input,
+    .customer-postal-input,
+    .customer-country-input {
+        display: flex;
+        height: 48px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .customer-name-input:focus,
+    .customer-company-input:focus,
+    .customer-email-input:focus,
+    .customer-phone-input:focus,
+    .customer-tax-input:focus,
+    .customer-address-input:focus,
+    .customer-city-input:focus,
+    .customer-state-input:focus,
+    .customer-postal-input:focus,
+    .customer-country-input:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Customer Group Select Wrapper */
+    .customer-group-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .customer-group-wrapper .bootstrap-select {
+        width: 100% !important;
+        border: none !important;
+    }
+
+    .customer-group-wrapper .bootstrap-select > .dropdown-toggle {
+        display: flex;
+        height: 48px;
+        padding: 8px 48px 8px 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB) !important;
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        width: 100%;
+    }
+
+    .customer-group-arrow {
+        position: absolute;
+        right: 12px;
+        display: flex;
+        width: 24px;
+        height: 24px;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    /* Customer Submit Button */
+    .customer-submit-btn-container {
+        display: flex;
+        padding: 24px;
+        align-items: flex-start;
+        gap: 16px;
+        align-self: stretch;
+        margin: 0;
+    }
+
+    .customer-submit-btn {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+        border-radius: 12px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+
+    .customer-submit-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    /* Delete Customer Modal - Same as employee */
+    #deleteCustomerModal .modal-dialog {
+        max-width: 620px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        min-height: calc(100% - 1rem);
+    }
+
+    .delete-customer-modal-content {
+        display: flex;
+        width: 620px;
+        flex-direction: column;
+        align-items: center;
+        flex-shrink: 0;
+        border-radius: 16px;
+        background: var(--Greyscale-0, #FFF);
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .delete-customer-modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 10px;
+        align-self: stretch;
+    }
+
+    .delete-customer-modal-close {
+        display: flex;
+        width: 20px;
+        height: 20px;
+        justify-content: center;
+        align-items: center;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        opacity: 1;
+    }
+
+    .delete-customer-modal-body {
+        display: flex;
+        padding: 0 48px 40px 48px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 32px;
+        align-self: stretch;
+    }
+
+    .delete-customer-icon {
+        width: 80px;
+        height: 80px;
+        aspect-ratio: 1/1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .delete-customer-title {
+        width: 342px;
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 28px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 120%;
+        letter-spacing: -0.56px;
+        margin: 0;
+    }
+
+    .delete-customer-description {
+        align-self: stretch;
+        color: var(--Greyscale-600, #364153);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: -0.16px;
+        margin: 0;
+    }
+
+    .delete-customer-info-container {
+        display: flex;
+        padding: 24px 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        align-self: stretch;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .delete-customer-info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+    }
+
+    .delete-customer-info-label {
+        color: var(--Greyscale-400, #6A7282);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+    }
+
+    .delete-customer-info-value-text {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        color: var(--Greyscale-900, #030712);
+        text-overflow: ellipsis;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        text-align: right;
+    }
+
+    .delete-customer-buttons {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        align-self: stretch;
+    }
+
+    .delete-customer-cancel-btn {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .delete-customer-cancel-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .delete-customer-delete-btn {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+        border-radius: 12px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Alert-Error-100, #D54033);
+        box-shadow: 0 0 0 1px #D54033, 0 0 0 2px #B22E23, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .delete-customer-delete-btn:hover {
+        background: #c0392b;
+        box-shadow: 0 0 0 1px #c0392b, 0 0 0 2px #a93226, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    /* Pagination - Same as employee */
+    .customer-pagination-container {
+        display: flex;
+        padding: 16px 0;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-radius: 0 0 8px 8px;
+        position: relative;
+    }
+
+    .customer-pagination-left {
+        display: flex;
+        width: 200px;
+        align-items: flex-end;
+        gap: 10px;
+    }
+
+    .customer-pagination-info {
+        color: var(--Greyscale-400, #6A7282);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    .customer-pagination-middle {
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+    }
+
+    .customer-pagination-btn {
+        display: flex;
+        width: 32px;
+        height: 32px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 6px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 0.5px 1px 0 rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+        border: none;
+    }
+
+    .customer-pagination-btn:hover:not(:disabled) {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .customer-pagination-btn:disabled {
+        background: var(--Greyscale-100, #E5E7EB);
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    .customer-pagination-page {
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    .customer-pagination-page.active {
+        border: 1px solid var(--Primary-500---Base, #2D71F8);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    .customer-pagination-right {
+        display: flex;
+        align-items: center;
+    }
+
+    .customer-pagination-rows {
+        display: flex;
+        height: 32px;
+        padding: 0 12px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+        border-radius: 6px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 0.5px 1px 0 rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .customer-pagination-rows:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .customer-pagination-rows-text {
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.12px;
+    }
+
+    /* Hide default DataTables elements */
+    .dataTables_wrapper .dataTables_filter {
+        display: none !important;
+    }
+
+    .dataTables_wrapper .dataTables_length {
+        display: none !important;
+    }
+
+    .dataTables_wrapper .dataTables_info {
+        display: none !important;
+    }
+
+    .dataTables_wrapper .dataTables_paginate {
+        display: none !important;
+    }
+
+    .dataTables_wrapper .dt-buttons {
+        display: none !important;
+    }
+
+    .dataTables_wrapper .btn-group {
+        display: none !important;
+    }
+
+    .dataTables_wrapper .dt-button-collection {
+        display: none !important;
+    }
+
+    /* Pagination Ellipsis */
+    .customer-pagination-ellipsis {
+        color: var(--Greyscale-400, #6A7282);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 0 4px;
+    }
+
+    /* Rows Per Page Dropdown */
+    .customer-pagination-rows-dropdown {
+        position: absolute;
+        background: var(--Greyscale-0, #FFF);
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        border-radius: 8px;
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        padding: 4px;
+        min-width: 120px;
+        z-index: 1000;
+    }
+
+    .customer-pagination-rows-option {
+        padding: 8px 12px;
+        cursor: pointer;
+        border-radius: 6px;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        transition: background 0.2s ease;
+    }
+
+    .customer-pagination-rows-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .customer-pagination-rows-option.active {
+        background: var(--Primary-50, #EFF6FF);
+        color: var(--Primary-500---Base, #2D71F8);
+    }
+</style>
+@endpush
 
 @endsection
 
@@ -387,6 +1856,281 @@
 
     $(document).ready(function() {
         $('select[name="paid_by_id"]').trigger("change");
+        
+        // Load customer groups for modals
+        $.get('{{route("customer_group.all")}}', function(data) {
+            var $select = $('.customer-group-select');
+            $select.html(data);
+            $select.selectpicker('refresh');
+        });
+        
+        // Add blur backdrop class when customer modal is shown
+        $('#customer-modal').on('shown.bs.modal', function() {
+            $('.modal-backdrop').addClass('customer-modal-backdrop');
+        });
+        
+        $('#customer-modal').on('hidden.bs.modal', function() {
+            $('.modal-backdrop').removeClass('customer-modal-backdrop');
+            $('#customer-modal form')[0].reset();
+            $('.customer-group-select').selectpicker('refresh');
+        });
+        
+        // Edit Modal backdrop blur
+        $('#editModal').on('shown.bs.modal', function() {
+            $('.modal-backdrop').addClass('customer-modal-backdrop');
+        });
+        
+        $('#editModal').on('hidden.bs.modal', function() {
+            $('.modal-backdrop').removeClass('customer-modal-backdrop');
+        });
+        
+        // Delete Modal backdrop blur
+        $('#deleteCustomerModal').on('shown.bs.modal', function() {
+            $('.modal-backdrop').addClass('customer-modal-backdrop');
+        });
+        
+        $('#deleteCustomerModal').on('hidden.bs.modal', function() {
+            $('.modal-backdrop').removeClass('customer-modal-backdrop');
+        });
+        
+        // Connect search input to DataTables
+        var searchTimeout;
+        $('.customer-nav-search-input').on('keyup', function() {
+            var value = $(this).val();
+            var table = $('#customer-table').DataTable();
+            
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(function() {
+                table.search(value).draw();
+            }, 300);
+        });
+        
+        // Show Row Dropdown Toggle
+        $('#customer-show-row-btn').on('click', function(e) {
+            e.stopPropagation();
+            $('#customer-show-row-dropdown').toggleClass('show');
+        });
+        
+        // Close show row dropdown when clicking outside
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.customer-show-row-container').length) {
+                $('#customer-show-row-dropdown').removeClass('show');
+            }
+        });
+        
+        // Show Row Option Click Handler
+        $(document).on('click', '.customer-show-row-option', function(e) {
+            e.stopPropagation();
+            var option = $(this);
+            var column = option.data('column');
+            
+            // Toggle checked/unchecked state
+            if (option.hasClass('unchecked')) {
+                option.removeClass('unchecked');
+            } else {
+                option.addClass('unchecked');
+            }
+            
+            // Handle "Show all" special case
+            if (column === 'all') {
+                if (!option.hasClass('unchecked')) {
+                    $('.customer-show-row-option').removeClass('unchecked');
+                } else {
+                    $('.customer-show-row-option').addClass('unchecked');
+                }
+            } else {
+                if (option.hasClass('unchecked')) {
+                    $('.customer-show-row-option[data-column="all"]').addClass('unchecked');
+                } else {
+                    var allChecked = true;
+                    $('.customer-show-row-option').not('[data-column="all"]').each(function() {
+                        if ($(this).hasClass('unchecked')) {
+                            allChecked = false;
+                            return false;
+                        }
+                    });
+                    if (allChecked) {
+                        $('.customer-show-row-option[data-column="all"]').removeClass('unchecked');
+                    }
+                }
+            }
+            
+            var table = $('#customer-table').DataTable();
+            var columnMap = {
+                'customer_group': 1,
+                'customer_details': 2,
+                'discount_plan': 3,
+                'reward_point': 4,
+                'deposited_balance': 5,
+                'total_due': 6,
+                'actions': $('#customer-table thead th').length - 1
+            };
+            
+            if (column === 'all') {
+                var show = !option.hasClass('unchecked');
+                table.columns(':gt(0)').not(':last').visible(show);
+            } else {
+                var columnIndex = columnMap[column];
+                if (columnIndex !== undefined) {
+                    var show = !option.hasClass('unchecked');
+                    table.column(columnIndex).visible(show);
+                }
+            }
+        });
+        
+        // Export Dropdown Toggle
+        $('#customer-export-btn').on('click', function(e) {
+            e.stopPropagation();
+            $('#customer-export-dropdown').toggleClass('show');
+        });
+        
+        // Close export dropdown when clicking outside
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.customer-export-container').length) {
+                $('#customer-export-dropdown').removeClass('show');
+            }
+        });
+        
+        // Export Option Click Handler
+        $(document).on('click', '.customer-export-option', function(e) {
+            e.stopPropagation();
+            var option = $(this);
+            var exportType = option.data('export');
+            var table = $('#customer-table').DataTable();
+            
+            $('#customer-export-dropdown').removeClass('show');
+            
+            var buttonIndex = -1;
+            switch(exportType) {
+                case 'pdf':
+                    buttonIndex = 0;
+                    break;
+                case 'xlsx':
+                    buttonIndex = 1;
+                    break;
+                case 'csv':
+                    buttonIndex = 2;
+                    break;
+                case 'print':
+                    buttonIndex = 3;
+                    break;
+            }
+            
+            if (buttonIndex >= 0) {
+                var button = table.button(buttonIndex);
+                if (button && button[0] && button[0].action) {
+                    button[0].action.call(button[0], e, table, button[0].node, button[0].conf);
+                }
+            }
+        });
+        
+        // Action Menu Dropdown Toggle
+        $(document).on('click', '.customer-action-menu-btn', function(e) {
+            e.stopPropagation();
+            var $btn = $(this);
+            var $menu = $btn.siblings('.customer-action-menu-dropdown');
+            
+            $('.customer-action-menu-dropdown').not($menu).removeClass('show');
+            
+            var btnOffset = $btn.offset();
+            var btnHeight = $btn.outerHeight();
+            
+            $menu.css({
+                'position': 'fixed',
+                'top': (btnOffset.top + btnHeight + 4) + 'px',
+                'right': ($(window).width() - btnOffset.left - $btn.outerWidth()) + 'px',
+                'left': 'auto',
+                'bottom': 'auto'
+            });
+            
+            $menu.toggleClass('show');
+        });
+        
+        // Close action menu when clicking outside
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.customer-action-menu-container').length) {
+                $('.customer-action-menu-dropdown').removeClass('show');
+            }
+        });
+        
+        // Edit Customer Action
+        $(document).on('click', '.customer-action-edit', function(e) {
+            e.stopPropagation();
+            var customerId = $(this).data('customer-id');
+            
+            $(this).closest('.customer-action-menu-dropdown').removeClass('show');
+            
+            // Fetch customer data via AJAX
+            $.get('customer/' + customerId + '/edit', function(data) {
+                $("#editModal input[name='customer_id']").val(data.id);
+                $("#editModal input[name='customer_name']").val(data.name);
+                $("#editModal select[name='customer_group_id']").val(data.customer_group_id);
+                $("#editModal input[name='company_name']").val(data.company_name || '');
+                $("#editModal input[name='email']").val(data.email || '');
+                $("#editModal input[name='phone_number']").val(data.phone_number);
+                $("#editModal input[name='tax_no']").val(data.tax_no || '');
+                $("#editModal input[name='address']").val(data.address || '');
+                $("#editModal input[name='city']").val(data.city || '');
+                $("#editModal input[name='state']").val(data.state || '');
+                $("#editModal input[name='postal_code']").val(data.postal_code || '');
+                $("#editModal input[name='country']").val(data.country || '');
+                
+                var form = $('#editModal form');
+                var actionUrl = form.attr('action').replace(/\/\d+$/, '') + '/' + customerId;
+                form.attr('action', actionUrl);
+                
+                $('#editModal .selectpicker').selectpicker('refresh');
+                $('#editModal').modal('show');
+            });
+        });
+        
+        // Delete Customer Action
+        $(document).on('click', '.customer-action-delete', function(e) {
+            e.stopPropagation();
+            var href = $(this).data('href');
+            var customerId = $(this).data('customer-id');
+            var customerName = $(this).data('customer-name');
+            var customerPhone = $(this).data('customer-phone');
+            var customerEmail = $(this).data('customer-email');
+            
+            $(this).closest('.customer-action-menu-dropdown').removeClass('show');
+            
+            $('#delete-customer-name').text(customerName || '');
+            $('#delete-customer-phone').text(customerPhone || 'N/A');
+            $('#delete-customer-email').text(customerEmail || 'N/A');
+            
+            $('#delete-customer-confirm-btn').data('href', href).data('customer-id', customerId);
+            
+            $('#deleteCustomerModal').modal('show');
+        });
+        
+        // Delete Customer Confirmation
+        $(document).on('click', '#delete-customer-confirm-btn', function(e) {
+            e.preventDefault();
+            var href = $(this).data('href');
+            var customerId = $(this).data('customer-id');
+            
+            if (!href && customerId) {
+                href = 'customer/' + customerId;
+            }
+            
+            var form = $('<form>', {
+                'method': 'POST',
+                'action': href
+            });
+            form.append($('<input>', {
+                'type': 'hidden',
+                'name': '_method',
+                'value': 'DELETE'
+            }));
+            form.append($('<input>', {
+                'type': 'hidden',
+                'name': '_token',
+                'value': $('meta[name="csrf-token"]').attr('content')
+            }));
+            $('body').append(form);
+            form.submit();
+        });
     });
 
     $('input#p_amount').on("input", function () {
@@ -557,8 +2301,18 @@
         ],
         'select': { style: 'multi',  selector: 'td:first-child'},
         'lengthMenu': [[10, 25, 50, -1], [10, 25, 50, "All"]],
-        dom: '<"row"lfB>rtip',
+        'pageLength': 10,
+        'pagingType': 'simple_numbers',
+        dom: '<"row"lf>rtip',
         rowId: 'ObjectID',
+        drawCallback: function () {
+            var api = this.api();
+            updateCustomPagination(api);
+        },
+        initComplete: function() {
+            var api = this.api();
+            updateCustomPagination(api);
+        },
         buttons: [
             {
                 extend: 'pdf',
@@ -630,6 +2384,160 @@
             },
         ]
     } );
+
+    // Custom Pagination Functions
+    function updateCustomPagination(api) {
+        var pageInfo = api.page.info();
+        var currentPage = pageInfo.page + 1;
+        var totalPages = pageInfo.pages;
+        var pageLength = pageInfo.length;
+        var rowsText = pageLength === -1 ? 'All' : pageLength;
+
+        $('.customer-pagination-info').text('Page ' + currentPage + ' of ' + totalPages);
+        $('.customer-pagination-rows-text').text(rowsText + ' data per row');
+
+        $('.customer-pagination-prev').prop('disabled', currentPage === 1);
+        $('.customer-pagination-next').prop('disabled', currentPage === totalPages || totalPages === 0);
+
+        generatePageNumbers(currentPage, totalPages, api);
+    }
+
+    function generatePageNumbers(currentPage, totalPages, api) {
+        var $middle = $('.customer-pagination-middle');
+        $middle.find('.customer-pagination-page, .customer-pagination-ellipsis').remove();
+
+        var prevBtn = $middle.find('.customer-pagination-prev');
+        var nextBtn = $middle.find('.customer-pagination-next');
+
+        if (totalPages === 0) {
+            return;
+        }
+
+        if (totalPages <= 7) {
+            for (var i = 1; i <= totalPages; i++) {
+                var $btn = $('<button>')
+                    .addClass('customer-pagination-btn customer-pagination-page')
+                    .attr('type', 'button')
+                    .attr('data-page', i)
+                    .text(i);
+                if (i === currentPage) {
+                    $btn.addClass('active');
+                }
+                prevBtn.after($btn);
+            }
+        } else {
+            var $first = $('<button>')
+                .addClass('customer-pagination-btn customer-pagination-page')
+                .attr('type', 'button')
+                .attr('data-page', 1)
+                .text('1');
+            if (currentPage === 1) $first.addClass('active');
+            prevBtn.after($first);
+
+            if (currentPage > 3) {
+                prevBtn.after($('<span>').addClass('customer-pagination-ellipsis').text('...'));
+            }
+
+            var startPage = Math.max(2, currentPage - 1);
+            var endPage = Math.min(totalPages - 1, currentPage + 1);
+
+            for (var i = startPage; i <= endPage; i++) {
+                var $btn = $('<button>')
+                    .addClass('customer-pagination-btn customer-pagination-page')
+                    .attr('type', 'button')
+                    .attr('data-page', i)
+                    .text(i);
+                if (i === currentPage) {
+                    $btn.addClass('active');
+                }
+                prevBtn.after($btn);
+            }
+
+            if (currentPage < totalPages - 2) {
+                prevBtn.after($('<span>').addClass('customer-pagination-ellipsis').text('...'));
+            }
+
+            var $last = $('<button>')
+                .addClass('customer-pagination-btn customer-pagination-page')
+                .attr('type', 'button')
+                .attr('data-page', totalPages)
+                .text(totalPages);
+            if (currentPage === totalPages) $last.addClass('active');
+            prevBtn.after($last);
+        }
+    }
+
+    // Pagination button click handlers
+    $(document).on('click', '.customer-pagination-page', function() {
+        var page = parseInt($(this).data('page')) - 1;
+        var table = $('#customer-table').DataTable();
+        table.page(page).draw('page');
+    });
+
+    $(document).on('click', '.customer-pagination-prev', function() {
+        if (!$(this).prop('disabled')) {
+            var table = $('#customer-table').DataTable();
+            table.page('previous').draw('page');
+        }
+    });
+
+    $(document).on('click', '.customer-pagination-next', function() {
+        if (!$(this).prop('disabled')) {
+            var table = $('#customer-table').DataTable();
+            table.page('next').draw('page');
+        }
+    });
+
+    // Rows per page dropdown
+    $(document).on('click', '.customer-pagination-rows', function(e) {
+        e.stopPropagation();
+        
+        $('.customer-pagination-rows-dropdown').remove();
+        
+        var $dropdown = $('<div>').addClass('customer-pagination-rows-dropdown');
+        var options = [10, 25, 50, -1];
+        var labels = ['10', '25', '50', 'All'];
+        
+        var table = $('#customer-table').DataTable();
+        var currentLength = table.page.len();
+        
+        options.forEach(function(opt, index) {
+            var $option = $('<div>')
+                .addClass('customer-pagination-rows-option')
+                .text(labels[index])
+                .data('value', opt);
+            if (opt === currentLength) {
+                $option.addClass('active');
+            }
+            $dropdown.append($option);
+        });
+
+        var $rows = $(this);
+        var offset = $rows.offset();
+        var containerOffset = $('.customer-pagination-container').offset();
+        
+        $dropdown.css({
+            position: 'absolute',
+            top: offset.top - containerOffset.top + $rows.outerHeight() + 4,
+            right: containerOffset.left + $('.customer-pagination-container').outerWidth() - offset.left - $rows.outerWidth(),
+            zIndex: 1000
+        });
+
+        $('.customer-pagination-container').append($dropdown);
+
+        $dropdown.on('click', '.customer-pagination-rows-option', function(e) {
+            e.stopPropagation();
+            var value = $(this).data('value');
+            table.page.len(value).draw();
+            $dropdown.remove();
+        });
+
+        setTimeout(function() {
+            $(document).one('click', function() {
+                $dropdown.remove();
+            });
+        }, 0);
+    });
 
   $.ajaxSetup({
         headers: {
