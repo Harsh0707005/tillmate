@@ -128,39 +128,91 @@
 <script>
 (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="UCJTVHo1gFnUkiLeIEGT4";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
 </script>
+        <?php
+            $currentRoute = request()->route() ? request()->route()->getName() : null;
+            $currentUrl = request()->url();
+            $currentPath = request()->path();
+            
+            // Helper function to check if URL path matches
+            $isPathActive = function($path) use ($currentPath) {
+                return strpos($currentPath, $path) === 0 || $currentPath === $path;
+            };
+            
+            // Helper function to check if route matches
+            $isActive = function($routeName) use ($currentRoute) {
+                if (!$currentRoute) return false;
+                return $currentRoute === $routeName;
+            };
+            
+            // Helper function to check if any child route is active
+            $hasActiveChild = function($routes) use ($currentRoute, $currentPath, $isPathActive) {
+                if (!$currentRoute) return false;
+                foreach ($routes as $route) {
+                    if (is_array($route)) {
+                        // If it's an array, check both route name and path
+                        if (isset($route['name']) && $currentRoute === $route['name']) return true;
+                        if (isset($route['path']) && $isPathActive($route['path'])) return true;
+                    } else {
+                        if ($currentRoute === $route) return true;
+                    }
+                }
+                return false;
+            };
+            
+            // Check if submenus should be expanded
+            $digitalWalletActive = $hasActiveChild(['wallet.index', 'wallet.transactions']);
+            $staffHrActive = $hasActiveChild(['employees.index', 'departments.index', 'payroll.index']);
+            $productsMenuActive = $hasActiveChild(['products.index', 'category.index', 'products.create', 'product.printBarcode', 'qty_adjustment.index', 'qty_adjustment.create', 'stock-count.index']);
+            $purchasesMenuActive = $hasActiveChild(['purchases.index', 'return-purchase.index', 'purchases.create', ['path' => 'purchases/purchase_by_csv']]);
+            $ppnPortalActive = $hasActiveChild(['ppn.portal', 'ppn.giftcards', 'ppn.topups', 'ppn.sims']);
+            $purchaseActive = $hasActiveChild(['purchases.index', 'purchases.create', ['path' => 'purchases/purchase_by_csv']]);
+            $saleActive = $hasActiveChild(['sales.index', 'sale.pos', 'sales.create', ['path' => 'sales/sale_by_csv'], 'coupons.index', 'couriers.index']);
+            $expenseActive = $hasActiveChild(['expense_categories.index', 'expenses.index']);
+            $incomeActive = $hasActiveChild(['income_categories.index', 'incomes.index']);
+            $transferActive = $hasActiveChild(['transfers.index', 'transfers.create', ['path' => 'transfers/transfer_by_csv']]);
+            $returnActive = $hasActiveChild(['return-sale.index', 'return-purchase.index']);
+            $accountActive = $hasActiveChild(['accounts.index', 'money-transfers.index', 'accounts.balancesheet']);
+            $hrmActive = $hasActiveChild(['departments.index', 'employees.index', 'payroll.index']);
+            $peopleActive = $hasActiveChild(['user.index', 'user.create', 'customer.index', 'customer.create', 'biller.index', 'biller.create', 'supplier.index', 'supplier.create']);
+            // Reports can be accessed via various paths, check if we're in report section
+            $reportActive = $isPathActive('report') || $hasActiveChild(['profit-loss', 'best-seller', 'warehouse-report', 'warehouse-stock-report', 'product-report', 'daily-sale', 'monthly-sale', 'daily-purchase', 'monthly-purchase', 'purchase-report', 'sale-report', 'sale-report-chart', 'payment-report', 'product-expiry-report', 'product-qty-alert', 'dso-report']);
+            // Settings can be accessed via various paths, check if we're in setting section
+            $settingActive = $isPathActive('setting') || $isPathActive('general_setting') || $isPathActive('pos_setting') || $isPathActive('email_setting') || $isPathActive('sms_setting') || $isPathActive('payment_gateway_setting') || $isPathActive('backup') || $hasActiveChild(['general_setting.index', 'pos_setting.index', 'email_setting.index', 'sms_setting.index', 'payment_gateway_setting.index', 'backup.index', 'currency.index', 'tax.index', 'unit.index', 'brand.index', 'warehouse.index', 'customer_group.index', 'discount-plans.index', 'role.index', 'user.profile']);
+            $productActive = $hasActiveChild(['category.index', 'products.index', 'products.create', 'product.printBarcode', 'qty_adjustment.index', 'qty_adjustment.create', 'stock-count.index']);
+        ?>
         <ul id="side-main-menu" class="side-menu list-unstyled d-print-none">
-            <li><a href="{{url('/dashboard')}}"> <i class="dripicons-meter"></i><span>Dashboard</span></a></li>
-            <li><a href="{{ route('wholesale.index') }}"> <i class="dripicons-store"></i><span>Wholesale Marketplace</span></a></li>
-            <li><a href="{{ route('digital-items.index') }}"> <i class="dripicons-cart"></i><span>Digital Items</span></a></li>
+            <li class="{{ request()->is('dashboard') ? 'active' : '' }}"><a href="{{url('/dashboard')}}"> <i class="dripicons-meter"></i><span>Dashboard</span></a></li>
+            <li class="{{ $isActive('wholesale.index') ? 'active' : '' }}"><a href="{{ route('wholesale.index') }}"> <i class="dripicons-store"></i><span>Wholesale Marketplace</span></a></li>
+            <li class="{{ $isActive('digital-items.index') ? 'active' : '' }}"><a href="{{ route('digital-items.index') }}"> <i class="dripicons-cart"></i><span>Digital Items</span></a></li>
             <li class="menu-section-title">Core Modules</li>
-            <li><a href="#staff-hr" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-user-group"></i><span>Staff & HR</span></a>
-            <ul id="staff-hr" class="collapse list-unstyled ">
-                <li id="employee-menu"><a href="{{route('employees.index')}}">Employees</a></li>
-                <li id="dept-menu"><a href="{{route('departments.index')}}">Departments</a></li>
-                <li id="payroll-menu"><a href="{{route('payroll.index')}}">Payroll</a></li>
+            <li class="{{ $staffHrActive ? 'active' : '' }}"><a href="#staff-hr" aria-expanded="{{ $staffHrActive ? 'true' : 'false' }}" data-toggle="collapse"> <i class="dripicons-user-group"></i><span>Staff & HR</span></a>
+            <ul id="staff-hr" class="collapse {{ $staffHrActive ? 'show' : '' }} list-unstyled ">
+                <li id="employee-menu" class="{{ $isActive('employees.index') ? 'active' : '' }}"><a href="{{route('employees.index')}}">Employees</a></li>
+                <li id="dept-menu" class="{{ $isActive('departments.index') ? 'active' : '' }}"><a href="{{route('departments.index')}}">Departments</a></li>
+                <li id="payroll-menu" class="{{ $isActive('payroll.index') ? 'active' : '' }}"><a href="{{route('payroll.index')}}">Payroll</a></li>
             </ul>
             </li>
-            <li><a href="#products-menu" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-list"></i><span>Products</span></a>
-            <ul id="products-menu" class="collapse list-unstyled ">
-                <li id="product-list-menu"><a href="{{route('products.index')}}">Product List</a></li>
-                <li id="category-menu"><a href="{{route('category.index')}}">Product Categories</a></li>
+            <li class="{{ $productsMenuActive ? 'active' : '' }}"><a href="#products-menu" aria-expanded="{{ $productsMenuActive ? 'true' : 'false' }}" data-toggle="collapse"> <i class="dripicons-list"></i><span>Products</span></a>
+            <ul id="products-menu" class="collapse {{ $productsMenuActive ? 'show' : '' }} list-unstyled ">
+                <li id="product-list-menu" class="{{ $isActive('products.index') ? 'active' : '' }}"><a href="{{route('products.index')}}">Product List</a></li>
+                <li id="category-menu" class="{{ $isActive('category.index') ? 'active' : '' }}"><a href="{{route('category.index')}}">Product Categories</a></li>
             </ul>
             </li>
-            <li><a href="{{route('coupons.index')}}"> <i class="dripicons-tag"></i><span>Coupon</span></a></li>
-            <li><a href="#digital-wallet" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-wallet"></i><span>Digital Wallet</span></a>
-            <ul id="digital-wallet" class="collapse list-unstyled ">
-                <li id="wallet-overview-menu"><a href="{{route('wallet.index')}}">Wallet Overview</a></li>
-                <li id="wallet-transactions-menu"><a href="{{route('wallet.transactions')}}">Wallet Transactions</a></li>
+            <li class="{{ $isActive('coupons.index') ? 'active' : '' }}"><a href="{{route('coupons.index')}}"> <i class="dripicons-tag"></i><span>Coupon</span></a></li>
+            <li class="{{ $digitalWalletActive ? 'active' : '' }}"><a href="#digital-wallet" aria-expanded="{{ $digitalWalletActive ? 'true' : 'false' }}" data-toggle="collapse"> <i class="dripicons-wallet"></i><span>Digital Wallet</span></a>
+            <ul id="digital-wallet" class="collapse {{ $digitalWalletActive ? 'show' : '' }} list-unstyled ">
+                <li id="wallet-overview-menu" class="{{ $isActive('wallet.index') ? 'active' : '' }}"><a href="{{route('wallet.index')}}">Wallet Overview</a></li>
+                <li id="wallet-transactions-menu" class="{{ $isActive('wallet.transactions') ? 'active' : '' }}"><a href="{{route('wallet.transactions')}}">Wallet Transactions</a></li>
             </ul>
             </li>
-            <li><a href="#purchases-menu" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-card"></i><span>Purchases</span></a>
-            <ul id="purchases-menu" class="collapse list-unstyled ">
-                <li id="purchase-list-menu"><a href="{{route('purchases.index')}}">Purchase List</a></li>
-                <li id="purchase-refund-menu"><a href="{{route('return-purchase.index')}}">Purchase Refunds</a></li>
+            <li class="{{ $purchasesMenuActive ? 'active' : '' }}"><a href="#purchases-menu" aria-expanded="{{ $purchasesMenuActive ? 'true' : 'false' }}" data-toggle="collapse"> <i class="dripicons-card"></i><span>Purchases</span></a>
+            <ul id="purchases-menu" class="collapse {{ $purchasesMenuActive ? 'show' : '' }} list-unstyled ">
+                <li id="purchase-list-menu" class="{{ $isActive('purchases.index') ? 'active' : '' }}"><a href="{{route('purchases.index')}}">Purchase List</a></li>
+                <li id="purchase-refund-menu" class="{{ $isActive('return-purchase.index') ? 'active' : '' }}"><a href="{{route('return-purchase.index')}}">Purchase Refunds</a></li>
             </ul>
             </li>
             <li class="menu-section-title">Core Modules</li>
-            <li><a href="{{url('/dashboard')}}"> <i class="dripicons-meter"></i><span>{{__('db.dashboard')}}</span></a></li>
+            <li class="{{ request()->is('dashboard') ? 'active' : '' }}"><a href="{{url('/dashboard')}}"> <i class="dripicons-meter"></i><span>{{__('db.dashboard')}}</span></a></li>
 
             <?php
 
@@ -174,61 +226,61 @@
                 $adjustment_active = $role_has_permissions_list->where('name', 'adjustment')->first();
             ?>
             @if($category_permission_active || $index_permission_active || $print_barcode_active || $stock_count_active || $adjustment_active)
-            <li><a href="#product" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-list"></i><span>{{__('db.product')}}</span><span></a>
+            <li class="{{ $productActive ? 'active' : '' }}"><a href="#product" aria-expanded="{{ $productActive ? 'true' : 'false' }}" data-toggle="collapse"> <i class="dripicons-list"></i><span>{{__('db.product')}}</span><span></a>
 
-            <ul id="product" class="collapse list-unstyled ">
+            <ul id="product" class="collapse {{ $productActive ? 'show' : '' }} list-unstyled ">
                 @if($category_permission_active)
-                <li id="category-menu"><a href="{{route('category.index')}}">{{__('db.category')}}</a></li>
+                <li id="category-menu" class="{{ $isActive('category.index') ? 'active' : '' }}"><a href="{{route('category.index')}}">{{__('db.category')}}</a></li>
                 @endif
                 @if($index_permission_active)
-                <li id="product-list-menu"><a href="{{route('products.index')}}">{{__('db.product_list')}}</a></li>
+                <li id="product-list-menu" class="{{ $isActive('products.index') ? 'active' : '' }}"><a href="{{route('products.index')}}">{{__('db.product_list')}}</a></li>
                 <?php
                     $add_permission_active = $role_has_permissions_list->where('name', 'products-add')->first();
                 ?>
                 @if($add_permission_active)
-                <li id="product-create-menu"><a href="{{route('products.create')}}">{{__('db.add_product')}}</a></li>
+                <li id="product-create-menu" class="{{ $isActive('products.create') ? 'active' : '' }}"><a href="{{route('products.create')}}">{{__('db.add_product')}}</a></li>
                 @endif
                 @endif
                 @if($print_barcode_active)
-                <li id="printBarcode-menu"><a href="{{route('product.printBarcode')}}">{{__('db.print_barcode')}}</a></li>
+                <li id="printBarcode-menu" class="{{ $isActive('product.printBarcode') ? 'active' : '' }}"><a href="{{route('product.printBarcode')}}">{{__('db.print_barcode')}}</a></li>
                 @endif
                 @if($adjustment_active)
-                <li id="adjustment-list-menu"><a href="{{route('qty_adjustment.index')}}">{{__('db.Adjustment List')}}</a></li>
-                <li id="adjustment-create-menu"><a href="{{route('qty_adjustment.create')}}">{{__('db.Add Adjustment')}}</a></li>
+                <li id="adjustment-list-menu" class="{{ $isActive('qty_adjustment.index') ? 'active' : '' }}"><a href="{{route('qty_adjustment.index')}}">{{__('db.Adjustment List')}}</a></li>
+                <li id="adjustment-create-menu" class="{{ $isActive('qty_adjustment.create') ? 'active' : '' }}"><a href="{{route('qty_adjustment.create')}}">{{__('db.Add Adjustment')}}</a></li>
                 @endif
                 @if($stock_count_active)
-                <li id="stock-count-menu"><a href="{{route('stock-count.index')}}">{{__('db.Stock Count')}}</a></li>
+                <li id="stock-count-menu" class="{{ $isActive('stock-count.index') ? 'active' : '' }}"><a href="{{route('stock-count.index')}}">{{__('db.Stock Count')}}</a></li>
                 @endif
             </ul>
             </li>
             @endif
-            <li><a href="{{ route('digital-items.index') }}"> <i class="dripicons-cart"></i><span>Digital Items</span></a></li>
-            <li><a href="{{ route('wholesale.index') }}"> <i class="dripicons-store"></i><span>Wholesale</span></a></li>
-            <li><a href="{{ route('wallet.index') }}"> <i class="dripicons-wallet"></i><span>Wallet</span></a></li>
-            <li>
-                <a href="#ppn-portal" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-rocket"></i><span>PPN Portal</span></a>
-                <ul id="ppn-portal" class="collapse list-unstyled ">
+            <li class="{{ $isActive('digital-items.index') ? 'active' : '' }}"><a href="{{ route('digital-items.index') }}"> <i class="dripicons-cart"></i><span>Digital Items</span></a></li>
+            <li class="{{ $isActive('wholesale.index') ? 'active' : '' }}"><a href="{{ route('wholesale.index') }}"> <i class="dripicons-store"></i><span>Wholesale</span></a></li>
+            <li class="{{ $isActive('wallet.index') ? 'active' : '' }}"><a href="{{ route('wallet.index') }}"> <i class="dripicons-wallet"></i><span>Wallet</span></a></li>
+            <li class="{{ $ppnPortalActive ? 'active' : '' }}">
+                <a href="#ppn-portal" aria-expanded="{{ $ppnPortalActive ? 'true' : 'false' }}" data-toggle="collapse"> <i class="dripicons-rocket"></i><span>PPN Portal</span></a>
+                <ul id="ppn-portal" class="collapse {{ $ppnPortalActive ? 'show' : '' }} list-unstyled ">
                     {{-- Temporarily hidden
-                    <li><a href="{{ route('ppn.giftcards') }}">Gift Cards</a></li>
-                    <li><a href="{{ route('ppn.topups') }}">Mobile Topups</a></li>
-                    <li><a href="{{ route('ppn.sims') }}">SIM</a></li>
+                    <li class="{{ $isActive('ppn.giftcards') ? 'active' : '' }}"><a href="{{ route('ppn.giftcards') }}">Gift Cards</a></li>
+                    <li class="{{ $isActive('ppn.topups') ? 'active' : '' }}"><a href="{{ route('ppn.topups') }}">Mobile Topups</a></li>
+                    <li class="{{ $isActive('ppn.sims') ? 'active' : '' }}"><a href="{{ route('ppn.sims') }}">SIM</a></li>
                     --}}
-                    <li><a href="{{ route('ppn.portal') }}"><i class="fa fa-history"></i> Transaction History</a></li>
+                    <li class="{{ $isActive('ppn.portal') ? 'active' : '' }}"><a href="{{ route('ppn.portal') }}"><i class="fa fa-history"></i> Transaction History</a></li>
                 </ul>
             </li>
             <?php
                 $index_permission_active = $role_has_permissions_list->where('name', 'purchases-index')->first();
             ?>
             @if($index_permission_active)
-            <li><a href="#purchase" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-card"></i><span>{{__('db.Purchase')}}</span></a>
-            <ul id="purchase" class="collapse list-unstyled ">
-                <li id="purchase-list-menu"><a href="{{route('purchases.index')}}">{{__('db.Purchase List')}}</a></li>
+            <li class="{{ $purchaseActive ? 'active' : '' }}"><a href="#purchase" aria-expanded="{{ $purchaseActive ? 'true' : 'false' }}" data-toggle="collapse"> <i class="dripicons-card"></i><span>{{__('db.Purchase')}}</span></a>
+            <ul id="purchase" class="collapse {{ $purchaseActive ? 'show' : '' }} list-unstyled ">
+                <li id="purchase-list-menu" class="{{ $isActive('purchases.index') ? 'active' : '' }}"><a href="{{route('purchases.index')}}">{{__('db.Purchase List')}}</a></li>
                 <?php
                 $add_permission_active = $role_has_permissions_list->where('name', 'purchases-add')->first();
                 ?>
                 @if($add_permission_active)
-                <li id="purchase-create-menu"><a href="{{route('purchases.create')}}">{{ __('db.Add Purchase') }}</a></li>
-                <li id="purchase-import-menu"><a href="{{url('purchases/purchase_by_csv')}}">{{__('db.Import Purchase By CSV')}}</a></li>
+                <li id="purchase-create-menu" class="{{ $isActive('purchases.create') ? 'active' : '' }}"><a href="{{route('purchases.create')}}">{{ __('db.Add Purchase') }}</a></li>
+                <li id="purchase-import-menu" class="{{ $isPathActive('purchases/purchase_by_csv') ? 'active' : '' }}"><a href="{{url('purchases/purchase_by_csv')}}">{{__('db.Import Purchase By CSV')}}</a></li>
                 @endif
             </ul>
             </li>
@@ -247,15 +299,15 @@
                 $sale_add_permission_active = $role_has_permissions_list->where('name', 'sales-add')->first();
             ?>
             @if($sale_index_permission_active || $packing_slip_challan_active || $gift_card_permission_active || $coupon_permission_active || $delivery_permission_active)
-            <li><a href="#sale" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-cart"></i><span>{{__('db.Sale')}}</span></a>
-            <ul id="sale" class="collapse list-unstyled ">
+            <li class="{{ $saleActive ? 'active' : '' }}"><a href="#sale" aria-expanded="{{ $saleActive ? 'true' : 'false' }}" data-toggle="collapse"> <i class="dripicons-cart"></i><span>{{__('db.Sale')}}</span></a>
+            <ul id="sale" class="collapse {{ $saleActive ? 'show' : '' }} list-unstyled ">
                 @if($sale_index_permission_active)
-                <li id="sale-list-menu"><a href="{{route('sales.index')}}">{{__('db.Sale List')}}</a></li>
+                <li id="sale-list-menu" class="{{ $isActive('sales.index') ? 'active' : '' }}"><a href="{{route('sales.index')}}">{{__('db.Sale List')}}</a></li>
                 @endif
                 @if($sale_add_permission_active)
-                <li><a href="{{route('sale.pos')}}">POS</a></li>
-                <li id="sale-create-menu"><a href="{{route('sales.create')}}">{{__('db.Add Sale')}}</a></li>
-                <li id="sale-import-menu"><a href="{{url('sales/sale_by_csv')}}">{{__('db.Import Sale By CSV')}}</a></li>
+                <li class="{{ $isActive('sale.pos') ? 'active' : '' }}"><a href="{{route('sale.pos')}}">POS</a></li>
+                <li id="sale-create-menu" class="{{ $isActive('sales.create') ? 'active' : '' }}"><a href="{{route('sales.create')}}">{{__('db.Add Sale')}}</a></li>
+                <li id="sale-import-menu" class="{{ $isPathActive('sales/sale_by_csv') ? 'active' : '' }}"><a href="{{url('sales/sale_by_csv')}}">{{__('db.Import Sale By CSV')}}</a></li>
                 @endif
                 <!-- @if($packing_slip_challan_active) -->
                 <!-- <li id="packing-list-menu"><a href="{{route('packingSlip.index')}}">{{__('db.Packing Slip List')}}</a></li> -->
@@ -268,9 +320,9 @@
                 <li id="gift-card-menu"><a href="{{route('gift_cards.index')}}">Gift Cards</a> </li>
                 @endif -->
                 @if($coupon_permission_active)
-                <li id="coupon-menu"><a href="{{route('coupons.index')}}">Coupons</a> </li>
+                <li id="coupon-menu" class="{{ $isActive('coupons.index') ? 'active' : '' }}"><a href="{{route('coupons.index')}}">Coupons</a> </li>
                 @endif
-                <li id="courier-menu"><a href="{{route('couriers.index')}}">{{__('db.Courier List')}}</a> </li>
+                <li id="courier-menu" class="{{ $isActive('couriers.index') ? 'active' : '' }}"><a href="{{route('couriers.index')}}">{{__('db.Courier List')}}</a> </li>
             </ul>
             </li>
             @endif
@@ -279,10 +331,10 @@
             $income_index_permission_active = $role_has_permissions_list->where('name', 'incomes-index')->first();
             ?>
             @if($index_permission_active)
-            <li><a href="#expense" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-wallet"></i><span>{{__('db.Expense')}}</span></a>
-            <ul id="expense" class="collapse list-unstyled ">
-                <li id="exp-cat-menu"><a href="{{route('expense_categories.index')}}">{{__('db.Expense Category')}}</a></li>
-                <li id="exp-list-menu"><a href="{{route('expenses.index')}}">{{__('db.Expense List')}}</a></li>
+            <li class="{{ $expenseActive ? 'active' : '' }}"><a href="#expense" aria-expanded="{{ $expenseActive ? 'true' : 'false' }}" data-toggle="collapse"> <i class="dripicons-wallet"></i><span>{{__('db.Expense')}}</span></a>
+            <ul id="expense" class="collapse {{ $expenseActive ? 'show' : '' }} list-unstyled ">
+                <li id="exp-cat-menu" class="{{ $isActive('expense_categories.index') ? 'active' : '' }}"><a href="{{route('expense_categories.index')}}">{{__('db.Expense Category')}}</a></li>
+                <li id="exp-list-menu" class="{{ $isActive('expenses.index') ? 'active' : '' }}"><a href="{{route('expenses.index')}}">{{__('db.Expense List')}}</a></li>
                 <?php
                 $add_permission_active = $role_has_permissions_list->where('name', 'expenses-add')->first();
                 ?>
@@ -293,10 +345,10 @@
             </li>
             @endif
             @if($income_index_permission_active)
-            <li><a href="#income" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-rocket"></i><span>{{__('db.Income')}}</span></a>
-            <ul id="income" class="collapse list-unstyled ">
-                <li id="income-cat-menu"><a href="{{route('income_categories.index')}}">{{__('db.Income Category')}}</a></li>
-                <li id="income-list-menu"><a href="{{route('incomes.index')}}">{{__('db.Income List')}}</a></li>
+            <li class="{{ $incomeActive ? 'active' : '' }}"><a href="#income" aria-expanded="{{ $incomeActive ? 'true' : 'false' }}" data-toggle="collapse"> <i class="dripicons-rocket"></i><span>{{__('db.Income')}}</span></a>
+            <ul id="income" class="collapse {{ $incomeActive ? 'show' : '' }} list-unstyled ">
+                <li id="income-cat-menu" class="{{ $isActive('income_categories.index') ? 'active' : '' }}"><a href="{{route('income_categories.index')}}">{{__('db.Income Category')}}</a></li>
+                <li id="income-list-menu" class="{{ $isActive('incomes.index') ? 'active' : '' }}"><a href="{{route('incomes.index')}}">{{__('db.Income List')}}</a></li>
                 <?php
                 $income_add_permission_active = $role_has_permissions_list->where('name', 'incomes-add')->first();
                 ?>
@@ -326,15 +378,15 @@
             $index_permission_active = $role_has_permissions_list->where('name', 'transfers-index')->first();
             ?>
             @if($index_permission_active)
-            <li><a href="#transfer" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-export"></i><span>{{__('db.Transfer')}}</span></a>
-            <ul id="transfer" class="collapse list-unstyled ">
-                <li id="transfer-list-menu"><a href="{{route('transfers.index')}}">{{__('db.Transfer List')}}</a></li>
+            <li class="{{ $transferActive ? 'active' : '' }}"><a href="#transfer" aria-expanded="{{ $transferActive ? 'true' : 'false' }}" data-toggle="collapse"> <i class="dripicons-export"></i><span>{{__('db.Transfer')}}</span></a>
+            <ul id="transfer" class="collapse {{ $transferActive ? 'show' : '' }} list-unstyled ">
+                <li id="transfer-list-menu" class="{{ $isActive('transfers.index') ? 'active' : '' }}"><a href="{{route('transfers.index')}}">{{__('db.Transfer List')}}</a></li>
                 <?php
                 $add_permission_active = $role_has_permissions_list->where('name', 'transfers-add')->first();
                 ?>
                 @if($add_permission_active)
-                <li id="transfer-create-menu"><a href="{{route('transfers.create')}}">{{__('db.Add Transfer')}}</a></li>
-                <li id="transfer-import-menu"><a href="{{url('transfers/transfer_by_csv')}}">{{__('db.Import Transfer By CSV')}}</a></li>
+                <li id="transfer-create-menu" class="{{ $isActive('transfers.create') ? 'active' : '' }}"><a href="{{route('transfers.create')}}">{{__('db.Add Transfer')}}</a></li>
+                <li id="transfer-import-menu" class="{{ $isPathActive('transfers/transfer_by_csv') ? 'active' : '' }}"><a href="{{url('transfers/transfer_by_csv')}}">{{__('db.Import Transfer By CSV')}}</a></li>
                 @endif
             </ul>
             </li>
@@ -346,13 +398,13 @@
                 $purchase_return_index_permission_active = $role_has_permissions_list->where('name', 'purchase-return-index')->first();
             ?>
             @if($sale_return_index_permission_active || $purchase_return_index_permission_active)
-            <li><a href="#return" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-return"></i><span>{{__('db.return')}}</span></a>
-            <ul id="return" class="collapse list-unstyled ">
+            <li class="{{ $returnActive ? 'active' : '' }}"><a href="#return" aria-expanded="{{ $returnActive ? 'true' : 'false' }}" data-toggle="collapse"> <i class="dripicons-return"></i><span>{{__('db.return')}}</span></a>
+            <ul id="return" class="collapse {{ $returnActive ? 'show' : '' }} list-unstyled ">
                 @if($sale_return_index_permission_active)
-                <li id="sale-return-menu"><a href="{{route('return-sale.index')}}">{{__('db.Sale')}}</a></li>
+                <li id="sale-return-menu" class="{{ $isActive('return-sale.index') ? 'active' : '' }}"><a href="{{route('return-sale.index')}}">{{__('db.Sale')}}</a></li>
                 @endif
                 @if($purchase_return_index_permission_active)
-                <li id="purchase-return-menu"><a href="{{route('return-purchase.index')}}">{{__('db.Purchase')}}</a></li>
+                <li id="purchase-return-menu" class="{{ $isActive('return-purchase.index') ? 'active' : '' }}"><a href="{{route('return-purchase.index')}}">{{__('db.Purchase')}}</a></li>
                 @endif
             </ul>
             </li>
@@ -368,17 +420,17 @@
 
             ?>
             @if($index_permission_active || $balance_sheet_permission_active || $account_statement_permission_active || $money_transfer_permission_active)
-            <li class=""><a href="#account" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-briefcase"></i><span>Accounts</span></a>
-            <ul id="account" class="collapse list-unstyled ">
+            <li class="{{ $accountActive ? 'active' : '' }}"><a href="#account" aria-expanded="{{ $accountActive ? 'true' : 'false' }}" data-toggle="collapse"> <i class="dripicons-briefcase"></i><span>Accounts</span></a>
+            <ul id="account" class="collapse {{ $accountActive ? 'show' : '' }} list-unstyled ">
                 @if($index_permission_active)
-                <li id="account-list-menu"><a href="{{route('accounts.index')}}">{{__('db.Account List')}}</a></li>
+                <li id="account-list-menu" class="{{ $isActive('accounts.index') ? 'active' : '' }}"><a href="{{route('accounts.index')}}">{{__('db.Account List')}}</a></li>
                 <li><a id="add-account" href="">{{__('db.Add Account')}}</a></li>
                 @endif
                 @if($money_transfer_permission_active)
-                <li id="money-transfer-menu"><a href="{{route('money-transfers.index')}}">{{__('db.Money Transfer')}}</a></li>
+                <li id="money-transfer-menu" class="{{ $isActive('money-transfers.index') ? 'active' : '' }}"><a href="{{route('money-transfers.index')}}">{{__('db.Money Transfer')}}</a></li>
                 @endif
                 @if($balance_sheet_permission_active)
-                <li id="balance-sheet-menu"><a href="{{route('accounts.balancesheet')}}">{{__('db.Balance Sheet')}}</a></li>
+                <li id="balance-sheet-menu" class="{{ $isActive('accounts.balancesheet') ? 'active' : '' }}"><a href="{{route('accounts.balancesheet')}}">{{__('db.Balance Sheet')}}</a></li>
                 @endif
                 @if($account_statement_permission_active)
                 <li id="account-statement-menu"><a id="account-statement" href="">{{__('db.Account Statement')}}</a></li>
@@ -399,19 +451,19 @@
             ?>
 
             @if($department_active || $index_employee_active || $attendance_active || $payroll_active || $holiday_active)
-            <li class=""><a href="#hrm" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-user-group"></i><span>{{__('db.HRM')}}</span></a>
-            <ul id="hrm" class="collapse list-unstyled ">
+            <li class="{{ $hrmActive ? 'active' : '' }}"><a href="#hrm" aria-expanded="{{ $hrmActive ? 'true' : 'false' }}" data-toggle="collapse"> <i class="dripicons-user-group"></i><span>{{__('db.HRM')}}</span></a>
+            <ul id="hrm" class="collapse {{ $hrmActive ? 'show' : '' }} list-unstyled ">
                 @if($department_active)
-                <li id="dept-menu"><a href="{{route('departments.index')}}">{{__('db.Department')}}</a></li>
+                <li id="dept-menu" class="{{ $isActive('departments.index') ? 'active' : '' }}"><a href="{{route('departments.index')}}">{{__('db.Department')}}</a></li>
                 @endif
                 @if($index_employee_active)
-                <li id="employee-menu"><a href="{{route('employees.index')}}">{{__('db.Employee')}}</a></li>
+                <li id="employee-menu" class="{{ $isActive('employees.index') ? 'active' : '' }}"><a href="{{route('employees.index')}}">{{__('db.Employee')}}</a></li>
                 @endif
                 <!-- @if($attendance_active)
                 <li id="attendance-menu"><a href="{{route('attendance.index')}}">{{__('db.Attendance')}}</a></li>
                 @endif -->
                 @if($payroll_active)
-                <li id="payroll-menu"><a href="{{route('payroll.index')}}">{{__('db.Payroll')}}</a></li>
+                <li id="payroll-menu" class="{{ $isActive('payroll.index') ? 'active' : '' }}"><a href="{{route('payroll.index')}}">{{__('db.Payroll')}}</a></li>
                 @endif
                 <!-- @if($holiday_active)
                 <li id="holiday-menu"><a href="{{route('holidays.index')}}">{{__('db.Holiday')}}</a></li>
@@ -431,46 +483,46 @@
 
             ?>
             @if($user_index_permission_active || $customer_index_permission_active || $biller_index_permission_active || $supplier_index_permission_active)
-            <li><a href="#people" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-user"></i><span>{{__('db.People')}}</span></a>
-            <ul id="people" class="collapse list-unstyled ">
+            <li class="{{ $peopleActive ? 'active' : '' }}"><a href="#people" aria-expanded="{{ $peopleActive ? 'true' : 'false' }}" data-toggle="collapse"> <i class="dripicons-user"></i><span>{{__('db.People')}}</span></a>
+            <ul id="people" class="collapse {{ $peopleActive ? 'show' : '' }} list-unstyled ">
 
                 @if($user_index_permission_active)
-                <li id="user-list-menu"><a href="{{route('user.index')}}">{{__('db.User List')}}</a></li>
+                <li id="user-list-menu" class="{{ $isActive('user.index') ? 'active' : '' }}"><a href="{{route('user.index')}}">{{__('db.User List')}}</a></li>
                 <?php
                     $user_add_permission_active = $role_has_permissions_list->where('name', 'users-add')->first();
                 ?>
                 @if($user_add_permission_active)
-                <li id="user-create-menu"><a href="{{route('user.create')}}">{{__('db.Add User')}}</a></li>
+                <li id="user-create-menu" class="{{ $isActive('user.create') ? 'active' : '' }}"><a href="{{route('user.create')}}">{{__('db.Add User')}}</a></li>
                 @endif
                 @endif
 
                 @if($customer_index_permission_active)
-                <li id="customer-list-menu"><a href="{{route('customer.index')}}">{{__('db.Customer List')}}</a></li>
+                <li id="customer-list-menu" class="{{ $isActive('customer.index') ? 'active' : '' }}"><a href="{{route('customer.index')}}">{{__('db.Customer List')}}</a></li>
                 <?php
                     $customer_add_permission_active = $role_has_permissions_list->where('name', 'customers-add')->first();
                 ?>
                 @if($customer_add_permission_active)
-                <li id="customer-create-menu"><a href="{{route('customer.create')}}">{{__('db.Add Customer')}}</a></li>
+                <li id="customer-create-menu" class="{{ $isActive('customer.create') ? 'active' : '' }}"><a href="{{route('customer.create')}}">{{__('db.Add Customer')}}</a></li>
                 @endif
                 @endif
 
                 @if($biller_index_permission_active)
-                <li id="biller-list-menu"><a href="{{route('biller.index')}}">Cashier List</a></li>
+                <li id="biller-list-menu" class="{{ $isActive('biller.index') ? 'active' : '' }}"><a href="{{route('biller.index')}}">Cashier List</a></li>
                 <?php
                     $biller_add_permission_active = $role_has_permissions_list->where('name', 'billers-add')->first();
                 ?>
                 @if($biller_add_permission_active)
-                <li id="biller-create-menu"><a href="{{route('biller.create')}}">Add Cashier</a></li>
+                <li id="biller-create-menu" class="{{ $isActive('biller.create') ? 'active' : '' }}"><a href="{{route('biller.create')}}">Add Cashier</a></li>
                 @endif
                 @endif
 
                 @if($supplier_index_permission_active)
-                <li id="supplier-list-menu"><a href="{{route('supplier.index')}}">{{__('db.Supplier List')}}</a></li>
+                <li id="supplier-list-menu" class="{{ $isActive('supplier.index') ? 'active' : '' }}"><a href="{{route('supplier.index')}}">{{__('db.Supplier List')}}</a></li>
                 <?php
                     $supplier_add_permission_active = $role_has_permissions_list->where('name', 'suppliers-add')->first();
                 ?>
                 @if($supplier_add_permission_active)
-                <li id="supplier-create-menu"><a href="{{route('supplier.create')}}">{{__('db.Add Supplier')}}</a></li>
+                <li id="supplier-create-menu" class="{{ $isActive('supplier.create') ? 'active' : '' }}"><a href="{{route('supplier.create')}}">{{__('db.Add Supplier')}}</a></li>
                 @endif
                 @endif
             </ul>
@@ -526,8 +578,8 @@
             ?>
             <li class="menu-section-title">Insights</li>
             @if($profit_loss_active || $best_seller_active || $warehouse_report_active || $warehouse_stock_report_active || $product_report_active || $daily_sale_active || $monthly_sale_active || $daily_purchase_active || $monthly_purchase_active || $purchase_report_active || $sale_report_active || $sale_report_chart_active || $payment_report_active || $product_expiry_report_active || $product_qty_alert_active || $dso_report_active || $user_report_active || $biller_report_active || $customer_report_active || $supplier_report_active || $due_report_active || $supplier_due_report_active)
-            <li><a href="#report" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-document-remove"></i><span>{{__('db.Reports')}}</span></a>
-            <ul id="report" class="collapse list-unstyled ">
+            <li class="{{ $reportActive ? 'active' : '' }}"><a href="#report" aria-expanded="{{ $reportActive ? 'true' : 'false' }}" data-toggle="collapse"> <i class="dripicons-document-remove"></i><span>{{__('db.Reports')}}</span></a>
+            <ul id="report" class="collapse {{ $reportActive ? 'show' : '' }} list-unstyled ">
                 @if($profit_loss_active)
                 <li id="profit-loss-report-menu">
                 {!! Form::open(['route' => 'report.profitLoss', 'method' => 'post', 'id' => 'profitLoss-report-form']) !!}
@@ -719,8 +771,8 @@
             @endif
 
             <li class="menu-section-title">System</li>
-            <li><a href="#setting" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-gear"></i><span>{{__('db.settings')}}</span></a>
-                <ul id="setting" class="collapse list-unstyled ">
+            <li class="{{ $settingActive ? 'active' : '' }}"><a href="#setting" aria-expanded="{{ $settingActive ? 'true' : 'false' }}" data-toggle="collapse"> <i class="dripicons-gear"></i><span>{{__('db.settings')}}</span></a>
+                <ul id="setting" class="collapse {{ $settingActive ? 'show' : '' }} list-unstyled ">
                     <?php
                         $all_notification_permission_active = $role_has_permissions_list->where('name', 'all_notification')->first();
 
