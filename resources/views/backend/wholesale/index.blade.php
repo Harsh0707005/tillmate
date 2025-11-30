@@ -1,100 +1,365 @@
 @extends('backend.layout.main')
 
 @section('content')
+<style>
+    .wholesale-marketplace {
+        background: #fff;
+        border-radius: 12px;
+        padding: 0;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    
+    .wholesale-header {
+        padding: 20px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+    
+    .wholesale-title {
+        font-family: 'Geist', 'Geist Sans Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 500;
+        font-size: 28px;
+        line-height: 1.2;
+        color: #000000;
+        letter-spacing: -0.56px;
+        margin: 0;
+    }
+    
+    .wholesale-tabs-section {
+        padding: 20px;
+        border-bottom: 1px solid #e5e7eb;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+    
+    .wholesale-tabs {
+        background: #f3f4f6;
+        border-radius: 8px;
+        padding: 4px;
+        display: inline-flex;
+        gap: 8px;
+    }
+    
+    .wholesale-tab {
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-family: 'Geist', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1;
+        color: #303030;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        opacity: 0.8;
+    }
+    
+    .wholesale-tab.active {
+        background: #fff;
+        border: 1px solid #f5f5f5;
+        opacity: 1;
+        font-weight: 400;
+    }
+    
+    .wholesale-tab:hover {
+        opacity: 1;
+    }
+    
+    .wholesale-search-section {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    
+    .wholesale-search-input {
+        width: 320px;
+        height: 40px;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 8px 12px;
+        font-family: 'Geist', sans-serif;
+        font-size: 16px;
+        color: #6a7282;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    
+    .wholesale-search-input input {
+        border: none;
+        outline: none;
+        flex: 1;
+        font-family: 'Geist', sans-serif;
+        font-size: 16px;
+        color: #6a7282;
+        background: transparent;
+    }
+    
+    .wholesale-search-input input::placeholder {
+        color: #6a7282;
+    }
+    
+    .wholesale-country-select {
+        width: 240px;
+        height: 40px;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 8px 12px;
+        font-family: 'Geist', sans-serif;
+        font-size: 14px;
+        color: #000000;
+        background: #fff;
+    }
+    
+    .wholesale-content {
+        padding: 20px;
+    }
+    
+    .wholesale-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(174px, 1fr));
+        gap: 20px;
+    }
+    
+    .wholesale-card {
+        display: flex;
+        flex-direction: column;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .wholesale-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .wholesale-card-image {
+        aspect-ratio: 174.67 / 174.67;
+        background: #f5f5f5;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        margin-bottom: 16px;
+    }
+    
+    .wholesale-card-image img {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+    }
+    
+    .wholesale-card-image .placeholder-icon {
+        width: 48px;
+        height: 48px;
+        color: #707070;
+    }
+    
+    .wholesale-card-info {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        text-align: center;
+    }
+    
+    .wholesale-card-title {
+        font-family: 'Geist', sans-serif;
+        font-weight: 500;
+        font-size: 18px;
+        line-height: 1.2;
+        color: #000000;
+        letter-spacing: -0.36px;
+        margin: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    
+    .wholesale-card-count {
+        font-family: 'Geist', sans-serif;
+        font-size: 12px;
+        line-height: 1.5;
+        color: #6a7282;
+        letter-spacing: -0.12px;
+        margin: 0;
+    }
+    
+    .wholesale-empty {
+        text-align: center;
+        padding: 60px 20px;
+        color: #6a7282;
+    }
+    
+    .wholesale-empty-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+        opacity: 0.5;
+    }
+    
+    .breadcrumb-section {
+        background: #f3f4f6;
+        padding: 4px 20px;
+        border-bottom: 1px solid #e5e7eb;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .breadcrumb-section a {
+        color: #6a7282;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    
+    .breadcrumb-section .active {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 4px;
+        padding: 6px 8px;
+        color: #000000;
+        font-weight: 500;
+    }
+    
+    .search-icon {
+        width: 16px;
+        height: 16px;
+        color: #6a7282;
+        flex-shrink: 0;
+    }
+</style>
+
 <div class="container-fluid">
-    <div class="mb-4 d-flex justify-content-between align-items-center">
-        <div>
-            <h4 class="mb-1">Wholesale Marketplace</h4>
-            <p class="text-muted mb-0">Browse products and place wholesale orders</p>
+    <div class="wholesale-marketplace">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb-section">
+            <a href="#">MENU</a>
+            <span style="color: #6a7282;">›</span>
+            <span class="active">WHOLESALE MARKETPLACE</span>
         </div>
-    </div>
-
-    @if(session('message'))
-        <div class="alert alert-success">
-            {{ session('message') }}
+        
+        <!-- Header -->
+        <div class="wholesale-header">
+            <h1 class="wholesale-title">Wholesale Marketplace</h1>
         </div>
-    @endif
-
-    <div class="card mb-3">
-        <div class="card-body">
-            <form method="GET" action="{{ route('wholesale.index') }}">
-                <div class="form-row">
-                    <div class="col-md-6 mb-2">
-                        <input type="text"
-                               name="search"
-                               class="form-control"
-                               placeholder="Search products..."
-                               value="{{ $search }}">
+        
+        <!-- Tabs and Search Section -->
+        <div class="wholesale-tabs-section">
+            <div class="wholesale-tabs">
+                <button class="wholesale-tab {{ $tab === 'categories' ? 'active' : '' }}" 
+                        onclick="switchTab('categories')">
+                    Categories
+                </button>
+                <button class="wholesale-tab {{ $tab === 'brands' ? 'active' : '' }}" 
+                        onclick="switchTab('brands')">
+                    Brands
+                </button>
+            </div>
+            
+            <div class="wholesale-search-section">
+                <form method="GET" action="{{ route('wholesale.index') }}" class="wholesale-search-form" style="display: flex; gap: 16px;">
+                    <input type="hidden" name="tab" value="{{ $tab }}" id="tab-input">
+                    <div class="wholesale-search-input">
+                        <svg class="search-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M14 14L11.1 11.1" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <input type="text" 
+                               name="search" 
+                               placeholder="Search categories or brand" 
+                               value="{{ $search }}"
+                               onkeyup="if(event.key === 'Enter') this.form.submit()">
                     </div>
-                    <div class="col-md-3 mb-2">
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fa fa-search"></i> Search
-                        </button>
-                        <a href="{{ route('wholesale.index') }}" class="btn btn-light">
-                            Reset
-                        </a>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    @if($products->count() === 0)
-        <div class="card">
-            <div class="card-body text-center py-5">
-                <i class="fa fa-box fa-3x text-muted mb-3"></i>
-                <p class="text-muted mb-0">No products available yet.</p>
+                    <select name="country" class="wholesale-country-select">
+                        <option value="jamaica" selected>Jamaica</option>
+                        <!-- Add more countries as needed -->
+                    </select>
+                </form>
             </div>
         </div>
-    @else
-        <div class="row">
-            @foreach($products as $product)
-            <div class="col-md-6 col-lg-4 col-xl-3 mb-3">
-                <div class="card h-100">
-                    @if($product->image)
-                        <img src="{{ $product->image }}"
-                             alt="{{ $product->name }}"
-                             class="card-img-top"
-                             style="height:180px;object-fit:cover;">
-                    @endif
-                    <div class="card-body d-flex flex-column">
-                        <h5 class="card-title mb-2">{{ $product->name }}</h5>
-                        <div class="mb-2 text-muted" style="font-size: 0.875rem;">
-                            {{ optional($product->category)->name }} /
-                            {{ optional($product->subcategory)->name }}
+        
+        <!-- Content Grid -->
+        <div class="wholesale-content">
+            @if($tab === 'categories')
+                @if($categories->count() === 0)
+                    <div class="wholesale-empty">
+                        <div class="wholesale-empty-icon">
+                            <i class="dripicons-store"></i>
                         </div>
-                        <p class="card-text text-muted" style="font-size: 0.875rem;min-height:40px;">
-                            {{ \Illuminate\Support\Str::limit($product->description, 80) }}
-                        </p>
-                        <div class="mt-auto d-flex justify-content-between align-items-center">
-                            <strong>${{ number_format($product->price, 2) }}</strong>
-                            <form method="POST" action="{{ route('wholesale.order') }}" class="form-inline">
-                                @csrf
-                                <input type="hidden" name="product_id" value="{{ $product->id }}">
-                                <input type="number"
-                                       name="quantity"
-                                       class="form-control form-control-sm mr-1"
-                                       value="1"
-                                       min="1"
-                                       style="width:70px;">
-                                <button type="submit" class="btn btn-sm btn-primary">
-                                    Order
-                                </button>
-                            </form>
-                        </div>
+                        <p>No categories found.</p>
                     </div>
-                </div>
-            </div>
-            @endforeach
+                @else
+                    <div class="wholesale-grid">
+                        @foreach($categories as $category)
+                            <a href="{{ route('wholesale.category', $category['id']) }}" class="wholesale-card" style="text-decoration: none; color: inherit; cursor: pointer;">
+                                <div class="wholesale-card-image">
+                                    @if($category['image'])
+                                        <img src="{{ $category['image'] }}" alt="{{ $category['name'] }}">
+                                    @else
+                                        <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M20 7H4C2.89543 7 2 7.89543 2 9V19C2 20.1046 2.89543 21 4 21H20C21.1046 21 22 20.1046 22 19V9C22 7.89543 21.1046 7 20 7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M16 21V13H8V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M12 7V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M6 3H18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    @endif
+                                </div>
+                                <div class="wholesale-card-info">
+                                    <h3 class="wholesale-card-title">{{ $category['name'] }}</h3>
+                                    <p class="wholesale-card-count">{{ $category['items_count'] }} {{ $category['items_count'] == 1 ? 'Item' : 'Items' }}</p>
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+                @endif
+            @else
+                @if($brands->count() === 0)
+                    <div class="wholesale-empty">
+                        <div class="wholesale-empty-icon">
+                            <i class="dripicons-tag"></i>
+                        </div>
+                        <p>No brands found.</p>
+                    </div>
+                @else
+                    <div class="wholesale-grid">
+                        @foreach($brands as $brand)
+                            <a href="{{ route('wholesale.brand', $brand['id']) }}" class="wholesale-card" style="text-decoration: none; color: inherit; cursor: pointer;">
+                                <div class="wholesale-card-image">
+                                    @if($brand['image'])
+                                        <img src="{{ $brand['image'] }}" alt="{{ $brand['name'] }}">
+                                    @else
+                                        <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    @endif
+                                </div>
+                                <div class="wholesale-card-info">
+                                    <h3 class="wholesale-card-title">{{ $brand['name'] }}</h3>
+                                    <p class="wholesale-card-count">{{ $brand['items_count'] }} {{ $brand['items_count'] == 1 ? 'Item' : 'Items' }}</p>
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+                @endif
+            @endif
         </div>
-
-        @if($products->hasPages())
-        <div class="mt-3">
-            {{ $products->appends(['search' => $search])->links() }}
-        </div>
-        @endif
-    @endif
+    </div>
 </div>
+
+<script>
+function switchTab(tab) {
+    const form = document.querySelector('.wholesale-search-form');
+    const tabInput = document.getElementById('tab-input');
+    tabInput.value = tab;
+    form.submit();
+}
+</script>
 @endsection
-
-

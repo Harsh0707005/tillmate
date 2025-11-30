@@ -152,7 +152,12 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
 
             // Wholesale (physical marketplace) routes
             Route::get('wholesale', [\App\Http\Controllers\WholesaleController::class, 'index'])->name('wholesale.index');
-            Route::post('wholesale/order', [\App\Http\Controllers\WholesaleController::class, 'store'])->name('wholesale.order');
+            Route::get('wholesale/category/{id}', [\App\Http\Controllers\WholesaleController::class, 'showCategory'])->name('wholesale.category');
+            Route::get('wholesale/brand/{id}', [\App\Http\Controllers\WholesaleController::class, 'showBrand'])->name('wholesale.brand');
+            
+            // Cart checkout
+            Route::post('wholesale/cart/checkout', [\App\Http\Controllers\WholesaleController::class, 'checkout'])->name('wholesale.cart.checkout');
+            Route::get('wholesale/wallet-balance', [\App\Http\Controllers\WholesaleController::class, 'getWalletBalanceAjax'])->name('wholesale.wallet.balance');
             
             Route::get('wallet', [WalletController::class, 'index'])->name('wallet.index');
             Route::post('wallet/create-payment-intent', [WalletController::class, 'createPaymentIntent'])->name('wallet.createPaymentIntent');
