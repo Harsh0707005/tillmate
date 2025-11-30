@@ -14,7 +14,7 @@ use Illuminate\Support\Str;
 
 class WalletController extends Controller
 {
-	public function index()
+	public function index(Request $request)
 	{
 		$tenantId = tenant()->id;
 		$wallet = Wallet::where('tenant_id', $tenantId)
@@ -30,6 +30,10 @@ class WalletController extends Controller
 		$stripeCompleted = 0;
 		$ppnTransactions = collect();
 		$currentBatch = null;
+		$clearingAmount = 0; // Hold/Pending in clearing (24-48 hours)
+		$reservedBalance = 0;
+		$digitalProductSpendLimit = 0;
+		
 		if ($wallet) {
 			$ppnPendingNonHold = (float) TillmateToPpnTransaction::where('wallet_id', $wallet->id)
 				->where('tenant_id', $tenantId)
@@ -59,6 +63,16 @@ class WalletController extends Controller
 				->where('status', 'completed')
 				->sum('amount');
 
+			// Clearing amount = pending + processing transactions (hold/pending in clearing)
+			$clearingAmount = abs($stripePending) + abs($ppnPendingNonHold) + abs($ppnProcessingNonHold);
+			
+			// Reserved Balance = hold transactions
+			$reservedBalance = abs($wallet->ppn_hold ?? 0) + abs($ppnPendingHold);
+			
+			// Digital Product Spend Limit (can be set as a config or calculated)
+			// For now, using a placeholder - you may want to add this as a wallet field
+			$digitalProductSpendLimit = 20000; // Default or from config
+
 			$ppnTransactions = TillmateToPpnTransaction::where('tenant_id', $tenantId)
 				->where('wallet_id', $wallet->id)
 				->with('batch')
@@ -71,7 +85,54 @@ class WalletController extends Controller
 			->orderBy('id', 'asc')
 			->first();
 
-        $stripePublicKey = 'pk_live_51S7fFPRrKFSsR8bjEYakANKhXXMLJAvDK0f2qFU8Dp4wIY8aWIy8MwmYA4mmRl3DdkVQpJQfHhMo1D3QUW1P8hYk00FEAzXaKg';
+		// Get funding requests (wallet transactions) for summary and table
+		$search = $request->get('search', '');
+		$status = $request->get('status', '');
+		$perPage = $request->get('per_page', 10);
+		
+		$fundingQuery = WalletTransaction::where('tenant_id', $tenantId);
+		if ($wallet) {
+			$fundingQuery->where('wallet_id', $wallet->id);
+		} else {
+			// If no wallet exists, return empty results
+			$fundingQuery->whereRaw('1 = 0');
+		}
+		
+		if ($search) {
+			$fundingQuery->where(function ($q) use ($search) {
+				$q->where('reference', 'like', '%' . $search . '%')
+					->orWhere('description', 'like', '%' . $search . '%');
+			});
+		}
+		
+		if ($status) {
+			$fundingQuery->where('status', $status);
+		}
+		
+		$fundingRequests = $fundingQuery->orderBy('created_at', 'desc')->paginate($perPage);
+		
+		// Funding Request Summary
+		$fundingRequestQuery = WalletTransaction::where('tenant_id', $tenantId);
+		if ($wallet) {
+			$fundingRequestQuery->where('wallet_id', $wallet->id);
+		} else {
+			$fundingRequestQuery->whereRaw('1 = 0');
+		}
+		
+		$fundingRequestTotal = (clone $fundingRequestQuery)->count();
+		$fundingRequestCompleted = (clone $fundingRequestQuery)->where('status', 'completed')->count();
+		$fundingRequestPending = (clone $fundingRequestQuery)->where('status', 'pending')->count();
+		
+		// Recent transactions (last 3)
+		$recentTransactionsQuery = WalletTransaction::where('tenant_id', $tenantId);
+		if ($wallet) {
+			$recentTransactionsQuery->where('wallet_id', $wallet->id);
+		} else {
+			$recentTransactionsQuery->whereRaw('1 = 0');
+		}
+		$recentTransactions = $recentTransactionsQuery->latest('created_at')->take(3)->get();
+
+        $stripePublicKey = env('STRIPE_PUBLIC_KEY');
 
 		return view('backend.wallet.index', [
 			'wallet' => $wallet,
@@ -84,6 +145,16 @@ class WalletController extends Controller
 			'ppnTransactions' => $ppnTransactions,
 			'currentBatch' => $currentBatch,
 			'stripePublicKey' => $stripePublicKey,
+			'clearingAmount' => $clearingAmount,
+			'reservedBalance' => $reservedBalance,
+			'digitalProductSpendLimit' => $digitalProductSpendLimit,
+			'fundingRequests' => $fundingRequests,
+			'fundingRequestTotal' => $fundingRequestTotal,
+			'fundingRequestCompleted' => $fundingRequestCompleted,
+			'fundingRequestPending' => $fundingRequestPending,
+			'recentTransactions' => $recentTransactions,
+			'search' => $search,
+			'status' => $status,
 		]);
 	}
 
