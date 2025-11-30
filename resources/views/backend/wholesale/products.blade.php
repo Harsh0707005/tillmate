@@ -401,7 +401,7 @@
 <div class="breadcrumb-section" style="width: 100%; margin: 0; margin-top: 0;">
     <a href="{{ url('/dashboard') }}">MENU</a>
     <span style="color: #6a7282;">›</span>
-    <a href="{{ route('wholesale.index') }}">WHOLESALE MARKETPLACE</a>
+    <a href="{{ route('wholesale.index') }}">WHOLESALE</a>
     <span style="color: #6a7282;">›</span>
     <span class="active">
         @if($type === 'category')

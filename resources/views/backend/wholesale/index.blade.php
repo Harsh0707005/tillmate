@@ -239,14 +239,14 @@
 <div class="breadcrumb-section" style="background: #f3f4f6; padding: 6px 20px; border-bottom: 1px solid #e5e7eb; font-size: 12px; display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; margin-top: 0;">
     <a href="{{ url('/dashboard') }}" style="color: #6a7282; text-decoration: none; font-weight: 500;">MENU</a>
     <span style="color: #6a7282;">›</span>
-    <span class="active" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 6px 8px; color: #000000; font-weight: 500;">WHOLESALE MARKETPLACE</span>
+    <span class="active" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 6px 8px; color: #000000; font-weight: 500;">WHOLESALE</span>
 </div>
 
 <div class="container-fluid">
     <div class="wholesale-marketplace">
         <!-- Header -->
         <div class="wholesale-header">
-            <h1 class="wholesale-title">Wholesale Marketplace</h1>
+            <h1 class="wholesale-title">Wholesale</h1>
         </div>
         
         <!-- Tabs and Search Section -->

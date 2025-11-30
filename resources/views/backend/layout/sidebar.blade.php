@@ -182,7 +182,7 @@
         ?>
         <ul id="side-main-menu" class="side-menu list-unstyled d-print-none">
             <li class="{{ request()->is('dashboard') ? 'active' : '' }}"><a href="{{url('/dashboard')}}"> <i class="dripicons-meter"></i><span>Dashboard</span></a></li>
-            <li class="{{ $isActive('wholesale.index') ? 'active' : '' }}"><a href="{{ route('wholesale.index') }}"> <i class="dripicons-store"></i><span>Wholesale Marketplace</span></a></li>
+            <li class="{{ $isActive('wholesale.index') ? 'active' : '' }}"><a href="{{ route('wholesale.index') }}"> <i class="dripicons-store"></i><span>Wholesale</span></a></li>
             <li class="{{ $isActive('digital-items.index') ? 'active' : '' }}"><a href="{{ route('digital-items.index') }}"> <i class="dripicons-cart"></i><span>Digital Items</span></a></li>
             <li class="menu-section-title">Core Modules</li>
             <li class="{{ $staffHrActive ? 'active' : '' }}"><a href="#staff-hr" aria-expanded="{{ $staffHrActive ? 'true' : 'false' }}" data-toggle="collapse"> <i class="dripicons-user-group"></i><span>Staff & HR</span></a>
