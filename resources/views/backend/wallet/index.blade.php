@@ -796,17 +796,17 @@
     }
 </style>
 
+<!-- Breadcrumbs - Full Width -->
+<div class="breadcrumb-section" style="width: 100%; margin: 0; margin-top: 0;">
+    <a href="{{ url('/dashboard') }}">MENU</a>
+    <span style="color: #6a7282;">›</span>
+    <a href="{{ route('wallet.index') }}">DIGITAL WALLET</a>
+    <span style="color: #6a7282;">›</span>
+    <span class="active">WALLET OVERVIEW</span>
+</div>
+
 <div class="container-fluid">
     <div class="wallet-overview-page">
-        <!-- Breadcrumbs -->
-        <div class="breadcrumb-section">
-            <a href="{{ route('wallet.index') }}">MENU</a>
-            <span>></span>
-            <a href="{{ route('wallet.index') }}">DIGITAL WALLET</a>
-            <span>></span>
-            <span class="active">WALLET OVERVIEW</span>
-                            </div>
-        
         <!-- Page Header -->
         <div class="page-header">
             <div class="page-title-section">

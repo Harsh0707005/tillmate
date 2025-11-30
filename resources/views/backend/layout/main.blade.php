@@ -179,6 +179,15 @@
 
   @stack('css')
   <style>
+    /* Breadcrumb Section - Full Width, No Top Margin */
+    .breadcrumb-section {
+      width: 100% !important;
+      margin: 0 !important;
+      margin-top: 0 !important;
+      position: relative;
+      z-index: 1;
+    }
+    
     /* New Navbar Design - Figma Style */
     header.container-fluid {
       background: #fff;
