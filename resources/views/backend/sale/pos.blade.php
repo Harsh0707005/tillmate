@@ -8,6 +8,12 @@
     .numkey.qty {font-size: 13px;padding: 0 0;max-width: 50px;text-align: center}
     .sub-total{font-weight:500;}
     .pos-page .container-fluid {padding: 0 15px}
+    #pos-layout .container-fluid {padding-left: 16px; padding-right: 16px; width: 100%; max-width: 100%;}
+    #pos-layout .row {margin-left: 0 !important; margin-right: 0 !important; width: 100% !important; flex-wrap: nowrap !important;}
+    #pos-layout .row > div {flex-shrink: 0;}
+    #pos-layout .row > .pos-form {flex-shrink: 1; height: 100%;}
+    .pos-form {height: 100%; display: flex; flex-direction: column; overflow: hidden;}
+    .payment-form {height: 100%; display: flex; flex-direction: column; overflow: hidden;}
     .pos-page .side-navbar {top: 0}
     section.pos-section {padding: 15px 0}
     .pos-page .table-fixed {margin-bottom: 0}
@@ -232,6 +238,830 @@
     .pos-calculator-float{position:fixed;top:80px;right:20px;z-index:1065;display:none;width:320px}
     .pos-calculator .pos-calculator-header{display:flex;align-items:center;justify-content:space-between;cursor:move;padding:6px 8px;margin-bottom:8px;background:#f8f9fa;border:1px solid #e0e7ef;border-radius:10px}
     .pos-calculator .pos-calculator-header .close-calc{border:none;background:transparent;font-size:18px;line-height:1;padding:0 6px;color:#6c757d}
+
+    /* Figma Design System Styles */
+    body { font-family: 'Geist', 'Inter', sans-serif; background: #F3F4F6; margin: 0; padding: 0; height: 100vh; overflow: hidden; }
+    html { height: 100%; overflow: hidden; }
+    #pos-layout { height: 100vh; margin: 0; padding: 0; }
+    
+    /* Header Section - Modern Design */
+    .pos-header-modern {
+        background: #FFFFFF;
+        border-bottom: 1px solid #E5E7EB;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0px 1px 1.5px 0px rgba(44, 54, 53, 0.03);
+    }
+    .pos-header-logo {
+        height: 28px;
+        display: flex;
+        align-items: center;
+    }
+    .pos-header-controls {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+    .pos-dropdown-modern {
+        position: relative;
+        width: 240px;
+    }
+    .pos-dropdown-modern.small { width: 160px; }
+    .pos-dropdown-input {
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 10px;
+        height: 48px;
+        padding: 8px 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0px 1px 1.5px 0px rgba(44, 54, 53, 0.03);
+        cursor: pointer;
+        position: relative;
+    }
+    .pos-dropdown-modern .dropdown-menu {
+        width: 100%;
+        margin-top: 4px;
+        border: 1px solid #E5E7EB;
+        border-radius: 8px;
+        box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.1);
+        max-height: 300px;
+        overflow-y: auto;
+    }
+    .pos-dropdown-modern .dropdown-menu.show {
+        display: block;
+    }
+    .pos-dropdown-input i {
+        font-size: 16.667px;
+        color: #6A7282;
+    }
+    .pos-dropdown-input span {
+        flex: 1;
+        font-family: 'Geist', sans-serif;
+        font-size: 16px;
+        font-weight: 400;
+        color: #030712;
+        letter-spacing: -0.16px;
+    }
+    .pos-dropdown-arrow {
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .pos-header-btn {
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 12px;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: inset 0px 1.5px 0.5px 0px rgba(255, 255, 255, 0.3);
+    }
+    .pos-header-btn i {
+        font-size: 16.667px;
+        color: #030712;
+    }
+    .pos-exit-btn {
+        background: #030712;
+        border: 1px solid #E5E7EB;
+        border-radius: 12px;
+        height: 48px;
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #FFFFFF;
+        font-family: 'Geist', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: -0.16px;
+        box-shadow: inset 0px 1.5px 0.5px 0px rgba(255, 255, 255, 0.3);
+    }
+    .pos-exit-btn i {
+        font-size: 16.667px;
+    }
+
+    /* Left Column - Item List */
+    .pos-item-list-container {
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 12px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+    .pos-item-list-header {
+        border-bottom: 1px solid #E5E7EB;
+        padding: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-shrink: 0;
+    }
+    .pos-item-list-title {
+        font-family: 'Geist', sans-serif;
+        font-size: 18px;
+        font-weight: 500;
+        color: #030712;
+        letter-spacing: -0.36px;
+        line-height: 1.2;
+    }
+    .pos-item-list-manage {
+        font-family: 'Geist', sans-serif;
+        font-size: 12px;
+        color: #2D71F8;
+        letter-spacing: -0.12px;
+        cursor: pointer;
+    }
+    .pos-search-container {
+        padding: 16px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-shrink: 0;
+    }
+    .pos-scan-btn {
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 8px;
+        height: 32px;
+        padding: 0 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'Public Sans', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        color: #030712;
+        letter-spacing: -0.14px;
+        box-shadow: inset 0px 1.5px 0.5px 0px rgba(255, 255, 255, 0.3);
+    }
+    .pos-search-input {
+        flex: 1;
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 8px;
+        height: 32px;
+        padding: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0px 1px 1.5px 0.1px rgba(22, 25, 36, 0.03);
+    }
+    .pos-search-input i {
+        font-size: 16px;
+        color: #A2A3A7;
+    }
+    .pos-search-input input {
+        flex: 1;
+        border: none;
+        outline: none;
+        font-family: 'Geist', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        color: #A2A3A7;
+        letter-spacing: -0.14px;
+    }
+    .pos-tabs-container {
+        padding: 0 16px 12px 16px;
+        display: flex;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+    .pos-tabs-wrapper {
+        background: #F3F4F6;
+        border-radius: 8px;
+        padding: 4px;
+        display: flex;
+        gap: 4px;
+        flex: 1;
+    }
+    .pos-tab-btn {
+        flex: 1;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-family: 'Geist', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        color: #303030;
+        letter-spacing: -0.14px;
+        text-align: center;
+        background: transparent;
+        border: none;
+        opacity: 0.8;
+    }
+    .pos-tab-btn.active {
+        background: #FFFFFF;
+        border: 1px solid #F5F5F5;
+        box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.1);
+        opacity: 1;
+        color: #030712;
+    }
+    .pos-product-grid {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        flex: 1;
+        min-height: 0;
+    }
+    .pos-product-row {
+        display: flex;
+        gap: 12px;
+    }
+    .pos-product-card {
+        flex: 1;
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0px 1px 1.5px 0px rgba(20, 20, 20, 0.07);
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .pos-product-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0px 4px 8px 0px rgba(20, 20, 20, 0.12);
+    }
+    /* Ensure existing product grid items get modern styling */
+    .product-grid > div {
+        border: 1px solid #E5E7EB !important;
+        border-radius: 12px !important;
+        overflow: hidden !important;
+        box-shadow: 0px 1px 1.5px 0px rgba(20, 20, 20, 0.07) !important;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .product-grid > div:hover {
+        transform: translateY(-2px);
+        box-shadow: 0px 4px 8px 0px rgba(20, 20, 20, 0.12) !important;
+    }
+    .product-grid > div img {
+        width: 100%;
+        height: 158px;
+        object-fit: cover;
+        background: #F3F4F6;
+    }
+    .pos-product-image {
+        height: 158px;
+        width: 100%;
+        object-fit: cover;
+        background: #F3F4F6;
+    }
+    .pos-product-info {
+        border-top: 1px solid #E5E7EB;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .pos-product-category {
+        font-family: 'Geist', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        color: #2D71F8;
+        letter-spacing: -0.12px;
+    }
+    .pos-product-name {
+        font-family: 'Geist', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        color: #030712;
+        letter-spacing: -0.32px;
+        line-height: 1.2;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .pos-product-id {
+        font-family: 'Geist', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        color: #6A7282;
+        letter-spacing: -0.12px;
+    }
+
+    /* Middle Column - Purchased Items */
+    .pos-cart-container {
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 12px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+    .pos-cart-header {
+        border-bottom: 1px solid #E5E7EB;
+        padding: 24px;
+        flex-shrink: 0;
+    }
+    .pos-cart-title {
+        font-family: 'Geist', sans-serif;
+        font-size: 18px;
+        font-weight: 500;
+        color: #030712;
+        letter-spacing: -0.36px;
+        line-height: 1.2;
+    }
+    .pos-cart-table-header {
+        border-bottom: 1px solid #E5E7EB;
+        display: flex;
+        align-items: start;
+        flex-shrink: 0;
+    }
+    .pos-cart-table-header-col {
+        padding: 12px 16px;
+        font-family: 'Geist', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        color: #99A1AF;
+        letter-spacing: -0.12px;
+    }
+    .pos-cart-table-header-col.name {
+        flex: 1;
+    }
+    .pos-cart-table-header-col.price,
+    .pos-cart-table-header-col.qty,
+    .pos-cart-table-header-col.subtotal {
+        width: 120px;
+        text-align: center;
+    }
+    .pos-cart-items {
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        min-height: 0;
+    }
+    .pos-cart-item {
+        border-bottom: 1px solid #E5E7EB;
+        display: flex;
+        align-items: start;
+    }
+    .pos-cart-item-info {
+        flex: 1;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+    .pos-cart-item-name {
+        font-family: 'Public Sans', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        color: #030712;
+        letter-spacing: -0.14px;
+    }
+    .pos-cart-item-stock {
+        font-family: 'Geist', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        color: #6A7282;
+        letter-spacing: -0.12px;
+        line-height: 1.5;
+    }
+    .pos-cart-item-note {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-family: 'Geist', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        color: #2D71F8;
+        letter-spacing: -0.12px;
+        cursor: pointer;
+    }
+    .pos-cart-item-note i {
+        font-size: 16px;
+    }
+    .pos-cart-item-price {
+        width: 120px;
+        padding: 12px 16px;
+        text-align: right;
+        font-family: 'Public Sans', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        color: #030712;
+        letter-spacing: -0.14px;
+    }
+    .pos-cart-item-qty {
+        width: 120px;
+        padding: 12px 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+    }
+    .pos-qty-controls {
+        display: flex;
+        align-items: center;
+        gap: 0;
+    }
+    .pos-qty-btn {
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 8px;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0px 1px 1.5px 0px rgba(20, 20, 20, 0.07);
+        cursor: pointer;
+    }
+    .pos-qty-value {
+        width: 32px;
+        text-align: center;
+        font-family: 'Geist', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        color: #1C1B1F;
+        letter-spacing: -0.16px;
+    }
+    .pos-cart-item-remove {
+        font-family: 'Geist', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        color: #D54033;
+        letter-spacing: -0.12px;
+        line-height: 1.5;
+        cursor: pointer;
+    }
+    .pos-cart-item-subtotal {
+        width: 120px;
+        padding: 12px 16px;
+        text-align: right;
+        font-family: 'Public Sans', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        color: #030712;
+        letter-spacing: -0.14px;
+    }
+    .pos-cart-summary {
+        border-top: 1px solid #E5E7EB;
+        padding: 8px;
+        display: flex;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+    .pos-summary-box {
+        flex: 1;
+        background: #F5F5F5;
+        border-radius: 8px;
+        padding: 12px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+    .pos-summary-label {
+        font-family: 'Geist', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        color: #99A1AF;
+        letter-spacing: -0.12px;
+    }
+    .pos-summary-value {
+        font-family: 'Public Sans', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        color: #030712;
+        letter-spacing: -0.14px;
+    }
+    .pos-add-coupon-btn {
+        flex: 1;
+        background: #030712;
+        border-radius: 8px;
+        padding: 12px 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        cursor: pointer;
+    }
+    .pos-add-coupon-btn i {
+        font-size: 16px;
+        color: #FFFFFF;
+    }
+    .pos-add-coupon-btn span {
+        font-family: 'Geist', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        color: #FFFFFF;
+        letter-spacing: -0.12px;
+        text-align: center;
+    }
+
+    /* Right Column - Order Details */
+    .pos-order-container {
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 12px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+    .pos-order-header {
+        border-bottom: 1px solid #E5E7EB;
+        padding: 24px;
+        flex-shrink: 0;
+    }
+    .pos-order-title {
+        font-family: 'Geist', sans-serif;
+        font-size: 18px;
+        font-weight: 500;
+        color: #030712;
+        letter-spacing: -0.36px;
+        line-height: 1.2;
+    }
+    .pos-order-form {
+        padding: 12px 24px 24px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        flex: 1;
+        min-height: 0;
+    }
+    .pos-form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+    .pos-form-label {
+        font-family: 'Public Sans', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        color: #030712;
+        letter-spacing: -0.14px;
+    }
+    .pos-form-input-wrapper {
+        display: flex;
+        gap: 8px;
+        align-items: flex-end;
+    }
+    .pos-form-input {
+        flex: 1;
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 10px;
+        height: 48px;
+        padding: 8px 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0px 1px 1.5px 0px rgba(44, 54, 53, 0.03);
+    }
+    .pos-form-input i {
+        font-size: 16.667px;
+        color: #6A7282;
+    }
+    .pos-form-input input {
+        flex: 1;
+        border: none;
+        outline: none;
+        font-family: 'Geist', sans-serif;
+        font-size: 16px;
+        font-weight: 400;
+        color: #6A7282;
+        letter-spacing: -0.16px;
+    }
+    .pos-form-input input::placeholder {
+        color: #6A7282;
+    }
+    .pos-form-add-btn {
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 12px;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: inset 0px 1.5px 0.5px 0px rgba(255, 255, 255, 0.3);
+        cursor: pointer;
+    }
+    .pos-payment-methods {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .pos-payment-row {
+        display: flex;
+        gap: 12px;
+    }
+    .pos-payment-card {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        align-items: center;
+    }
+    .pos-payment-card-btn {
+        aspect-ratio: 130/80;
+        width: 100%;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .pos-payment-card-btn.cash {
+        background: #DBE8FE;
+        border: 1px solid #92C0FE;
+        box-shadow: inset 0px 1.5px 0.5px 0px rgba(255, 255, 255, 0.3);
+    }
+    .pos-payment-card-btn.inactive {
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+    }
+    .pos-payment-card-btn i {
+        font-size: 40px;
+    }
+    .pos-payment-card-btn.cash i {
+        color: #2D71F8;
+    }
+    .pos-payment-card-btn.inactive i {
+        color: #030712;
+    }
+    .pos-payment-card-label {
+        font-family: 'Geist', sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.14px;
+        line-height: 1.5;
+    }
+    .pos-payment-card-btn.cash + .pos-payment-card-label {
+        color: #2D71F8;
+    }
+    .pos-payment-card-btn.inactive + .pos-payment-card-label {
+        color: #030712;
+    }
+    .pos-grand-total {
+        border-top: 1px solid #E5E7EB;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+    .pos-grand-total-label {
+        font-family: 'Geist', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        color: #6A7282;
+        letter-spacing: -0.16px;
+    }
+    .pos-grand-total-value {
+        font-family: 'Geist', sans-serif;
+        font-size: 36px;
+        font-weight: 600;
+        color: #2D71F8;
+        letter-spacing: -0.72px;
+        line-height: 1.2;
+    }
+    .pos-process-payment-btn {
+        border-top: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 24px;
+        flex-shrink: 0;
+    }
+    .pos-process-payment-btn button {
+        width: 100%;
+        background: #2D71F8;
+        border: none;
+        border-radius: 12px;
+        height: 48px;
+        font-family: 'Geist', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        color: #FFFFFF;
+        letter-spacing: -0.16px;
+        box-shadow: 0px 0px 0px 1px #1F75F6, 0px 0px 0px 2px #105AC9, 0px 5px 2px 0px rgba(16, 24, 40, 0.05);
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .pos-process-payment-btn button:hover {
+        background: #1F75F6;
+        transform: translateY(-1px);
+    }
+
+    /* Action Buttons Section */
+    .pos-action-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 16px;
+        flex-shrink: 0;
+    }
+    .pos-action-card {
+        aspect-ratio: 157/157;
+        flex: 1;
+        min-width: 120px;
+        background: #DBE8FE;
+        border: 1px solid #92C0FE;
+        border-radius: 12px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: inset 0px 1.5px 0.5px 0px rgba(255, 255, 255, 0.3);
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .pos-action-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0px 4px 8px 0px rgba(45, 113, 248, 0.15);
+    }
+    .pos-action-card i {
+        font-size: 20px;
+        color: #2D71F8;
+    }
+    .pos-action-card-title {
+        font-family: 'Geist', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        color: #2D71F8;
+        letter-spacing: -0.16px;
+        text-align: center;
+    }
+    .pos-action-card-subtitle {
+        font-family: 'Geist', sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        color: #1D348B;
+        letter-spacing: -0.12px;
+        text-align: center;
+    }
+    .pos-action-buttons-row {
+        display: flex;
+        gap: 12px;
+        margin-top: 12px;
+        flex-shrink: 0;
+    }
+    .pos-hold-btn {
+        flex: 1;
+        background: #F4DFB2;
+        border: 1px solid #E99F00;
+        border-radius: 12px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0px 0.5px 1px 0px rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+    }
+    .pos-hold-btn i {
+        font-size: 16.667px;
+        color: #CA8A04;
+    }
+    .pos-hold-btn span {
+        font-family: 'Geist', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        color: #CA8A04;
+        letter-spacing: -0.16px;
+    }
+    .pos-cancel-btn {
+        flex: 1;
+        background: #FCD0CC;
+        border: 1px solid #D54033;
+        border-radius: 12px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0px 0.5px 1px 0px rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+    }
+    .pos-cancel-btn i {
+        font-size: 16.667px;
+        color: #B22E23;
+    }
+    .pos-cancel-btn span {
+        font-family: 'Geist', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        color: #B22E23;
+        letter-spacing: -0.16px;
+    }
 </style>
 @endpush
 @section('content')
@@ -241,9 +1071,111 @@
 <x-error-message key="not_permitted" />
 <x-error-message key="error" />
 
-<section id="pos-layout" class="forms pos-section hidden-print">
-    <div class="container-fluid">
-        <div class="row">
+<section id="pos-layout" class="forms pos-section hidden-print" style="width: 100%; height: 100vh; display: flex; flex-direction: column; overflow: hidden;">
+    <div class="container-fluid" style="padding-left: 16px; padding-right: 16px; max-width: 100%; width: 100%; height: 100%; display: flex; flex-direction: column; overflow: hidden;">
+        <!-- Modern Header Section -->
+        <div class="pos-header-modern" style="flex-shrink: 0;">
+            <div class="pos-header-logo">
+                @if(isset($general_setting) && $general_setting->site_logo)
+                    <img src="{{url('logo', $general_setting->site_logo)}}" alt="Logo" style="height: 28px;">
+                @else
+                    <span style="font-family: 'Geist', sans-serif; font-size: 18px; font-weight: 600; color: #030712;">Tillmate</span>
+                @endif
+            </div>
+            <div class="pos-header-controls">
+                <!-- Location Dropdown -->
+                <div class="pos-dropdown-modern">
+                    <div class="pos-dropdown-input" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="dripicons-location"></i>
+                        <span id="selected-location">
+                            @if(isset(auth()->user()->warehouse_id))
+                                @php
+                                    $warehouse = \App\Models\Warehouse::find(auth()->user()->warehouse_id);
+                                @endphp
+                                {{ $warehouse ? $warehouse->name : 'Select Location' }}
+                            @else
+                                @if(isset($lims_warehouse_list) && count($lims_warehouse_list) > 0)
+                                    {{ $lims_warehouse_list[0]->name }}
+                                @else
+                                    Select Location
+                                @endif
+                            @endif
+                        </span>
+                        <div class="pos-dropdown-arrow">
+                            <i class="fa fa-angle-down"></i>
+                        </div>
+                    </div>
+                    <div class="dropdown-menu" style="width: 100%;">
+                        @if(isset($lims_warehouse_list))
+                            @foreach($lims_warehouse_list as $warehouse)
+                                <a class="dropdown-item location-item" href="#" data-warehouse-id="{{$warehouse->id}}" data-warehouse-name="{{$warehouse->name}}">{{$warehouse->name}}</a>
+                            @endforeach
+                        @endif
+                    </div>
+                </div>
+                <!-- User Dropdown -->
+                <div class="pos-dropdown-modern">
+                    <div class="pos-dropdown-input" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="dripicons-user"></i>
+                        <span>{{ucfirst(Auth::user()->name)}}</span>
+                        <div class="pos-dropdown-arrow">
+                            <i class="fa fa-angle-down"></i>
+                        </div>
+                    </div>
+                    <div class="dropdown-menu" style="width: 100%;">
+                        <a class="dropdown-item" href="{{route('user.profile', ['id' => Auth::id()])}}"><i class="dripicons-user"></i> {{__('db.profile')}}</a>
+                        @if(isset($general_setting_permission_active) && $general_setting_permission_active)
+                            <a class="dropdown-item" href="{{route('setting.general')}}"><i class="dripicons-gear"></i> {{__('db.settings')}}</a>
+                        @endif
+                        <a class="dropdown-item" href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                            <i class="dripicons-power"></i> {{__('db.logout')}}
+                        </a>
+                        <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">@csrf</form>
+                    </div>
+                </div>
+                <!-- Currency Dropdown -->
+                <div class="pos-dropdown-modern small">
+                    <div class="pos-dropdown-input" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="dripicons-briefcase"></i>
+                        <span id="selected-currency">
+                            @if(isset($currency))
+                                {{ $currency->code }}
+                            @else
+                                JMD
+                            @endif
+                        </span>
+                        <div class="pos-dropdown-arrow">
+                            <i class="fa fa-angle-down"></i>
+                        </div>
+                    </div>
+                    <div class="dropdown-menu" style="width: 100%;">
+                        @if(isset($currency_list))
+                            @foreach($currency_list as $currency_data)
+                                <a class="dropdown-item currency-item" href="#" data-currency-id="{{$currency_data->id}}" data-currency-code="{{$currency_data->code}}" data-currency-rate="{{$currency_data->exchange_rate}}">{{$currency_data->code}}</a>
+                            @endforeach
+                        @endif
+                    </div>
+                </div>
+                <!-- Fullscreen Button -->
+                <div class="pos-header-btn" id="btnFullscreen" data-toggle="tooltip" title="Full Screen">
+                    <i class="dripicons-expand"></i>
+                </div>
+                <!-- Notifications Button -->
+                @if(($alert_product + count(\Auth::user()->unreadNotifications)) > 0)
+                <div class="pos-header-btn" data-toggle="tooltip" title="{{__('Notifications')}}">
+                    <i class="dripicons-bell"></i>
+                    <span class="badge badge-danger notification-number" style="position: absolute; top: -5px; right: -5px;">{{$alert_product + count(\Auth::user()->unreadNotifications)}}</span>
+                </div>
+                @endif
+                <!-- Exit POS Mode Button -->
+                <button type="button" class="pos-exit-btn" onclick="window.location.href='{{url('/dashboard')}}'">
+                    <i class="dripicons-cross"></i>
+                    <span>Exit POS Mode</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="row" style="margin-top: 0; margin-left: 0; margin-right: 0; display: flex; gap: 16px; width: 100%; flex-wrap: nowrap; align-items: stretch; flex: 1; min-height: 0; overflow: hidden;">
             <audio id="mysoundclip1" preload="auto">
                 <source src="{{url('beep/beep-timber.mp3')}}">
                 </source>
@@ -252,10 +1184,10 @@
                 <source src="{{url('beep/beep-07.mp3')}}">
                 </source>
             </audio>
-            <!-- product list -->
-            <div class="col-md-5 order-first order-md-2">
+            <!-- product list - Leftmost Column -->
+            <div class="order-first" style="flex: 0 0 400px; min-width: 400px; max-width: 400px; padding: 0; height: 100%; display: flex; flex-direction: column; overflow: hidden;">
                 <!-- navbar-->
-                <header>
+                <header style="display: none;">
                     <nav class="navbar">
 
                         <a class="menu-btn" href="{{url('/dashboard')}}"><i class="dripicons-home"></i></a>
@@ -426,19 +1358,44 @@
                         </div>
                     </div>
                 </div>
-                <div id="collapseProducts" class="">
-                    <div class="d-flex justify-content-between product-btns">
-
-                        <button class="btn btn-block btn-danger mt-0 ml-1 mr-1" id="featured-filter">{{__('db.Featured')}}</button>
-                        <button class="btn btn-block btn-primary mt-0 ml-1 mr-1" id="category-filter">{{__('db.category')}}</button>
-                        <button class="btn btn-block btn-warning mt-0 ml-1 mr-1" id="ppn-filter">{{__('db.Top ups & Gift Cards')}}</button>
+                <!-- Modern Item List Container -->
+                <div class="pos-item-list-container" style="height: 100%;">
+                    <div class="pos-item-list-header">
+                        <div class="pos-item-list-title">Item List</div>
+                        <div class="pos-item-list-manage" id="manage-items-btn">Manage</div>
+                    </div>
+                    <div class="pos-search-container">
+                        <button type="button" class="pos-scan-btn" id="scan-barcode-btn">
+                            <i class="dripicons-barcode"></i>
+                            <span>Scan Barcode</span>
+                        </button>
+                        <div class="pos-search-input">
+                            <i class="dripicons-search"></i>
+                            <input type="text" id="product-search" placeholder="Search by name or ID" autocomplete="off">
+                </div>
+                        </div>
+                    <div class="pos-tabs-container">
+                        <div class="pos-tabs-wrapper">
+                            <button type="button" class="pos-tab-btn active" id="featured-filter">{{__('db.Featured')}}</button>
+                            <button type="button" class="pos-tab-btn" id="category-filter">{{__('db.category')}}</button>
+                            <button type="button" class="pos-tab-btn" id="ppn-filter">{{__('db.Top ups & Gift Cards')}}</button>
+                        </div>
+                    </div>
+                    <div class="pos-product-grid" id="product-grid-container">
+                        <div class="table-container main" data-cat="" data-brand="" style="display: contents;">
+                            <div class="product-grid" style="display: flex; flex-wrap: wrap; gap: 12px; width: 100%;">
+                                <!-- Products will be loaded here dynamically -->
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-md-12 table-container main mt-2" data-cat="" data-brand="">
-                        <div class="product-grid">
-
-                        </div>
+                
+                <!-- Legacy filter buttons (hidden, kept for functionality) -->
+                <div id="collapseProducts" class="" style="display: none;">
+                    <div class="d-flex justify-content-between product-btns">
+                        <button class="btn btn-block btn-danger mt-0 ml-1 mr-1" id="featured-filter-legacy">{{__('db.Featured')}}</button>
+                        <button class="btn btn-block btn-primary mt-0 ml-1 mr-1" id="category-filter-legacy">{{__('db.category')}}</button>
+                        <button class="btn btn-block btn-warning mt-0 ml-1 mr-1" id="ppn-filter-legacy">{{__('db.Top ups & Gift Cards')}}</button>
                     </div>
                 </div>
 
@@ -506,7 +1463,8 @@
                 </div>
             </div>
 
-            <div class="col-md-7 pos-form">
+            <!-- Middle Column: Purchased Items -->
+            <div class="pos-form order-2" style="flex: 1 1 0; min-width: 300px; padding: 0; height: 100%; display: flex; flex-direction: column; overflow: hidden;">
                 {!! Form::open(['route' => 'sales.store', 'method' => 'post', 'files' => true, 'class' => 'payment-form']) !!}
 
                 @php
@@ -520,24 +1478,32 @@
                 ->where([
                 ['permissions.name', 'customers-add'],
                 ['role_id', \Auth::user()->role_id] ])->first();
+                
+                // Initialize deposit and points arrays for JavaScript
+                $deposit = [];
+                $points = [];
+                if(isset($lims_sale_data) && !empty($lims_sale_data) && $lims_sale_data->customer_id) {
+                    $customer_id = $lims_sale_data->customer_id;
+                }
+                elseif($lims_pos_setting_data) {
+                    $customer_id = $lims_pos_setting_data->customer_id;
+                }
+                else{
+                    $customer_id = $lims_customer_list[0]->id ?? null;
+                }
+                
+                foreach($lims_customer_list as $customer) {
+                    $deposit[$customer->id] = $customer->deposit - $customer->expense;
+                    $points[$customer->id] = $customer->points;
+                }
                 @endphp
-                <div class="row">
-                    <div class="col-md-11 col-12">
-                        <div class="row">
-                            <div class="col-md-3 col-6">
-                                <div class="form-group top-fields">
-                                    <label>{{__('db.date')}}</label>
-                                    <div class="input-group">
+                
+                <!-- Hidden form fields for backend processing -->
+                <div style="display: none;">
                                         <input type="text" name="created_at" class="form-control date" value="{{date($general_setting->date_format,strtotime('now'))}}"  />
-                                    </div>
-                                </div>
-                            </div>
                             @if(isset(auth()->user()->warehouse_id))
                             <input type="hidden" id="warehouse_id" name="warehouse_id" value="{{auth()->user()->warehouse_id}}" />
                             @else
-                            <div class="col-md-3 col-6">
-                                <div class="form-group top-fields">
-                                    <label>{{__('db.Warehouse')}}</label>
                                     @php
                                     if(isset($lims_sale_data) && !empty($lims_sale_data) && $lims_sale_data->warehouse_id) {
                                         $warehouse_id = $lims_sale_data->warehouse_id;
@@ -554,16 +1520,11 @@
                                         <option value="{{$warehouse->id}}" @if($warehouse->id == $warehouse_id) selected @endif>{{$warehouse->name}}</option>
                                         @endforeach
                                     </select>
-                                </div>
-                            </div>
                             @endif
                             <x-validation-error fieldName="warehouse_id" />
                             @if(isset(auth()->user()->biller_id))
                             <input type="hidden" id="biller_id" name="biller_id" value="{{auth()->user()->biller_id}}" />
                             @else
-                            <div class="col-md-3 col-6">
-                                <div class="form-group top-fields">
-                                    <label>{{__('db.Biller')}}</label>
                                     @php
                                     if(isset($lims_sale_data) && !empty($lims_sale_data) && $lims_sale_data->biller_id) {
                                         $biller_id = $lims_sale_data->biller_id;
@@ -580,75 +1541,24 @@
                                         <option value="{{$biller->id}}" @if($biller->id == $biller_id) selected @endif>{{$biller->name . ' (' . $biller->company_name . ')'}}</option>
                                         @endforeach
                                     </select>
-                                </div>
-                            </div>
                             @endif
-                            <div class="col-md-3 col-6">
-                                <div class="form-group top-fields">
-                                    <label>{{__('db.customer')}}</label>
-                                    <div class="input-group pos">
-                                        @php
-                                        $deposit = [];
-                                        $points = [];
-                                        if(isset($lims_sale_data) && !empty($lims_sale_data) && $lims_sale_data->customer_id) {
-                                            $customer_id = $lims_sale_data->customer_id;
-                                        }
-                                        elseif($lims_pos_setting_data) {
-                                            $customer_id = $lims_pos_setting_data->customer_id;
-                                        }
-                                        else{
-                                        $customer_id = $lims_customer_list[0]->id;
-                                        }
-                                        @endphp
-                                        <select required name="customer_id" id="customer_id" class="selectpicker form-control" data-live-search="true" title="Select customer..." style="width: 100px">
+                    <select required name="customer_id" id="customer_id" class="selectpicker form-control" data-live-search="true" title="Select customer...">
                                             @foreach($lims_customer_list as $customer)
-                                                @php
-                                                $deposit[$customer->id] = $customer->deposit - $customer->expense;
-
-                                                $points[$customer->id] = $customer->points;
-                                                @endphp
                                                 <option value="{{$customer->id}}" @if($customer->id == $customer_id) selected @endif>{{$customer->name}} @if($customer->phone_number)({{$customer->phone_number}})@endif</option>
                                             @endforeach
                                         </select>
-                                        @if($customer_active)
-                                        <button type="button" class="btn btn-default btn-sm" data-toggle="modal" data-target="#addCustomer"><i class="dripicons-plus"></i></button>
-                                        @endif
                                         <x-validation-error fieldName="customer_id" />
-                                    </div>
-                                </div>
-                            </div>
                             @if(in_array('restaurant',explode(',',$general_setting->modules)))
-                            <div class="col-md-3 col-6">
-                                <div class="form-group top-fields">
-                                    <label>{{__('db.Service')}}</label>
                                     @php
                                     if(isset($lims_sale_data) && !empty($lims_sale_data) && $lims_sale_data->service_id) {
                                         $service_id = $lims_sale_data->service_id;
                                     }
                                     @endphp
-                                    @if(!empty($service_id))
-                                    <div class="input-group pos">
                                         <select required id="service_id" name="service_id" class="selectpicker form-control" title="Select service...">
-                                            <option value="1" @if($service_id == 1) selected @endif>{{__('db.Dine In')}}</option>
-                                            <option value="2" @if($service_id == 2) selected @endif>{{__('db.Take Away')}}</option>
-                                            <option value="3" @if($service_id == 3) selected @endif>{{__('db.Delivery')}}</option>
+                        <option value="1" @if(!empty($service_id) && $service_id == 1) selected @endif>{{__('db.Dine In')}}</option>
+                        <option value="2" @if(!empty($service_id) && $service_id == 2) selected @endif>{{__('db.Take Away')}}</option>
+                        <option value="3" @if(!empty($service_id) && $service_id == 3) selected @endif>{{__('db.Delivery')}}</option>
                                         </select>
-                                    </div>
-                                    @else
-                                    <div class="input-group pos">
-                                        <select required id="service_id" name="service_id" class="selectpicker form-control" title="Select service...">
-                                            <option value="1" selected>{{__('db.Dine In')}}</option>
-                                            <option value="2">{{__('db.Take Away')}}</option>
-                                            <option value="3">{{__('db.Delivery')}}</option>
-                                        </select>
-                                    </div>
-                                    @endif
-                                </div>
-                            </div>
-                            <div class="col-md-3 col-6">
-                                <div class="form-group top-fields">
-                                    <label>{{__('db.table')}}</label>
-                                    <div class="input-group pos">
                                         @php
                                         if(isset($lims_sale_data) && !empty($lims_sale_data) && !empty($lims_sale_data->table_id)) {
                                             $table_id = $lims_sale_data->table_id;
@@ -661,14 +1571,6 @@
                                             </option>
                                             @endforeach
                                         </select>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-md-3 col-6">
-                                <div class="form-group top-fields">
-                                    <label>{{__('db.Waiter')}}</label>
-                                    <div class="input-group pos">
                                         @php
                                         if(isset($lims_sale_data) && !empty($lims_sale_data) && !empty($lims_sale_data->waiter_id)) {
                                             $waiter_id = $lims_sale_data->waiter_id;
@@ -685,15 +1587,39 @@
                                                 @endforeach
                                             @endif
                                         </select>
-                                    </div>
-                                </div>
-                            </div>
                             @endif
-                        </div>
-                    </div>
-                    <div class="col-md-1 col-12">
-                        <a class="btn btn-primary btn-block more-options" data-toggle="collapse" href="#moreOptions" role="button" aria-expanded="false" aria-controls="moreOptions"><i class="dripicons-dots-3"></i></a>
-                    </div>
+                    <input type="hidden" name="total_qty" value="0" />
+                    <input type="hidden" name="total_discount" value="{{number_format(0, $general_setting->decimal, '.', '')}}" />
+                    <input type="hidden" name="total_tax" value="{{number_format(0, $general_setting->decimal, '.', '')}}" />
+                    <input type="hidden" name="total_price" value="{{number_format(0, $general_setting->decimal, '.', '')}}" />
+                    <input type="hidden" name="item" value="0" />
+                    <input type="hidden" name="order_tax" value="{{number_format(0, $general_setting->decimal, '.', '')}}" />
+                    <input type="hidden" name="grand_total" value="{{number_format(0, $general_setting->decimal, '.', '')}}"/>
+                    <input type="hidden" name="used_points" />
+                    @if(in_array('restaurant',explode(',',$general_setting->modules)))
+                    <input type="hidden" name="sale_status" value="5" />
+                    @else
+                    <input type="hidden" name="sale_status" value="1" />
+                    @endif
+                    <x-validation-error fieldName="sale_status" />
+                    <input type="hidden" name="coupon_active">
+                    <input type="hidden" name="coupon_id" value="">
+                    <input type="hidden" name="coupon_discount" value="0"/>
+                    <input type="hidden" name="pos" value="1" />
+                    @if(isset($lims_sale_data) && !empty($lims_sale_data))
+                    <input type="hidden" name="sale_id" value="{{$lims_sale_data->id}}" />
+                    <input type="hidden" name="draft" value="1" />
+                    @else
+                    <input type="hidden" name="draft" value="0" />
+                    @endif
+                    <!-- Hidden totals for backend calculations -->
+                    <div id="item" style="display: none;">0 (0)</div>
+                    <div id="subtotal" style="display: none;">${{number_format(0, $general_setting->decimal, '.', '')}}</div>
+                    <div id="coupon-text" style="display: none;">${{number_format(0, $general_setting->decimal, '.', '')}}</div>
+                    <div id="tax" style="display: none;">${{number_format(0, $general_setting->decimal, '.', '')}}</div>
+                    <div id="discount" style="display: none;">${{number_format(0, $general_setting->decimal, '.', '')}}</div>
+                    <div id="grand-total" style="display: none;">${{number_format(0, $general_setting->decimal, '.', '')}}</div>
+                    <div id="grand-total-m" style="display: none;">${{number_format(0, $general_setting->decimal, '.', '')}}</div>
                 </div>
                 <div>
                     <div class="collapse" id="moreOptions">
@@ -786,15 +1712,20 @@
                         </div>
                     </div>
                     @endif
-                    <div class="col-12 pl-0 pr-0">
-                        <div class="search-box form-group mb-2">
-                            <div class="input-group pos">
-                                <input style="border: 1px solid #19202a;" type="text" name="product_code_name" id="lims_productcodeSearch" placeholder="Scan/Search product by name/code" class="form-control" />
-                                <button type="button" class="btn btn-primary" onclick="barcode()"><i class="fa fa-barcode"></i></button>
+                    <!-- Modern Cart Container -->
+                    <div class="pos-cart-container" style="height: 100%;">
+                        <div class="pos-cart-header">
+                            <div class="pos-cart-title">Purchased Items</div>
                             </div>
+                        <div class="pos-cart-table-header">
+                            <div class="pos-cart-table-header-col name">Product Name / ID</div>
+                            <div class="pos-cart-table-header-col price">Price</div>
+                            <div class="pos-cart-table-header-col qty">Quantity</div>
+                            <div class="pos-cart-table-header-col subtotal">Subtotal</div>
                         </div>
-                    </div>
-                    <div class="table-responsive transaction-list">
+                        <div class="pos-cart-items" id="pos-cart-items">
+                            <!-- Legacy table for functionality (hidden) -->
+                            <div class="table-responsive transaction-list" style="display: none;">
                         <table id="myTable" class="table table-hover table-striped order-list table-fixed">
                             <thead class="d-none d-md-block">
                                 <tr>
@@ -810,6 +1741,57 @@
                                 @endif
                             </tbody>
                         </table>
+                            </div>
+                            <!-- Modern cart items will be rendered here via JavaScript -->
+                        </div>
+                        <div class="pos-cart-summary">
+                            <div class="pos-summary-box">
+                                <div class="pos-summary-label">Total</div>
+                                <div class="pos-summary-value" id="pos-total-value">$0.00</div>
+                            </div>
+                            <div class="pos-summary-box">
+                                <div class="pos-summary-label">Discount</div>
+                                <div class="pos-summary-value" id="pos-discount-value">-$0.00</div>
+                            </div>
+                            <div class="pos-add-coupon-btn" id="add-coupon-btn">
+                                <i class="dripicons-plus"></i>
+                                <span>Add Coupon</span>
+                            </div>
+                            <div class="pos-summary-box">
+                                <div class="pos-summary-label">Tax</div>
+                                <div class="pos-summary-value" id="pos-tax-value">$0.00</div>
+                            </div>
+                        </div>
+                        <div class="pos-action-buttons">
+                            <div class="pos-action-card" id="recent-transactions-btn" data-toggle="modal" data-target="#recentTransaction">
+                                <i class="dripicons-clock"></i>
+                                <div class="pos-action-card-title">See Recent Transactions</div>
+                                <div class="pos-action-card-subtitle" id="held-transactions-count">0 Held Transaction</div>
+                            </div>
+                            <div class="pos-action-card" id="print-last-receipt-btn" href="{{route('sales.printLastReciept')}}">
+                                <i class="dripicons-print"></i>
+                                <div class="pos-action-card-title">Print Last Receipt</div>
+                                <div class="pos-action-card-subtitle" id="last-order-number">#ORD-0000</div>
+                            </div>
+                            <div class="pos-action-card" id="register-details-btn-modern">
+                                <i class="dripicons-briefcase"></i>
+                                <div class="pos-action-card-title">See Cash Register Details</div>
+                            </div>
+                            <div class="pos-action-card" id="today-sale-profit-btn-modern">
+                                <i class="dripicons-graph-line"></i>
+                                <div class="pos-action-card-title">See Today's Sale & Profit</div>
+                            </div>
+                        </div>
+                        <div class="pos-action-buttons-row">
+                            <div class="pos-hold-btn" id="draft-btn-modern">
+                                <i class="dripicons-flag"></i>
+                                <span>Hold</span>
+                            </div>
+                            <div class="pos-cancel-btn" id="cancel-btn-modern" onclick="return confirmCancel()">
+                                <i class="dripicons-cross"></i>
+                                <span>Cancel</span>
+                            </div>
+                        </div>
                     </div>
                     <div class="row" style="display: none;">
                         <div class="col-md-2">
@@ -866,60 +1848,13 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-12 totals" style="background-color:#f5f6f7;border-top: 2px solid #ebe9f1;padding-bottom: 3px;padding-top: 5px;font-size: calc(1em - 3px);margin-bottom: 0;">
-                        <div class="row" style="display: flex; flex-wrap: nowrap;">
-                            <div class="col" style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; border-right: 1px solid #dee2e6; padding: 3px;">
-                                <div style="text-align: center; margin-bottom: 1px;">
-                                    <strong class="totals-title">{{__('db.Items')}}</strong>
-                                </div>
-                                <div style="text-align: center;">
-                                    <strong id="item">0 (0)</strong>
-                                </div>
-                            </div>
-                            <div class="col" style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; border-right: 1px solid #dee2e6; padding: 3px;">
-                                <div style="text-align: center; margin-bottom: 1px;">
-                                    <strong class="totals-title">{{__('db.Total')}}</strong>
-                                </div>
-                                <div style="text-align: center;">
-                                    <strong id="subtotal">${{number_format(0, $general_setting->decimal, '.', '')}}</strong>
-                                </div>
-                            </div>
-                            <div class="col" style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; border-right: 1px solid #dee2e6; padding: 3px;">
-                                <div style="text-align: center; margin-bottom: 1px;">
-                                    <strong class="totals-title">{{__('db.Coupon')}} <button type="button" class="btn btn-link btn-sm" data-toggle="modal" data-target="#coupon-modal" style="padding: 0; vertical-align: baseline;"><i class="dripicons-document-edit"></i></button></strong>
-                                </div>
-                                <div style="text-align: center;">
-                                    <strong id="coupon-text">${{number_format(0, $general_setting->decimal, '.', '')}}</strong>
-                                </div>
-                            </div>
-                            <div class="col" style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; border-right: 1px solid #dee2e6; padding: 3px;">
-                                <div style="text-align: center; margin-bottom: 1px;">
-                                    <strong class="totals-title">{{__('db.Tax')}}</strong>
-                                </div>
-                                <div style="text-align: center;">
-                                    <strong id="tax">${{number_format(0, $general_setting->decimal, '.', '')}}</strong>
-                                </div>
-                            </div>
-                            <div class="col" style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 3px;">
-                                <div style="text-align: center; margin-bottom: 1px;">
-                                    <strong class="totals-title">{{__('db.Discount')}}</strong>
-                                </div>
-                                <div style="text-align: center;">
-                                    <strong id="discount">${{number_format(0, $general_setting->decimal, '.', '')}}</strong>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="payment-amount d-none d-md-block" style="margin: 5px 0 3px 0; padding: 0;">
-                    <h2 style="margin: 0; padding: 0;">{{__('db.grand total')}} <span id="grand-total">${{number_format(0, $general_setting->decimal, '.', '')}}</span></h2>
                 </div>
                 <style>
                     /* Ensure grand total sits flush with payment options */
                     .payment-amount { margin-bottom: 0 !important; }
                     .payment-options { margin-top: 0 !important; }
                 </style>
-                <div class="payment-options">
+                <!-- <div class="payment-options">
                     <div class="column-5 more-payment-options">
                         <div class="btn-group dropup">
                             <button type="button" class="btn btn-primary btn-custom  dropdown-toggle d-md-none" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -931,11 +1866,9 @@
                                     <button style="background: #4CAF50" type="button" class="btn btn-sm btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="cash-btn"><i class="fa fa-money"></i> {{__('db.Cash')}}</button>
                                 </div>
                                 @endif
-                                <!-- Unified Card/QR button -->
                                 <div class="column-5">
                                     <button style="background: #2196F3" type="button" class="btn btn-sm btn-custom" id="card-qr-btn"><i class="fa fa-credit-card"></i> Card/QR</button>
                                 </div>
-                                <!-- Hidden buttons to preserve existing flows -->
                                 @if(in_array("card",$options))
                                 <button style="display:none;" type="button" class="btn btn-sm btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="credit-card-btn"></button>
                                 @endif
@@ -949,28 +1882,8 @@
                                     <button style="background-color: #213170" type="button" class="btn btn-sm btn-block btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="paypal-btn"><i class="fa fa-paypal"></i> {{__('db.PayPal')}}</button>
                                 </div>
                                 @endif --}}
-                                <!-- @if(in_array("cheque",$options))
-                                <div class="column-5">
-                                    <button style="background-color: #fd7272" type="button" class="btn btn-sm btn-block btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="cheque-btn"><i class="fa fa-money"></i> {{__('db.Cheque')}}</button>
                                 </div>
-                                @endif -->
-                                <!-- @if(in_array("gift_card",$options))
-                                <div class="column-5">
-                                    <button style="background-color: #5f27cd" type="button" class="btn btn-sm btn-block btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="gift-card-btn"><i class="fa fa-credit-card-alt"></i> {{__('db.Gift Card')}}</button>
                                 </div>
-                                @endif -->
-                                <!-- @if(in_array("deposit",$options))
-                                <div class="column-5">
-                                    <button style="background-color: #b33771" type="button" class="btn btn-sm btn-block btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="deposit-btn"><i class="fa fa-university"></i> {{__('db.Deposit')}}</button>
-                                </div>
-                                @endif -->
-                                <!-- @if($lims_reward_point_setting_data && $lims_reward_point_setting_data->is_active)
-                                <div class="column-5">
-                                    <button style="background-color: #319398" type="button" class="btn btn-sm btn-block btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="point-btn"><i class="dripicons-rocket"></i> {{__('db.Points')}}</button>
-                                </div>
-                                @endif -->
-                            </div>
-                        </div>
                     </div>
                     <div class="column-5">
                         <button style="background-color: #FFA000" type="button" class="btn btn-sm btn-custom" id="draft-btn"><i class="dripicons-flag"></i>&nbsp;Hold</button>
@@ -988,21 +1901,7 @@
                         $payment_methods = array_diff($payment_methods, $fixed_methods);
                         $payment_methods = array_values($payment_methods);
                     ?>
-                    <!-- @if (count($payment_methods))
-                        <div class="column-5">
-                            <div class="btn-group" role="group">
-                                <button id="btn-more" type="button" class="btn btn-sm btn-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    More
-                                </button>
-                                <div class="dropdown-menu" aria-labelledby="btnGroupDrop1">
-                                    @foreach ($payment_methods as $method)
-                                        <button id="pay-method" class="dropdown-item pay-options payment-btn" type="button"  data-toggle="modal" data-target="#add-payment" value="{{ $method }}">{{ ucfirst($method) }}</button>
-                                    @endforeach
-                                </div>
-                            </div>
-                        </div>
-                    @endif -->
-                </div>
+                </div> -->
 
                 <!-- Powertranz Configuration Modal -->
                 <div id="powertranz-config-modal" tabindex="-1" role="dialog" aria-labelledby="powertranzConfigModalLabel" aria-hidden="true" class="modal fade text-left">
@@ -1783,6 +2682,78 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column: Order Details -->
+            <div class="order-3" style="flex: 0 0 320px; min-width: 320px; max-width: 320px; padding: 0; height: 100%; display: flex; flex-direction: column; overflow: hidden;">
+                <div class="pos-order-container" style="height: 100%;">
+                    <div class="pos-order-header">
+                        <div class="pos-order-title">Order Details <span id="order-number">#ORD-2110</span></div>
+                    </div>
+                    <div class="pos-order-form">
+                        <div class="pos-form-group">
+                            <div class="pos-form-label">Customer Name</div>
+                            <div class="pos-form-input-wrapper">
+                                <div class="pos-form-input">
+                                    <i class="dripicons-user"></i>
+                                    <input type="text" id="customer-name-input" placeholder="Enter customer name" value="">
+                                </div>
+                                <button type="button" class="pos-form-add-btn" data-toggle="modal" data-target="#addCustomer">
+                                    <i class="dripicons-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="pos-form-group">
+                            <div class="pos-form-label">Sales Reference Number</div>
+                            <div class="pos-form-input">
+                                <i class="dripicons-tag"></i>
+                                <input type="text" id="reference-no-modern" name="reference_no" placeholder="Enter reference number" value="">
+                            </div>
+                        </div>
+                        <div class="pos-form-group">
+                            <div class="pos-form-label">Payment Method</div>
+                            <div class="pos-payment-methods">
+                                <div class="pos-payment-row">
+                                    <div class="pos-payment-card">
+                                        <div class="pos-payment-card-btn cash active" data-payment="cash">
+                                            <i class="dripicons-money"></i>
+                                        </div>
+                                        <div class="pos-payment-card-label">Cash</div>
+                                    </div>
+                                    <div class="pos-payment-card">
+                                        <div class="pos-payment-card-btn inactive" data-payment="card">
+                                            <i class="dripicons-card"></i>
+                                        </div>
+                                        <div class="pos-payment-card-label">Card/QR</div>
+                                    </div>
+                                </div>
+                                <div class="pos-payment-row">
+                                    <div class="pos-payment-card">
+                                        <div class="pos-payment-card-btn inactive" data-payment="credit">
+                                            <i class="dripicons-clock"></i>
+                                        </div>
+                                        <div class="pos-payment-card-label">Credit Sale</div>
+                                    </div>
+                                    <div class="pos-payment-card">
+                                        <div class="pos-payment-card-btn inactive" data-payment="wallet">
+                                            <i class="dripicons-wallet"></i>
+                                        </div>
+                                        <div class="pos-payment-card-label">Wallet</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pos-grand-total">
+                        <div class="pos-grand-total-label">GRAND TOTAL</div>
+                        <div class="pos-grand-total-value" id="pos-grand-total-display">$0.00</div>
+                    </div>
+                    <div class="pos-process-payment-btn">
+                        <button type="button" id="process-payment-btn-modern" class="btn btn-primary" style="width: 100%; background: #2D71F8; border: none; border-radius: 12px; height: 48px; font-family: 'Geist', sans-serif; font-size: 16px; font-weight: 500; color: #FFFFFF; letter-spacing: -0.16px; box-shadow: 0px 0px 0px 1px #1F75F6, 0px 0px 0px 2px #105AC9, 0px 5px 2px 0px rgba(16, 24, 40, 0.05);">
+                            Process Payment
+                        </button>
                     </div>
                 </div>
             </div>
@@ -5385,6 +6356,521 @@ $(function(){
         }
         updateDisplay();
     });
+});
+</script>
+
+<script>
+// Modern UI Integration - Connect new UI elements to existing functionality
+$(document).ready(function() {
+    
+    // ========== Filter Buttons ==========
+    // Connect new filter buttons to legacy functionality
+    $('#featured-filter').on('click', function(e) {
+        e.preventDefault();
+        $('.pos-tab-btn').removeClass('active');
+        $(this).addClass('active');
+        $('#featured-filter-legacy').trigger('click');
+    });
+    
+    $('#category-filter').on('click', function(e) {
+        e.preventDefault();
+        $('.pos-tab-btn').removeClass('active');
+        $(this).addClass('active');
+        $('#category-filter-legacy').trigger('click');
+    });
+    
+    $('#ppn-filter').on('click', function(e) {
+        e.preventDefault();
+        $('.pos-tab-btn').removeClass('active');
+        $(this).addClass('active');
+        $('#ppn-filter-legacy').trigger('click');
+    });
+    
+    // Also sync legacy buttons back to modern UI
+    $('#featured-filter-legacy').on('click', function() {
+        $('.pos-tab-btn').removeClass('active');
+        $('#featured-filter').addClass('active');
+    });
+    
+    $('#category-filter-legacy').on('click', function() {
+        $('.pos-tab-btn').removeClass('active');
+        $('#category-filter').addClass('active');
+    });
+    
+    $('#ppn-filter-legacy').on('click', function() {
+        $('.pos-tab-btn').removeClass('active');
+        $('#ppn-filter').addClass('active');
+    });
+    
+    // ========== Scan Barcode Button ==========
+    $('#scan-barcode-btn').on('click', function() {
+        // Trigger existing barcode scanner
+        if (typeof barcode === 'function') {
+            barcode();
+        } else {
+            // Fallback to existing barcode button
+            $('button[onclick="barcode()"]').trigger('click');
+        }
+    });
+    
+    // ========== Product Search ==========
+    $('#product-search').on('keyup', function() {
+        var searchTerm = $(this).val();
+        // Trigger existing product search
+        $('#lims_productcodeSearch').val(searchTerm).trigger('keyup');
+    });
+    
+    // ========== Sync Totals ==========
+    function updateModernTotals() {
+        // Get values from existing totals
+        var subtotalText = $('#subtotal').text() || '$0.00';
+        var discountText = $('#discount').text() || '$0.00';
+        var taxText = $('#tax').text() || '$0.00';
+        var grandTotalText = $('#grand-total').text() || $('#grand-total-m').text() || '$0.00';
+        
+        // Extract numeric values
+        var subtotal = parseFloat(subtotalText.replace(/[$,]/g, '')) || 0;
+        var discount = parseFloat(discountText.replace(/[$,]/g, '')) || 0;
+        var tax = parseFloat(taxText.replace(/[$,]/g, '')) || 0;
+        var grandTotal = parseFloat(grandTotalText.replace(/[$,]/g, '')) || 0;
+        
+        // Format function (use existing if available, otherwise create simple one)
+        var formatPrice = typeof formatPriceWithCommas === 'function' ? formatPriceWithCommas : function(val, dec) {
+            return parseFloat(val).toFixed(dec || 2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        };
+        
+        var decimal = {{ $general_setting->decimal ?? 2 }};
+        
+        // Update modern UI totals
+        $('#pos-total-value').text('$' + formatPrice(subtotal, decimal));
+        $('#pos-discount-value').text('-$' + formatPrice(discount, decimal));
+        $('#pos-tax-value').text('$' + formatPrice(tax, decimal));
+        $('#pos-grand-total-display').text('$' + formatPrice(grandTotal, decimal));
+    }
+    
+    // Watch for changes in totals and update modern UI
+    var totalsObserver = new MutationObserver(function(mutations) {
+        updateModernTotals();
+    });
+    
+    // Observe the totals elements
+    var subtotalEl = document.getElementById('subtotal');
+    var discountEl = document.getElementById('discount');
+    var taxEl = document.getElementById('tax');
+    var grandTotalEl = document.getElementById('grand-total');
+    
+    if (subtotalEl) {
+        totalsObserver.observe(subtotalEl, { childList: true, characterData: true, subtree: true });
+    }
+    if (discountEl) {
+        totalsObserver.observe(discountEl, { childList: true, characterData: true, subtree: true });
+    }
+    if (taxEl) {
+        totalsObserver.observe(taxEl, { childList: true, characterData: true, subtree: true });
+    }
+    if (grandTotalEl) {
+        totalsObserver.observe(grandTotalEl, { childList: true, characterData: true, subtree: true });
+    }
+    
+    // Also watch for calculateTotal and calculateGrandTotal calls
+    var originalCalculateTotal = window.calculateTotal;
+    var originalCalculateGrandTotal = window.calculateGrandTotal;
+    
+    if (typeof calculateTotal === 'function') {
+        window.calculateTotal = function() {
+            var result = originalCalculateTotal.apply(this, arguments);
+            setTimeout(updateModernTotals, 100);
+            return result;
+        };
+    }
+    
+    if (typeof calculateGrandTotal === 'function') {
+        window.calculateGrandTotal = function() {
+            var result = originalCalculateGrandTotal.apply(this, arguments);
+            setTimeout(updateModernTotals, 100);
+            return result;
+        };
+    }
+    
+    // Initial update
+    setTimeout(updateModernTotals, 500);
+    // Also update on interval to catch any missed updates
+    setInterval(updateModernTotals, 2000);
+    
+    // ========== Payment Method Selection ==========
+    $('.pos-payment-card-btn').on('click', function() {
+        var paymentMethod = $(this).data('payment');
+        
+        // Update UI
+        $('.pos-payment-card-btn').removeClass('active cash').addClass('inactive');
+        $(this).removeClass('inactive').addClass('active cash');
+        
+        // Trigger appropriate payment button
+        if (paymentMethod === 'cash') {
+            $('#cash-btn').trigger('click');
+        } else if (paymentMethod === 'card') {
+            $('#card-qr-btn').trigger('click');
+        } else if (paymentMethod === 'credit') {
+            // Handle credit sale
+            if ($('#credit-card-btn').length) {
+                $('#credit-card-btn').trigger('click');
+            }
+        } else if (paymentMethod === 'wallet') {
+            // Handle wallet payment
+            if ($('#deposit-btn').length) {
+                $('#deposit-btn').trigger('click');
+            }
+        }
+    });
+    
+    // ========== Process Payment Button ==========
+    $('#process-payment-btn-modern').on('click', function() {
+        // Trigger cash payment by default (or selected payment method)
+        var selectedPayment = $('.pos-payment-card-btn.active').data('payment');
+        if (selectedPayment === 'cash') {
+            $('#cash-btn').trigger('click');
+        } else if (selectedPayment === 'card') {
+            $('#card-qr-btn').trigger('click');
+        } else {
+            // Default to cash
+            $('#cash-btn').trigger('click');
+        }
+    });
+    
+    // ========== Action Buttons ==========
+    // Hold Button
+    $('#draft-btn-modern').on('click', function() {
+        $('#draft-btn').trigger('click');
+    });
+    
+    // Cancel Button
+    $('#cancel-btn-modern').on('click', function() {
+        if (confirmCancel()) {
+            $('#cancel-btn').trigger('click');
+        }
+    });
+    
+    // Recent Transactions
+    $('#recent-transactions-btn').on('click', function() {
+        $('#recentTransaction').modal('show');
+    });
+    
+    // Print Last Receipt
+    $('#print-last-receipt-btn').on('click', function(e) {
+        e.preventDefault();
+        window.location.href = '{{route("sales.printLastReciept")}}';
+    });
+    
+    // Cash Register Details
+    $('#register-details-btn-modern').on('click', function() {
+        $('#register-details-btn').trigger('click');
+    });
+    
+    // Today's Sale & Profit
+    $('#today-sale-profit-btn-modern').on('click', function() {
+        if ($('#today-sale-btn').length) {
+            $('#today-sale-btn').trigger('click');
+        } else if ($('#today-profit-btn').length) {
+            $('#today-profit-btn').trigger('click');
+        }
+    });
+    
+    // ========== Customer Name Sync ==========
+    $('#customer_id').on('change', function() {
+        var selectedText = $(this).find('option:selected').text();
+        var customerName = selectedText.split('(')[0].trim();
+        $('#customer-name-input').val(customerName);
+    });
+    
+    // Sync from modern input to select (if user types)
+    $('#customer-name-input').on('blur', function() {
+        var inputValue = $(this).val();
+        if (inputValue) {
+            // Try to find matching customer
+            var $option = $('#customer_id option').filter(function() {
+                return $(this).text().toLowerCase().includes(inputValue.toLowerCase());
+            }).first();
+            if ($option.length) {
+                $('#customer_id').val($option.val()).trigger('change');
+                $('#customer_id').selectpicker('refresh');
+            }
+        }
+    });
+    
+    // ========== Reference Number Sync ==========
+    $('#reference-no-modern').on('change blur', function() {
+        $('#reference-no').val($(this).val());
+    });
+    
+    $('#reference-no').on('change', function() {
+        $('#reference-no-modern').val($(this).val());
+    });
+    
+    // ========== Location Dropdown ==========
+    $('.location-item').on('click', function(e) {
+        e.preventDefault();
+        var warehouseId = $(this).data('warehouse-id');
+        var warehouseName = $(this).data('warehouse-name');
+        
+        $('#selected-location').text(warehouseName);
+        $('#warehouse_id').val(warehouseId).trigger('change');
+        $('#warehouse_id').selectpicker('refresh');
+    });
+    
+    // ========== Currency Dropdown ==========
+    $('.currency-item').on('click', function(e) {
+        e.preventDefault();
+        var currencyId = $(this).data('currency-id');
+        var currencyCode = $(this).data('currency-code');
+        var currencyRate = $(this).data('currency-rate');
+        
+        $('#selected-currency').text(currencyCode);
+        $('#currency').val(currencyId).trigger('change');
+        $('#currency').selectpicker('refresh');
+    });
+    
+    // ========== Add Coupon Button ==========
+    $('#add-coupon-btn').on('click', function() {
+        $('#coupon-modal').modal('show');
+    });
+    
+    // ========== Update Cart Display ==========
+    function updateModernCartDisplay() {
+        var $cartItems = $('#tbody-id tr');
+        var $modernCart = $('#pos-cart-items');
+        
+        // Clear existing modern cart items (except the hidden legacy table)
+        $modernCart.find('.pos-cart-item-modern').remove();
+        
+        if ($cartItems.length === 0) {
+            return;
+        }
+        
+        $cartItems.each(function(index) {
+            var $row = $(this);
+            var productName = $row.find('.product-title').text().trim() || $row.find('td:first').text().trim();
+            var price = $row.find('.product-price').text().trim() || $row.find('td').eq(1).text().trim();
+            var qty = $row.find('.qty').val() || '1';
+            var subtotal = $row.find('.sub-total').text().trim() || $row.find('td').last().text().trim();
+            var stock = $row.find('.stock').text().trim() || '';
+            
+            // Try to get stock from product data attribute or other sources
+            if (!stock) {
+                var productId = $row.find('.product-id').val() || $row.data('product-id');
+                // Stock might be in a data attribute
+                stock = $row.data('stock') || '';
+            }
+            
+            // Extract stock number if available
+            var stockMatch = stock.toString().match(/\d+/);
+            var stockValue = stockMatch ? stockMatch[0] : '';
+            
+            // Escape HTML to prevent XSS
+            var escapeHtml = function(text) {
+                var map = {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#039;'
+                };
+                return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+            };
+            
+            var cartItemHtml = '<div class="pos-cart-item pos-cart-item-modern">' +
+                '<div class="pos-cart-item-info">' +
+                    '<div class="pos-cart-item-name">' + escapeHtml(productName) + '</div>' +
+                    (stockValue ? '<div class="pos-cart-item-stock">Stock: ' + escapeHtml(stockValue) + '</div>' : '') +
+                    '<div class="pos-cart-item-note" data-row="' + index + '">' +
+                        '<i class="dripicons-plus"></i>' +
+                        '<span>Add Note</span>' +
+                    '</div>' +
+                '</div>' +
+                '<div style="display: flex; align-items: center; width: 360px;">' +
+                    '<div class="pos-cart-item-price">' + escapeHtml(price) + '</div>' +
+                    '<div class="pos-cart-item-qty">' +
+                        '<div class="pos-qty-controls">' +
+                            '<div class="pos-qty-btn minus-btn" data-row="' + index + '">' +
+                                '<i class="dripicons-minus"></i>' +
+                            '</div>' +
+                            '<div class="pos-qty-value">' + escapeHtml(qty) + '</div>' +
+                            '<div class="pos-qty-btn plus-btn" data-row="' + index + '">' +
+                                '<i class="dripicons-plus"></i>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="pos-cart-item-remove remove-btn" data-row="' + index + '">Remove</div>' +
+                    '</div>' +
+                    '<div class="pos-cart-item-subtotal">' + escapeHtml(subtotal) + '</div>' +
+                '</div>' +
+            '</div>';
+            
+            $modernCart.append(cartItemHtml);
+        });
+    }
+    
+    // Watch for cart changes
+    var cartObserver = new MutationObserver(function(mutations) {
+        setTimeout(updateModernCartDisplay, 100);
+    });
+    
+    var tbodyEl = document.getElementById('tbody-id');
+    if (tbodyEl) {
+        cartObserver.observe(tbodyEl, { childList: true, subtree: true, attributes: true });
+    }
+    
+    // Also listen for DOM changes in the table
+    $(document).on('DOMNodeInserted DOMNodeRemoved', '#tbody-id', function() {
+        setTimeout(updateModernCartDisplay, 100);
+    });
+    
+    // Initial cart update
+    setTimeout(updateModernCartDisplay, 1000);
+    // Periodic update to catch any missed changes
+    setInterval(updateModernCartDisplay, 3000);
+    
+    // ========== Quantity Controls ==========
+    $(document).on('click', '.pos-qty-btn.minus-btn', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var rowIndex = $(this).data('row');
+        var $row = $('#tbody-id tr').eq(rowIndex);
+        if ($row.length === 0) return;
+        
+        var $qtyInput = $row.find('.qty');
+        var currentQty = parseFloat($qtyInput.val()) || 1;
+        if (currentQty > 1) {
+            $qtyInput.val(currentQty - 1).trigger('change');
+            // Also trigger keyup to ensure calculation
+            $qtyInput.trigger('keyup');
+        }
+    });
+    
+    $(document).on('click', '.pos-qty-btn.plus-btn', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var rowIndex = $(this).data('row');
+        var $row = $('#tbody-id tr').eq(rowIndex);
+        if ($row.length === 0) return;
+        
+        var $qtyInput = $row.find('.qty');
+        var currentQty = parseFloat($qtyInput.val()) || 1;
+        $qtyInput.val(currentQty + 1).trigger('change');
+        // Also trigger keyup to ensure calculation
+        $qtyInput.trigger('keyup');
+    });
+    
+    // ========== Remove Item ==========
+    $(document).on('click', '.pos-cart-item-remove.remove-btn', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var rowIndex = $(this).data('row');
+        var $row = $('#tbody-id tr').eq(rowIndex);
+        if ($row.length === 0) return;
+        
+        var $deleteBtn = $row.find('.ibtnDel');
+        if ($deleteBtn.length) {
+            $deleteBtn.trigger('click');
+        } else {
+            // Fallback: remove the row directly
+            $row.remove();
+            if (typeof calculateTotal === 'function') {
+                calculateTotal();
+            }
+        }
+    });
+    
+    // ========== Order Number Update ==========
+    function updateOrderNumber() {
+        // Get order number from reference or generate
+        var refNo = $('#reference-no-modern').val() || $('#reference-no').val();
+        if (refNo) {
+            $('#order-number').text('#' + refNo);
+        } else {
+            // Generate or use existing order number
+            var orderNum = 'ORD-' + Date.now().toString().slice(-4);
+            $('#order-number').text('#' + orderNum);
+        }
+    }
+    
+    $('#reference-no-modern, #reference-no').on('change blur', updateOrderNumber);
+    updateOrderNumber();
+    
+    // ========== Sync customer name on page load ==========
+    setTimeout(function() {
+        var $selectedCustomer = $('#customer_id option:selected');
+        if ($selectedCustomer.length) {
+            var customerName = $selectedCustomer.text().split('(')[0].trim();
+            $('#customer-name-input').val(customerName);
+        }
+    }, 500);
+    
+    // ========== Product Grid Styling ==========
+    // Ensure product cards in grid use modern styling
+    $(document).on('DOMNodeInserted', '.product-grid', function() {
+        setTimeout(function() {
+            $('.product-grid > div').each(function() {
+                if (!$(this).hasClass('pos-product-card')) {
+                    $(this).addClass('pos-product-card');
+                    // Wrap content if needed
+                    var $img = $(this).find('img').first();
+                    if ($img.length && !$img.parent().hasClass('pos-product-image')) {
+                        $img.wrap('<div class="pos-product-image"></div>');
+                    }
+                }
+            });
+        }, 100);
+    });
+    
+    // ========== Ensure all existing functionality still works ==========
+    // Make sure legacy buttons trigger modern UI updates
+    var originalAddProduct = window.addProduct;
+    if (typeof addProduct === 'function') {
+        window.addProduct = function() {
+            var result = originalAddProduct.apply(this, arguments);
+            setTimeout(function() {
+                updateModernCartDisplay();
+                updateModernTotals();
+            }, 200);
+            return result;
+        };
+    }
+    
+    // Update totals when any input changes
+    $(document).on('change keyup', '.qty, .discount-value, .tax-value', function() {
+        setTimeout(updateModernTotals, 100);
+        setTimeout(updateModernCartDisplay, 200);
+    });
+    
+    // ========== Header Dropdown Functionality ==========
+    // Make header dropdowns work properly
+    $('.pos-dropdown-input').on('click', function(e) {
+        e.stopPropagation();
+        var $dropdown = $(this).next('.dropdown-menu');
+        if ($dropdown.length) {
+            $('.dropdown-menu').not($dropdown).removeClass('show');
+            $dropdown.toggleClass('show');
+        }
+    });
+    
+    // Close dropdowns when clicking outside
+    $(document).on('click', function(e) {
+        if (!$(e.target).closest('.pos-dropdown-modern').length) {
+            $('.dropdown-menu').removeClass('show');
+        }
+    });
+    
+    // ========== Fullscreen Button ==========
+    $('#btnFullscreen').on('click', function(e) {
+        e.preventDefault();
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => {
+                console.log('Error attempting to enable fullscreen:', err);
+            });
+        } else {
+            document.exitFullscreen();
+        }
+    });
+    
 });
 </script>
 
