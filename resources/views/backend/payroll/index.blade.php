@@ -1712,7 +1712,7 @@
         ],
         'select': { style: 'multi',  selector: 'td:first-child'},
         'lengthMenu': [[10, 25, 50, -1], [10, 25, 50, "All"]],
-        dom: '<"row"lf>rtip',
+        dom: '<"row"lf><"d-none"B>rtip',
         buttons: [
             {
                 extend: 'pdf',
@@ -1765,7 +1765,7 @@
                 },
                 action: function(e, dt, button, config) {
                     datatable_sum(dt, true);
-                    $.fn.dataTable.ext.buttons.csvHtml5.action.call(this, e, dt, button, config);
+                    $.fn.dataTable.ext.buttons.print.action.call(this, e, dt, button, config);
                     datatable_sum(dt, false);
                 },
                 footer:true

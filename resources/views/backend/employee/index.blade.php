@@ -3113,11 +3113,7 @@
             }
             
             if (buttonIndex >= 0) {
-                // Trigger the button action
-                var button = table.button(buttonIndex);
-                if (button && button[0] && button[0].action) {
-                    button[0].action.call(button[0], e, table, button[0].node, button[0].conf);
-                }
+                table.button(buttonIndex).trigger();
             }
         });
 
@@ -3297,7 +3293,7 @@
         'lengthMenu': [[10, 25, 50, -1], [10, 25, 50, "All"]],
         'pageLength': 10,
         'pagingType': 'simple_numbers',
-        dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f>>rt',
+        dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f><"d-none"B>>rt',
         buttons: [
             {
                 extend: 'pdf',
@@ -3382,7 +3378,6 @@
                 exportOptions: {
                     columns: ':visible:Not(.not-exported)',
                     rows: ':visible',
-                    stripHtml: false
                 },
             },
             {

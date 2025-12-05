@@ -509,7 +509,7 @@
         'lengthMenu': [[10, 25, 50, -1], [10, 25, 50, "All"]],
         'pageLength': 10,
         'pagingType': 'simple_numbers',
-        dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f>>rt',
+        dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f><"d-none"B>>rt',
         buttons: [
             {
                 extend: 'pdf',
@@ -747,21 +747,27 @@
     $(document).on('click', '#category-export-dropdown .product-export-option', function(e) {
         e.stopPropagation();
         var exportType = $(this).data('export');
-        var button = categoryTable.button('.buttons-' + exportType);
-        if (button.length) {
-            button[0].trigger();
-        } else {
-            // Fallback for different button configurations
-            if (exportType === 'pdf') {
-                categoryTable.button('.buttons-pdf').trigger();
-            } else if (exportType === 'xlsx') {
-                categoryTable.button('.buttons-excel').trigger();
-            } else if (exportType === 'csv') {
-                categoryTable.button('.buttons-csv').trigger();
-            } else if (exportType === 'print') {
-                categoryTable.button('.buttons-print').trigger();
-            }
+        
+        var buttonIndex = -1;
+        switch(exportType) {
+            case 'pdf':
+                buttonIndex = 0;
+                break;
+            case 'xlsx':
+                buttonIndex = 1;
+                break;
+            case 'csv':
+                buttonIndex = 2;
+                break;
+            case 'print':
+                buttonIndex = 3;
+                break;
         }
+        
+        if (buttonIndex >= 0) {
+            categoryTable.button(buttonIndex).trigger();
+        }
+        
         $('#category-export-dropdown').removeClass('show');
     });
 

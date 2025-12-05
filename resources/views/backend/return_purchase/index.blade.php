@@ -359,7 +359,7 @@
         'pageLength': 10,
         'pagingType': 'simple_numbers',
         rowId: 'ObjectID',
-        dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f>>rt',
+        dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f><"d-none"B>>rt',
         buttons: [
             {
                 extend: 'pdf',
