@@ -222,6 +222,9 @@
         #add-payment .modal-body { padding: 1rem 0.5rem; }
         #add-payment .col-md-2.bg-info { min-height: 220px; }
     }
+    .modal-content form{
+        width: 100%;
+    }
     /* Ensure grand total sits flush with payment options */
     .payment-amount { margin-bottom: 0 !important; }
     .payment-options { margin-top: 0 !important; }
@@ -879,24 +882,71 @@
         cursor: pointer;
         transition: all 0.2s;
     }
-    .pos-payment-card-btn.cash {
-        background: #DBE8FE;
-        border: 1px solid #92C0FE;
-        box-shadow: inset 0px 1.5px 0.5px 0px rgba(255, 255, 255, 0.3);
-    }
+    
+    /* Default state for all payment buttons */
+    .pos-payment-card-btn.cash,
     .pos-payment-card-btn.inactive {
         background: #FFFFFF;
         border: 1px solid #E5E7EB;
     }
-    .pos-payment-card-btn i {
+    
+    /* Hover effects for all payment methods */
+    .pos-payment-card-btn.cash:hover,
+    .pos-payment-card-btn[data-payment="card"]:hover,
+    .pos-payment-card-btn[data-payment="credit"]:hover,
+    .pos-payment-card-btn[data-payment="wallet"]:hover {
+        background: #DBE8FE;
+        border: 1px solid #92C0FE;
+        box-shadow: inset 0px 1.5px 0.5px 0px rgba(255, 255, 255, 0.3);
+    }
+    
+    /* Active state - same as default */
+    .pos-payment-card-btn.cash.active,
+    .pos-payment-card-btn.active {
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+    }
+    
+    /* Active state hover */
+    .pos-payment-card-btn.cash.active:hover,
+    .pos-payment-card-btn.active:hover {
+        background: #DBE8FE;
+        border: 1px solid #92C0FE;
+        box-shadow: inset 0px 1.5px 0.5px 0px rgba(255, 255, 255, 0.3);
+    }
+    
+    /* Icon and SVG styling - centered */
+    .pos-payment-card-btn i,
+    .pos-payment-card-btn svg {
         font-size: 40px;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        padding: 0;
     }
-    .pos-payment-card-btn.cash i {
-        color: #2D71F8;
-    }
-    .pos-payment-card-btn.inactive i {
+    
+    /* Default icon color */
+    .pos-payment-card-btn i,
+    .pos-payment-card-btn svg {
         color: #030712;
     }
+    
+    /* Hover icon color for all payment methods */
+    .pos-payment-card-btn.cash:hover i,
+    .pos-payment-card-btn.cash:hover svg,
+    .pos-payment-card-btn[data-payment="card"]:hover i,
+    .pos-payment-card-btn[data-payment="card"]:hover svg,
+    .pos-payment-card-btn[data-payment="credit"]:hover i,
+    .pos-payment-card-btn[data-payment="credit"]:hover svg,
+    .pos-payment-card-btn[data-payment="wallet"]:hover i,
+    .pos-payment-card-btn[data-payment="wallet"]:hover svg {
+        color: #2D71F8;
+    }
+    
+    /* Label styling */
     .pos-payment-card-label {
         font-family: 'Geist', sans-serif;
         font-size: 14px;
@@ -904,11 +954,18 @@
         letter-spacing: -0.14px;
         line-height: 1.5;
     }
-    .pos-payment-card-btn.cash + .pos-payment-card-label {
-        color: #2D71F8;
-    }
-    .pos-payment-card-btn.inactive + .pos-payment-card-label {
+    
+    /* Default label color */
+    .pos-payment-card-btn + .pos-payment-card-label {
         color: #030712;
+    }
+    
+    /* Hover label color for all payment methods */
+    .pos-payment-card-btn.cash:hover + .pos-payment-card-label,
+    .pos-payment-card-btn[data-payment="card"]:hover + .pos-payment-card-label,
+    .pos-payment-card-btn[data-payment="credit"]:hover + .pos-payment-card-label,
+    .pos-payment-card-btn[data-payment="wallet"]:hover + .pos-payment-card-label {
+        color: #2D71F8;
     }
     .pos-grand-total {
         border-top: 1px solid #E5E7EB;
@@ -1061,6 +1118,325 @@
         font-weight: 500;
         color: #B22E23;
         letter-spacing: -0.16px;
+    }
+    
+    /* Customer Modal Modern UI - Matching Category Modal */
+    #addCustomer .modal-dialog {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(100% - 1rem);
+        margin: 0.5rem auto;
+    }
+    
+    #addCustomer .modal-content {
+        display: flex;
+        width: 656px;
+        flex-direction: column;
+        align-items: flex-start;
+        flex-shrink: 0;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    #addCustomer .modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    #addCustomer .modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    #addCustomer .close {
+        width: 20px;
+        height: 20px;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        opacity: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #addCustomer .close:hover {
+        opacity: 0.7;
+    }
+
+    #addCustomer .close svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    #addCustomer .modal-body {
+        padding: 24px;
+        width: 100%;
+    }
+
+    #addCustomer .edit-modal-form-row {
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+        margin-bottom: 24px;
+        width: 100%;
+    }
+
+    #addCustomer .edit-modal-form-row:last-of-type {
+        margin-bottom: 0;
+    }
+
+    #addCustomer .edit-modal-form-row .form-group {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        flex: 1 0 0;
+        margin-bottom: 0;
+    }
+
+    #addCustomer .category-modal-label {
+        display: flex;
+        height: 21px;
+        flex-direction: column;
+        justify-content: center;
+        align-self: stretch;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    #addCustomer .category-modal-input {
+        display: flex;
+        height: 48px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        width: 100%;
+    }
+
+    #addCustomer .category-modal-input:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    #addCustomer .category-modal-select {
+        display: flex;
+        height: 48px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    #addCustomer .category-submit-btn-container {
+        display: flex;
+        padding: 24px 0 0 0;
+        align-items: flex-start;
+        gap: 16px;
+        align-self: stretch;
+    }
+
+    #addCustomer .category-submit-btn {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+        border-radius: 12px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    #addCustomer .category-submit-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    #addCustomer .category-submit-btn:active {
+        background: #1a5bc4;
+        box-shadow: 0 0 0 1px #164fa0, 0 0 0 2px #0c4088, 0 3px 1px 0 rgba(16, 24, 40, 0.1);
+    }
+
+    #addCustomer .category-submit-btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
+    }
+    
+    /* Autocomplete styling - Clean white design matching modal */
+    .ui-autocomplete {
+        background: #FFFFFF !important;
+        background-color: #FFFFFF !important;
+        border: 1px solid #E5E7EB !important;
+        border-radius: 12px !important;
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20) !important;
+        max-height: 300px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        z-index: 99999 !important;
+        padding: 8px !important;
+        margin-top: 4px;
+        width: auto !important;
+        min-width: 200px;
+        max-width: 400px;
+    }
+    
+    /* Ensure autocomplete is positioned correctly */
+    .ui-autocomplete.ui-widget-content {
+        position: absolute;
+        background: #FFFFFF !important;
+        background-color: #FFFFFF !important;
+        color: #030712 !important;
+    }
+    
+    /* Override jQuery UI default dark styles */
+    .ui-autocomplete.ui-widget,
+    .ui-autocomplete.ui-widget-content,
+    .ui-autocomplete.ui-widget-header {
+        background: #FFFFFF !important;
+        background-color: #FFFFFF !important;
+        color: #030712 !important;
+        border-color: #E5E7EB !important;
+    }
+    
+    .ui-autocomplete .ui-menu-item {
+        padding: 0;
+        margin: 0;
+        background: transparent !important;
+    }
+    
+    .ui-autocomplete .ui-menu-item-wrapper {
+        padding: 12px 16px !important;
+        font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-size: 14px !important;
+        font-weight: 400 !important;
+        color: #030712 !important;
+        background: #FFFFFF !important;
+        background-color: #FFFFFF !important;
+        border-bottom: 1px solid #E5E7EB !important;
+        cursor: pointer;
+        border-radius: 8px;
+        margin-bottom: 4px;
+        transition: background 0.2s ease;
+    }
+    
+    .ui-autocomplete .ui-menu-item:last-child .ui-menu-item-wrapper {
+        border-bottom: none !important;
+        margin-bottom: 0;
+    }
+    
+    .ui-autocomplete .ui-menu-item-wrapper:hover,
+    .ui-autocomplete .ui-menu-item-wrapper.ui-state-active,
+    .ui-autocomplete .ui-menu-item-wrapper.ui-state-hover {
+        background: #F3F4F6 !important;
+        background-color: #F3F4F6 !important;
+        color: #030712 !important;
+        border-color: transparent !important;
+    }
+    
+    .ui-autocomplete .ui-menu-item-wrapper.ui-state-focus {
+        background: #F3F4F6 !important;
+        background-color: #F3F4F6 !important;
+        color: #030712 !important;
+        border-color: transparent !important;
+    }
+    
+    /* Override any dark theme styles */
+    .ui-autocomplete * {
+        color: #030712 !important;
+    }
+    
+    .ui-autocomplete .ui-menu-item-wrapper * {
+        color: #030712 !important;
+    }
+    
+    /* Hide browser autocomplete dropdown - Safari specific */
+    input#customer-name-input::-webkit-contacts-auto-fill-button,
+    input#customer-name-input::-webkit-credentials-auto-fill-button {
+        visibility: hidden !important;
+        display: none !important;
+        pointer-events: none !important;
+        height: 0 !important;
+        width: 0 !important;
+        margin: 0 !important;
+        opacity: 0 !important;
+    }
+    
+    /* Prevent Safari autocomplete dropdown from appearing */
+    input#customer-name-input::-webkit-autofill-preview {
+        display: none !important;
+        visibility: hidden !important;
+    }
+    
+    /* Hide Safari's autocomplete suggestions */
+    input#customer-name-input::-webkit-list-button {
+        display: none !important;
+    }
+    
+    /* Prevent browser autocomplete styling */
+    input#customer-name-input:-webkit-autofill,
+    input#customer-name-input:-webkit-autofill:hover,
+    input#customer-name-input:-webkit-autofill:focus,
+    input#customer-name-input:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 30px white inset !important;
+        box-shadow: 0 0 0 30px white inset !important;
+        -webkit-text-fill-color: #030712 !important;
+        background-color: #FFFFFF !important;
+    }
+    
+    /* Additional Safari autocomplete prevention */
+    input#customer-name-input[autocomplete="off"],
+    input#customer-name-input[autocomplete="new-password"] {
+        -webkit-appearance: none !important;
     }
 </style>
 @endpush
@@ -2294,45 +2670,58 @@
                             {!! Form::open(['route' => 'customer.store', 'method' => 'post', 'files' => true, 'id' => 'customer-form']) !!}
                             <div class="modal-header">
                                 <h5 id="exampleModalLabel" class="modal-title">{{__('db.Add Customer')}}</h5>
-                                <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+                                <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                                    <span aria-hidden="true">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                </button>
                             </div>
                             <div class="modal-body">
-                                <p class="italic"><small>{{__('db.The field labels marked with * are required input fields')}}.</small></p>
-                                <div class="form-group">
-                                    <label>{{__('db.Customer Group')}} *</strong> </label>
-                                    <select required class="form-control selectpicker" name="customer_group_id">
+                                <div class="edit-modal-form-row">
+                                    <div class="col-md-12 form-group">
+                                        <label class="category-modal-label">{{__('db.Customer Group')}} *</label>
+                                        <select required class="form-control selectpicker category-modal-select" name="customer_group_id">
                                         @foreach($lims_customer_group_all as $customer_group)
                                         <option value="{{$customer_group->id}}">{{$customer_group->name}}</option>
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="form-group">
-                                    <label>{{__('db.name')}} *</strong> </label>
-                                    <input type="text" name="customer_name" required class="form-control">
                                 </div>
-                                <div class="form-group">
-                                    <label>{{__('db.Email')}}</label>
-                                    <input type="text" name="email" placeholder="example@example.com" class="form-control">
+                                <div class="edit-modal-form-row">
+                                    <div class="col-md-12 form-group">
+                                        <label class="category-modal-label">{{__('db.name')}} *</label>
+                                        <input type="text" name="customer_name" required class="form-control category-modal-input" placeholder="Enter customer name">
                                 </div>
-                                <div class="form-group">
-                                    <label>{{__('db.Phone Number')}} *</label>
-                                    <input type="text" name="phone_number" required class="form-control">
                                 </div>
-                                <div class="form-group">
-                                    <label>{{__('db.Address')}}</label>
-                                    <input type="text" name="address" required class="form-control">
+                                <div class="edit-modal-form-row">
+                                    <div class="col-md-6 form-group">
+                                        <label class="category-modal-label">{{__('db.Email')}}</label>
+                                        <input type="text" name="email" placeholder="example@example.com" class="form-control category-modal-input">
                                 </div>
-                                <div class="form-group">
-                                    <label>{{__('db.City')}}</label>
-                                    <input type="text" name="city" required class="form-control">
+                                    <div class="col-md-6 form-group">
+                                        <label class="category-modal-label">{{__('db.Phone Number')}} *</label>
+                                        <input type="text" name="phone_number" required class="form-control category-modal-input" placeholder="Enter phone number">
                                 </div>
-                                <div class="form-group">
+                                </div>
+                                <div class="edit-modal-form-row">
+                                    <div class="col-md-6 form-group">
+                                        <label class="category-modal-label">{{__('db.Address')}}</label>
+                                        <input type="text" name="address" class="form-control category-modal-input" placeholder="Enter address">
+                                    </div>
+                                    <div class="col-md-6 form-group">
+                                        <label class="category-modal-label">{{__('db.City')}}</label>
+                                        <input type="text" name="city" class="form-control category-modal-input" placeholder="Enter city">
+                                    </div>
+                                </div>
                                     <input type="hidden" name="pos" value="1">
-                                    <button type="button" class="btn btn-primary customer-submit-btn">{{__('db.submit')}}</button>
-
+                                <div class="category-submit-btn-container">
+                                    <button type="button" class="category-submit-btn customer-submit-btn">{{__('db.Add Customer')}}</button>
                                 </div>
                             </div>
-                            {{ Form::close() }}
+                            {!! Form::close() !!}
                         </div>
                     </div>
                 </div>
@@ -2698,7 +3087,7 @@
                             <div class="pos-form-input-wrapper">
                                 <div class="pos-form-input">
                                     <i class="dripicons-user"></i>
-                                    <input type="text" id="customer-name-input" placeholder="Enter customer name" value="">
+                                    <input type="text" id="customer-name-input" placeholder="Enter customer name" value="" autocomplete="off" autocomplete="new-password" data-1p-ignore="true" data-lpignore="true" data-form-type="other" name="customer-search" spellcheck="false">
                                 </div>
                                 <button type="button" class="pos-form-add-btn" data-toggle="modal" data-target="#addCustomer">
                                     <i class="dripicons-plus"></i>
@@ -2718,7 +3107,13 @@
                                 <div class="pos-payment-row">
                                     <div class="pos-payment-card">
                                         <div class="pos-payment-card-btn cash active" data-payment="cash">
-                                            <i class="dripicons-money"></i>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+                                                <path d="M29.1666 26.6665H31.6666C33.9678 26.6665 35.8333 24.801 35.8333 22.4998V10.8332C35.8333 8.53198 33.9678 6.6665 31.6666 6.6665L13.3333 6.6665C11.0321 6.6665 9.16663 8.53198 9.16663 10.8332V13.3332" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <rect x="4.16663" y="13.3335" width="25" height="20" rx="2.87286" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <circle cx="16.6666" cy="23.3335" r="2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M24.1667 21.6665V24.9998" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M9.16671 21.6665V24.9998" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
                                         </div>
                                         <div class="pos-payment-card-label">Cash</div>
                                     </div>
@@ -4337,20 +4732,103 @@ $(document).ready(function(){
         updateChange();
     });
 
-    $('.customer-submit-btn').on("click", function() {
+    // Customer submit handler with double-submission prevention
+    $(document).off('click', '.customer-submit-btn').on("click", '.customer-submit-btn', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $btn = $(this);
+        
+        // Prevent double submission
+        if ($btn.data('submitting')) {
+            return false;
+        }
+        $btn.data('submitting', true);
+        $btn.prop('disabled', true);
+        
+        // Get form values
+        var customerGroupId = $('#customer-form select[name="customer_group_id"]').val();
+        var customerName = $('#customer-form input[name="customer_name"]').val().trim();
+        var phoneNumber = $('#customer-form input[name="phone_number"]').val().trim();
+        
+        if (!customerGroupId || !customerName || !phoneNumber) {
+            alert('Please fill in all required fields: Customer Group, Name, and Phone Number');
+            $btn.data('submitting', false);
+            $btn.prop('disabled', false);
+            return false;
+        }
+        
+        // Build form data
+        var formData = {
+            customer_group_id: customerGroupId,
+            customer_name: customerName,
+            phone_number: phoneNumber,
+            email: $('#customer-form input[name="email"]').val().trim(),
+            address: $('#customer-form input[name="address"]').val().trim(),
+            city: $('#customer-form input[name="city"]').val().trim(),
+            pos: 1,
+            _token: $('meta[name="csrf-token"]').attr('content')
+        };
+        
         $.ajax({
             type:'POST',
             url:'{{route('customer.store')}}',
-            data: $("#customer-form").serialize(),
+            data: formData,
             success:function(response) {
                 key = response['id'];
                 value = response['name']+' ['+response['phone_number']+']';
                 $('select[name="customer_id"]').append('<option value="'+ key +'">'+ value +'</option>');
                 $('select[name="customer_id"]').val(key);
                 $('.selectpicker').selectpicker('refresh');
+                
+                // Update autocomplete arrays
+                var customerName = response['name'];
+                if (typeof customerArray !== 'undefined' && typeof customerDataMap !== 'undefined') {
+                    customerArray.push(customerName);
+                    customerDataMap[customerName] = {
+                        id: key,
+                        fullText: value
+                    };
+                    
+                    // Update datalist if using fallback
+                    if ($('#customer-autocomplete-list').length) {
+                        $('#customer-autocomplete-list').append('<option value="' + customerName + '">');
+                    }
+                }
+                
+                // Update customer name input
+                $('#customer-name-input').val(customerName);
+                
+                // Reset customer form
+                $("#customer-form")[0].reset();
+                $('.selectpicker').selectpicker('refresh');
+                
                 $("#addCustomer").modal('hide');
+                
+                // Re-enable button
+                $btn.data('submitting', false);
+                $btn.prop('disabled', false);
+            },
+            error: function(xhr) {
+                console.error('Error:', xhr);
+                var errors = '';
+                if (xhr.responseJSON && xhr.responseJSON.errors) {
+                    $.each(xhr.responseJSON.errors, function(key, value) {
+                        errors += value[0] + '\n';
+                    });
+                } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errors = xhr.responseJSON.message;
+                } else {
+                    errors = 'An error occurred while creating the customer. Please check all required fields.';
+                }
+                alert(errors);
+                
+                // Re-enable button on error
+                $btn.data('submitting', false);
+                $btn.prop('disabled', false);
             }
         });
+        
+        return false;
     });
 
     $("li#notification-icon").on("click", function (argument) {
@@ -4638,20 +5116,103 @@ $(document).ready(function(){
         updateChange();
     });
 
-    $('.customer-submit-btn').on("click", function() {
+    // Customer submit handler with double-submission prevention
+    $(document).off('click', '.customer-submit-btn').on("click", '.customer-submit-btn', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $btn = $(this);
+        
+        // Prevent double submission
+        if ($btn.data('submitting')) {
+            return false;
+        }
+        $btn.data('submitting', true);
+        $btn.prop('disabled', true);
+        
+        // Get form values
+        var customerGroupId = $('#customer-form select[name="customer_group_id"]').val();
+        var customerName = $('#customer-form input[name="customer_name"]').val().trim();
+        var phoneNumber = $('#customer-form input[name="phone_number"]').val().trim();
+        
+        if (!customerGroupId || !customerName || !phoneNumber) {
+            alert('Please fill in all required fields: Customer Group, Name, and Phone Number');
+            $btn.data('submitting', false);
+            $btn.prop('disabled', false);
+            return false;
+        }
+        
+        // Build form data
+        var formData = {
+            customer_group_id: customerGroupId,
+            customer_name: customerName,
+            phone_number: phoneNumber,
+            email: $('#customer-form input[name="email"]').val().trim(),
+            address: $('#customer-form input[name="address"]').val().trim(),
+            city: $('#customer-form input[name="city"]').val().trim(),
+            pos: 1,
+            _token: $('meta[name="csrf-token"]').attr('content')
+        };
+        
         $.ajax({
             type:'POST',
             url:'{{route('customer.store')}}',
-            data: $("#customer-form").serialize(),
+            data: formData,
             success:function(response) {
                 key = response['id'];
                 value = response['name']+' ['+response['phone_number']+']';
                 $('select[name="customer_id"]').append('<option value="'+ key +'">'+ value +'</option>');
                 $('select[name="customer_id"]').val(key);
                 $('.selectpicker').selectpicker('refresh');
+                
+                // Update autocomplete arrays
+                var customerName = response['name'];
+                if (typeof customerArray !== 'undefined' && typeof customerDataMap !== 'undefined') {
+                    customerArray.push(customerName);
+                    customerDataMap[customerName] = {
+                        id: key,
+                        fullText: value
+                    };
+                    
+                    // Update datalist if using fallback
+                    if ($('#customer-autocomplete-list').length) {
+                        $('#customer-autocomplete-list').append('<option value="' + customerName + '">');
+                    }
+                }
+                
+                // Update customer name input
+                $('#customer-name-input').val(customerName);
+                
+                // Reset customer form
+                $("#customer-form")[0].reset();
+                $('.selectpicker').selectpicker('refresh');
+                
                 $("#addCustomer").modal('hide');
+                
+                // Re-enable button
+                $btn.data('submitting', false);
+                $btn.prop('disabled', false);
+            },
+            error: function(xhr) {
+                console.error('Error:', xhr);
+                var errors = '';
+                if (xhr.responseJSON && xhr.responseJSON.errors) {
+                    $.each(xhr.responseJSON.errors, function(key, value) {
+                        errors += value[0] + '\n';
+                    });
+                } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errors = xhr.responseJSON.message;
+                } else {
+                    errors = 'An error occurred while creating the customer. Please check all required fields.';
+                }
+                alert(errors);
+                
+                // Re-enable button on error
+                $btn.data('submitting', false);
+                $btn.prop('disabled', false);
             }
         });
+        
+        return false;
     });
 
     $("li#notification-icon").on("click", function (argument) {
@@ -6575,27 +7136,142 @@ $(document).ready(function() {
         }
     });
     
-    // ========== Customer Name Sync ==========
+    // ========== Customer Name Autocomplete ==========
+    // Aggressively prevent Safari autocomplete
+    var preventAutocomplete = function() {
+        var $input = $('#customer-name-input');
+        // Set multiple autocomplete attributes
+        $input.attr('autocomplete', 'off');
+        $input.attr('autocomplete', 'new-password');
+        $input.attr('autocomplete', 'chrome-off');
+        $input.attr('data-1p-ignore', 'true');
+        $input.attr('data-lpignore', 'true');
+        $input.attr('data-form-type', 'other');
+        $input.attr('readonly', false);
+        
+        // Remove readonly after a brief moment to prevent autocomplete
+        $input.on('focus', function() {
+            $(this).attr('readonly', true);
+            var self = this;
+            setTimeout(function() {
+                $(self).attr('readonly', false);
+            }, 50);
+        });
+    };
+    
+    // Apply immediately and on various events
+    preventAutocomplete();
+    $('#customer-name-input').on('focus mouseenter click mousedown touchstart', preventAutocomplete);
+    
+    // Prevent autocomplete on any interaction
+    $('#customer-name-input').on('input focus blur keydown keyup', function() {
+        $(this).attr('autocomplete', 'off');
+        $(this).attr('autocomplete', 'new-password');
+    });
+    
+    // Additional Safari-specific prevention
+    if (navigator.userAgent.indexOf('Safari') !== -1 && navigator.userAgent.indexOf('Chrome') === -1) {
+        $('#customer-name-input').on('focus', function() {
+            var $input = $(this);
+            $input.attr('readonly', true);
+            setTimeout(function() {
+                $input.attr('readonly', false);
+            }, 100);
+        });
+    }
+    
+    // Build customer array for autocomplete
+    var customerArray = [];
+    var customerDataMap = {};
+    $('#customer_id option').each(function() {
+        var customerId = $(this).val();
+        var customerText = $(this).text();
+        var customerName = customerText.split('(')[0].trim();
+        if (customerId && customerName) {
+            customerArray.push(customerName);
+            customerDataMap[customerName] = {
+                id: customerId,
+                fullText: customerText
+            };
+        }
+    });
+    
+    // Initialize autocomplete for customer name input (using jQuery UI if available)
+    if ($.ui && $.ui.autocomplete) {
+        $('#customer-name-input').autocomplete({
+            source: function(request, response) {
+                var matcher = new RegExp(".?" + $.ui.autocomplete.escapeRegex(request.term), "i");
+                var matches = $.grep(customerArray, function(item) {
+                    return matcher.test(item);
+                });
+                response(matches);
+            },
+            minLength: 1,
+            delay: 100,
+            appendTo: 'body',
+            position: {
+                my: "left top",
+                at: "left bottom",
+                of: $('#customer-name-input'),
+                collision: "flip"
+            },
+            select: function(event, ui) {
+                var customerName = ui.item.value;
+                var customerData = customerDataMap[customerName];
+                if (customerData) {
+                    $('#customer_id').val(customerData.id).trigger('change');
+                    if ($('#customer_id').hasClass('selectpicker')) {
+                        $('#customer_id').selectpicker('refresh');
+                    }
+                    $(this).val(customerName);
+                }
+                return false;
+            },
+            focus: function(event, ui) {
+                $(this).val(ui.item.value);
+                return false;
+            }
+        });
+        
+        // Prevent browser autocomplete from interfering
+        $('#customer-name-input').attr('autocomplete', 'off');
+        $('#customer-name-input').attr('data-lpignore', 'true');
+        $('#customer-name-input').attr('data-form-type', 'other');
+    } else {
+        // Fallback: Simple autocomplete using datalist
+        // Note: datalist will use browser's native autocomplete, but we'll style it
+        var customerDatalist = $('<datalist id="customer-autocomplete-list"></datalist>');
+        customerArray.forEach(function(customerName) {
+            customerDatalist.append('<option value="' + customerName + '">');
+        });
+        $('#customer-name-input').after(customerDatalist);
+        $('#customer-name-input').attr('list', 'customer-autocomplete-list');
+        $('#customer-name-input').attr('autocomplete', 'off');
+        $('#customer-name-input').attr('data-lpignore', 'true');
+        $('#customer-name-input').attr('data-form-type', 'other');
+        
+        // Handle selection from datalist
+        $('#customer-name-input').on('change', function() {
+            var inputValue = $(this).val();
+            if (inputValue && customerDataMap[inputValue]) {
+                var customerData = customerDataMap[inputValue];
+                $('#customer_id').val(customerData.id).trigger('change');
+                if ($('#customer_id').hasClass('selectpicker')) {
+                    $('#customer_id').selectpicker('refresh');
+                }
+            }
+        });
+    }
+    
+    // Sync from customer dropdown to input (when changed via dropdown)
     $('#customer_id').on('change', function() {
         var selectedText = $(this).find('option:selected').text();
         var customerName = selectedText.split('(')[0].trim();
         $('#customer-name-input').val(customerName);
     });
     
-    // Sync from modern input to select (if user types)
-    $('#customer-name-input').on('blur', function() {
-        var inputValue = $(this).val();
-        if (inputValue) {
-            // Try to find matching customer
-            var $option = $('#customer_id option').filter(function() {
-                return $(this).text().toLowerCase().includes(inputValue.toLowerCase());
-            }).first();
-            if ($option.length) {
-                $('#customer_id').val($option.val()).trigger('change');
-                $('#customer_id').selectpicker('refresh');
-            }
-        }
-    });
+    // Keep customer name input empty by default
+    $('#customer-name-input').val('');
     
     // ========== Reference Number Sync ==========
     $('#reference-no-modern').on('change blur', function() {
@@ -6795,14 +7471,7 @@ $(document).ready(function() {
     $('#reference-no-modern, #reference-no').on('change blur', updateOrderNumber);
     updateOrderNumber();
     
-    // ========== Sync customer name on page load ==========
-    setTimeout(function() {
-        var $selectedCustomer = $('#customer_id option:selected');
-        if ($selectedCustomer.length) {
-            var customerName = $selectedCustomer.text().split('(')[0].trim();
-            $('#customer-name-input').val(customerName);
-        }
-    }, 500);
+    // Customer name input should remain empty by default - no auto-sync on page load
     
     // ========== Product Grid Styling ==========
     // Ensure product cards in grid use modern styling
