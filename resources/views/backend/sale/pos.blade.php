@@ -65,10 +65,97 @@
     .top-fields{margin-top:10px;position: relative;}
     .top-fields label {background:#FFF;font-size:11px;margin-left:10px;padding:0 3px;position:absolute;top:-8px;z-index:9;}
     .top-fields input,.top-fields .btn{font-size:13px;height:37px}
-    .product-grid{display: flex;flex-wrap: wrap;padding: 0;margin: 0;width: 100%;}
-    .product-grid > div {border: 1px solid #e4e6fc;overflow: hidden;padding:.5rem;position: relative;max-width: 300px;min-width: 100px;vertical-align: top;width: calc(100%/4);}
-    .product-grid > div p {color: #5e5873;font-size:12px;font-weight: 500;margin: 10px 0 0;min-height: 36px;display: -webkit-box;-webkit-line-clamp: 2;overflow: hidden;text-overflow: ellipsis;-webkit-box-orient: vertical}
-    .product-grid > div span {font-size: 12px}
+    .product-grid{display: flex;flex-wrap: wrap;padding: 0;margin: 0;width: 100%; gap: 12px;}
+    .product-grid > div {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        flex: 0 0 calc(50% - 6px);
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(20, 20, 20, 0.07);
+        overflow: hidden;
+        position: relative;
+        width: calc(50% - 6px);
+        min-width: 0;
+    }
+    
+    /* Product Image */
+    .product-grid > div img {
+        height: 158px;
+        align-self: stretch;
+        width: 100%;
+        object-fit: contain;
+        background: lightgray;
+        background-position: 50%;
+        background-repeat: no-repeat;
+        display: block;
+    }
+    
+    /* Product Content Section */
+    .product-grid > div .product-content {
+        display: flex;
+        padding: 8px 16px;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 8px;
+        align-self: stretch;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+        text-align: left;
+    }
+    
+    /* Category Label */
+    .product-grid > div .product-category {
+        align-self: stretch;
+        color: var(--Primary-500---Base, #2D71F8);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+        text-align: left;
+        min-height: 16px;
+    }
+    
+    /* Product Name */
+    .product-grid > div p {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        align-self: stretch;
+        overflow: hidden;
+        color: var(--Greyscale-900, #030712);
+        text-overflow: ellipsis;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.32px;
+        margin: 0;
+        text-align: left;
+    }
+    
+    /* Product ID */
+    .product-grid > div span {
+        align-self: stretch;
+        color: var(--Greyscale-400, #6A7282);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+        text-align: left;
+    }
+    
+    /* Ensure category div always takes space even when empty */
+    .product-grid > div .product-category:empty {
+        min-height: 16px;
+    }
     .more-payment-options.column-5{margin:0;padding:0}
     .ui-helper-hidden-accessible{display: none;}
     #print-layout{padding: 0 0;margin: 0 0;}
@@ -4233,7 +4320,8 @@ $(document).ready(function(){
                 image = response.data['image'][index];
             else
                 image = 'zummXD2dvAtI.png';
-            tableData += '<div class="product-img sound-btn" title="'+response.data['name'][index]+'" data-product = "'+product_info+'"><img  src="{{url("/images/product")}}/'+image+'" width="100%" /><p>'+response.data['name'][index]+'</p><span>'+response.data['code'][index]+'</span></div>';
+            var category = response.data['category'] && response.data['category'][index] ? response.data['category'][index] : '';
+            tableData += '<div class="product-img sound-btn" title="'+response.data['name'][index]+'" data-product = "'+product_info+'"><img src="{{url("/images/product")}}/'+image+'" /><div class="product-content"><div class="product-category">'+(category || '')+'</div><p>'+response.data['name'][index]+'</p><span>'+response.data['code'][index]+'</span></div></div>';
         });
 
         tableData += '</div>';
@@ -4262,7 +4350,8 @@ $(document).ready(function(){
                 image = response.data['image'][index];
             else
                 image = 'zummXD2dvAtI.png';
-            tableData += '<div class="product-img sound-btn" title="'+response.data['name'][index]+'" data-product = "'+product_info+'"><img  src="{{url("/images/product")}}/'+image+'" width="100%" /><p>'+response.data['name'][index]+'</p><span>'+response.data['code'][index]+'</span></div>';
+            var category = response.data['category'] && response.data['category'][index] ? response.data['category'][index] : '';
+            tableData += '<div class="product-img sound-btn" title="'+response.data['name'][index]+'" data-product = "'+product_info+'"><img src="{{url("/images/product")}}/'+image+'" /><div class="product-content"><div class="product-category">'+(category || '')+'</div><p>'+response.data['name'][index]+'</p><span>'+response.data['code'][index]+'</span></div></div>';
         });
         $(".table-container .product-grid").append(tableData);
 
