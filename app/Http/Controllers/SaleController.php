@@ -1663,8 +1663,8 @@ class SaleController extends Controller
             $lims_brand_list = Cache::remember('brand_list', 60*60*24*30, function () {
                 return Brand::where('is_active',true)->get();
             });
-            $lims_category_list = Cache::remember('category_list', 60*60*24*30, function () {
-                return Category::where('is_active',true)->get();
+            $lims_category_list = Cache::remember('category_list_with_count', 60*60*24*30, function () {
+                return Category::where('is_active',true)->withCount('product')->get();
             });
             $general_setting = DB::table('general_settings')->select('modules')->first();
             if(in_array('restaurant',explode(',',$general_setting->modules))){

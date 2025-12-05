@@ -156,6 +156,22 @@
     .product-grid > div .product-category:empty {
         min-height: 16px;
     }
+    
+    /* Category card styling - same as product card with hover effect */
+    .product-grid > div.category-card {
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    
+    .product-grid > div.category-card:hover {
+        box-shadow: 0 4px 12px 0 rgba(20, 20, 20, 0.12);
+        transform: translateY(-2px);
+    }
+    
+    /* Ensure category div always takes space even when empty */
+    .product-grid > div .product-category:empty {
+        min-height: 16px;
+    }
     .more-payment-options.column-5{margin:0;padding:0}
     .ui-helper-hidden-accessible{display: none;}
     #print-layout{padding: 0 0;margin: 0 0;}
@@ -555,7 +571,82 @@
         opacity: 1;
         color: #030712;
     }
+    .pos-breadcrumb-container {
+        margin-top: 12px;
+        margin-bottom: 16px;
+        padding: 0;
+        flex-shrink: 0;
+        width: 100%;
+    }
+    .pos-breadcrumb {
+        display: flex;
+        height: 32px;
+        padding: 4px 16px;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-50, #F3F4F6);
+        color: var(--Greyscale-400, #6A7282);
+        font-family: Geist, sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.12px;
+        width: 100%;
+    }
+    .breadcrumb-text {
+        display: inline-flex;
+        align-items: center;
+        cursor: pointer;
+        transition: color 0.2s ease;
+    }
+    .breadcrumb-text:hover {
+        color: var(--Greyscale-900, #030712);
+    }
+    .breadcrumb-chevron {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+    .breadcrumb-category-badge {
+        display: flex;
+        height: 20px;
+        padding: 6px 8px;
+        align-items: center;
+        gap: 2px;
+        border-radius: 4px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.12px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .breadcrumb-category-badge:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+    .pos-loading-spinner {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 300px;
+        width: 100%;
+        padding: 40px;
+        z-index: 10;
+    }
     .pos-product-grid {
+        position: relative;
         padding: 16px;
         display: flex;
         flex-direction: column;
@@ -1844,7 +1935,25 @@
                             <button type="button" class="pos-tab-btn" id="ppn-filter">{{__('db.Top ups & Gift Cards')}}</button>
                         </div>
                     </div>
+                    <!-- Breadcrumb Navigation -->
+                    <div class="pos-breadcrumb-container" id="breadcrumb-container" style="display: none;">
+                        <div class="pos-breadcrumb">
+                            <span class="breadcrumb-text">CATEGORIES</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" class="breadcrumb-chevron">
+                                <path d="M6.66663 10.6668L9.33329 8.00016L6.66663 5.3335" stroke="#6A7282" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <div class="breadcrumb-category-badge" id="breadcrumb-category-name">
+                                <span id="breadcrumb-category-text"></span>
+                            </div>
+                        </div>
+                    </div>
                     <div class="pos-product-grid" id="product-grid-container">
+                        <!-- Loading Spinner -->
+                        <div class="pos-loading-spinner" id="pos-loading-spinner" style="display: none;">
+                            <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem; border-width: 0.3rem;">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                        </div>
                         <div class="table-container main" data-cat="" data-brand="" style="display: contents;">
                             <div class="product-grid" style="display: flex; flex-wrap: wrap; gap: 12px; width: 100%;">
                                 <!-- Products will be loaded here dynamically -->
@@ -3765,8 +3874,14 @@ $(document).ready(function(){
         isCashRegisterAvailable(warehouse_id);
 
         //Get featured product data on right section
+        // Show loading spinner
+        $('#pos-loading-spinner').show();
+        
         $.get('{{ url("sales/getproducts") }}/' + warehouse_id + '/featured/1', function(response) {
             populateProduct(response);
+        }).fail(function() {
+            // Hide spinner on error
+            $('#pos-loading-spinner').hide();
         });
 
 
@@ -3804,27 +3919,33 @@ $(document).ready(function(){
 
     })
 
-    ///category button
-    $('#category-filter').on('click', function(e){
-        e.stopPropagation();
-        // Ensure PPN section is hidden and table container is shown
-        $('.ppn-section').addClass('d-none');
-        $('.table-container').removeClass('d-none');
-        
-        $('.filter-window').show('slide', {direction: 'right'}, 'fast');
-        $('.category').show();
-        $('.brand').hide();
-        $('.products-m').hide();
-        $(".table-container").removeClass('brand').removeClass('featured').addClass('category');
-    });
+    ///category button (legacy - disabled to prevent modal)
+    // $('#category-filter').on('click', function(e){
+    //     e.stopPropagation();
+    //     // Ensure PPN section is hidden and table container is shown
+    //     $('.ppn-section').addClass('d-none');
+    //     $('.table-container').removeClass('d-none');
+    //     
+    //     $('.filter-window').show('slide', {direction: 'right'}, 'fast');
+    //     $('.category').show();
+    //     $('.brand').hide();
+    //     $('.products-m').hide();
+    //     $(".table-container").removeClass('brand').removeClass('featured').addClass('category');
+    // });
 
     //click on category image on the filter window shown after clicking the category button
     $(document).on('click','.category-img', function(){
         let category_id = $(this).data('category');
         $('.filter-window').hide('slide', {direction: 'right'}, 'fast');
         $(".table-container").children().remove();
+        // Show loading spinner
+        $('#pos-loading-spinner').show();
+        
         $.get('{{ url("sales/getproducts") }}/' + warehouse_id + '/category/'+ category_id, function(response) {
             populateProduct(response);
+        }).fail(function() {
+            // Hide spinner on error
+            $('#pos-loading-spinner').hide();
         });
 
         if(isMobile == true){
@@ -3851,8 +3972,14 @@ $(document).ready(function(){
         var brand_id = $(this).data('brand');
         $('.filter-window').hide('slide', {direction: 'right'}, 'fast');
         $(".table-container").children().remove();
+        // Show loading spinner
+        $('#pos-loading-spinner').show();
+        
         $.get('{{ url("sales/getproducts") }}/' + warehouse_id + '/brand/'+ brand_id, function(response) {
             populateProduct(response);
+        }).fail(function() {
+            // Hide spinner on error
+            $('#pos-loading-spinner').hide();
         });
 
         if(isMobile == true){
@@ -3868,8 +3995,14 @@ $(document).ready(function(){
         
         $(".table-container").removeClass('category').removeClass('brand').addClass('featured');
 
+        // Show loading spinner
+        $('#pos-loading-spinner').show();
+        
         $.get('{{ url("sales/getproducts") }}/' + warehouse_id + '/featured/1', function(response) {
             populateProduct(response);
+        }).fail(function() {
+            // Hide spinner on error
+            $('#pos-loading-spinner').hide();
         });
 
         if(isMobile == true){
@@ -3905,8 +4038,14 @@ $(document).ready(function(){
         $('.table-container').removeClass('featured').removeClass('category').removeClass('brand');
         
         // Reset to show all products (default state)
+        // Show loading spinner
+        $('#pos-loading-spinner').show();
+        
         $.get('{{ url("sales/getproducts") }}/' + warehouse_id, function(response) {
             populateProduct(response);
+        }).fail(function() {
+            // Hide spinner on error
+            $('#pos-loading-spinner').hide();
         });
 
         if(isMobile == true){
@@ -4313,6 +4452,9 @@ $(document).ready(function(){
     }
 
     function populateProduct(response) {
+        // Hide loading spinner
+        $('#pos-loading-spinner').hide();
+        
         var tableData = '<div class="product-grid">';
         $.each(response.data['name'], function(index) {
             var product_info = response.data['code'][index]+'|' + response.data['name'][index] + '|null|0';
@@ -4388,6 +4530,11 @@ $(document).ready(function(){
     }
 
     $(document).on('click', '.product-img', function() {
+        // Skip if this is a category card (category cards are handled separately)
+        if($(this).hasClass('category-card')) {
+            return;
+        }
+        
         var customer_id = $('#customer_id').val();
         var warehouse_id = $('#warehouse_id').val();
 
@@ -4414,6 +4561,9 @@ $(document).ready(function(){
         @endif
         else{
             var data = $(this).data('product');
+            if(!data) {
+                return;
+            }
             product_info = data.split("|");
 
             pos = product_code.indexOf(product_info[0]);
@@ -7019,20 +7169,113 @@ $(document).ready(function() {
         e.preventDefault();
         $('.pos-tab-btn').removeClass('active');
         $(this).addClass('active');
+        
+        // Hide breadcrumb when viewing featured products
+        $('#breadcrumb-container').hide();
+        
         $('#featured-filter-legacy').trigger('click');
+    });
+    
+    // Function to load and display categories in card format
+    function loadCategories() {
+        // Show loading spinner
+        $('#pos-loading-spinner').show();
+        
+        // Use setTimeout to allow spinner to render before processing
+        setTimeout(function() {
+            var categories = @json($lims_category_list);
+            var categoryHtml = '<div class="product-grid" style="display: flex; flex-wrap: wrap; gap: 12px; width: 100%;">';
+            
+            $.each(categories, function(index, category) {
+                var categoryImage = category.image ? '{{url("images/category")}}/' + category.image : '{{url("/images/product/zummXD2dvAtI.png")}}';
+                // Use same class structure as product cards for identical dimensions and layout
+                categoryHtml += '<div class="product-img category-card sound-btn" data-category="' + category.id + '" title="' + category.name + '">';
+                categoryHtml += '<img src="' + categoryImage + '" />';
+                categoryHtml += '<div class="product-content">';
+                categoryHtml += '<div class="product-category"></div>';
+                categoryHtml += '<p>' + category.name + '</p>';
+                categoryHtml += '<span>' + (category.product_count || 0) + ' items</span>';
+                categoryHtml += '</div></div>';
+            });
+            
+            categoryHtml += '</div>';
+            $('.table-container').html(categoryHtml);
+            
+            // Hide loading spinner
+            $('#pos-loading-spinner').hide();
+        }, 50);
+    }
+    
+    // Handle category card click to load products
+    $(document).on('click', '.category-card', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var category_id = $(this).data('category');
+        var category_name = $(this).find('p').text(); // Get category name from the card
+        
+        // Clear the table container to remove category cards
+        $(".table-container").html('');
+        
+        // Show breadcrumb and set category name
+        $('#breadcrumb-container').show();
+        $('#breadcrumb-category-text').text(category_name);
+        
+        // Show loading spinner
+        $('#pos-loading-spinner').show();
+        
+        // Fetch and display products for this category
+        $.get('{{ url("sales/getproducts") }}/' + warehouse_id + '/category/'+ category_id, function(response) {
+            populateProduct(response);
+        }).fail(function() {
+            // Hide spinner on error
+            $('#pos-loading-spinner').hide();
+        });
+    });
+    
+    // Handle breadcrumb category badge click to go back to categories
+    $(document).on('click', '.breadcrumb-category-badge', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        // Trigger category filter click to show categories
+        $('#category-filter').trigger('click');
+    });
+    
+    // Handle breadcrumb "CATEGORIES" text click to go back to categories
+    $(document).on('click', '.breadcrumb-text', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        // Trigger category filter click to show categories
+        $('#category-filter').trigger('click');
     });
     
     $('#category-filter').on('click', function(e) {
         e.preventDefault();
+        e.stopPropagation();
         $('.pos-tab-btn').removeClass('active');
         $(this).addClass('active');
-        $('#category-filter-legacy').trigger('click');
+        
+        // Hide the filter window modal
+        $('.filter-window').hide();
+        
+        // Hide breadcrumb when viewing categories
+        $('#breadcrumb-container').hide();
+        
+        // Ensure PPN section is hidden and table container is shown
+        $('.ppn-section').addClass('d-none');
+        $('.table-container').removeClass('d-none');
+        
+        // Load categories in card format directly in the grid
+        loadCategories();
     });
     
     $('#ppn-filter').on('click', function(e) {
         e.preventDefault();
         $('.pos-tab-btn').removeClass('active');
         $(this).addClass('active');
+        
+        // Hide breadcrumb when viewing PPN
+        $('#breadcrumb-container').hide();
+        
         $('#ppn-filter-legacy').trigger('click');
     });
     
@@ -7042,9 +7285,20 @@ $(document).ready(function() {
         $('#featured-filter').addClass('active');
     });
     
-    $('#category-filter-legacy').on('click', function() {
+    $('#category-filter-legacy').on('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
         $('.pos-tab-btn').removeClass('active');
         $('#category-filter').addClass('active');
+        
+        // Hide the filter window modal
+        $('.filter-window').hide();
+        
+        // Hide breadcrumb when viewing categories
+        $('#breadcrumb-container').hide();
+        
+        // Load categories in card format directly in the grid
+        loadCategories();
     });
     
     $('#ppn-filter-legacy').on('click', function() {
