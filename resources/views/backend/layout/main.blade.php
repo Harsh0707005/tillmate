@@ -179,6 +179,29 @@
 
   @stack('css')
   <style>
+    /* Page Background and Layout */
+    .page {
+      background: var(--Greyscale-50, #F3F4F6);
+      padding-top: 12px;
+    }
+    
+    /* Container Fluid - White Background */
+    .container-fluid {
+      background: #fff;
+      border-radius: 10px 10px 0 0;
+    }
+    
+    /* Logo Container Background */
+    .brand-big {
+      background: var(--bg-normal-50, #F5F5F5);
+    }
+    
+    /* Sidebar - Borderless */
+    .side-navbar {
+      border: none !important;
+      border-right: none !important;
+    }
+    
     /* Breadcrumb Section - Full Width, No Top Margin */
     .breadcrumb-section {
       width: 100% !important;
@@ -190,14 +213,22 @@
     
     /* New Navbar Design - Figma Style */
     header.container-fluid {
+      display: flex;
+      height: 56px;
+      padding: 16px 20px;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
       background: #fff;
       border-bottom: 1px solid #e8e8e9;
-      padding: 16px 20px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
     
     nav.navbar {
       padding: 0;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -239,22 +270,29 @@
     }
     
     .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item) {
-      background: #fff;
-      border: 1px solid #e8e8e9;
-      border-radius: 8px;
+      display: flex;
       width: 32px;
       height: 32px;
-      line-height: 32px;
       padding: 0;
-      display: inline-flex;
-      align-items: center;
       justify-content: center;
+      align-items: center;
+      gap: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--Greyscale-100, #E5E7EB);
+      background: var(--Greyscale-0, #FFF);
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
       transition: all 0.2s ease;
     }
     
     .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item):hover {
       background: #f8f9fa;
       border-color: #d1d5db;
+    }
+    
+    .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item) svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
     }
     
     .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item) i {
@@ -264,19 +302,25 @@
     }
     
     .nav-menu .btn-pos {
-      background: #303030 !important;
-      border: 1px solid #364153 !important;
-      border-radius: 8px !important;
-      height: 32px !important;
-      line-height: 32px !important;
-      padding: 0 12px !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 8px !important;
-      color: #fff !important;
-      font-size: 14px !important;
-      font-weight: 500 !important;
-      transition: all 0.2s ease !important;
+      display: flex;
+      height: 32px;
+      padding: 0 12px;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--Greyscale-600, #364153);
+      background: var(--text-loud-800, #303030);
+      box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+      color: var(--text-white-0, #FFF);
+      text-align: center;
+      font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: normal;
+      letter-spacing: -0.14px;
+      transition: all 0.2s ease;
     }
     
     .nav-menu .btn-pos:hover {
@@ -285,10 +329,10 @@
       color: #fff !important;
     }
     
-    .nav-menu .btn-pos i {
-      color: #fff !important;
-      font-size: 16px !important;
-      margin: 0 !important;
+    .nav-menu .btn-pos svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
     }
     
     .nav-menu .btn-pos span {
@@ -296,20 +340,25 @@
     }
     
     .nav-menu .dropdown > a {
-      background: #2d71f8;
-      border: none;
-      border-radius: 9px;
+      display: flex;
       height: 32px;
-      line-height: 32px;
       padding: 0 16px;
-      display: inline-flex;
+      justify-content: center;
       align-items: center;
-      gap: 8px;
-      color: #fff;
+      gap: 4px;
+      border-radius: 9px;
+      border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+      background: var(--Primary-500---Base, #2D71F8);
+      box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+      color: var(--Greyscale-0, #FFF);
+      text-align: center;
+      font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       font-size: 12px;
+      font-style: normal;
       font-weight: 500;
+      line-height: normal;
+      letter-spacing: -0.12px;
       transition: all 0.2s ease;
-      box-shadow: inset 0px 1.5px 0.5px 0px rgba(255,255,255,0.3);
     }
     
     .nav-menu .dropdown > a:hover {
@@ -317,10 +366,10 @@
       text-decoration: none;
     }
     
-    .nav-menu .dropdown > a i {
-      color: #fff;
-      font-size: 12px;
-      margin: 0;
+    .nav-menu .dropdown > a svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
     }
     
     nav.navbar .badge.notification-number {
@@ -454,15 +503,18 @@
         </div>
 
         <ul class="nav-menu list-unstyled d-flex flex-md-row align-items-md-center">
-          <li class="nav-item d-none d-lg-block">
+          <!-- <li class="nav-item d-none d-lg-block">
             <a id="switch-theme" data-toggle="tooltip" title="{{ __('Switch Theme') }}">
               <i class="dripicons-brightness-max"></i>
             </a>
-          </li>
+          </li> -->
           @if(config('database.connections.saleprosaas_landlord'))
           <li class="nav-item">
             <a target="_blank" href="{{'https://'.env('CENTRAL_DOMAIN').'/contact-for-renewal?id='.$subdomain}}" data-toggle="tooltip" title="{{ __('Renew Subscription') }}">
-              <i class="dripicons-clockwise"></i>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8.0031 2.66797C5.3128 2.66838 3.04364 4.67163 2.70964 7.34111C2.37564 10.0106 4.08129 12.5112 6.68855 13.1744C9.29581 13.8376 11.989 12.456 12.9712 9.95144C13.9534 7.44684 12.9172 4.60279 10.5542 3.31691" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10.5547 5.36808V3.00977H12.913" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </a>
           </li>
           @endif
@@ -494,15 +546,30 @@
           @if($sale_add_permission_active)
           <li class="nav-item">
             <a class="btn-pos btn-sm" href="{{route('sale.pos') }}">
-              <i class="dripicons-shopping-bag"></i>
-              <span> POS</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M10 5.99984H2" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4.66667 2.66699H3.33333C2.59667 2.66699 2 3.26366 2 4.00033V13.3337C2 14.0703 2.59667 14.667 3.33333 14.667H8.66667C9.40333 14.667 10 14.0703 10 13.3337V4.00033C10 3.26366 9.40333 2.66699 8.66667 2.66699H7.33333" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10 8.68685H2" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M4.66797 1.3335H7.33464V4.00016H4.66797V1.3335Z" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4.00064 10.5555C3.93931 10.5555 3.88931 10.6055 3.88997 10.6668C3.88997 10.7282 3.93997 10.7782 4.00131 10.7782C4.06264 10.7782 4.11264 10.7282 4.11264 10.6668C4.11264 10.6055 4.06264 10.5555 4.00064 10.5555" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M6.00064 10.5555C5.93931 10.5555 5.88931 10.6055 5.88997 10.6668C5.88997 10.7282 5.93997 10.7782 6.00131 10.7782C6.06264 10.7782 6.11264 10.7282 6.11264 10.6668C6.11264 10.6055 6.06264 10.5555 6.00064 10.5555" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8.00064 12.555C7.93931 12.555 7.88931 12.605 7.88997 12.6663C7.88997 12.7277 7.93997 12.7777 8.00131 12.7777C8.06264 12.7777 8.11264 12.7277 8.11264 12.6663C8.11264 12.605 8.06264 12.555 8.00064 12.555" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4.00064 12.555C3.93931 12.555 3.88931 12.605 3.88997 12.6663C3.88997 12.7277 3.93997 12.7777 4.00131 12.7777C4.06264 12.7777 4.11264 12.7277 4.11264 12.6663C4.11264 12.605 4.06264 12.555 4.00064 12.555" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M6.00064 12.555C5.93931 12.555 5.88931 12.605 5.88997 12.6663C5.88997 12.7277 5.93997 12.7777 6.00131 12.7777C6.06264 12.7777 6.11264 12.7277 6.11264 12.6663C6.11264 12.605 6.06264 12.555 6.00064 12.555" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10 6H13.3333C13.7013 6 14 6.29867 14 6.66667V10C14 10.368 13.7013 10.6667 13.3333 10.6667H10" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10 8.00033H14" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8.00064 10.5555C7.93931 10.5555 7.88931 10.6055 7.88997 10.6668C7.88997 10.7282 7.93997 10.7782 8.00131 10.7782C8.06264 10.7782 8.11264 10.7282 8.11264 10.6668C8.11264 10.6055 8.06264 10.5555 8.00064 10.5555" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>POS</span>
             </a>
           </li>
           @endif
             @if($product_qty_alert_active && ($alert_product + $dso_alert_product_no + \Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d'))->count() ) > 0)
             <li class="nav-item" id="notification-icon">
               <a rel="nofollow" data-toggle="tooltip" title="{{__('Notifications') }}">
-                <i class="dripicons-bell"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M6.84485 14.0002C6.96188 14.2028 7.13019 14.3711 7.33288 14.4882C7.53556 14.6052 7.76548 14.6668 7.99951 14.6668C8.23355 14.6668 8.46347 14.6052 8.66615 14.4882C8.86884 14.3711 9.03715 14.2028 9.15418 14.0002M2.17418 10.2175C2.08709 10.313 2.02962 10.4317 2.00875 10.5592C1.98788 10.6867 2.00453 10.8175 2.05665 10.9358C2.10878 11.054 2.19414 11.1545 2.30235 11.2251C2.41056 11.2958 2.53697 11.3334 2.66618 11.3335H13.3328C13.462 11.3335 13.5885 11.296 13.6968 11.2256C13.805 11.1551 13.8905 11.0547 13.9428 10.9365C13.995 10.8183 14.0118 10.6876 13.9911 10.56C13.9704 10.4325 13.9131 10.3137 13.8262 10.2182C12.9395 9.30416 11.9995 8.33283 11.9995 5.3335C11.9995 4.27263 11.5781 3.25521 10.8279 2.50507C10.0778 1.75492 9.06038 1.3335 7.99951 1.3335C6.93865 1.3335 5.92123 1.75492 5.17109 2.50507C4.42094 3.25521 3.99951 4.27263 3.99951 5.3335C3.99951 8.33283 3.05885 9.30416 2.17418 10.2175Z" stroke="#030712" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
                 <span class="badge badge-danger notification-number">{{$alert_product + $dso_alert_product_no + \Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d'))->count()}}</span>
               </a>
               <ul class="right-sidebar">
@@ -529,7 +596,9 @@
             @if(\Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d'))->count() > 0)
             <li class="nav-item" id="notification-icon">
               <a rel="nofollow" data-toggle="tooltip" title="{{__('Notifications') }}">
-                <i class="dripicons-bell"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M6.84485 14.0002C6.96188 14.2028 7.13019 14.3711 7.33288 14.4882C7.53556 14.6052 7.76548 14.6668 7.99951 14.6668C8.23355 14.6668 8.46347 14.6052 8.66615 14.4882C8.86884 14.3711 9.03715 14.2028 9.15418 14.0002M2.17418 10.2175C2.08709 10.313 2.02962 10.4317 2.00875 10.5592C1.98788 10.6867 2.00453 10.8175 2.05665 10.9358C2.10878 11.054 2.19414 11.1545 2.30235 11.2251C2.41056 11.2958 2.53697 11.3334 2.66618 11.3335H13.3328C13.462 11.3335 13.5885 11.296 13.6968 11.2256C13.805 11.1551 13.8905 11.0547 13.9428 10.9365C13.995 10.8183 14.0118 10.6876 13.9911 10.56C13.9704 10.4325 13.9131 10.3137 13.8262 10.2182C12.9395 9.30416 11.9995 8.33283 11.9995 5.3335C11.9995 4.27263 11.5781 3.25521 10.8279 2.50507C10.0778 1.75492 9.06038 1.3335 7.99951 1.3335C6.93865 1.3335 5.92123 1.75492 5.17109 2.50507C4.42094 3.25521 3.99951 4.27263 3.99951 5.3335C3.99951 8.33283 3.05885 9.30416 2.17418 10.2175Z" stroke="#030712" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
                 <span class="badge badge-danger notification-number">{{\Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d'))->count()}}</span>
               </a>
               <ul class="right-sidebar">
@@ -549,7 +618,9 @@
             <div class="dropdown">
               <a href="#" data-toggle="dropdown" aria-expanded="false">
                 Add New
-                <i class="fa fa-angle-down" style="margin-left: 4px;"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" style="margin-left: 4px;">
+                  <path d="M8 10.2668L4 6.26683L4.93333 5.3335L8 8.40016L11.0667 5.3335L12 6.26683L8 10.2668Z" fill="#FEF7FF"/>
+                </svg>
               </a>
               <ul class="dropdown-menu dropdown-menu-right">
               <?php
