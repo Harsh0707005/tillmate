@@ -289,6 +289,39 @@
         flex-direction: column;
     }
     
+    /* Modern Custom Modals */
+    .modern-modal-custom {
+        z-index: 1050;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: none;
+        pointer-events: none;
+    }
+    .modern-modal-custom.show {
+        display: block;
+        pointer-events: auto;
+    }
+    .modern-modal-custom .modal-backdrop-custom {
+        display: none;
+        pointer-events: none;
+    }
+    .modern-modal-custom.show .modal-backdrop-custom {
+        display: block !important;
+        pointer-events: auto;
+    }
+    .modern-modal-custom .modal-dialog-custom {
+        display: none !important;
+        pointer-events: none;
+    }
+    .modern-modal-custom.show .modal-dialog-custom {
+        display: flex !important;
+        pointer-events: auto;
+    }
+    
+    
     /* Payment Modal Modern Layout (no color change) */
     #add-payment .modal-content {
         border-radius: 0.7rem;
@@ -1271,108 +1304,150 @@
         min-height: 0;
     }
     .pos-cart-item {
-        border-bottom: 1px solid #E5E7EB;
         display: flex;
-        align-items: start;
+        align-items: flex-start;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
     }
     .pos-cart-item-info {
-        flex: 1;
-        padding: 16px;
         display: flex;
+        padding: 16px;
         flex-direction: column;
+        justify-content: center;
+        align-items: center;
         gap: 4px;
+        flex: 1 0 0;
+        align-self: stretch;
     }
     .pos-cart-item-name {
-        font-family: 'Public Sans', sans-serif;
+        align-self: stretch;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", sans-serif;
         font-size: 14px;
+        font-style: normal;
         font-weight: 500;
-        color: #030712;
+        line-height: normal;
         letter-spacing: -0.14px;
     }
     .pos-cart-item-stock {
-        font-family: 'Geist', sans-serif;
+        align-self: stretch;
+        color: var(--Greyscale-400, #6A7282);
+        font-family: Geist, sans-serif;
         font-size: 12px;
+        font-style: normal;
         font-weight: 500;
-        color: #6A7282;
+        line-height: 150%;
         letter-spacing: -0.12px;
-        line-height: 1.5;
     }
     .pos-cart-item-note {
         display: flex;
         align-items: center;
         gap: 4px;
-        font-family: 'Geist', sans-serif;
+        align-self: stretch;
+        color: var(--Primary-500---Base, #2D71F8);
+        font-family: Geist, sans-serif;
         font-size: 12px;
+        font-style: normal;
         font-weight: 500;
-        color: #2D71F8;
+        line-height: 150%;
         letter-spacing: -0.12px;
         cursor: pointer;
     }
-    .pos-cart-item-note i {
-        font-size: 16px;
+    .pos-cart-item-note svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
     }
     .pos-cart-item-price {
-        width: 120px;
+        display: flex;
         padding: 12px 16px;
+        align-items: center;
+        gap: 10px;
+        min-width: 100px;
+        align-self: stretch;
+        color: var(--Greyscale-900, #030712);
         text-align: right;
-        font-family: 'Public Sans', sans-serif;
+        font-family: "Public Sans", sans-serif;
         font-size: 14px;
+        font-style: normal;
         font-weight: 500;
-        color: #030712;
+        line-height: normal;
         letter-spacing: -0.14px;
+        justify-content: flex-end;
     }
     .pos-cart-item-qty {
-        width: 120px;
-        padding: 12px 16px;
         display: flex;
+        padding: 12px 16px;
         flex-direction: column;
+        justify-content: flex-end;
         align-items: center;
         gap: 4px;
+        min-width: 140px;
+        align-self: stretch;
     }
     .pos-qty-controls {
         display: flex;
-        align-items: center;
-        gap: 0;
+        align-items: flex-start;
     }
     .pos-qty-btn {
-        background: #FFFFFF;
-        border: 1px solid #E5E7EB;
-        border-radius: 8px;
-        width: 32px;
-        height: 32px;
         display: flex;
-        align-items: center;
+        height: 32px;
+        padding: 0 8px;
         justify-content: center;
-        box-shadow: 0px 1px 1.5px 0px rgba(20, 20, 20, 0.07);
+        align-items: center;
+        gap: 4px;
+        border-radius: 8px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(20, 20, 20, 0.07);
         cursor: pointer;
     }
+    .pos-qty-btn svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
     .pos-qty-value {
+        display: flex;
         width: 32px;
-        text-align: center;
-        font-family: 'Geist', sans-serif;
-        font-size: 16px;
-        font-weight: 500;
+        flex-direction: column;
+        justify-content: center;
+        align-self: stretch;
         color: #1C1B1F;
+        text-align: center;
+        font-family: Geist, sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
         letter-spacing: -0.16px;
     }
     .pos-cart-item-remove {
-        font-family: 'Geist', sans-serif;
+        color: var(--Alert-Error-100, #D54033);
+        font-family: Geist, sans-serif;
         font-size: 12px;
+        font-style: normal;
         font-weight: 500;
-        color: #D54033;
+        line-height: 150%;
         letter-spacing: -0.12px;
-        line-height: 1.5;
         cursor: pointer;
     }
     .pos-cart-item-subtotal {
-        width: 120px;
+        display: flex;
         padding: 12px 16px;
+        align-items: center;
+        gap: 10px;
+        min-width: 100px;
+        align-self: stretch;
+        color: var(--Greyscale-900, #030712);
         text-align: right;
-        font-family: 'Public Sans', sans-serif;
+        font-family: "Public Sans", sans-serif;
         font-size: 14px;
+        font-style: normal;
         font-weight: 500;
-        color: #030712;
+        line-height: normal;
         letter-spacing: -0.14px;
+        justify-content: flex-end;
     }
     .pos-cart-summary {
         border-top: 1px solid #E5E7EB;
@@ -1544,6 +1619,13 @@
         justify-content: center;
         cursor: pointer;
         transition: all 0.2s;
+        position: relative;
+        z-index: 1;
+        pointer-events: auto !important;
+        user-select: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
     }
     
     /* Default state for all payment buttons */
@@ -2952,6 +3034,36 @@
                     ?>
                 </div> -->
 
+                <!-- Hidden Legacy Payment Buttons (triggered by modern UI) -->
+                <div style="display: none;">
+                    @if(in_array("cash",$options))
+                    <button type="button" class="btn btn-sm btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="cash-btn"></button>
+                    @endif
+                    <button type="button" class="btn btn-sm btn-custom" id="card-qr-btn"></button>
+                    @if(in_array("card",$options))
+                    <button type="button" class="btn btn-sm btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="credit-card-btn"></button>
+                    @endif
+                    @if($powertranz_config['is_configured'])
+                    <button type="button" class="btn btn-sm btn-custom payment-btn" id="qr-payment-btn"></button>
+                    @else
+                    <button type="button" class="btn btn-sm btn-custom payment-btn" id="qr-payment-btn" title="Click to configure Powertranz settings in General Settings"></button>
+                    @endif
+                    @if(in_array("deposit",$options))
+                    <button type="button" class="btn btn-sm btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="deposit-btn"></button>
+                    @endif
+                    @if(in_array("gift_card",$options))
+                    <button type="button" class="btn btn-sm btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="gift-card-btn"></button>
+                    @endif
+                    @if(in_array("cheque",$options))
+                    <button type="button" class="btn btn-sm btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="cheque-btn"></button>
+                    @endif
+                    @if($lims_reward_point_setting_data && $lims_reward_point_setting_data->is_active)
+                    <button type="button" class="btn btn-sm btn-custom payment-btn" data-toggle="modal" data-target="#add-payment" id="point-btn"></button>
+                    @endif
+                    <button type="button" class="btn btn-sm btn-custom" id="draft-btn"></button>
+                    <button type="button" class="btn btn-sm btn-custom" id="cancel-btn" onclick="return confirmCancel()"></button>
+                </div>
+
                 <!-- Powertranz Configuration Modal -->
                 <div id="powertranz-config-modal" tabindex="-1" role="dialog" aria-labelledby="powertranzConfigModalLabel" aria-hidden="true" class="modal fade text-left">
                     <div role="document" class="modal-dialog">
@@ -2991,25 +3103,54 @@
                     </div>
                 </div>
 
-                <!-- payment modal -->
+                <!-- payment modal - redesigned for Cash (Figma: Pop Up Modal / Payment - Cash) -->
                 <div id="add-payment" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
-                    <div role="document" class="modal-dialog">
-                        <div class="modal-content">
-                            <div class="modal-header align-items-center">
-                                <h5 id="exampleModalLabel" class="modal-title"><i class="fa fa-credit-card mr-2"></i> Complete Payment</h5>
-                                <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+                    <div role="document" class="modal-dialog" style="max-width: 520px;">
+                        <div class="modal-content" style="display: flex; flex-direction: column; align-items: flex-start; flex-shrink: 0; border-radius: 16px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); overflow: hidden;">
+                            <!-- Header -->
+                            <div class="modal-header align-items-center" style="display: flex; padding: 24px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                <h5 id="exampleModalLabel" class="modal-title payment-modal-title" style="flex: 1 0 0; color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.36px; margin: 0;">
+                                    Complete Payment - Cash
+                                </h5>
+                                <button type="button" data-dismiss="modal" aria-label="Close" class="close" style="width: 20px; height: 20px; background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; opacity: 1;">
+                                    <span aria-hidden="true">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                </button>
                             </div>
-                            <div class="modal-body">
-                                <div class="row">
-                                    <div class="col-md-10" id="payment-select-row">
+
+                            <!-- Body -->
+                            <div class="modal-body" style="display: flex; flex-direction: column; align-items: stretch; align-self: stretch; padding: 0;">
+                                <!-- TOTAL row -->
+                                <div style="display: flex; padding: 24px 24px 16px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                    <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px; text-transform: uppercase;">
+                                        TOTAL
+                                    </span>
+                                    <span class="total_payable" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.4px;">
+                                        $0.00
+                                    </span>
+                                </div>
+
+                                <!-- Cash received & keypad section -->
+                                <div style="display: flex; flex-direction: column; gap: 20px; padding: 24px; align-self: stretch;">
+                                    <!-- Keep existing fields for compatibility but visually adapt -->
+                                    <div id="payment-select-row">
                                         <div class="row">
-                                            <div class="col-md-3 col-6 mt-1 paying-amount-container">
-                                                <label><i class="fa fa-money-bill-wave mr-1"></i> {{__('db.Paying Amount')}} *</label>
+                                            <!-- Hidden by default; used for non-cash/payment options logic -->
+                                            <div class="col-md-3 col-6 mt-1 paying-amount-container d-none">
+                                                <label style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">
+                                                    <i class="fa fa-money-bill-wave mr-1"></i> {{__('db.Paying Amount')}} *
+                                                </label>
                                                 <input type="text" name="paid_amount[]" value="0" class="form-control paid_amount numkey" step="any">
                                             </div>
-                                            <div class="col-md-3 col-6 mt-1">
+                                            <div class="col-md-3 col-6 mt-1 d-none">
                                                 <input type="hidden" name="paid_by_id[]">
-                                                <label><i class="fa fa-wallet mr-1"></i> {{__('db.Paid By')}}</label>
+                                                <label style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">
+                                                    <i class="fa fa-wallet mr-1"></i> {{__('db.Paid By')}}
+                                                </label>
                                                 <select name="paid_by_id_select[]" class="form-control selectpicker">
                                                     @if(in_array("cash",$options))
                                                     <option value="1">Cash</option>
@@ -3031,47 +3172,59 @@
                                                     @endif
                                                 </select>
                                             </div>
-                                            <div class="col-md-3 col-6 mt-1 cash-received-container">
-                                                <label id="received-paying"><i class="fa fa-hand-holding-usd mr-1"></i> {{__('db.Cash Received')}} *</label>
-                                                <input type="text" name="paying_amount[]" class="form-control paying_amount numkey" required step="any">
+                                            <!-- Cash Received main field -->
+                                            <div class="col-12 mt-1 cash-received-container">
+                                                <label id="received-paying" style="display: block; margin-bottom: 8px; color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">
+                                                    {{__('db.Cash Received')}} *
+                                                </label>
+                                                <input type="text" name="paying_amount[]" class="form-control paying_amount numkey" required step="any" style="height: 68px; padding: 16px 24px; text-align: right; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); box-shadow: 0px 1px 1.5px 0px rgba(44, 54, 53, 0.03); font-family: Geist, sans-serif; font-size: 24px; font-weight: 500; letter-spacing: -0.48px; color: var(--Greyscale-900, #030712);">
                                             </div>
                                         </div>
-                                        <div class="row add-more-row mt-2">
-                                            <div class="col-md-12 text-center"><button class="btn btn-info add-more">+ {{__('db.Add More Payment')}}</button></div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="form-group col-md-12">
-                                                <label><i class="fa fa-sticky-note mr-1"></i> Notes</label>
-                                                <textarea id="payment_note" rows="2" class="form-control" name="payment_note"></textarea>
-                                            </div>
+
+                                        <!-- Numeric keypad -->
+                                        <div class="payment-keypad mt-3" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: flex-start;">
+                                            @php
+                                                $keys = ['1','2','3','4','5','6','7','8','9','00','0','back'];
+                                            @endphp
+                                            @foreach($keys as $key)
+                                                <button type="button"
+                                                        class="btn btn-light payment-key-btn"
+                                                        data-key="{{$key}}"
+                                                        style="flex: 0 0 calc(33.333% - 8px); height: 68px; padding: 20px; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: Geist, sans-serif; font-size: 24px; font-weight: 500; letter-spacing: -0.48px; color: #00081D;">
+                                                    @if($key === 'back')
+                                                        <i class="fa fa-long-arrow-left" aria-hidden="true"></i>
+                                                    @else
+                                                        {{$key}}
+                                                    @endif
+                                                </button>
+                                            @endforeach
                                         </div>
                                     </div>
-                                    <div class="col-md-2 p-2 bg-info text-light pt-4 pb-4 d-flex flex-column align-items-center justify-content-center">
-                                        <div class="mt-4 text-center">
-                                            <h2><i class="fa fa-cash-register mr-1"></i> Total Payable</h2>
-                                            <p class="total_payable text-light">$0.00</p>
-                                        </div>
-                                        <div class="mt-4 text-center">
-                                            <h2><i class="fa fa-money-check-alt mr-1"></i> Total Paying</h2>
-                                            <p class="total_paying text-light">$0.00</p>
-                                        </div>
-                                        <div class="mt-4 text-center">
-                                            <h2><i class="fa fa-exchange-alt mr-1"></i> Change</h2>
-                                            <p class="change text-light">$0.00</p>
-                                        </div>
-                                        <div class="mt-4 text-center">
-                                            <h2><i class="fa fa-hourglass-end mr-1"></i> Due</h2>
-                                            <p class="due text-light">$0.00</p>
+
+                                    <!-- Notes (kept for compatibility, visually de-emphasized) -->
+                                    <div class="row mt-3">
+                                        <div class="form-group col-md-12">
+                                            <label style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">
+                                                <i class="fa fa-sticky-note mr-1"></i> Notes
+                                            </label>
+                                            <textarea id="payment_note" rows="2" class="form-control" name="payment_note" style="border-radius: 8px; border: 1px solid var(--Greyscale-100, #E5E7EB);"></textarea>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="row">
-                                    <div class="col-md-8">
-                                        <div class="mt-3 text-center">
-                                            <button id="submit-btn" type="button" class="btn btn-primary btn-lg px-5 py-2"><i class="fa fa-check-circle mr-2"></i> Confirm Payment</button>
-                                        </div>
-                                    </div>
+
+                                <!-- Hidden legacy summary (values still updated in JS) -->
+                                <div class="d-none">
+                                    <p class="total_paying">$0.00</p>
+                                    <p class="change">$0.00</p>
+                                    <p class="due">$0.00</p>
                                 </div>
+                            </div>
+
+                            <!-- Footer -->
+                            <div class="modal-footer" style="display: flex; padding: 24px; align-items: center; align-self: stretch; border-top: 1px solid var(--Greyscale-100, #E5E7EB); margin-top: 0;">
+                                <button id="submit-btn" type="button" class="btn payment-submit-btn" style="display: flex; height: 48px; padding: 12px 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border: 1px solid var(--Primary-500---Base, #2D71F8); background: var(--Primary-500---Base, #2D71F8); color: var(--Greyscale-0, #FFF); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px; cursor: pointer; box-shadow: inset 0px 1.5px 0.5px 0px rgba(255, 255, 255, 0.30), 0px 5px 2px 0px rgba(16, 24, 40, 0.05);">
+                                    Complete Order
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -3199,18 +3352,30 @@
                     </div>
                 </div>
                 <!-- coupon modal -->
-                <div id="coupon-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
-                    <div role="document" class="modal-dialog">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 class="modal-title">{{__('db.Coupon Code')}}</h5>
-                                <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+                <div id="coupon-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left modern-modal-custom" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: none; pointer-events: none; z-index: 1050;">
+                    <div class="modal-backdrop-custom" style="backdrop-filter: blur(8px); background: rgba(10, 10, 10, 0.2); position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1040; display: none; pointer-events: none;"></div>
+                    <div role="document" class="modal-dialog-custom" style="display: none; align-items: center; justify-content: center; padding: 12px; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1050; width: 100%; height: 100%; pointer-events: none;">
+                        <div class="modal-content-custom" style="display: flex; width: 480px; max-width: 90vw; flex-direction: column; align-items: flex-start; flex-shrink: 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF);">
+                            <!-- Header -->
+                            <div class="modal-header-custom" style="display: flex; padding: 24px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                <h5 class="modal-title-custom" style="flex: 1 0 0; color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.36px; margin: 0;">Add Coupon</h5>
+                                <button type="button" data-dismiss="modal" aria-label="Close" class="modal-close-custom" style="width: 20px; height: 20px; background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
                             </div>
-                            <div class="modal-body">
-                                <div class="form-group">
-                                    <input type="text" id="coupon-code" class="form-control" placeholder="Type Coupon Code...">
+                            <!-- Body -->
+                            <div class="modal-body-custom" style="display: flex; padding: 24px; flex-direction: column; align-items: flex-start; gap: 20px; align-self: stretch;">
+                                <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; align-self: stretch;">
+                                    <label style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">Coupon Code</label>
+                                    <input type="text" id="coupon-code" class="form-control" placeholder="Enter coupon code" style="display: flex; height: 48px; padding: 12px 16px; align-items: center; gap: 8px; align-self: stretch; border-radius: 8px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); font-family: Geist, sans-serif; font-size: 14px; color: var(--Greyscale-900, #030712);">
                                 </div>
-                                <button type="button" class="btn btn-primary coupon-check" data-dismiss="modal">{{__('db.submit')}}</button>
+                                <div style="display: flex; align-items: flex-start; gap: 12px; align-self: stretch;">
+                                    <button type="button" data-dismiss="modal" class="btn-cancel-custom" style="display: flex; height: 48px; padding: 12px 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px; cursor: pointer;">Cancel</button>
+                                    <button type="button" class="btn-primary-custom coupon-check" data-dismiss="modal" style="display: flex; height: 48px; padding: 12px 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border: 1px solid var(--Primary-500---Base, #2D71F8); background: var(--Primary-500---Base, #2D71F8); color: var(--Greyscale-0, #FFF); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px; cursor: pointer; box-shadow: inset 0px 1.5px 0.5px 0px rgba(255, 255, 255, 0.30);">Add Coupon</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -3525,164 +3690,186 @@
                     </div>
                 </div>
                 <!-- cash register details modal -->
-                <div id="register-details-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
-                    <div role="document" class="modal-dialog">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 id="exampleModalLabel" class="modal-title">{{__('db.Cash Register Details')}}</h5>
-                                <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+                <div id="register-details-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left modern-modal-custom" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: none; pointer-events: none; z-index: 1050;">
+                    <div class="modal-backdrop-custom" style="backdrop-filter: blur(8px); background: rgba(10, 10, 10, 0.2); position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1040; display: none; pointer-events: none;"></div>
+                    <div role="document" class="modal-dialog-custom" style="display: none; align-items: center; justify-content: center; padding: 12px; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1050; width: 100%; height: 100%; pointer-events: none;">
+                        <div class="modal-content-custom" style="display: flex; width: 656px; max-width: 90vw; flex-direction: column; align-items: flex-start; flex-shrink: 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF);">
+                            <!-- Header -->
+                            <div class="modal-header-custom" style="display: flex; padding: 24px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                <h5 class="modal-title-custom" style="flex: 1 0 0; color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.36px; margin: 0;">Cash Register Details</h5>
+                                <button type="button" data-dismiss="modal" aria-label="Close" class="modal-close-custom" style="width: 20px; height: 20px; background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
                             </div>
-                            <div class="modal-body">
-                                <p>{{__('db.Please review the transaction and payments')}}</p>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <table class="table table-hover">
-                                            <tbody>
-                                                <tr>
-                                                    <td>{{__('db.Cash in Hand')}}:</td>
-                                                    <td id="cash_in_hand" class="text-right">0</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>{{__('db.Total Sale Amount')}}:</td>
-                                                    <td id="total_sale_amount" class="text-right"></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>{{__('db.Total Payment')}}:</td>
-                                                    <td id="total_payment" class="text-right"></td>
-                                                </tr>
-                                                @if(in_array("cash",$options))
-                                                <tr>
-                                                    <td>{{__('db.Cash Payment')}}:</td>
-                                                    <td id="cash_payment" class="text-right"></td>
-                                                </tr>
-                                                @endif
-                                                @if(in_array("card",$options))
-                                                <tr>
-                                                    <td>{{__('db.Credit Card Payment')}}:</td>
-                                                    <td id="credit_card_payment" class="text-right"></td>
-                                                </tr>
-                                                @endif
-                                                <!-- @if(in_array("cheque",$options))
-                                                <tr>
-                                                    <td>{{__('db.Cheque Payment')}}:</td>
-                                                    <td id="cheque_payment" class="text-right"></td>
-                                                </tr>
-                                                @endif -->
-                                                <!-- @if(in_array("gift_card",$options))
-                                                <tr>
-                                                    <td>{{__('db.Gift Card Payment')}}:</td>
-                                                    <td id="gift_card_payment" class="text-right"></td>
-                                                </tr>
-                                                @endif -->
-                                                @if(in_array("deposit",$options))
-                                                <tr>
-                                                    <td>{{__('db.Deposit Payment')}}:</td>
-                                                    <td id="deposit_payment" class="text-right"></td>
-                                                </tr>
-                                                @endif
-                                                @if(in_array("paypal",$options) && (strlen(env('PAYPAL_LIVE_API_USERNAME'))>0) && (strlen(env('PAYPAL_LIVE_API_PASSWORD'))>0) && (strlen(env('PAYPAL_LIVE_API_SECRET'))>0))
-                                                <tr>
-                                                    <td>{{__('db.Paypal Payment')}}:</td>
-                                                    <td id="paypal_payment" class="text-right"></td>
-                                                </tr>
-                                                @endif
-                                                <tr>
-                                                    <td>{{__('db.Total Sale Return')}}:</td>
-                                                    <td id="total_sale_return" class="text-right"></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>{{__('db.Total Expense')}}:</td>
-                                                    <td id="total_expense" class="text-right"></td>
-                                                </tr>
-                                                <tr>
-                                                    <td><strong>{{__('db.Total Cash')}}:</strong></td>
-                                                    <td id="total_cash" class="text-right"></td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
+                            <!-- Body -->
+                            <div class="modal-body-custom" style="display: flex; padding: 24px; flex-direction: column; align-items: flex-start; gap: 0; align-self: stretch; max-height: 60vh; overflow-y: auto;">
+                                <!-- Data Row -->
+                                <div class="register-data-row" style="display: flex; padding: 16px 0; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                    <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">Cash in Hand</span>
+                                    <span id="cash_in_hand" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">0</span>
+                                </div>
+                                <div class="register-data-row" style="display: flex; padding: 16px 0; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                    <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">Total Sale Amount</span>
+                                    <span id="total_sale_amount" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;"></span>
+                                </div>
+                                <div class="register-data-row" style="display: flex; padding: 16px 0; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                    <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">Total Payment</span>
+                                    <span id="total_payment" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;"></span>
+                                </div>
+                                @if(in_array("cash",$options))
+                                <div class="register-data-row register-data-row-indent" style="display: flex; padding: 16px 0 16px 32px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-50, #F3F4F6);">
+                                    <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">Cash Payment</span>
+                                    <span id="cash_payment" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;"></span>
+                                </div>
+                                @endif
+                                @if(in_array("card",$options))
+                                <div class="register-data-row register-data-row-indent" style="display: flex; padding: 16px 0 16px 32px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-50, #F3F4F6);">
+                                    <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">Credit Card Payment</span>
+                                    <span id="credit_card_payment" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;"></span>
+                                </div>
+                                @endif
+                                @if(in_array("deposit",$options))
+                                <div class="register-data-row register-data-row-indent" style="display: flex; padding: 16px 0 16px 32px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-50, #F3F4F6);">
+                                    <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">Deposit Payment</span>
+                                    <span id="deposit_payment" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;"></span>
+                                </div>
+                                @endif
+                                @if(in_array("paypal",$options) && (strlen(env('PAYPAL_LIVE_API_USERNAME'))>0) && (strlen(env('PAYPAL_LIVE_API_PASSWORD'))>0) && (strlen(env('PAYPAL_LIVE_API_SECRET'))>0))
+                                <div class="register-data-row register-data-row-indent" style="display: flex; padding: 16px 0 16px 32px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-50, #F3F4F6);">
+                                    <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">Paypal Payment</span>
+                                    <span id="paypal_payment" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;"></span>
+                                </div>
+                                @endif
+                                <div class="register-data-row" style="display: flex; padding: 16px 0; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                    <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">Total Sale Return</span>
+                                    <span id="total_sale_return" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;"></span>
+                                </div>
+                                <div class="register-data-row" style="display: flex; padding: 16px 0; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                    <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">Total Expense</span>
+                                    <span id="total_expense" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;"></span>
+                                </div>
+                                <div class="register-data-row" style="display: flex; padding: 16px; justify-content: space-between; align-items: center; align-self: stretch; background: var(--Primary-50, #EBF2FE); border-radius: 8px; margin-top: 8px;">
+                                    <span style="color: var(--Primary-500---Base, #2D71F8); font-family: Geist, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: -0.14px;">Total Cash</span>
+                                    <span id="total_cash" style="color: var(--Primary-500---Base, #2D71F8); font-family: Geist, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: -0.14px;"></span>
+                                </div>
+                            </div>
+                            <!-- Footer -->
+                            <div class="modal-footer-custom" style="display: flex; padding: 24px; align-items: flex-start; gap: 12px; align-self: stretch; border-top: 1px solid var(--Greyscale-100, #E5E7EB);" id="closing-section">
+                                <form action="{{route('cashRegister.close')}}" method="POST" style="display: flex; gap: 12px; width: 100%;">
+                                    @csrf
+                                    <input type="hidden" name="cash_register_id">
+                                    <button type="button" data-dismiss="modal" class="btn-cancel-custom" style="display: flex; height: 48px; padding: 12px 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px; cursor: pointer;">Cancel</button>
+                                    <button type="submit" class="btn-primary-custom" style="display: flex; height: 48px; padding: 12px 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border: 1px solid var(--Primary-500---Base, #2D71F8); background: var(--Primary-500---Base, #2D71F8); color: var(--Greyscale-0, #FFF); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px; cursor: pointer; box-shadow: inset 0px 1.5px 0.5px 0px rgba(255, 255, 255, 0.30);">Close Cash Register</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- today sale & profit modal (combined with tabs) -->
+                <div id="today-sale-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left modern-modal-custom" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: none; pointer-events: none; z-index: 1050;">
+                    <div class="modal-backdrop-custom" style="backdrop-filter: blur(8px); background: rgba(10, 10, 10, 0.2); position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1040; display: none; pointer-events: none;"></div>
+                    <div role="document" class="modal-dialog-custom" style="display: none; align-items: center; justify-content: center; padding: 12px; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1050; width: 100%; height: 100%; pointer-events: none;">
+                        <div class="modal-content-custom" style="display: flex; width: 656px; max-width: 90vw; flex-direction: column; align-items: flex-start; flex-shrink: 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF);">
+                            <!-- Header -->
+                            <div class="modal-header-custom" style="display: flex; padding: 24px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                <h5 class="modal-title-custom" style="flex: 1 0 0; color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.36px; margin: 0;">Today's Sale & Profit</h5>
+                                <button type="button" data-dismiss="modal" aria-label="Close" class="modal-close-custom" style="width: 20px; height: 20px; background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <!-- Tabs -->
+                            <div class="sale-profit-tabs" style="display: flex; height: 40px; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                <button class="sale-profit-tab active" data-tab="sales" style="display: flex; padding: 12px 16px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: -0.12px; background: none; border: none; border-bottom: 2px solid var(--Greyscale-900, #030712); cursor: pointer;">Sales</button>
+                                <button class="sale-profit-tab" data-tab="profit" style="display: flex; padding: 12px 16px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: -0.12px; background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer;">Profit</button>
+                            </div>
+                            <!-- Body -->
+                            <div class="modal-body-custom" style="display: flex; padding: 24px; flex-direction: column; align-items: flex-start; gap: 16px; align-self: stretch; max-height: 60vh; overflow-y: auto;">
+                                <!-- Sales Tab Content -->
+                                <div class="sale-profit-tab-content active" id="sales-content" style="display: flex; flex-direction: column; align-items: flex-start; gap: 0; align-self: stretch; width: 100%;">
+                                    <div class="register-data-row" style="display: flex; padding: 16px 0; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">Cash in Hand</span>
+                                        <span class="cash_in_hand_sale" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;"></span>
                                     </div>
-                                    <div class="col-md-6" id="closing-section">
-                                        <form action="{{route('cashRegister.close')}}" method="POST">
-                                            @csrf
-                                            <input type="hidden" name="cash_register_id">
-                                            <button type="submit" class="btn btn-primary">{{__('db.Close Register')}}</button>
-                                        </form>
+                                    <div class="register-data-row" style="display: flex; padding: 16px 0; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">Total Sale Amount</span>
+                                        <span class="total_sale_amount" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;"></span>
+                                    </div>
+                                    <div class="register-data-row" style="display: flex; padding: 16px 0; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">Total Payment</span>
+                                        <span class="total_payment" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;"></span>
+                                    </div>
+                                    <div class="register-data-row register-data-row-indent" style="display: flex; padding: 16px 0 16px 32px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-50, #F3F4F6);">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">Cash Payment</span>
+                                        <span class="cash_payment" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;"></span>
+                                    </div>
+                                    <div class="register-data-row register-data-row-indent" style="display: flex; padding: 16px 0 16px 32px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-50, #F3F4F6);">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">Credit Card Payment</span>
+                                        <span class="credit_card_payment" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;"></span>
+                                    </div>
+                                    <div class="register-data-row register-data-row-indent" style="display: flex; padding: 16px 0 16px 32px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-50, #F3F4F6);">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">Deposit Payment</span>
+                                        <span class="deposit_payment" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;"></span>
+                                    </div>
+                                    <div class="register-data-row" style="display: flex; padding: 16px 0; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">Total Sale Return</span>
+                                        <span class="total_sale_return" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;"></span>
+                                    </div>
+                                    <div class="register-data-row" style="display: flex; padding: 16px 0; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">Total Expense</span>
+                                        <span class="total_expense" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;"></span>
+                                    </div>
+                                    <div class="register-data-row" style="display: flex; padding: 16px; justify-content: space-between; align-items: center; align-self: stretch; background: var(--Primary-50, #EBF2FE); border-radius: 8px; margin-top: 8px;">
+                                        <span style="color: var(--Primary-500---Base, #2D71F8); font-family: Geist, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: -0.14px;">Total Cash</span>
+                                        <span class="total_cash" style="color: var(--Primary-500---Base, #2D71F8); font-family: Geist, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: -0.14px;"></span>
+                                    </div>
+                                </div>
+                                <!-- Profit Tab Content -->
+                                <div class="sale-profit-tab-content" id="profit-content" style="display: none; flex-direction: column; align-items: flex-start; gap: 16px; align-self: stretch; width: 100%;">
+                                    <!-- Location Dropdown -->
+                                    <div style="display: flex; align-items: center; gap: 8px; align-self: stretch;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink: 0;">
+                                            <path d="M8 8.66667C9.28866 8.66667 10.3333 7.62201 10.3333 6.33333C10.3333 5.04467 9.28866 4 8 4C6.71134 4 5.66667 5.04467 5.66667 6.33333C5.66667 7.62201 6.71134 8.66667 8 8.66667Z" stroke="#6A7282" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M8 14C10 11.3333 13.3333 9.13807 13.3333 6.33333C13.3333 3.52858 10.9455 1.33333 8 1.33333C5.05448 1.33333 2.66667 3.52858 2.66667 6.33333C2.66667 9.13807 6 11.3333 8 14Z" stroke="#6A7282" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        <select required name="warehouseId" class="form-control" style="flex: 1; height: 40px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--Greyscale-100, #E5E7EB); font-family: Geist, sans-serif; font-size: 14px; color: var(--Greyscale-900, #030712);">
+                                            <option value="0">All Locations</option>
+                                            @foreach($lims_warehouse_list as $warehouse)
+                                            <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <!-- Profit Data -->
+                                    <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 0; align-self: stretch;">
+                                        <div class="register-data-row" style="display: flex; padding: 16px 0; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                            <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">Product Revenue</span>
+                                            <span class="product_revenue" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;"></span>
+                                        </div>
+                                        <div class="register-data-row" style="display: flex; padding: 16px 0; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                            <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">Product Cost</span>
+                                            <span class="product_cost" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;"></span>
+                                        </div>
+                                        <div class="register-data-row" style="display: flex; padding: 16px 0; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                            <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">Expense</span>
+                                            <span class="expense_amount" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;"></span>
+                                        </div>
+                                        <div class="register-data-row" style="display: flex; padding: 16px; justify-content: space-between; align-items: center; align-self: stretch; background: var(--Primary-50, #EBF2FE); border-radius: 8px; margin-top: 8px;">
+                                            <span style="color: var(--Primary-500---Base, #2D71F8); font-family: Geist, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: -0.14px;">Profit</span>
+                                            <span class="profit" style="color: var(--Primary-500---Base, #2D71F8); font-family: Geist, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: -0.14px;"></span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <!-- today sale modal -->
-                <div id="today-sale-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
-                    <div role="document" class="modal-dialog">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 id="exampleModalLabel" class="modal-title">{{__('db.Today Sale')}}</h5>
-                                <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
-                            </div>
-                            <div class="modal-body">
-                                <p>{{__('db.Please review the transaction and payments')}}</p>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <table class="table table-hover">
-                                            <tbody>
-                                                <tr>
-                                                    <td>{{__('db.Total Sale Amount')}}:</td>
-                                                    <td class="total_sale_amount text-right"></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>{{__('db.Cash Payment')}}:</td>
-                                                    <td class="cash_payment text-right"></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>{{__('db.Credit Card Payment')}}:</td>
-                                                    <td class="credit_card_payment text-right"></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>{{__('db.Cheque Payment')}}:</td>
-                                                    <td class="cheque_payment text-right"></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>{{__('db.Gift Card Payment')}}:</td>
-                                                    <td class="gift_card_payment text-right"></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>{{__('db.Deposit Payment')}}:</td>
-                                                    <td class="deposit_payment text-right"></td>
-                                                </tr>
-                                                @if(in_array("paypal",$options) && (strlen(env('PAYPAL_LIVE_API_USERNAME'))>0) && (strlen(env('PAYPAL_LIVE_API_PASSWORD'))>0) && (strlen(env('PAYPAL_LIVE_API_SECRET'))>0))
-                                                <tr>
-                                                    <td>{{__('db.Paypal Payment')}}:</td>
-                                                    <td class="paypal_payment text-right"></td>
-                                                </tr>
-                                                @endif
-                                                <tr>
-                                                    <td>{{__('db.Total Payment')}}:</td>
-                                                    <td class="total_payment text-right"></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>{{__('db.Total Sale Return')}}:</td>
-                                                    <td class="total_sale_return text-right"></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>{{__('db.Total Expense')}}:</td>
-                                                    <td class="total_expense text-right"></td>
-                                                </tr>
-                                                <tr>
-                                                    <td><strong>{{__('db.Total Cash')}}:</strong></td>
-                                                    <td class="total_cash text-right"></td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- today profit modal -->
-                <div id="today-profit-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
+                <!-- today profit modal (kept for compatibility but hidden) -->
+                <div id="today-profit-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left" style="display: none;">
                     <div role="document" class="modal-dialog">
                         <div class="modal-content">
                             <div class="modal-header">
@@ -6704,7 +6891,54 @@ $(document).ready(function(){
         $("#received-paying").text(labelText);
     }
 
-    function appendRemoveElement(className, payOption = false){
+    // Numeric keypad for cash payment modal
+    $(document).on('click', '.payment-key-btn', function () {
+        var key = $(this).data('key');
+        var $input = $('#add-payment').find('.cash_paying_amount').first();
+
+        if ($input.length === 0) {
+            $input = $('#add-payment').find('.paying_amount').first();
+        }
+
+        if ($input.length === 0) {
+            return;
+        }
+
+        var current = $input.val().toString().replace(/[^0-9.]/g, '');
+        
+        // If empty or just "0", treat as starting fresh
+        if (current === '' || current === '0') {
+            current = '0';
+        }
+
+        if (key === 'back') {
+            // Backspace: remove last character
+            current = current.slice(0, -1);
+            if (current === '') {
+                current = '0';
+            }
+        } else if (key === '00') {
+            // Double zero: if current is "0", replace with "00", otherwise append
+            if (current === '0') {
+                current = '00';
+            } else {
+                current = current + '00';
+            }
+        } else {
+            // Number key: if current is "0", replace it, otherwise append
+            if (current === '0') {
+                current = key;
+            } else {
+                current = current + key;
+            }
+        }
+
+        $input.val(current);
+        $input.trigger('keyup').trigger('change');
+    });
+
+    // Make appendRemoveElement globally accessible
+    window.appendRemoveElement = function(className, payOption = false){
         $('.remove-element').remove();
         $('.selectpicker').selectpicker('refresh');
         $('select[name="paid_by_id_select[]"]').parent().parent().addClass('d-none');
@@ -6718,6 +6952,8 @@ $(document).ready(function(){
         $('#submit-btn').prop('disabled',false);
         updateChange();
 
+        // Default header and label for cash
+        $('.payment-modal-title').text('Complete Payment - Cash');
         $("#received-paying").text("Cash Received");
         if (payOption) {
             $("#received-paying").text("Paying Amount");
@@ -7962,42 +8198,102 @@ $(document).ready(function() {
     setInterval(updateModernTotals, 2000);
     
     // ========== Payment Method Selection ==========
-    $('.pos-payment-card-btn').on('click', function() {
+    // Use event delegation to ensure clicks work even if elements are added dynamically
+    $(document).on('click', '.pos-payment-card-btn', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
         var paymentMethod = $(this).data('payment');
+        var $btn = $(this);
         
-        // Update UI
+        // Play sound effect (like original)
+        var audio = $("#mysoundclip2")[0];
+        if (audio) audio.play();
+        
+        // Update UI - highlight selected payment method
         $('.pos-payment-card-btn').removeClass('active cash').addClass('inactive');
-        $(this).removeClass('inactive').addClass('active cash');
+        $btn.removeClass('inactive').addClass('active cash');
         
-        // Trigger appropriate payment button
+        // Set payment amounts (like original .payment-btn handler)
+        var grandTotal = $("#grand-total").text();
+        $('.paid_amount').val(grandTotal);
+        $('.paying_amount').val(grandTotal);
+        if ($('.qc').length) {
+            $('.qc').data('initial', 1);
+        }
+        
+        // Trigger appropriate payment flow
         if (paymentMethod === 'cash') {
-            $('#cash-btn').trigger('click');
+            // Cash: call appendRemoveElement and open payment modal
+            if (typeof appendRemoveElement === 'function') {
+                appendRemoveElement('cash');
+            }
+            $('#add-payment').modal('show');
         } else if (paymentMethod === 'card') {
-            $('#card-qr-btn').trigger('click');
+            // Card/QR: open selection modal
+            $('#card-qr-modal').modal('show');
         } else if (paymentMethod === 'credit') {
-            // Handle credit sale
-            if ($('#credit-card-btn').length) {
-                $('#credit-card-btn').trigger('click');
+            // Credit Sale: call appendRemoveElement with credit-card and open payment modal
+            if (typeof appendRemoveElement === 'function') {
+                appendRemoveElement('credit-card');
             }
+            $('#add-payment').modal('show');
         } else if (paymentMethod === 'wallet') {
-            // Handle wallet payment
-            if ($('#deposit-btn').length) {
-                $('#deposit-btn').trigger('click');
+            // Wallet/Deposit: call appendRemoveElement with deposit
+            // The appendRemoveElement function handles deposit validation internally
+            if (typeof appendRemoveElement === 'function') {
+                appendRemoveElement('deposit');
             }
+            // Note: appendRemoveElement('deposit') opens the modal after validation
         }
     });
     
     // ========== Process Payment Button ==========
-    $('#process-payment-btn-modern').on('click', function() {
-        // Trigger cash payment by default (or selected payment method)
+    $('#process-payment-btn-modern').on('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        // Play sound effect
+        var audio = $("#mysoundclip2")[0];
+        if (audio) audio.play();
+        
+        // Set payment amounts
+        var grandTotal = $("#grand-total").text();
+        $('.paid_amount').val(grandTotal);
+        $('.paying_amount').val(grandTotal);
+        if ($('.qc').length) {
+            $('.qc').data('initial', 1);
+        }
+        
+        // Trigger payment based on selected payment method
         var selectedPayment = $('.pos-payment-card-btn.active').data('payment');
+        
         if (selectedPayment === 'cash') {
-            $('#cash-btn').trigger('click');
+            // Cash payment
+            if (typeof appendRemoveElement === 'function') {
+                appendRemoveElement('cash');
+            }
+            $('#add-payment').modal('show');
         } else if (selectedPayment === 'card') {
-            $('#card-qr-btn').trigger('click');
+            // Card/QR selection
+            $('#card-qr-modal').modal('show');
+        } else if (selectedPayment === 'credit') {
+            // Credit sale
+            if (typeof appendRemoveElement === 'function') {
+                appendRemoveElement('credit-card');
+            }
+            $('#add-payment').modal('show');
+        } else if (selectedPayment === 'wallet') {
+            // Wallet/Deposit
+            if (typeof appendRemoveElement === 'function') {
+                appendRemoveElement('deposit');
+            }
         } else {
             // Default to cash
-            $('#cash-btn').trigger('click');
+            if (typeof appendRemoveElement === 'function') {
+                appendRemoveElement('cash');
+            }
+            $('#add-payment').modal('show');
         }
     });
     
@@ -8016,24 +8312,64 @@ $(document).ready(function() {
     
     // Function to close recent transaction modal
     window.closeRecentTransactionModal = function() {
-        $('#recentTransaction').removeClass('show');
-        // Reset backdrop to its original hidden state
-        $('.modal-backdrop-recent').attr('style', 'backdrop-filter: blur(8px); background: rgba(10, 10, 10, 0.2); position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1040; display: none; pointer-events: none;');
-        // Reset dialog to its original hidden state
-        $('.modal-dialog-recent').attr('style', 'display: none; align-items: center; justify-content: center; padding: 12px; position: relative; z-index: 1050; width: 100%; height: 100%; pointer-events: none;');
-        // Remove Bootstrap's auto-generated backdrop
-        $('.modal-backdrop').remove();
-        $('body').removeClass('modal-open').css('overflow', '');
+        var $modal = $('#recentTransaction');
+        // Remove show class
+        $modal.removeClass('show');
+        // Force hide the entire modal container
+        $modal.css({
+            'display': 'none',
+            'pointer-events': 'none',
+            'visibility': 'hidden',
+            'z-index': '-1'
+        });
+        // Only target backdrop and dialog within this specific modal
+        $modal.find('.modal-backdrop-recent').css({
+            'display': 'none',
+            'pointer-events': 'none',
+            'visibility': 'hidden'
+        });
+        $modal.find('.modal-dialog-recent').css({
+            'display': 'none',
+            'pointer-events': 'none',
+            'visibility': 'hidden'
+        });
+        // Always clean up Bootstrap backdrop and body state when closing this modal
+        // Remove Bootstrap's auto-generated backdrop (but keep our custom one hidden)
+        $('.modal-backdrop').not('.modal-backdrop-recent').remove();
+        // Check if any other modals are open
+        var otherModalsOpen = $('.modal.show').length > 0 || 
+                             $('#register-details-modal.show').length > 0 || 
+                             $('#today-sale-modal.show').length > 0 ||
+                             $('#today-profit-modal.show').length > 0;
+        // Only restore body overflow if no other modals are open
+        if (!otherModalsOpen) {
+            $('body').removeClass('modal-open').css('overflow', '');
+        }
     };
     
     // Function to open recent transaction modal
     window.openRecentTransactionModal = function() {
-        $('#recentTransaction').addClass('show');
-        // Show backdrop with all its styles
-        $('.modal-backdrop-recent').attr('style', 'backdrop-filter: blur(8px); background: rgba(10, 10, 10, 0.2); position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1040; display: block; pointer-events: auto;');
-        // Show dialog with all its styles
-        $('.modal-dialog-recent').attr('style', 'display: flex; align-items: center; justify-content: center; padding: 12px; position: relative; z-index: 1050; width: 100%; height: 100%; pointer-events: auto;');
-        $('body').css('overflow', 'hidden');
+        var $modal = $('#recentTransaction');
+        // Show the modal container
+        $modal.css({
+            'display': 'block',
+            'pointer-events': 'auto',
+            'visibility': 'visible',
+            'z-index': '1050'
+        });
+        $modal.addClass('show');
+        // Only target backdrop and dialog within this specific modal
+        $modal.find('.modal-backdrop-recent').css({
+            'display': 'block',
+            'pointer-events': 'auto',
+            'visibility': 'visible'
+        });
+        $modal.find('.modal-dialog-recent').css({
+            'display': 'flex',
+            'pointer-events': 'auto',
+            'visibility': 'visible'
+        });
+        $('body').addClass('modal-open').css('overflow', 'hidden');
     };
     
     // Recent Transactions
@@ -8284,10 +8620,354 @@ $(document).ready(function() {
         $('#currency').selectpicker('refresh');
     });
     
+    
     // ========== Add Coupon Button ==========
     $('#add-coupon-btn').on('click', function() {
-        $('#coupon-modal').modal('show');
+        openCouponModal();
     });
+    
+    // Coupon Modal Functions
+    window.openCouponModal = function() {
+        var $modal = $('#coupon-modal');
+        // Show the modal container and reset all inline styles
+        $modal.css({
+            'display': 'block',
+            'pointer-events': 'auto',
+            'visibility': 'visible',
+            'z-index': '1050'
+        });
+        $modal.addClass('show');
+        // Only target backdrop and dialog within this specific modal
+        $modal.find('.modal-backdrop-custom').css({
+            'display': 'block',
+            'pointer-events': 'auto',
+            'visibility': 'visible'
+        });
+        $modal.find('.modal-dialog-custom').css({
+            'display': 'flex',
+            'pointer-events': 'auto',
+            'visibility': 'visible'
+        });
+        $('body').addClass('modal-open').css('overflow', 'hidden');
+    };
+    
+    window.closeCouponModal = function() {
+        var $modal = $('#coupon-modal');
+        // Remove show class
+        $modal.removeClass('show');
+        // Force hide the entire modal container
+        $modal.css({
+            'display': 'none',
+            'pointer-events': 'none',
+            'visibility': 'hidden',
+            'z-index': '-1'
+        });
+        // Only target backdrop and dialog within this specific modal
+        $modal.find('.modal-backdrop-custom').css({
+            'display': 'none',
+            'pointer-events': 'none',
+            'visibility': 'hidden'
+        });
+        $modal.find('.modal-dialog-custom').css({
+            'display': 'none',
+            'pointer-events': 'none',
+            'visibility': 'hidden'
+        });
+        // Remove Bootstrap's auto-generated backdrop
+        $('.modal-backdrop').not('.modal-backdrop-custom').not('.modal-backdrop-recent').remove();
+        // Check if any other modals are open
+        var otherModalsOpen = $('.modal.show').length > 0 || 
+                             $('#recentTransaction.show').length > 0 || 
+                             $('#register-details-modal.show').length > 0 ||
+                             $('#today-sale-modal.show').length > 0;
+        // Only restore body overflow if no other modals are open
+        if (!otherModalsOpen) {
+            $('body').removeClass('modal-open').css('overflow', '');
+        }
+    };
+    
+    // Close button handler for Coupon modal
+    $(document).on('click', '#coupon-modal .modal-close-custom', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeCouponModal();
+    });
+    
+    // Cancel button handler for Coupon modal
+    $(document).on('click', '#coupon-modal .btn-cancel-custom', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeCouponModal();
+    });
+    
+    // Click outside modal to close (on backdrop)
+    $(document).on('click', '#coupon-modal .modal-backdrop-custom', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeCouponModal();
+    });
+    
+    // Click on dialog wrapper (but not content) to close
+    $(document).on('click', '#coupon-modal .modal-dialog-custom', function(e) {
+        if (e.target === this) {
+            e.preventDefault();
+            e.stopPropagation();
+            closeCouponModal();
+        }
+    });
+    
+    // Prevent closing when clicking inside modal content
+    $(document).on('click', '#coupon-modal .modal-content-custom', function(e) {
+        e.stopPropagation();
+    });
+    
+    // Intercept Bootstrap modal events for Coupon modal
+    $('#coupon-modal').on('show.bs.modal', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        openCouponModal();
+    });
+    
+    $('#coupon-modal').on('hide.bs.modal', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeCouponModal();
+    });
+    
+    // Register Details Modal Functions
+    window.openRegisterDetailsModal = function() {
+        var $modal = $('#register-details-modal');
+        // Show the modal container
+        $modal.css({
+            'display': 'block',
+            'pointer-events': 'auto',
+            'visibility': 'visible',
+            'z-index': '1050'
+        });
+        $modal.addClass('show');
+        // Only target backdrop and dialog within this specific modal
+        $modal.find('.modal-backdrop-custom').css({
+            'display': 'block',
+            'pointer-events': 'auto',
+            'visibility': 'visible'
+        });
+        $modal.find('.modal-dialog-custom').css({
+            'display': 'flex',
+            'pointer-events': 'auto',
+            'visibility': 'visible'
+        });
+        $('body').addClass('modal-open').css('overflow', 'hidden');
+    };
+    
+    window.closeRegisterDetailsModal = function() {
+        var $modal = $('#register-details-modal');
+        // Remove show class
+        $modal.removeClass('show');
+        // Force hide the entire modal container
+        $modal.css({
+            'display': 'none',
+            'pointer-events': 'none',
+            'visibility': 'hidden',
+            'z-index': '-1'
+        });
+        // Only target backdrop and dialog within this specific modal
+        $modal.find('.modal-backdrop-custom').css({
+            'display': 'none',
+            'pointer-events': 'none',
+            'visibility': 'hidden'
+        });
+        $modal.find('.modal-dialog-custom').css({
+            'display': 'none',
+            'pointer-events': 'none',
+            'visibility': 'hidden'
+        });
+        // Always clean up Bootstrap backdrop and body state when closing this modal
+        // Remove Bootstrap's auto-generated backdrop (but keep our custom one hidden)
+        $('.modal-backdrop').not('.modal-backdrop-custom').not('.modal-backdrop-recent').remove();
+        // Check if any other modals are open
+        var otherModalsOpen = $('.modal.show').length > 0 || 
+                             $('#recentTransaction.show').length > 0 || 
+                             $('#today-sale-modal.show').length > 0 ||
+                             $('#today-profit-modal.show').length > 0;
+        // Only restore body overflow if no other modals are open
+        if (!otherModalsOpen) {
+            $('body').removeClass('modal-open').css('overflow', '');
+        }
+    };
+    
+    // Close button handler for Register Details modal
+    $(document).on('click', '#register-details-modal .modal-close-custom', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeRegisterDetailsModal();
+    });
+    
+    // Cancel button handler for Register Details modal
+    $(document).on('click', '#register-details-modal .btn-cancel-custom', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeRegisterDetailsModal();
+    });
+    
+    // Click outside modal to close (on backdrop)
+    $(document).on('click', '#register-details-modal .modal-backdrop-custom', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeRegisterDetailsModal();
+    });
+    
+    // Click on dialog wrapper (but not content) to close
+    $(document).on('click', '#register-details-modal .modal-dialog-custom', function(e) {
+        if (e.target === this) {
+            e.preventDefault();
+            e.stopPropagation();
+            closeRegisterDetailsModal();
+        }
+    });
+    
+    // Prevent closing when clicking inside modal content
+    $(document).on('click', '#register-details-modal .modal-content-custom', function(e) {
+        e.stopPropagation();
+    });
+    
+    // Intercept Bootstrap modal events for Register Details modal
+    $('#register-details-modal').on('show.bs.modal', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        openRegisterDetailsModal();
+    });
+    
+    $('#register-details-modal').on('hide.bs.modal', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeRegisterDetailsModal();
+    });
+    
+    // Today Sale Modal Functions
+    window.openTodaySaleModal = function() {
+        var $modal = $('#today-sale-modal');
+        // Show the modal container
+        $modal.css({
+            'display': 'block',
+            'pointer-events': 'auto',
+            'visibility': 'visible',
+            'z-index': '1050'
+        });
+        $modal.addClass('show');
+        // Only target backdrop and dialog within this specific modal
+        $modal.find('.modal-backdrop-custom').css({
+            'display': 'block',
+            'pointer-events': 'auto',
+            'visibility': 'visible'
+        });
+        $modal.find('.modal-dialog-custom').css({
+            'display': 'flex',
+            'pointer-events': 'auto',
+            'visibility': 'visible'
+        });
+        $('body').addClass('modal-open').css('overflow', 'hidden');
+    };
+    
+    window.closeTodaySaleModal = function() {
+        var $modal = $('#today-sale-modal');
+        // Remove show class
+        $modal.removeClass('show');
+        // Force hide the entire modal container
+        $modal.css({
+            'display': 'none',
+            'pointer-events': 'none',
+            'visibility': 'hidden',
+            'z-index': '-1'
+        });
+        // Only target backdrop and dialog within this specific modal
+        $modal.find('.modal-backdrop-custom').css({
+            'display': 'none',
+            'pointer-events': 'none',
+            'visibility': 'hidden'
+        });
+        $modal.find('.modal-dialog-custom').css({
+            'display': 'none',
+            'pointer-events': 'none',
+            'visibility': 'hidden'
+        });
+        // Always clean up Bootstrap backdrop and body state when closing this modal
+        // Remove Bootstrap's auto-generated backdrop (but keep our custom one hidden)
+        $('.modal-backdrop').not('.modal-backdrop-custom').not('.modal-backdrop-recent').remove();
+        // Check if any other modals are open
+        var otherModalsOpen = $('.modal.show').length > 0 || 
+                             $('#recentTransaction.show').length > 0 || 
+                             $('#register-details-modal.show').length > 0 ||
+                             $('#today-profit-modal.show').length > 0;
+        // Only restore body overflow if no other modals are open
+        if (!otherModalsOpen) {
+            $('body').removeClass('modal-open').css('overflow', '');
+        }
+    };
+    
+    // Close button handler for Today Sale modal
+    $(document).on('click', '#today-sale-modal .modal-close-custom', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeTodaySaleModal();
+    });
+    
+    // Click outside modal to close (on backdrop)
+    $(document).on('click', '#today-sale-modal .modal-backdrop-custom', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeTodaySaleModal();
+    });
+    
+    // Click on dialog wrapper (but not content) to close
+    $(document).on('click', '#today-sale-modal .modal-dialog-custom', function(e) {
+        // Only close if clicking directly on the dialog wrapper, not on the content
+        if (e.target === this) {
+            e.preventDefault();
+            e.stopPropagation();
+            closeTodaySaleModal();
+        }
+    });
+    
+    // Prevent closing when clicking inside modal content
+    $(document).on('click', '#today-sale-modal .modal-content-custom', function(e) {
+        e.stopPropagation();
+    });
+    
+    // Intercept Bootstrap modal events for Today Sale modal
+    $('#today-sale-modal').on('show.bs.modal', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        openTodaySaleModal();
+    });
+    
+    $('#today-sale-modal').on('hide.bs.modal', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeTodaySaleModal();
+    });
+    
+    // Tab switching for Sale/Profit modal
+    $(document).on('click', '.sale-profit-tab', function() {
+        var tabId = $(this).data('tab');
+        
+        // Update tab buttons
+        $('.sale-profit-tab').removeClass('active').css({
+            'color': 'var(--Greyscale-400, #6A7282)',
+            'border-bottom': '2px solid transparent'
+        });
+        $(this).addClass('active').css({
+            'color': 'var(--Greyscale-900, #030712)',
+            'border-bottom': '2px solid var(--Greyscale-900, #030712)'
+        });
+        
+        // Update tab content
+        $('.sale-profit-tab-content').removeClass('active').css('display', 'none');
+        $('#' + tabId + '-content').addClass('active').css('display', 'flex');
+    });
+    
+    
+    
+    
     
     // ========== Update Cart Display ==========
     function updateModernCartDisplay() {
@@ -8303,22 +8983,13 @@ $(document).ready(function() {
         
         $cartItems.each(function(index) {
             var $row = $(this);
-            var productName = $row.find('.product-title').text().trim() || $row.find('td:first').text().trim();
-            var price = $row.find('.product-price').text().trim() || $row.find('td').eq(1).text().trim();
+            var productName = $row.find('.product-title strong').first().text().trim() || $row.find('.product-title').text().trim() || $row.find('td:first').text().trim();
+            var price = $row.find('td.product-price').text().trim() || $row.find('td').eq(1).text().trim();
             var qty = $row.find('.qty').val() || '1';
             var subtotal = $row.find('.sub-total').text().trim() || $row.find('td').last().text().trim();
-            var stock = $row.find('.stock').text().trim() || '';
             
-            // Try to get stock from product data attribute or other sources
-            if (!stock) {
-                var productId = $row.find('.product-id').val() || $row.data('product-id');
-                // Stock might be in a data attribute
-                stock = $row.data('stock') || '';
-            }
-            
-            // Extract stock number if available
-            var stockMatch = stock.toString().match(/\d+/);
-            var stockValue = stockMatch ? stockMatch[0] : '';
+            // Try to get stock from in-stock span
+            var stock = $row.find('.in-stock').text().trim() || '';
             
             // Escape HTML to prevent XSS
             var escapeHtml = function(text) {
@@ -8335,22 +9006,30 @@ $(document).ready(function() {
             var cartItemHtml = '<div class="pos-cart-item pos-cart-item-modern">' +
                 '<div class="pos-cart-item-info">' +
                     '<div class="pos-cart-item-name">' + escapeHtml(productName) + '</div>' +
-                    (stockValue ? '<div class="pos-cart-item-stock">Stock: ' + escapeHtml(stockValue) + '</div>' : '') +
+                    (stock ? '<div class="pos-cart-item-stock">Stock: ' + escapeHtml(stock) + '</div>' : '') +
                     '<div class="pos-cart-item-note" data-row="' + index + '">' +
-                        '<i class="dripicons-plus"></i>' +
+                        '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">' +
+                            '<path d="M3.33337 8H12.6667" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
+                            '<path d="M8.00012 3.3335V12.6668" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
+                        '</svg>' +
                         '<span>Add Note</span>' +
                     '</div>' +
                 '</div>' +
-                '<div style="display: flex; align-items: center; width: 360px;">' +
+                '<div style="display: flex; align-items: center; flex: 0 0 auto;">' +
                     '<div class="pos-cart-item-price">' + escapeHtml(price) + '</div>' +
                     '<div class="pos-cart-item-qty">' +
                         '<div class="pos-qty-controls">' +
                             '<div class="pos-qty-btn minus-btn" data-row="' + index + '">' +
-                                '<i class="dripicons-minus"></i>' +
+                                '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="1" viewBox="0 0 12 1" fill="none">' +
+                                    '<path d="M12 0.5C12 0.632609 11.9473 0.759786 11.8536 0.853554C11.7598 0.947323 11.6326 1 11.5 1H0.5C0.367392 1 0.240215 0.947323 0.146447 0.853554C0.0526785 0.759786 0 0.632609 0 0.5C0 0.367392 0.0526785 0.240215 0.146447 0.146447C0.240215 0.0526786 0.367392 0 0.5 0H11.5C11.6326 0 11.7598 0.0526786 11.8536 0.146447C11.9473 0.240215 12 0.367392 12 0.5Z" fill="#030712"/>' +
+                                '</svg>' +
                             '</div>' +
                             '<div class="pos-qty-value">' + escapeHtml(qty) + '</div>' +
                             '<div class="pos-qty-btn plus-btn" data-row="' + index + '">' +
-                                '<i class="dripicons-plus"></i>' +
+                                '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">' +
+                                    '<path d="M3.33325 8H12.6666" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
+                                    '<path d="M8 3.3335V12.6668" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
+                                '</svg>' +
                             '</div>' +
                         '</div>' +
                         '<div class="pos-cart-item-remove remove-btn" data-row="' + index + '">Remove</div>' +
