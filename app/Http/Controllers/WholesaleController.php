@@ -78,7 +78,7 @@ class WholesaleController extends Controller
     {
         $category = MarketplaceCategory::findOrFail($id);
         $search = $request->get('search');
-        
+
         $query = MarketplaceProduct::where('category_id', $id)
             ->with(['category', 'subcategory']);
         
@@ -113,7 +113,7 @@ class WholesaleController extends Controller
             $q->where('name', 'like', '%' . $brand->title . '%')
               ->orWhere('description', 'like', '%' . $brand->title . '%');
         })->with(['category', 'subcategory']);
-        
+
         if ($search) {
             $like = '%' . $search . '%';
             $query->where(function ($q) use ($like) {
@@ -121,12 +121,12 @@ class WholesaleController extends Controller
                   ->orWhere('description', 'like', $like);
             });
         }
-        
+
         $products = $query->orderBy('name')->get();
         
         // Get wallet balance
         $walletBalance = $this->getWalletBalance();
-        
+
         return view('backend.wholesale.products', compact('brand', 'products', 'search', 'type', 'walletBalance'));
     }
 

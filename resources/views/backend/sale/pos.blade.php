@@ -645,6 +645,441 @@
         padding: 40px;
         z-index: 10;
     }
+    
+    /* PPN Custom Tabs Styles */
+    .ppn-container {
+        display: flex;
+        padding: 16px;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        flex: 1 0 0;
+        align-self: stretch;
+        background: #fff;
+        height: 100%;
+        overflow: hidden;
+        min-height: 0;
+    }
+    
+    .ppn-tabs-header {
+        display: flex;
+        height: 40px;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+    
+    .ppn-custom-tab {
+        display: flex;
+        padding: 12px 16px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+        cursor: pointer;
+        border-bottom: 1px solid transparent;
+        color: var(--Greyscale-400, #6A7282);
+        font-family: Geist, sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+        transition: all 0.2s ease;
+        background: transparent;
+        border: none;
+        outline: none;
+    }
+    
+    .ppn-custom-tab:hover {
+        background-color: var(--Greyscale-50, #F3F4F6);
+    }
+    
+    .ppn-custom-tab.active {
+        border-bottom: 1px solid var(--Greyscale-900, #030712);
+        color: var(--Greyscale-900, #030712);
+    }
+    
+    .ppn-custom-tab svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+    
+    .ppn-custom-tab svg path {
+        stroke: currentColor;
+    }
+    
+    .ppn-tab-content {
+        width: 100%;
+        flex: 1;
+        overflow-y: auto;
+        position: relative;
+    }
+    
+    .ppn-topups-content .card,
+    .ppn-giftcards-content .card {
+        position: relative;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .ppn-topups-content .card-body,
+    .ppn-giftcards-content .card-body {
+        position: relative;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .ppn-empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        z-index: 1;
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+    }
+    
+    .ppn-empty-state svg {
+        width: 24px;
+        height: 24px;
+        aspect-ratio: 1/1;
+        margin-bottom: 16px;
+    }
+    
+    .ppn-empty-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+    
+    .ppn-empty-subtitle {
+        color: var(--Greyscale-400, #6A7282);
+        font-family: Geist, sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: -0.12px;
+    }
+    
+    /* PPN Search Box Styling */
+    .ppn-search-box {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+    
+    .ppn-search-box > div {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        gap: 8px;
+        padding: 12px 12px;
+        border: 1px solid #E5E7EB;
+        border-radius: 8px;
+        background: #fff;
+    }
+    
+    .ppn-search-input {
+        flex: 1 0 0;
+        border: none;
+        outline: none;
+        color: var(--Greyscale-400, #6A7282);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        background: transparent;
+    }
+    
+    .ppn-search-input::placeholder {
+        color: var(--Greyscale-400, #6A7282);
+        opacity: 1;
+    }
+    
+    /* Remove outer border from PPN products container */
+    .ppn-giftcards-content .card,
+    .ppn-topups-content .card {
+        border: none !important;
+        box-shadow: none !important;
+    }
+    
+    /* Expandable Tabs Styling */
+    .ppn-expandable-list {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        padding: 0 16px;
+    }
+    
+    .ppn-expandable-item {
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        border-radius: 12px;
+        margin-bottom: 12px;
+        overflow: hidden;
+        background: #fff;
+    }
+    
+    .ppn-expandable-header {
+        display: flex;
+        padding: 16px;
+        align-items: center;
+        gap: 16px;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+    
+    .ppn-giftcard-image-container {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        border-radius: 8px;
+        overflow: hidden;
+        background: var(--Greyscale-50, #F3F4F6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .ppn-giftcard-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .ppn-giftcard-image-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--Greyscale-400, #6A7282);
+    }
+    
+    .ppn-giftcard-image-placeholder svg {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .ppn-expandable-header:hover {
+        background-color: var(--Greyscale-50, #F3F4F6);
+    }
+    
+    .ppn-expandable-title-group {
+        flex: 1 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+    }
+    
+    .ppn-expandable-title {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        align-self: stretch;
+        overflow: hidden;
+        color: var(--Greyscale-900, #030712);
+        text-overflow: ellipsis;
+        font-family: Geist, sans-serif;
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.4px;
+    }
+    
+    .ppn-expandable-subtitle {
+        align-self: stretch;
+        color: var(--Greyscale-400, #6A7282);
+        font-family: Geist, sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+    }
+    
+    .ppn-expandable-arrow {
+        display: flex;
+        width: 24px;
+        height: 24px;
+        transform: rotate(-90deg);
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+    }
+    
+    .ppn-expandable-item.expanded .ppn-expandable-arrow {
+        transform: rotate(90deg);
+    }
+    
+    .ppn-expandable-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+    
+    .ppn-expandable-item.expanded .ppn-expandable-content {
+        max-height: 1000px;
+    }
+    
+    .ppn-expandable-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+    }
+    
+    .ppn-form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        align-items: flex-start;
+    }
+    
+    .ppn-form-label {
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+    
+    .ppn-input-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        height: 48px;
+        padding: 8px 12px;
+        background: #fff;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        border-radius: 10px;
+        box-shadow: 0px 1px 1.5px 0px rgba(44, 54, 53, 0.03);
+    }
+    
+    .ppn-input-icon {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        color: var(--Greyscale-400, #6A7282);
+    }
+    
+    .ppn-input {
+        flex: 1 0 0;
+        border: none;
+        outline: none;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        background: transparent;
+    }
+    
+    .ppn-input::placeholder {
+        color: var(--Greyscale-400, #6A7282);
+    }
+    
+    .ppn-input-hint {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+    }
+    
+    .ppn-hint-icon {
+        width: 10.667px;
+        height: 10.667px;
+        flex-shrink: 0;
+    }
+    
+    .ppn-input-hint span {
+        flex: 1 0 0;
+        color: var(--Greyscale-500, #4A5565);
+        font-family: Geist, sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: -0.14px;
+    }
+    
+    .ppn-submit-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 40px;
+        padding: 0 20px;
+        background: #2d71f8;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-top: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 10px;
+        box-shadow: 0px 0px 0px 1px #1f75f6, 0px 0px 0px 2px #105ac9, 0px 5px 2px 0px rgba(16, 24, 40, 0.05);
+        color: #fff;
+        font-family: "Public Sans", sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    
+    .ppn-submit-btn:hover {
+        background: #1f75f6;
+        box-shadow: 0px 0px 0px 1px #105ac9, 0px 0px 0px 2px #0d4a9f, 0px 5px 2px 0px rgba(16, 24, 40, 0.05);
+    }
+    
+    /* Ensure inactive tab panes are completely hidden and don't take space */
+    .ppn-section .tab-pane:not(.show) {
+        display: none !important;
+        visibility: hidden !important;
+        height: 0 !important;
+        overflow: hidden !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    
+    .ppn-section .tab-pane.show {
+        display: block !important;
+        visibility: visible !important;
+        height: auto !important;
+    }
+    
+    .ppn-product-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        width: 100%;
+        padding: 16px 0;
+    }
+    
     .pos-product-grid {
         position: relative;
         padding: 16px;
@@ -1960,6 +2395,61 @@
                             </div>
                         </div>
                     </div>
+                    
+                    <!-- PPN Portal Section -->
+                    <div class="ppn-section d-none" style="height: 100%; width: 100%; flex: 1; display: flex; flex-direction: column; overflow: hidden;">
+                        <div class="ppn-container">
+                            <!-- Custom Tabs Header -->
+                            <div class="ppn-tabs-header">
+                                <button class="ppn-custom-tab active" data-target="#topups">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 13 13" fill="none">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M5.37924 6.90483C4.59924 6.12483 4.01124 5.2515 3.62057 4.3655C3.5379 4.17817 3.58657 3.95883 3.73124 3.81417L4.27724 3.26883C4.72457 2.8215 4.72457 2.18883 4.3339 1.79817L3.55124 1.0155C3.03057 0.494833 2.18657 0.494833 1.6659 1.0155L1.23124 1.45017C0.737236 1.94417 0.531236 2.65683 0.664569 3.3635C0.993902 5.1055 2.0059 7.01283 3.63857 8.6455C5.27124 10.2782 7.17857 11.2902 8.92057 11.6195C9.62724 11.7528 10.3399 11.5468 10.8339 11.0528L11.2679 10.6188C11.7886 10.0982 11.7886 9.25417 11.2679 8.7335L10.4859 7.9515C10.0952 7.56083 9.4619 7.56083 9.0719 7.9515L8.4699 8.55417C8.32524 8.69883 8.1059 8.7475 7.91857 8.66483C7.03257 8.2735 6.15924 7.68483 5.37924 6.90483Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <span>Mobile Top Ups</span>
+                                </button>
+                                <button class="ppn-custom-tab" data-target="#giftcards">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M13.3333 5.3335H2.66667C2.29867 5.3335 2 5.63216 2 6.00016V7.3335C2 7.7015 2.29867 8.00016 2.66667 8.00016H13.3333C13.7013 8.00016 14 7.7015 14 7.3335V6.00016C14 5.63216 13.7013 5.3335 13.3333 5.3335Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M7.99996 14.0002V5.3335" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M10.4639 4.40771C9.74525 5.15571 8.61392 5.33305 8.06592 5.33305" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M8.06582 5.33357C8.06582 5.33357 7.73648 3.25624 8.54648 2.41357" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M10.4638 4.40816C10.9931 3.85749 10.9931 2.96415 10.4638 2.41349C9.93445 1.86282 9.07645 1.86282 8.54712 2.41349" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M5.53601 4.40771C6.25468 5.15571 7.38601 5.33305 7.93401 5.33305" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M7.93398 5.33357C7.93398 5.33357 8.26331 3.25624 7.45331 2.41357" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M5.53592 4.40816C5.00658 3.85749 5.00658 2.96415 5.53592 2.41349C6.06525 1.86282 6.92325 1.86282 7.45258 2.41349" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M12.6666 8V13.3333C12.6666 13.7013 12.3679 14 11.9999 14H3.99992C3.63192 14 3.33325 13.7013 3.33325 13.3333V8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <span>Gift Cards</span>
+                                </button>
+                            </div>
+
+                            <!-- Tab Content -->
+                            <div class="ppn-tab-content" id="ppnTabContent">
+                                <div class="tab-pane fade show active" id="topups" role="tabpanel">
+                                    <div class="ppn-loading text-center py-4">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="sr-only">Loading...</span>
+                                        </div>
+                                        <p class="mt-2">{{__('db.Loading Mobile Topups')}}...</p>
+                                    </div>
+                                    <div class="ppn-topups-content d-none">
+                                        <!-- Mobile Topups will be loaded here -->
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="giftcards" role="tabpanel">
+                                    <div class="ppn-loading text-center py-4">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="sr-only">Loading...</span>
+                                        </div>
+                                        <p class="mt-2">{{__('db.Loading Gift Cards')}}...</p>
+                                    </div>
+                                    <div class="ppn-giftcards-content d-none">
+                                        <!-- Gift Cards will be loaded here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 
                 <!-- Legacy filter buttons (hidden, kept for functionality) -->
@@ -1968,69 +2458,6 @@
                         <button class="btn btn-block btn-danger mt-0 ml-1 mr-1" id="featured-filter-legacy">{{__('db.Featured')}}</button>
                         <button class="btn btn-block btn-primary mt-0 ml-1 mr-1" id="category-filter-legacy">{{__('db.category')}}</button>
                         <button class="btn btn-block btn-warning mt-0 ml-1 mr-1" id="ppn-filter-legacy">{{__('db.Top ups & Gift Cards')}}</button>
-                    </div>
-                </div>
-
-                <!-- PPN Portal Section -->
-                <div class="row mt-4 ppn-section d-none">
-                    <div class="col-12">
-                        <div class="card shadow-sm">
-                            <div class="card-header bg-light">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <h5 class="mb-0 text-primary">{{__('db.Top ups & Gift Cards')}}</h5>
-                                    <button class="btn btn-sm btn-outline-secondary" id="ppn-back-btn">← {{__('db.Back to Products')}}</button>
-                                </div>
-                            </div>
-                            <div class="card-body p-3">
-                                <!-- PPN Tabs -->
-                                <ul class="nav nav-tabs mb-3" id="ppnTabs" role="tablist">
-                                    <li class="nav-item">
-                                        <a class="nav-link active" id="giftcards-tab" data-toggle="tab" href="#giftcards" role="tab">{{__('db.Gift Cards')}}</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" id="topups-tab" data-toggle="tab" href="#topups" role="tab">{{__('db.Mobile Topups')}}</a>
-                                    </li>
-                                    <!-- <li class="nav-item">
-                                        <a class="nav-link" id="sims-tab" data-toggle="tab" href="#sims" role="tab">{{__('db.SIM')}}</a>
-                                    </li> -->
-                                </ul>
-                                <div class="tab-content" id="ppnTabContent" style="max-height: 60vh; overflow-y: auto;">
-                                    <div class="tab-pane fade show active" id="giftcards" role="tabpanel">
-                                        <div class="ppn-loading text-center py-4">
-                                            <div class="spinner-border text-primary" role="status">
-                                                <span class="sr-only">Loading...</span>
-                                            </div>
-                                            <p class="mt-2">{{__('db.Loading Gift Cards')}}...</p>
-                                        </div>
-                                        <div class="ppn-giftcards-content d-none">
-                                            <!-- Gift Cards will be loaded here -->
-                                        </div>
-                                    </div>
-                                    <div class="tab-pane fade" id="topups" role="tabpanel">
-                                        <div class="ppn-loading text-center py-4">
-                                            <div class="spinner-border text-primary" role="status">
-                                                <span class="sr-only">Loading...</span>
-                                            </div>
-                                            <p class="mt-2">{{__('db.Loading Mobile Topups')}}...</p>
-                                        </div>
-                                        <div class="ppn-topups-content d-none">
-                                            <!-- Mobile Topups will be loaded here -->
-                                        </div>
-                                    </div>
-                                    <div class="tab-pane fade" id="sims" role="tabpanel">
-                                        <div class="ppn-loading text-center py-4">
-                                            <div class="spinner-border text-primary" role="status">
-                                                <span class="sr-only">Loading...</span>
-                                            </div>
-                                            <p class="mt-2">{{__('db.Loading SIM Services')}}...</p>
-                                        </div>
-                                        <div class="ppn-sims-content d-none">
-                                            <!-- SIM Services will be loaded here -->
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -3989,7 +4416,8 @@ $(document).ready(function(){
 
     ///featured button
     $('#featured-filter').on('click', function(e){
-        // Ensure PPN section is hidden and table container is shown
+        // Ensure PPN section is hidden and product grid container and table container are shown
+        $('#product-grid-container').show();
         $('.ppn-section').addClass('d-none');
         $('.table-container').removeClass('d-none');
         
@@ -4020,6 +4448,9 @@ $(document).ready(function(){
     ///ppn button
     $('#ppn-filter').on('click', function(e){
         $(".table-container").removeClass('featured').removeClass('category').removeClass('brand');
+        
+        // Hide product grid container and show PPN section
+        $('#product-grid-container').hide();
         $('.ppn-section').removeClass('d-none');
         $('.table-container').addClass('d-none');
 
@@ -4032,25 +4463,24 @@ $(document).ready(function(){
         }
     });
 
-    $('#ppn-back-btn').on('click', function(e){
+    // Add back button functionality for PPN section
+    $(document).on('click', '#ppn-back-btn', function(e){
+        e.preventDefault();
+        
+        // Hide PPN section and show product grid container and table container
         $('.ppn-section').addClass('d-none');
+        $('#product-grid-container').show();
         $('.table-container').removeClass('d-none');
-        $('.table-container').removeClass('featured').removeClass('category').removeClass('brand');
         
-        // Reset to show all products (default state)
-        // Show loading spinner
-        $('#pos-loading-spinner').show();
+        // Switch to featured tab
+        $('.pos-tab-btn').removeClass('active');
+        $('#featured-filter').addClass('active');
         
-        $.get('{{ url("sales/getproducts") }}/' + warehouse_id, function(response) {
-            populateProduct(response);
-        }).fail(function() {
-            // Hide spinner on error
-            $('#pos-loading-spinner').hide();
-        });
-
-        if(isMobile == true){
-            $('.filter-window').hide('slide', {direction: 'right'}, 'fast');
-        }
+        // Hide breadcrumb
+        $('#breadcrumb-container').hide();
+        
+        // Load featured products
+        $('#featured-filter-legacy').trigger('click');
     });
 
     function loadPpnContent() {
@@ -7124,6 +7554,30 @@ $(function(){
     $(document).on('click', '#pos-calculator-btn', function(e){ e.preventDefault(); $('#pos-calculator-float').toggle(); updateDisplay(); });
     $(document).on('click', '#pos-calculator-float .close-calc', function(){ $('#pos-calculator-float').hide(); });
 
+    // Handle PPN Custom Tab Switching
+    $(document).on('click', '.ppn-custom-tab', function() {
+        // Toggle active state
+        $('.ppn-custom-tab').removeClass('active');
+        $(this).addClass('active');
+        
+        // Get target tab pane
+        var target = $(this).data('target');
+        
+        // Hide all tab panes and their loading states
+        $('.ppn-section .tab-pane').removeClass('show active');
+        $('.ppn-section .tab-pane .ppn-loading').addClass('d-none');
+        
+        // Show target tab pane
+        $(target).addClass('show active');
+        
+        // Show loading state if content is not loaded yet
+        var $targetPane = $(target);
+        var $content = $targetPane.find('.ppn-giftcards-content, .ppn-topups-content, .ppn-sims-content');
+        if ($content.hasClass('d-none') || $content.is(':empty')) {
+            $targetPane.find('.ppn-loading').removeClass('d-none');
+        }
+    });
+
     // Dragging logic
     (function(){
         var $box = $('#pos-calculator-float');
@@ -7172,6 +7626,11 @@ $(document).ready(function() {
         
         // Hide breadcrumb when viewing featured products
         $('#breadcrumb-container').hide();
+        
+        // Show product grid container and hide PPN section
+        $('#product-grid-container').show();
+        $('.ppn-section').addClass('d-none');
+        $('.table-container').removeClass('d-none');
         
         $('#featured-filter-legacy').trigger('click');
     });
@@ -7260,7 +7719,8 @@ $(document).ready(function() {
         // Hide breadcrumb when viewing categories
         $('#breadcrumb-container').hide();
         
-        // Ensure PPN section is hidden and table container is shown
+        // Show product grid container and hide PPN section
+        $('#product-grid-container').show();
         $('.ppn-section').addClass('d-none');
         $('.table-container').removeClass('d-none');
         
@@ -7275,6 +7735,14 @@ $(document).ready(function() {
         
         // Hide breadcrumb when viewing PPN
         $('#breadcrumb-container').hide();
+        
+        // Hide product grid container and table container, show PPN section
+        $('#product-grid-container').hide();
+        $('.table-container').addClass('d-none');
+        $('.ppn-section').removeClass('d-none');
+        
+        // Load PPN content
+        loadPpnContent();
         
         $('#ppn-filter-legacy').trigger('click');
     });
@@ -7624,6 +8092,12 @@ $(document).ready(function() {
     $('#reference-no').on('change', function() {
         $('#reference-no-modern').val($(this).val());
     });
+    
+    // ========== Expandable Tabs Toggle ==========
+    window.toggleExpandable = function(id) {
+        var $item = $('.ppn-expandable-item[data-id="' + id + '"]');
+        $item.toggleClass('expanded');
+    };
     
     // ========== Location Dropdown ==========
     $('.location-item').on('click', function(e) {
