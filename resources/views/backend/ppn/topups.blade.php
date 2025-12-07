@@ -117,7 +117,7 @@
                 var mobileHintId = 'topup-mobile-hint-' + uniqueId;
                 var amountHintId = 'topup-amount-hint-' + uniqueId;
                 var amountInputId = 'topup-amount-input-' + uniqueId;
-                
+
                 var formHtml = ''+
                     '<form method="POST" action="{{ route('ppn.topup.submit') }}" class="ppn-expandable-form">'+
                         '@csrf'.replace('@csrf','<?php echo csrf_field(); ?>')+

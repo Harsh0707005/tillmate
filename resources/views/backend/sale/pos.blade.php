@@ -239,6 +239,56 @@
         #print-layout .hidden-print {display: none !important;}
     }
 
+    /* Recent Transaction Modal */
+    .recent-transaction-modal {
+        z-index: 1050;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: none;
+        pointer-events: none;
+    }
+    .recent-transaction-modal.show {
+        display: block;
+        pointer-events: auto;
+    }
+    .modal-backdrop-recent {
+        display: none;
+        pointer-events: none;
+    }
+    .recent-transaction-modal.show .modal-backdrop-recent {
+        display: block;
+        pointer-events: auto;
+    }
+    .recent-transaction-modal:not(.show) .modal-backdrop-recent {
+        display: none !important;
+        pointer-events: none !important;
+    }
+    .modal-dialog-recent {
+        display: none;
+        pointer-events: none;
+    }
+    .recent-transaction-modal.show .modal-dialog-recent {
+        display: flex;
+        pointer-events: auto;
+    }
+    .recent-transaction-modal:not(.show) .modal-dialog-recent {
+        display: none !important;
+        pointer-events: none !important;
+    }
+    .recent-action-btn:hover {
+        opacity: 0.8;
+    }
+    .tab-pane-recent {
+        display: none;
+    }
+    .tab-pane-recent.show {
+        display: flex !important;
+        flex-direction: column;
+    }
+    
     /* Payment Modal Modern Layout (no color change) */
     #add-payment .modal-content {
         border-radius: 0.7rem;
@@ -2620,7 +2670,7 @@
                     <div id="grand-total" style="display: none;">${{number_format(0, $general_setting->decimal, '.', '')}}</div>
                     <div id="grand-total-m" style="display: none;">${{number_format(0, $general_setting->decimal, '.', '')}}</div>
                 </div>
-                <div>
+                <div style="height: 100%;">
                     <div class="collapse" id="moreOptions">
                         <div class="card card-body">
                             <div class="row">
@@ -3349,60 +3399,40 @@
                     </div>
                 </div>
                 <!-- recent transaction modal -->
-                <div id="recentTransaction" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
-                    <div role="document" class="modal-dialog">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 id="exampleModalLabel" class="modal-title">{{__('db.Recent Transaction')}}
-                                    <div class="badge badge-primary">{{__('db.latest')}} 10</div>
-                                </h5>
-                                <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+                <div id="recentTransaction" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left recent-transaction-modal">
+                    <div class="modal-backdrop-recent" style="backdrop-filter: blur(8px); background: rgba(10, 10, 10, 0.2); position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1040; display: none;"></div>
+                    <div role="document" class="modal-dialog-recent" style="display: flex; align-items: center; justify-content: center; padding: 12px; position: relative; z-index: 1050; width: 100%; height: 100%;">
+                        <div class="modal-content-recent" style="display: flex; width: 656px; height: 680px; flex-direction: column; align-items: flex-start; flex-shrink: 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF);">
+                            <!-- Header -->
+                            <div class="recent-modal-header" style="display: flex; padding: 24px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                <h5 id="exampleModalLabel" class="recent-modal-title" style="flex: 1 0 0; color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.36px; margin: 0;">Recent Transactions</h5>
+                                <button type="button" data-dismiss="modal" aria-label="Close" class="recent-modal-close" style="width: 20px; height: 20px; aspect-ratio: 1/1; background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
                             </div>
-                            <div class="modal-body">
-                                <ul class="nav nav-tabs" role="tablist">
-                                    <li class="nav-item">
-                                        <a class="nav-link active" href="#sale-latest" role="tab" data-toggle="tab">{{__('db.Sale')}}</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="#draft-latest" role="tab" data-toggle="tab">Hold</a>
-                                    </li>
-                                </ul>
-                                <div class="tab-content">
-                                    <div role="tabpanel" class="tab-pane show active" id="sale-latest">
-                                        <div class="table-responsive">
-                                            <table class="table">
-                                                <thead>
-                                                    <tr>
-                                                        <th>{{__('db.date')}}</th>
-                                                        <th>{{__('db.reference')}}</th>
-                                                        <th>{{__('db.customer')}}</th>
-                                                        <th>{{__('db.grand total')}}</th>
-                                                        <th>{{__('db.action')}}</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                    <div role="tabpanel" class="tab-pane fade" id="draft-latest">
-                                        <div class="table-responsive">
-                                            <table class="table">
-                                                <thead>
-                                                    <tr>
-                                                        <th>{{__('db.date')}}</th>
-                                                        <th>{{__('db.reference')}}</th>
-                                                        <th>{{__('db.customer')}}</th>
-                                                        <th>{{__('db.grand total')}}</th>
-                                                        <th>{{__('db.action')}}</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
+                            <!-- Tabs -->
+                            <div class="recent-modal-tabs" style="display: flex; height: 40px; align-items: center; flex-shrink: 0; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                <button class="recent-tab-btn active" data-tab="sale-latest" style="display: flex; padding: 12px 16px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 12px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.12px; background: none; border: none; border-bottom: 2px solid var(--Greyscale-900, #030712); cursor: pointer;">Sales</button>
+                                <button class="recent-tab-btn" data-tab="draft-latest" style="display: flex; padding: 12px 16px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 12px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.12px; background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer;">Hold (<span id="hold-count">0</span>)</button>
+                            </div>
+                            <!-- Table Header -->
+                            <div class="recent-table-header" style="display: flex; align-items: flex-start; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                <div class="recent-table-header-cell" style="display: flex; padding: 12px 16px; justify-content: center; align-items: center; gap: 10px; flex: 1 0 0; color: var(--Greyscale-300, #99A1AF); font-family: Geist, sans-serif; font-size: 12px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.12px;">Date</div>
+                                <div class="recent-table-header-cell" style="display: flex; padding: 12px 16px; justify-content: center; align-items: center; gap: 10px; flex: 1 0 0; color: var(--Greyscale-300, #99A1AF); font-family: Geist, sans-serif; font-size: 12px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.12px;">Reference</div>
+                                <div class="recent-table-header-cell" style="display: flex; padding: 12px 16px; justify-content: center; align-items: center; gap: 10px; flex: 1 0 0; color: var(--Greyscale-300, #99A1AF); font-family: Geist, sans-serif; font-size: 12px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.12px;">Customer</div>
+                                <div class="recent-table-header-cell" style="display: flex; padding: 12px 16px; justify-content: center; align-items: center; gap: 10px; flex: 1 0 0; color: var(--Greyscale-300, #99A1AF); font-family: Geist, sans-serif; font-size: 12px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.12px;">Grand Total</div>
+                                <div class="recent-table-header-cell" style="display: flex; padding: 12px 16px; justify-content: center; align-items: center; gap: 10px; width: 148px; color: var(--Greyscale-300, #99A1AF); font-family: Geist, sans-serif; font-size: 12px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.12px;">Actions</div>
+                            </div>
+                            <!-- Table Content -->
+                            <div class="recent-modal-body" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; align-items: flex-start; padding: 0; width: 100%;">
+                                <div role="tabpanel" class="tab-pane-recent show active" id="sale-latest" style="width: 100%;">
+                                    <div id="sale-latest-tbody" style="display: flex; flex-direction: column; width: 100%;"></div>
+                                </div>
+                                <div role="tabpanel" class="tab-pane-recent fade" id="draft-latest" style="width: 100%; display: none;">
+                                    <div id="draft-latest-tbody" style="display: flex; flex-direction: column; width: 100%;"></div>
                                 </div>
                             </div>
                         </div>
@@ -6087,11 +6117,11 @@ $(document).ready(function(){
                 alert('Error: ' + error);
             }
         });
-        $('#recentTransaction').modal('hide')
+        closeRecentTransactionModal();
     });
 
     $(document).on('click', '#close-btn', function () {
-        $('#recentTransaction').modal('show')
+        openRecentTransactionModal();
     });
 
     function saleDetails(sale){
@@ -6266,60 +6296,122 @@ $(document).ready(function(){
         // console.log(data, '2521');
         var tableData = '';
         $.each(data, function(index,sale) {
-            tableData += '<tr>';
-            tableData += '<td>' + convertDate(sale.created_at) + '</td>';
-            tableData += '<td>' + sale.reference_no + '</td>';
-            tableData += '<td>' + sale.name + '</td>';
-            tableData += '<td>' + sale.grand_total + '</td>';
-
-            tableData += '<td>'
-
-            // if (all_permission.includes("sales-edit")) {
-                tableData += '<button  type="button" class="btn btn-success btn-sm view-sale" title="View" data-toggle="modal" data-target="#get-sale-details" value="' + sale.id + '"><i class="dripicons-preview"></i></button>&nbsp';
-            // }
+            var dateStr = convertDate(sale.created_at);
+            var formattedDate = dateStr.split(' ')[0]; // Get date part only (DD/MM/YYYY)
+            
+            tableData += '<div class="recent-table-row" style="border-bottom: 1px solid var(--Greyscale-100, #E5E7EB); display: flex; align-items: center; width: 100%;">';
+            
+            // Date column
+            tableData += '<div class="recent-table-cell" style="display: flex; flex: 1 0 0; flex-direction: column; gap: 4px; align-items: center; justify-content: center; padding: 16px; color: var(--Greyscale-900, #030712); font-family: \'Public Sans\', sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">' + formattedDate + '</div>';
+            
+            // Reference column
+            tableData += '<div class="recent-table-cell" style="display: flex; flex: 1 0 0; align-items: center; justify-content: center; padding: 16px; color: var(--Greyscale-900, #030712); font-family: \'Public Sans\', sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">' + (sale.reference_no || '') + '</div>';
+            
+            // Customer column
+            tableData += '<div class="recent-table-cell" style="display: flex; flex: 1 0 0; align-items: center; justify-content: center; padding: 16px; color: var(--Greyscale-900, #030712); font-family: \'Public Sans\', sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">' + (sale.name || '') + '</div>';
+            
+            // Grand Total column
+            tableData += '<div class="recent-table-cell" style="display: flex; flex: 1 0 0; align-items: center; justify-content: center; padding: 16px; color: var(--Greyscale-900, #030712); font-family: \'Public Sans\', sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">' + (sale.grand_total || '$0.00') + '</div>';
+            
+            // Actions column
+            tableData += '<div class="recent-table-cell" style="display: flex; gap: 4px; align-items: center; padding: 16px; width: 148px;">';
+            
+            // View button
+            tableData += '<button type="button" class="recent-action-btn view-sale" title="View" data-toggle="modal" data-target="#get-sale-details" value="' + sale.id + '" style="background: white; border: 1px solid var(--Greyscale-100, #E5E7EB); border-radius: 9px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;">';
+            tableData += '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" style="width: 16px; height: 16px; flex-shrink: 0;">';
+            tableData += '<path d="M9.41452 6.5865C10.1952 7.36717 10.1952 8.6345 9.41452 9.4165C8.63386 10.1972 7.36652 10.1972 6.58452 9.4165C5.80386 8.63583 5.80386 7.3685 6.58452 6.5865C7.36652 5.8045 8.63319 5.8045 9.41452 6.5865" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+            tableData += '<path fill-rule="evenodd" clip-rule="evenodd" d="M2 8.00016C2 7.56083 2.10133 7.12616 2.29733 6.7255V6.7255C3.30733 4.66083 5.53933 3.3335 8 3.3335C10.4607 3.3335 12.6927 4.66083 13.7027 6.7255V6.7255C13.8987 7.12616 14 7.56083 14 8.00016C14 8.4395 13.8987 8.87416 13.7027 9.27483V9.27483C12.6927 11.3395 10.4607 12.6668 8 12.6668C5.53933 12.6668 3.30733 11.3395 2.29733 9.27483V9.27483C2.10133 8.87416 2 8.4395 2 8.00016Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+            tableData += '</svg>';
+            tableData += '</button>';
+            
+            // Edit button
             if (all_permission.includes("sales-edit")) {
-                tableData += '<a href="sales/' + sale.id + '/edit" class="btn btn-warning btn-sm" title="Edit"><i class="dripicons-document-edit"></i></a>&nbsp';
+                tableData += '<a href="sales/' + sale.id + '/edit" class="recent-action-btn" title="Edit" style="background: white; border: 1px solid var(--Greyscale-100, #E5E7EB); border-radius: 9px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none;">';
+                tableData += '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" style="width: 16.007px; height: 16.007px; flex-shrink: 0;">';
+                tableData += '<path fill-rule="evenodd" clip-rule="evenodd" d="M6.00293 10.0042L8.1038 9.74477C8.25141 9.72668 8.38874 9.65978 8.49397 9.55469L13.5834 4.46857C14.147 3.90474 14.147 2.99089 13.5834 2.42706V2.42706C13.0196 1.86351 12.1057 1.86351 11.5419 2.42706L6.4998 7.46916C6.39768 7.57124 6.33145 7.7037 6.31106 7.84665L6.00293 10.0042Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+                tableData += '<path d="M8.67042 2.66797H4.66875C3.19538 2.66797 2.00098 3.86237 2.00098 5.33575V11.3382C2.00098 12.8116 3.19538 14.006 4.66875 14.006H10.6713C12.1446 14.006 13.339 12.8116 13.339 11.3382V7.33658" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+                tableData += '</svg>';
+                tableData += '</a>';
             }
+            
+            // Delete button
             if (all_permission.includes("sales-delete")) {
-                tableData += '<form class="d-inline" action="{{ url("/sales")}}/'+ sale.id +'" method ="POST"><input name="_method" type="hidden" value="DELETE">@csrf';
-                tableData += '<button type="submit" class="btn btn-danger btn-sm" onclick="return confirmDelete()" title="Delete"><i class="dripicons-trash"></i></button>';
-                tableData += '</form>';
+                tableData += '<form class="d-inline" action="{{ url("/sales")}}/'+ sale.id +'" method ="POST" style="margin: 0; display: inline;"><input name="_method" type="hidden" value="DELETE">@csrf';
+                tableData += '<button type="submit" class="recent-action-btn delete-sale" onclick="return confirmDelete()" title="Delete" style="background: #FCD0CC; border: 1px solid #D54033; border-radius: 9px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0px 0.5px 1px 0px rgba(0, 0, 0, 0.05);">';
+                tableData += '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px; flex-shrink: 0;">';
+                tableData += '<path fill-rule="evenodd" clip-rule="evenodd" d="M13.4482 17.5002H6.54818C5.67568 17.5002 4.95068 16.8268 4.88568 15.956L4.13818 5.8335H15.8332L15.1107 15.9518C15.0482 16.8243 14.3224 17.5002 13.4482 17.5002V17.5002Z" stroke="#D54033" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+                tableData += '<path d="M10.0002 9.1665V14.1665" stroke="#D54033" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+                tableData += '<path d="M3.3335 5.83317H16.6668" stroke="#D54033" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+                tableData += '<path d="M14.1668 5.83333L13.3227 3.58167C13.0785 2.93083 12.4568 2.5 11.7618 2.5H8.2385C7.5435 2.5 6.92183 2.93083 6.67766 3.58167L5.8335 5.83333" stroke="#D54033" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+                tableData += '<path d="M12.8585 9.1665L12.5002 14.1665" stroke="#D54033" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+                tableData += '<path d="M7.1418 9.1665L7.50013 14.1665" stroke="#D54033" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+                tableData += '</svg>';
+                tableData += '</button></form>';
             }
-            tableData += '</td>'
-
-            tableData += '</tr>';
+            
+            tableData += '</div>';
+            tableData += '</div>';
         });
 
-        $("#sale-latest tbody").html(tableData);
+        $("#sale-latest-tbody").html(tableData);
     }
 
     function populateRecentDraft(data) {
         var tableData = '';
+        var holdCount = data.length;
+        $('#hold-count').text(holdCount);
 
         $.each(data, function(index,draft) {
-            tableData += '<tr>';
-            tableData += '<td>' + convertDate(draft.created_at) + '</td>';
-            tableData += '<td>' + draft.reference_no + '</td>';
-            tableData += '<td>' + draft.name + '</td>';
-            tableData += '<td>' + draft.grand_total + '</td>';
-
-            tableData += '<td>'
-
+            var dateStr = convertDate(draft.created_at);
+            var formattedDate = dateStr.split(' ')[0]; // Get date part only (DD/MM/YYYY)
+            
+            tableData += '<div class="recent-table-row" style="border-bottom: 1px solid var(--Greyscale-100, #E5E7EB); display: flex; align-items: center; width: 100%;">';
+            
+            // Date column
+            tableData += '<div class="recent-table-cell" style="display: flex; flex: 1 0 0; flex-direction: column; gap: 4px; align-items: center; justify-content: center; padding: 16px; color: var(--Greyscale-900, #030712); font-family: \'Public Sans\', sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">' + formattedDate + '</div>';
+            
+            // Reference column
+            tableData += '<div class="recent-table-cell" style="display: flex; flex: 1 0 0; align-items: center; justify-content: center; padding: 16px; color: var(--Greyscale-900, #030712); font-family: \'Public Sans\', sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">' + (draft.reference_no || '') + '</div>';
+            
+            // Customer column
+            tableData += '<div class="recent-table-cell" style="display: flex; flex: 1 0 0; align-items: center; justify-content: center; padding: 16px; color: var(--Greyscale-900, #030712); font-family: \'Public Sans\', sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">' + (draft.name || '') + '</div>';
+            
+            // Grand Total column
+            tableData += '<div class="recent-table-cell" style="display: flex; flex: 1 0 0; align-items: center; justify-content: center; padding: 16px; color: var(--Greyscale-900, #030712); font-family: \'Public Sans\', sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">' + (draft.grand_total || '$0.00') + '</div>';
+            
+            // Actions column
+            tableData += '<div class="recent-table-cell" style="display: flex; gap: 4px; align-items: center; padding: 16px; width: 148px;">';
+            
+            // Edit button
             if (all_permission.includes("sales-edit")) {
-                tableData += '<a href="{{url('/pos')}}/' + draft.id + '" class="btn btn-warning btn-sm" title="Edit"><i class="dripicons-document-edit"></i></a>&nbsp';
+                tableData += '<a href="{{url('/pos')}}/' + draft.id + '" class="recent-action-btn" title="Edit" style="background: white; border: 1px solid var(--Greyscale-100, #E5E7EB); border-radius: 9px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none;">';
+                tableData += '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" style="width: 16.007px; height: 16.007px; flex-shrink: 0;">';
+                tableData += '<path fill-rule="evenodd" clip-rule="evenodd" d="M6.00293 10.0042L8.1038 9.74477C8.25141 9.72668 8.38874 9.65978 8.49397 9.55469L13.5834 4.46857C14.147 3.90474 14.147 2.99089 13.5834 2.42706V2.42706C13.0196 1.86351 12.1057 1.86351 11.5419 2.42706L6.4998 7.46916C6.39768 7.57124 6.33145 7.7037 6.31106 7.84665L6.00293 10.0042Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+                tableData += '<path d="M8.67042 2.66797H4.66875C3.19538 2.66797 2.00098 3.86237 2.00098 5.33575V11.3382C2.00098 12.8116 3.19538 14.006 4.66875 14.006H10.6713C12.1446 14.006 13.339 12.8116 13.339 11.3382V7.33658" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+                tableData += '</svg>';
+                tableData += '</a>';
             }
-
+            
+            // Delete button
             if (all_permission.includes("sales-delete")) {
-                tableData += '<form class="d-inline" action="{{ url("/sales")}}/'+ draft.id +'" method ="POST"><input name="_method" type="hidden" value="DELETE">@csrf';
-                tableData += '<button type="submit" class="btn btn-danger btn-sm" onclick="return confirmDelete()" title="Delete"><i class="dripicons-trash"></i></button>';
-                tableData += '</form>';
+                tableData += '<form class="d-inline" action="{{ url("/sales")}}/'+ draft.id +'" method ="POST" style="margin: 0; display: inline;"><input name="_method" type="hidden" value="DELETE">@csrf';
+                tableData += '<button type="submit" class="recent-action-btn delete-draft" onclick="return confirmDelete()" title="Delete" style="background: #FCD0CC; border: 1px solid #D54033; border-radius: 9px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0px 0.5px 1px 0px rgba(0, 0, 0, 0.05);">';
+                tableData += '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px; flex-shrink: 0;">';
+                tableData += '<path fill-rule="evenodd" clip-rule="evenodd" d="M13.4482 17.5002H6.54818C5.67568 17.5002 4.95068 16.8268 4.88568 15.956L4.13818 5.8335H15.8332L15.1107 15.9518C15.0482 16.8243 14.3224 17.5002 13.4482 17.5002V17.5002Z" stroke="#D54033" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+                tableData += '<path d="M10.0002 9.1665V14.1665" stroke="#D54033" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+                tableData += '<path d="M3.3335 5.83317H16.6668" stroke="#D54033" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+                tableData += '<path d="M14.1668 5.83333L13.3227 3.58167C13.0785 2.93083 12.4568 2.5 11.7618 2.5H8.2385C7.5435 2.5 6.92183 2.93083 6.67766 3.58167L5.8335 5.83333" stroke="#D54033" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+                tableData += '<path d="M12.8585 9.1665L12.5002 14.1665" stroke="#D54033" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+                tableData += '<path d="M7.1418 9.1665L7.50013 14.1665" stroke="#D54033" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+                tableData += '</svg>';
+                tableData += '</button></form>';
             }
-            tableData += '</td>'
-
-            tableData += '</tr>';
+            
+            tableData += '</div>';
+            tableData += '</div>';
         });
 
-        $("#draft-latest tbody").html(tableData);
+        $("#draft-latest-tbody").html(tableData);
     }
 
     var lims_productcodeSearch = $('#lims_productcodeSearch');
@@ -7922,9 +8014,79 @@ $(document).ready(function() {
         }
     });
     
+    // Function to close recent transaction modal
+    window.closeRecentTransactionModal = function() {
+        $('#recentTransaction').removeClass('show');
+        // Reset backdrop to its original hidden state
+        $('.modal-backdrop-recent').attr('style', 'backdrop-filter: blur(8px); background: rgba(10, 10, 10, 0.2); position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1040; display: none; pointer-events: none;');
+        // Reset dialog to its original hidden state
+        $('.modal-dialog-recent').attr('style', 'display: none; align-items: center; justify-content: center; padding: 12px; position: relative; z-index: 1050; width: 100%; height: 100%; pointer-events: none;');
+        // Remove Bootstrap's auto-generated backdrop
+        $('.modal-backdrop').remove();
+        $('body').removeClass('modal-open').css('overflow', '');
+    };
+    
+    // Function to open recent transaction modal
+    window.openRecentTransactionModal = function() {
+        $('#recentTransaction').addClass('show');
+        // Show backdrop with all its styles
+        $('.modal-backdrop-recent').attr('style', 'backdrop-filter: blur(8px); background: rgba(10, 10, 10, 0.2); position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1040; display: block; pointer-events: auto;');
+        // Show dialog with all its styles
+        $('.modal-dialog-recent').attr('style', 'display: flex; align-items: center; justify-content: center; padding: 12px; position: relative; z-index: 1050; width: 100%; height: 100%; pointer-events: auto;');
+        $('body').css('overflow', 'hidden');
+    };
+    
     // Recent Transactions
     $('#recent-transactions-btn').on('click', function() {
-        $('#recentTransaction').modal('show');
+        openRecentTransactionModal();
+    });
+    
+    // Close button handler for Recent Transactions modal
+    $(document).on('click', '.recent-modal-close', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeRecentTransactionModal();
+    });
+    
+    // Click outside modal to close (on backdrop)
+    $(document).on('click', '.modal-backdrop-recent', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeRecentTransactionModal();
+    });
+    
+    // Click on dialog wrapper (but not content) to close
+    $(document).on('click', '.modal-dialog-recent', function(e) {
+        // Only close if clicking directly on the dialog wrapper, not on the content
+        if (e.target === this) {
+            e.preventDefault();
+            e.stopPropagation();
+            closeRecentTransactionModal();
+        }
+    });
+    
+    // Prevent closing when clicking inside modal content
+    $(document).on('click', '.modal-content-recent', function(e) {
+        e.stopPropagation();
+    });
+    
+    // Tab switching for Recent Transactions modal
+    $(document).on('click', '.recent-tab-btn', function() {
+        var tabId = $(this).data('tab');
+        
+        // Update tab buttons
+        $('.recent-tab-btn').removeClass('active').css({
+            'color': 'var(--Greyscale-400, #6A7282)',
+            'border-bottom': '2px solid transparent'
+        });
+        $(this).addClass('active').css({
+            'color': 'var(--Greyscale-900, #030712)',
+            'border-bottom': '2px solid var(--Greyscale-900, #030712)'
+        });
+        
+        // Update tab panes
+        $('.tab-pane-recent').removeClass('show active').css('display', 'none');
+        $('#' + tabId).addClass('show active').css('display', 'flex');
     });
     
     // Print Last Receipt
