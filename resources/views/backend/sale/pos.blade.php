@@ -2306,10 +2306,11 @@
                 <!-- Notifications Button -->
                 @if(($alert_product + count(\Auth::user()->unreadNotifications)) > 0)
                 <div class="pos-header-btn" data-toggle="tooltip" title="{{__('Notifications')}}">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="12" viewBox="0 0 14 12" fill="none" style="width: 11.667px; height: 10.027px;">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M10.75 4.94333V4.91667V4.91667C10.75 2.61583 8.88417 0.75 6.58333 0.75V0.75C4.2825 0.75 2.41667 2.61583 2.41667 4.91667V4.91667V4.94333V7.00333C2.41667 7.27333 2.26417 7.51917 2.02333 7.64L1.60417 7.84917C1.08083 8.11167 0.75 8.64667 0.75 9.23167V9.23167C0.75 10.085 1.44167 10.7767 2.295 10.7767H10.8717C11.725 10.7767 12.4167 10.085 12.4167 9.23167V9.23167C12.4167 8.64667 12.0858 8.11167 11.5625 7.85L11.1433 7.64083C10.9025 7.51917 10.75 7.27333 10.75 7.00333V4.94333Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    <span class="badge badge-danger notification-number" style="position: absolute; top: -5px; right: -5px;">{{$alert_product + count(\Auth::user()->unreadNotifications)}}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M11.3334 16.6667H8.66675" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M14.1667 8.35984V8.33317V8.33317C14.1667 6.03234 12.3009 4.1665 10.0001 4.1665V4.1665C7.69925 4.1665 5.83341 6.03234 5.83341 8.33317V8.33317V8.35984V10.4198C5.83341 10.6898 5.68091 10.9357 5.44008 11.0565L5.02091 11.2657C4.49758 11.5282 4.16675 12.0632 4.16675 12.6482V12.6482C4.16675 13.5015 4.85841 14.1932 5.71175 14.1932H14.2884C15.1417 14.1932 15.8334 13.5015 15.8334 12.6482V12.6482C15.8334 12.0632 15.5026 11.5282 14.9792 11.2665L14.5601 11.0573C14.3192 10.9357 14.1667 10.6898 14.1667 10.4198V8.35984Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                    <!-- <span class="badge badge-danger notification-number" style="position: absolute; top: -5px; right: -5px;">{{$alert_product + count(\Auth::user()->unreadNotifications)}}</span> -->
                 </div>
                 @endif
                 <!-- Exit POS Mode Button -->
