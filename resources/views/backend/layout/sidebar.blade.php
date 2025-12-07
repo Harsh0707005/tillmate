@@ -5,7 +5,7 @@
         min-height: 100vh;
         padding: 1rem 0.75rem 1.5rem;
         margin: 0;
-        border-right: 1px solid #e5e7eb;
+        border-right: none;
         font-family: "Public Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 

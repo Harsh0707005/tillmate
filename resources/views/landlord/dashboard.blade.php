@@ -43,7 +43,7 @@
     @endif
 @endif
 
-<section class="dashboard-counts">
+<section class="dashboard-counts" style="margin-top:0px !important; padding:0px !important;">
     <div class="container-fluid">
         <div class="row">
             <!-- Financial -->

@@ -200,7 +200,14 @@
     .side-navbar {
       border: none !important;
       border-right: none !important;
+      box-shadow: none !important;
     }
+    
+    /* Remove border from sidebar menu */
+    #side-main-menu {
+      border-right: none !important;
+    }
+    
     
     /* Breadcrumb Section - Full Width, No Top Margin */
     .breadcrumb-section {
