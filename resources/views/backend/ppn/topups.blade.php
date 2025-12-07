@@ -114,6 +114,10 @@
                 var countryName = getCountryName(country);
                 var safeCountry = $('<div>').text(countryName).html();
                 
+                var mobileHintId = 'topup-mobile-hint-' + uniqueId;
+                var amountHintId = 'topup-amount-hint-' + uniqueId;
+                var amountInputId = 'topup-amount-input-' + uniqueId;
+                
                 var formHtml = ''+
                     '<form method="POST" action="{{ route('ppn.topup.submit') }}" class="ppn-expandable-form">'+
                         '@csrf'.replace('@csrf','<?php echo csrf_field(); ?>')+
@@ -124,7 +128,7 @@
                                 '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" class="ppn-input-icon" style="width: 20px; height: 20px; flex-shrink: 0;">'+
                                     '<path fill-rule="evenodd" clip-rule="evenodd" d="M9.04671 10.9533C8.07171 9.97831 7.33671 8.88664 6.84837 7.77914C6.74504 7.54497 6.80587 7.27081 6.98671 7.08997L7.66921 6.40831C8.22837 5.84914 8.22837 5.05831 7.74004 4.56997L6.76171 3.59164C6.11087 2.94081 5.05587 2.94081 4.40504 3.59164L3.86171 4.13497C3.24421 4.75247 2.98671 5.64331 3.15337 6.52664C3.56504 8.70414 4.83004 11.0883 6.87087 13.1291C8.91171 15.17 11.2959 16.435 13.4734 16.8466C14.3567 17.0133 15.2475 16.7558 15.865 16.1383L16.4075 15.5958C17.0584 14.945 17.0584 13.89 16.4075 13.2391L15.43 12.2616C14.9417 11.7733 14.15 11.7733 13.6625 12.2616L12.91 13.015C12.7292 13.1958 12.455 13.2566 12.2209 13.1533C11.1134 12.6641 10.0217 11.9283 9.04671 10.9533Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'+
                                 '</svg>'+
-                                '<input type="text" name="mobile" class="ppn-input" placeholder="59108246678" required>'+
+                                '<input type="text" name="mobile" class="ppn-input" placeholder="Enter mobile number" required>'+
                             '</div>'+
                             '<div class="ppn-input-hint">'+
                                 '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none" class="ppn-hint-icon">'+
@@ -132,7 +136,7 @@
                                     '<path d="M5 3V5" stroke="#4A5565" stroke-width="0.5" stroke-linecap="round"/>'+
                                     '<path d="M5 7H5.01" stroke="#4A5565" stroke-width="0.5" stroke-linecap="round"/>'+
                                 '</svg>'+
-                                '<span>Format: 591 + 8 digits. Example: 591XXXXXXXX</span>'+
+                                '<span id="'+mobileHintId+'">Enter in international format without + prefix (digits only).</span>'+
                             '</div>'+
                         '</div>'+
                         '<div class="ppn-form-group">'+
@@ -155,7 +159,7 @@
                                     '<path d="M9.79167 14.1667V13.125" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'+
                                     '<path d="M11.8642 8.33333C11.81 7.52 11.1392 6.875 10.3125 6.875H9.17087C8.36254 6.875 7.70837 7.53 7.70837 8.3375C7.70837 9.00833 8.16504 9.59333 8.81504 9.75667L10.7675 10.2467C11.4184 10.41 11.8742 10.995 11.8742 11.6658C11.8742 12.4742 11.2192 13.1283 10.4117 13.1283H9.27004C8.44171 13.1283 7.77087 12.4817 7.71754 11.6667" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'+
                                 '</svg>'+
-                                '<input type="number" step="0.01" min="0.01" name="amount" class="ppn-input" placeholder="25.00" required>'+
+                                '<input type="number" step="0.01" min="0.01" name="amount" id="'+amountInputId+'" class="ppn-input" placeholder="25.00" required>'+
                             '</div>'+
                             '<div class="ppn-input-hint">'+
                                 '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none" class="ppn-hint-icon">'+
@@ -163,14 +167,14 @@
                                     '<path d="M5 3V5" stroke="#4A5565" stroke-width="0.5" stroke-linecap="round"/>'+
                                     '<path d="M5 7H5.01" stroke="#4A5565" stroke-width="0.5" stroke-linecap="round"/>'+
                                 '</svg>'+
-                                '<span>Min: 2.00, Max: 40.00</span>'+
+                                '<span id="'+amountHintId+'">Enter amount</span>'+
                             '</div>'+
                         '</div>'+
                         '<button type="submit" class="ppn-submit-btn">Send Mobile Top Up</button>'+
                     '</form>';
 
                 return ''+
-                '<div class="ppn-expandable-item" data-id="'+uniqueId+'">'+
+                '<div class="ppn-expandable-item" data-id="'+uniqueId+'" data-product-id="'+id+'" data-product-type="topup">'+
                     '<div class="ppn-expandable-header" onclick="toggleExpandable(\''+uniqueId+'\')">'+
                         '<div class="ppn-expandable-title-group">'+
                             '<div class="ppn-expandable-title">'+safeName+'</div>'+
@@ -209,6 +213,82 @@
             clearTimeout(debounceTimer);
             debounceTimer = setTimeout(function(){ doFilter(val); }, 200);
         });
+        
+        // Load SKU data when topup item is expanded
+        var originalToggleExpandable = window.toggleExpandable;
+        window.toggleExpandable = function(id) {
+            var $item = $('.ppn-expandable-item[data-id="' + id + '"]');
+            var isExpanding = !$item.hasClass('expanded');
+            var productType = $item.data('product-type');
+            var productId = $item.data('product-id');
+            
+            // Toggle the expanded state
+            $item.toggleClass('expanded');
+            
+            // If expanding a topup item and SKU data hasn't been loaded yet
+            if (isExpanding && productType === 'topup' && productId && !$item.data('sku-loaded')) {
+                var mobileHintId = 'topup-mobile-hint-' + id;
+                var amountHintId = 'topup-amount-hint-' + id;
+                var amountInputId = 'topup-amount-input-' + id;
+                
+                // Fetch SKU data
+                var skuUrl = '{{ route("digital-items.topups-skus") }}' + '?productId=' + encodeURIComponent(productId);
+                fetch(skuUrl)
+                    .then(function(response) { return response.json(); })
+                    .then(function(data) {
+                        if (data.success && data.skus && data.skus.length > 0) {
+                            var sku = data.skus[0];
+                            var localLen = sku.localPhoneNumberLength;
+                            var prefixes = sku.internationalCountryCode || [];
+                            
+                            // Update phone format hint
+                            var formatEl = document.getElementById(mobileHintId);
+                            if (formatEl && localLen && prefixes && prefixes.length) {
+                                var example = prefixes[0] + 'X'.repeat(localLen);
+                                var prefixText = prefixes.join(', ');
+                                formatEl.textContent = 'Format: ' + prefixText + ' + ' + localLen + ' digits. Example: ' + example;
+                            } else if (formatEl) {
+                                formatEl.textContent = 'Enter in international format without + prefix (digits only).';
+                            }
+                            
+                            // Update amount min/max
+                            var minFace = (sku.min && (sku.min.faceValueInWalletCurrency || sku.min.faceValue)) || 0;
+                            var maxFace = (sku.max && (sku.max.faceValueInWalletCurrency || sku.max.faceValue)) || 0;
+                            
+                            var amountInput = document.getElementById(amountInputId);
+                            var amountHintEl = document.getElementById(amountHintId);
+                            
+                            if (amountInput) {
+                                if (minFace > 0) {
+                                    amountInput.setAttribute('min', minFace.toFixed(2));
+                                }
+                                if (maxFace > 0) {
+                                    amountInput.setAttribute('max', maxFace.toFixed(2));
+                                }
+                            }
+                            
+                            if (amountHintEl) {
+                                if (minFace && maxFace && maxFace > 0 && minFace !== maxFace) {
+                                    amountHintEl.textContent = 'Min: ' + minFace.toFixed(2) + ', Max: ' + maxFace.toFixed(2);
+                                } else if (minFace && (!maxFace || maxFace === minFace)) {
+                                    amountHintEl.textContent = 'Min: ' + minFace.toFixed(2) + ', Max: ' + minFace.toFixed(2);
+                                    if (amountInput) {
+                                        amountInput.value = minFace.toFixed(2);
+                                    }
+                                } else {
+                                    amountHintEl.textContent = 'Enter amount';
+                                }
+                            }
+                            
+                            // Mark as loaded
+                            $item.data('sku-loaded', true);
+                        }
+                    })
+                    .catch(function(error) {
+                        console.error('Topup SKU load error:', error);
+                    });
+            }
+        };
     })();
     </script>
 </div>
