@@ -240,6 +240,43 @@
       align-items: center;
       justify-content: space-between;
     }
+
+    /* Mobile sidebar */
+    @media (max-width: 992px) {
+      .side-navbar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: -270px;
+        width: 270px;
+        max-width: 85vw;
+        z-index: 1100;
+        transition: left 0.25s ease, box-shadow 0.25s ease;
+        background: #fff;
+        box-shadow: none;
+      }
+
+      .side-navbar.mobile-open {
+        left: 0;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .sidebar-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35);
+        z-index: 1090;
+        display: none;
+      }
+
+      body.sidebar-open .sidebar-backdrop {
+        display: block;
+      }
+
+      .page {
+        margin-left: 0 !important;
+      }
+    }
     
     nav.navbar a.menu-btn {
       background: #fff;
@@ -481,6 +518,7 @@
     </span>
     @include('backend.layout.sidebar')
   </nav>
+  <div class="sidebar-backdrop"></div>
 
   <div class="page">
     <!-- Trial Banner - Above Navbar -->
@@ -1812,6 +1850,33 @@
         if (banner && localStorage.getItem('trialBannerDismissed') === 'true') {
             banner.style.display = 'none';
         }
+    });
+
+    // Mobile sidebar toggle
+    $(function() {
+      function closeMobileSidebar() {
+        $('nav.side-navbar').removeClass('mobile-open');
+        $('body').removeClass('sidebar-open');
+      }
+
+      $('#toggle-btn').on('click.mobileSidebar', function(e) {
+        if ($(window).width() <= 992) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          $('nav.side-navbar').toggleClass('mobile-open');
+          $('body').toggleClass('sidebar-open');
+        }
+      });
+
+      $('.sidebar-backdrop').on('click', function() {
+        closeMobileSidebar();
+      });
+
+      $(window).on('resize', function() {
+        if ($(window).width() > 992) {
+          closeMobileSidebar();
+        }
+      });
     });
   </script>
 </body>

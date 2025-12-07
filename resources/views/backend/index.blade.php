@@ -154,7 +154,7 @@
 
 /* Enhanced Dashboard Counts - Figma-style clean cards */
 .dashboard-counts {
-    margin-top: 2rem;
+    /* margin-top: 2rem; */
 }
 
 .wrapper.count-title {
@@ -916,14 +916,14 @@ nav.navbar .badge.notification-number {
         </div>
       </div>
       <!-- Counts Section -->
-      <section class="dashboard-counts">
+      <section class="dashboard-counts" style="margin-top: 0px !important; padding: 0px !important;">
         <div class="container-fluid">
           <div class="row" style="align-items: stretch;">
             @if($revenue_profit_summary)
-            <div class="col-md-8 form-group" style="display: flex; flex-direction: column; align-items: stretch; padding-right: 0;">
+            <div class="col-lg-8 col-12 form-group" style="display: flex; flex-direction: column; align-items: stretch; padding-right: 0;">
               <div class="row" style="justify-content: center; flex: 1; margin: 0; align-items: stretch; margin-left: -8px; margin-right: -8px;">
                 <!-- Row 1 -->
-                <div class="col-sm-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
+                <div class="col-6 col-md-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
                   <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
                         <div class="name"><strong style="color:#161924">Today's Sales</strong></div>
@@ -934,7 +934,7 @@ nav.navbar .badge.notification-number {
                     </div>
                   </div>
                 </div>
-                <div class="col-sm-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
+                <div class="col-6 col-md-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
                   <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
                         <div class="name"><strong style="color:#161924">MTD Sales</strong></div>
@@ -945,7 +945,7 @@ nav.navbar .badge.notification-number {
                     </div>
                   </div>
                 </div>
-                <div class="col-sm-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
+                <div class="col-6 col-md-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
                   <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
                         <div class="name"><strong style="color:#161924">Wallet Balance</strong></div>
@@ -958,7 +958,7 @@ nav.navbar .badge.notification-number {
                 </div>
               </div>
               <div class="row" style="justify-content: center; flex: 1; margin: 0; margin-top: 8px; align-items: stretch; margin-left: -8px; margin-right: -8px;">
-                <div class="col-sm-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
+                <div class="col-6 col-md-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
                   <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
                         <div class="name"><strong style="color:#161924">Total Expenses</strong></div>
@@ -969,7 +969,7 @@ nav.navbar .badge.notification-number {
                     </div>
                   </div>
                 </div>
-                <div class="col-sm-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
+                <div class="col-6 col-md-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
                   <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
                         <div class="name"><strong style="color:#161924">Net Profit</strong></div>
@@ -980,7 +980,7 @@ nav.navbar .badge.notification-number {
                     </div>
                   </div>
                 </div>
-                <div class="col-sm-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
+                <div class="col-6 col-md-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
                   <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
                         <div class="name"><strong style="color:#161924">Stock Value</strong></div>
@@ -995,8 +995,8 @@ nav.navbar .badge.notification-number {
                     </div>
             
             <!-- Sales Channel Card -->
-            <div class="form-group" style="display: flex; align-items: stretch; padding-left: 20px; padding-right: 0; width: 398px; flex-shrink: 0;">
-              <div style="width: 398px; align-self: stretch; background: white; overflow: hidden; border-radius: 12px; outline: 1px solid #E5E7EB; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex;">
+            <div class="col-lg-4 col-md-6 col-12 form-group" style="display: flex; align-items: stretch; padding-left: 20px; padding-right: 0; flex: 1 1 320px; min-width: 280px;">
+              <div style="width: 100%; align-self: stretch; background: white; overflow: hidden; border-radius: 12px; outline: 1px solid #E5E7EB; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex;">
                 <div style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
                   <div style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Sales Channel</div>
                   <div class="timeframe-label" style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Last 7 days</div>
@@ -1008,11 +1008,10 @@ nav.navbar .badge.notification-number {
                   @php
                     $total_channel_sales = ($pos_sales ?? 0) + ($digital_items_sales ?? 0) + ($invoice_payments ?? 0) + ($subscription_sales ?? 0);
                     $max_channel_sales = max($pos_sales ?? 0, $digital_items_sales ?? 0, $invoice_payments ?? 0, $subscription_sales ?? 0);
-                    $card_width = 358; // Approximate width minus padding (398 - 40)
-                    $pos_width = $max_channel_sales > 0 ? (($pos_sales ?? 0) / $max_channel_sales * $card_width) : 0;
-                    $digital_width = $max_channel_sales > 0 ? (($digital_items_sales ?? 0) / $max_channel_sales * $card_width) : 0;
-                    $invoice_width = $max_channel_sales > 0 ? (($invoice_payments ?? 0) / $max_channel_sales * $card_width) : 0;
-                    $subscription_width = $max_channel_sales > 0 ? (($subscription_sales ?? 0) / $max_channel_sales * $card_width) : 0;
+                    $pos_width = $max_channel_sales > 0 ? (($pos_sales ?? 0) / $max_channel_sales * 100) : 0;
+                    $digital_width = $max_channel_sales > 0 ? (($digital_items_sales ?? 0) / $max_channel_sales * 100) : 0;
+                    $invoice_width = $max_channel_sales > 0 ? (($invoice_payments ?? 0) / $max_channel_sales * 100) : 0;
+                    $subscription_width = $max_channel_sales > 0 ? (($subscription_sales ?? 0) / $max_channel_sales * 100) : 0;
                   @endphp
                   
                   <!-- POS (In-Store) -->
@@ -1022,7 +1021,7 @@ nav.navbar .badge.notification-number {
                       <div style="text-align: center; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word;">${{number_format((float)($pos_sales ?? 0), $general_setting->decimal, '.', ',')}}</div>
                 </div>
                     <div style="align-self: stretch; height: 8px; position: relative; background: #F5F5F5; overflow: hidden; border-radius: 999px;">
-                      <div style="width: {{$pos_width}}px; height: 8px; left: 0px; top: 0px; position: absolute; background: #2D71F8; border-radius: 999px;"></div>
+                      <div style="width: {{$pos_width}}%; height: 8px; left: 0px; top: 0px; position: absolute; background: #2D71F8; border-radius: 999px;"></div>
                     </div>
                     </div>
                   
@@ -1033,7 +1032,7 @@ nav.navbar .badge.notification-number {
                       <div style="text-align: center; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word;">${{number_format((float)($digital_items_sales ?? 0), $general_setting->decimal, '.', ',')}}</div>
                   </div>
                     <div style="align-self: stretch; height: 8px; position: relative; background: #F5F5F5; overflow: hidden; border-radius: 999px;">
-                      <div style="width: {{$digital_width}}px; height: 8px; left: 0px; top: 0px; position: absolute; background: #2D71F8; border-radius: 999px;"></div>
+                      <div style="width: {{$digital_width}}%; height: 8px; left: 0px; top: 0px; position: absolute; background: #2D71F8; border-radius: 999px;"></div>
                     </div>
                   </div>
                   
@@ -1044,7 +1043,7 @@ nav.navbar .badge.notification-number {
                       <div style="text-align: center; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word;">${{number_format((float)($invoice_payments ?? 0), $general_setting->decimal, '.', ',')}}</div>
                     </div>
                     <div style="align-self: stretch; height: 8px; position: relative; background: #F5F5F5; overflow: hidden; border-radius: 999px;">
-                      <div style="width: {{$invoice_width}}px; height: 8px; left: 0px; top: 0px; position: absolute; background: #2D71F8; border-radius: 999px;"></div>
+                      <div style="width: {{$invoice_width}}%; height: 8px; left: 0px; top: 0px; position: absolute; background: #2D71F8; border-radius: 999px;"></div>
                     </div>
                   </div>
                   
@@ -1055,7 +1054,7 @@ nav.navbar .badge.notification-number {
                       <div style="text-align: center; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word;">${{number_format((float)($subscription_sales ?? 0), $general_setting->decimal, '.', ',')}}</div>
                     </div>
                     <div style="align-self: stretch; height: 8px; position: relative; background: #F5F5F5; overflow: hidden; border-radius: 999px;">
-                      <div style="width: {{$subscription_width}}px; height: 8px; left: 0px; top: 0px; position: absolute; background: #2D71F8; border-radius: 999px;"></div>
+                      <div style="width: {{$subscription_width}}%; height: 8px; left: 0px; top: 0px; position: absolute; background: #2D71F8; border-radius: 999px;"></div>
                     </div>
                   </div>
                 </div>
@@ -1065,9 +1064,9 @@ nav.navbar .badge.notification-number {
             
             <!-- Payment Methods and Sales Summary Cards Row -->
             <!-- Payment Methods and Sales Summary Cards Row -->
-            <div class="row mt-4" style="width: 100%; padding: 20px; justify-content: flex-start; align-items: flex-start; gap: 20px; display: inline-flex;">
+            <div class="row mt-4" style="width: 100%; padding: 20px; justify-content: flex-start; align-items: stretch; gap: 20px; display: flex; flex-wrap: wrap;">
               <!-- Payment Methods Card -->
-              <div style="flex: 1 1 0; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex;">
+              <div style="flex: 1 1 340px; min-width: 280px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex;">
                 <!-- Header -->
                 <div style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
                   <div style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Payment Methods</div>
@@ -1108,24 +1107,23 @@ nav.navbar .badge.notification-number {
                     <!-- Progress Bar -->
                     @php
                       $max_payment = max($cash_amount ?? 0, $cards_amount ?? 0, $qr_amount ?? 0, $credit_iou_amount ?? 0, $wallet_amount ?? 0, $others_amount ?? 0);
-                      $bar_width = 510; // Approximate width
-                      $cash_width = $max_payment > 0 ? (($cash_amount ?? 0) / $max_payment * $bar_width) : 0;
-                      $cards_width = $max_payment > 0 ? (($cards_amount ?? 0) / $max_payment * $bar_width) : 0;
-                      $qr_width = $max_payment > 0 ? (($qr_amount ?? 0) / $max_payment * $bar_width) : 0;
-                      $credit_iou_width = $max_payment > 0 ? (($credit_iou_amount ?? 0) / $max_payment * $bar_width) : 0;
-                      $wallet_width = $max_payment > 0 ? (($wallet_amount ?? 0) / $max_payment * $bar_width) : 0;
-                      $others_width = $max_payment > 0 ? (($others_amount ?? 0) / $max_payment * $bar_width) : 0;
+                      $cash_width = $max_payment > 0 ? (($cash_amount ?? 0) / $max_payment * 100) : 0;
+                      $cards_width = $max_payment > 0 ? (($cards_amount ?? 0) / $max_payment * 100) : 0;
+                      $qr_width = $max_payment > 0 ? (($qr_amount ?? 0) / $max_payment * 100) : 0;
+                      $credit_iou_width = $max_payment > 0 ? (($credit_iou_amount ?? 0) / $max_payment * 100) : 0;
+                      $wallet_width = $max_payment > 0 ? (($wallet_amount ?? 0) / $max_payment * 100) : 0;
+                      $others_width = $max_payment > 0 ? (($others_amount ?? 0) / $max_payment * 100) : 0;
                     @endphp
                     <div style="align-self: stretch; height: 16px; border-radius: 4px; justify-content: flex-start; align-items: center; gap: 2px; display: inline-flex;">
-                      <div style="width: {{$cash_width}}px; align-self: stretch; opacity: 0.25; background: #2D71F8; border-radius: 4px;"></div>
-                      <div style="width: {{$cards_width}}px; align-self: stretch; background: #049228; border-radius: 4px;"></div>
-                      <div style="width: {{$qr_width}}px; align-self: stretch; opacity: 0.25; background: #E99F00; border-radius: 4px;"></div>
+                      <div style="width: {{$cash_width}}%; align-self: stretch; opacity: 0.25; background: #2D71F8; border-radius: 4px;"></div>
+                      <div style="width: {{$cards_width}}%; align-self: stretch; background: #049228; border-radius: 4px;"></div>
+                      <div style="width: {{$qr_width}}%; align-self: stretch; opacity: 0.25; background: #E99F00; border-radius: 4px;"></div>
                       <div style="flex: 1 1 0; align-self: stretch; opacity: 0.25; background: #D54033; border-radius: 4px;"></div>
                     </div>
                   </div>
                   
                   <!-- Payment Method Items -->
-                  <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 16px; display: inline-flex;">
+                  <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 16px; display: flex; flex-wrap: wrap;">
                     <!-- Left Column -->
                     <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex;">
                       <!-- Cash -->
@@ -1190,7 +1188,7 @@ nav.navbar .badge.notification-number {
               </div>
               
               <!-- Sales Summary Card -->
-              <div style="flex: 1 1 0; align-self: stretch; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex;">
+              <div style="flex: 1 1 340px; min-width: 280px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex;">
                 <!-- Header -->
                 <div style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
                   <div style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Sales Summary</div>
@@ -1220,7 +1218,7 @@ nav.navbar .badge.notification-number {
                 </div>
                 
                 <!-- Content -->
-                <div style="align-self: stretch; flex: 1 1 0; padding: 20px; justify-content: flex-start; align-items: flex-start; gap: 12px; display: inline-flex;">
+                <div style="align-self: stretch; flex: 1 1 0; padding: 20px; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex; flex-wrap: wrap;">
                   <div style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: inline-flex;">
                     <!-- Sales Card -->
                     <div style="align-self: stretch; flex: 1 1 0; padding: 16px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E8E8E9 solid; outline-offset: -1px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; display: flex;">
@@ -1231,7 +1229,7 @@ nav.navbar .badge.notification-number {
                     </div>
                     
                     <!-- Transactions and Margin Row -->
-                    <div style="align-self: stretch; flex: 1 1 0; justify-content: center; align-items: center; gap: 12px; display: inline-flex;">
+                    <div style="align-self: stretch; flex: 1 1 0; justify-content: center; align-items: center; gap: 12px; display: flex; flex-wrap: wrap;">
                       <!-- Transactions Card -->
                       <div style="flex: 1 1 0; align-self: stretch; padding: 16px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E8E8E9 solid; outline-offset: -1px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; display: inline-flex;">
                         <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex;">
