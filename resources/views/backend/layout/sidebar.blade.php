@@ -619,13 +619,18 @@
                 <a href="{{url('report/monthly_sale/'.date('Y'))}}">{{__('db.Monthly Sale')}}</a>
                 </li>
                 @endif
+                @if($daily_purchase_active || $monthly_purchase_active || $purchase_report_active)
+                <li id="purchase-reports-menu">
+                <a href="{{url('report/purchase-reports')}}">{{__('db.Purchase Reports')}}</a>
+                </li>
+                @endif
                 @if($daily_purchase_active)
-                <li id="daily-purchase-report-menu">
+                <li id="daily-purchase-report-menu" style="display:none;">
                 <a href="{{url('report/daily_purchase/'.date('Y').'/'.date('m'))}}">{{__('db.Daily Purchase')}}</a>
                 </li>
                 @endif
                 @if($monthly_purchase_active)
-                <li id="monthly-purchase-report-menu">
+                <li id="monthly-purchase-report-menu" style="display:none;">
                 <a href="{{url('report/monthly_purchase/'.date('Y'))}}">{{__('db.Monthly Purchase')}}</a>
                 </li>
                 @endif
@@ -661,7 +666,7 @@
                 </li>
                 @endif
                 @if($purchase_report_active)
-                <li id="purchase-report-menu">
+                <li id="purchase-report-menu" style="display:none;">
                 {!! Form::open(['route' => 'report.purchase', 'method' => 'post', 'id' => 'purchase-report-form']) !!}
                 <input type="hidden" name="start_date" value="{{date('Y-m').'-'.'01'}}" />
                 <input type="hidden" name="end_date" value="{{date('Y-m-d')}}" />

@@ -512,6 +512,9 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
                     Route::post('daily_purchase/{year}/{month}', 'dailyPurchaseByWarehouse')->name('report.dailyPurchaseByWarehouse');
                     Route::get('monthly_purchase/{year}', 'monthlyPurchase');
                     Route::post('monthly_purchase/{year}', 'monthlyPurchaseByWarehouse')->name('report.monthlyPurchaseByWarehouse');
+                    Route::get('purchase-reports', 'purchaseReports')->name('report.purchaseReports');
+                    Route::post('daily_purchase_data', 'dailyPurchaseData');
+                    Route::post('monthly_purchase_data', 'monthlyPurchaseData');
                     Route::get('best_seller', 'bestSeller');
                     Route::post('best_seller', 'bestSellerByWarehouse')->name('report.bestSellerByWarehouse');
                     Route::post('profit_loss', 'profitLoss')->name('report.profitLoss');
