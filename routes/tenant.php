@@ -523,6 +523,9 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
                     Route::post('sale_report_data', 'saleReportData');
                     Route::get('challan-report', 'challanReport')->name('report.challan');
                     Route::post('sale-report-chart', 'saleReportChart')->name('report.saleChart');
+                    Route::get('sales-reports', 'salesReports')->name('report.salesReports');
+                    Route::post('daily_sale_data', 'dailySaleData');
+                    Route::post('monthly_sale_data', 'monthlySaleData');
                     Route::post('payment_report_by_date', 'paymentReportByDate')->name('report.paymentByDate');
                     Route::post('warehouse_report', 'warehouseReport')->name('report.warehouse');
                     Route::post('warehouse-sale-data', 'warehouseSaleData');

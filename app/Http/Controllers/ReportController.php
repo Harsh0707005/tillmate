@@ -2249,6 +2249,263 @@ class ReportController extends Controller
         return view('backend.report.sale_report_chart', compact('start_date', 'end_date', 'warehouse_id', 'time_period', 'sold_qty', 'date_points', 'lims_warehouse_list'));
     }
 
+    /**
+     * Combined Sales Reports page with all 4 tabs
+     */
+    public function salesReports()
+    {
+        $role = Role::find(Auth::user()->role_id);
+        if(!$role->hasPermissionTo('daily-sale') && !$role->hasPermissionTo('monthly-sale') && !$role->hasPermissionTo('sale-report') && !$role->hasPermissionTo('sale-report-chart')){
+            return redirect()->back()->with('not_permitted', __('db.Sorry! You are not allowed to access this module'));
+        }
+
+        // Current date info
+        $year = date('Y');
+        $month = date('m');
+        
+        // Daily Sale Data
+        $number_of_day = date('t', mktime(0, 0, 0, $month, 1, $year));
+        $start = 1;
+        while($start <= $number_of_day) {
+            if($start < 10)
+                $date = $year.'-'.$month.'-0'.$start;
+            else
+                $date = $year.'-'.$month.'-'.$start;
+            $query1 = array(
+                'SUM(total_discount) AS total_discount',
+                'SUM(order_discount) AS order_discount',
+                'SUM(total_tax) AS total_tax',
+                'SUM(order_tax) AS order_tax',
+                'SUM(shipping_cost) AS shipping_cost',
+                'SUM(grand_total) AS grand_total'
+            );
+            $sale_data = Sale::whereDate('created_at', $date)->selectRaw(implode(',', $query1))->get();
+            $total_discount[$start] = $sale_data[0]->total_discount;
+            $order_discount[$start] = $sale_data[0]->order_discount;
+            $total_tax[$start] = $sale_data[0]->total_tax;
+            $order_tax[$start] = $sale_data[0]->order_tax;
+            $shipping_cost[$start] = $sale_data[0]->shipping_cost;
+            $grand_total[$start] = $sale_data[0]->grand_total;
+            $start++;
+        }
+        $start_day = date('w', strtotime($year.'-'.$month.'-01')) + 1;
+        $prev_year = date('Y', strtotime('-1 month', strtotime($year.'-'.$month.'-01')));
+        $prev_month = date('m', strtotime('-1 month', strtotime($year.'-'.$month.'-01')));
+        $next_year = date('Y', strtotime('+1 month', strtotime($year.'-'.$month.'-01')));
+        $next_month = date('m', strtotime('+1 month', strtotime($year.'-'.$month.'-01')));
+        
+        // Monthly Sale Data
+        $monthly_start = strtotime($year .'-01-01');
+        $monthly_end = strtotime($year .'-12-31');
+        $monthly_total_discount = [];
+        $monthly_order_discount = [];
+        $monthly_total_tax = [];
+        $monthly_order_tax = [];
+        $monthly_shipping_cost = [];
+        $monthly_total = [];
+        
+        while($monthly_start <= $monthly_end) {
+            $monthly_number_of_day = date('t', mktime(0, 0, 0, date('m', $monthly_start), 1, $year));
+            $monthly_start_date = $year . '-'. date('m', $monthly_start).'-'.'01';
+            $monthly_end_date = $year . '-'. date('m', $monthly_start).'-'.$monthly_number_of_day;
+
+            $temp_total_discount = Sale::whereDate('created_at', '>=' , $monthly_start_date)->whereDate('created_at', '<=' , $monthly_end_date)->sum('total_discount');
+            $monthly_total_discount[] = number_format((float)$temp_total_discount, config('decimal'), '.', '');
+
+            $temp_order_discount = Sale::whereDate('created_at', '>=' , $monthly_start_date)->whereDate('created_at', '<=' , $monthly_end_date)->sum('order_discount');
+            $monthly_order_discount[] = number_format((float)$temp_order_discount, config('decimal'), '.', '');
+
+            $temp_total_tax = Sale::whereDate('created_at', '>=' , $monthly_start_date)->whereDate('created_at', '<=' , $monthly_end_date)->sum('total_tax');
+            $monthly_total_tax[] = number_format((float)$temp_total_tax, config('decimal'), '.', '');
+
+            $temp_order_tax = Sale::whereDate('created_at', '>=' , $monthly_start_date)->whereDate('created_at', '<=' , $monthly_end_date)->sum('order_tax');
+            $monthly_order_tax[] = number_format((float)$temp_order_tax, config('decimal'), '.', '');
+
+            $temp_shipping_cost = Sale::whereDate('created_at', '>=' , $monthly_start_date)->whereDate('created_at', '<=' , $monthly_end_date)->sum('shipping_cost');
+            $monthly_shipping_cost[] = number_format((float)$temp_shipping_cost, config('decimal'), '.', '');
+
+            $temp_total = Sale::whereDate('created_at', '>=' , $monthly_start_date)->whereDate('created_at', '<=' , $monthly_end_date)->sum('grand_total');
+            $monthly_total[] = number_format((float)$temp_total, config('decimal'), '.', '');
+            
+            $monthly_start = strtotime("+1 month", $monthly_start);
+        }
+        
+        // Sale Report Data
+        $start_date = date("Y-m-d", strtotime(date('Y-m-d', strtotime('-1 year', strtotime(date('Y-m-d'))))));
+        $end_date = date("Y-m-d");
+        $warehouse_id = 0;
+        
+        // Sale Report Chart Data
+        $time_period = 'monthly';
+        $chart_start = strtotime($start_date);
+        $chart_end = strtotime($end_date);
+        $date_points = [];
+        $sold_qty = [];
+        
+        for($i = $chart_start; $i <= $chart_end; $i = strtotime('+1 month', $i)) {
+            $date_points[] = date('Y-m-d', $i);
+        }
+        $date_points[] = $end_date;
+        
+        $chart_start_date = $start_date;
+        foreach ($date_points as $key => $date_point) {
+            $qty = DB::table('sales')
+                ->join('product_sales', 'sales.id', '=', 'product_sales.sale_id')
+                ->whereDate('sales.created_at', '>=', $chart_start_date)
+                ->whereDate('sales.created_at', '<', $date_point)
+                ->sum('product_sales.qty');
+            $sold_qty[$key] = $qty;
+            $chart_start_date = $date_point;
+        }
+        
+        $lims_warehouse_list = Warehouse::where('is_active', true)->get();
+        $general_setting = GeneralSetting::latest()->first();
+        
+        return view('backend.report.sales_reports', compact(
+            'total_discount', 'order_discount', 'total_tax', 'order_tax', 'shipping_cost', 'grand_total',
+            'start_day', 'year', 'month', 'number_of_day', 'prev_year', 'prev_month', 'next_year', 'next_month',
+            'monthly_total_discount', 'monthly_order_discount', 'monthly_total_tax', 'monthly_order_tax', 'monthly_shipping_cost', 'monthly_total',
+            'start_date', 'end_date', 'warehouse_id', 'time_period', 'sold_qty', 'date_points',
+            'lims_warehouse_list', 'general_setting'
+        ));
+    }
+
+    /**
+     * AJAX endpoint for daily sale data
+     */
+    public function dailySaleData(Request $request)
+    {
+        $year = $request->year;
+        $month = $request->month;
+        $warehouse_id = $request->warehouse_id;
+        
+        $number_of_day = date('t', mktime(0, 0, 0, $month, 1, $year));
+        $start = 1;
+        
+        $total_discount = [];
+        $order_discount = [];
+        $total_tax = [];
+        $order_tax = [];
+        $shipping_cost = [];
+        $grand_total = [];
+        
+        while($start <= $number_of_day) {
+            if($start < 10)
+                $date = $year.'-'.$month.'-0'.$start;
+            else
+                $date = $year.'-'.$month.'-'.$start;
+            $query1 = array(
+                'SUM(total_discount) AS total_discount',
+                'SUM(order_discount) AS order_discount',
+                'SUM(total_tax) AS total_tax',
+                'SUM(order_tax) AS order_tax',
+                'SUM(shipping_cost) AS shipping_cost',
+                'SUM(grand_total) AS grand_total'
+            );
+            
+            $query = Sale::whereDate('created_at', $date);
+            if($warehouse_id > 0) {
+                $query->where('warehouse_id', $warehouse_id);
+            }
+            $sale_data = $query->selectRaw(implode(',', $query1))->get();
+            
+            $total_discount[$start] = $sale_data[0]->total_discount;
+            $order_discount[$start] = $sale_data[0]->order_discount;
+            $total_tax[$start] = $sale_data[0]->total_tax;
+            $order_tax[$start] = $sale_data[0]->order_tax;
+            $shipping_cost[$start] = $sale_data[0]->shipping_cost;
+            $grand_total[$start] = $sale_data[0]->grand_total;
+            $start++;
+        }
+        
+        $prev_year = date('Y', strtotime('-1 month', strtotime($year.'-'.$month.'-01')));
+        $prev_month = date('m', strtotime('-1 month', strtotime($year.'-'.$month.'-01')));
+        $next_year = date('Y', strtotime('+1 month', strtotime($year.'-'.$month.'-01')));
+        $next_month = date('m', strtotime('+1 month', strtotime($year.'-'.$month.'-01')));
+        
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'total_discount' => $total_discount,
+                'order_discount' => $order_discount,
+                'total_tax' => $total_tax,
+                'order_tax' => $order_tax,
+                'shipping_cost' => $shipping_cost,
+                'grand_total' => $grand_total,
+                'number_of_day' => $number_of_day,
+                'today_date' => date('Y-m-d')
+            ],
+            'year' => $year,
+            'month' => $month,
+            'month_name' => date("F", strtotime($year.'-'.$month.'-01')),
+            'prev_month_name' => date("F", strtotime($prev_year.'-'.$prev_month.'-01')),
+            'next_month_name' => date("F", strtotime($next_year.'-'.$next_month.'-01'))
+        ]);
+    }
+
+    /**
+     * AJAX endpoint for monthly sale data
+     */
+    public function monthlySaleData(Request $request)
+    {
+        $year = $request->year;
+        $warehouse_id = $request->warehouse_id;
+        
+        $monthly_total_discount = [];
+        $monthly_order_discount = [];
+        $monthly_total_tax = [];
+        $monthly_order_tax = [];
+        $monthly_shipping_cost = [];
+        $monthly_total = [];
+        
+        $start = strtotime($year .'-01-01');
+        $end = strtotime($year .'-12-31');
+        
+        while($start <= $end) {
+            $number_of_day = date('t', mktime(0, 0, 0, date('m', $start), 1, $year));
+            $start_date = $year . '-'. date('m', $start).'-'.'01';
+            $end_date = $year . '-'. date('m', $start).'-'.$number_of_day;
+            
+            $query = Sale::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date);
+            if($warehouse_id > 0) {
+                $query->where('warehouse_id', $warehouse_id);
+            }
+
+            $temp_total_discount = (clone $query)->sum('total_discount');
+            $monthly_total_discount[] = number_format((float)$temp_total_discount, config('decimal'), '.', '');
+
+            $temp_order_discount = (clone $query)->sum('order_discount');
+            $monthly_order_discount[] = number_format((float)$temp_order_discount, config('decimal'), '.', '');
+
+            $temp_total_tax = (clone $query)->sum('total_tax');
+            $monthly_total_tax[] = number_format((float)$temp_total_tax, config('decimal'), '.', '');
+
+            $temp_order_tax = (clone $query)->sum('order_tax');
+            $monthly_order_tax[] = number_format((float)$temp_order_tax, config('decimal'), '.', '');
+
+            $temp_shipping_cost = (clone $query)->sum('shipping_cost');
+            $monthly_shipping_cost[] = number_format((float)$temp_shipping_cost, config('decimal'), '.', '');
+
+            $temp_total = (clone $query)->sum('grand_total');
+            $monthly_total[] = number_format((float)$temp_total, config('decimal'), '.', '');
+            
+            $start = strtotime("+1 month", $start);
+        }
+        
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'total_discount' => $monthly_total_discount,
+                'order_discount' => $monthly_order_discount,
+                'total_tax' => $monthly_total_tax,
+                'order_tax' => $monthly_order_tax,
+                'shipping_cost' => $monthly_shipping_cost,
+                'total' => $monthly_total
+            ],
+            'year' => $year
+        ]);
+    }
+
     public function paymentReportByDate(Request $request)
     {
         $data = $request->all();

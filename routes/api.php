@@ -260,6 +260,9 @@ Route::group(['middleware' => $middleware], function () {
                     Route::post('sale_report_data', 'saleReportData');
                     Route::post('challan-report', 'challanReport')->name('report.challan');
                     Route::post('sale-report-chart', 'saleReportChart')->name('report.saleChart');
+                    Route::get('sales-reports', 'salesReports')->name('report.salesReports');
+                    Route::post('daily_sale_data', 'dailySaleData');
+                    Route::post('monthly_sale_data', 'monthlySaleData');
                     Route::post('payment-report-by-date', 'paymentReportByDate')->name('report.paymentByDate');
                     Route::post('warehouse_report', 'warehouseReport')->name('report.warehouse');
                     Route::post('warehouse-sale-data', 'warehouseSaleData');

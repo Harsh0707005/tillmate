@@ -604,13 +604,18 @@
                 {!! Form::close() !!}
                 </li>
                 @endif
+                @if($daily_sale_active || $monthly_sale_active || $sale_report_active || $sale_report_chart_active)
+                <li id="sales-report-menu">
+                <a href="{{url('report/sales-reports')}}">{{__('db.Sales Reports')}}</a>
+                </li>
+                @endif
                 @if($daily_sale_active)
-                <li id="daily-sale-report-menu">
+                <li id="daily-sale-report-menu" style="display:none;">
                 <a href="{{url('report/daily_sale/'.date('Y').'/'.date('m'))}}">{{__('db.Daily Sale')}}</a>
                 </li>
                 @endif
                 @if($monthly_sale_active)
-                <li id="monthly-sale-report-menu">
+                <li id="monthly-sale-report-menu" style="display:none;">
                 <a href="{{url('report/monthly_sale/'.date('Y'))}}">{{__('db.Monthly Sale')}}</a>
                 </li>
                 @endif
@@ -625,7 +630,7 @@
                 </li>
                 @endif
                 @if($sale_report_active)
-                <li id="sale-report-menu">
+                <li id="sale-report-menu" style="display:none;">
                 {!! Form::open(['route' => 'report.sale', 'method' => 'post', 'id' => 'sale-report-form']) !!}
                 <input type="hidden" name="start_date" value="{{date('Y-m').'-'.'01'}}" />
                 <input type="hidden" name="end_date" value="{{date('Y-m-d')}}" />
@@ -636,7 +641,7 @@
                 @endif
                 <!-- <li id="challan-report-menu"><a href="{{route('report.challan')}}"> {{__('db.Challan Report')}}</a></li> -->
                 @if($sale_report_chart_active)
-                <li id="sale-report-chart-menu">
+                <li id="sale-report-chart-menu" style="display:none;">
                     {!! Form::open(['route' => 'report.saleChart', 'method' => 'post', 'id' => 'sale-report-chart-form']) !!}
                     <input type="hidden" name="start_date" value="{{date('Y-m').'-'.'01'}}" />
                     <input type="hidden" name="end_date" value="{{date('Y-m-d')}}" />
