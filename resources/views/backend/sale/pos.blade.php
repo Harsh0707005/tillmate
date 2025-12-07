@@ -435,13 +435,13 @@
     
     /* Header Section - Modern Design */
     .pos-header-modern {
-        background: #FFFFFF;
-        border-bottom: 1px solid #E5E7EB;
+        /* background: #FFFFFF; */
+        /* border-bottom: 1px solid #E5E7EB; */
         padding: 16px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        box-shadow: 0px 1px 1.5px 0px rgba(44, 54, 53, 0.03);
+        /* box-shadow: 0px 1px 1.5px 0px rgba(44, 54, 53, 0.03); */
     }
     .pos-header-logo {
         height: 28px;
@@ -1256,7 +1256,7 @@
         background: #FFFFFF;
         border: 1px solid #E5E7EB;
         border-radius: 12px;
-        height: 100%;
+        /* height: 100%; */
         display: flex;
         flex-direction: column;
         overflow: hidden;
@@ -2207,7 +2207,10 @@
                 <!-- Location Dropdown -->
                 <div class="pos-dropdown-modern">
                     <div class="pos-dropdown-input" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <i class="dripicons-location"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px; flex-shrink: 0;">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M4.27246 8.37083V8.2275C4.27246 5.06417 6.83663 2.5 9.99996 2.5V2.5C13.1633 2.5 15.7275 5.06417 15.7275 8.2275V8.37083C15.7275 11.255 12.0758 15.5967 10.6041 17.23C10.28 17.59 9.71996 17.59 9.39579 17.23C7.92413 15.5967 4.27246 11.255 4.27246 8.37083Z" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M8.33337 8.29564C8.33337 9.21648 9.07921 9.96231 10 9.96231V9.96231C10.9209 9.96231 11.6667 9.21648 11.6667 8.29564V8.26481C11.6667 7.34398 10.9209 6.59814 10 6.59814V6.59814C9.07921 6.59814 8.33337 7.34398 8.33337 8.26481" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
                         <span id="selected-location">
                             @if(isset(auth()->user()->warehouse_id))
                                 @php
@@ -2237,7 +2240,14 @@
                 <!-- User Dropdown -->
                 <div class="pos-dropdown-modern">
                     <div class="pos-dropdown-input" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <i class="dripicons-user"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px; flex-shrink: 0;">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M7.08643 6.25251H4.58539C4.12503 6.25234 3.75187 5.87919 3.75171 5.41883V4.58515C3.75187 4.12478 4.12503 3.75163 4.58539 3.75146H7.08643C7.54679 3.75163 7.91995 4.12478 7.92011 4.58515V5.41883C7.91995 5.87919 7.54679 6.25234 7.08643 6.25251Z" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M4.1684 8.33643H9.17048C9.63091 8.33643 10.0042 8.70968 10.0042 9.17011V12.088H3.33472V9.17011C3.33472 8.70968 3.70797 8.33643 4.1684 8.33643Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M5.83579 6.25244V8.33664" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12.5054 8.33643H15.0064C15.9262 8.33905 16.6711 9.08402 16.6738 10.0038" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M13.6665 6.25228C13.1106 6.26007 12.5949 5.96316 12.3226 5.47847C11.9132 4.81868 12.0103 3.9641 12.5574 3.41302C13.1044 2.86193 13.9583 2.75852 14.621 3.16308C15.2838 3.56763 15.5822 4.37431 15.3421 5.11277C15.0894 5.81548 14.4129 6.27551 13.6665 6.25228Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M2.50122 17.5073H17.5075V12.9221C17.5075 12.4616 17.1342 12.0884 16.6738 12.0884H3.3349C2.87447 12.0884 2.50122 12.4616 2.50122 12.9221V17.5073Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
                         <span>{{ucfirst(Auth::user()->name)}}</span>
                         <div class="pos-dropdown-arrow">
                             <i class="fa fa-angle-down"></i>
@@ -2257,7 +2267,12 @@
                 <!-- Currency Dropdown -->
                 <div class="pos-dropdown-modern small">
                     <div class="pos-dropdown-input" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <i class="dripicons-briefcase"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px; flex-shrink: 0;">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M16.6667 15.8332H3.33341C2.41258 15.8332 1.66675 15.0873 1.66675 14.1665V5.83317C1.66675 4.91234 2.41258 4.1665 3.33341 4.1665H16.6667C17.5876 4.1665 18.3334 4.91234 18.3334 5.83317V14.1665C18.3334 15.0873 17.5876 15.8332 16.6667 15.8332Z" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M11.4732 8.5267C12.2868 9.34029 12.2868 10.6594 11.4732 11.473C10.6596 12.2866 9.34053 12.2866 8.52694 11.473C7.71335 10.6594 7.71335 9.34029 8.52694 8.5267C9.34053 7.71311 10.6596 7.71311 11.4732 8.5267" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M14.9991 9.68766C14.8266 9.68849 14.6874 9.82849 14.6874 10.001C14.6874 10.1735 14.8274 10.3135 14.9999 10.3127C15.1724 10.3127 15.3124 10.1727 15.3124 10.0002C15.3124 9.82766 15.1724 9.68766 14.9991 9.68766" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M4.99909 9.68766C4.82659 9.68849 4.68742 9.82849 4.68742 10.001C4.68742 10.1735 4.82742 10.3135 4.99992 10.3127C5.17242 10.3127 5.31242 10.1727 5.31242 10.0002C5.31242 9.82766 5.17242 9.68766 4.99909 9.68766" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
                         <span id="selected-currency">
                             @if(isset($currency))
                                 {{ $currency->code }}
@@ -2279,24 +2294,35 @@
                 </div>
                 <!-- Fullscreen Button -->
                 <div class="pos-header-btn" id="btnFullscreen" data-toggle="tooltip" title="Full Screen">
-                    <i class="dripicons-expand"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px;">
+                        <path d="M14.1667 2.5H17.5001V5.83333" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12.5 7.5L17.5 2.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5.83333 17.4998H2.5V14.1665" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M7.5 12.5L2.5 17.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3.33325 9.16683V5.00016C3.33325 4.07933 4.07909 3.3335 4.99992 3.3335H9.16659" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16.6667 10.8335V15.0002C16.6667 15.921 15.9208 16.6668 15 16.6668H10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
                 </div>
                 <!-- Notifications Button -->
                 @if(($alert_product + count(\Auth::user()->unreadNotifications)) > 0)
                 <div class="pos-header-btn" data-toggle="tooltip" title="{{__('Notifications')}}">
-                    <i class="dripicons-bell"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="12" viewBox="0 0 14 12" fill="none" style="width: 11.667px; height: 10.027px;">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M10.75 4.94333V4.91667V4.91667C10.75 2.61583 8.88417 0.75 6.58333 0.75V0.75C4.2825 0.75 2.41667 2.61583 2.41667 4.91667V4.91667V4.94333V7.00333C2.41667 7.27333 2.26417 7.51917 2.02333 7.64L1.60417 7.84917C1.08083 8.11167 0.75 8.64667 0.75 9.23167V9.23167C0.75 10.085 1.44167 10.7767 2.295 10.7767H10.8717C11.725 10.7767 12.4167 10.085 12.4167 9.23167V9.23167C12.4167 8.64667 12.0858 8.11167 11.5625 7.85L11.1433 7.64083C10.9025 7.51917 10.75 7.27333 10.75 7.00333V4.94333Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
                     <span class="badge badge-danger notification-number" style="position: absolute; top: -5px; right: -5px;">{{$alert_product + count(\Auth::user()->unreadNotifications)}}</span>
                 </div>
                 @endif
                 <!-- Exit POS Mode Button -->
                 <button type="button" class="pos-exit-btn" onclick="window.location.href='{{url('/dashboard')}}'">
-                    <i class="dripicons-cross"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px;">
+                        <path d="M16.0668 15.1827C16.1249 15.2407 16.1709 15.3097 16.2024 15.3855C16.2338 15.4614 16.25 15.5427 16.25 15.6249C16.25 15.707 16.2338 15.7883 16.2024 15.8642C16.1709 15.94 16.1249 16.009 16.0668 16.067C16.0087 16.1251 15.9398 16.1712 15.8639 16.2026C15.7881 16.234 15.7067 16.2502 15.6246 16.2502C15.5425 16.2502 15.4612 16.234 15.3853 16.2026C15.3094 16.1712 15.2405 16.1251 15.1824 16.067L9.99962 10.8835L4.8168 16.067C4.69953 16.1843 4.54047 16.2502 4.37462 16.2502C4.20876 16.2502 4.0497 16.1843 3.93243 16.067C3.81515 15.9498 3.74927 15.7907 3.74927 15.6249C3.74927 15.459 3.81515 15.2999 3.93243 15.1827L9.11602 9.99986L3.93243 4.81705C3.81515 4.69977 3.74927 4.54071 3.74927 4.37486C3.74927 4.20901 3.81515 4.04995 3.93243 3.93267C4.0497 3.8154 4.20876 3.74951 4.37462 3.74951C4.54047 3.74951 4.69953 3.8154 4.8168 3.93267L9.99962 9.11627L15.1824 3.93267C15.2997 3.8154 15.4588 3.74951 15.6246 3.74951C15.7905 3.74951 15.9495 3.8154 16.0668 3.93267C16.1841 4.04995 16.25 4.20901 16.25 4.37486C16.25 4.54071 16.1841 4.69977 16.0668 4.81705L10.8832 9.99986L16.0668 15.1827Z" fill="white"/>
+                    </svg>
                     <span>Exit POS Mode</span>
                 </button>
             </div>
         </div>
         
-        <div class="row" style="margin-top: 0; margin-left: 0; margin-right: 0; display: flex; gap: 16px; width: 100%; flex-wrap: nowrap; align-items: stretch; flex: 1; min-height: 0; overflow: hidden;">
+        <div class="row" style="margin-top: 0; margin-left: 0; margin-right: 0; display: flex; gap: 16px; width: 100%; flex-wrap: nowrap; align-items: stretch; flex: 1; min-height: 0; overflow: hidden; padding: 15px 0">
             <audio id="mysoundclip1" preload="auto">
                 <source src="{{url('beep/beep-timber.mp3')}}">
                 </source>
@@ -2481,13 +2507,21 @@
                 </div>
                 <!-- Modern Item List Container -->
                 <div class="pos-item-list-container" style="height: 100%;">
-                    <div class="pos-item-list-header">
+                    <!-- <div class="pos-item-list-header">
                         <div class="pos-item-list-title">Item List</div>
                         <div class="pos-item-list-manage" id="manage-items-btn">Manage</div>
-                    </div>
+                    </div> -->
                     <div class="pos-search-container">
                         <button type="button" class="pos-scan-btn" id="scan-barcode-btn">
-                            <i class="dripicons-barcode"></i>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" style="width: 16px; height: 16px;">
+                                <path d="M4.66863 14.0057H4.00169C2.89666 14.0057 2.00085 13.1099 2.00085 12.0048V11.3379" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M11.338 2.00049H12.005C13.11 2.00049 14.0058 2.89629 14.0058 4.00132V4.66827" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2.00085 4.66827V4.00132C2.00085 2.89629 2.89666 2.00049 4.00169 2.00049H4.66863" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M14.0058 11.3379V12.0048C14.0058 13.1099 13.11 14.0057 12.005 14.0057H11.338" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M4.00159 8.00313V6.0023C4.00159 4.89727 4.89739 4.00146 6.00242 4.00146H10.0041C11.1091 4.00146 12.0049 4.89727 12.0049 6.0023V8.00313" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12.0049 10.0039C12.0049 11.1089 11.1091 12.0047 10.0041 12.0047H6.00242C4.89739 12.0047 4.00159 11.1089 4.00159 10.0039" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2.66772 8.00339H14.0058" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
                             <span>Scan Barcode</span>
                         </button>
                         <div class="pos-search-input">
@@ -2844,7 +2878,8 @@
                     </div>
                     @endif
                     <!-- Modern Cart Container -->
-                    <div class="pos-cart-container" style="height: 100%;">
+                     <div style="height:100%; display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 10px">
+                    <div class="pos-cart-container" style = "height:100%;">
                         <div class="pos-cart-header">
                             <div class="pos-cart-title">Purchased Items</div>
                             </div>
@@ -2885,7 +2920,10 @@
                                 <div class="pos-summary-value" id="pos-discount-value">-$0.00</div>
                             </div>
                             <div class="pos-add-coupon-btn" id="add-coupon-btn">
-                                <i class="dripicons-plus"></i>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px; flex-shrink: 0;">
+                                    <path d="M4.16675 10H15.8334" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M10 4.1665V15.8332" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
                                 <span>Add Coupon</span>
                             </div>
                             <div class="pos-summary-box">
@@ -2893,37 +2931,76 @@
                                 <div class="pos-summary-value" id="pos-tax-value">$0.00</div>
                             </div>
                         </div>
-                        <div class="pos-action-buttons">
-                            <div class="pos-action-card" id="recent-transactions-btn" data-toggle="modal" data-target="#recentTransaction">
-                                <i class="dripicons-clock"></i>
-                                <div class="pos-action-card-title">See Recent Transactions</div>
-                                <div class="pos-action-card-subtitle" id="held-transactions-count">0 Held Transaction</div>
-                            </div>
-                            <div class="pos-action-card" id="print-last-receipt-btn" href="{{route('sales.printLastReciept')}}">
-                                <i class="dripicons-print"></i>
-                                <div class="pos-action-card-title">Print Last Receipt</div>
-                                <div class="pos-action-card-subtitle" id="last-order-number">#ORD-0000</div>
-                            </div>
-                            <div class="pos-action-card" id="register-details-btn-modern">
-                                <i class="dripicons-briefcase"></i>
-                                <div class="pos-action-card-title">See Cash Register Details</div>
-                            </div>
-                            <div class="pos-action-card" id="today-sale-profit-btn-modern">
-                                <i class="dripicons-graph-line"></i>
-                                <div class="pos-action-card-title">See Today's Sale & Profit</div>
-                            </div>
+                    </div>
+                    <div>
+                    <div class="pos-action-buttons">
+                        <div class="pos-action-card" id="recent-transactions-btn" data-toggle="modal" data-target="#recentTransaction">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px;">
+                                <path d="M13.3333 5.83317H6.66663" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M13.4416 9.16667H6.66663" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M3.33337 15.9925V3.33333C3.33337 2.87333 3.70671 2.5 4.16671 2.5H15.8334C16.2934 2.5 16.6667 2.87333 16.6667 3.33333V15.9925C16.6667 16.3025 16.3409 16.5033 16.0634 16.365L14.4442 15.555L12.4084 16.5733C12.2909 16.6317 12.1534 16.6317 12.0359 16.5733L10 15.5558L7.96421 16.5742C7.84671 16.6325 7.70921 16.6325 7.59171 16.5742L5.55587 15.5558L3.93671 16.3658C3.65921 16.5033 3.33337 16.3025 3.33337 15.9925Z" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M10.8333 12.5002H6.66663" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <div class="pos-action-card-title">See Recent Transactions</div>
+                            <div class="pos-action-card-subtitle" id="held-transactions-count">0 Held Transaction</div>
                         </div>
-                        <div class="pos-action-buttons-row">
-                            <div class="pos-hold-btn" id="draft-btn-modern">
-                                <i class="dripicons-flag"></i>
-                                <span>Hold</span>
-                            </div>
-                            <div class="pos-cancel-btn" id="cancel-btn-modern" onclick="return confirmCancel()">
-                                <i class="dripicons-cross"></i>
-                                <span>Cancel</span>
-                            </div>
+                        <div class="pos-action-card" id="print-last-receipt-btn" href="{{route('sales.printLastReciept')}}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px;">
+                                <path d="M5.83569 6.66938V3.33466C5.83569 2.87423 6.20894 2.50098 6.66937 2.50098H13.3388C13.7992 2.50098 14.1725 2.87423 14.1725 3.33466V6.66938" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M5.8357 14.1726H4.16834C3.24748 14.1726 2.50098 13.4261 2.50098 12.5052V8.33679C2.50098 7.41594 3.24748 6.66943 4.16834 6.66943H15.8399C16.7607 6.66943 17.5072 7.41594 17.5072 8.33679V9.17048" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M5.83569 9.17026H6.66937" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9.17042 17.5072H6.66937C6.20894 17.5072 5.83569 17.1339 5.83569 16.6735V11.6714H9.17042" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M17.2422 17.2422C15.7771 18.7073 13.4018 18.7073 11.9367 17.2422C10.4716 15.7771 10.4716 13.4018 11.9367 11.9367C13.4018 10.4716 15.7771 10.4716 17.2422 11.9367C17.9458 12.6402 18.341 13.5945 18.341 14.5895C18.341 15.5844 17.9458 16.5387 17.2422 17.2422V17.2422" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M13.5056 13.5174H15.5898" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M13.5032 15.6615H15.5874" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <div class="pos-action-card-title">Print Last Receipt</div>
+                            <div class="pos-action-card-subtitle" id="last-order-number">#ORD-0000</div>
+                        </div>
+                        <div class="pos-action-card" id="register-details-btn-modern">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px;">
+                                <path d="M14.5833 17.0835L13.3333 15.8335L14.5833 14.5835" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M13.3333 15.8335H15.8333C16.7537 15.8335 17.4999 15.0873 17.4999 14.1668V13.3335" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M5.41675 2.9165L6.66675 4.1665L5.41675 5.4165" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M6.66667 4.1665H4.16667C3.24619 4.1665 2.5 4.9127 2.5 5.83317V6.6665" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M5 12.5C5 13.4205 5.74619 14.1667 6.66667 14.1667C7.58714 14.1667 8.33333 13.4205 8.33333 12.5" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <rect x="2.5" y="10" width="8.33333" height="7.5" rx="2.08333" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M11.6667 5C11.6667 5.92047 12.4129 6.66667 13.3334 6.66667C14.2539 6.66667 15.0001 5.92047 15.0001 5" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9.16675 7.5V4.58333C9.16675 3.43274 10.0995 2.5 11.2501 2.5H15.4167C16.5673 2.5 17.5001 3.43274 17.5001 4.58333V7.91667C17.5001 8.4692 17.2806 8.9991 16.8899 9.38981C16.4992 9.78051 15.9693 10 15.4167 10H13.3334" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <div class="pos-action-card-title">See Cash Register Details</div>
+                        </div>
+                        <div class="pos-action-card" id="today-sale-profit-btn-modern">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px;">
+                                <path d="M5.83325 9.16667H9.16659" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M6.24992 2.5V5" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M13.7499 2.5V5" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M7.5 17.5H5C3.61929 17.5 2.5 16.3807 2.5 15V6.25C2.5 4.86929 3.61929 3.75 5 3.75H15C16.3807 3.75 17.5 4.86929 17.5 6.25V9.16667" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M10.4167 14.1665H12.0833C12.3135 14.1665 12.5 14.3531 12.5 14.5832V17.4998H10V14.5832C10 14.3531 10.1865 14.1665 10.4167 14.1665Z" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M12.9167 10.8335H14.5833C14.8135 10.8335 15 11.02 15 11.2502V17.5002H12.5V11.2502C12.5 11.02 12.6865 10.8335 12.9167 10.8335Z" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M15.4167 12.5H17.0833C17.3135 12.5 17.5 12.6865 17.5 12.9167V17.5H15V12.9167C15 12.6865 15.1865 12.5 15.4167 12.5Z" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M5.83325 12.5002H6.66659" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <div class="pos-action-card-title">See Today's Sale & Profit</div>
                         </div>
                     </div>
+                    <div class="pos-action-buttons-row">
+                        <div class="pos-hold-btn" id="draft-btn-modern">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px;">
+                                <path d="M5 4.99984C5 4.77882 5.0878 4.56686 5.24408 4.41058C5.40036 4.2543 5.61232 4.1665 5.83333 4.1665H7.5C7.72101 4.1665 7.93298 4.2543 8.08926 4.41058C8.24554 4.56686 8.33333 4.77882 8.33333 4.99984V14.9998C8.33333 15.2209 8.24554 15.4328 8.08926 15.5891C7.93298 15.7454 7.72101 15.8332 7.5 15.8332H5.83333C5.61232 15.8332 5.40036 15.7454 5.24408 15.5891C5.0878 15.4328 5 15.2209 5 14.9998V4.99984Z" stroke="#CA8A04" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M11.6667 4.99984C11.6667 4.77882 11.7545 4.56686 11.9107 4.41058C12.067 4.2543 12.279 4.1665 12.5 4.1665H14.1667C14.3877 4.1665 14.5996 4.2543 14.7559 4.41058C14.9122 4.56686 15 4.77882 15 4.99984V14.9998C15 15.2209 14.9122 15.4328 14.7559 15.5891C14.5996 15.7454 14.3877 15.8332 14.1667 15.8332H12.5C12.279 15.8332 12.067 15.7454 11.9107 15.5891C11.7545 15.4328 11.6667 15.2209 11.6667 14.9998V4.99984Z" stroke="#CA8A04" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Hold</span>
+                        </div>
+                        <div class="pos-cancel-btn" id="cancel-btn-modern" onclick="return confirmCancel()">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px;">
+                                <path d="M16.0668 15.1827C16.1249 15.2407 16.1709 15.3097 16.2024 15.3855C16.2338 15.4614 16.25 15.5427 16.25 15.6249C16.25 15.707 16.2338 15.7883 16.2024 15.8642C16.1709 15.94 16.1249 16.009 16.0668 16.067C16.0087 16.1251 15.9398 16.1712 15.8639 16.2026C15.7881 16.234 15.7067 16.2502 15.6246 16.2502C15.5425 16.2502 15.4612 16.234 15.3853 16.2026C15.3094 16.1712 15.2405 16.1251 15.1824 16.067L9.99962 10.8835L4.8168 16.067C4.69953 16.1843 4.54047 16.2502 4.37462 16.2502C4.20876 16.2502 4.0497 16.1843 3.93243 16.067C3.81515 15.9498 3.74927 15.7907 3.74927 15.6249C3.74927 15.459 3.81515 15.2999 3.93243 15.1827L9.11602 9.99986L3.93243 4.81705C3.81515 4.69977 3.74927 4.54071 3.74927 4.37486C3.74927 4.20901 3.81515 4.04995 3.93243 3.93267C4.0497 3.8154 4.20876 3.74951 4.37462 3.74951C4.54047 3.74951 4.69953 3.8154 4.8168 3.93267L9.99962 9.11627L15.1824 3.93267C15.2997 3.8154 15.4588 3.74951 15.6246 3.74951C15.7905 3.74951 15.9495 3.8154 16.0668 3.93267C16.1841 4.04995 16.25 4.20901 16.25 4.37486C16.25 4.54071 16.1841 4.69977 16.0668 4.81705L10.8832 9.99986L16.0668 15.1827Z" fill="#B22E23"/>
+                            </svg>
+                            <span>Cancel</span>
+                        </div>
+                    </div>
+                                    </div>
+                                    </div>
                     <div class="row" style="display: none;">
                         <div class="col-md-2">
                             <div class="form-group">
@@ -3230,72 +3307,136 @@
                     </div>
                 </div>
 
-                <!-- Card/QR selection modal -->
+                <!-- Card/QR selection modal - redesigned (Figma) -->
                 <div id="card-qr-modal" tabindex="-1" role="dialog" aria-labelledby="cardQrLabel" aria-hidden="true" class="modal fade text-left">
-                    <div role="document" class="modal-dialog">
-                        <div class="modal-content">
-                            <div class="modal-header align-items-center">
-                                <h5 id="cardQrLabel" class="modal-title"><i class="fa fa-credit-card mr-2"></i> {{__('db.Choose Payment Method')}}</h5>
-                                <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+                    <div role="document" class="modal-dialog" style="max-width: 519px;">
+                        <div class="modal-content" style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0; border-radius: 16px; background: var(--Greyscale-0, #FFF);">
+                            <!-- Header -->
+                            <div class="modal-header align-items-center" style="display: flex; padding: 24px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                <h5 id="cardQrLabel" class="modal-title" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.36px; margin: 0;">
+                                    Complete Payment - QR/Card
+                                </h5>
+                                <button type="button" data-dismiss="modal" aria-label="Close" class="close" style="width: 20px; height: 20px; aspect-ratio: 1/1; background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; opacity: 1;">
+                                    <span aria-hidden="true">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                </button>
                             </div>
-                            <div class="modal-body text-center py-5">
-                                <div class="d-flex justify-content-around align-items-center">
-                                    <button type="button" class="btn" id="choose-card" style="
-                                        background: linear-gradient(135deg, #64B5F6 0%, #42A5F5 100%);
-                                        border: none;
-                                        border-radius: 20px;
-                                        min-width: 180px;
-                                        padding: 30px 25px;
-                                        color: white;
-                                        font-size: 16px;
-                                        font-weight: 500;
-                                        box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
-                                        transition: all 0.3s ease;
-                                    ">
-                                        <i class="fa fa-credit-card fa-3x mb-3" style="display: block;"></i>
-                                        {{__('db.Credit Card')}}
-                                    </button>
-                                    <button type="button" class="btn ml-4" id="choose-qr" style="
-                                        background: linear-gradient(135deg, #BA68C8 0%, #9C27B0 100%);
-                                        border: none;
-                                        border-radius: 20px;
-                                        min-width: 180px;
-                                        padding: 30px 25px;
-                                        color: white;
-                                        font-size: 16px;
-                                        font-weight: 500;
-                                        box-shadow: 0 4px 15px rgba(156, 39, 176, 0.3);
-                                        transition: all 0.3s ease;
-                                    ">
-                                        <i class="fa fa-qrcode fa-3x mb-3" style="display: block;"></i>
-                                        {{__('db.QR Payment')}}
-                                    </button>
-                                </div>
+
+                            <!-- Body with payment options -->
+                            <div class="modal-body" style="display: flex; padding: 24px; flex-direction: row; align-items: flex-start; gap: 16px; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                <!-- QR Option -->
+                                <button type="button" class="btn payment-option-btn" id="choose-qr" style="display: flex; height: 149px; padding: 20px; flex-direction: column; justify-content: center; align-items: center; gap: 8px; flex: 1 1 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); cursor: pointer; transition: all 0.2s ease;">
+                                    <div style="display: flex; width: 40px; height: 40px; justify-content: center; align-items: center; flex-shrink: 0;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M10 9.99805H16.6667V16.6647H10V9.99805Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M10 23.334H16.6667V30.0007H10V23.334Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M30 16.668H23.3333V10.0013H30V16.668Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M26.7255 26.6084C26.7581 26.6409 26.7581 26.6937 26.7255 26.7262C26.693 26.7588 26.6402 26.7588 26.6077 26.7262C26.5751 26.6937 26.5751 26.6409 26.6077 26.6084C26.6402 26.5758 26.693 26.5758 26.7255 26.6084" stroke="black" stroke-width="1.72372" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M23.3925 23.2744C23.425 23.307 23.425 23.3597 23.3925 23.3923C23.36 23.4248 23.3072 23.4248 23.2747 23.3923C23.2421 23.3597 23.2421 23.307 23.2747 23.2744C23.3072 23.2419 23.36 23.2419 23.3925 23.2744" stroke="black" stroke-width="1.72372" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M23.3925 29.9404C23.425 29.973 23.425 30.0257 23.3925 30.0583C23.36 30.0908 23.3072 30.0908 23.2747 30.0583C23.2421 30.0257 23.2421 29.973 23.2747 29.9404C23.3072 29.9079 23.36 29.9079 23.3925 29.9404" stroke="black" stroke-width="1.72372" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M30.059 29.9404C30.0916 29.973 30.0916 30.0257 30.059 30.0583C30.0265 30.0908 29.9737 30.0908 29.9412 30.0583C29.9086 30.0257 29.9086 29.973 29.9412 29.9404C29.9737 29.9079 30.0265 29.9079 30.059 29.9404" stroke="black" stroke-width="1.72372" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M35.8336 13.296V7.49935C35.8336 5.65768 34.3419 4.16602 32.5003 4.16602H26.7036" stroke="black" stroke-width="1.72372" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M13.2967 4.16602L7.50008 4.16602C5.65841 4.16602 4.16675 5.65768 4.16675 7.49935L4.16675 13.296" stroke="black" stroke-width="1.72372" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M4.16675 26.7051V32.5017C4.16675 34.3434 5.65841 35.8351 7.50008 35.8351H13.2967" stroke="black" stroke-width="1.72372" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M26.7036 35.8351H32.5003C34.3419 35.8351 35.8336 34.3434 35.8336 32.5017V26.7051" stroke="black" stroke-width="1.72372" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M30.059 23.2744C30.0916 23.307 30.0916 23.3597 30.059 23.3923C30.0265 23.4248 29.9737 23.4248 29.9412 23.3923C29.9086 23.3597 29.9086 23.307 29.9412 23.2744C29.9737 23.2419 30.0265 23.2419 30.059 23.2744" stroke="black" stroke-width="1.72372" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </div>
+                                    <span style="align-self: stretch; color: var(--Greyscale-900, #030712); text-align: center; font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.14px;">
+                                        QR
+                                    </span>
+                                </button>
+
+                                <!-- Tap-to-Pay Option -->
+                                <button type="button" class="btn payment-option-btn" id="choose-card" style="display: flex; height: 149px; padding: 20px; flex-direction: column; justify-content: center; align-items: center; gap: 8px; align-self: stretch; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); cursor: pointer; transition: all 0.2s ease;">
+                                    <div style="display: flex; width: 40px; height: 40px; justify-content: center; align-items: center; flex-shrink: 0;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="41" height="41" viewBox="0 0 41 41" fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M16.8589 18.3418H23.1582C24.9999 18.3418 26.4929 19.8348 26.4929 21.6765V33.348C26.4929 35.1898 24.9999 36.6828 23.1582 36.6828H16.8589C15.0172 36.6828 13.5242 35.1898 13.5242 33.348V21.6765C13.5242 19.8348 15.0172 18.3418 16.8589 18.3418Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M18.7576 32.9294H21.2586" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M15.0061 10.4083C16.3326 9.08141 18.132 8.33594 20.0082 8.33594C21.8844 8.33594 23.6838 9.08141 25.0103 10.4083" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M17.5076 13.744C18.8891 12.3633 21.1281 12.3633 22.5097 13.744" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M13.5238 22.5103H11.6714C9.82968 22.5103 8.33667 21.0173 8.33667 19.1756L8.33667 5.83668C8.33667 3.99496 9.82968 2.50195 11.6714 2.50195L28.345 2.50195C30.1867 2.50195 31.6797 3.99496 31.6797 5.83668V19.1756C31.6797 21.0173 30.1867 22.5103 28.345 22.5103H26.4926" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </div>
+                                    <span style="align-self: stretch; color: var(--Greyscale-900, #030712); text-align: center; font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.14px;">
+                                        Tap-to-Pay
+                                    </span>
+                                </button>
+
+                                <!-- Offline Terminal Option -->
+                                <button type="button" class="btn payment-option-btn" id="choose-offline-terminal" style="display: flex; height: 149px; padding: 20px; flex-direction: column; justify-content: center; align-items: center; gap: 8px; flex: 1 1 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); cursor: pointer; transition: all 0.2s ease;">
+                                    <div style="display: flex; width: 40px; height: 40px; justify-content: center; align-items: center; flex-shrink: 0;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+                                            <path d="M25 14.9993L5 14.9993" stroke="black" stroke-width="1.72372" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M11.6667 6.66602H8.33333C6.49167 6.66602 5 8.15768 5 9.99935L5 33.3327C5 35.1744 6.49167 36.666 8.33333 36.666H21.6667C23.5083 36.666 25 35.1744 25 33.3327V9.99935C25 8.15768 23.5083 6.66602 21.6667 6.66602H18.3333" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M25 21.7181H5" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M11.6665 3.33203L18.3332 3.33203V9.9987H11.6665V3.33203Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M9.99867 26.389C9.84533 26.389 9.72033 26.514 9.722 26.6673C9.722 26.8207 9.847 26.9457 10.0003 26.9457C10.1537 26.9457 10.2787 26.8207 10.2787 26.6673C10.2787 26.514 10.1537 26.389 9.99867 26.389" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M14.9987 26.389C14.8453 26.389 14.7203 26.514 14.722 26.6673C14.722 26.8207 14.847 26.9457 15.0003 26.9457C15.1537 26.9457 15.2787 26.8207 15.2787 26.6673C15.2787 26.514 15.1537 26.389 14.9987 26.389" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M19.9987 31.389C19.8453 31.389 19.7203 31.514 19.722 31.6673C19.722 31.8207 19.847 31.9457 20.0003 31.9457C20.1537 31.9457 20.2787 31.8207 20.2787 31.6673C20.2787 31.514 20.1537 31.389 19.9987 31.389" stroke="black" stroke-width="1.72372" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M9.99867 31.389C9.84533 31.389 9.72033 31.514 9.722 31.6673C9.722 31.8207 9.847 31.9457 10.0003 31.9457C10.1537 31.9457 10.2787 31.8207 10.2787 31.6673C10.2787 31.514 10.1537 31.389 9.99867 31.389" stroke="black" stroke-width="1.72372" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M14.9987 31.389C14.8453 31.389 14.7203 31.514 14.722 31.6673C14.722 31.8207 14.847 31.9457 15.0003 31.9457C15.1537 31.9457 15.2787 31.8207 15.2787 31.6673C15.2787 31.514 15.1537 31.389 14.9987 31.389" stroke="black" stroke-width="1.72372" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M25 15H33.3333C34.2533 15 35 15.7467 35 16.6667V25C35 25.92 34.2533 26.6667 33.3333 26.6667H25" stroke="black" stroke-width="1.72372" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M25 20.0013H35" stroke="black" stroke-width="1.72372" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M19.9987 26.389C19.8453 26.389 19.7203 26.514 19.722 26.6673C19.722 26.8207 19.847 26.9457 20.0003 26.9457C20.1537 26.9457 20.2787 26.8207 20.2787 26.6673C20.2787 26.514 20.1537 26.389 19.9987 26.389" stroke="black" stroke-width="1.72372" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </div>
+                                    <span style="align-self: stretch; color: var(--Greyscale-900, #030712); text-align: center; font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.14px;">
+                                        Offline Terminal
+                                    </span>
+                                </button>
                             </div>
-                            <style>
-                                #choose-card:hover, #choose-qr:hover {
-                                    transform: translateY(-3px);
-                                    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2) !important;
-                                }
-                                #choose-card:active, #choose-qr:active {
-                                    transform: translateY(-1px);
-                                }
-                            </style>
+
+                            <!-- Footer with Grand Total -->
+                            <div class="modal-footer" style="display: flex; padding: 24px; justify-content: space-between; align-items: center; align-self: stretch; border-radius: 8px; border: 1px solid var(--Greyscale-100, #E5E7EB); margin: 0; border-top: none;">
+                                <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                    GRAND TOTAL
+                                </span>
+                                <span id="card-qr-grand-total" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.4px;">
+                                    $0.00
+                                </span>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- QR Payment Modal -->
+                <style>
+                    .payment-option-btn:hover {
+                        background: var(--Greyscale-50, #F3F4F6) !important;
+                        border-color: var(--Greyscale-200, #E5E7EB) !important;
+                    }
+                    .payment-option-btn:active {
+                        transform: scale(0.98);
+                    }
+                </style>
+
+                <!-- QR Payment Modal - redesigned (Figma) -->
                 <div id="qr-payment-modal" tabindex="-1" role="dialog" aria-labelledby="qrPaymentLabel" aria-hidden="true" class="modal fade text-left">
-                    <div role="document" class="modal-dialog">
-                        <div class="modal-content">
-                            <div class="modal-header align-items-center">
-                                <h5 id="qrPaymentLabel" class="modal-title"><i class="fa fa-qrcode mr-2"></i> {{__('db.QR Payment')}}</h5>
-                                <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+                    <div role="document" class="modal-dialog" style="max-width: 519px;">
+                        <div class="modal-content" style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0; border-radius: 16px; background: var(--Greyscale-0, #FFF);">
+                            <!-- Header -->
+                            <div class="modal-header align-items-center" style="display: flex; padding: 24px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                <h5 id="qrPaymentLabel" class="modal-title" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.36px; margin: 0;">
+                                    Complete Payment - QR
+                                </h5>
+                                <button type="button" data-dismiss="modal" aria-label="Close" class="close" style="width: 20px; height: 20px; aspect-ratio: 1/1; background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; opacity: 1;">
+                                    <span aria-hidden="true">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                </button>
                             </div>
-                            <div class="modal-body">
-                                <!-- Confirm section -->
-                                <div id="qr-confirm-section" class="text-center">
+
+                            <!-- Body -->
+                            <div class="modal-body" style="display: flex; padding: 24px; flex-direction: column; justify-content: center; align-items: center; gap: 16px; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                <!-- Confirm section (hidden when QR is shown) -->
+                                <div id="qr-confirm-section" class="text-center" style="display: none;">
                                     <p class="mb-3">{{__('db.Proceed with QR payment for amount')}}</p>
                                     <h3 class="mb-4"><span id="qr-confirm-amount">$0.00</span></h3>
                                     <div>
@@ -3303,20 +3444,74 @@
                                         <button type="button" class="btn btn-secondary ml-2" id="qr-confirm-no"><i class="fa fa-times mr-1"></i> {{__('db.No')}}</button>
                                     </div>
                                 </div>
+
                                 <!-- QR display section -->
-                                <div id="qr-display-section" class="text-center" style="display:none;">
-                                    <label class="mb-2"><i class="fa fa-qrcode mr-1"></i> {{__('db.Scan to Pay with Powertranz')}}</label>
-                                    <img id="qr-payment-img" src="" alt="QR Payment" style="max-width:220px; margin: 0 auto; display:block;"/>
-                                    <p class="mt-3 text-muted" id="qr-order-id" style="font-size: 12px;"></p>
-                                    <div id="qr-status" class="mt-2"></div>
-                                    <div id="qr-timer" class="mt-2 text-muted" style="font-size: 12px;"></div>
-                                    <button type="button" id="qr-retry-btn" class="btn btn-warning mt-2" style="display:none;"><i class="fa fa-refresh mr-1"></i> {{__('db.Retry')}}</button>
+                                <div id="qr-display-section" style="display: none; width: 100%; flex-direction: column; align-items: center; gap: 16px;">
+                                    <!-- Waiting for Payment -->
+                                    <span style="align-self: stretch; color: var(--Greyscale-600, #364153); text-align: center; font-family: Geist, sans-serif; font-size: 28px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.56px;">
+                                        Waiting for Payment
+                                    </span>
+
+                                    <!-- QR Code Image -->
+                                    <div style="display: flex; justify-content: center; align-items: center;">
+                                        <img id="qr-payment-img" src="" alt="QR Payment" style="max-width: 100%; height: auto; display: block;"/>
+                                    </div>
+
+                                    <!-- Supported by Powertranz -->
+                                    <div style="display: flex; justify-content: center; align-items: center; gap: 4px;">
+                                        <span style="color: var(--Greyscale-600, #364153); text-align: center; font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: 150%; letter-spacing: -0.14px;">
+                                            Supported by
+                                        </span>
+                                        <span style="color: var(--Greyscale-600, #364153); text-align: center; font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: 150%; letter-spacing: -0.14px;">
+                                            Powertranz
+                                        </span>
+                                    </div>
+
+                                    <!-- Timer -->
+                                    <div id="qr-timer" style="align-self: stretch; color: var(--Primary-500---Base, #2D71F8); text-align: center; font-family: Geist, sans-serif; font-size: 36px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.72px;">
+                                        02:00
+                                    </div>
+
+                                    <!-- Scan instruction -->
+                                    <p style="width: 362px; max-width: 100%; color: var(--Greyscale-600, #364153); text-align: center; font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.16px; margin: 0;">
+                                        Scan or share this QR Code to complete payment
+                                    </p>
+
+                                    <!-- Status and Order ID (hidden by default, shown when needed) -->
+                                    <div id="qr-status" style="display: none;"></div>
+                                    <p id="qr-order-id" style="display: none; font-size: 12px;"></p>
+                                    <button type="button" id="qr-retry-btn" class="btn btn-warning" style="display:none;"><i class="fa fa-refresh mr-1"></i> {{__('db.Retry')}}</button>
                                 </div>
+
                                 <!-- Empty amount section -->
                                 <div id="qr-empty-section" class="text-center" style="display:none;">
                                     <p class="mb-3">{{__('db.Nothing found to pay')}}.</p>
                                     <button type="button" class="btn btn-secondary" id="qr-empty-close-btn">{{__('db.Close')}}</button>
                                 </div>
+                            </div>
+
+                            <!-- Footer with Grand Total -->
+                            <div class="modal-footer" style="display: flex; padding: 24px; justify-content: space-between; align-items: center; align-self: stretch; border-radius: 8px; border: 1px solid var(--border-normal-100, #EFEFEF); background: var(--bg-normal-50, #F5F5F5); margin: 0; border-top: none;">
+                                <span style="color: var(--text-normal-600, #707070); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                    GRAND TOTAL
+                                </span>
+                                <span id="qr-payment-grand-total" style="color: var(--text-black-900, #000); font-family: Geist, sans-serif; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.4px;">
+                                    $0.00
+                                </span>
+                            </div>
+
+                            <!-- Back Button -->
+                            <div style="padding: 24px; width: 100%;">
+                                <button type="button" id="qr-back-to-methods" class="btn" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; align-self: stretch; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset; cursor: pointer;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px; flex-shrink: 0;">
+                                        <path d="M4.1665 10.0007H15.8332" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M8.33317 5.83398L4.1665 10.0007" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M8.33317 14.1667L4.1665 10" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <span style="color: var(--Greyscale-900, #030712); text-align: center; font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                        Choose Other Methods
+                                    </span>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -3758,16 +3953,378 @@
                             </div>
                             <!-- Footer -->
                             <div class="modal-footer-custom" style="display: flex; padding: 24px; align-items: flex-start; gap: 12px; align-self: stretch; border-top: 1px solid var(--Greyscale-100, #E5E7EB);" id="closing-section">
-                                <form action="{{route('cashRegister.close')}}" method="POST" style="display: flex; gap: 12px; width: 100%;">
+                                <button type="button" data-dismiss="modal" class="btn-cancel-custom" style="display: flex; height: 48px; padding: 12px 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px; cursor: pointer;">Cancel</button>
+                                <button type="button" id="trigger-close-register-confirm" class="btn-primary-custom" style="display: flex; height: 48px; padding: 12px 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border: 1px solid var(--Primary-500---Base, #2D71F8); background: var(--Primary-500---Base, #2D71F8); color: var(--Greyscale-0, #FFF); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px; cursor: pointer; box-shadow: inset 0px 1.5px 0.5px 0px rgba(255, 255, 255, 0.30);">Close Cash Register</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Close Cash Register Confirmation Modal -->
+                <div id="close-register-confirm-modal" tabindex="-1" role="dialog" aria-labelledby="closeRegisterLabel" aria-hidden="true" class="modal fade text-left">
+                    <div role="document" class="modal-dialog" style="max-width: 620px;">
+                        <div class="modal-content" style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0; border-radius: 16px; background: var(--Greyscale-0, #FFF);">
+                            <!-- Header -->
+                            <div class="modal-header" style="display: flex; padding: 24px; justify-content: flex-end; align-items: center; gap: 10px; align-self: stretch;">
+                                <button type="button" data-dismiss="modal" aria-label="Close" class="close" style="width: 20px; height: 20px; aspect-ratio: 1/1; background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; opacity: 1;">
+                                    <span aria-hidden="true">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+
+                            <!-- Main Content -->
+                            <div class="modal-body" style="display: flex; padding: 0 48px 40px 48px; flex-direction: column; justify-content: center; align-items: center; gap: 32px; align-self: stretch;">
+                                <!-- Success Icon -->
+                                <div style="display: flex; width: 80px; height: 80px; aspect-ratio: 1/1; justify-content: center; align-items: center;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                                        <path d="M3.65186 18.8779C19.0895 11.3414 30.2829 14.9254 40.9526 18.3213H40.9536C46.0281 19.9465 50.8894 21.502 56.146 21.8506C61.3829 22.1978 67.0323 21.3469 73.6509 18.1094C74.1196 17.8802 74.6396 17.7739 75.1606 17.8008C75.6815 17.8277 76.1869 17.9866 76.6294 18.2627L76.6333 18.2646C77.075 18.5444 77.4379 18.9325 77.688 19.3916C77.9374 19.8495 78.0668 20.3634 78.063 20.8848V58.3633C78.0623 58.9386 77.9002 59.5024 77.5952 59.9902C77.2902 60.478 76.8543 60.8706 76.3374 61.123C69.643 64.3912 63.7314 65.5752 58.3003 65.5752C52.1511 65.5752 46.63 64.051 41.3247 62.3848L39.063 61.666C33.9805 60.0408 29.1155 58.4853 23.8569 58.1367C18.618 57.7895 12.9687 58.6413 6.3501 61.8789H6.34912C5.88042 62.1077 5.36119 62.2137 4.84033 62.1865C4.38465 62.1628 3.94068 62.0381 3.54053 61.8223L3.37158 61.7236C2.92917 61.4473 2.56393 61.0627 2.31104 60.6064C2.05826 60.1503 1.9262 59.6368 1.92627 59.1152L1.92627 21.6367C1.92696 21.0615 2.08904 20.4975 2.39404 20.0098C2.69908 19.5222 3.13503 19.1303 3.65186 18.8779ZM67.5005 30.5752C66.9899 30.5752 66.5002 30.7776 66.1392 31.1387C65.7781 31.4997 65.5747 31.9894 65.5747 32.5V52.5C65.5747 53.0106 65.7781 53.5003 66.1392 53.8613C66.5002 54.2224 66.9898 54.4258 67.5005 54.4258C68.0111 54.4258 68.5007 54.2224 68.8618 53.8613C69.2229 53.5003 69.4263 53.0106 69.4263 52.5V32.5C69.4262 31.9894 69.2229 31.4997 68.8618 31.1387C68.5007 30.7776 68.0111 30.5752 67.5005 30.5752ZM12.5005 25.5752C11.9899 25.5752 11.5002 25.7776 11.1392 26.1387C10.7781 26.4997 10.5747 26.9894 10.5747 27.5L10.5747 47.5C10.5747 48.0106 10.7781 48.5003 11.1392 48.8613C11.5002 49.2224 11.9898 49.4258 12.5005 49.4258C13.0111 49.4258 13.5007 49.2224 13.8618 48.8613C14.2229 48.5003 14.4263 48.0106 14.4263 47.5L14.4263 27.5C14.4262 26.9894 14.2229 26.4997 13.8618 26.1387C13.5007 25.7776 13.0111 25.5752 12.5005 25.5752ZM43.6079 31.292C41.8856 30.5786 39.99 30.3922 38.1616 30.7559C36.3333 31.1195 34.6536 32.0168 33.3354 33.335C32.0173 34.6531 31.1201 36.3329 30.7563 38.1611C30.3927 39.9895 30.5791 41.8852 31.2925 43.6074C32.0059 45.3296 33.2142 46.8013 34.7642 47.8369C36.3142 48.8726 38.1363 49.4258 40.0005 49.4258C42.5003 49.4258 44.8979 48.4326 46.6655 46.665C48.4331 44.8974 49.4263 42.4997 49.4263 40C49.4262 38.1359 48.8731 36.3136 47.8374 34.7637C46.8018 33.2138 45.33 32.0054 43.6079 31.292Z" fill="#049228" stroke="white" stroke-width="1.14914"/>
+                                    </svg>
+                                </div>
+
+                                <!-- Title -->
+                                <h3 style="width: 342px; max-width: 100%; color: var(--Greyscale-900, #030712); text-align: center; font-family: Geist, sans-serif; font-size: 28px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.56px; margin: 0;">
+                                    Close Cash Register
+                                </h3>
+
+                                <!-- Description -->
+                                <p style="width: 362px; max-width: 100%; color: var(--Greyscale-600, #364153); text-align: center; font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.16px; margin: 0;">
+                                    Are you sure you want to close the register?<br>
+                                    This will finalize all transactions for your shift
+                                </p>
+
+                                <!-- Summary Section -->
+                                <div style="display: flex; padding: 24px 0; flex-direction: column; align-items: flex-start; gap: 20px; align-self: stretch; border-top: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                    <!-- Total Sale Amount -->
+                                    <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                            Total Sale Amount
+                                        </span>
+                                        <span id="close-register-total-sale" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.18px;">
+                                            $0.00
+                                        </span>
+                                    </div>
+                                    <!-- Total Sale Return -->
+                                    <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                            Total Sale Return
+                                        </span>
+                                        <span id="close-register-total-return" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.18px;">
+                                            $0.00
+                                        </span>
+                                    </div>
+                                    <!-- Total Cash -->
+                                    <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                            Total Cash
+                                        </span>
+                                        <span id="close-register-total-cash" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.18px;">
+                                            $0.00
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Footer Buttons -->
+                            <div class="modal-footer" style="display: flex; padding: 24px; align-items: flex-start; gap: 12px; align-self: stretch;">
+                                <button type="button" data-dismiss="modal" class="btn" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset; cursor: pointer;">
+                                    <span style="color: var(--Greyscale-900, #030712); text-align: center; font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                        Cancel
+                                    </span>
+                                </button>
+                                <form action="{{route('cashRegister.close')}}" method="POST" style="display: flex; flex: 1 0 0;">
                                     @csrf
-                                    <input type="hidden" name="cash_register_id">
-                                    <button type="button" data-dismiss="modal" class="btn-cancel-custom" style="display: flex; height: 48px; padding: 12px 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px; cursor: pointer;">Cancel</button>
-                                    <button type="submit" class="btn-primary-custom" style="display: flex; height: 48px; padding: 12px 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border: 1px solid var(--Primary-500---Base, #2D71F8); background: var(--Primary-500---Base, #2D71F8); color: var(--Greyscale-0, #FFF); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px; cursor: pointer; box-shadow: inset 0px 1.5px 0.5px 0px rgba(255, 255, 255, 0.30);">Close Cash Register</button>
+                                    <input type="hidden" name="cash_register_id" id="close-register-cash-register-id">
+                                    <button type="submit" class="btn" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30)); background: var(--Primary-500---Base, #2D71F8); box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05); cursor: pointer;">
+                                        <span style="color: var(--Greyscale-0, #FFF); text-align: center; font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                            Close Cash Register
+                                        </span>
+                                    </button>
                                 </form>
                             </div>
                         </div>
                     </div>
                 </div>
+
+                <!-- Cancel Transaction Confirmation Modal -->
+                <div id="cancel-transaction-confirm-modal" tabindex="-1" role="dialog" aria-labelledby="cancelTransactionLabel" aria-hidden="true" class="modal fade text-left">
+                    <div role="document" class="modal-dialog" style="max-width: 620px;">
+                        <div class="modal-content" style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0; border-radius: 16px; background: var(--Greyscale-0, #FFF);">
+                            <!-- Header -->
+                            <div class="modal-header" style="display: flex; padding: 24px; justify-content: flex-end; align-items: center; gap: 10px; align-self: stretch;">
+                                <button type="button" data-dismiss="modal" aria-label="Close" class="close" style="width: 20px; height: 20px; aspect-ratio: 1/1; background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; opacity: 1;">
+                                    <span aria-hidden="true">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+
+                            <!-- Main Content -->
+                            <div class="modal-body" style="display: flex; padding: 0 48px 40px 48px; flex-direction: column; justify-content: center; align-items: center; gap: 32px; align-self: stretch;">
+                                <!-- Delete Icon -->
+                                <div style="display: flex; width: 80px; height: 80px; aspect-ratio: 1/1; justify-content: center; align-items: center;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                                        <path d="M47.5 4.42578C49.6415 4.42578 51.6957 5.27576 53.21 6.79004C54.7242 8.30431 55.5742 10.3585 55.5742 12.5V14.4258L67.5 14.4258C68.3154 14.4258 69.0972 14.7496 69.6738 15.3262C70.2504 15.9028 70.5742 16.6846 70.5742 17.5C70.5742 18.3154 70.2504 19.0972 69.6738 19.6738C69.0972 20.2504 68.3154 20.5742 67.5 20.5742H65.5742V65C65.5742 66.4785 64.9868 67.896 63.9414 68.9414C62.896 69.9868 61.4785 70.5742 60 70.5742H20C18.5215 70.5742 17.104 69.9868 16.0586 68.9414C15.0132 67.896 14.4258 66.4785 14.4258 65L14.4258 20.5742H12.5C11.6846 20.5742 10.9028 20.2504 10.3262 19.6738C9.74958 19.0972 9.42578 18.3154 9.42578 17.5L9.42969 17.3477C9.46737 16.5877 9.78559 15.8668 10.3262 15.3262C10.9028 14.7496 11.6846 14.4258 12.5 14.4258H24.4258V12.5C24.4258 10.3585 25.2758 8.30432 26.79 6.79004C28.3043 5.27576 30.3585 4.42578 32.5 4.42578L47.5 4.42578ZM32.5 30.5742C31.9893 30.5742 31.4998 30.7776 31.1387 31.1387C30.7776 31.4998 30.5742 31.9893 30.5742 32.5L30.5742 52.5C30.5742 53.0107 30.7776 53.5002 31.1387 53.8613C31.4998 54.2224 31.9893 54.4258 32.5 54.4258C33.0107 54.4258 33.5002 54.2224 33.8613 53.8613C34.2224 53.5002 34.4258 53.0107 34.4258 52.5V32.5C34.4258 31.9893 34.2224 31.4998 33.8613 31.1387C33.5002 30.7776 33.0107 30.5742 32.5 30.5742ZM47.5 30.5742C46.9893 30.5742 46.4998 30.7776 46.1387 31.1387C45.7776 31.4998 45.5742 31.9893 45.5742 32.5V52.5C45.5742 53.0107 45.7776 53.5002 46.1387 53.8613C46.4998 54.2224 46.9893 54.4258 47.5 54.4258C48.0107 54.4258 48.5002 54.2224 48.8613 53.8613C49.2224 53.5002 49.4258 53.0107 49.4258 52.5V32.5C49.4258 31.9893 49.2224 31.4998 48.8613 31.1387C48.5002 30.7776 48.0107 30.5742 47.5 30.5742ZM32.5 10.5742C31.9893 10.5742 31.4998 10.7776 31.1387 11.1387C30.7776 11.4998 30.5742 11.9893 30.5742 12.5V14.4258H49.4258V12.5C49.4258 11.9893 49.2224 11.4998 48.8613 11.1387C48.5002 10.7776 48.0107 10.5742 47.5 10.5742L32.5 10.5742Z" fill="#D54033" stroke="white" stroke-width="1.14914"/>
+                                    </svg>
+                                </div>
+
+                                <!-- Title -->
+                                <h3 style="width: 342px; max-width: 100%; color: var(--Greyscale-900, #030712); text-align: center; font-family: Geist, sans-serif; font-size: 28px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.56px; margin: 0;">
+                                    Cancel Transaction
+                                </h3>
+
+                                <!-- Description -->
+                                <p style="width: 362px; max-width: 100%; color: var(--Greyscale-600, #364153); text-align: center; font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.16px; margin: 0;">
+                                    This will void the sale and reset the cart.<br>
+                                    Cancel this transaction?
+                                </p>
+
+                                <!-- Summary Section -->
+                                <div style="display: flex; padding: 24px 0; flex-direction: column; align-items: flex-start; gap: 20px; align-self: stretch; border-top: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                    <!-- Order ID -->
+                                    <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                            Order ID
+                                        </span>
+                                        <span id="cancel-transaction-order-id" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.18px;">
+                                            -
+                                        </span>
+                                    </div>
+                                    <!-- Customer Name -->
+                                    <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                            Customer Name
+                                        </span>
+                                        <span id="cancel-transaction-customer-name" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.18px;">
+                                            -
+                                        </span>
+                                    </div>
+                                    <!-- Grand Total -->
+                                    <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                            Grand Total
+                                        </span>
+                                        <span id="cancel-transaction-grand-total" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.18px;">
+                                            $0.00
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Footer Buttons -->
+                            <div class="modal-footer" style="display: flex; padding: 24px; align-items: flex-start; gap: 12px; align-self: stretch;">
+                                <button type="button" data-dismiss="modal" class="btn" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset; cursor: pointer;">
+                                    <span style="color: var(--Greyscale-900, #030712); text-align: center; font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                        Cancel
+                                    </span>
+                                </button>
+                                <button type="button" id="confirm-cancel-transaction" class="btn" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border-top: 1px solid rgba(255, 255, 255, 0.30); background: #D54033; box-shadow: 0 0 0 1px #B22E23, 0 0 0 2px #8B1E1E, 0 5px 2px 0 rgba(16, 24, 40, 0.05); cursor: pointer;">
+                                    <span style="color: var(--Greyscale-0, #FFF); text-align: center; font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                        Cancel Transaction
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hold Transaction Confirmation Modal -->
+                <div id="hold-transaction-confirm-modal" tabindex="-1" role="dialog" aria-labelledby="holdTransactionLabel" aria-hidden="true" class="modal fade text-left">
+                    <div role="document" class="modal-dialog" style="max-width: 620px;">
+                        <div class="modal-content" style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0; border-radius: 16px; background: var(--Greyscale-0, #FFF);">
+                            <!-- Header -->
+                            <div class="modal-header" style="display: flex; padding: 24px; justify-content: flex-end; align-items: center; gap: 10px; align-self: stretch;">
+                                <button type="button" data-dismiss="modal" aria-label="Close" class="close" style="width: 20px; height: 20px; aspect-ratio: 1/1; background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; opacity: 1;">
+                                    <span aria-hidden="true">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+
+                            <!-- Main Content -->
+                            <div class="modal-body" style="display: flex; padding: 0 48px 40px 48px; flex-direction: column; justify-content: center; align-items: center; gap: 32px; align-self: stretch;">
+                                <!-- Hold Icon -->
+                                <div style="display: flex; width: 80px; height: 80px; aspect-ratio: 1/1; justify-content: center; align-items: center;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                                        <path d="M29.9998 9.96387C31.3354 9.96387 32.6159 10.495 33.5603 11.4395C34.5047 12.3839 35.0359 13.6644 35.0359 15V65C35.0359 66.3356 34.5047 67.6161 33.5603 68.5605C32.6159 69.505 31.3354 70.0361 29.9998 70.0361H17.4998C16.1641 70.0361 14.8836 69.505 13.9392 68.5605C12.9948 67.6161 12.4636 66.3356 12.4636 65L12.4636 15C12.4636 13.6644 12.9948 12.3839 13.9392 11.4395C14.8836 10.495 16.1641 9.96387 17.4998 9.96387L29.9998 9.96387ZM62.4998 9.96387C63.8354 9.96387 65.1159 10.495 66.0603 11.4395C67.0047 12.3839 67.5359 13.6644 67.5359 15V65C67.5359 66.3356 67.0047 67.6161 66.0603 68.5605C65.1159 69.505 63.8354 70.0361 62.4998 70.0361H49.9998C48.6641 70.0361 47.3836 69.505 46.4392 68.5605C45.4948 67.6161 44.9636 66.3356 44.9636 65V15C44.9636 13.6644 45.4948 12.3839 46.4392 11.4395C47.3836 10.495 48.6641 9.96387 49.9998 9.96387L62.4998 9.96387Z" fill="#E99F00" stroke="white" stroke-width="0.0718215"/>
+                                    </svg>
+                                </div>
+
+                                <!-- Title -->
+                                <h3 style="width: 342px; max-width: 100%; color: var(--Greyscale-900, #030712); text-align: center; font-family: Geist, sans-serif; font-size: 28px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.56px; margin: 0;">
+                                    Hold Transaction
+                                </h3>
+
+                                <!-- Description -->
+                                <div style="width: 362px; max-width: 100%; text-align: center;">
+                                    <p style="color: var(--Greyscale-600, #364153); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.16px; margin: 0 0 8px 0;">
+                                        <span style="color: var(--Greyscale-600, #364153); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 700; line-height: 150%; letter-spacing: -0.16px;">This transaction will be on hold.</span> You can resume it from the Recent Transaction menu.
+                                    </p>
+                                    <p style="color: var(--Greyscale-600, #364153); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.16px; margin: 0;">
+                                        Hold this transaction?
+                                    </p>
+                                </div>
+
+                                <!-- Summary Section -->
+                                <div style="display: flex; padding: 24px 0; flex-direction: column; align-items: flex-start; gap: 20px; align-self: stretch; border-top: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                    <!-- Order ID -->
+                                    <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                            Order ID
+                                        </span>
+                                        <span id="hold-transaction-order-id" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.18px;">
+                                            -
+                                        </span>
+                                    </div>
+                                    <!-- Customer Name -->
+                                    <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                            Customer Name
+                                        </span>
+                                        <span id="hold-transaction-customer-name" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.18px;">
+                                            -
+                                        </span>
+                                    </div>
+                                    <!-- Grand Total -->
+                                    <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                            Grand Total
+                                        </span>
+                                        <span id="hold-transaction-grand-total" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.18px;">
+                                            $0.00
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Footer Buttons -->
+                            <div class="modal-footer" style="display: flex; padding: 24px; align-items: flex-start; gap: 12px; align-self: stretch;">
+                                <button type="button" data-dismiss="modal" class="btn" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset; cursor: pointer;">
+                                    <span style="color: var(--Greyscale-900, #030712); text-align: center; font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                        Cancel
+                                    </span>
+                                </button>
+                                <button type="button" id="confirm-hold-transaction" class="btn" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30)); background: var(--Primary-500---Base, #2D71F8); box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05); cursor: pointer;">
+                                    <span style="color: var(--Greyscale-0, #FFF); text-align: center; font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                        Hold Transaction
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Success Modal -->
+                <div id="order-success-modal" tabindex="-1" role="dialog" aria-labelledby="orderSuccessLabel" aria-hidden="true" class="modal fade text-left">
+                    <div role="document" class="modal-dialog" style="max-width: 620px;">
+                        <div class="modal-content" style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0; border-radius: 16px; background: var(--Greyscale-0, #FFF);">
+                            <!-- Header -->
+                            <div class="modal-header" style="display: flex; padding: 24px; justify-content: flex-end; align-items: center; gap: 10px; align-self: stretch;">
+                                <button type="button" data-dismiss="modal" aria-label="Close" class="close" style="width: 20px; height: 20px; aspect-ratio: 1/1; background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; opacity: 1;">
+                                    <span aria-hidden="true">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+
+                            <!-- Main Content -->
+                            <div class="modal-body" style="display: flex; padding: 0 48px 40px 48px; flex-direction: column; justify-content: center; align-items: center; gap: 32px; align-self: stretch;">
+                                <!-- Success Icon -->
+                                <div style="display: flex; width: 80px; height: 80px; aspect-ratio: 1/1; justify-content: center; align-items: center;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                                        <path d="M39.9995 4.42676C43.5321 4.42676 46.1477 6.97033 48.2651 9.00488L49.187 9.87695C49.4912 10.1589 49.792 10.4287 50.0884 10.6758C50.6863 11.1743 51.2293 11.5493 51.7036 11.7451H51.7046C52.1301 11.9221 52.7357 12.0295 53.4771 12.0908C54.2104 12.1514 55.0242 12.1642 55.8491 12.1768C58.8472 12.2228 62.5606 12.2495 65.1558 14.8447C67.7509 17.4399 67.7777 21.1533 67.8237 24.1514C67.8363 24.9763 67.8491 25.7901 67.9097 26.5234C67.9633 27.1721 68.052 27.7168 68.1919 28.1279L68.2554 28.2959V28.2979C68.4512 28.7734 68.8263 29.3157 69.3247 29.9131C69.8188 30.5053 70.4025 31.1155 70.9946 31.7344C73.0288 33.8545 75.5737 36.4678 75.5737 40.001C75.5737 43.5336 73.0292 46.1482 70.9946 48.2656L70.9956 48.2666C70.4034 48.8855 69.8191 49.4969 69.3247 50.0898C68.8262 50.6877 68.4512 51.2307 68.2554 51.7051V51.7061C68.0784 52.1316 67.971 52.7371 67.9097 53.4785C67.8491 54.2119 67.8363 55.0256 67.8237 55.8506C67.7777 58.8486 67.7509 62.562 65.1558 65.1572C62.5606 67.7524 58.8472 67.7791 55.8491 67.8252C55.0242 67.8378 54.2104 67.8505 53.4771 67.9111C52.7357 67.9724 52.1301 68.0799 51.7046 68.2568H51.7026C51.2271 68.4527 50.6848 68.8278 50.0874 69.3262C49.495 69.8204 48.8841 70.4038 48.2651 70.9961C46.1451 73.0303 43.5326 75.5752 39.9995 75.5752C36.4669 75.5752 33.8513 73.0316 31.7339 70.9971L30.812 70.125C30.5079 69.8431 30.207 69.5733 29.9106 69.3262C29.3127 68.8277 28.7697 68.4527 28.2954 68.2568H28.2944C27.8689 68.0799 27.2633 67.9724 26.522 67.9111C25.7886 67.8505 24.9749 67.8378 24.1499 67.8252C21.1519 67.7791 17.4384 67.7524 14.8433 65.1572C12.2481 62.562 12.2214 58.8486 12.1753 55.8506C12.1627 55.0256 12.15 54.2119 12.0894 53.4785C12.0281 52.7371 11.9206 52.1316 11.7437 51.7061V51.7041C11.5478 51.2285 11.1727 50.6863 10.6743 50.0889C10.18 49.4963 9.59587 48.8858 9.00342 48.2666C6.96932 46.1466 4.42529 43.5338 4.42529 40.001C4.42529 36.4678 6.9697 33.8519 9.00439 31.7344C9.59629 31.1158 10.1802 30.5047 10.6743 29.9121C11.1728 29.3142 11.5478 28.7712 11.7437 28.2969V28.2959C11.9206 27.8704 12.0281 27.2648 12.0894 26.5234C12.15 25.7901 12.1627 24.9763 12.1753 24.1514V24.1484C12.2366 21.1561 12.248 17.44 14.8433 14.8447C17.4384 12.2495 21.1519 12.2228 24.1499 12.1768C24.9748 12.1642 25.7898 12.1514 26.5239 12.0908C27.2666 12.0295 27.8718 11.9225 28.2935 11.7461L28.2964 11.7451C28.7719 11.5493 29.3142 11.1742 29.9116 10.6758C30.504 10.1816 31.1139 9.59718 31.7329 9.00488C33.853 6.9707 36.4664 4.42676 39.9995 4.42676ZM52.4995 30.5742C52.2465 30.5742 51.996 30.6239 51.7622 30.7207C51.5284 30.8175 51.3161 30.9598 51.1372 31.1387L35.4058 46.873L34.9995 47.2793L34.5933 46.873L28.8618 41.1387C28.5005 40.7773 28.0105 40.5742 27.4995 40.5742C26.9885 40.5742 26.4986 40.7773 26.1372 41.1387C25.7759 41.5 25.5728 41.99 25.5728 42.501C25.5728 43.012 25.7759 43.5019 26.1372 43.8633L33.6372 51.3633L33.7778 51.4912C33.9238 51.6111 34.0871 51.7086 34.2622 51.7812C34.4959 51.8781 34.7465 51.9287 34.9995 51.9287C35.2525 51.9287 35.5031 51.8781 35.7368 51.7812C35.9705 51.6844 36.183 51.5423 36.3618 51.3633L53.8618 33.8633C54.0407 33.6844 54.183 33.4721 54.2798 33.2383C54.3766 33.0045 54.4263 32.754 54.4263 32.501C54.4263 32.248 54.3766 31.9974 54.2798 31.7637C54.183 31.5299 54.0407 31.3176 53.8618 31.1387C53.6829 30.9598 53.4706 30.8175 53.2368 30.7207C53.0031 30.6239 52.7525 30.5742 52.4995 30.5742Z" fill="#2D71F8" stroke="white" stroke-width="1.14914"/>
+                                    </svg>
+                                </div>
+
+                                <!-- Title -->
+                                <h3 style="width: 342px; max-width: 100%; color: var(--Greyscale-900, #030712); text-align: center; font-family: Geist, sans-serif; font-size: 28px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.56px; margin: 0;">
+                                    Order success
+                                </h3>
+
+                                <!-- Description -->
+                                <p style="width: 362px; max-width: 100%; color: var(--Greyscale-600, #364153); text-align: center; font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.16px; margin: 0;">
+                                    The order has been successfully processed.
+                                </p>
+
+                                <!-- Summary Section -->
+                                <div style="display: flex; padding: 24px 0; flex-direction: column; align-items: flex-start; gap: 20px; align-self: stretch; border-top: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                    <!-- Order ID -->
+                                    <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                            Order ID
+                                        </span>
+                                        <span id="success-order-id" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.18px;">
+                                            -
+                                        </span>
+                                    </div>
+                                    <!-- Payment Method -->
+                                    <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                            Payment Method
+                                        </span>
+                                        <span id="success-payment-method" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.18px;">
+                                            -
+                                        </span>
+                                    </div>
+                                    <!-- Payment Time -->
+                                    <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                            Payment Time
+                                        </span>
+                                        <span id="success-payment-time" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.18px;">
+                                            -
+                                        </span>
+                                    </div>
+                                    <!-- Change (if applicable) -->
+                                    <div id="success-change-row" style="display: none; justify-content: space-between; align-items: center; align-self: stretch;">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                            Change
+                                        </span>
+                                        <span id="success-change" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.18px;">
+                                            $0.00
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Footer Buttons -->
+                            <div class="modal-footer" style="display: flex; padding: 24px; flex-direction: column; align-items: flex-start; gap: 12px; align-self: stretch;">
+                                <button type="button" id="print-receipt-btn" class="btn" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; align-self: stretch; border-radius: 12px; border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30)); background: var(--Primary-500---Base, #2D71F8); box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05); cursor: pointer;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20.008px; height: 20.008px; flex-shrink: 0;">
+                                        <path d="M5.83545 6.66938V3.33466C5.83545 2.87423 6.2087 2.50098 6.66913 2.50098H13.3386C13.799 2.50098 14.1723 2.87423 14.1723 3.33466V6.66938" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M5.8357 14.1721H4.16834C3.24748 14.1721 2.50098 13.4256 2.50098 12.5047V8.33631C2.50098 7.41545 3.24748 6.66895 4.16834 6.66895H15.8399C16.7607 6.66895 17.5072 7.41545 17.5072 8.33631V9.16999" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M5.83545 9.17075H6.66913" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M9.17017 17.5067H6.66913C6.2087 17.5067 5.83545 17.1334 5.83545 16.673V11.6709H9.17017" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M17.2422 17.2422C15.7771 18.7073 13.4018 18.7073 11.9367 17.2422C10.4716 15.7771 10.4716 13.4018 11.9367 11.9367C13.4018 10.4716 15.7771 10.4716 17.2422 11.9367C17.9458 12.6402 18.341 13.5945 18.341 14.5895C18.341 15.5844 17.9458 16.5387 17.2422 17.2422V17.2422" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M13.5054 13.5174H15.5896" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M13.5029 15.661H15.5871" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <span style="color: var(--Greyscale-0, #FFF); text-align: center; font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                        Print Receipt
+                                    </span>
+                                </button>
+                                <button type="button" id="new-order-btn" class="btn" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; align-self: stretch; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset; cursor: pointer;">
+                                    <span style="color: var(--Greyscale-900, #030712); text-align: center; font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                        New Order
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- today sale & profit modal (combined with tabs) -->
                 <div id="today-sale-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left modern-modal-custom" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: none; pointer-events: none; z-index: 1050;">
                     <div class="modal-backdrop-custom" style="backdrop-filter: blur(8px); background: rgba(10, 10, 10, 0.2); position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1040; display: none; pointer-events: none;"></div>
@@ -3926,18 +4483,29 @@
                             <div class="pos-form-label">Customer Name</div>
                             <div class="pos-form-input-wrapper">
                                 <div class="pos-form-input">
-                                    <i class="dripicons-user"></i>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20.008px; height: 20.008px; flex-shrink: 0;">
+                                        <circle cx="10.0043" cy="10.0041" r="7.50312" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M13.3389 13.3388C13.2419 13.0949 13.0915 12.8758 12.8987 12.6977V12.6977C12.5738 12.3958 12.1468 12.2278 11.7032 12.2275H8.30595C7.86215 12.2278 7.43484 12.3958 7.10962 12.6977V12.6977C6.91724 12.8762 6.76689 13.0952 6.66943 13.3388" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <circle cx="10.0042" cy="8.54521" r="1.87578" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
                                     <input type="text" id="customer-name-input" placeholder="Enter customer name" value="" autocomplete="off" autocomplete="new-password" data-1p-ignore="true" data-lpignore="true" data-form-type="other" name="customer-search" spellcheck="false">
                                 </div>
                                 <button type="button" class="pos-form-add-btn" data-toggle="modal" data-target="#addCustomer">
-                                    <i class="dripicons-plus"></i>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px; flex-shrink: 0;">
+                                        <path d="M4.16675 10H15.8334" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M10 4.1665V15.8332" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
                                 </button>
                             </div>
                         </div>
                         <div class="pos-form-group">
                             <div class="pos-form-label">Sales Reference Number</div>
                             <div class="pos-form-input">
-                                <i class="dripicons-tag"></i>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20.008px; height: 20.008px; flex-shrink: 0;">
+                                    <path d="M11.184 8.8662C11.2246 8.90692 11.2245 8.97285 11.1839 9.01351C11.1432 9.05416 11.0772 9.05416 11.0365 9.01351C10.9959 8.97285 10.9958 8.90692 11.0364 8.8662C11.056 8.84659 11.0825 8.83558 11.1102 8.83558C11.1379 8.83558 11.1644 8.84659 11.184 8.8662" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M9.97267 6.53613H12.3387C12.9648 6.53613 13.4725 7.04375 13.4725 7.66994V10.0351C13.4721 10.3361 13.3521 10.6246 13.139 10.8371L10.1377 13.8383C9.69471 14.281 8.97677 14.281 8.53374 13.8383L6.16942 11.4749C5.72673 11.0318 5.72673 10.3139 6.16942 9.87086L9.17067 6.86961C9.38319 6.65648 9.67169 6.53652 9.97267 6.53613V6.53613Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2.91808 11.2246L3.9185 12.5293L4.13359 14.1516C4.25218 15.0503 4.9571 15.7586 5.85514 15.8815L7.48248 16.0983L8.78469 17.0904C9.50563 17.6416 10.5064 17.6416 11.2274 17.0904L12.5313 16.095L14.1553 15.8799C15.0557 15.7602 15.7642 15.052 15.8843 14.1516L16.1011 12.5243L17.1015 11.2213C17.6518 10.5006 17.6518 9.50085 17.1015 8.78024L16.1011 7.47553L15.886 5.85319C15.765 4.95293 15.0558 4.24541 14.1553 4.12664L12.5279 3.90988L11.2257 2.9178C10.5048 2.36659 9.50397 2.36659 8.78302 2.9178L7.47915 3.90988L5.85514 4.12497C4.95536 4.2453 4.24765 4.95335 4.12775 5.85319L3.911 7.48053L2.91808 8.78358C2.36715 9.50399 2.36715 10.5042 2.91808 11.2246Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
                                 <input type="text" id="reference-no-modern" name="reference_no" placeholder="Enter reference number" value="">
                             </div>
                         </div>
@@ -3959,7 +4527,13 @@
                                     </div>
                                     <div class="pos-payment-card">
                                         <div class="pos-payment-card-btn inactive" data-payment="card">
-                                            <i class="dripicons-card"></i>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none" style="width: 40px; height: 40px; flex-shrink: 0;">
+                                                <path d="M5 13.3333L35 13.3333" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M15.0001 19.9998H11.6667" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M21.6667 29.9998H10C7.23858 29.9998 5 27.7613 5 24.9998L5 11.6665C5 8.90508 7.23858 6.6665 10 6.6665L30 6.6665C32.7614 6.6665 35 8.90508 35 11.6665V19.9998" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M31.6666 26.6665C31.6666 28.5075 30.1742 29.9998 28.3333 29.9998" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M36.6666 26.6665C36.6666 31.2689 32.9356 34.9998 28.3333 34.9998" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
                                         </div>
                                         <div class="pos-payment-card-label">Card/QR</div>
                                     </div>
@@ -4147,17 +4721,19 @@ $(document).ready(function(){
             return (m < 10 ? '0' + m : '' + m) + ':' + (s < 10 ? '0' + s : '' + s);
         }
 
-        $('#qr-timer').text(translations['QR expires in'] + ' ' + formatTime(qrTimeLeft));
+        // Update timer display in new format (MM:SS)
+        $('#qr-timer').text(formatTime(qrTimeLeft));
         qrCountdownTimer = setInterval(function() {
             qrTimeLeft -= 1;
             if (qrTimeLeft <= 0) {
                 clearInterval(qrCountdownTimer);
                 qrCountdownTimer = null;
-                $('#qr-timer').text(translations['Expired']);
+                $('#qr-timer').text('00:00');
                 if (typeof onExpire === 'function') onExpire();
                 return;
             }
-            $('#qr-timer').text(translations['QR expires in'] + ' ' + formatTime(qrTimeLeft));
+            // Update timer display in new format (MM:SS)
+            $('#qr-timer').text(formatTime(qrTimeLeft));
         }, 1000);
     }
 
@@ -4271,13 +4847,13 @@ $(document).ready(function(){
             var subdomain = '{{ $subdomain ?? "" }}';
 
             // Show QR section
-            $('#qr-display-section').show();
+            $('#qr-display-section').css('display', 'flex');
             $('#qr-confirm-section').hide();
             $('#qr-payment-img').attr('src', ''); // clear existing QR first
             $('#qr-order-id').text(translations['Order'] + ': ' + orderId);
-            $('#qr-status').html('<span class="text-info"><i class="fa fa-spinner fa-spin mr-1"></i> ' + translations['Awaiting Payment'] + '...</span>');
+            $('#qr-status').html('<span class="text-info"><i class="fa fa-spinner fa-spin mr-1"></i> ' + translations['Awaiting Payment'] + '...</span>').hide();
             $('#qr-retry-btn').hide();
-            $('#qr-timer').text('');
+            $('#qr-timer').text('02:00'); // Initialize timer display
 
             // Create Powertranz transaction for polling
             $.ajax({
@@ -4324,9 +4900,9 @@ $(document).ready(function(){
             clearQrTimers();
             $('#qr-payment-img').attr('src', '');
             $('#qr-order-id').text(translations['Order'] + ': ' + orderId);
-            $('#qr-status').html('<span class="text-info"><i class="fa fa-spinner fa-spin mr-1"></i> ' + translations['Awaiting Payment'] + '...</span>');
+            $('#qr-status').html('<span class="text-info"><i class="fa fa-spinner fa-spin mr-1"></i> ' + translations['Awaiting Payment'] + '...</span>').hide();
             $('#qr-retry-btn').hide();
-            $('#qr-timer').text('');
+            $('#qr-timer').text('02:00'); // Reset timer display
             $.ajax({
                 url: '/create-powertranz-transaction',
                 type: 'POST',
@@ -5748,6 +6324,27 @@ $(document).ready(function(){
         $('#register-details-modal').modal('show');
     });
 
+    // Trigger Close Register Confirmation Modal
+    $(document).on('click', '#trigger-close-register-confirm', function() {
+        // Get data from register-details-modal
+        var totalSaleAmount = $('#register-details-modal #total_sale_amount').text();
+        var totalSaleReturn = $('#register-details-modal #total_sale_return').text();
+        var totalCash = $('#register-details-modal #total_cash').text();
+        var cashRegisterId = $('#register-details-modal input[name=cash_register_id]').val();
+
+        // Populate close register confirm modal
+        $('#close-register-total-sale').text(totalSaleAmount);
+        $('#close-register-total-return').text(totalSaleReturn);
+        $('#close-register-total-cash').text(totalCash);
+        $('#close-register-cash-register-id').val(cashRegisterId);
+
+        // Hide register details modal and show confirmation modal
+        $('#register-details-modal').modal('hide');
+        setTimeout(function() {
+            $('#close-register-confirm-modal').modal('show');
+        }, 300);
+    });
+
     $("#today-sale-btn").on("click", function (e) {
         e.preventDefault();
         $.ajax({
@@ -6130,6 +6727,27 @@ $(document).ready(function(){
             }
         });
         $('#register-details-modal').modal('show');
+    });
+
+    // Trigger Close Register Confirmation Modal
+    $(document).on('click', '#trigger-close-register-confirm', function() {
+        // Get data from register-details-modal
+        var totalSaleAmount = $('#register-details-modal #total_sale_amount').text();
+        var totalSaleReturn = $('#register-details-modal #total_sale_return').text();
+        var totalCash = $('#register-details-modal #total_cash').text();
+        var cashRegisterId = $('#register-details-modal input[name=cash_register_id]').val();
+
+        // Populate close register confirm modal
+        $('#close-register-total-sale').text(totalSaleAmount);
+        $('#close-register-total-return').text(totalSaleReturn);
+        $('#close-register-total-cash').text(totalCash);
+        $('#close-register-cash-register-id').val(cashRegisterId);
+
+        // Hide register details modal and show confirmation modal
+        $('#register-details-modal').modal('hide');
+        setTimeout(function() {
+            $('#close-register-confirm-modal').modal('show');
+        }, 300);
     });
 
     $("#today-sale-btn").on("click", function (e) {
@@ -6837,18 +7455,42 @@ $(document).ready(function(){
         $('.qc').data('initial', 1);
     });
 
-    $("#draft-btn").on("click",function(){
+    $("#draft-btn").on("click", function(e){
+        e.preventDefault();
         var audio = $("#mysoundclip2")[0];
         audio.play();
-        $('input[name="sale_status"]').val(3);
-        $('input[name="paying_amount"]').prop('required',false);
-        $('input[name="paid_amount"]').prop('required',false);
+        
         var rownumber = $('table.order-list tbody tr:last').index();
         if (rownumber < 0) {
             alert("Please insert product to order table!");
+            return;
         }
-        else
-            $('.payment-form').submit();
+
+        // Get order details
+        var referenceNo = $('#reference-no').val() || $('#reference-no-modern').val() || 'AUTO-' + Date.now();
+        var customerId = $('#customer_id').val();
+        var customerName = $('#customer_id option:selected').text().split(' [')[0] || 'Walk-in Customer';
+        var grandTotal = $('#grand-total').text() || '$0.00';
+
+        // Populate hold transaction confirm modal
+        $('#hold-transaction-order-id').text(referenceNo);
+        $('#hold-transaction-customer-name').text(customerName);
+        $('#hold-transaction-grand-total').text(grandTotal);
+
+        // Show confirmation modal
+        $('#hold-transaction-confirm-modal').modal('show');
+    });
+
+    // Confirm Hold Transaction
+    $(document).on('click', '#confirm-hold-transaction', function() {
+        // Set draft status and submit
+        $('input[name="sale_status"]').val(3);
+        $('input[name="paying_amount"]').prop('required', false);
+        $('input[name="paid_amount"]').prop('required', false);
+        
+        // Hide modal and submit form
+        $('#hold-transaction-confirm-modal').modal('hide');
+        $('.payment-form').submit();
     });
 
     $("#submit-btn").on("click", function() {
@@ -7694,11 +8336,30 @@ $(document).ready(function(){
     function confirmCancel() {
         var audio = $("#mysoundclip2")[0];
         audio.play();
-        if (confirm("Are you sure want to cancel?")) {
-            cancel($('table.order-list tbody tr:last').index());
-        }
+        
+        // Get order details
+        var referenceNo = $('#reference-no').val() || $('#reference-no-modern').val() || 'AUTO-' + Date.now();
+        var customerId = $('#customer_id').val();
+        var customerName = $('#customer_id option:selected').text().split(' [')[0] || 'Walk-in Customer';
+        var grandTotal = $('#grand-total').text() || '$0.00';
+
+        // Populate cancel transaction confirm modal
+        $('#cancel-transaction-order-id').text(referenceNo);
+        $('#cancel-transaction-customer-name').text(customerName);
+        $('#cancel-transaction-grand-total').text(grandTotal);
+
+        // Show confirmation modal
+        $('#cancel-transaction-confirm-modal').modal('show');
+        
         return false;
     }
+
+    // Confirm Cancel Transaction
+    $(document).on('click', '#confirm-cancel-transaction', function() {
+        // Hide modal and execute cancel
+        $('#cancel-transaction-confirm-modal').modal('hide');
+        cancel($('table.order-list tbody tr:last').index());
+    });
 
     $(document).on('submit', '.payment-form', function(e) {
         $("table.order-list tbody .qty").each(function(index) {
@@ -7744,40 +8405,59 @@ $(document).ready(function(){
                     @else
                     if ($('input[name="sale_status"]').val() == 1) {
                     @endif
+                        // Store sale ID for printing
+                        var saleId = response;
+                        window.lastSaleId = saleId;
 
-                        //getProduct($("#warehouse_id").val());
+                        // Get order details
+                        var referenceNo = $('#reference-no').val() || $('#reference-no-modern').val() || 'AUTO-' + Date.now();
+                        var paymentMethod = 'Cash';
+                        var paidBySelect = $('select[name="paid_by_id_select[]"]').first().val();
+                        if (paidBySelect == '1') paymentMethod = 'Cash';
+                        else if (paidBySelect == '2') paymentMethod = 'Gift Card';
+                        else if (paidBySelect == '3') paymentMethod = 'Credit Card';
+                        else if (paidBySelect == '4') paymentMethod = 'Cheque';
+                        else if (paidBySelect == '6') paymentMethod = 'Deposit';
+                        else if (paidBySelect == '7') paymentMethod = 'Points';
+                        
+                        // Check if card/QR was used
+                        if ($('.pos-payment-card-btn[data-payment="card"]').hasClass('active')) {
+                            paymentMethod = 'Card/QR';
+                        } else if ($('.pos-payment-card-btn[data-payment="credit"]').hasClass('active')) {
+                            paymentMethod = 'Credit Sale';
+                        } else if ($('.pos-payment-card-btn[data-payment="wallet"]').hasClass('active')) {
+                            paymentMethod = 'Wallet';
+                        }
 
-                        let link = "{{url('sales/gen_invoice/')}}" +'/'+ response;
+                        var paymentTime = new Date().toLocaleString();
+                        // Calculate change: paying_amount - paid_amount
+                        var payingAmount = parseFloat($('input[name="paying_amount[]"]').first().val()) || 0;
+                        var paidAmount = parseFloat($('input[name="paid_amount[]"]').first().val()) || parseFloat($('#grand-total').text().replace(/[^0-9.-]+/g, '')) || 0;
+                        var changeAmount = payingAmount - paidAmount;
 
-                        $('#pos-layout').css('display','none');
-                        var head = $('head').html();
-                        $('head').html('');
+                        // Populate success modal
+                        $('#success-order-id').text(referenceNo);
+                        $('#success-payment-method').text(paymentMethod);
+                        $('#success-payment-time').text(paymentTime);
+                        
+                        // Show change row only if there's change
+                        if (changeAmount > 0) {
+                            $('#success-change').text('$' + changeAmount.toFixed(2));
+                            $('#success-change-row').show();
+                        } else {
+                            $('#success-change-row').hide();
+                        }
 
-                        $('#print-layout').load(link, function() {
-                            setTimeout(function() {
-                                window.print();
-                            }, 50);
-                        });
-
+                        // Hide payment modal and show success modal
                         $("#submit-btn").prop('disabled', false).html("{{__('db.submit')}}");
                         $('#add-payment').modal('hide');
-                        cancel($('table.order-list tbody tr:last').index());
-
+                        $('#card-qr-modal').modal('hide');
+                        $('#qr-payment-modal').modal('hide');
+                        
+                        // Show success modal
                         setTimeout(function() {
-                            window.onafterprint = (event) => {
-                                if(isMobile == false){
-                                    $('#pos-layout').css('display','block');
-                                    $('#print-layout').html('');
-                                    $('head').html(head);
-                                    location.replace('{{url("/pos")}}');
-                                }
-                            };
-                        }, 100);
-
-
-                        $('input[name="sale_id"]').val('');
-                        $('input[name="draft"]').val('');
-                        history.replaceState('', '', '{{url("/pos")}}');
+                            $('#order-success-modal').modal('show');
+                        }, 300);
 
 
                         $.get('{{url("sales/recent-sale")}}', function(data) {
@@ -7851,6 +8531,13 @@ $(document).ready(function(){
         $('.qc').data('initial', 1);
         $('#card-qr-modal').modal('show');
     });
+    
+    // Update grand total when modal opens
+    $('#card-qr-modal').on('show.bs.modal', function() {
+        var grandTotal = $("#grand-total").text();
+        $('#card-qr-grand-total').text(grandTotal);
+    });
+    
     $(document).on('click', '#choose-card', function() {
         $('#card-qr-modal').modal('hide');
         // Trigger existing card flow
@@ -7858,8 +8545,34 @@ $(document).ready(function(){
     });
     $(document).on('click', '#choose-qr', function() {
         $('#card-qr-modal').modal('hide');
-        // Trigger existing QR flow (handles config checks internally)
+        // Show QR payment modal (will trigger QR flow internally)
         $('#qr-payment-btn').trigger('click');
+    });
+    
+    // Back button handler - go back to payment method selection
+    $(document).on('click', '#qr-back-to-methods', function() {
+        $('#qr-payment-modal').modal('hide');
+        clearQrTimers();
+        $('#qr-payment-img').attr('src', '');
+        $('#qr-display-section').hide();
+        $('#qr-confirm-section').hide();
+        // Show the card-qr-modal again
+        setTimeout(function() {
+            $('#card-qr-modal').modal('show');
+        }, 300);
+    });
+    
+    // Update grand total when QR modal opens
+    $('#qr-payment-modal').on('show.bs.modal', function() {
+        var grandTotal = $("#grand-total").text();
+        $('#qr-payment-grand-total').text(grandTotal);
+    });
+    
+    // Offline Terminal - triggers credit card flow (offline card payment)
+    $(document).on('click', '#choose-offline-terminal', function() {
+        $('#card-qr-modal').modal('hide');
+        // Trigger credit card flow for offline terminal
+        $('#credit-card-btn').trigger('click');
     });
 
 </script>
@@ -8305,9 +9018,7 @@ $(document).ready(function() {
     
     // Cancel Button
     $('#cancel-btn-modern').on('click', function() {
-        if (confirmCancel()) {
-            $('#cancel-btn').trigger('click');
-        }
+        confirmCancel();
     });
     
     // Function to close recent transaction modal
@@ -8429,6 +9140,57 @@ $(document).ready(function() {
     $('#print-last-receipt-btn').on('click', function(e) {
         e.preventDefault();
         window.location.href = '{{route("sales.printLastReciept")}}';
+    });
+
+    // Print Receipt from Success Modal
+    $(document).on('click', '#print-receipt-btn', function() {
+        if (window.lastSaleId) {
+            let link = "{{url('sales/gen_invoice/')}}" + '/' + window.lastSaleId;
+            
+            $('#order-success-modal').modal('hide');
+            $('#pos-layout').css('display', 'none');
+            var head = $('head').html();
+            $('head').html('');
+
+            $('#print-layout').load(link, function() {
+                setTimeout(function() {
+                    window.print();
+                }, 50);
+            });
+
+            setTimeout(function() {
+                window.onafterprint = (event) => {
+                    if(isMobile == false){
+                        $('#pos-layout').css('display', 'block');
+                        $('#print-layout').html('');
+                        $('head').html(head);
+                        // Show success modal again after printing
+                        $('#order-success-modal').modal('show');
+                    }
+                };
+            }, 100);
+        }
+    });
+
+    // New Order from Success Modal
+    $(document).on('click', '#new-order-btn', function() {
+        // Clear the cart
+        cancel($('table.order-list tbody tr:last').index());
+        
+        // Reset form
+        $('input[name="sale_id"]').val('');
+        $('input[name="draft"]').val('');
+        history.replaceState('', '', '{{url("/pos")}}');
+        
+        // Hide success modal
+        $('#order-success-modal').modal('hide');
+        
+        // Clear stored sale ID
+        window.lastSaleId = null;
+        
+        // Reset payment method selection
+        $('.pos-payment-card-btn').removeClass('active').addClass('inactive');
+        $('.pos-payment-card-btn[data-payment="cash"]').removeClass('inactive').addClass('active');
     });
     
     // Cash Register Details
