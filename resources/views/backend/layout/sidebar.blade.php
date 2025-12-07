@@ -177,7 +177,7 @@
             // Reports can be accessed via various paths, check if we're in report section
             $reportActive = $isPathActive('report') || $hasActiveChild(['profit-loss', 'best-seller', 'warehouse-report', 'warehouse-stock-report', 'product-report', 'daily-sale', 'monthly-sale', 'daily-purchase', 'monthly-purchase', 'purchase-report', 'sale-report', 'sale-report-chart', 'payment-report', 'product-expiry-report', 'product-qty-alert', 'dso-report']);
             // Settings can be accessed via various paths, check if we're in setting section
-            $settingActive = $isPathActive('setting') || $isPathActive('general_setting') || $isPathActive('pos_setting') || $isPathActive('email_setting') || $isPathActive('sms_setting') || $isPathActive('payment_gateway_setting') || $isPathActive('backup') || $hasActiveChild(['general_setting.index', 'pos_setting.index', 'email_setting.index', 'sms_setting.index', 'payment_gateway_setting.index', 'backup.index', 'currency.index', 'tax.index', 'unit.index', 'brand.index', 'warehouse.index', 'customer_group.index', 'discount-plans.index', 'role.index', 'user.profile']);
+            $settingActive = $isPathActive('setting') || $isPathActive('general_setting') || $isPathActive('pos_setting') || $isPathActive('email_setting') || $isPathActive('sms_setting') || $isPathActive('payment_gateway_setting') || $isPathActive('backup') || $isPathActive('account_setting') || $hasActiveChild(['general_setting.index', 'pos_setting.index', 'email_setting.index', 'sms_setting.index', 'payment_gateway_setting.index', 'backup.index', 'currency.index', 'tax.index', 'unit.index', 'brand.index', 'warehouse.index', 'customer_group.index', 'discount-plans.index', 'role.index', 'user.profile', 'setting.account']);
             $productActive = $hasActiveChild(['category.index', 'products.index', 'products.create', 'product.printBarcode', 'qty_adjustment.index', 'qty_adjustment.create', 'stock-count.index']);
         ?>
         <ul id="side-main-menu" class="side-menu list-unstyled d-print-none">
@@ -859,6 +859,7 @@
                     <li id="tax-menu"><a href="{{route('tax.index')}}">{{__('db.Tax')}}</a></li>
                     @endif
                     <li id="user-menu"><a href="{{route('user.profile', ['id' => Auth::id()])}}">{{__('db.User Profile')}}</a></li>
+                    <li id="account-setting-menu"><a href="{{route('setting.account')}}">Account Settings</a></li>
                     <!-- @if($create_sms_permission_active)
                     <li id="create-sms-menu"><a href="{{route('setting.createSms')}}">{{__('db.Create SMS')}}</a></li>
                     @endif -->

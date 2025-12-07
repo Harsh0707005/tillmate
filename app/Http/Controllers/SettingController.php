@@ -818,4 +818,25 @@ class SettingController extends Controller
         cache()->forget('pos_setting');
         return redirect()->back()->with('message', __('db.POS setting updated successfully'));
     }
+
+    public function accountSetting()
+    {
+        $lims_general_setting_data = GeneralSetting::latest()->first();
+        $lims_account_list = Account::where('is_active', true)->get();
+        $lims_currency_list = Currency::get();
+        $zones_array = array();
+        $timestamp = time();
+
+        if(!config('database.connections.saleprosaas_landlord'))
+            $installUrl = config('app.url');
+        else
+            $installUrl = "https://" .$this->getTenantId().'.'.env('CENTRAL_DOMAIN');
+
+        foreach(timezone_identifiers_list() as $key => $zone) {
+            date_default_timezone_set($zone);
+            $zones_array[$key]['zone'] = $zone;
+            $zones_array[$key]['diff_from_GMT'] = 'UTC/GMT ' . date('P', $timestamp);
+        }
+        return view('backend.setting.account_setting', compact('installUrl','lims_general_setting_data', 'lims_account_list', 'zones_array', 'lims_currency_list'));
+    }
 }

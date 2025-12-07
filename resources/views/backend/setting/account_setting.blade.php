@@ -1,0 +1,1935 @@
+@extends('backend.layout.main') @section('content')
+
+@push('styles')
+<style>
+    .integration-item > div {
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        border: 2px solid #e9ecef !important;
+    }
+    .integration-item > div:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 8px 25px rgba(33, 150, 243, 0.15) !important;
+        border-color: #2196F3 !important;
+    }
+    .integration-item:hover .integration-glow {
+        opacity: 1 !important;
+    }
+    #powertranz-integration-modal form {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    #powertranz-integration-modal .modal-content > div {
+        width: 100% !important;
+    }
+    .integration-item > div::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #2196F3 0%, #21CBF3 100%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    .integration-item > div:hover::before {
+        opacity: 1;
+    }
+    
+    /* Regional Settings Select Styling */
+    .regional-select {
+        border: none !important;
+        outline: none !important;
+        color: #030712 !important;
+        font-size: 16px !important;
+        font-family: Geist, sans-serif !important;
+        font-weight: 400 !important;
+        background: transparent !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+    }
+    
+    .bootstrap-select.regional-select .dropdown-toggle {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        height: auto !important;
+        line-height: normal !important;
+    }
+    
+    .bootstrap-select.regional-select .dropdown-toggle:focus {
+        outline: none !important;
+        box-shadow: none !important;
+    }
+    
+    .bootstrap-select.regional-select .filter-option {
+        color: #030712 !important;
+        font-size: 16px !important;
+        font-family: Geist, sans-serif !important;
+        font-weight: 400 !important;
+    }
+    
+    /* Cancel Subscription Modal Styling */
+    #cancel-subscription-modal {
+        z-index: 1050;
+    }
+    
+    #cancel-subscription-modal .modal-dialog {
+        max-width: 656px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        min-height: calc(100% - 1rem);
+        z-index: 1051;
+        position: relative;
+    }
+    
+    #cancel-subscription-modal .modal-dialog-centered {
+        min-height: calc(100% - 1rem);
+        display: flex;
+        align-items: center;
+    }
+    
+    #cancel-subscription-modal .modal-content {
+        border: none;
+        box-shadow: none;
+        z-index: 1052;
+        position: relative;
+    }
+    
+    #cancel-subscription-modal .modal-backdrop {
+        z-index: 1049;
+    }
+    
+    #cancel-subscription-modal .modal-dialog > div {
+        position: relative;
+        z-index: 1052;
+        pointer-events: auto;
+        background: #FFF;
+    }
+    
+    #cancel-subscription-modal .modal {
+        pointer-events: none;
+    }
+    
+    #cancel-subscription-modal .modal-dialog {
+        pointer-events: auto;
+    }
+    
+    #cancel-subscription-modal .close {
+        opacity: 1;
+        padding: 0;
+        margin: 0;
+    }
+    
+    #cancel-subscription-modal .close:hover {
+        opacity: 0.7;
+    }
+    
+    #delete-confirmation-input::placeholder {
+        color: #6A7282;
+    }
+    
+    #confirm-delete-btn:disabled {
+        opacity: 0.5 !important;
+        cursor: not-allowed !important;
+    }
+    
+    #confirm-delete-btn:not(:disabled):hover {
+        opacity: 0.9;
+    }
+    
+    .btn-cancel-modal:hover {
+        background: #F9FAFB !important;
+    }
+    
+    /* Powertranz Modal Styling */
+    #powertranz-integration-modal {
+        z-index: 1050;
+    }
+    
+    #powertranz-integration-modal .modal-dialog {
+        max-width: 656px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        min-height: calc(100% - 1rem);
+        z-index: 1051;
+        position: relative;
+    }
+    
+    #powertranz-integration-modal .modal-dialog-centered {
+        min-height: calc(100% - 1rem);
+        display: flex;
+        align-items: center;
+    }
+    
+    #powertranz-integration-modal .modal-content {
+        border: none;
+        box-shadow: none;
+        z-index: 1052;
+        position: relative;
+    }
+    
+    #powertranz-integration-modal .modal-backdrop {
+        z-index: 1049;
+    }
+    
+    #powertranz-integration-modal .modal-dialog > div {
+        position: relative;
+        z-index: 1052;
+        pointer-events: auto;
+        background: #FFF;
+    }
+    
+    #powertranz-integration-modal .modal-backdrop {
+        pointer-events: auto;
+        z-index: 1049;
+    }
+    
+    #powertranz-integration-modal .modal-dialog {
+        pointer-events: auto;
+    }
+    
+    #powertranz-integration-modal .close {
+        opacity: 1;
+        padding: 0;
+        margin: 0;
+    }
+    
+    #powertranz-integration-modal .close:hover {
+        opacity: 0.7;
+    }
+    
+    #powertranz-integration-modal input::placeholder,
+    #powertranz-integration-modal textarea::placeholder {
+        color: #6A7282;
+    }
+    
+    #powertranz-integration-modal button[type="submit"]:hover {
+        background: #2563EB !important;
+        opacity: 0.9;
+    }
+    
+    .btn-cancel-powertranz:hover {
+        background: #F9FAFB !important;
+    }
+    
+    /* Sticky Footer Styling */
+    #account-settings-footer {
+        margin-left: 0;
+        margin-right: 0;
+        box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05) !important;
+        visibility: visible !important;
+        display: flex !important;
+    }
+    
+    /* Add padding to bottom of content to prevent overlap with sticky footer */
+    .container-fluid {
+        padding-bottom: 120px !important;
+    }
+    
+    /* Ensure footer is positioned correctly and visible */
+    body {
+        padding-bottom: 100px;
+    }
+    
+    /* Make sure footer is above other content */
+    #account-settings-footer {
+        z-index: 1000 !important;
+    }
+    
+    #save-settings-btn:hover {
+        background: #2563EB !important;
+        opacity: 0.9;
+    }
+    
+    #cancel-settings-btn:hover {
+        background: #F9FAFB !important;
+    }
+</style>
+@endpush
+
+<x-success-message key="message" />
+<x-error-message key="not_permitted" />
+
+<section style="padding:0;">
+    <!-- Breadcrumbs - Full Width -->
+    <div class="breadcrumb-section" style="align-self: stretch; height: 32px; padding-left: 20px; padding-right: 20px; padding-top: 4px; padding-bottom: 4px; background: #F3F4F6; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; display: inline-flex; width: 100%; margin: 0; margin-top: 0; border-bottom: 1px solid #e5e7eb;">
+        <div style="justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex">
+            <div style="justify-content: center; display: flex; flex-direction: column; color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word">MENU</div>
+            <div style="width: 16px; height: 16px; position: relative; display: flex; align-items: center; justify-content: center">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 4L10 8L6 12" stroke="#6A7282" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div style="justify-content: center; display: flex; flex-direction: column; color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word">SETTINGS</div>
+            <div style="width: 16px; height: 16px; position: relative; display: flex; align-items: center; justify-content: center">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 4L10 8L6 12" stroke="#6A7282" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div style="height: 20px; padding-left: 8px; padding-right: 8px; padding-top: 6px; padding-bottom: 6px; background: white; box-shadow: 0px 1px 1.5px rgba(44, 54, 53, 0.03); overflow: hidden; border-radius: 4px; outline: 1px #E5E7EB solid; outline-offset: -1px; justify-content: flex-start; align-items: center; gap: 2px; display: flex">
+                <div style="justify-content: center; display: flex; flex-direction: column; color: #030712; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word">ACCOUNT SETTINGS</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container-fluid" style="padding: 0;">
+        <!-- Header Section -->
+        <div style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 20px; display: inline-flex; width: 100%;">
+            <div style="flex: 1 1 0; align-self: stretch; overflow: hidden; border-radius: 12px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; display: inline-flex">
+                <div style="align-self: stretch; color: var(--Text-Black-(900), black); font-size: 28px; font-family: Geist, sans-serif; font-weight: 500; line-height: 33.60px; word-wrap: break-word">Account Settings</div>
+                <div style="align-self: stretch; color: var(--Text-Normal-(600), #707070); font-size: 16px; font-family: Geist, sans-serif; font-weight: 500; word-wrap: break-word">Manage your store details, billing, and subscription</div>
+            </div>
+        </div>
+
+        <!-- Tab Navigation Section -->
+        <div style="align-self: stretch; padding-bottom: 20px; padding-left: 20px; padding-right: 20px; border-bottom: 1px #E5E7EB solid; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex; width: 100%;">
+            <div style="flex: 1 1 0; padding: 4px; background: #F3F4F6; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 4px; display: flex">
+                <div id="tab-general" class="account-tab active" style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.10); overflow: hidden; border-radius: 6px; outline: 1px #F5F5F5 solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 2px; display: flex; cursor: pointer;">
+                    <div style="color: #030712; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; word-wrap: break-word">General Settings</div>
+                </div>
+                <div id="tab-subscriptions" class="account-tab" style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 2px; display: flex; cursor: pointer;">
+                    <div style="align-self: stretch; padding-left: 4px; padding-right: 4px; justify-content: flex-start; align-items: center; gap: 8px; display: flex">
+                        <div style="color: #303030; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; word-wrap: break-word">Subscriptions Settings</div>
+                    </div>
+                </div>
+                <div id="tab-integrations" class="account-tab" style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 2px; display: flex; cursor: pointer;">
+                    <div style="align-self: stretch; padding-left: 4px; padding-right: 4px; justify-content: flex-start; align-items: center; gap: 8px; display: flex">
+                        <div style="color: #303030; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; word-wrap: break-word">Integrations</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content Area -->
+        <div id="tab-content-general" class="tab-content" style="display: block; padding: 20px;">
+            {!! Form::open(['route' => 'setting.generalStore', 'files' => true, 'method' => 'post', 'id' => 'general-settings-form']) !!}
+                <!-- System Configuration Section -->
+                <div style="width: 100%; padding: 16px; background: white; border-radius: 8px; outline: 1px #EFEFEF solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex; margin-bottom: 20px;">
+                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex">
+                        <div style="align-self: stretch; color: var(--Text-Black-(900), black); font-size: 20px; font-family: Geist, sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word">System Configuration</div>
+                        <div style="align-self: stretch; color: var(--Text-Black-(900), black); font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 21px; word-wrap: break-word">Basic system settings and branding</div>
+                    </div>
+                    
+                    <!-- Logo Upload Section -->
+                    <div style="display: flex; width: 547px; padding: 16px 24px 16px 16px; align-items: center; gap: 16px; border-radius: 16px; border: 1px solid #E5E7EB; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); max-width: 100%;">
+                        <div id="logo-preview-container" data-background="None" data-image="None" data-type="Empty" style="display: flex; width: 64px; padding: @if($lims_general_setting_data && $lims_general_setting_data->site_logo)0@else 19.2px @endif; justify-content: center; align-items: center; align-self: stretch; aspect-ratio: 1/1; border-radius: 100px; background: #F3F4F6; position: relative; overflow: hidden; flex-shrink: 0;">
+                            @if($lims_general_setting_data && $lims_general_setting_data->site_logo)
+                                <img id="logo-preview" src="{{ url('logo/' . $lims_general_setting_data->site_logo) }}" alt="Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 100px; position: absolute; top: 0; left: 0;" onerror="handleLogoError(this);">
+                            @else
+                                <div id="logo-placeholder" style="width: 25.6px; height: 25.6px; flex-shrink: 0;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" fill="none">
+                                        <path d="M21.3323 23.4669H4.26562V21.3336C4.26562 18.3881 6.65344 16.0002 9.59896 16.0002H15.999C18.9445 16.0002 21.3323 18.3881 21.3323 21.3336V23.4669ZM12.799 13.8669C9.26433 13.8669 6.39896 11.0015 6.39896 7.46689C6.39896 3.93227 9.26433 1.06689 12.799 1.06689C16.3336 1.06689 19.199 3.93227 19.199 7.46689C19.199 11.0015 16.3336 13.8669 12.799 13.8669Z" fill="#6A7282"/>
+                                    </svg>
+                                </div>
+                            @endif
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex: 1 0 0;">
+                            <div style="display: flex; align-items: center; gap: 0;">
+                                <span style="color: #161924; font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: 150%; letter-spacing: -0.16px;">Upload Logo Store </span>
+                                <span style="color: #F14437; font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: 150%; letter-spacing: -0.16px;">*</span>
+                            </div>
+                            <div style="width: 233px; color: #5A5C66; font-family: Geist, sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">Formats allowed are *png, *jpg. up to 10 MB with a minimum size of 400px by 400px</div>
+                            @if($errors->has('site_logo'))
+                                <div style="color: #F14437; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400; margin-top: 4px;">{{ $errors->first('site_logo') }}</div>
+                            @endif
+                        </div>
+                        <div style="justify-content: flex-start; align-items: center; gap: 12px; display: flex; flex-shrink: 0;">
+                            @if($lims_general_setting_data && $lims_general_setting_data->site_logo)
+                                <button type="button" id="remove-logo-btn" style="display: flex; height: 36px; padding: 0 16px; justify-content: center; align-items: center; gap: 8px; border-radius: 9px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset; cursor: pointer;">
+                                    <div style="color: #D54033; text-align: center; font-family: Geist, sans-serif; font-size: 12px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.12px;">Remove</div>
+                                </button>
+                            @else
+                                <label for="site_logo" style="display: flex; height: 36px; padding: 0 16px; justify-content: center; align-items: center; gap: 8px; border-radius: 9px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset; cursor: pointer; margin: 0;">
+                                    <div style="color: #030712; text-align: center; font-family: Geist, sans-serif; font-size: 12px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.12px;">Upload</div>
+                                </label>
+                            @endif
+                            <input type="file" name="site_logo" id="site_logo" accept="image/png,image/jpeg,image/jpg" style="display: none;" />
+                        </div>
+                    </div>
+                    
+                    <!-- Input Fields Section -->
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: inline-flex">
+                        <!-- Store Name -->
+                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                            <div style="align-self: stretch; height: 21px; justify-content: flex-start; align-items: center; display: flex; flex-direction: row; gap: 0;">
+                                <span style="color: #030712; font-size: 14px; font-family: Public Sans, sans-serif; font-weight: 500; word-wrap: break-word">Store Name </span>
+                                <span style="color: var(--Red-500, #F14437); font-size: 14px; font-family: Public Sans, sans-serif; font-weight: 500; word-wrap: break-word">*</span>
+                            </div>
+                            <div style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M14.1654 8.61133C14.1666 9.10834 13.9021 9.56812 13.4719 9.81698C13.0417 10.0658 12.5113 10.0658 12.0811 9.81698C11.6508 9.56812 11.3864 9.10834 11.3876 8.61133C11.3876 9.37839 10.7658 10.0002 9.9987 10.0002C9.23164 10.0002 8.60981 9.37839 8.60981 8.61133C8.61103 9.10834 8.34657 9.56812 7.91635 9.81698C7.48613 10.0658 6.95572 10.0658 6.5255 9.81698C6.09527 9.56812 5.83082 9.10834 5.83204 8.61133" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14.1654 8.61127V7.93204C14.1654 7.6488 14.0932 7.37023 13.9556 7.12264L13.7157 6.69075C13.4217 6.16165 12.864 5.83349 12.2588 5.8335H7.73863C7.13335 5.83349 6.57565 6.16165 6.2817 6.69075L6.04177 7.12266C5.90422 7.37025 5.83203 7.64881 5.83203 7.93204V8.61127" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M6.76042 13.3333V9.9209" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M13.2393 13.3332H6.75781" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M13.2409 9.9209V13.3333" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14.1654 13.3332H5.83203" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="2.5" y="2.5" width="15" height="15" rx="5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <input type="text" name="site_title" id="site_title" class="form-control" value="@if($lims_general_setting_data){{$lims_general_setting_data->site_title}}@endif" required placeholder="Enter your Store Name" style="flex: 1 1 0; border: none; outline: none; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; background: transparent; padding: 0;" />
+                            </div>
+                        </div>
+                        
+                        <!-- Company Name -->
+                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                            <div style="align-self: stretch; height: 21px; justify-content: center; display: flex; flex-direction: column; color: #030712; font-size: 14px; font-family: Public Sans, sans-serif; font-weight: 500; word-wrap: break-word">Company Name</div>
+                            <div style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M3.33368 3.33447H11.6705C12.1309 3.33447 12.5042 3.70772 12.5042 4.16815V16.6734H3.33368C2.87325 16.6734 2.5 16.3001 2.5 15.8397V4.16815C2.5 3.70772 2.87325 3.33447 3.33368 3.33447Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5078 6.66943H16.6762C17.1366 6.66943 17.5099 7.04269 17.5099 7.50311V15.8399C17.5099 16.3003 17.1366 16.6736 16.6762 16.6736H12.5078V6.66943Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5.83481 6.56507C5.77726 6.56507 5.7306 6.61173 5.7306 6.66928C5.7306 6.72684 5.77726 6.77349 5.83481 6.77349C5.89236 6.77349 5.93902 6.72684 5.93902 6.66928C5.93902 6.61173 5.89236 6.56507 5.83481 6.56507" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M9.17075 6.56507C9.11319 6.56507 9.06654 6.61173 9.06654 6.66928C9.06654 6.72684 9.11319 6.77349 9.17075 6.77349C9.2283 6.77349 9.27496 6.72684 9.27496 6.66928C9.27496 6.61173 9.2283 6.56507 9.17075 6.56507" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5.83481 9.90003C5.77726 9.90003 5.7306 9.94669 5.7306 10.0042C5.7306 10.0618 5.77726 10.1085 5.83481 10.1085C5.89236 10.1085 5.93902 10.0618 5.93902 10.0042C5.93902 9.94669 5.89236 9.90003 5.83481 9.90003" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M9.17075 9.90003C9.11319 9.90003 9.06654 9.94669 9.06654 10.0042C9.06654 10.0618 9.11319 10.1085 9.17075 10.1085C9.2283 10.1085 9.27496 10.0618 9.27496 10.0042C9.27496 9.94669 9.2283 9.90003 9.17075 9.90003" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5.83481 13.2345C5.77726 13.2345 5.7306 13.2812 5.7306 13.3387C5.7306 13.3963 5.77726 13.4429 5.83481 13.4429C5.89236 13.4429 5.93902 13.3963 5.93902 13.3387C5.93902 13.2812 5.89236 13.2345 5.83481 13.2345" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M9.17075 13.2345C9.11319 13.2345 9.06654 13.2812 9.06654 13.3387C9.06654 13.3963 9.11319 13.4429 9.17075 13.4429C9.2283 13.4429 9.27496 13.3963 9.27496 13.3387C9.27496 13.2812 9.2283 13.2345 9.17075 13.2345" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M15.0067 9.90003C14.9491 9.90003 14.9025 9.94669 14.9025 10.0042C14.9025 10.0618 14.9491 10.1085 15.0067 10.1085C15.0642 10.1085 15.1109 10.0618 15.1109 10.0042C15.1109 9.94669 15.0642 9.90003 15.0067 9.90003" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M15.0067 13.2345C14.9491 13.2345 14.9025 13.2812 14.9025 13.3387C14.9025 13.3963 14.9491 13.4429 15.0067 13.4429C15.0642 13.4429 15.1109 13.3963 15.1109 13.3387C15.1109 13.2812 15.0642 13.2345 15.0067 13.2345" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <input type="text" name="company_name" id="company_name" class="form-control" value="@if($lims_general_setting_data){{$lims_general_setting_data->company_name}}@endif" placeholder="Enter your company name" style="flex: 1 1 0; border: none; outline: none; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; background: transparent; padding: 0;" />
+                            </div>
+                        </div>
+                        
+                        <!-- Tax Number -->
+                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                            <div style="align-self: stretch; height: 21px; justify-content: center; display: flex; flex-direction: column; color: #030712; font-size: 14px; font-family: Public Sans, sans-serif; font-weight: 500; word-wrap: break-word">Tax Number</div>
+                            <div style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M4.7952 12.2968C4.68017 12.2971 4.58713 12.3905 4.58733 12.5056C4.58753 12.6206 4.68089 12.7137 4.79593 12.7136C4.91096 12.7135 5.00417 12.6203 5.00417 12.5052C5.00392 12.39 4.91042 12.2967 4.7952 12.2968" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8.33646 11.2544C9.0271 11.2544 9.58698 11.8143 9.58698 12.5049C9.58698 13.1956 9.0271 13.7554 8.33646 13.7554C7.64581 13.7554 7.08594 13.1956 7.08594 12.5049C7.08594 11.8143 7.64581 11.2544 8.33646 11.2544" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M14.1715 10.0038V15.0059C14.1715 15.9267 13.425 16.6732 12.5042 16.6732H4.16644C3.72435 16.6731 3.30042 16.4974 2.9879 16.1847C2.67538 15.872 2.49988 15.448 2.5 15.0059V10.0029C2.50012 9.56078 2.67586 9.13684 2.98855 8.82432C3.30124 8.5118 3.72527 8.3363 4.16736 8.33643H12.5051C12.9472 8.33655 13.3711 8.51228 13.6836 8.82497C13.9961 9.13766 14.1717 9.5617 14.1715 10.0038Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11.8822 12.7136C11.9973 12.7133 12.0903 12.6199 12.0901 12.5049C12.0899 12.3898 11.9965 12.2967 11.8815 12.2968C11.7665 12.2969 11.6733 12.3902 11.6733 12.5052C11.6735 12.6204 11.767 12.7137 11.8822 12.7136" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5.16797 8.33661L6.17699 4.57087L6.17725 4.57004C6.29178 4.14303 6.57125 3.77902 6.95417 3.55807C7.3371 3.33712 7.79211 3.27734 8.21911 3.39188L16.2718 5.54955L16.2726 5.5498C16.6996 5.66433 17.0637 5.9438 17.2846 6.32673C17.5055 6.70966 17.5653 7.16468 17.4508 7.59167L16.1562 12.4233C15.9232 13.2888 15.0466 13.8143 14.1734 13.612" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <input type="text" name="vat_registration_number" id="vat_registration_number" class="form-control" value="@if($lims_general_setting_data){{$lims_general_setting_data->vat_registration_number}}@endif" placeholder="Enter your tax number" style="flex: 1 1 0; border: none; outline: none; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; background: transparent; padding: 0;" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Regional Settings Section -->
+                <div style="width: 100%; padding-left: 16px; padding-right: 16px; padding-top: 24px; padding-bottom: 24px; background: white; border-radius: 8px; outline: 1px #EFEFEF solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex; margin-bottom: 20px;">
+                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex">
+                        <div style="align-self: stretch; color: var(--Text-Black-(900), black); font-size: 20px; font-family: Geist, sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word">Regional Settings</div>
+                        <div style="align-self: stretch; color: var(--Text-Black-(900), black); font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 21px; word-wrap: break-word">Localization and formatting preferences</div>
+                    </div>
+                    
+                    <!-- Time Zone and Date Format Row -->
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: inline-flex">
+                        <!-- Time Zone -->
+                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                            <div style="align-self: stretch; color: #030712; font-size: 14px; font-family: Inter, sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word">Time Zone</div>
+                            <div style="position: relative; width: 100%;">
+                                @if($lims_general_setting_data)
+                                <input type="hidden" name="timezone_hidden" value="{{env('APP_TIMEZONE')}}">
+                                <input type="hidden" name="timezone" id="timezone-input" value="{{env('APP_TIMEZONE')}}">
+                                @else
+                                <input type="hidden" name="timezone" id="timezone-input" value="{{env('APP_TIMEZONE', 'UTC')}}">
+                                @endif
+                                <div id="timezone-trigger" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); cursor: pointer; justify-content: space-between;">
+                                    <span id="timezone-display" style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px;">
+                                        @php
+                                            $currentTimezone = env('APP_TIMEZONE', 'UTC');
+                                            $displayText = $currentTimezone;
+                                            foreach($zones_array as $zone) {
+                                                if($zone['zone'] == $currentTimezone) {
+                                                    $displayText = $zone['diff_from_GMT'] . ' - ' . $zone['zone'];
+                                                    break;
+                                                }
+                                            }
+                                            echo $displayText;
+                                        @endphp
+                                    </span>
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M5 7.5L10 12.5L15 7.5" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <div id="timezone-dropdown" class="custom-dropdown" style="display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0; width: 100%; padding: 8px; background: white; box-shadow: 0px 4px 6px -2px rgba(13, 13, 18, 0.03); overflow-y: auto; max-height: 300px; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 20px; z-index: 1000;">
+                                    @php
+                                        $selectedTimezone = env('APP_TIMEZONE', 'UTC');
+                                    @endphp
+                                    @foreach($zones_array as $zone)
+                                    <div class="timezone-option" data-value="{{$zone['zone']}}" style="align-self: stretch; height: 40px; padding: 8px 12px; background: white; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex; cursor: pointer;">
+                                        <div data-active="{{$selectedTimezone == $zone['zone'] ? 'True' : 'False'}}" data-size="Medium" data-state="Default" style="width: 20px; height: 20px; position: relative; background: {{$selectedTimezone == $zone['zone'] ? '#2D71F8' : 'white'}}; {{$selectedTimezone == $zone['zone'] ? '' : 'box-shadow: 0px 1px 1.5px rgba(44, 54, 53, 0.03); border: 1px #E5E7EB solid;'}} overflow: hidden; border-radius: 10px; flex-shrink: 0;">
+                                            @if($selectedTimezone == $zone['zone'])
+                                            <div style="width: 10px; height: 10px; left: 5px; top: 5px; position: absolute; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.07); border-radius: 9999px"></div>
+                                            @endif
+                                        </div>
+                                        <div style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px; word-wrap: break-word">{{$zone['diff_from_GMT'] . ' - ' . $zone['zone']}}</div>
+                                    </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Date Format -->
+                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                            <div style="align-self: stretch; display: flex; flex-direction: row; align-items: center; gap: 0;">
+                                <span style="color: #030712; font-size: 14px; font-family: Inter, sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word">Date Format </span>
+                                <span style="color: var(--Red-500, #F14437); font-size: 14px; font-family: Inter, sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word">*</span>
+                            </div>
+                            <div style="position: relative; width: 100%;">
+                                @if($lims_general_setting_data)
+                                <input type="hidden" name="date_format_hidden" value="{{$lims_general_setting_data->date_format}}">
+                                <input type="hidden" name="date_format" id="date-format-input" value="{{$lims_general_setting_data->date_format}}">
+                                @else
+                                <input type="hidden" name="date_format" id="date-format-input" value="d-m-Y">
+                                @endif
+                                <div id="date-format-trigger" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); cursor: pointer; justify-content: space-between;">
+                                    <span id="date-format-display" style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px;">@if($lims_general_setting_data)@php
+                                        $formats = ['d-m-Y' => 'dd-mm-yyyy', 'd/m/Y' => 'dd/mm/yyyy', 'd.m.Y' => 'dd.mm.yyyy', 'm-d-Y' => 'mm-dd-yyyy', 'm/d/Y' => 'mm/dd/yyyy', 'm.d.Y' => 'mm.dd.yyyy', 'Y-m-d' => 'yyyy-mm-dd', 'Y/m/d' => 'yyyy/mm/dd', 'Y.m.d' => 'yyyy.mm.dd'];
+                                        echo $formats[$lims_general_setting_data->date_format] ?? 'dd-mm-yyyy';
+                                    @endphp@else dd-mm-yyyy @endif</span>
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M5 7.5L10 12.5L15 7.5" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <div id="date-format-dropdown" class="custom-dropdown" style="display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0; width: 100%; padding: 8px; background: white; box-shadow: 0px 4px 6px -2px rgba(13, 13, 18, 0.03); overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 4px; z-index: 1000;">
+                                    @php
+                                        $dateFormats = [
+                                            'd-m-Y' => 'dd-mm-yyyy',
+                                            'd/m/Y' => 'dd/mm/yyyy',
+                                            'd.m.Y' => 'dd.mm.yyyy',
+                                            'm-d-Y' => 'mm-dd-yyyy',
+                                            'm/d/Y' => 'mm/dd/yyyy',
+                                            'm.d.Y' => 'mm.dd.yyyy',
+                                            'Y-m-d' => 'yyyy-mm-dd',
+                                            'Y/m/d' => 'yyyy/mm/dd',
+                                            'Y.m.d' => 'yyyy.mm.dd'
+                                        ];
+                                        $selectedFormat = $lims_general_setting_data ? $lims_general_setting_data->date_format : 'd-m-Y';
+                                    @endphp
+                                    @foreach($dateFormats as $value => $label)
+                                    <div class="date-format-option" data-value="{{$value}}" style="align-self: stretch; height: 40px; padding: 8px 12px; background: white; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex; cursor: pointer;">
+                                        <div data-active="{{$selectedFormat == $value ? 'True' : 'False'}}" data-size="Medium" data-state="Default" style="width: 20px; height: 20px; position: relative; background: {{$selectedFormat == $value ? '#2D71F8' : 'white'}}; {{$selectedFormat == $value ? '' : 'box-shadow: 0px 1px 1.5px rgba(44, 54, 53, 0.03); border: 1px #E5E7EB solid;'}} overflow: hidden; border-radius: 10px; flex-shrink: 0;">
+                                            @if($selectedFormat == $value)
+                                            <div style="width: 10px; height: 10px; left: 5px; top: 5px; position: absolute; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.07); border-radius: 9999px"></div>
+                                            @endif
+                                        </div>
+                                        <div style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px; word-wrap: break-word">{{$label}}</div>
+                                    </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Currency Position Row -->
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: inline-flex">
+                        <div style="width: 364px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                            <div style="align-self: stretch; height: 21px; justify-content: center; display: flex; flex-direction: column; color: #030712; font-size: 14px; font-family: Public Sans, sans-serif; font-weight: 500; word-wrap: break-word">Currency Position</div>
+                            <div style="justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex">
+                                <label style="justify-content: flex-end; align-items: center; gap: 6px; display: flex; cursor: pointer; margin: 0;">
+                                    <input type="radio" name="currency_position" value="prefix" @if($lims_general_setting_data && $lims_general_setting_data->currency_position == 'prefix') checked @endif style="display: none;">
+                                    <div class="currency-position-radio" data-value="prefix" style="width: 24px; height: 24px; position: relative; background: @if($lims_general_setting_data && $lims_general_setting_data->currency_position == 'prefix') #2D71F8 @else white @endif; box-shadow: 0px 1px 1.5px rgba(44, 54, 53, 0.03); border-radius: 100px; border: 1px #E5E7EB solid; display: flex; align-items: center; justify-content: center;">
+                                        @if($lims_general_setting_data && $lims_general_setting_data->currency_position == 'prefix')
+                                        <div style="width: 12px; height: 12px; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.07); border-radius: 9999px"></div>
+                                        @endif
+                                    </div>
+                                    <div style="justify-content: center; display: flex; flex-direction: column; color: #030712; font-size: 14px; font-family: Public Sans, sans-serif; font-weight: 500; word-wrap: break-word">Prefix</div>
+                                </label>
+                                <label style="justify-content: flex-end; align-items: center; gap: 6px; display: flex; cursor: pointer; margin: 0;">
+                                    <input type="radio" name="currency_position" value="suffix" @if(!$lims_general_setting_data || $lims_general_setting_data->currency_position == 'suffix') checked @endif style="display: none;">
+                                    <div class="currency-position-radio" data-value="suffix" style="width: 24px; height: 24px; position: relative; background: @if(!$lims_general_setting_data || $lims_general_setting_data->currency_position == 'suffix') #2D71F8 @else white @endif; box-shadow: 0px 1px 1.5px rgba(44, 54, 53, 0.03); border-radius: 100px; border: 1px #E5E7EB solid; display: flex; align-items: center; justify-content: center;">
+                                        @if(!$lims_general_setting_data || $lims_general_setting_data->currency_position == 'suffix')
+                                        <div style="width: 12px; height: 12px; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.07); border-radius: 9999px"></div>
+                                        @endif
+                                    </div>
+                                    <div style="justify-content: center; display: flex; flex-direction: column; color: #030712; font-size: 14px; font-family: Public Sans, sans-serif; font-weight: 500; word-wrap: break-word">Suffix</div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Transaction Defaults Section -->
+                <div style="width: 100%; padding-left: 16px; padding-right: 16px; padding-top: 24px; padding-bottom: 24px; background: white; border-radius: 8px; outline: 1px #EFEFEF solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex; margin-bottom: 20px;">
+                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex">
+                        <div style="align-self: stretch; color: var(--Text-Black-(900), black); font-size: 20px; font-family: Geist, sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word">Transaction Defaults</div>
+                        <div style="align-self: stretch; color: var(--Text-Black-(900), black); font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 21px; word-wrap: break-word">Default values for transactions and calculations</div>
+                    </div>
+                    
+                    <!-- First Row: Digits after decimal point and Default Tax Rate -->
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: inline-flex">
+                        <!-- Digits after decimal point -->
+                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                            <div style="align-self: stretch; height: 21px; justify-content: flex-start; align-items: center; display: flex; flex-direction: row; gap: 0;">
+                                <span style="color: #030712; font-size: 14px; font-family: Public Sans, sans-serif; font-weight: 500; word-wrap: break-word">Digits after decimal point </span>
+                                <span style="color: var(--Red-500, #F14437); font-size: 14px; font-family: Public Sans, sans-serif; font-weight: 500; word-wrap: break-word">*</span>
+                            </div>
+                            <div style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);">
+                                <input type="number" name="decimal" id="decimal" class="form-control" value="@if($lims_general_setting_data){{$lims_general_setting_data->decimal}}@endif" max="6" min="0" placeholder="Enter your preference decimal" style="flex: 1 1 0; border: none; outline: none; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; background: transparent; padding: 0;" />
+                            </div>
+                        </div>
+                        
+                        <!-- Default Tax Rate -->
+                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                            <div style="align-self: stretch; height: 21px; justify-content: center; display: flex; flex-direction: column; color: #030712; font-size: 14px; font-family: Public Sans, sans-serif; font-weight: 500; word-wrap: break-word">Default Tax Rate (%)</div>
+                            <div style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);">
+                                <input type="number" step="0.01" name="default_tax_rate" id="default_tax_rate" class="form-control" value="{{ $lims_general_setting_data->default_tax_rate ?? '' }}" placeholder="Enter your default tax" style="flex: 1 1 0; border: none; outline: none; color: @if($lims_general_setting_data && $lims_general_setting_data->default_tax_rate) #030712 @else #6A7282 @endif; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; background: transparent; padding: 0;" />
+                            </div>
+                            <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex">
+                                <div style="flex: 1 1 0; justify-content: flex-start; align-items: center; gap: 6px; display: flex">
+                                    <div style="width: 16px; height: 16px; position: relative; overflow: hidden">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <circle cx="8" cy="8" r="6.67" fill="#4A5565"/>
+                                        </svg>
+                                    </div>
+                                    <div style="flex: 1 1 0; color: #4A5565; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 21px; word-wrap: break-word">This tax will be applied to all POS transactions</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Second Row: Expiry Duration Type and Expiry Value -->
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: inline-flex">
+                        <!-- Expiry Duration Type -->
+                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                            <div style="align-self: stretch; color: #030712; font-size: 14px; font-family: Inter, sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word">Expiry Duration Type</div>
+                            <div style="position: relative; width: 100%;">
+                                <input type="hidden" name="expiry_type" id="expiry-type-input" value="{{ $lims_general_setting_data->expiry_type ?? 'days' }}">
+                                <div id="expiry-type-trigger" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); cursor: pointer; justify-content: space-between;">
+                                    <span id="expiry-type-display" style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px;">{{ ucfirst($lims_general_setting_data->expiry_type ?? 'days') }}</span>
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M5 7.5L10 12.5L15 7.5" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <div id="expiry-type-dropdown" class="custom-dropdown" style="display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0; width: 100%; padding: 8px; background: white; box-shadow: 0px 4px 6px -2px rgba(13, 13, 18, 0.03); overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 4px; z-index: 1000;">
+                                    @php
+                                        $expiryTypeOptions = ['days' => 'Days', 'months' => 'Months', 'years' => 'Years'];
+                                        $selectedExpiryType = $lims_general_setting_data->expiry_type ?? 'days';
+                                    @endphp
+                                    @foreach($expiryTypeOptions as $value => $label)
+                                    <div class="expiry-type-option" data-value="{{$value}}" style="align-self: stretch; height: 40px; padding: 8px 12px; background: white; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex; cursor: pointer;">
+                                        <div data-active="{{$selectedExpiryType == $value ? 'True' : 'False'}}" data-size="Medium" data-state="Default" style="width: 20px; height: 20px; position: relative; background: {{$selectedExpiryType == $value ? '#2D71F8' : 'white'}}; {{$selectedExpiryType == $value ? '' : 'box-shadow: 0px 1px 1.5px rgba(44, 54, 53, 0.03); border: 1px #E5E7EB solid;'}} overflow: hidden; border-radius: 10px; flex-shrink: 0;">
+                                            @if($selectedExpiryType == $value)
+                                            <div style="width: 10px; height: 10px; left: 5px; top: 5px; position: absolute; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.07); border-radius: 9999px"></div>
+                                            @endif
+                                        </div>
+                                        <div style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px; word-wrap: break-word">{{$label}}</div>
+                                    </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Expiry Value -->
+                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                            <div style="align-self: stretch; height: 21px; justify-content: center; display: flex; flex-direction: column; color: #030712; font-size: 14px; font-family: Inter, sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word">Expiry Value</div>
+                            <div style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);">
+                                <input type="number" name="expiry_value" id="expiry_value" class="form-control" value="{{ $lims_general_setting_data->expiry_value ?? '0' }}" placeholder="Enter expiry value" style="flex: 1 1 0; border: none; outline: none; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; background: transparent; padding: 0;" />
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Third Row: Default Discount Type and Default Discount Value -->
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: inline-flex">
+                        <!-- Default Discount Type -->
+                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                            <div style="align-self: stretch; color: #030712; font-size: 14px; font-family: Inter, sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word">Default Discount Type</div>
+                            <div style="position: relative; width:100%;">
+                                <input type="hidden" name="default_discount_type" id="default-discount-type-input" value="{{ $lims_general_setting_data->default_discount_type ?? 'Flat' }}">
+                                <div id="default-discount-type-trigger" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); cursor: pointer; justify-content: space-between;">
+                                    <span id="default-discount-type-display" style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px;">{{ $lims_general_setting_data->default_discount_type ?? 'Flat' }}</span>
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M5 7.5L10 12.5L15 7.5" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <div id="default-discount-type-dropdown" class="custom-dropdown" style="display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0; width: 100%; padding: 8px; background: white; box-shadow: 0px 4px 6px -2px rgba(13, 13, 18, 0.03); overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 4px; z-index: 1000;">
+                                    @php
+                                        $discountTypeOptions = ['Flat' => 'Flat', 'Percentage' => 'Percentage'];
+                                        $selectedDiscountType = $lims_general_setting_data->default_discount_type ?? 'Flat';
+                                    @endphp
+                                    @foreach($discountTypeOptions as $value => $label)
+                                    <div class="default-discount-type-option" data-value="{{$value}}" style="align-self: stretch; height: 40px; padding: 8px 12px; background: white; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex; cursor: pointer;">
+                                        <div data-active="{{$selectedDiscountType == $value ? 'True' : 'False'}}" data-size="Medium" data-state="Default" style="width: 20px; height: 20px; position: relative; background: {{$selectedDiscountType == $value ? '#2D71F8' : 'white'}}; {{$selectedDiscountType == $value ? '' : 'box-shadow: 0px 1px 1.5px rgba(44, 54, 53, 0.03); border: 1px #E5E7EB solid;'}} overflow: hidden; border-radius: 10px; flex-shrink: 0;">
+                                            @if($selectedDiscountType == $value)
+                                            <div style="width: 10px; height: 10px; left: 5px; top: 5px; position: absolute; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.07); border-radius: 9999px"></div>
+                                            @endif
+                                        </div>
+                                        <div style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px; word-wrap: break-word">{{$label}}</div>
+                                    </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Default Discount Value -->
+                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                            <div style="align-self: stretch; height: 21px; justify-content: center; display: flex; flex-direction: column; color: #030712; font-size: 14px; font-family: Public Sans, sans-serif; font-weight: 500; word-wrap: break-word">Default Discount (%)</div>
+                            <div style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);">
+                                <input type="number" step="0.01" name="default_discount_value" id="default_discount_value" class="form-control" value="{{ $lims_general_setting_data->default_discount_value ?? '0' }}" placeholder="Enter your default discount" style="flex: 1 1 0; border: none; outline: none; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; background: transparent; padding: 0;" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Staff Access Section -->
+                <div style="width: 100%; padding-left: 16px; padding-right: 16px; padding-top: 24px; padding-bottom: 24px; background: white; border-radius: 8px; outline: 1px #EFEFEF solid; outline-offset: -1px; justify-content: flex-start; align-items: center; gap: 16px; display: inline-flex; margin-bottom: 20px;">
+                    <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: inline-flex">
+                        <div style="align-self: stretch; color: var(--Text-Black-(900), black); font-size: 20px; font-family: Geist, sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word">Staff Access</div>
+                        <div style="align-self: stretch; color: var(--Text-Black-(900), black); font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 21px; word-wrap: break-word">Control staff permissions and data access</div>
+                    </div>
+                    <div style="flex: 1 1 0; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                            <div style="align-self: stretch; display: flex; flex-direction: row; align-items: center; gap: 0;">
+                                <span style="color: #030712; font-size: 14px; font-family: Inter, sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word">Staff Access </span>
+                                <span style="color: var(--Red-500, #F14437); font-size: 14px; font-family: Inter, sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word">*</span>
+                            </div>
+                            <div style="position: relative; width: 100%">
+                                @if($lims_general_setting_data)
+                                <input type="hidden" name="staff_access_hidden" value="{{$lims_general_setting_data->staff_access}}">
+                                <input type="hidden" name="staff_access" id="staff-access-input" value="{{$lims_general_setting_data->staff_access}}">
+                                @else
+                                <input type="hidden" name="staff_access" id="staff-access-input" value="all">
+                                @endif
+                                <div id="staff-access-trigger" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); cursor: pointer; justify-content: space-between;">
+                                    <span id="staff-access-display" style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px;">
+                                        @if($lims_general_setting_data)
+                                            @if($lims_general_setting_data->staff_access == 'all')
+                                                {{__('db.All Records')}}
+                                            @elseif($lims_general_setting_data->staff_access == 'own')
+                                                {{__('db.Own Records')}}
+                                            @else
+                                                {{__('db.Warehouse Wise')}}
+                                            @endif
+                                        @else
+                                            {{__('db.All Records')}}
+                                        @endif
+                                    </span>
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M5 7.5L10 12.5L15 7.5" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <div id="staff-access-dropdown" class="custom-dropdown" style="display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0; width: 100%; padding: 8px; background: white; box-shadow: 0px 4px 6px -2px rgba(13, 13, 18, 0.03); overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 4px; z-index: 1000;">
+                                    @php
+                                        $staffAccessOptions = [
+                                            'all' => __('db.All Records'),
+                                            'own' => __('db.Own Records'),
+                                            'warehouse' => __('db.Warehouse Wise')
+                                        ];
+                                        $selectedStaffAccess = $lims_general_setting_data ? $lims_general_setting_data->staff_access : 'all';
+                                    @endphp
+                                    @foreach($staffAccessOptions as $value => $label)
+                                    <div class="staff-access-option" data-value="{{$value}}" style="align-self: stretch; height: 40px; padding: 8px 12px; background: white; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex; cursor: pointer;">
+                                        <div data-active="{{$selectedStaffAccess == $value ? 'True' : 'False'}}" data-size="Medium" data-state="Default" style="width: 20px; height: 20px; position: relative; background: {{$selectedStaffAccess == $value ? '#2D71F8' : 'white'}}; {{$selectedStaffAccess == $value ? '' : 'box-shadow: 0px 1px 1.5px rgba(44, 54, 53, 0.03); border: 1px #E5E7EB solid;'}} overflow: hidden; border-radius: 10px; flex-shrink: 0;">
+                                            @if($selectedStaffAccess == $value)
+                                            <div style="width: 10px; height: 10px; left: 5px; top: 5px; position: absolute; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.07); border-radius: 9999px"></div>
+                                            @endif
+                                        </div>
+                                        <div style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px; word-wrap: break-word">{{$label}}</div>
+                                    </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                            <div style="align-self: stretch; height: 21px; justify-content: flex-start; align-items: center; gap: 6px; display: inline-flex">
+                                <div style="width: 16px; height: 16px; position: relative; overflow: hidden">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="8" cy="8" r="6.67" fill="#4A5565"/>
+                                    </svg>
+                                </div>
+                                <div style="color: #727272; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 21px; word-wrap: break-word">Determines what data staff members can view and modify</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        <div id="tab-content-subscriptions" class="tab-content" style="display: none; padding: 20px;">
+            @if(config('database.connections.saleprosaas_landlord'))
+            <div style="align-self: stretch; padding: 20px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 20px; display: inline-flex; width: 100%;">
+                <!-- Subscription Info Cards -->
+                <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 20px; display: inline-flex">
+                    <!-- Subscription Type -->
+                    <div style="flex: 1 1 0; padding: 16px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E8E8E9 solid; outline-offset: -1px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; display: inline-flex">
+                        <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex">
+                            <div style="flex: 1 1 0; color: #5A5C66; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word">Subscription Type</div>
+                        </div>
+                        <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 600; line-height: 21.60px; word-wrap: break-word">{{$lims_general_setting_data->subscription_type ?? 'N/A'}}</div>
+                    </div>
+                    
+                    <!-- Package Name -->
+                    <div style="flex: 1 1 0; padding: 16px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E8E8E9 solid; outline-offset: -1px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; display: inline-flex">
+                        <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex">
+                            <div style="flex: 1 1 0; color: #5A5C66; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word">Package Name</div>
+                        </div>
+                        <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 600; line-height: 21.60px; word-wrap: break-word" id="package-name-subscription">Loading...</div>
+                    </div>
+                    
+                    <!-- Monthly Fee -->
+                    <div style="flex: 1 1 0; padding: 16px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E8E8E9 solid; outline-offset: -1px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; display: inline-flex">
+                        <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex">
+                            <div style="flex: 1 1 0; color: #5A5C66; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word">Monthly Fee</div>
+                        </div>
+                        <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 600; line-height: 21.60px; word-wrap: break-word" id="monthly-fee-subscription">Loading...</div>
+                    </div>
+                    
+                    <!-- Yearly Fee -->
+                    <div style="flex: 1 1 0; padding: 16px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E8E8E9 solid; outline-offset: -1px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; display: inline-flex">
+                        <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex">
+                            <div style="flex: 1 1 0; color: #5A5C66; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word">Yearly Fee</div>
+                        </div>
+                        <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 600; line-height: 21.60px; word-wrap: break-word" id="yearly-fee-subscription">Loading...</div>
+                    </div>
+                    
+                    <!-- Subscription Ends -->
+                    <div style="flex: 1 1 0; padding: 16px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E8E8E9 solid; outline-offset: -1px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; display: inline-flex">
+                        <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex">
+                            <div style="flex: 1 1 0; color: #5A5C66; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word">Subscription Ends</div>
+                        </div>
+                        <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 600; line-height: 21.60px; word-wrap: break-word">@if($lims_general_setting_data && $lims_general_setting_data->expiry_date){{date($lims_general_setting_data->date_format, strtotime($lims_general_setting_data->expiry_date))}}@else N/A @endif</div>
+                    </div>
+                </div>
+                
+                <!-- Plan Details Table -->
+                <div style="align-self: stretch; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
+                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
+                        <!-- Table Header -->
+                        <div style="align-self: stretch; background: #F9FAFB; overflow: hidden; outline: 1px #E5E7EB solid; outline-offset: -1px; justify-content: flex-start; align-items: center; display: inline-flex">
+                            <div style="flex: 1 1 0; padding-left: 20px; padding-right: 20px; padding-top: 10px; padding-bottom: 10px; justify-content: flex-start; align-items: center; gap: 10px; display: flex">
+                                <div style="color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400; word-wrap: break-word">Plan Details</div>
+                            </div>
+                            <div style="flex: 1 1 0; padding-left: 20px; padding-right: 20px; padding-top: 10px; padding-bottom: 10px; justify-content: flex-start; align-items: flex-start; gap: 10px; display: flex">
+                                <div style="color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400; word-wrap: break-word">Limit</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Table Rows -->
+                        <div style="align-self: stretch; padding-top: 8px; padding-bottom: 8px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex">
+                            <!-- Number of Locations (Warehouses) -->
+                            <div style="align-self: stretch; padding-top: 8px; padding-bottom: 8px; justify-content: flex-start; align-items: center; display: inline-flex">
+                                <div style="flex: 1 1 0; align-self: stretch; padding-left: 20px; padding-right: 20px; justify-content: flex-start; align-items: center; gap: 12px; display: flex">
+                                    <div style="color: #030712; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 21px; word-wrap: break-word">Number of Locations</div>
+                                </div>
+                                <div style="flex: 1 1 0; align-self: stretch; padding-left: 20px; padding-right: 20px; justify-content: flex-start; align-items: flex-start; gap: 10px; display: flex">
+                                    <div style="text-align: center; color: #030712; font-size: 14px; font-family: Geist, sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word" id="number-of-warehouse-subscription">Loading...</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Number of Invoices -->
+                            <div style="align-self: stretch; padding-top: 8px; padding-bottom: 8px; justify-content: flex-start; align-items: center; display: inline-flex">
+                                <div style="flex: 1 1 0; align-self: stretch; padding-left: 20px; padding-right: 20px; justify-content: flex-start; align-items: center; gap: 12px; display: flex">
+                                    <div style="color: #030712; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 21px; word-wrap: break-word">Number of Invoices</div>
+                                </div>
+                                <div style="flex: 1 1 0; align-self: stretch; padding-left: 20px; padding-right: 20px; justify-content: flex-start; align-items: flex-start; gap: 10px; display: flex">
+                                    <div style="text-align: center; color: #030712; font-size: 14px; font-family: Geist, sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word" id="number-of-invoice-subscription">Loading...</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Number of Employees -->
+                            <div style="align-self: stretch; padding-top: 8px; padding-bottom: 8px; justify-content: flex-start; align-items: center; display: inline-flex">
+                                <div style="flex: 1 1 0; align-self: stretch; padding-left: 20px; padding-right: 20px; justify-content: flex-start; align-items: center; gap: 12px; display: flex">
+                                    <div style="color: #030712; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 21px; word-wrap: break-word">Number of Employees</div>
+                                </div>
+                                <div style="flex: 1 1 0; align-self: stretch; padding-left: 20px; padding-right: 20px; justify-content: flex-start; align-items: flex-start; gap: 10px; display: flex">
+                                    <div style="text-align: center; color: #030712; font-size: 14px; font-family: Geist, sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word" id="number-of-employee-subscription">Loading...</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Number of Products -->
+                            <div style="align-self: stretch; padding-top: 8px; padding-bottom: 8px; justify-content: flex-start; align-items: center; display: inline-flex">
+                                <div style="flex: 1 1 0; align-self: stretch; padding-left: 20px; padding-right: 20px; justify-content: flex-start; align-items: center; gap: 12px; display: flex">
+                                    <div style="color: #030712; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 21px; word-wrap: break-word">Number of Products</div>
+                                </div>
+                                <div style="flex: 1 1 0; align-self: stretch; padding-left: 20px; padding-right: 20px; justify-content: flex-start; align-items: flex-start; gap: 10px; display: flex">
+                                    <div style="text-align: center; color: #030712; font-size: 14px; font-family: Geist, sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word" id="number-of-product-subscription">Loading...</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Number of User Accounts -->
+                            <div style="align-self: stretch; padding-top: 8px; padding-bottom: 8px; justify-content: flex-start; align-items: center; display: inline-flex">
+                                <div style="flex: 1 1 0; align-self: stretch; padding-left: 20px; padding-right: 20px; justify-content: flex-start; align-items: center; gap: 12px; display: flex">
+                                    <div style="color: #030712; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 21px; word-wrap: break-word">Number of User Accounts</div>
+                                </div>
+                                <div style="flex: 1 1 0; align-self: stretch; padding-left: 20px; padding-right: 20px; justify-content: flex-start; align-items: flex-start; gap: 10px; display: flex">
+                                    <div style="text-align: center; color: #030712; font-size: 14px; font-family: Geist, sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word" id="number-of-user-account-subscription">Loading...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Danger Zone -->
+                <div style="align-self: stretch; padding: 16px; background: #FDF4F3; overflow: hidden; border-radius: 12px; outline: 1px #FCD0CC solid; outline-offset: -1px; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex">
+                    <div style="width: 24px; height: 24px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="10" cy="10" r="10" fill="#F14437"/>
+                        </svg>
+                    </div>
+                    <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: inline-flex">
+                        <div style="align-self: stretch; color: var(--Red-500, #F14437); font-size: 16px; font-family: Geist, sans-serif; font-weight: 600; line-height: 19.20px; word-wrap: break-word">Danger Zone</div>
+                        <div style="width: 100%; color: #D54033; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 21px; word-wrap: break-word">Cancel your subscription and permanently delete your account. This action cannot be undone.</div>
+                    </div>
+                    <button type="button" data-toggle="modal" data-target="#cancel-subscription-modal" style="height: 36px; padding-left: 16px; padding-right: 16px; background: var(--Red-500, #F14437); overflow: hidden; border-radius: 9px; border: none; border-top: 1px rgba(255, 255, 255, 0.30) solid; justify-content: center; align-items: center; gap: 8px; display: flex; cursor: pointer;">
+                        <div style="text-align: center; color: white; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500; word-wrap: break-word">Cancel Subscription & Delete Account</div>
+                    </button>
+                </div>
+            </div>
+            @else
+            <div style="padding: 20px; text-align: center; color: #6A7282; font-size: 14px; font-family: Geist, sans-serif;">
+                Subscription settings are only available for tenant accounts.
+            </div>
+            @endif
+        </div>
+        <div id="tab-content-integrations" class="tab-content" style="display: none; padding: 20px;">
+            <!-- Integrations Section -->
+            <div style="width: 100%; padding: 16px; background: white; border-radius: 8px; outline: 1px #F5F5F5 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex; margin-bottom: 20px;">
+                <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex">
+                    <div style="align-self: stretch; color: var(--Text-Black-(900), black); font-size: 20px; font-family: Geist, sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word">Integrations</div>
+                    <div style="align-self: stretch; color: var(--Text-Black-(900), black); font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 21px; word-wrap: break-word">Connect with third-party services and tools</div>
+                </div>
+                <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 20px; display: inline-flex; flex-wrap: wrap;">
+                    <!-- Powertranz Integration Card -->
+                    <div class="integration-item" style="width: 169.33px; border-radius: 12px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex; cursor: pointer;" data-toggle="modal" data-target="#powertranz-integration-modal">
+                        <img src="{{ url('/images/integrations/powertranz.png') }}" alt="Powertranz" style="align-self: stretch; height: 169.34px; object-fit: contain; position: relative; border-radius: 16px; border: 1px #DFDFDF solid; background: white; padding: 16px;" onerror="this.src='https://placehold.co/169x169?text=Powertranz'; this.style.background='#F3F4F6';" />
+                        <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; display: flex">
+                            <div style="align-self: stretch; text-align: center; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 500; line-height: 21.60px; word-wrap: break-word">Powertranz</div>
+                            <div style="align-self: stretch; text-align: center; justify-content: center; display: flex; flex-direction: column; color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500; word-wrap: break-word">Payment Gateway</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- More Available Integrations Section -->
+            <div style="width: 100%; padding: 16px; border-radius: 16px; outline: 1px #F5F5F5 solid; outline-offset: -1px; backdrop-filter: blur(5.20px); flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex;">
+                <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex">
+                    <div style="align-self: stretch; color: var(--Text-Black-(900), black); font-size: 20px; font-family: Geist, sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word">More Available Integrations (Coming soon)</div>
+                    <div style="align-self: stretch; color: var(--Text-Black-(900), black); font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 21px; word-wrap: break-word">Popular integrations to get you started</div>
+                </div>
+                <div style="width: 100%; padding-left: 16px; padding-right: 16px; padding-top: 20px; padding-bottom: 20px; opacity: 0.25; box-shadow: 8px 8px 8px; filter: blur(4px); justify-content: flex-start; align-items: flex-start; gap: 20px; display: inline-flex; flex-wrap: wrap;">
+                    <div style="flex: 1 1 0; min-width: 150px; max-width: 169.33px; justify-content: flex-start; align-items: center; gap: 20px; display: flex; flex-direction: column;">
+                        <div style="width: 100%; border-radius: 12px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
+                            <div style="align-self: stretch; height: 137.72px; position: relative; background: #DFDFDF; border-radius: 16px"></div>
+                            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; display: flex">
+                                <div style="align-self: stretch; text-align: center; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 500; line-height: 21.60px; word-wrap: break-word">Starbucks</div>
+                                <div style="align-self: stretch; text-align: center; justify-content: center; display: flex; flex-direction: column; color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500; word-wrap: break-word">United States</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="flex: 1 1 0; min-width: 150px; max-width: 169.33px; justify-content: flex-start; align-items: center; gap: 20px; display: flex; flex-direction: column;">
+                        <div style="width: 100%; border-radius: 12px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
+                            <div style="align-self: stretch; height: 137.72px; position: relative; background: #DFDFDF; border-radius: 16px"></div>
+                            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; display: flex">
+                                <div style="align-self: stretch; text-align: center; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 500; line-height: 21.60px; word-wrap: break-word">Burger King</div>
+                                <div style="align-self: stretch; text-align: center; justify-content: center; display: flex; flex-direction: column; color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500; word-wrap: break-word">United States</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="flex: 1 1 0; min-width: 150px; max-width: 169.33px; justify-content: flex-start; align-items: center; gap: 20px; display: flex; flex-direction: column;">
+                        <div style="width: 100%; border-radius: 12px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
+                            <div style="align-self: stretch; height: 137.72px; position: relative; background: #DFDFDF; border-radius: 16px"></div>
+                            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; display: flex">
+                                <div style="align-self: stretch; text-align: center; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 500; line-height: 21.60px; word-wrap: break-word">Playstation</div>
+                                <div style="align-self: stretch; text-align: center; justify-content: center; display: flex; flex-direction: column; color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500; word-wrap: break-word">All Regions</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="flex: 1 1 0; min-width: 150px; max-width: 169.33px; justify-content: flex-start; align-items: center; gap: 20px; display: flex; flex-direction: column;">
+                        <div style="width: 100%; border-radius: 12px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
+                            <div style="align-self: stretch; height: 137.72px; position: relative; background: #DFDFDF; border-radius: 16px"></div>
+                            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; display: flex">
+                                <div style="align-self: stretch; text-align: center; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 500; line-height: 21.60px; word-wrap: break-word">Playstation</div>
+                                <div style="align-self: stretch; text-align: center; justify-content: center; display: flex; flex-direction: column; color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500; word-wrap: break-word">All Regions</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="flex: 1 1 0; min-width: 150px; max-width: 169.33px; justify-content: flex-start; align-items: center; gap: 20px; display: flex; flex-direction: column;">
+                        <div style="width: 100%; border-radius: 12px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
+                            <div style="align-self: stretch; height: 137.72px; position: relative; background: #DFDFDF; border-radius: 16px"></div>
+                            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; display: flex">
+                                <div style="align-self: stretch; text-align: center; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 500; line-height: 21.60px; word-wrap: break-word">Playstation</div>
+                                <div style="align-self: stretch; text-align: center; justify-content: center; display: flex; flex-direction: column; color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500; word-wrap: break-word">All Regions</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="flex: 1 1 0; min-width: 150px; max-width: 169.33px; justify-content: flex-start; align-items: center; gap: 20px; display: flex; flex-direction: column;">
+                        <div style="width: 100%; border-radius: 12px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
+                            <div style="align-self: stretch; height: 137.72px; position: relative; background: #DFDFDF; border-radius: 16px"></div>
+                            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; display: flex">
+                                <div style="align-self: stretch; text-align: center; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 500; line-height: 21.60px; word-wrap: break-word">Nintendo eShop</div>
+                                <div style="align-self: stretch; text-align: center; justify-content: center; display: flex; flex-direction: column; color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500; word-wrap: break-word">Japan</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="flex: 1 1 0; min-width: 150px; max-width: 169.33px; justify-content: flex-start; align-items: center; gap: 20px; display: flex; flex-direction: column;">
+                        <div style="width: 100%; border-radius: 12px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
+                            <div style="align-self: stretch; height: 137.72px; position: relative; background: #DFDFDF; border-radius: 16px"></div>
+                            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; display: flex">
+                                <div style="align-self: stretch; text-align: center; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 500; line-height: 21.60px; word-wrap: break-word">Netflix</div>
+                                <div style="align-self: stretch; text-align: center; justify-content: center; display: flex; flex-direction: column; color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500; word-wrap: break-word">United States</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Cancel Subscription Modal -->
+<div id="cancel-subscription-modal" tabindex="-1" role="dialog" aria-labelledby="cancelSubscriptionLabel" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog modal-dialog-centered">
+        <div style="display: flex; width: 656px; flex-direction: column; align-items: flex-start; flex-shrink: 0; border-radius: 12px; border: 1px solid #E5E7EB; background: #FFF; max-width: 100%; margin: auto;">
+            <!-- Modal Header -->
+            <div style="display: flex; padding: 24px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid #E5E7EB;">
+                <div style="flex: 1 1 0; justify-content: center; display: flex; flex-direction: column; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 500; line-height: 21.60px; word-wrap: break-word">Confirm Account Deletion</div>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="width: 20px; height: 20px; position: relative; overflow: hidden; background: transparent; border: none; padding: 0; cursor: pointer;">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; left: 5px; top: 5px;">
+                        <path d="M5 5L15 15M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Modal Body -->
+            <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 16px; align-self: stretch; padding: 24px;">
+                <!-- Warning Icon and Content -->
+                <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 16px; align-self: stretch;">
+                    <!-- Warning Icon -->
+                    <div style="width: 72px; height: 72px; aspect-ratio: 1/1;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" fill="none">
+                            <g clip-path="url(#clip0_506_27199)">
+                                <path d="M69.8245 18.2616C67.9345 11.3048 60.6994 4.06828 53.7412 2.17828C49.4747 1.11516 43.7597 0.0196875 36 0C28.2431 0.0196875 22.5281 1.11516 18.2616 2.17828C11.3048 4.06828 4.06828 11.3034 2.17828 18.2616C1.11516 22.5267 0.0196875 28.2431 0 36C0.0182812 43.7583 1.11375 49.4733 2.17687 53.7398C4.06687 60.698 11.3034 67.9331 18.2602 69.8231C22.5267 70.8862 28.2445 71.9817 36 72C43.7569 71.9817 49.4733 70.8862 53.7398 69.8231C60.698 67.9331 67.9331 60.698 69.8231 53.7398C70.8862 49.4733 71.9817 43.7555 72.0014 36C71.9831 28.2431 70.8877 22.5281 69.8245 18.2616Z" fill="#FFE5E5"/>
+                                <path d="M21.1996 59.1495C31.04 60.2042 40.965 60.2042 50.8054 59.1495C54.8273 58.6826 58.6804 54.8253 59.1515 50.8034C60.2062 40.963 60.2062 31.0381 59.1515 21.1977C58.6846 17.1758 54.8273 13.3227 50.8054 12.8516C40.965 11.7969 31.04 11.7969 21.1996 12.8516C17.1777 13.3184 13.3246 17.1758 12.8535 21.1977C11.7988 31.0381 11.7988 40.963 12.8535 50.8034C13.3204 54.8253 17.1777 58.6826 21.1996 59.1495Z" fill="url(#paint0_linear_506_27199)"/>
+                                <path d="M32.3511 22.7334C32.3698 21.7785 32.7623 20.8691 33.4443 20.2004C34.1262 19.5318 35.0431 19.1572 35.9982 19.1572C36.9533 19.1572 37.8702 19.5318 38.5522 20.2004C39.2341 20.8691 39.6266 21.7785 39.6453 22.7334V38.5045C39.6266 39.4594 39.2341 40.3688 38.5522 41.0375C37.8702 41.7061 36.9533 42.0807 35.9982 42.0807C35.0431 42.0807 34.1262 41.7061 33.4443 41.0375C32.7623 40.3688 32.3698 39.4594 32.3511 38.5045V22.7334ZM32.4116 47.3104C32.4992 46.8882 32.7085 46.5007 33.0136 46.1959C33.3186 45.8911 33.7062 45.6821 34.1286 45.5948C35.3704 45.4027 36.6344 45.4027 37.8763 45.5948C38.2984 45.6824 38.6857 45.8916 38.9904 46.1968C39.295 46.5019 39.5036 46.8895 39.5905 47.3119C39.7817 48.5533 39.7817 49.8167 39.5905 51.0581C39.5024 51.4801 39.293 51.8671 38.988 52.1716C38.6829 52.4762 38.2955 52.685 37.8734 52.7723C37.2545 52.8706 36.6284 52.9176 36.0017 52.9129C35.3741 52.9175 34.7471 52.8705 34.1272 52.7723C33.705 52.6848 33.3177 52.4755 33.0131 52.1704C32.7085 51.8653 32.4998 51.4776 32.413 51.0553C32.2217 49.8139 32.2217 48.5505 32.413 47.309L32.4116 47.3104Z" fill="url(#paint1_linear_506_27199)"/>
+                            </g>
+                            <defs>
+                                <linearGradient id="paint0_linear_506_27199" x1="56.3123" y1="56.3103" x2="15.6927" y2="15.6908" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#EF3739"/>
+                                    <stop offset="0.54" stop-color="#EF3739"/>
+                                    <stop offset="1" stop-color="#FF8C8B"/>
+                                </linearGradient>
+                                <linearGradient id="paint1_linear_506_27199" x1="45.3969" y1="45.765" x2="26.6023" y2="26.9719" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#FFD2D2"/>
+                                    <stop offset="0.57" stop-color="white"/>
+                                    <stop offset="1" stop-color="white"/>
+                                </linearGradient>
+                                <clipPath id="clip0_506_27199">
+                                    <rect width="72" height="72" fill="white"/>
+                                </clipPath>
+                            </defs>
+                        </svg>
+                    </div>
+                    
+                    <!-- Heading -->
+                    <div style="display: flex; width: 584px; height: 21px; flex-direction: column; justify-content: center; color: #434343; font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.36px;">Are you sure you want to delete your account?</div>
+                    
+                    <!-- Warning List with Bullet Points -->
+                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                        <div style="align-self: stretch; color: #6A7282; font-family: Inter, sans-serif; font-size: 14px; font-style: normal; font-weight: 400; line-height: 150%; display: flex; align-items: flex-start; gap: 8px;">
+                            <span style="color: #6A7282; margin-right: 8px;">•</span>
+                            <span>Your subscription will be canceled immediately</span>
+                        </div>
+                        <div style="align-self: stretch; color: #6A7282; font-family: Inter, sans-serif; font-size: 14px; font-style: normal; font-weight: 400; line-height: 150%; display: flex; align-items: flex-start; gap: 8px;">
+                            <span style="color: #6A7282; margin-right: 8px;">•</span>
+                            <span>Your data will be deleted permanently</span>
+                        </div>
+                        <div style="align-self: stretch; color: #6A7282; font-family: Inter, sans-serif; font-size: 14px; font-style: normal; font-weight: 400; line-height: 150%; display: flex; align-items: flex-start; gap: 8px;">
+                            <span style="color: #6A7282; margin-right: 8px;">•</span>
+                            <span>All users, products, and transactions data will be removed</span>
+                        </div>
+                        <div style="align-self: stretch; color: #6A7282; font-family: Inter, sans-serif; font-size: 14px; font-style: normal; font-weight: 400; line-height: 150%; display: flex; align-items: flex-start; gap: 8px;">
+                            <span style="color: #6A7282; margin-right: 8px;">•</span>
+                            <span>This action cannot be undone</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- DELETE Confirmation Input (40px gap from above) -->
+                <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px; align-self: stretch; margin-top: 40px;">
+                    <div style="display: flex; height: 21px; flex-direction: row; align-items: center; justify-content: flex-start; align-self: stretch; white-space: nowrap;">
+                        <span style="color: #030712; font-family: 'Public Sans', sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">Type&nbsp;</span>
+                        <span style="color: #F14437; font-family: 'Public Sans', sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">DELETE&nbsp;</span>
+                        <span style="color: #030712; font-family: 'Public Sans', sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">to Confirm&nbsp;</span>
+                    </div>
+                    <div style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);">
+                        <input type="text" id="delete-confirmation-input" placeholder="Type DELETE here" style="flex: 1 0 0; border: none; outline: none; color: #6A7282; font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px; background: transparent; padding: 0;" />
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Modal Footer -->
+            <div style="display: flex; padding: 24px; align-items: flex-start; gap: 12px; align-self: stretch; border-top: 1px solid #E5E7EB;">
+                <button type="button" class="btn-cancel-modal" data-dismiss="modal" style="display: flex; height: 40px; padding: 0 20px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset; cursor: pointer;">
+                    <div style="color: #030712; text-align: center; font-family: 'Public Sans', sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">Cancel</div>
+                </button>
+                <button type="button" id="confirm-delete-btn" disabled style="display: flex; height: 40px; padding: 0 20px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 10px; border-top: 1px solid rgba(255, 255, 255, 0.30); background: #F14437; cursor: pointer; opacity: 0.5;">
+                    <div style="color: #FFF; text-align: center; font-family: 'Public Sans', sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">Cancel Subscription & Delete Account</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Powertranz Integration Modal -->
+<div id="powertranz-integration-modal" tabindex="-1" role="dialog" aria-labelledby="powertranzModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog modal-dialog-centered">
+        <div style="width: 656px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex; max-width: 100%; margin: auto;">
+            <!-- Modal Header -->
+            <div style="align-self: stretch; padding: 24px; border-bottom: 1px #E5E7EB solid; justify-content: space-between; align-items: center; display: inline-flex">
+                <div style="flex: 1 1 0; justify-content: center; display: flex; flex-direction: column; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 500; line-height: 21.60px; word-wrap: break-word">Powertranz Payment Gateway Configuration</div>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="width: 20px; height: 20px; position: relative; overflow: hidden; background: transparent; border: none; padding: 0; cursor: pointer;">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; left: 5px; top: 5px;">
+                        <path d="M5 5L15 15M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            
+            {!! Form::open(['route' => 'setting.generalStore', 'files' => true, 'method' => 'post', 'id' => 'powertranz-form', 'style' => 'width: 100%; display: flex; flex-direction: column;']) !!}
+            <!-- Modal Body -->
+            <div style="align-self: stretch; padding: 24px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex; width: 100%;">
+                <!-- Info Banner -->
+                <div style="align-self: stretch; height: 36px; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; background: #F3F3F3; border-radius: 4px; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex">
+                    <div style="flex: 1 1 0; justify-content: center; display: flex; flex-direction: column; color: #434343; font-size: 14px; font-family: Geist, sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word">Configure your Powertranz payment gateway settings below:</div>
+                </div>
+                
+                <!-- First Row: Powertranz ID and Password -->
+                <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 24px; display: inline-flex">
+                    <!-- Powertranz ID -->
+                    <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                        <div style="align-self: stretch; height: 21px; justify-content: center; display: flex; flex-direction: column; color: #030712; font-size: 14px; font-family: Public Sans, sans-serif; font-weight: 500; word-wrap: break-word">Powertranz ID</div>
+                        <div style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);">
+                            <input type="text" name="powertranz_id" id="powertranz_id" class="form-control" value="@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_id}}@endif" placeholder="Enter your ID" style="flex: 1 1 0; border: none; outline: none; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; background: transparent; padding: 0;" />
+                        </div>
+                    </div>
+                    
+                    <!-- Powertranz Password -->
+                    <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                        <div style="align-self: stretch; height: 21px; justify-content: center; display: flex; flex-direction: column; color: #030712; font-size: 14px; font-family: Public Sans, sans-serif; font-weight: 500; word-wrap: break-word">Powertranz Password</div>
+                        <div style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);">
+                            <input type="password" name="powertranz_password" id="powertranz_password" class="form-control" value="@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_password}}@endif" placeholder="Enter your Password" style="flex: 1 1 0; border: none; outline: none; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; background: transparent; padding: 0;" />
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Second Row: Hosted Page PageSet and Page Name -->
+                <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 24px; display: inline-flex">
+                    <!-- Hosted Page PageSet -->
+                    <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                        <div style="align-self: stretch; height: 21px; justify-content: center; display: flex; flex-direction: column; color: #030712; font-size: 14px; font-family: Public Sans, sans-serif; font-weight: 500; word-wrap: break-word">Hosted Page PageSet</div>
+                        <div style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);">
+                            <span style="color: #6A7282; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; word-wrap: break-word; white-space: nowrap;">PTZ/</span>
+                            <input type="text" name="powertranz_hosted_page" id="powertranz_hosted_page" class="form-control" value="@if($lims_general_setting_data && $lims_general_setting_data->powertranz_hosted_page){{ str_replace('PTZ/', '', $lims_general_setting_data->powertranz_hosted_page) }}@endif" placeholder="TEST2" style="flex: 1 1 0; border: none; outline: none; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; background: transparent; padding: 0;" />
+                        </div>
+                        <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex">
+                            <div style="flex: 1 1 0; justify-content: flex-start; align-items: center; gap: 6px; display: flex">
+                                <div style="width: 16px; height: 16px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M7.9987 14.6668C4.3168 14.6668 1.33203 11.682 1.33203 8.00016C1.33203 4.31826 4.3168 1.3335 7.9987 1.3335C11.6806 1.3335 14.6654 4.31826 14.6654 8.00016C14.6654 11.682 11.6806 14.6668 7.9987 14.6668ZM7.9987 13.3335C10.9442 13.3335 13.332 10.9457 13.332 8.00016C13.332 5.05464 10.9442 2.66683 7.9987 2.66683C5.05318 2.66683 2.66536 5.05464 2.66536 8.00016C2.66536 10.9457 5.05318 13.3335 7.9987 13.3335ZM7.33203 10.0002H8.66536V11.3335H7.33203V10.0002ZM7.33203 4.66683H8.66536V8.66683H7.33203V4.66683Z" fill="#4A5565"/>
+                                    </svg>
+                                </div>
+                                <div style="flex: 1 1 0; color: #4A5565; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 21px; word-wrap: break-word">Full PageSet will be: PTZ/[your_input]</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Page Name -->
+                    <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                        <div style="align-self: stretch; height: 21px; justify-content: center; display: flex; flex-direction: column; color: #030712; font-size: 14px; font-family: Public Sans, sans-serif; font-weight: 500; word-wrap: break-word">Page Name</div>
+                        <div style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);">
+                            <input type="text" name="powertranz_page_name" id="powertranz_page_name" class="form-control" value="@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_page_name}}@endif" placeholder="Enter your Page Name" style="flex: 1 1 0; border: none; outline: none; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; background: transparent; padding: 0;" />
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Third Row: Powertranz Details -->
+                <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 24px; display: inline-flex">
+                    <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                        <div style="align-self: stretch; height: 21px; justify-content: center; display: flex; flex-direction: column; color: #030712; font-size: 14px; font-family: Public Sans, sans-serif; font-weight: 500; word-wrap: break-word">Powertranz Details</div>
+                        <div style="display: flex; height: 120px; padding: 12px; align-items: flex-start; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);">
+                            <textarea name="powertranz_details" id="powertranz_details" class="form-control" rows="4" placeholder="Enter your Powertranz Details" style="flex: 1 1 0; border: none; outline: none; color: #030712; font-size: 16px; font-family: Inter Tight, sans-serif; font-weight: 400; line-height: 24px; background: transparent; padding: 0; resize: none;">@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_details}}@endif</textarea>
+                        </div>
+                    </div>
+                </div>
+                <!-- Copy all other hidden fields from main form -->
+                <input type="hidden" name="site_title" value="@if($lims_general_setting_data){{$lims_general_setting_data->site_title}}@endif">
+                <input type="hidden" name="company_name" value="@if($lims_general_setting_data){{$lims_general_setting_data->company_name}}@endif">
+                <input type="hidden" name="vat_registration_number" value="@if($lims_general_setting_data){{$lims_general_setting_data->vat_registration_number}}@endif">
+                <input type="hidden" name="timezone" value="@if($lims_general_setting_data){{env('APP_TIMEZONE')}}@endif">
+                <input type="hidden" name="without_stock" value="no">
+                <input type="hidden" name="is_packing_slip" value="0">
+                <input type="hidden" name="currency" id="modal_currency" value="@if($lims_general_setting_data){{$lims_general_setting_data->currency}}@endif">
+                <input type="hidden" name="currency_position" id="modal_currency_position" value="@if($lims_general_setting_data){{$lims_general_setting_data->currency_position}}@endif">
+                <input type="hidden" name="decimal" value="@if($lims_general_setting_data){{$lims_general_setting_data->decimal}}@endif">
+                <input type="hidden" name="staff_access" value="@if($lims_general_setting_data){{$lims_general_setting_data->staff_access}}@endif">
+                <input type="hidden" name="invoice_format" value="standard">
+                <input type="hidden" name="date_format" value="@if($lims_general_setting_data){{$lims_general_setting_data->date_format}}@endif">
+                <input type="hidden" name="developed_by" value="@if($lims_general_setting_data){{$lims_general_setting_data->developed_by}}@endif">
+                <input type="hidden" name="expiry_type" value="@if($lims_general_setting_data){{$lims_general_setting_data->expiry_type}}@endif">
+                <input type="hidden" name="expiry_value" value="@if($lims_general_setting_data){{$lims_general_setting_data->expiry_value}}@endif">
+                <input type="hidden" name="app_key" value="@if($lims_general_setting_data){{$lims_general_setting_data->app_key}}@endif">
+                <input type="hidden" name="default_tax_rate" id="modal_default_tax_rate" value="@if($lims_general_setting_data){{$lims_general_setting_data->default_tax_rate ?? '0'}}@endif">
+                <input type="hidden" name="default_discount_type" id="modal_default_discount_type" value="@if($lims_general_setting_data){{$lims_general_setting_data->default_discount_type ?? 'Flat'}}@endif">
+                <input type="hidden" name="default_discount_value" id="modal_default_discount_value" value="@if($lims_general_setting_data){{$lims_general_setting_data->default_discount_value ?? '0'}}@endif">
+            </div>
+            
+            <!-- Modal Footer -->
+            <div style="align-self: stretch; padding: 24px; border-top: 1px #E5E7EB solid; justify-content: flex-start; align-items: flex-start; gap: 12px; display: inline-flex">
+                <button type="button" class="btn-cancel-powertranz" data-dismiss="modal" style="flex: 1 1 0; height: 48px; padding-left: 24px; padding-right: 24px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 8px; display: flex; border: none; cursor: pointer;">
+                    <div style="text-align: center; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 500; word-wrap: break-word">Cancel</div>
+                </button>
+                <button type="submit" style="flex: 1 1 0; height: 48px; padding-left: 24px; padding-right: 24px; background: #2D71F8; box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05); overflow: hidden; border-radius: 12px; border: none; border-top: 1px rgba(255, 255, 255, 0.30) solid; justify-content: center; align-items: center; gap: 8px; display: flex; cursor: pointer;">
+                    <div style="text-align: center; color: white; font-size: 16px; font-family: Geist, sans-serif; font-weight: 500; word-wrap: break-word">Add Integration</div>
+                </button>
+            </div>
+            
+            <!-- Sticky Footer -->
+            <div id="account-settings-footer" style="position: fixed; bottom: 0; left: 0; right: 0; align-self: stretch; padding: 24px; border-top: 1px #E5E7EB solid; background: white; justify-content: flex-start; align-items: center; gap: 24px; display: flex; z-index: 1050; box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05); width: 100%;">
+                <div style="flex: 1 1 0; justify-content: flex-end; align-items: center; gap: 4px; display: flex">
+                    <div style="text-align: center">
+                        <span style="color: #F14437; font-size: 16px; font-family: Geist, sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">*</span>
+                        <span style="color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word"> Required fields</span>
+                    </div>
+                </div>
+                <div style="width: 325px; justify-content: flex-start; align-items: center; gap: 24px; display: flex">
+                    <button type="button" id="cancel-settings-btn" data-icon-only="False" data-show-left-icon="false" data-show-right-icon="false" data-size="Large" data-states="Default" data-type="Secondary" style="flex: 1 1 0; height: 48px; padding-left: 24px; padding-right: 24px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 8px; display: flex; border: none; cursor: pointer;">
+                        <div style="text-align: center; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 500; word-wrap: break-word">Cancel</div>
+                    </button>
+                    <button type="submit" id="save-settings-btn" data-icon-only="False" data-show-left-icon="false" data-show-right-icon="false" data-size="Large" data-states="Default" data-type="Primary" style="flex: 1 1 0; height: 48px; padding-left: 24px; padding-right: 24px; background: #2D71F8; box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05); overflow: hidden; border-radius: 12px; border-top: 1px rgba(255, 255, 255, 0.30) solid; justify-content: center; align-items: center; gap: 8px; display: flex; border: none; cursor: pointer;">
+                        <div style="text-align: center; color: white; font-size: 16px; font-family: Geist, sans-serif; font-weight: 500; word-wrap: break-word">Save</div>
+                    </button>
+                </div>
+            </div>
+            {!! Form::close() !!}
+        </div>
+    </div>
+</div>
+
+@endsection
+
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script type="text/javascript">
+    $("ul#setting").siblings('a').attr('aria-expanded','true');
+    $("ul#setting").addClass("show");
+    $("ul#setting #account-setting-menu").addClass("active");
+
+    // Handle logo image loading errors
+    function handleLogoError(img) {
+        var container = $('#logo-preview-container');
+        container.css('padding', '19.2px');
+        container.html('<div id="logo-placeholder" style="width: 25.6px; height: 25.6px; flex-shrink: 0;"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M21.3323 23.4669H4.26562V21.3336C4.26562 18.3881 6.65344 16.0002 9.59896 16.0002H15.999C18.9445 16.0002 21.3323 18.3881 21.3323 21.3336V23.4669ZM12.799 13.8669C9.26433 13.8669 6.39896 11.0015 6.39896 7.46689C6.39896 3.93227 9.26433 1.06689 12.799 1.06689C16.3336 1.06689 19.199 3.93227 19.199 7.46689C19.199 11.0015 16.3336 13.8669 12.799 13.8669Z" fill="#6A7282"/></svg></div>');
+        
+        // Show Upload button, hide Remove button
+        var removeBtn = $('#remove-logo-btn');
+        if (removeBtn.length > 0) {
+            removeBtn.replaceWith('<label for="site_logo" style="display: flex; height: 36px; padding: 0 16px; justify-content: center; align-items: center; gap: 8px; border-radius: 9px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset; cursor: pointer; margin: 0;"><div style="color: #030712; text-align: center; font-family: Geist, sans-serif; font-size: 12px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.12px;">Upload</div></label>');
+        }
+    }
+
+    // Logo preview functionality
+    $('#site_logo').on('change', function(e) {
+        var file = e.target.files[0];
+        if (file) {
+            // Validate file type
+            var validTypes = ['image/png', 'image/jpeg', 'image/jpg'];
+            if (!validTypes.includes(file.type)) {
+                alert('Please select a valid image file (PNG or JPG)');
+                $(this).val('');
+                return;
+            }
+            
+            // Validate file size (10 MB)
+            if (file.size > 10 * 1024 * 1024) {
+                alert('File size must be less than 10 MB');
+                $(this).val('');
+                return;
+            }
+            
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                var img = new Image();
+                img.onload = function() {
+                    // Validate minimum size (400x400)
+                    if (this.width < 400 || this.height < 400) {
+                        alert('Image must be at least 400px by 400px');
+                        $('#site_logo').val('');
+                        return;
+                    }
+                    
+                    // Update preview
+                    var previewContainer = $('#logo-preview-container');
+                    previewContainer.css('padding', '0');
+                    previewContainer.html('<img id="logo-preview" src="' + e.target.result + '" alt="Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 100px; position: absolute; top: 0; left: 0;">');
+                    
+                    // Show Remove button, hide Upload button
+                    var uploadLabel = $('label[for="site_logo"]');
+                    if (uploadLabel.length > 0 && $('#remove-logo-btn').length === 0) {
+                        uploadLabel.replaceWith('<button type="button" id="remove-logo-btn" style="display: flex; height: 36px; padding: 0 16px; justify-content: center; align-items: center; gap: 8px; border-radius: 9px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset; cursor: pointer;"><div style="color: #D54033; text-align: center; font-family: Geist, sans-serif; font-size: 12px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.12px;">Remove</div></button>');
+                    }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+    
+    // Handle Remove logo button
+    $(document).on('click', '#remove-logo-btn', function() {
+        // Clear file input
+        $('#site_logo').val('');
+        
+        // Reset preview container
+        var previewContainer = $('#logo-preview-container');
+        previewContainer.css('padding', '19.2px');
+        previewContainer.html('<div style="width: 25.6px; height: 25.6px; flex-shrink: 0;"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M21.3323 23.4669H4.26562V21.3336C4.26562 18.3881 6.65344 16.0002 9.59896 16.0002H15.999C18.9445 16.0002 21.3323 18.3881 21.3323 21.3336V23.4669ZM12.799 13.8669C9.26433 13.8669 6.39896 11.0015 6.39896 7.46689C6.39896 3.93227 9.26433 1.06689 12.799 1.06689C16.3336 1.06689 19.199 3.93227 19.199 7.46689C19.199 11.0015 16.3336 13.8669 12.799 13.8669Z" fill="#6A7282"/></svg></div>');
+        
+        // Show Upload button, hide Remove button
+        var removeBtn = $('#remove-logo-btn');
+        if (removeBtn.length > 0) {
+            removeBtn.replaceWith('<label for="site_logo" style="display: flex; height: 36px; padding: 0 16px; justify-content: center; align-items: center; gap: 8px; border-radius: 9px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset; cursor: pointer; margin: 0;"><div style="color: #030712; text-align: center; font-family: Geist, sans-serif; font-size: 12px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.12px;">Upload</div></label>');
+        }
+    });
+
+    // Tab switching functionality
+    $('.account-tab').on('click', function() {
+        var tabId = $(this).attr('id');
+        var tabName = tabId.replace('tab-', '');
+        
+        // Remove active class from all tabs
+        $('.account-tab').removeClass('active').css({
+            'background': 'transparent',
+            'box-shadow': 'none',
+            'outline': 'none'
+        });
+        
+        // Add active class to clicked tab
+        $(this).addClass('active').css({
+            'background': 'white',
+            'box-shadow': '0px 1px 2px rgba(0, 0, 0, 0.10)',
+            'outline': '1px #F5F5F5 solid',
+            'outline-offset': '-1px'
+        });
+        
+        // Hide all tab contents
+        $('.tab-content').hide();
+        
+        // Show selected tab content
+        $('#tab-content-' + tabName).show();
+    });
+
+    // Initialize selectpickers (if any remain)
+    $('.selectpicker').selectpicker('refresh');
+    
+    // Custom Timezone Dropdown
+    $('#timezone-trigger').on('click', function(e) {
+        e.stopPropagation();
+        var dropdown = $('#timezone-dropdown');
+        var isVisible = dropdown.is(':visible');
+        
+        // Close all other dropdowns
+        $('.custom-dropdown').not(dropdown).hide();
+        
+        // Toggle this dropdown
+        if (isVisible) {
+            dropdown.hide();
+        } else {
+            dropdown.css('display', 'flex').show();
+        }
+    });
+    
+    $('.timezone-option').on('click', function(e) {
+        e.stopPropagation();
+        var value = $(this).data('value');
+        var label = $(this).find('div:last-child').text();
+        
+        // Update hidden input
+        $('#timezone-input').val(value);
+        $('input[name="timezone_hidden"]').val(value);
+        
+        // Update display
+        $('#timezone-display').text(label);
+        
+        // Update radio buttons
+        $('.timezone-option').each(function() {
+            var optionValue = $(this).data('value');
+            var radioDiv = $(this).find('div[data-active]');
+            if (optionValue === value) {
+                radioDiv.attr('data-active', 'True').css({
+                    'background': '#2D71F8',
+                    'box-shadow': 'none',
+                    'border': 'none'
+                }).html('<div style="width: 10px; height: 10px; left: 5px; top: 5px; position: absolute; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.07); border-radius: 9999px"></div>');
+            } else {
+                radioDiv.attr('data-active', 'False').css({
+                    'background': 'white',
+                    'box-shadow': '0px 1px 1.5px rgba(44, 54, 53, 0.03)',
+                    'border': '1px #E5E7EB solid'
+                }).html('');
+            }
+        });
+        
+        // Close dropdown
+        $('#timezone-dropdown').hide();
+    });
+    
+    // Custom Date Format Dropdown
+    $('#date-format-trigger').on('click', function(e) {
+        e.stopPropagation();
+        var dropdown = $('#date-format-dropdown');
+        var isVisible = dropdown.is(':visible');
+        
+        // Close all other dropdowns
+        $('.custom-dropdown').not(dropdown).hide();
+        
+        // Toggle this dropdown
+        if (isVisible) {
+            dropdown.hide();
+        } else {
+            dropdown.css('display', 'flex').show();
+        }
+    });
+    
+    $('.date-format-option').on('click', function(e) {
+        e.stopPropagation();
+        var value = $(this).data('value');
+        var label = $(this).find('div:last-child').text();
+        
+        // Update hidden input
+        $('#date-format-input').val(value);
+        $('input[name="date_format_hidden"]').val(value);
+        
+        // Update display
+        $('#date-format-display').text(label);
+        
+        // Update radio buttons
+        $('.date-format-option').each(function() {
+            var optionValue = $(this).data('value');
+            var radioDiv = $(this).find('div[data-active]');
+            if (optionValue === value) {
+                radioDiv.attr('data-active', 'True').css({
+                    'background': '#2D71F8',
+                    'box-shadow': 'none',
+                    'border': 'none'
+                }).html('<div style="width: 10px; height: 10px; left: 5px; top: 5px; position: absolute; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.07); border-radius: 9999px"></div>');
+            } else {
+                radioDiv.attr('data-active', 'False').css({
+                    'background': 'white',
+                    'box-shadow': '0px 1px 1.5px rgba(44, 54, 53, 0.03)',
+                    'border': '1px #E5E7EB solid'
+                }).html('');
+            }
+        });
+        
+        // Close dropdown
+        $('#date-format-dropdown').hide();
+    });
+    
+    // Close dropdown when clicking outside
+    $(document).on('click', function(e) {
+        if (!$(e.target).closest('#timezone-trigger, #timezone-dropdown').length) {
+            $('#timezone-dropdown').hide();
+        }
+        if (!$(e.target).closest('#date-format-trigger, #date-format-dropdown').length) {
+            $('#date-format-dropdown').hide();
+        }
+    });
+    
+    // Custom Staff Access Dropdown
+    $('#staff-access-trigger').on('click', function(e) {
+        e.stopPropagation();
+        var dropdown = $('#staff-access-dropdown');
+        var isVisible = dropdown.is(':visible');
+        
+        // Close all other dropdowns
+        $('.custom-dropdown').not(dropdown).hide();
+        
+        // Toggle this dropdown
+        if (isVisible) {
+            dropdown.hide();
+        } else {
+            dropdown.css('display', 'flex').show();
+        }
+    });
+    
+    $('.staff-access-option').on('click', function(e) {
+        e.stopPropagation();
+        var value = $(this).data('value');
+        var label = $(this).find('div:last-child').text();
+        
+        // Update hidden input
+        $('#staff-access-input').val(value);
+        $('input[name="staff_access_hidden"]').val(value);
+        
+        // Update display
+        $('#staff-access-display').text(label);
+        
+        // Update radio buttons
+        $('.staff-access-option').each(function() {
+            var optionValue = $(this).data('value');
+            var radioDiv = $(this).find('div[data-active]');
+            if (optionValue === value) {
+                radioDiv.attr('data-active', 'True').css({
+                    'background': '#2D71F8',
+                    'box-shadow': 'none',
+                    'border': 'none'
+                }).html('<div style="width: 10px; height: 10px; left: 5px; top: 5px; position: absolute; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.07); border-radius: 9999px"></div>');
+            } else {
+                radioDiv.attr('data-active', 'False').css({
+                    'background': 'white',
+                    'box-shadow': '0px 1px 1.5px rgba(44, 54, 53, 0.03)',
+                    'border': '1px #E5E7EB solid'
+                }).html('');
+            }
+        });
+        
+        // Close dropdown
+        $('#staff-access-dropdown').hide();
+    });
+    
+    // Close staff access dropdown when clicking outside
+    $(document).on('click', function(e) {
+        if (!$(e.target).closest('#staff-access-trigger, #staff-access-dropdown').length) {
+            $('#staff-access-dropdown').hide();
+        }
+        if (!$(e.target).closest('#expiry-type-trigger, #expiry-type-dropdown').length) {
+            $('#expiry-type-dropdown').hide();
+        }
+        if (!$(e.target).closest('#default-discount-type-trigger, #default-discount-type-dropdown').length) {
+            $('#default-discount-type-dropdown').hide();
+        }
+    });
+    
+    // Custom Expiry Type Dropdown
+    $('#expiry-type-trigger').on('click', function(e) {
+        e.stopPropagation();
+        var dropdown = $('#expiry-type-dropdown');
+        var isVisible = dropdown.is(':visible');
+        
+        // Close all other dropdowns
+        $('.custom-dropdown').not(dropdown).hide();
+        
+        // Toggle this dropdown
+        if (isVisible) {
+            dropdown.hide();
+        } else {
+            dropdown.css('display', 'flex').show();
+        }
+    });
+    
+    $('.expiry-type-option').on('click', function(e) {
+        e.stopPropagation();
+        var value = $(this).data('value');
+        var label = $(this).find('div:last-child').text();
+        
+        $('#expiry-type-input').val(value);
+        $('#expiry-type-display').text(label);
+        
+        $('.expiry-type-option').each(function() {
+            var optionValue = $(this).data('value');
+            var radioDiv = $(this).find('div[data-active]');
+            if (optionValue === value) {
+                radioDiv.attr('data-active', 'True').css({
+                    'background': '#2D71F8',
+                    'box-shadow': 'none',
+                    'border': 'none'
+                }).html('<div style="width: 10px; height: 10px; left: 5px; top: 5px; position: absolute; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.07); border-radius: 9999px"></div>');
+            } else {
+                radioDiv.attr('data-active', 'False').css({
+                    'background': 'white',
+                    'box-shadow': '0px 1px 1.5px rgba(44, 54, 53, 0.03)',
+                    'border': '1px #E5E7EB solid'
+                }).html('');
+            }
+        });
+        
+        $('#expiry-type-dropdown').hide();
+    });
+    
+    // Custom Default Discount Type Dropdown
+    $('#default-discount-type-trigger').on('click', function(e) {
+        e.stopPropagation();
+        var dropdown = $('#default-discount-type-dropdown');
+        var isVisible = dropdown.is(':visible');
+        
+        // Close all other dropdowns
+        $('.custom-dropdown').not(dropdown).hide();
+        
+        // Toggle this dropdown
+        if (isVisible) {
+            dropdown.hide();
+        } else {
+            dropdown.css('display', 'flex').show();
+        }
+    });
+    
+    $('.default-discount-type-option').on('click', function(e) {
+        e.stopPropagation();
+        var value = $(this).data('value');
+        var label = $(this).find('div:last-child').text();
+        
+        $('#default-discount-type-input').val(value);
+        $('#default-discount-type-display').text(label);
+        
+        $('.default-discount-type-option').each(function() {
+            var optionValue = $(this).data('value');
+            var radioDiv = $(this).find('div[data-active]');
+            if (optionValue === value) {
+                radioDiv.attr('data-active', 'True').css({
+                    'background': '#2D71F8',
+                    'box-shadow': 'none',
+                    'border': 'none'
+                }).html('<div style="width: 10px; height: 10px; left: 5px; top: 5px; position: absolute; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.07); border-radius: 9999px"></div>');
+            } else {
+                radioDiv.attr('data-active', 'False').css({
+                    'background': 'white',
+                    'box-shadow': '0px 1px 1.5px rgba(44, 54, 53, 0.03)',
+                    'border': '1px #E5E7EB solid'
+                }).html('');
+            }
+        });
+        
+        $('#default-discount-type-dropdown').hide();
+    });
+    
+    // Custom currency position radio button handling
+    $('.currency-position-radio').on('click', function() {
+        var value = $(this).data('value');
+        $('input[name="currency_position"][value="' + value + '"]').prop('checked', true);
+        
+        // Update visual state
+        $('.currency-position-radio').each(function() {
+            var radioValue = $(this).data('value');
+            if (radioValue === value) {
+                $(this).css('background', '#2D71F8');
+                if ($(this).find('div').length === 0) {
+                    $(this).html('<div style="width: 12px; height: 12px; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.07); border-radius: 9999px"></div>');
+                }
+            } else {
+                $(this).css('background', 'white');
+                $(this).html('');
+            }
+        });
+    });
+    
+
+    $('.theme-option').on('click', function() {
+        $.get('general_setting/change-theme/' + $(this).data('color'), function(data) {
+        });
+        var style_link= $('#custom-style').attr('href').replace(/([^-]*)$/, $(this).data('color') );
+        $('#custom-style').attr('href', style_link);
+    });
+
+    // Function to load subscription data
+    function loadSubscriptionData() {
+        @if(config('database.connections.saleprosaas_landlord'))
+        $.ajax({
+            type: 'GET',
+            async: false,
+            url: '{{route("package.fetchData", $lims_general_setting_data->package_id)}}',
+            success: function(data) {
+                // Update general settings tab
+                $("#package-name").text(data['name']);
+                $("#monthly-fee").text(data['monthly_fee']);
+                $("#yearly-fee").text(data['yearly_fee']);
+
+                if(data['number_of_warehouse'])
+                    $("#number-of-warehouse").text(data['number_of_warehouse']);
+                else
+                    $("#number-of-warehouse").text('Unlimited');
+
+                if(data['number_of_product'])
+                    $("#number-of-product").text(data['number_of_product']);
+                else
+                    $("#number-of-product").text('Unlimited');
+
+                if(data['number_of_invoice'])
+                    $("#number-of-invoice").text(data['number_of_invoice']);
+                else
+                    $("#number-of-invoice").text('Unlimited');
+
+                if(data['number_of_user_account'])
+                    $("#number-of-user-account").text(data['number_of_user_account']);
+                else
+                    $("#number-of-user-account").text('Unlimited');
+
+                if(data['number_of_employee'])
+                    $("#number-of-employee").text(data['number_of_employee']);
+                else
+                    $("#number-of-employee").text('Unlimited');
+                
+                // Update subscriptions tab
+                $("#package-name-subscription").text(data['name']);
+                $("#monthly-fee-subscription").text(data['monthly_fee']);
+                $("#yearly-fee-subscription").text(data['yearly_fee']);
+
+                if(data['number_of_warehouse'])
+                    $("#number-of-warehouse-subscription").text(data['number_of_warehouse']);
+                else
+                    $("#number-of-warehouse-subscription").text('Unlimited');
+
+                if(data['number_of_product'])
+                    $("#number-of-product-subscription").text(data['number_of_product']);
+                else
+                    $("#number-of-product-subscription").text('Unlimited');
+
+                if(data['number_of_invoice'])
+                    $("#number-of-invoice-subscription").text(data['number_of_invoice']);
+                else
+                    $("#number-of-invoice-subscription").text('Unlimited');
+
+                if(data['number_of_user_account'])
+                    $("#number-of-user-account-subscription").text(data['number_of_user_account']);
+                else
+                    $("#number-of-user-account-subscription").text('Unlimited');
+
+                if(data['number_of_employee'])
+                    $("#number-of-employee-subscription").text(data['number_of_employee']);
+                else
+                    $("#number-of-employee-subscription").text('Unlimited');
+            }
+        });
+        @endif
+    }
+    
+    // Load subscription data on page load
+    loadSubscriptionData();
+    
+    // Load subscription data when subscriptions tab is clicked
+    $('#tab-subscriptions').on('click', function() {
+        loadSubscriptionData();
+    });
+
+    function generateAppKey() {
+        let code = Math.floor(100000 + Math.random() * 900000); // generates a 6-digit number
+        $("#app_key").val(code);
+    }
+
+    // Handle PTZ/ prefix for Powertranz hosted page
+    $('form').on('submit', function() {
+        var hostedPageInput = $('input[name="powertranz_hosted_page"]');
+        var hostedPageValue = hostedPageInput.val().trim();
+        
+        // Only add PTZ/ prefix if there's a value and it doesn't already start with PTZ/
+        if (hostedPageValue && !hostedPageValue.startsWith('PTZ/')) {
+            hostedPageInput.val('PTZ/' + hostedPageValue);
+        }
+    });
+
+    // Prevent clicks inside modal dialog/content from closing the modal
+    $(document).on('click', '#powertranz-integration-modal .modal-dialog, #cancel-subscription-modal .modal-dialog', function(e) {
+        e.stopPropagation();
+    });
+    
+    // Prevent clicks inside modal content div from closing the modal
+    $(document).on('click', '#powertranz-integration-modal .modal-dialog > div, #cancel-subscription-modal .modal-dialog > div', function(e) {
+        e.stopPropagation();
+    });
+    
+    // Prevent clicks on inputs, buttons, and other interactive elements from closing modal
+    $(document).on('click', '#powertranz-integration-modal input, #powertranz-integration-modal button, #powertranz-integration-modal textarea, #powertranz-integration-modal select, #cancel-subscription-modal input, #cancel-subscription-modal button, #cancel-subscription-modal textarea, #cancel-subscription-modal select', function(e) {
+        e.stopPropagation();
+    });
+    
+    // Copy form values to modal form when modal is shown
+    $('#powertranz-integration-modal').on('show.bs.modal', function() {
+        var mainForm = $('form[route="setting.generalStore"]').first();
+        var modalForm = $('#powertranz-form');
+        
+        // Copy values from hidden inputs (custom dropdowns)
+        if ($('#timezone-input').length) {
+            modalForm.find('input[name="timezone"]').val($('#timezone-input').val());
+        }
+        if ($('#staff-access-input').length) {
+            modalForm.find('input[name="staff_access"]').val($('#staff-access-input').val());
+        }
+        if ($('#date-format-input').length) {
+            modalForm.find('input[name="date_format"]').val($('#date-format-input').val());
+        }
+        if ($('#expiry-type-input').length) {
+            modalForm.find('input[name="expiry_type"]').val($('#expiry-type-input').val());
+        }
+        if ($('input[name="expiry_value"]').length && modalForm.find('input[name="expiry_value"]').length) {
+            modalForm.find('input[name="expiry_value"]').val($('input[name="expiry_value"]').val());
+        }
+        
+        // Copy text inputs
+        if ($('input[name="site_title"]').length) {
+            modalForm.find('input[name="site_title"]').val($('input[name="site_title"]').val());
+        }
+        if ($('input[name="company_name"]').length) {
+            modalForm.find('input[name="company_name"]').val($('input[name="company_name"]').val());
+        }
+        if ($('input[name="vat_registration_number"]').length) {
+            modalForm.find('input[name="vat_registration_number"]').val($('input[name="vat_registration_number"]').val());
+        }
+        if ($('input[name="decimal"]').length) {
+            modalForm.find('input[name="decimal"]').val($('input[name="decimal"]').val());
+        }
+        
+        // Copy currency select value
+        if ($('select[name="currency"]').length) {
+            modalForm.find('input[name="currency"]').val($('select[name="currency"]').val());
+        }
+        
+        // Copy currency position (radio button)
+        var currencyPosition = $('input[name="currency_position"]:checked').val();
+        if (currencyPosition) {
+            modalForm.find('input[name="currency_position"]').val(currencyPosition);
+        }
+        
+        // Copy tax and discount values
+        if ($('input[name="default_tax_rate"]').length) {
+            modalForm.find('input[name="default_tax_rate"]').val($('input[name="default_tax_rate"]').val());
+        }
+        if ($('#default-discount-type-input').length) {
+            modalForm.find('input[name="default_discount_type"]').val($('#default-discount-type-input').val());
+        }
+        if ($('input[name="default_discount_value"]').length) {
+            modalForm.find('input[name="default_discount_value"]').val($('input[name="default_discount_value"]').val());
+        }
+    });
+
+    // Handle modal form submission
+    $('#powertranz-form').on('submit', function(e) {
+        var hostedPageInput = $(this).find('input[name="powertranz_hosted_page"]');
+        var hostedPageValue = hostedPageInput.val().trim();
+        
+        // Only add PTZ/ prefix if there's a value and it doesn't already start with PTZ/
+        if (hostedPageValue && !hostedPageValue.startsWith('PTZ/')) {
+            hostedPageInput.val('PTZ/' + hostedPageValue);
+        }
+    });
+
+    @if(!empty($lims_general_setting_data->app_key))
+    var installUrl = "{{ $installUrl }}?app_key={{ $lims_general_setting_data->app_key }}";
+    var qrcode = new QRCode(document.getElementById("qrcode"), {
+        text: installUrl,
+        width: 256,
+        height: 256,
+    });
+    @endif
+
+    // Handle delete confirmation input
+    $('#delete-confirmation-input').on('input', function() {
+        var input = $(this).val();
+        var confirmBtn = $('#confirm-delete-btn');
+        if (input === 'DELETE') {
+            confirmBtn.prop('disabled', false);
+            confirmBtn.css('opacity', '1');
+            confirmBtn.css('cursor', 'pointer');
+        } else {
+            confirmBtn.prop('disabled', true);
+            confirmBtn.css('opacity', '0.5');
+            confirmBtn.css('cursor', 'not-allowed');
+        }
+    });
+
+    // Reset modal when closed
+    $('#cancel-subscription-modal').on('hidden.bs.modal', function() {
+        $('#delete-confirmation-input').val('');
+        var confirmBtn = $('#confirm-delete-btn');
+        confirmBtn.prop('disabled', true);
+        confirmBtn.css('opacity', '0.5');
+        confirmBtn.css('cursor', 'not-allowed');
+    });
+
+    // Handle account deletion
+    $('#confirm-delete-btn').on('click', function() {
+        var btn = $(this);
+        if (btn.prop('disabled')) {
+            return;
+        }
+        
+        btn.prop('disabled', true);
+        btn.css('opacity', '0.5');
+        btn.css('cursor', 'not-allowed');
+        btn.find('div').html('<i class="fa fa-spinner fa-spin mr-1"></i> Deleting...');
+        
+        $.ajax({
+            url: '/tenant/cancel-subscription',
+            method: 'POST',
+            headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
+            data: {},
+            success: function(response) {
+                if (response.success) {
+                    // Show success message
+                    $('#cancel-subscription-modal').modal('hide');
+                    
+                    // Create success modal
+                    var successModal = $(
+                        '<div class="modal fade" id="success-modal" tabindex="-1">' +
+                        '<div class="modal-dialog modal-dialog-centered">' +
+                        '<div class="modal-content" style="border-radius: 16px; text-align: center; padding: 30px;">' +
+                        '<i class="fa fa-check-circle" style="font-size: 64px; color: #28a745; margin-bottom: 20px;"></i>' +
+                        '<h5 style="font-weight: 600; margin-bottom: 15px;">Account Deleted Successfully</h5>' +
+                        '<p style="color: #6c757d; margin-bottom: 25px;">Your subscription has been cancelled and all data has been deleted.</p>' +
+                        '<p style="color: #6c757d;">Redirecting to homepage...</p>' +
+                        '</div></div></div>'
+                    );
+                    
+                    $('body').append(successModal);
+                    $('#success-modal').modal({backdrop: 'static', keyboard: false});
+                    
+                    // Redirect after 3 seconds
+                    setTimeout(function() {
+                        window.location.href = response.redirect_url || '/';
+                    }, 3000);
+                } else {
+                    alert('Error: ' + (response.message || 'Failed to delete account'));
+                    btn.prop('disabled', false);
+                    btn.css('opacity', '1');
+                    btn.css('cursor', 'pointer');
+                    btn.find('div').html('Cancel Subscription & Delete Account');
+                }
+            },
+            error: function(xhr) {
+                var errorMsg = 'An error occurred while deleting your account.';
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMsg = xhr.responseJSON.message;
+                }
+                alert('Error: ' + errorMsg);
+                btn.prop('disabled', false);
+                btn.css('opacity', '1');
+                btn.css('cursor', 'pointer');
+                btn.find('div').html('Cancel Subscription & Delete Account');
+            }
+        });
+    });
+    
+    // Position sticky footer correctly
+    function positionStickyFooter() {
+        var footer = $('#account-settings-footer');
+        if (footer.length) {
+            // Find the main content area (container-fluid)
+            var container = $('.container-fluid').first();
+            if (container.length) {
+                var containerOffset = container.offset();
+                var containerWidth = container.outerWidth();
+                
+                // Position footer to match container
+                footer.css({
+                    'left': containerOffset.left + 'px',
+                    'width': containerWidth + 'px'
+                });
+            }
+        }
+    }
+    
+    // Position footer on load and resize
+    $(document).ready(function() {
+        positionStickyFooter();
+    });
+    
+    $(window).on('resize', function() {
+        positionStickyFooter();
+    });
+    
+    // Handle Cancel button in sticky footer
+    $('#cancel-settings-btn').on('click', function() {
+        // Reset form or navigate away
+        if (confirm('Are you sure you want to cancel? Any unsaved changes will be lost.')) {
+            window.location.reload();
+        }
+    });
+    
+    // Handle form submission
+    $('#general-settings-form').on('submit', function(e) {
+        // The form will submit normally via POST
+        // You can add any additional validation or processing here if needed
+    });
+</script>
+@endpush
