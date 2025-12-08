@@ -105,6 +105,9 @@ class DigitalItemsController extends Controller
                     ];
                 }
                 
+                // Sort gift cards by priority order
+                $giftCardGroups = $this->sortGiftCardsByPriority($giftCardGroups);
+                
                 // Pagination
                 $totalCards = count($giftCardGroups);
                 $start = ($page - 1) * $limit;
@@ -215,6 +218,9 @@ class DigitalItemsController extends Controller
                     'variants' => $variants,
                 ];
             }
+            
+            // Sort gift cards by priority order
+            $giftCardGroups = $this->sortGiftCardsByPriority($giftCardGroups);
             
             // Paginate
             $totalCards = count($giftCardGroups);
@@ -546,6 +552,120 @@ class DigitalItemsController extends Controller
                 'error' => $result['error'],
             ], 400);
         }
+    }
+
+    /**
+     * Sort gift cards by priority order.
+     * 
+     * @param array $giftCardGroups
+     * @return array
+     */
+    protected function sortGiftCardsByPriority(array $giftCardGroups): array
+    {
+        // Define priority order (lower number = higher priority)
+        // Each entry maps keywords to a priority number
+        $priorityMap = [
+            // Priority 1: Amazon (US) - must check first for exact match
+            ['keywords' => ['amazon (us)', 'amazon us'], 'priority' => 1],
+            // Priority 2: Apple / iTunes
+            ['keywords' => ['apple', 'itunes', 'apple / itunes', 'apple/itunes'], 'priority' => 2],
+            // Priority 3: Google Play
+            ['keywords' => ['google play', 'googleplay'], 'priority' => 3],
+            // Priority 4: PlayStation
+            ['keywords' => ['playstation', 'play station', 'psn'], 'priority' => 4],
+            // Priority 5: Xbox
+            ['keywords' => ['xbox'], 'priority' => 5],
+            // Priority 6: Netflix
+            ['keywords' => ['netflix'], 'priority' => 6],
+            // Priority 7: Steam
+            ['keywords' => ['steam'], 'priority' => 7],
+            // Priority 8: Spotify
+            ['keywords' => ['spotify'], 'priority' => 8],
+            // Priority 9: Hulu
+            ['keywords' => ['hulu'], 'priority' => 9],
+            // Priority 10: Disney+
+            ['keywords' => ['disney+', 'disney plus', 'disney'], 'priority' => 10],
+            // Priority 11: Uber (but not Uber Eats)
+            ['keywords' => ['uber'], 'priority' => 11, 'exclude' => ['uber eats', 'ubereats']],
+            // Priority 12: Uber Eats
+            ['keywords' => ['uber eats', 'ubereats'], 'priority' => 12],
+            // Priority 13: Walmart
+            ['keywords' => ['walmart'], 'priority' => 13],
+            // Priority 14: DoorDash
+            ['keywords' => ['doordash', 'door dash'], 'priority' => 14],
+            // Priority 15: Roblox
+            ['keywords' => ['roblox'], 'priority' => 15],
+            // Priority 16: PUBG / Mobile
+            ['keywords' => ['pubg', 'pubg mobile', 'pubg / mobile'], 'priority' => 16],
+            // Priority 17: Nintendo eShop
+            ['keywords' => ['nintendo eshop', 'nintendo e-shop', 'nintendo'], 'priority' => 17],
+        ];
+
+        // Helper function to get priority for a product name
+        $getPriority = function ($productName, $countryCode = null) use ($priorityMap) {
+            $nameLower = strtolower(trim($productName));
+            $countryCodeUpper = $countryCode ? strtoupper(trim($countryCode)) : null;
+            
+            // Special case: Amazon (US) - check for exact match or US country code
+            if (stripos($nameLower, 'amazon') !== false) {
+                if (stripos($nameLower, '(us)') !== false || 
+                    stripos($nameLower, ' us') !== false ||
+                    $countryCodeUpper === 'US') {
+                    return 1; // Amazon (US)
+                }
+            }
+            
+            // Check each priority entry in order (priority 1, 2, 3...)
+            foreach ($priorityMap as $entry) {
+                $keywords = $entry['keywords'];
+                $priority = $entry['priority'];
+                $exclude = $entry['exclude'] ?? [];
+                
+                // Sort keywords by length (longer/more specific first) within this entry
+                $sortedKeywords = $keywords;
+                usort($sortedKeywords, function ($a, $b) {
+                    return strlen($b) <=> strlen($a);
+                });
+                
+                // Check if product name matches any keyword (check longer keywords first)
+                foreach ($sortedKeywords as $keyword) {
+                    if (stripos($nameLower, $keyword) !== false) {
+                        // Check if it should be excluded (e.g., "Uber" should not match "Uber Eats")
+                        $shouldExclude = false;
+                        if (!empty($exclude)) {
+                            foreach ($exclude as $excludeKeyword) {
+                                if (stripos($nameLower, $excludeKeyword) !== false) {
+                                    $shouldExclude = true;
+                                    break;
+                                }
+                            }
+                        }
+                        
+                        if (!$shouldExclude) {
+                            return $priority;
+                        }
+                    }
+                }
+            }
+            
+            // No match - assign high priority number (appears after all prioritized items)
+            return 999;
+        };
+
+        // Sort the groups
+        usort($giftCardGroups, function ($a, $b) use ($getPriority) {
+            $priorityA = $getPriority($a['productName'] ?? '', $a['countryCode'] ?? null);
+            $priorityB = $getPriority($b['productName'] ?? '', $b['countryCode'] ?? null);
+            
+            // If same priority, sort alphabetically
+            if ($priorityA === $priorityB) {
+                return strcasecmp($a['productName'] ?? '', $b['productName'] ?? '');
+            }
+            
+            return $priorityA <=> $priorityB;
+        });
+
+        return $giftCardGroups;
     }
 }
 
