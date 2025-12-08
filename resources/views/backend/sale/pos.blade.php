@@ -30,7 +30,21 @@
     }
     /* Hide Bootstrap backdrop for register modals - we use custom backdrop */
     body.modal-open .modal-backdrop {
-        z-index: 99998 !important;
+        z-index: 1040 !important;
+    }
+    
+    /* Card/QR modal specific styling to fix backdrop issues */
+    #card-qr-modal {
+        z-index: 1050 !important;
+    }
+    #card-qr-modal .modal-dialog {
+        z-index: 1051 !important;
+    }
+    #qr-payment-modal {
+        z-index: 1050 !important;
+    }
+    #qr-payment-modal .modal-dialog {
+        z-index: 1051 !important;
     }
     
     body{font-family:'Inter',sans-serif}
@@ -3340,7 +3354,7 @@
                 </div>
 
                 <!-- Card/QR selection modal - redesigned (Figma) -->
-                <div id="card-qr-modal" tabindex="-1" role="dialog" aria-labelledby="cardQrLabel" aria-hidden="true" class="modal fade text-left">
+                <div id="card-qr-modal" tabindex="-1" role="dialog" aria-labelledby="cardQrLabel" aria-hidden="true" data-backdrop="true" data-keyboard="true" class="modal fade text-left">
                     <div role="document" class="modal-dialog" style="max-width: 519px;">
                         <div class="modal-content" style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0; border-radius: 16px; background: var(--Greyscale-0, #FFF);">
                             <!-- Header -->
@@ -3447,7 +3461,7 @@
                 </style>
 
                 <!-- QR Payment Modal - redesigned (Figma) -->
-                <div id="qr-payment-modal" tabindex="-1" role="dialog" aria-labelledby="qrPaymentLabel" aria-hidden="true" class="modal fade text-left">
+                <div id="qr-payment-modal" tabindex="-1" role="dialog" aria-labelledby="qrPaymentLabel" aria-hidden="true" data-backdrop="true" data-keyboard="true" class="modal fade text-left">
                     <div role="document" class="modal-dialog" style="max-width: 519px;">
                         <div class="modal-content" style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0; border-radius: 16px; background: var(--Greyscale-0, #FFF);">
                             <!-- Header -->
@@ -8639,6 +8653,38 @@ $(document).ready(function(){
         $('#card-qr-modal').modal('hide');
         // Trigger credit card flow for offline terminal
         $('#credit-card-btn').trigger('click');
+    });
+
+    // Fix for card-qr-modal backdrop issue - clean up on modal show/hide
+    $('#card-qr-modal').on('show.bs.modal', function() {
+        // Remove any existing backdrops before showing new modal
+        $('.modal-backdrop').remove();
+    });
+    
+    $('#card-qr-modal').on('hidden.bs.modal', function() {
+        // Remove any lingering backdrops
+        $('.modal-backdrop').remove();
+        // Reset body state if no other modals are open
+        if ($('.modal.show').length === 0) {
+            $('body').removeClass('modal-open');
+            $('body').css('padding-right', '');
+        }
+    });
+    
+    // Also fix for qr-payment-modal
+    $('#qr-payment-modal').on('show.bs.modal', function() {
+        // Remove any existing backdrops before showing new modal
+        $('.modal-backdrop').remove();
+    });
+    
+    $('#qr-payment-modal').on('hidden.bs.modal', function() {
+        // Remove any lingering backdrops
+        $('.modal-backdrop').remove();
+        // Reset body state if no other modals are open
+        if ($('.modal.show').length === 0) {
+            $('body').removeClass('modal-open');
+            $('body').css('padding-right', '');
+        }
     });
 
 </script>
