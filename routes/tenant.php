@@ -61,6 +61,7 @@ use App\Http\Controllers\BarcodeController;
 use App\Http\Controllers\InvoiceSettingController;
 use App\Http\Controllers\LabelsController;
 use App\Http\Controllers\WalletController;
+use App\Http\Controllers\HelpCenterController;
 
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
@@ -615,6 +616,10 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
             Route::prefix('setting')->name('settings.')->group(function () {
                 Route::resource('invoice', InvoiceSettingController::class);
             });
+
+            // Help Center Routes
+            Route::get('help-center', [HelpCenterController::class, 'index'])->name('help-center.index');
+            Route::get('help-center/article/{articleId}', [HelpCenterController::class, 'show'])->name('help-center.show');
 
             Route::get('/barcodes/set_default/{id}', [BarcodeController::class, 'setDefault']);
             Route::controller(BarcodeController::class)->group(function () {
