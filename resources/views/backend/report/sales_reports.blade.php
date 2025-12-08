@@ -7,8 +7,8 @@
     <div class="container-fluid">
         <!-- Sales Reports Header -->
         <div class="sales-reports-header">
-            <h1 class="sales-reports-title">{{__('db.Sales Reports')}}</h1>
-            <p class="sales-reports-subtitle">{{__('db.Manage your store locations, branches, and finances')}}</p>
+            <h1 class="sales-reports-title">Sales Reports</h1>
+            <p class="sales-reports-subtitle">Manage your store locations, branches, and finances</p>
         </div>
 
         <!-- Tab Navigation -->
@@ -42,14 +42,14 @@
                                 <div class="sales-reports-filter-item">
                                     <label class="sales-reports-filter-label">{{__('db.Warehouse')}}</label>
                                     <select class="selectpicker form-control" id="daily-warehouse-id" name="warehouse_id" data-live-search="true">
-                                        <option value="0">{{__('db.All Locations')}}</option>
+                                        <option value="0">All Locations</option>
                                         @foreach($lims_warehouse_list as $warehouse)
                                         <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
                                         @endforeach
                                     </select>
                                 </div>
                                 <div class="sales-reports-filter-item">
-                                    <label class="sales-reports-filter-label">{{__('db.Year')}}</label>
+                                    <label class="sales-reports-filter-label">Year</label>
                                     <select class="form-control" id="daily-year">
                                         @for($i = date('Y'); $i >= date('Y') - 5; $i--)
                                         <option value="{{$i}}" {{ $i == $year ? 'selected' : '' }}>{{$i}}</option>
@@ -77,11 +77,11 @@
                             <table class="table sales-reports-table" id="daily-sale-table">
                                 <thead>
                                     <tr>
-                                        <th>{{__('db.Date')}}</th>
+                                        <th>Date</th>
                                         <th>{{__('db.Order Discount')}}</th>
                                         <th>{{__('db.Product Tax')}}</th>
                                         <th>{{__('db.Order Tax')}}</th>
-                                        <th>{{__('db.Grand Total')}}</th>
+                                        <th>Grand Total</th>
                                     </tr>
                                 </thead>
                                 <tbody id="daily-sale-tbody">
