@@ -927,7 +927,7 @@ nav.navbar .badge.notification-number {
                   <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
                         <div class="name"><strong style="color:#161924">Today's Sales</strong></div>
-                      <button type="button" class="metric-details-btn">See Details</button>
+                      <!-- <button type="button" class="metric-details-btn">See Details</button> -->
                     </div>
                     <div class="count-number todays-sales-data" style="color:#0D141D;">
                       ${{number_format((float)($todays_sales ?? 0),$general_setting->decimal, '.', ',')}}
@@ -938,7 +938,7 @@ nav.navbar .badge.notification-number {
                   <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
                         <div class="name"><strong style="color:#161924">MTD Sales</strong></div>
-                      <button type="button" class="metric-details-btn">See Details</button>
+                      <!-- <button type="button" class="metric-details-btn">See Details</button> -->
                     </div>
                     <div class="count-number mtd-sales-data" style="color:#0D141D;">
                       ${{number_format((float)($mtd_sales ?? 0),$general_setting->decimal, '.', ',')}}
@@ -949,7 +949,7 @@ nav.navbar .badge.notification-number {
                   <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
                         <div class="name"><strong style="color:#161924">Wallet Balance</strong></div>
-                      <button type="button" class="metric-details-btn">See Details</button>
+                      <!-- <button type="button" class="metric-details-btn">See Details</button> -->
                     </div>
                     <div class="count-number wallet-balance-data" style="color:#0D141D;">
                       ${{number_format((float)($wallet_balance ?? 0),$general_setting->decimal, '.', ',')}}
@@ -962,7 +962,7 @@ nav.navbar .badge.notification-number {
                   <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
                         <div class="name"><strong style="color:#161924">Total Expenses</strong></div>
-                      <button type="button" class="metric-details-btn">See Details</button>
+                      <!-- <button type="button" class="metric-details-btn">See Details</button> -->
                     </div>
                     <div class="count-number expense-data" style="color:#0D141D;">
                       ${{number_format((float)$expense,$general_setting->decimal, '.', ',')}}
@@ -973,7 +973,7 @@ nav.navbar .badge.notification-number {
                   <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
                         <div class="name"><strong style="color:#161924">Net Profit</strong></div>
-                      <button type="button" class="metric-details-btn">See Details</button>
+                      <!-- <button type="button" class="metric-details-btn">See Details</button> -->
                     </div>
                     <div class="count-number profit-data" style="color:#0D141D;">
                       ${{number_format((float)$profit,$general_setting->decimal, '.', ',')}}
@@ -984,7 +984,7 @@ nav.navbar .badge.notification-number {
                   <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
                         <div class="name"><strong style="color:#161924">Stock Value</strong></div>
-                      <button type="button" class="metric-details-btn">See Details</button>
+                      <!-- <button type="button" class="metric-details-btn">See Details</button> -->
                     </div>
                     <div class="count-number stock-value-data" style="color:#0D141D;">
                       ${{number_format((float)($stock_value ?? 0),$general_setting->decimal, '.', ',')}}
@@ -1001,7 +1001,7 @@ nav.navbar .badge.notification-number {
                   <div style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Sales Channel</div>
                   <div class="timeframe-label" style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Last 7 days</div>
                   <button type="button" style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px solid #E5E7EB; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex; border: none; cursor: pointer;">
-                    <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word;">See Details</div>
+                    <!-- <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word;">See Details</div> -->
                   </button>
                   </div>
                 <div style="align-self: stretch; flex: 1 1 0; padding: 20px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex; gap: 22px;">
@@ -1072,7 +1072,7 @@ nav.navbar .badge.notification-number {
                   <div style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Payment Methods</div>
                   <div class="timeframe-label" style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Last 7 days</div>
                   <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex;">
-                    <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word;">See Details</div>
+                    <!-- <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word;">See Details</div> -->
                   </div>
                 </div>
                 
@@ -1194,7 +1194,7 @@ nav.navbar .badge.notification-number {
                   <div style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Sales Summary</div>
                   <div class="timeframe-label" style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Last 7 days</div>
                   <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex;">
-                    <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word;">See Details</div>
+                    <!-- <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word;">See Details</div> -->
                   </div>
                 </div>
                 
@@ -1544,7 +1544,7 @@ nav.navbar .badge.notification-number {
                   <div style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Top Physical Products</div>
                   <div style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Last 7 days</div>
                   <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
-                    <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div>
+                    <!-- <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div> -->
                   </div>
                 </div>
                 <div style="align-self: stretch; flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
@@ -1602,7 +1602,7 @@ nav.navbar .badge.notification-number {
                   <div style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Top Digital Products</div>
                   <div style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Last 7 days</div>
                   <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
-                    <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div>
+                    <!-- <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div> -->
                   </div>
                 </div>
                 <div style="align-self: stretch; flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
@@ -1663,7 +1663,7 @@ nav.navbar .badge.notification-number {
                   <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex">
                     <div style="flex: 1 1 0; color: #030712; font-size: 24px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 28.80px; word-wrap: break-word">{{number_format((float)($slow_moving_count ?? 0), 0, '.', ',')}} items</div>
                     <div style="height: 32px; padding-left: 12px; padding-right: 12px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 8px; outline: 1px #E5E7EB solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 8px; display: flex">
-                      <div style="text-align: center; color: #030712; font-size: 10px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div>
+                      <!-- <div style="text-align: center; color: #030712; font-size: 10px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div> -->
                     </div>
                   </div>
                 </div>
@@ -1674,7 +1674,7 @@ nav.navbar .badge.notification-number {
                   <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex">
                     <div style="flex: 1 1 0; color: #030712; font-size: 24px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 28.80px; word-wrap: break-word">{{number_format((float)($low_stock_count ?? 0), 0, '.', ',')}} SKUs</div>
                     <div style="height: 32px; padding-left: 12px; padding-right: 12px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 8px; outline: 1px #E5E7EB solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 8px; display: flex">
-                      <div style="text-align: center; color: #030712; font-size: 10px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div>
+                      <!-- <div style="text-align: center; color: #030712; font-size: 10px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div> -->
                     </div>
                   </div>
                 </div>
@@ -1685,7 +1685,7 @@ nav.navbar .badge.notification-number {
                   <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex">
                     <div style="flex: 1 1 0; color: #030712; font-size: 24px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 28.80px; word-wrap: break-word">{{number_format((float)($out_of_stock_count ?? 0), 0, '.', ',')}} SKUs</div>
                     <div style="height: 32px; padding-left: 12px; padding-right: 12px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 8px; outline: 1px #E5E7EB solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 8px; display: flex">
-                      <div style="text-align: center; color: #030712; font-size: 10px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div>
+                      <!-- <div style="text-align: center; color: #030712; font-size: 10px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div> -->
                     </div>
                   </div>
                 </div>
@@ -1699,7 +1699,7 @@ nav.navbar .badge.notification-number {
                 <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
                   <div style="color: #161924; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">Open Purchase Orders</div>
                   <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
-                    <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div>
+                    <!-- <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div> -->
                       </div>
                   </div>
                 <div style="align-self: stretch; flex-direction: column; gap: 12px; display: flex">
@@ -1712,7 +1712,7 @@ nav.navbar .badge.notification-number {
                 <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
                   <div style="color: #161924; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">Pending Refunds</div>
                   <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
-                    <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div>
+                    <!-- <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div> -->
                       </div>
                   </div>
                 <div style="align-self: stretch; flex-direction: column; gap: 12px; display: flex">
@@ -1725,7 +1725,7 @@ nav.navbar .badge.notification-number {
                 <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
                   <div style="color: #161924; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; letter-spacing: -0.14px;">Unpaid Invoices</div>
                   <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
-                    <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div>
+                    <!-- <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div> -->
                       </div>
                   </div>
                 <div style="align-self: stretch; flex-direction: column; gap: 12px; display: flex">
@@ -1738,7 +1738,7 @@ nav.navbar .badge.notification-number {
                 <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
                   <div style="color: #161924; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; letter-spacing: -0.14px;">Register Status</div>
                   <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
-                    <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div>
+                    <!-- <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div> -->
             </div>
                   </div>
                 <div style="align-self: stretch; gap: 8px; align-items: center; display: flex">
@@ -1756,7 +1756,7 @@ nav.navbar .badge.notification-number {
                   <div style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Customer Insights</div>
                   <div style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Last 7 days</div>
                   <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
-                    <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div>
+                    <!-- <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div> -->
                   </div>
               </div>
                 <div style="align-self: stretch; flex: 1 1 0; padding: 20px; flex-direction: column; gap: 20px; justify-content: center; display: flex">
@@ -1811,7 +1811,7 @@ nav.navbar .badge.notification-number {
                   <div style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Top Spenders</div>
                   <div style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Last 7 days</div>
                   <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
-                    <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div>
+                    <!-- <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div> -->
                   </div>
               </div>
                 <div style="align-self: stretch; flex-direction: column; display: flex">
