@@ -1,0 +1,863 @@
+@extends('backend.layout.main')
+@section('content')
+
+<x-validation-error fieldName="name" />
+<x-success-message key="message" />
+<x-error-message key="not_permitted" />
+
+@push('styles')
+<style>
+    /* Font imports (Inter available via Google Fonts; Geist as optional local fallback) */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+    /* Global font override */
+    body, button, input, select, textarea, .modal, .modal * {
+        font-family: 'Geist', 'Inter', sans-serif !important;
+    }
+
+    /* Modal Z-Index Fixes */
+    #createModal,
+    #importWarehouse,
+    #editModal {
+        z-index: 1050 !important;
+    }
+    
+    #createModal .modal-dialog,
+    #importWarehouse .modal-dialog,
+    #editModal .modal-dialog {
+        z-index: 1051 !important;
+        position: relative;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(100% - 1rem);
+    }
+    
+    #createModal .modal-content,
+    #importWarehouse .modal-content {
+        width: 100%;
+    }
+    
+    #createModal .modal-content,
+    #importWarehouse .modal-content,
+    #editModal .modal-content {
+        z-index: 1052 !important;
+        position: relative;
+    }
+    
+    .modal-backdrop {
+        z-index: 1040 !important;
+    }
+    
+    /* Ensure buttons are clickable */
+    #add-location-btn,
+    #import-csv-btn {
+        pointer-events: auto !important;
+        position: relative;
+        z-index: 10;
+    }
+</style>
+@endpush
+
+<section style="padding: 0; font-family: Geist">
+    <!-- Breadcrumb -->
+    <div style="align-self: stretch; height: 32px; padding-left: 20px; padding-right: 20px; padding-top: 4px; padding-bottom: 4px; background: #F3F4F6; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; display: inline-flex; width: 100%; margin: 0; margin-top: 0; border-bottom: 1px solid #e5e7eb;">
+        <div style="justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex">
+            <div style="justify-content: center; display: flex; flex-direction: column; color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word">MENU</div>
+            <div style="width: 16px; height: 16px; position: relative; display: flex; align-items: center; justify-content: center">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 4L10 8L6 12" stroke="#6A7282" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div style="justify-content: center; display: flex; flex-direction: column; color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word">SETTINGS</div>
+            <div style="width: 16px; height: 16px; position: relative; display: flex; align-items: center; justify-content: center">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 4L10 8L6 12" stroke="#6A7282" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div style="height: 20px; padding-left: 8px; padding-right: 8px; padding-top: 6px; padding-bottom: 6px; background: white; box-shadow: 0px 1px 1.5px rgba(44, 54, 53, 0.03); overflow: hidden; border-radius: 4px; outline: 1px #E5E7EB solid; outline-offset: -1px; justify-content: flex-start; align-items: center; gap: 2px; display: flex">
+                <div style="justify-content: center; display: flex; flex-direction: column; color: #030712; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word">BUSINESS SETTINGS</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid" style="padding: 20px;">
+        <!-- Header -->
+        <div style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 20px; display: inline-flex; width: 100%; margin-bottom: 20px;">
+            <div style="flex: 1 1 0; align-self: stretch; overflow: hidden; border-radius: 12px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; display: inline-flex">
+                <div style="align-self: stretch; color: black; font-size: 28px; font-family: Geist, sans-serif; font-weight: 500; line-height: 33.60px; word-wrap: break-word">Business Settings</div>
+                <div style="align-self: stretch; color: var(--Text-Normal-(600), #707070); font-size: 16px; font-family: Geist, sans-serif; font-weight: 500; word-wrap: break-word">Manage your store locations, branches, and finances</div>
+            </div>
+            <div data-icon-only="False" data-show-left-icon="false" data-show-right-icon="false" data-size="Medium" data-states="Default" data-type="Primary" style="height: 40px; padding-left: 20px; padding-right: 20px; background: #2D71F8; box-shadow: 0px 5px 2.000000238418579px rgba(16, 24, 40, 0.05); overflow: hidden; border-radius: 10px; border-top: 1px rgba(255, 255, 255, 0.30) solid; justify-content: center; align-items: center; gap: 8px; display: flex; cursor: pointer;">
+                <div style="text-align: center; color: white; font-size: 14px; font-family: Public Sans, sans-serif; font-weight: 500; word-wrap: break-word">Save Changes</div>
+            </div>
+        </div>
+
+        <!-- Tab Layout -->
+        <div style="align-self: stretch; padding-bottom: 20px; padding-left: 20px; padding-right: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex; width: 100%; margin-bottom: 0;">
+            <div style="flex: 1 1 0; padding: 4px; background: #F3F4F6; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 4px; display: flex">
+                <div id="store-info-tab" style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.10); overflow: hidden; border-radius: 6px; outline: 1px #F5F5F5 solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 2px; display: flex; cursor: pointer;">
+                    <div style="color: #030712; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; word-wrap: break-word">Store Informations</div>
+                </div>
+                <div id="financial-tab" style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 2px; display: flex; cursor: pointer;">
+                    <div style="color: #303030; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; word-wrap: break-word">Financial Settings</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Full Width Horizontal Line -->
+        <div style="width: 100%; border-bottom: 1px #E5E7EB solid; margin-bottom: 20px;"></div>
+
+        <!-- Store Informations Tab Content -->
+        <div id="store-info-content" style="display: block;">
+            <!-- Header Section with Title and Buttons -->
+            <div style="display: flex; align-items: center; gap: 16px; align-self: stretch; margin-bottom: 20px;">
+                <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 1 0 0;">
+                    <div style="align-self: stretch; color: var(--text-black-900, #000); font-family: Geist, sans-serif; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.4px;">Store Locations</div>
+                    <div style="align-self: stretch; color: var(--text-normal-600, #707070); font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.14px;">List of store locations and contacts</div>
+                </div>
+                <div style="display: flex; gap: 12px; align-items: center;">
+                    <!-- Import CSV Button -->
+                    <a href="#" id="import-csv-btn" class="import-warehouse-btn" onclick="return false;" style="display: flex; height: 40px; padding: 0 20px; justify-content: center; align-items: center; gap: 8px; border-radius: 10px; border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30)); background: var(--text-black-900, #000); box-shadow: 0 0 0 1px #000, 0 0 0 2px #000, 0 5px 2px 0 rgba(16, 24, 40, 0.05); text-decoration: none; cursor: pointer; pointer-events: auto; position: relative; z-index: 1;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px; flex-shrink: 0;">
+                            <path d="M10 16.666V11.666" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M11.6667 13.3327L10 11.666L8.33337 13.3327" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M13.3333 16.6673H15.8333C16.2754 16.6674 16.6994 16.4919 17.012 16.1793C17.3246 15.8667 17.5001 15.4427 17.5 15.0007V7.45065C17.5 6.53019 16.7538 5.78403 15.8333 5.78398H10.4408C10.1648 5.78397 9.90675 5.64729 9.75167 5.41898L8.58083 3.69815C8.42574 3.47039 8.16805 3.33405 7.8925 3.33398H4.16667C3.7246 3.33386 3.30061 3.50942 2.98802 3.82201C2.67543 4.13459 2.49988 4.55859 2.5 5.00065V15.0007C2.49988 15.4427 2.67543 15.8667 2.98802 16.1793C3.30061 16.4919 3.7246 16.6674 4.16667 16.6673H6.66667" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span style="color: var(--Greyscale-0, #FFF); text-align: center; font-family: 'Public Sans', sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">Import CSV</span>
+                    </a>
+                    <!-- Add Location Button -->
+                    <a href="#" id="add-location-btn" class="add-warehouse-btn" onclick="return false;" style="display: flex; height: 40px; padding: 0 20px; justify-content: center; align-items: center; gap: 8px; border-radius: 10px; border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30)); background: var(--Primary-500---Base, #2D71F8); box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05); text-decoration: none; cursor: pointer; pointer-events: auto; position: relative; z-index: 1;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px; flex-shrink: 0;">
+                            <path d="M4.16663 10H15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M10 4.16602V15.8327" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span style="color: var(--Greyscale-0, #FFF); text-align: center; font-family: 'Public Sans', sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">Add Location</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Search and Export Section -->
+            <div style="display: flex; padding: 20px 0; justify-content: flex-end; align-items: center; gap: 24px; align-self: stretch; margin-bottom: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px; flex: 1 0 0;">
+                    <div style="display: flex; height: 40px; padding: 0 12px 0 16px; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" style="width: 16px; height: 16px; flex-shrink: 0;">
+                            <circle cx="7.37575" cy="7.37593" r="4.70796" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M13.3389 13.3395L10.7045 10.7051" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <input type="text" id="warehouse-search" placeholder="Search by name or ID" style="flex: 1; border: none; outline: none; color: var(--Greyscale-300, #99A1AF); font-family: 'Public Sans', sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px; background: transparent;">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 12px;">
+                    <button type="button" id="export-print-btn" style="display: flex; height: 40px; padding: 0 20px; justify-content: center; align-items: center; gap: 8px; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--bg-white-0, #FFF); box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset; cursor: pointer;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px; flex-shrink: 0;">
+                            <path d="M10 14.1667V2.5" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16.6667 17.5007H3.33337" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M14.1667 10L9.99919 14.1675L5.83252 10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span style="color: var(--Greyscale-900, #030712); text-align: center; font-family: 'Public Sans', sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">Export/Print List</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px;">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; width: 100%;">
+                @foreach($lims_warehouse_all as $key=>$warehouse)
+                <?php
+                    $number_of_product = App\Models\Product_Warehouse::
+                    join('products', 'product_warehouse.product_id', '=', 'products.id')
+                    ->where([ ['product_warehouse.warehouse_id', $warehouse->id],
+                              ['products.is_active', true]
+                    ])->count();
+
+                    $stock_qty = App\Models\Product_Warehouse::
+                    join('products', 'product_warehouse.product_id', '=', 'products.id')
+                    ->where([ ['product_warehouse.warehouse_id', $warehouse->id],
+                              ['products.is_active', true]
+                    ])->sum('product_warehouse.qty');
+                    
+                    // Check if this is the first warehouse (could be considered default)
+                    $is_default = ($key == 0);
+                ?>
+                <div class="warehouse-card" data-id="{{$warehouse->id}}" style="display: flex; flex-direction: column; align-items: flex-start; justify-self: stretch; border-radius: 8px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--bg-white-0, #FFF);">
+                    <!-- Top Part -->
+                    <div style="display: flex; padding: 16px; align-items: flex-start; gap: 8px; align-self: stretch;">
+                        <!-- Left Part -->
+                        <div style="display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; flex: 1 0 0;">
+                            <div style="display: flex; height: 28px; align-items: center; gap: 8px; align-self: stretch;">
+                                <div class="warehouse-name" style="display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--Greyscale-900, #030712); text-overflow: ellipsis; font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.32px; flex: 1;">{{ $warehouse->name }}</div>
+                                @if($is_default)
+                                <div style="display: flex; height: 18px; padding: 0 8px; justify-content: center; align-items: center; gap: 10px; border-radius: 999px; border: 1px solid var(--Primary-500---Base, #2D71F8); background: var(--Primary-100, #DBE8FE); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--Primary-500---Base, #2D71F8); text-overflow: ellipsis; font-family: Geist, sans-serif; font-size: 10px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.3px;">Default</div>
+                                @endif
+                            </div>
+                            <div style="align-self: stretch; color: var(--text-normal-600, #707070); font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.14px;">{{ $warehouse->address }}</div>
+                        </div>
+                        <!-- Right Part (More Options) -->
+                        <div style="display: flex; width: 16px; height: 16px; padding: 0 3.665px; justify-content: center; align-items: center; cursor: pointer; position: relative;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="2" viewBox="0 0 10 2" fill="none">
+                                <path d="M9.08699 0.749488C9.08699 0.933659 8.93769 1.08296 8.75352 1.08296C8.56934 1.08296 8.42004 0.933659 8.42004 0.749488C8.42004 0.565316 8.56934 0.416016 8.75352 0.416016C8.93769 0.416016 9.08699 0.565316 9.08699 0.749488" stroke="#707070" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M5.08528 0.749488C5.08528 0.933659 4.93598 1.08296 4.75181 1.08296C4.56764 1.08296 4.41833 0.933659 4.41833 0.749488C4.41833 0.565316 4.56764 0.416016 4.75181 0.416016C4.93598 0.416016 5.08528 0.565316 5.08528 0.749488" stroke="#707070" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M1.08363 0.749488C1.08363 0.933659 0.934331 1.08296 0.750159 1.08296C0.565988 1.08296 0.416687 0.933659 0.416687 0.749488C0.416687 0.565316 0.565988 0.416016 0.750159 0.416016C0.934331 0.416016 1.08363 0.565316 1.08363 0.749488" stroke="#707070" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <!-- Dropdown Menu -->
+                            <div class="warehouse-dropdown-menu" style="display: none; position: absolute; top: 100%; right: 0; background: white; border: 1px solid #E5E7EB; border-radius: 6px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); z-index: 1000; min-width: 150px; margin-top: 4px;">
+                                <button type="button" data-id="{{$warehouse->id}}" class="open-EditWarehouseDialog btn btn-link" data-toggle="modal" data-target="#editModal" style="display: block; width: 100%; padding: 8px 12px; text-align: left; color: #030712; text-decoration: none; border: none; background: none; cursor: pointer; font-size: 14px;">
+                                    <i class="dripicons-document-edit"></i> Edit
+                                </button>
+                                <div style="border-top: 1px solid #E5E7EB; margin: 4px 0;"></div>
+                                {{ Form::open(['route' => ['warehouse.destroy', $warehouse->id], 'method' => 'DELETE', 'style' => 'margin: 0;'] ) }}
+                                <button type="submit" class="btn btn-link" onclick="return confirmDelete()" style="display: block; width: 100%; padding: 8px 12px; text-align: left; color: #d54033; text-decoration: none; border: none; background: none; cursor: pointer; font-size: 14px;">
+                                    <i class="dripicons-trash"></i> Delete
+                                </button>
+                                {{ Form::close() }}
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Bottom Part -->
+                    <div style="display: flex; padding: 16px; flex-direction: column; align-items: flex-start; gap: 16px; align-self: stretch; border-top: 1px solid var(--border-normal-100, #EFEFEF);">
+                        <div style="align-self: stretch;">
+                            <div style="align-self: stretch; color: var(--text-normal-600, #707070); font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.14px; margin-bottom: 4px;">Phone Number</div>
+                            <div style="align-self: stretch; color: var(--Primary-500---Base, #2D71F8); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.16px;">{{ $warehouse->phone }}</div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 16px; align-self: stretch;">
+                            <div style="flex: 1;">
+                                <div style="align-self: stretch; color: var(--text-normal-600, #707070); font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.14px; margin-bottom: 4px;"># of Products</div>
+                                <div style="align-self: stretch; color: var(--Primary-500---Base, #2D71F8); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.16px;">{{ number_format($number_of_product) }}</div>
+                            </div>
+                            <div style="flex: 1;">
+                                <div style="align-self: stretch; color: var(--text-normal-600, #707070); font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.14px; margin-bottom: 4px;"># of Stock</div>
+                                <div style="align-self: stretch; color: var(--Primary-500---Base, #2D71F8); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.16px;">{{ number_format($stock_qty) }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+
+        <!-- Financial Settings Tab Content -->
+        <div id="financial-content" style="display: none;">
+            <div style="padding: 20px;">
+                <div style="display: flex; flex-direction: column; gap: 16px; align-self: stretch;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; align-self: stretch;">
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <div style="color: #030712; font-size: 24px; font-weight: 500; line-height: 120%;">Currencies Used</div>
+                            <div style="color: #6A7282; font-size: 14px; font-weight: 400; line-height: 150%;">List of currency options that you can use</div>
+                        </div>
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                            <div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #E5E7EB; border-radius: 10px; background: #FFF; box-shadow: 0 1.5px 0.5px rgba(255,255,255,0.3) inset;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" style="width: 16px; height: 16px;">
+                                    <circle cx="7.37575" cy="7.37593" r="4.70796" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M13.3389 13.3395L10.7045 10.7051" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <input type="text" placeholder="Search by name or ID" style="border: none; outline: none; font-size: 14px; color: #99A1AF; background: transparent; min-width: 220px;">
+                            </div>
+                            <button type="button" style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1.5px 0.5px rgba(255,255,255,0.3) inset; cursor: pointer;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px;">
+                                    <path d="M10 14.1667V2.5" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M16.6667 17.5007H3.33337" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14.1667 10L9.99919 14.1675L5.83252 10" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span style="font-size: 14px; font-weight: 500; color: #030712;">Export/Print List</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" style="width: 16px; height: 16px;">
+                                    <path d="M4 6L8 10L12 6" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; width: 100%;">
+                        <a href="{{ route('currency.index') }}" style="text-decoration: none;">
+                            <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; height: 120px; border: 1px dashed #AAC7FF; border-radius: 12px; background: #F7FAFF; color: #2D71F8; cursor: pointer;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                    <path d="M16 6.66699V25.3337" stroke="#2D71F8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M6.66663 16H25.3333" stroke="#2D71F8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <div style="font-size: 14px; font-weight: 500;">Add new currency</div>
+                            </div>
+                        </a>
+
+                        @foreach($currencies as $currency)
+                        <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid #E5E7EB; border-radius: 12px; background: #FFF; box-shadow: 0 1px 1px rgba(16, 24, 40, 0.05);">
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                                <div style="font-size: 16px; font-weight: 600; color: #030712; line-height: 140%;">{{ $currency->name }} / {{ $currency->code }}</div>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    @if(isset($general_setting) && $general_setting->currency == $currency->id)
+                                    <span style="padding: 2px 8px; border-radius: 999px; border: 1px solid #2D71F8; background: #DBE8FE; color: #2D71F8; font-size: 11px; font-weight: 600; line-height: 150%;">Default</span>
+                                    @endif
+                                    <span style="color: #707070; font-size: 20px; line-height: 20px; cursor: pointer;">•••</span>
+                                </div>
+                            </div>
+                            <div style="color: #6A7282; font-size: 14px; font-weight: 500; line-height: 150%;">Exchange Rate 1:{{ rtrim(rtrim(number_format($currency->exchange_rate, 4, '.', ''), '0'), '.') }}</div>
+                        </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+
+            <div style="padding: 20px 20px 0;">
+                <div style="display: flex; flex-direction: column; gap: 16px; align-self: stretch;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; align-self: stretch;">
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <div style="color: #030712; font-size: 24px; font-weight: 500; line-height: 120%;">Tax Configuration</div>
+                            <div style="color: #6A7282; font-size: 14px; font-weight: 400; line-height: 150%;">Manage tax rates available across invoices and POS</div>
+                        </div>
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                            <button type="button" onclick="window.location='{{ route('tax.index') }}';" style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1.5px 0.5px rgba(255,255,255,0.3) inset; cursor: pointer; text-decoration: none;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px;">
+                                    <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span style="font-size: 14px; font-weight: 500; color: #030712;">Manage Taxes</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; width: 100%;">
+                        <a href="{{ route('tax.index') }}" style="text-decoration: none;">
+                            <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; height: 120px; border: 1px dashed #AAC7FF; border-radius: 12px; background: #F7FAFF; color: #2D71F8; cursor: pointer;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                    <path d="M16 6.66699V25.3337" stroke="#2D71F8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M6.66663 16H25.3333" stroke="#2D71F8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <div style="font-size: 14px; font-weight: 500;">Add new tax</div>
+                            </div>
+                        </a>
+
+                        @foreach($taxes as $tax)
+                        <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid #E5E7EB; border-radius: 12px; background: #FFF; box-shadow: 0 1px 1px rgba(16, 24, 40, 0.05);">
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                                <div style="font-size: 16px; font-weight: 600; color: #030712; line-height: 140%;">{{ $tax->name }}</div>
+                                <span style="color: #707070; font-size: 20px; line-height: 20px; cursor: pointer;">•••</span>
+                            </div>
+                            <div style="color: #6A7282; font-size: 14px; font-weight: 500; line-height: 150%;">Rate: {{ rtrim(rtrim(number_format($tax->rate, 2, '.', ''), '0'), '.') }}%</div>
+                        </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Create Modal -->
+<div id="createModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
+  <div role="document" class="modal-dialog" style="display: flex; align-items: center; justify-content: center; min-height: calc(100% - 1rem); margin: auto;">
+    <div class="modal-content" style="display: flex; width: 656px; flex-direction: column; align-items: flex-start; flex-shrink: 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); margin: auto; font-family: 'Geist', 'Inter', sans-serif;">
+        {!! Form::open(['route' => 'warehouse.store', 'method' => 'post', 'style' => 'display: flex; flex-direction: column; width: 100%;']) !!}
+      <div class="modal-header" style="display: flex; padding: 24px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB); width: 100%;">
+        <h5 id="exampleModalLabel" class="modal-title" style="flex: 1 0 0; color: var(--Greyscale-900, #030712); font-family: Geist; font-size: 18px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.36px; margin: 0;">Add Location</h5>
+        <button type="button" id="close-modal-btn" data-dismiss="modal" aria-label="Close" class="close" style="width: 20px; height: 20px; aspect-ratio: 1/1; border: none; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; position: relative;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="pointer-events: none;">
+            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" style="width: 100%;">
+          <div class="form-group" style="display: flex; height: 75px; flex-direction: column; align-items: flex-start; gap: 6px; align-self: stretch;">
+            <label style="display: flex; height: 21px; flex-direction: column; justify-content: center; flex-shrink: 0; align-self: stretch; color: var(--Greyscale-900, #030712); font-family: 'Public Sans'; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px; margin: 0;">Location Name*</label>
+            <input type="text" placeholder="Enter location name" name="name" required="required" class="form-control" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
+          </div>
+          <div class="form-group" style="display: flex; height: 75px; flex-direction: column; align-items: flex-start; gap: 6px; align-self: stretch;">
+            <label style="display: flex; height: 21px; flex-direction: column; justify-content: center; flex-shrink: 0; align-self: stretch; color: var(--Greyscale-900, #030712); font-family: 'Public Sans'; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px; margin: 0;">{{__('db.Phone Number')}} *</label>
+            <input type="text" name="phone" placeholder="Enter phone number" class="form-control" required style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
+          </div>
+          <div class="form-group" style="display: flex; height: 75px; flex-direction: column; align-items: flex-start; gap: 6px; align-self: stretch;">
+            <label style="display: flex; height: 21px; flex-direction: column; justify-content: center; flex-shrink: 0; align-self: stretch; color: var(--Greyscale-900, #030712); font-family: 'Public Sans'; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px; margin: 0;">{{__('db.Email')}}</label>
+            <input type="email" name="email" placeholder="Enter email address" class="form-control" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px; align-self: stretch;">
+            <label style="display: flex; height: 21px; flex-direction: column; justify-content: center; flex-shrink: 0; align-self: stretch; color: var(--Greyscale-900, #030712); font-family: 'Public Sans'; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px; margin: 0;">{{__('db.Address')}} *</label>
+            <textarea required class="form-control" rows="3" name="address" placeholder="Enter address" style="display: flex; min-height: 48px; padding: 8px 12px; align-items: flex-start; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px; resize: vertical;"></textarea>
+          </div>
+      </div>
+      <div class="modal-footer" style="display: flex; padding: 24px; align-items: flex-start; gap: 16px; align-self: stretch; border-top: 1px solid var(--border-normal-100, #EFEFEF); width: 100%;">
+        <button type="submit" id="submit-location-btn" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30)); background: var(--Greyscale-200, #D1D5DC); box-shadow: 0 0 0 1px #D1D5DC, 0 0 0 2px #BFC3CA, 0 5px 2px 0 rgba(16, 24, 40, 0.05); color: var(--Greyscale-0, #FFF); text-align: center; font-family: Geist; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px; border: none; cursor: pointer;">Add New Location</button>
+      </div>
+      {{ Form::close() }}
+    </div>
+  </div>
+</div>
+
+<!-- Import Modal -->
+<div id="importWarehouse" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left" style="z-index: 1050; font-family: Geist">
+  <div role="document" class="modal-dialog" style="display: flex; align-items: center; justify-content: center; min-height: calc(100% - 1rem); margin: auto; z-index: 1051; position: relative;">
+    <div class="modal-content" style="display: flex; width: 656px; flex-direction: column; align-items: flex-start; flex-shrink: 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); margin: auto; z-index: 1052; position: relative; font-family: 'Geist', 'Inter', sans-serif;">
+        {!! Form::open(['route' => 'warehouse.import', 'method' => 'post', 'files' => true, 'style' => 'display: flex; flex-direction: column; width: 100%;']) !!}
+      <div class="modal-header" style="display: flex; padding: 24px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB); width: 100%;">
+        <h5 id="exampleModalLabel" class="modal-title" style="flex: 1 0 0; color: var(--Greyscale-900, #030712); font-family: Geist; font-size: 18px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.36px; margin: 0;">{{__('db.Import Warehouse')}}</h5>
+        <button type="button" id="close-import-modal-btn" data-dismiss="modal" aria-label="Close" class="close" style="width: 20px; height: 20px; aspect-ratio: 1/1; border: none; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; position: relative;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="pointer-events: none;">
+            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" style="display: flex; padding: 24px; flex-direction: column; align-items: flex-start; gap: 24px; align-self: stretch;">
+        <!-- Upload Section -->
+        <div style="display: flex; padding: 16px 24px 16px 16px; align-items: center; gap: 16px; align-self: stretch; border-radius: 16px; border: 1px solid var(--Greyscale-100, #E5E7EB); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);">
+          <div style="display: flex; width: 64px; padding: 16px; flex-direction: column; justify-content: center; align-items: center; align-self: stretch; aspect-ratio: 1/1; border-radius: 8px; background: var(--Greyscale-50, #F3F4F6);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <path d="M28 6H4C3.73478 6 3.48043 6.10536 3.29289 6.29289C3.10536 6.48043 3 6.73478 3 7V24C3 24.5304 3.21071 25.0391 3.58579 25.4142C3.96086 25.7893 4.46957 26 5 26H27C27.5304 26 28.0391 25.7893 28.4142 25.4142C28.7893 25.0391 29 24.5304 29 24V7C29 6.73478 28.8946 6.48043 28.7071 6.29289C28.5196 6.10536 28.2652 6 28 6ZM5 14H10V18H5V14ZM12 14H27V18H12V14ZM27 8V12H5V8H27ZM5 20H10V24H5V20ZM27 24H12V20H27V24Z" fill="#707070"/>
+            </svg>
+          </div>
+          <div style="display: flex; align-items: center; gap: 16px; flex: 1 0 0;">
+            <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex: 1 0 0;">
+              <div style="color: var(--Greyscale-800, #161924); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 500; line-height: 150%; letter-spacing: -0.16px;" id="file-name-display">Upload CSV file</div>
+              <div style="width: 233px; color: var(--Greyscale-600, #5A5C66); font-family: Geist; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">Formats allowed is .CSV</div>
+            </div>
+            <label for="csv-file-input" style="display: flex; height: 36px; padding: 0 16px; justify-content: center; align-items: center; gap: 8px; border-radius: 9px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset; color: var(--Greyscale-900, #030712); text-align: center; font-family: Geist; font-size: 12px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.12px; cursor: pointer;">
+              Upload
+              {{Form::file('file', array('id' => 'csv-file-input', 'class' => 'form-control','required', 'style' => 'display: none;', 'accept' => '.csv'))}}
+            </label>
+          </div>
+        </div>
+        
+        <!-- Instructions Section -->
+        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; align-self: stretch;">
+          <div style="display: flex; width: 584px; height: 21px; flex-direction: column; justify-content: center; color: var(--Greyscale-70, #434343); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.32px;">File formatting instructions</div>
+          <ul style="align-self: stretch; color: var(--Greyscale-400, #6A7282); font-family: Inter; font-size: 14px; font-style: normal; font-weight: 400; line-height: 150%; padding-left: 20px; margin: 0;">
+            <li>The correct column order is (name*, phone, email, address*, city*, state, postal_code, country)</li>
+            <li>Download and modify the sample file below to make sure the .CSV file meet the requirements</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer" style="display: flex; padding: 24px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 24px; align-self: stretch; border-top: 1px solid var(--Greyscale-100, #E5E7EB);">
+        <div style="display: flex; gap: 16px; align-self: stretch;">
+          <button type="submit" id="submit-import-btn" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30)); background: var(--Primary-500---Base, #2D71F8); box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05); color: var(--Greyscale-0, #FFF); text-align: center; font-family: Geist; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px; border: none; cursor: pointer;">Import CSV</button>
+          <a href="sample_file/sample_warehouse.csv" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; align-self: stretch; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset; text-decoration: none; cursor: pointer;">
+            <div style="display: flex; width: 20px; height: 20px; justify-content: center; align-items: center;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px; flex-shrink: 0;">
+                <path d="M10.0002 14.1667V2.5" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16.6668 17.5007H3.3335" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14.1667 10L9.99919 14.1675L5.83252 10" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span style="color: var(--Greyscale-900, #030712); text-align: center; font-family: Geist; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">Download Sample CSV</span>
+          </a>
+        </div>
+      </div>
+      {{ Form::close() }}
+    </div>
+  </div>
+</div>
+
+<!-- Edit Modal (reused from warehouse/create.blade.php) -->
+<div id="editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left" style="z-index: 1050;">
+  <div role="document" class="modal-dialog" style="z-index: 1051; position: relative;">
+    <div class="modal-content" style="z-index: 1052; position: relative;">
+        {!! Form::open(['route' => ['warehouse.update',1], 'method' => 'put']) !!}
+      <div class="modal-header">
+        <h5 id="exampleModalLabel" class="modal-title"> {{__('db.Update Warehouse')}}</h5>
+        <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+      </div>
+      <div class="modal-body">
+        <p class="italic"><small>{{__('db.The field labels marked with * are required input fields')}}.</small></p>
+          <div class="form-group">
+            <input type="hidden" name="warehouse_id">
+            <label>{{__('db.name')}} *</label>
+            <input type="text" placeholder="{{ __('db.Type WareHouse Name') }}" name="name" required="required" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>{{__('db.Phone Number')}} *</label>
+            <input type="text" name="phone" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>{{__('db.Email')}}</label>
+            <input type="email" name="email" placeholder="example@example.com" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>{{__('db.Address')}} *</label>
+            <textarea class="form-control" rows="3" name="address" required></textarea>
+          </div>
+          <div class="form-group">
+            <input type="submit" value="{{__('db.submit')}}" class="btn btn-primary">
+          </div>
+      </div>
+      {{ Form::close() }}
+    </div>
+  </div>
+</div>
+
+@endsection
+
+@push('scripts')
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("ul#setting").siblings('a').attr('aria-expanded','true');
+        $("ul#setting").addClass("show");
+        $("ul#setting #business-setting-menu").addClass("active");
+        
+        // Initialize modal with backdrop click enabled
+        $('#createModal').modal({
+            backdrop: true,
+            keyboard: true,
+            show: false
+        });
+        
+        // Handle close button click - ensure it works
+        $(document).on('click', '#close-modal-btn', function(e) {
+            console.log('Close button clicked');
+            $('#createModal').modal('hide');
+        });
+        
+        // Fallback handler for direct clicks
+        $('#close-modal-btn').click(function(e) {
+            console.log('Close button clicked (fallback)');
+            $('#createModal').modal('hide');
+        });
+        
+        // Also handle when modal is shown - reattach handlers
+        $('#createModal').on('shown.bs.modal', function() {
+            $('#close-modal-btn').off('click').on('click', function(e) {
+                console.log('Close button clicked (after modal shown)');
+                $('#createModal').modal('hide');
+            });
+        });
+        
+        // Handle backdrop click to close modal
+        $('#createModal').on('click', function(e) {
+            if ($(e.target).hasClass('modal') || $(e.target).hasClass('modal-dialog')) {
+                $('#createModal').modal('hide');
+            }
+        });
+        
+        // Prevent modal content clicks from closing the modal
+        $('#createModal .modal-content').on('click', function(e) {
+            e.stopPropagation();
+        });
+        
+        // Initialize import modal with backdrop click enabled
+        $('#importWarehouse').modal({
+            backdrop: true,
+            keyboard: true,
+            show: false
+        });
+        
+        // Handle import modal close button click
+        $(document).on('click', '#close-import-modal-btn', function(e) {
+            console.log('Import close button clicked');
+            $('#importWarehouse').modal('hide');
+        });
+        
+        // Fallback handler for direct clicks
+        $('#close-import-modal-btn').click(function(e) {
+            console.log('Import close button clicked (fallback)');
+            $('#importWarehouse').modal('hide');
+        });
+        
+        // Also handle when import modal is shown - reattach handlers
+        $('#importWarehouse').on('shown.bs.modal', function() {
+            $('#close-import-modal-btn').off('click').on('click', function(e) {
+                console.log('Import close button clicked (after modal shown)');
+                $('#importWarehouse').modal('hide');
+            });
+        });
+        
+        // Handle backdrop click to close import modal
+        $('#importWarehouse').on('click', function(e) {
+            if ($(e.target).hasClass('modal') || $(e.target).hasClass('modal-dialog')) {
+                $('#importWarehouse').modal('hide');
+            }
+        });
+        
+        // Prevent import modal content clicks from closing the modal
+        $('#importWarehouse .modal-content').on('click', function(e) {
+            e.stopPropagation();
+        });
+        
+        // Handle file input change to update display
+        $(document).on('change', '#csv-file-input', function(e) {
+            var fileName = this.files[0] ? this.files[0].name : 'Upload CSV file';
+            $('#file-name-display').text(fileName);
+        });
+        
+        // Reset file display when import modal is closed
+        $('#importWarehouse').on('hidden.bs.modal', function () {
+            $('#file-name-display').text('Upload CSV file');
+            $('#csv-file-input').val('');
+        });
+        
+        // Handle Add Location button click - multiple event handlers for reliability
+        $(document).on('click', '#add-location-btn', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            console.log('Add Location button clicked');
+            $('#createModal').modal('show');
+            return false;
+        });
+        
+        // Also handle with direct click
+        $('#add-location-btn').on('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            console.log('Add Location button clicked (direct)');
+            $('#createModal').modal('show');
+            return false;
+        });
+        
+        // Handle Import CSV button click - multiple event handlers for reliability
+        $(document).on('click', '#import-csv-btn', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            console.log('Import CSV button clicked');
+            $('#importWarehouse').modal('show');
+            return false;
+        });
+        
+        // Also handle with direct click
+        $('#import-csv-btn').on('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            console.log('Import CSV button clicked (direct)');
+            $('#importWarehouse').modal('show');
+            return false;
+        });
+        
+        // Debug: Check if modals exist
+        console.log('createModal exists:', $('#createModal').length > 0);
+        console.log('importWarehouse exists:', $('#importWarehouse').length > 0);
+        console.log('add-location-btn exists:', $('#add-location-btn').length > 0);
+        console.log('import-csv-btn exists:', $('#import-csv-btn').length > 0);
+        
+        // Ensure Bootstrap modal is available
+        if (typeof $.fn.modal === 'undefined') {
+            console.error('Bootstrap modal plugin not loaded!');
+        } else {
+            console.log('Bootstrap modal plugin is loaded');
+        }
+        
+        // Test modal opening directly
+        window.testOpenCreateModal = function() {
+            console.log('Testing createModal.open()');
+            $('#createModal').modal('show');
+        };
+        
+        window.testOpenImportModal = function() {
+            console.log('Testing importWarehouse.open()');
+            $('#importWarehouse').modal('show');
+        };
+        
+        // Tab switching
+        $('#store-info-tab').on('click', function() {
+            $('#store-info-tab').css({
+                'background': 'white',
+                'box-shadow': '0px 1px 2px rgba(0, 0, 0, 0.10)',
+                'outline': '1px #F5F5F5 solid',
+                'color': '#030712'
+            });
+            $('#financial-tab').css({
+                'background': 'transparent',
+                'box-shadow': 'none',
+                'outline': 'none',
+                'color': '#303030'
+            });
+            $('#store-info-content').show();
+            $('#financial-content').hide();
+        });
+
+        $('#financial-tab').on('click', function() {
+            $('#financial-tab').css({
+                'background': 'white',
+                'box-shadow': '0px 1px 2px rgba(0, 0, 0, 0.10)',
+                'outline': '1px #F5F5F5 solid',
+                'color': '#030712'
+            });
+            $('#store-info-tab').css({
+                'background': 'transparent',
+                'box-shadow': 'none',
+                'outline': 'none',
+                'color': '#303030'
+            });
+            $('#store-info-content').hide();
+            $('#financial-content').show();
+        });
+
+        // Dropdown menu toggle
+        $(document).on('click', '.warehouse-dropdown-menu', function(e) {
+            e.stopPropagation();
+        });
+
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.warehouse-dropdown-menu').length && !$(e.target).closest('svg').parent().length) {
+                $('.warehouse-dropdown-menu').hide();
+            }
+        });
+
+        $('svg').parent().on('click', function(e) {
+            e.stopPropagation();
+            var menu = $(this).find('.warehouse-dropdown-menu');
+            $('.warehouse-dropdown-menu').not(menu).hide();
+            menu.toggle();
+        });
+
+        // Handle edit warehouse dialog
+        
+        // Handle edit warehouse dialog
+        $(document).on('click', '.open-EditWarehouseDialog', function() {
+            var url = "warehouse/"
+            var id = $(this).data('id').toString();
+            url = url.concat(id).concat("/edit");
+
+            $.get(url, function(data) {
+                $("#editModal input[name='name']").val(data['name']);
+                $("#editModal input[name='phone']").val(data['phone']);
+                $("#editModal input[name='email']").val(data['email']);
+                $("#editModal textarea[name='address']").val(data['address']);
+                $("#editModal input[name='warehouse_id']").val(data['id']);
+            });
+        });
+        
+        // Function to check if all required fields are filled and update button color
+        function checkFormFields() {
+            var name = $('#createModal input[name="name"]').val().trim();
+            var phone = $('#createModal input[name="phone"]').val().trim();
+            var address = $('#createModal textarea[name="address"]').val().trim();
+            var submitBtn = $('#submit-location-btn');
+            
+            if (name && phone && address) {
+                // All fields filled - make button blue
+                submitBtn.css({
+                    'background': 'var(--Primary-500---Base, #2D71F8)',
+                    'box-shadow': '0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05)'
+                });
+            } else {
+                // Not all fields filled - make button grey
+                submitBtn.css({
+                    'background': 'var(--Greyscale-200, #D1D5DC)',
+                    'box-shadow': '0 0 0 1px #D1D5DC, 0 0 0 2px #BFC3CA, 0 5px 2px 0 rgba(16, 24, 40, 0.05)'
+                });
+            }
+        }
+        
+        // Add event listeners to form fields in create modal
+        $(document).on('input', '#createModal input[name="name"], #createModal input[name="phone"], #createModal textarea[name="address"]', function() {
+            checkFormFields();
+        });
+        
+        // Check form fields when modal is shown
+        $('#createModal').on('shown.bs.modal', function () {
+            checkFormFields();
+        });
+        
+        // Clear form when create modal is closed
+        $('#createModal').on('hidden.bs.modal', function () {
+            $(this).find('form')[0].reset();
+            // Reset button to grey when modal is closed
+            $('#submit-location-btn').css({
+                'background': 'var(--Greyscale-200, #D1D5DC)',
+                'box-shadow': '0 0 0 1px #D1D5DC, 0 0 0 2px #BFC3CA, 0 5px 2px 0 rgba(16, 24, 40, 0.05)'
+            });
+        });
+        
+        // Clear form when import modal is closed
+        $('#importWarehouse').on('hidden.bs.modal', function () {
+            $(this).find('form')[0].reset();
+        });
+        
+        // Clear form when edit modal is closed
+        $('#editModal').on('hidden.bs.modal', function () {
+            $(this).find('form')[0].reset();
+        });
+        
+        function confirmDelete() {
+            if (confirm("Are you sure want to delete?")) {
+                return true;
+            }
+            return false;
+        }
+
+        // Search functionality
+        $('#warehouse-search').on('keyup', function() {
+            var searchTerm = $(this).val().toLowerCase();
+            $('.warehouse-card').each(function() {
+                var warehouseName = $(this).find('.warehouse-name').text().toLowerCase();
+                var warehouseId = $(this).data('id').toString();
+                if (warehouseName.indexOf(searchTerm) !== -1 || warehouseId.indexOf(searchTerm) !== -1) {
+                    $(this).show();
+                } else {
+                    $(this).hide();
+                }
+            });
+        });
+
+        // Export/Print functionality
+        var exportDropdownVisible = false;
+        $('#export-print-btn').on('click', function(e) {
+            e.stopPropagation();
+            
+            // Remove existing dropdown if any
+            if (exportDropdownVisible) {
+                $('.export-dropdown').remove();
+                exportDropdownVisible = false;
+                return;
+            }
+            
+            // Create a dropdown menu for export options
+            var dropdown = $('<div class="export-dropdown" style="position: absolute; background: white; border: 1px solid #E5E7EB; border-radius: 6px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); z-index: 1000; min-width: 180px; padding: 4px 0;"></div>');
+            dropdown.append('<button type="button" class="export-option" data-type="pdf" style="display: block; width: 100%; padding: 8px 16px; text-align: left; color: #030712; text-decoration: none; border: none; background: none; cursor: pointer; font-size: 14px; font-family: \'Public Sans\', sans-serif;">Export as PDF</button>');
+            dropdown.append('<button type="button" class="export-option" data-type="excel" style="display: block; width: 100%; padding: 8px 16px; text-align: left; color: #030712; text-decoration: none; border: none; background: none; cursor: pointer; font-size: 14px; font-family: \'Public Sans\', sans-serif;">Export as Excel</button>');
+            dropdown.append('<button type="button" class="export-option" data-type="csv" style="display: block; width: 100%; padding: 8px 16px; text-align: left; color: #030712; text-decoration: none; border: none; background: none; cursor: pointer; font-size: 14px; font-family: \'Public Sans\', sans-serif;">Export as CSV</button>');
+            dropdown.append('<div style="border-top: 1px solid #E5E7EB; margin: 4px 0;"></div>');
+            dropdown.append('<button type="button" class="export-option" data-type="print" style="display: block; width: 100%; padding: 8px 16px; text-align: left; color: #030712; text-decoration: none; border: none; background: none; cursor: pointer; font-size: 14px; font-family: \'Public Sans\', sans-serif;">Print</button>');
+            
+            // Position and show dropdown
+            var btnOffset = $(this).offset();
+            var btnHeight = $(this).outerHeight();
+            dropdown.css({
+                'position': 'absolute',
+                'top': btnOffset.top + btnHeight + 4,
+                'left': btnOffset.left
+            });
+            $('body').append(dropdown);
+            exportDropdownVisible = true;
+            
+            // Handle export options
+            $(document).off('click.export').on('click.export', '.export-option', function(e) {
+                e.stopPropagation();
+                var exportType = $(this).data('type');
+                if (exportType === 'print') {
+                    window.print();
+                } else {
+                    // For other export types, you can implement the export functionality
+                    // This would typically involve creating a table and exporting it
+                    alert('Export as ' + exportType.toUpperCase() + ' functionality will be implemented');
+                }
+                $('.export-dropdown').remove();
+                exportDropdownVisible = false;
+            });
+            
+            // Close dropdown when clicking outside
+            $(document).off('click.exportClose').on('click.exportClose', function(e) {
+                if (!$(e.target).closest('#export-print-btn, .export-dropdown').length) {
+                    $('.export-dropdown').remove();
+                    exportDropdownVisible = false;
+                }
+            });
+        });
+
+        @if(config('database.connections.saleprosaas_landlord') && isset($general_setting->package_id))
+            numberOfWarehouse = <?php echo json_encode(count($lims_warehouse_all))?>;
+            $.ajax({
+                type: 'GET',
+                async: false,
+                url: '{{route("package.fetchData", $general_setting->package_id)}}',
+                success: function(data) {
+                    if(data['number_of_warehouse'] > 0 && data['number_of_warehouse'] <= numberOfWarehouse) {
+                        $("a.add-warehouse-btn").addClass('d-none');
+                    }
+                }
+            });
+        @endif
+    });
+
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+</script>
+@endpush

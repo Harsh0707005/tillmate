@@ -605,6 +605,7 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
                     Route::get('pos_setting', 'posSetting')->name('setting.pos');
                     Route::post('pos_setting_store', 'posSettingStore')->name('setting.posStore');
                     Route::get('account_setting', 'accountSetting')->name('setting.account');
+                    Route::get('business_setting', 'businessSettings')->name('setting.business');
                     Route::get('empty-database', 'emptyDatabase')->name('setting.emptyDatabase');
 
                  });

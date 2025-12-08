@@ -9,6 +9,7 @@ use App\Models\Warehouse;
 use App\Models\Biller;
 use App\Models\Account;
 use App\Models\Currency;
+use App\Models\Tax;
 use App\Models\ExternalService;
 use App\Models\PosSetting;
 use App\Models\MailSetting;
@@ -838,5 +839,14 @@ class SettingController extends Controller
             $zones_array[$key]['diff_from_GMT'] = 'UTC/GMT ' . date('P', $timestamp);
         }
         return view('backend.setting.account_setting', compact('installUrl','lims_general_setting_data', 'lims_account_list', 'zones_array', 'lims_currency_list'));
+    }
+
+    public function businessSettings()
+    {
+        $lims_warehouse_all = Warehouse::where('is_active', true)->get();
+        $currencies = Currency::where('is_active', true)->get();
+        $general_setting = GeneralSetting::latest()->first();
+        $taxes = Tax::where('is_active', true)->get();
+        return view('backend.setting.business_setting', compact('lims_warehouse_all', 'currencies', 'general_setting', 'taxes'));
     }
 }
