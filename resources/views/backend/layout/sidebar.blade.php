@@ -481,9 +481,9 @@
                     ?>
                     <li id="account-setting-menu"><a href="{{route('setting.account')}}">Account Settings</a></li>
                     <li id="business-setting-menu"><a href="{{route('setting.business')}}">Business Settings</a></li>
-                    @if($general_setting_permission_active)
+                    <!-- @if($general_setting_permission_active)
                     <li id="general-setting-menu"><a href="{{route('setting.general')}}">General Settings</a></li>
-                    @endif
+                    @endif -->
                     @if($invoice_setting_permission_active || $pos_setting_permission_active)
                     <li id="invoice-pos-menu">
                         @if($invoice_setting_permission_active && $pos_setting_permission_active)
