@@ -144,52 +144,70 @@
         background: #F9FAFB !important;
     }
     
-    /* Powertranz Modal Styling */
+    /* Powertranz Modal Styling - High z-index to appear on top */
     #powertranz-integration-modal {
-        z-index: 1050;
+        z-index: 99999 !important;
+        pointer-events: auto !important;
     }
-    
+
+    #powertranz-integration-modal.show {
+        pointer-events: auto !important;
+    }
+
     #powertranz-integration-modal .modal-dialog {
         max-width: 656px;
         margin: auto;
         display: flex;
         align-items: center;
         min-height: calc(100% - 1rem);
-        z-index: 1051;
+        z-index: 99999 !important;
         position: relative;
+        pointer-events: auto !important;
     }
-    
+
     #powertranz-integration-modal .modal-dialog-centered {
         min-height: calc(100% - 1rem);
         display: flex;
         align-items: center;
+        pointer-events: auto !important;
     }
-    
+
     #powertranz-integration-modal .modal-content {
         border: none;
-        box-shadow: none;
-        z-index: 1052;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        z-index: 99999 !important;
         position: relative;
+        pointer-events: auto !important;
     }
-    
-    #powertranz-integration-modal .modal-backdrop {
-        z-index: 1049;
-    }
-    
-    #powertranz-integration-modal .modal-dialog > div {
+
+    #powertranz-integration-modal .modal-dialog > div,
+    #powertranz-integration-modal .modal-dialog > .modal-content {
         position: relative;
-        z-index: 1052;
-        pointer-events: auto;
+        z-index: 99999 !important;
+        pointer-events: auto !important;
         background: #FFF;
     }
-    
-    #powertranz-integration-modal .modal-backdrop {
-        pointer-events: auto;
-        z-index: 1049;
+
+    /* Ensure all interactive elements are clickable */
+    #powertranz-integration-modal input,
+    #powertranz-integration-modal button,
+    #powertranz-integration-modal select,
+    #powertranz-integration-modal textarea,
+    #powertranz-integration-modal form,
+    #powertranz-integration-modal label {
+        pointer-events: auto !important;
+        position: relative;
     }
-    
-    #powertranz-integration-modal .modal-dialog {
-        pointer-events: auto;
+
+    /* Fix Bootstrap backdrop z-index */
+    body.modal-open .modal-backdrop {
+        z-index: 99998 !important;
+    }
+
+    /* Hide footer when modal is open */
+    body.modal-open #account-settings-footer {
+        z-index: 1 !important;
+        pointer-events: none !important;
     }
     
     #powertranz-integration-modal .close {
@@ -235,9 +253,9 @@
         padding-bottom: 100px;
     }
     
-    /* Make sure footer is above other content */
+    /* Make sure footer is above other content but below modals */
     #account-settings-footer {
-        z-index: 1000 !important;
+        z-index: 100 !important;
     }
     
     #save-settings-btn:hover {
@@ -1065,9 +1083,9 @@
 </div>
 
 <!-- Powertranz Integration Modal -->
-<div id="powertranz-integration-modal" tabindex="-1" role="dialog" aria-labelledby="powertranzModalLabel" aria-hidden="true" class="modal fade text-left">
-    <div role="document" class="modal-dialog modal-dialog-centered">
-        <div style="width: 656px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex; max-width: 100%; margin: auto;">
+<div id="powertranz-integration-modal" tabindex="-1" role="dialog" aria-labelledby="powertranzModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false" class="modal fade text-left" style="z-index: 99999 !important;">
+    <div role="document" class="modal-dialog modal-dialog-centered" style="z-index: 99999 !important; pointer-events: auto !important;">
+        <div class="modal-content" style="width: 656px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex; max-width: 100%; margin: auto; pointer-events: auto !important; position: relative; z-index: 99999;">
             <!-- Modal Header -->
             <div style="align-self: stretch; padding: 24px; border-bottom: 1px #E5E7EB solid; justify-content: space-between; align-items: center; display: inline-flex">
                 <div style="flex: 1 1 0; justify-content: center; display: flex; flex-direction: column; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 500; line-height: 21.60px; word-wrap: break-word">Powertranz Payment Gateway Configuration</div>
@@ -1176,23 +1194,6 @@
                 </button>
             </div>
             
-            <!-- Sticky Footer -->
-            <div id="account-settings-footer" style="position: fixed; bottom: 0; left: 0; right: 0; align-self: stretch; padding: 24px; border-top: 1px #E5E7EB solid; background: white; justify-content: flex-start; align-items: center; gap: 24px; display: flex; z-index: 1050; box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05); width: 100%;">
-                <div style="flex: 1 1 0; justify-content: flex-end; align-items: center; gap: 4px; display: flex">
-                    <div style="text-align: center">
-                        <span style="color: #F14437; font-size: 16px; font-family: Geist, sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">*</span>
-                        <span style="color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word"> Required fields</span>
-                    </div>
-                </div>
-                <div style="width: 325px; justify-content: flex-start; align-items: center; gap: 24px; display: flex">
-                    <button type="button" id="cancel-settings-btn" data-icon-only="False" data-show-left-icon="false" data-show-right-icon="false" data-size="Large" data-states="Default" data-type="Secondary" style="flex: 1 1 0; height: 48px; padding-left: 24px; padding-right: 24px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 8px; display: flex; border: none; cursor: pointer;">
-                        <div style="text-align: center; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 500; word-wrap: break-word">Cancel</div>
-                    </button>
-                    <button type="submit" id="save-settings-btn" data-icon-only="False" data-show-left-icon="false" data-show-right-icon="false" data-size="Large" data-states="Default" data-type="Primary" style="flex: 1 1 0; height: 48px; padding-left: 24px; padding-right: 24px; background: #2D71F8; box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05); overflow: hidden; border-radius: 12px; border-top: 1px rgba(255, 255, 255, 0.30) solid; justify-content: center; align-items: center; gap: 8px; display: flex; border: none; cursor: pointer;">
-                        <div style="text-align: center; color: white; font-size: 16px; font-family: Geist, sans-serif; font-weight: 500; word-wrap: break-word">Save</div>
-                    </button>
-                </div>
-            </div>
             {!! Form::close() !!}
         </div>
     </div>
@@ -1930,6 +1931,35 @@
     $('#general-settings-form').on('submit', function(e) {
         // The form will submit normally via POST
         // You can add any additional validation or processing here if needed
+    });
+    
+    // Fix Powertranz modal - ensure it's clickable
+    $('#powertranz-integration-modal').on('show.bs.modal', function () {
+        // Hide the footer when modal opens
+        $('#account-settings-footer').css('z-index', '1');
+    });
+    
+    $('#powertranz-integration-modal').on('shown.bs.modal', function () {
+        // Ensure modal content is clickable
+        $(this).find('.modal-dialog').css('pointer-events', 'auto');
+        $(this).find('.modal-dialog > div').css('pointer-events', 'auto');
+        $(this).find('input, button, textarea, select').css('pointer-events', 'auto');
+        
+        // Remove any extra backdrops
+        var backdrops = $('.modal-backdrop');
+        if (backdrops.length > 1) {
+            backdrops.not(':last').remove();
+        }
+    });
+    
+    $('#powertranz-integration-modal').on('hidden.bs.modal', function () {
+        // Restore footer z-index when modal closes
+        $('#account-settings-footer').css('z-index', '100');
+        
+        // Remove any leftover backdrops
+        $('.modal-backdrop').remove();
+        $('body').removeClass('modal-open');
+        $('body').css('padding-right', '');
     });
 </script>
 @endpush
