@@ -755,6 +755,33 @@
                     </div>
                 </div>
                 
+                <!-- Hidden fields required by the controller (fields not already visible in the form) -->
+                <input type="hidden" name="currency" id="currency_hidden" value="@if($lims_general_setting_data){{$lims_general_setting_data->currency}}@endif">
+                <input type="hidden" name="without_stock" value="@if($lims_general_setting_data){{$lims_general_setting_data->without_stock ?? 'no'}}@else{{'no'}}@endif">
+                <input type="hidden" name="is_packing_slip" value="@if($lims_general_setting_data){{$lims_general_setting_data->is_packing_slip ?? '0'}}@else{{'0'}}@endif">
+                <input type="hidden" name="invoice_format" value="@if($lims_general_setting_data){{$lims_general_setting_data->invoice_format ?? 'standard'}}@else{{'standard'}}@endif">
+                <input type="hidden" name="developed_by" value="@if($lims_general_setting_data){{$lims_general_setting_data->developed_by}}@endif">
+                <input type="hidden" name="app_key" value="@if($lims_general_setting_data){{$lims_general_setting_data->app_key}}@endif">
+                <input type="hidden" name="default_discount_type" value="@if($lims_general_setting_data){{$lims_general_setting_data->default_discount_type ?? 'Flat'}}@else{{'Flat'}}@endif">
+                <input type="hidden" name="default_discount_value" value="@if($lims_general_setting_data){{$lims_general_setting_data->default_discount_value ?? '0'}}@else{{'0'}}@endif">
+                <input type="hidden" name="powertranz_id" value="@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_id}}@endif">
+                <input type="hidden" name="powertranz_password" value="@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_password}}@endif">
+                <input type="hidden" name="powertranz_hosted_page" value="@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_hosted_page}}@endif">
+                <input type="hidden" name="powertranz_page_name" value="@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_page_name}}@endif">
+                <input type="hidden" name="powertranz_details" value="@if($lims_general_setting_data){{$lims_general_setting_data->powertranz_details}}@endif">
+                
+                <!-- Save Button Section -->
+                <div style="display: flex; justify-content: flex-end; align-items: center; gap: 12px; padding: 20px 0; margin-top: 20px; border-top: 1px solid #E5E7EB;">
+                    <button type="submit" id="save-settings-btn" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; border-radius: 12px; border: none; border-top: 1px solid rgba(255, 255, 255, 0.30); background: #2D71F8; box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05); cursor: pointer; transition: all 0.2s ease;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M15.8333 17.5H4.16667C3.24619 17.5 2.5 16.7538 2.5 15.8333V4.16667C2.5 3.24619 3.24619 2.5 4.16667 2.5H13.3333L17.5 6.66667V15.8333C17.5 16.7538 16.7538 17.5 15.8333 17.5Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M14.1667 17.5V10.8333H5.83333V17.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M5.83333 2.5V6.66667H12.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span style="color: white; text-align: center; font-family: Geist, sans-serif; font-size: 16px; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">Save</span>
+                    </button>
+                </div>
+            {!! Form::close() !!}
             </div>
         </div>
         <div id="tab-content-subscriptions" class="tab-content" style="display: none; padding: 20px;">

@@ -500,6 +500,129 @@
         justify-content: center;
       }
     }
+    
+    /* Notification Icon and Dropdown Styles */
+    #notification-icon {
+      position: relative;
+      cursor: pointer;
+    }
+    
+    #notification-icon > a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--Greyscale-100, #E5E7EB);
+      background: var(--Greyscale-0, #FFF);
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      position: relative;
+    }
+    
+    #notification-icon > a:hover {
+      background: #f8f9fa;
+      border-color: #d1d5db;
+    }
+    
+    #notification-icon > a i {
+      color: #030712;
+      font-size: 16px;
+    }
+    
+    #notification-icon .badge.notification-number {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+      border-radius: 50%;
+      min-width: 18px;
+      height: 18px;
+      padding: 0.2em 0.5em;
+      font-size: 10px;
+      line-height: 1.2;
+    }
+    
+    #notification-icon .right-sidebar {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      min-width: 300px;
+      max-width: 350px;
+      background: #fff;
+      border: 1px solid #e8e8e9;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      padding: 8px 0;
+      margin-top: 8px;
+      z-index: 1000;
+      list-style: none;
+    }
+    
+    #notification-icon:hover .right-sidebar,
+    #notification-icon.active .right-sidebar {
+      display: block;
+    }
+    
+    #notification-icon .right-sidebar li {
+      padding: 0;
+      margin: 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    
+    #notification-icon .right-sidebar li:last-child {
+      border-bottom: none;
+    }
+    
+    #notification-icon .right-sidebar li a {
+      display: block;
+      padding: 10px 16px;
+      color: #333;
+      font-size: 13px;
+      text-decoration: none;
+      transition: background 0.2s ease;
+      white-space: normal;
+      word-wrap: break-word;
+    }
+    
+    #notification-icon .right-sidebar li a:hover {
+      background: #f8f9fa;
+      color: #2D71F8;
+    }
+    
+    /* Dark mode notification styles */
+    .dark-mode #notification-icon > a {
+      background: #283046;
+      border-color: #3b4253;
+    }
+    
+    .dark-mode #notification-icon > a:hover {
+      background: #1f2937;
+    }
+    
+    .dark-mode #notification-icon > a i {
+      color: #d0d2d6;
+    }
+    
+    .dark-mode #notification-icon .right-sidebar {
+      background: #283046;
+      border-color: #3b4253;
+    }
+    
+    .dark-mode #notification-icon .right-sidebar li {
+      border-bottom-color: #3b4253;
+    }
+    
+    .dark-mode #notification-icon .right-sidebar li a {
+      color: #d0d2d6;
+    }
+    
+    .dark-mode #notification-icon .right-sidebar li a:hover {
+      background: #1f2937;
+    }
   </style>
 </head>
 
@@ -609,13 +732,9 @@
             </a>
           </li>
           @endif
-            @if($product_qty_alert_active && ($alert_product + $dso_alert_product_no + \Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d'))->count() ) > 0)
+            <!-- @if($product_qty_alert_active && ($alert_product + $dso_alert_product_no + \Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d'))->count() ) > 0)
             <li class="nav-item" id="notification-icon">
-              <a rel="nofollow" data-toggle="tooltip" title="{{__('Notifications') }}">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path d="M6.84485 14.0002C6.96188 14.2028 7.13019 14.3711 7.33288 14.4882C7.53556 14.6052 7.76548 14.6668 7.99951 14.6668C8.23355 14.6668 8.46347 14.6052 8.66615 14.4882C8.86884 14.3711 9.03715 14.2028 9.15418 14.0002M2.17418 10.2175C2.08709 10.313 2.02962 10.4317 2.00875 10.5592C1.98788 10.6867 2.00453 10.8175 2.05665 10.9358C2.10878 11.054 2.19414 11.1545 2.30235 11.2251C2.41056 11.2958 2.53697 11.3334 2.66618 11.3335H13.3328C13.462 11.3335 13.5885 11.296 13.6968 11.2256C13.805 11.1551 13.8905 11.0547 13.9428 10.9365C13.995 10.8183 14.0118 10.6876 13.9911 10.56C13.9704 10.4325 13.9131 10.3137 13.8262 10.2182C12.9395 9.30416 11.9995 8.33283 11.9995 5.3335C11.9995 4.27263 11.5781 3.25521 10.8279 2.50507C10.0778 1.75492 9.06038 1.3335 7.99951 1.3335C6.93865 1.3335 5.92123 1.75492 5.17109 2.50507C4.42094 3.25521 3.99951 4.27263 3.99951 5.3335C3.99951 8.33283 3.05885 9.30416 2.17418 10.2175Z" stroke="#030712" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span class="badge badge-danger notification-number">{{$alert_product + $dso_alert_product_no + \Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d'))->count()}}</span>
+              <a rel="nofollow" data-toggle="tooltip" title="{{__('Notifications') }}" class="nav-link dropdown-item"><i class="dripicons-bell"></i><span class="badge badge-danger notification-number">{{$alert_product + $dso_alert_product_no + \Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d'))->count()}}</span>
               </a>
               <ul class="right-sidebar">
                 <li class="notifications">
@@ -640,11 +759,7 @@
             @endif
             @if(\Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d'))->count() > 0)
             <li class="nav-item" id="notification-icon">
-              <a rel="nofollow" data-toggle="tooltip" title="{{__('Notifications') }}">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path d="M6.84485 14.0002C6.96188 14.2028 7.13019 14.3711 7.33288 14.4882C7.53556 14.6052 7.76548 14.6668 7.99951 14.6668C8.23355 14.6668 8.46347 14.6052 8.66615 14.4882C8.86884 14.3711 9.03715 14.2028 9.15418 14.0002M2.17418 10.2175C2.08709 10.313 2.02962 10.4317 2.00875 10.5592C1.98788 10.6867 2.00453 10.8175 2.05665 10.9358C2.10878 11.054 2.19414 11.1545 2.30235 11.2251C2.41056 11.2958 2.53697 11.3334 2.66618 11.3335H13.3328C13.462 11.3335 13.5885 11.296 13.6968 11.2256C13.805 11.1551 13.8905 11.0547 13.9428 10.9365C13.995 10.8183 14.0118 10.6876 13.9911 10.56C13.9704 10.4325 13.9131 10.3137 13.8262 10.2182C12.9395 9.30416 11.9995 8.33283 11.9995 5.3335C11.9995 4.27263 11.5781 3.25521 10.8279 2.50507C10.0778 1.75492 9.06038 1.3335 7.99951 1.3335C6.93865 1.3335 5.92123 1.75492 5.17109 2.50507C4.42094 3.25521 3.99951 4.27263 3.99951 5.3335C3.99951 8.33283 3.05885 9.30416 2.17418 10.2175Z" stroke="#030712" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span class="badge badge-danger notification-number">{{\Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d'))->count()}}</span>
+              <a rel="nofollow" data-toggle="tooltip" title="{{__('Notifications') }}" class="nav-link dropdown-item"><i class="dripicons-bell"></i><span class="badge badge-danger notification-number">{{\Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d'))->count()}}</span>
               </a>
               <ul class="right-sidebar">
                 @foreach(\Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d')) as $key => $notification)
@@ -658,7 +773,7 @@
                 @endforeach
               </ul>
             </li>
-            @endif
+            @endif -->
             
             <div class="dropdown">
               <a href="#" data-toggle="dropdown" aria-expanded="false">
