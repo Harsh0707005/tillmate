@@ -495,9 +495,9 @@
                         @endif
                     </li>
                     @endif
-                    @if($payment_gateway_setting_permission_active)
+                    <!-- @if($payment_gateway_setting_permission_active)
                     <li id="payment-gateway-setting-menu"><a href="{{route('setting.gateway')}}">Payment & Wallet</a></li>
-                    @endif
+                    @endif -->
                     <li id="shipping-logistics-menu" style="display:none;"><a href="#">Shipping & Logistics</a></li>
                     @if($mail_setting_permission_active)
                     <li id="mail-setting-menu"><a href="{{route('setting.mail')}}">Mail Settings</a></li>
