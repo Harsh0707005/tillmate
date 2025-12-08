@@ -111,7 +111,7 @@
                                 <div class="sales-reports-filter-item">
                                     <label class="sales-reports-filter-label">{{__('db.Warehouse')}}</label>
                                     <select class="selectpicker form-control" id="monthly-warehouse-id" name="warehouse_id" data-live-search="true">
-                                        <option value="0">{{__('db.All Locations')}}</option>
+                                        <option value="0">All Locations</option>
                                         @foreach($lims_warehouse_list as $warehouse)
                                         <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
                                         @endforeach
@@ -138,11 +138,11 @@
                             <table class="table sales-reports-table" id="monthly-sale-table">
                                 <thead>
                                     <tr>
-                                        <th>{{__('db.Month')}}</th>
-                                        <th>{{__('db.Order Discount')}}</th>
-                                        <th>{{__('db.Product Tax')}}</th>
-                                        <th>{{__('db.Order Tax')}}</th>
-                                        <th>{{__('db.Grand Total')}}</th>
+                                        <th>Month</th>
+                                        <th>Order Discount</th>
+                                        <th>Product Tax</th>
+                                        <th>Order Tax</th>
+                                        <th>Grand Total</th>
                                     </tr>
                                 </thead>
                                 <tbody id="monthly-sale-tbody">
@@ -240,7 +240,7 @@
                                     <label class="sales-reports-filter-label">{{__('db.Choose Warehouse')}}</label>
                                     <input type="hidden" name="warehouse_id_hidden" value="{{$warehouse_id}}" />
                                     <select id="chart-warehouse-id" name="warehouse_id" class="selectpicker form-control" data-live-search="true">
-                                        <option value="0">{{__('db.All Locations')}}</option>
+                                        <option value="0">All Locations</option>
                                         @foreach($lims_warehouse_list as $warehouse)
                                         <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
                                         @endforeach
