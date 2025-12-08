@@ -526,7 +526,7 @@
                             <div class="add-product-photos-grid" id="product-photos-grid">
                                 <!-- Images will be dynamically added here -->
                                 <div class="add-product-photo-placeholder" id="add-photo-placeholder">
-                                    <input type="file" name="product_images[]" class="add-product-file-input" multiple accept="image/*" id="product-images-input">
+                                    <input type="file" name="image[]" class="add-product-file-input" multiple accept="image/*" id="product-images-input">
                                     <div class="add-product-photo-placeholder-icon">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
                                             <path d="M16 22V10" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round"/>
@@ -1505,7 +1505,7 @@
             var $uploadBtn = $('<button type="button" class="add-product-photos-empty-upload-btn">Upload</button>');
             
             // File input
-            var $fileInput = $('<input type="file" name="product_images[]" class="add-product-file-input" multiple accept="image/*" id="product-images-input">');
+            var $fileInput = $('<input type="file" name="image[]" class="add-product-file-input" multiple accept="image/*" id="product-images-input">');
             
             $emptyState.append($content);
             $emptyState.append($uploadBtn);
@@ -1532,7 +1532,7 @@
         // Create photo placeholder
         function createPhotoPlaceholder() {
             var $placeholder = $('<div class="add-product-photo-placeholder"></div>');
-            var $input = $('<input type="file" name="product_images[]" class="add-product-file-input" multiple accept="image/*" id="product-images-input">');
+            var $input = $('<input type="file" name="image[]" class="add-product-file-input" multiple accept="image/*" id="product-images-input">');
             var $icon = $('<div class="add-product-photo-placeholder-icon"></div>');
             $icon.html('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 22V10" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round"/><path d="M10 16H22" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round"/><rect x="4" y="4" width="24" height="24" rx="4" stroke="#6A7282" stroke-width="1.5"/></svg>');
             
@@ -1836,14 +1836,10 @@
                         formData.append(name, $element.val() || '1');
                     }
                 }
-                // Handle file inputs
+                // Skip file inputs - we handle images separately from productPhotos array
                 else if (type === 'file') {
-                    var files = $element[0].files;
-                    if (files.length > 0) {
-                        for (var i = 0; i < files.length; i++) {
-                            formData.append(name, files[i]);
-                        }
-                    }
+                    // Files are stored in productPhotos array, handled below
+                    return;
                 }
                 // Handle multiple selects
                 else if ($element.is('select[multiple]')) {
@@ -1862,6 +1858,15 @@
                     }
                 }
             });
+            
+            // Add product images from productPhotos array
+            if (productPhotos && productPhotos.length > 0) {
+                productPhotos.forEach(function(photo) {
+                    if (photo.file) {
+                        formData.append('image[]', photo.file);
+                    }
+                });
+            }
             
             // Change button state
             $('#add-product-continue-btn').prop('disabled', true).text('Saving...');
