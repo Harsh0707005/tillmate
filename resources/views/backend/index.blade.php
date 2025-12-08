@@ -723,7 +723,7 @@ nav.navbar .badge.notification-number {
                         </div>
                       </div>
                     </div>
-                    <a href="{{ route('setting.general') }}" style="height: 40px; padding: 0 20px; background: #2D71F8; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05);">
+                    <a href="{{ route('setting.account') }}" style="height: 40px; padding: 0 20px; background: #2D71F8; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05);">
                       Setup Store
                     </a>
                   </div>

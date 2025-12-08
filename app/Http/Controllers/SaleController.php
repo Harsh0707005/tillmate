@@ -1860,6 +1860,7 @@ class SaleController extends Controller
             ->groupBy('products.id')
             ->paginate(15); // Paginate results
 
+        $data = [];
         $index = 0;
         foreach ($lims_product_list as $product) {
             if($product->is_variant) {

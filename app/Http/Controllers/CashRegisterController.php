@@ -34,6 +34,10 @@ class CashRegisterController extends Controller
 	{
 		$cash_register_data = CashRegister::find($id);
 
+		if(!$cash_register_data) {
+			return response()->json(['error' => 'Cash register not found'], 404);
+		}
+
 		$data['cash_in_hand'] = $cash_register_data->cash_in_hand;
 		$data['total_sale_amount'] = Sale::where([
 										['cash_register_id', $cash_register_data->id],
@@ -68,6 +72,7 @@ class CashRegisterController extends Controller
 		$data['total_expense'] = Expense::where('cash_register_id', $cash_register_data->id)->sum('amount');
 		$data['total_cash'] = $data['cash_in_hand'] + $data['total_payment'] - ($data['total_sale_return'] + $data['total_expense']);
 		$data['status'] = $cash_register_data->status;
+		$data['id'] = $cash_register_data->id;
 		return $data;
 	}
 
@@ -78,6 +83,10 @@ class CashRegisterController extends Controller
 					    		['warehouse_id', $warehouse_id],
 					    		['status', true]
 					    	])->first();
+
+		if(!$cash_register_data) {
+			return response()->json(['error' => 'No open cash register found', 'id' => null], 404);
+		}
 
 		$data['cash_in_hand'] = $cash_register_data->cash_in_hand;
 		$data['total_sale_amount'] = Sale::where([
@@ -113,15 +122,19 @@ class CashRegisterController extends Controller
 		$data['total_expense'] = Expense::where('cash_register_id', $cash_register_data->id)->sum('amount');
 		$data['total_cash'] = $data['cash_in_hand'] + $data['total_payment'] - ($data['total_sale_return'] + $data['total_expense']);
 		$data['id'] = $cash_register_data->id;
+		$data['status'] = $cash_register_data->status;
 		return $data;
 	}
 
 	public function close(Request $request)
 	{
 		$cash_register_data = CashRegister::find($request->cash_register_id);
-		$cash_register_data->status = 0;
-		$cash_register_data->save();
-		return redirect()->back()->with('message', __('db.Cash register closed successfully'));
+		if($cash_register_data) {
+			$cash_register_data->status = 0;
+			$cash_register_data->save();
+			return redirect()->back()->with('message', __('db.Cash register closed successfully'));
+		}
+		return redirect()->back()->with('error', __('db.Cash register not found'));
 	}
 
     public function checkAvailability($warehouse_id)

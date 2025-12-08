@@ -2,6 +2,37 @@
 
 @push('css')
 <style type="text/css">
+    /* Cash Register Modals - ensure they appear on top */
+    #cash-register-modal,
+    #register-details-modal,
+    #close-register-confirm-modal {
+        z-index: 99999 !important;
+    }
+    #cash-register-modal .modal-dialog,
+    #register-details-modal .modal-dialog-custom,
+    #close-register-confirm-modal .modal-dialog {
+        z-index: 99999 !important;
+    }
+    #cash-register-modal .modal-content,
+    #register-details-modal .modal-content-custom,
+    #close-register-confirm-modal .modal-content {
+        pointer-events: auto !important;
+    }
+    #cash-register-modal input:focus {
+        border-color: #2D71F8 !important;
+        box-shadow: 0 0 0 3px rgba(45, 113, 248, 0.1) !important;
+    }
+    #cash-register-modal .modal-footer button:first-child:hover {
+        background: #F3F4F6 !important;
+    }
+    #cash-register-modal .modal-footer button:last-child:hover {
+        background: #1D5FE0 !important;
+    }
+    /* Hide Bootstrap backdrop for register modals - we use custom backdrop */
+    body.modal-open .modal-backdrop {
+        z-index: 99998 !important;
+    }
+    
     body{font-family:'Inter',sans-serif}
     .bootstrap-select-sm .btn {font-size: 13px;padding: 3px 25px 3px 10px;height: 30px !important}
     .minus,.plus {padding: .35rem .75rem}
@@ -2534,7 +2565,7 @@
                         <div class="pos-tabs-wrapper">
                             <button type="button" class="pos-tab-btn active" id="featured-filter">{{__('db.Featured')}}</button>
                             <button type="button" class="pos-tab-btn" id="category-filter">{{__('db.category')}}</button>
-                            <button type="button" class="pos-tab-btn" id="ppn-filter">{{__('db.Top ups & Gift Cards')}}</button>
+                            <button type="button" class="pos-tab-btn" id="ppn-filter">Digital</button>
                         </div>
                     </div>
                     <!-- Breadcrumb Navigation -->
@@ -3852,44 +3883,52 @@
                     </div>
                 </div>
                 <!-- add cash register modal -->
-                <div id="cash-register-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
-                    <div role="document" class="modal-dialog">
-                        <div class="modal-content">
-                            {!! Form::open(['route' => 'cashRegister.store', 'method' => 'post']) !!}
-                            <div class="modal-header">
-                                <h5 id="exampleModalLabel" class="modal-title">{{__('db.Add Cash Register')}}</h5>
-                                <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+                <div id="cash-register-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false" class="modal fade text-left" style="z-index: 99999 !important;">
+                    <div class="modal-dialog modal-dialog-centered" style="max-width: 480px;">
+                        <div class="modal-content" style="border-radius: 12px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
+                            {!! Form::open(['route' => 'cashRegister.store', 'method' => 'post', 'style' => 'width: 100%;']) !!}
+                            <!-- Header -->
+                            <div class="modal-header" style="display: flex; padding: 24px; justify-content: space-between; align-items: center; border-bottom: 1px solid #E5E7EB;">
+                                <h5 class="modal-title" style="flex: 1 0 0; color: #030712; font-family: Geist, sans-serif; font-size: 18px; font-weight: 500; line-height: 120%; letter-spacing: -0.36px; margin: 0;">{{__('db.Add Cash Register')}}</h5>
+                                <button type="button" data-dismiss="modal" aria-label="Close" style="width: 32px; height: 32px; background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 8px; transition: background 0.2s;" onmouseover="this.style.background='#F3F4F6'" onmouseout="this.style.background='none'">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
                             </div>
-                            <div class="modal-body">
-                                <p class="italic"><small>{{__('db.The field labels marked with * are required input fields')}}.</small></p>
-                                <div class="row">
-                                    <div class="col-md-6 form-group warehouse-section">
-                                        <label>{{__('db.Warehouse')}} *</strong> </label>
-                                        <select required name="warehouse_id" class="selectpicker form-control" data-live-search="true" data-live-search-style="begins" title="Select warehouse...">
-                                            @foreach($lims_warehouse_list as $warehouse)
-                                            <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
-                                            @endforeach
-                                        </select>
-                                        <x-validation-error fieldName="warehouse_id" />
-                                    </div>
-                                    <div class="col-md-6 form-group">
-                                        <label>{{__('db.Cash in Hand')}} *</strong> </label>
-                                        <input type="number" step="any" name="cash_in_hand" required class="form-control">
-                                    </div>
-                                    <div class="col-md-12 form-group">
-                                        <button type="submit" class="btn btn-primary">{{__('db.submit')}}</button>
-                                    </div>
+                            <!-- Body -->
+                            <div class="modal-body" style="display: flex; padding: 24px; flex-direction: column; gap: 20px;">
+                                <!-- Warehouse Field -->
+                                <div class="form-field-custom warehouse-section" style="display: flex; flex-direction: column; gap: 8px; width: 100%;">
+                                    <label style="color: #030712; font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">{{__('db.Warehouse')}} <span style="color: #EF4444;">*</span></label>
+                                    <select required name="warehouse_id" class="selectpicker form-control" data-live-search="true" data-live-search-style="begins" title="Select warehouse..." style="width: 100%; height: 48px; border-radius: 12px; border: 1px solid #E5E7EB; background: #FFF; font-family: Geist, sans-serif; font-size: 14px;">
+                                        @foreach($lims_warehouse_list as $warehouse)
+                                        <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
+                                        @endforeach
+                                    </select>
+                                    <x-validation-error fieldName="warehouse_id" />
                                 </div>
+                                <!-- Cash in Hand Field -->
+                                <div class="form-field-custom" style="display: flex; flex-direction: column; gap: 8px; width: 100%;">
+                                    <label style="color: #030712; font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.14px;">{{__('db.Cash in Hand')}} <span style="color: #EF4444;">*</span></label>
+                                    <input type="number" step="any" name="cash_in_hand" required placeholder="0.00" style="height: 48px; padding: 12px 16px; border-radius: 12px; border: 1px solid #E5E7EB; background: #FFF; font-family: Geist, sans-serif; font-size: 14px; color: #030712; outline: none; width: 100%; box-sizing: border-box;">
+                                </div>
+                            </div>
+                            <!-- Footer -->
+                            <div class="modal-footer" style="display: flex; padding: 24px; gap: 12px; border-top: 1px solid #E5E7EB;">
+                                <button type="button" data-dismiss="modal" style="display: flex; height: 48px; padding: 12px 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border: 1px solid #E5E7EB; background: #FFF; color: #030712; font-family: Geist, sans-serif; font-size: 16px; font-weight: 500; letter-spacing: -0.16px; cursor: pointer;">Cancel</button>
+                                <button type="submit" style="display: flex; height: 48px; padding: 12px 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border: 1px solid #2D71F8; background: #2D71F8; color: #FFF; font-family: Geist, sans-serif; font-size: 16px; font-weight: 500; letter-spacing: -0.16px; cursor: pointer; box-shadow: inset 0px 1.5px 0.5px 0px rgba(255, 255, 255, 0.30);">Open Register</button>
                             </div>
                             {{ Form::close() }}
                         </div>
                     </div>
                 </div>
                 <!-- cash register details modal -->
-                <div id="register-details-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left modern-modal-custom" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: none; pointer-events: none; z-index: 1050;">
-                    <div class="modal-backdrop-custom" style="backdrop-filter: blur(8px); background: rgba(10, 10, 10, 0.2); position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1040; display: none; pointer-events: none;"></div>
-                    <div role="document" class="modal-dialog-custom" style="display: none; align-items: center; justify-content: center; padding: 12px; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1050; width: 100%; height: 100%; pointer-events: none;">
-                        <div class="modal-content-custom" style="display: flex; width: 656px; max-width: 90vw; flex-direction: column; align-items: flex-start; flex-shrink: 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF);">
+                <div id="register-details-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false" class="modal fade text-left modern-modal-custom" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: none; pointer-events: none; z-index: 99999 !important;">
+                    <div class="modal-backdrop-custom" style="backdrop-filter: blur(8px); background: rgba(10, 10, 10, 0.2); position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 99998; display: none; pointer-events: none;"></div>
+                    <div role="document" class="modal-dialog-custom" style="display: none; align-items: center; justify-content: center; padding: 12px; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 99999; width: 100%; height: 100%; pointer-events: none;">
+                        <div class="modal-content-custom" style="display: flex; width: 656px; max-width: 90vw; flex-direction: column; align-items: flex-start; flex-shrink: 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); pointer-events: auto;">
                             <!-- Header -->
                             <div class="modal-header-custom" style="display: flex; padding: 24px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
                                 <h5 class="modal-title-custom" style="flex: 1 0 0; color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.36px; margin: 0;">Cash Register Details</h5>
@@ -3952,6 +3991,8 @@
                                     <span id="total_cash" style="color: var(--Primary-500---Base, #2D71F8); font-family: Geist, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: -0.14px;"></span>
                                 </div>
                             </div>
+                            <!-- Hidden input to store cash register ID -->
+                            <input type="hidden" name="cash_register_id" id="register-details-cash-register-id">
                             <!-- Footer -->
                             <div class="modal-footer-custom" style="display: flex; padding: 24px; align-items: flex-start; gap: 12px; align-self: stretch; border-top: 1px solid var(--Greyscale-100, #E5E7EB);" id="closing-section">
                                 <button type="button" data-dismiss="modal" class="btn-cancel-custom" style="display: flex; height: 48px; padding: 12px 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px; cursor: pointer;">Cancel</button>
@@ -3962,9 +4003,9 @@
                 </div>
 
                 <!-- Close Cash Register Confirmation Modal -->
-                <div id="close-register-confirm-modal" tabindex="-1" role="dialog" aria-labelledby="closeRegisterLabel" aria-hidden="true" class="modal fade text-left">
-                    <div role="document" class="modal-dialog" style="max-width: 620px;">
-                        <div class="modal-content" style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0; border-radius: 16px; background: var(--Greyscale-0, #FFF);">
+                <div id="close-register-confirm-modal" tabindex="-1" role="dialog" aria-labelledby="closeRegisterLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false" class="modal fade text-left" style="z-index: 99999 !important;">
+                    <div role="document" class="modal-dialog modal-dialog-centered" style="max-width: 620px; z-index: 99999;">
+                        <div class="modal-content" style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0; border-radius: 16px; background: var(--Greyscale-0, #FFF); pointer-events: auto; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
                             <!-- Header -->
                             <div class="modal-header" style="display: flex; padding: 24px; justify-content: flex-end; align-items: center; gap: 10px; align-self: stretch;">
                                 <button type="button" data-dismiss="modal" aria-label="Close" class="close" style="width: 20px; height: 20px; aspect-ratio: 1/1; background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; opacity: 1;">
@@ -6306,7 +6347,13 @@ $(document).ready(function(){
             url: '{{url("cash-register/showDetails")}}/'+warehouse_id,
             type: "GET",
             success:function(data) {
-                // console.log(data, '/cash-register/showDetails/')
+                if(data.error || !data.id) {
+                    // No open cash register found, show the create modal
+                    $('#cash-register-modal select[name=warehouse_id]').val(warehouse_id);
+                    $('.selectpicker').selectpicker('refresh');
+                    $("#cash-register-modal").modal('show');
+                    return;
+                }
                 $('#register-details-modal #cash_in_hand').text(data['cash_in_hand']);
                 $('#register-details-modal #total_sale_amount').text(data['total_sale_amount']);
                 $('#register-details-modal #total_payment').text(data['total_payment']);
@@ -6320,9 +6367,15 @@ $(document).ready(function(){
                 $('#register-details-modal #total_expense').text(data['total_expense']);
                 $('#register-details-modal #total_cash').text(data['total_cash']);
                 $('#register-details-modal input[name=cash_register_id]').val(data['id']);
+                $('#register-details-modal').modal('show');
+            },
+            error: function(xhr) {
+                // No open cash register found, show the create modal
+                $('#cash-register-modal select[name=warehouse_id]').val(warehouse_id);
+                $('.selectpicker').selectpicker('refresh');
+                $("#cash-register-modal").modal('show');
             }
         });
-        $('#register-details-modal').modal('show');
     });
 
     // Trigger Close Register Confirmation Modal
@@ -6711,7 +6764,13 @@ $(document).ready(function(){
             url: '{{url("cash-register/showDetails")}}/'+warehouse_id,
             type: "GET",
             success:function(data) {
-                // console.log(data, '/cash-register/showDetails/')
+                if(data.error || !data.id) {
+                    // No open cash register found, show the create modal
+                    $('#cash-register-modal select[name=warehouse_id]').val(warehouse_id);
+                    $('.selectpicker').selectpicker('refresh');
+                    $("#cash-register-modal").modal('show');
+                    return;
+                }
                 $('#register-details-modal #cash_in_hand').text(data['cash_in_hand']);
                 $('#register-details-modal #total_sale_amount').text(data['total_sale_amount']);
                 $('#register-details-modal #total_payment').text(data['total_payment']);
@@ -6725,9 +6784,15 @@ $(document).ready(function(){
                 $('#register-details-modal #total_expense').text(data['total_expense']);
                 $('#register-details-modal #total_cash').text(data['total_cash']);
                 $('#register-details-modal input[name=cash_register_id]').val(data['id']);
+                $('#register-details-modal').modal('show');
+            },
+            error: function(xhr) {
+                // No open cash register found, show the create modal
+                $('#cash-register-modal select[name=warehouse_id]').val(warehouse_id);
+                $('.selectpicker').selectpicker('refresh');
+                $("#cash-register-modal").modal('show');
             }
         });
-        $('#register-details-modal').modal('show');
     });
 
     // Trigger Close Register Confirmation Modal
