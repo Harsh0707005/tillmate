@@ -1,110 +1,402 @@
 @extends('backend.layout.main')
 @section('content')
 
-<x-success-message key="message" />
+<x-success-message key="create_message" />
+<x-success-message key="import_message" />
 <x-error-message key="not_permitted" />
+<x-error-message key="message" />
 
-<section>
+<section style="padding:0;">
+    <!-- Breadcrumbs - Full Width -->
+    <div class="breadcrumb-section" style="background: #f3f4f6; padding: 6px 20px; border-bottom: 1px solid #e5e7eb; font-size: 12px; display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; margin-top: 0;">
+        <a href="{{ url('/dashboard') }}" style="color: #6a7282; text-decoration: none; font-weight: 500;">MENU</a>
+        <span style="color: #6a7282;">›</span>
+        <span class="active" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 6px 8px; color: #000000; font-weight: 500;">SALE LIST</span>
+    </div>
+
     <div class="container-fluid">
+        <!-- Sale Page Header Container -->
+        <div class="sale-page-header">
+            <h1 class="sale-page-title">Sale List</h1>
+            <div class="sale-header-buttons">
         @if(in_array("sales-add", $all_permission))
-            <a href="{{route('sales.create')}}" class="btn btn-info add-sale-btn"><i class="dripicons-plus"></i> {{__('db.Add Sale')}}</a>&nbsp;
-            <a href="{{url('sales/sale_by_csv')}}" class="btn btn-primary add-sale-btn"><i class="dripicons-copy"></i> {{__('db.Import Sale')}}</a>
-        @endif
-        <div class="card mt-3">
-            <h3 class="text-center mt-3">{{__('db.Filter Sales')}}</h3>
-            <div class="card-body">
-                {!! Form::open(['route' => 'sales.index', 'method' => 'get']) !!}
-                <div class="row mt-2">
-                    <div class="col-md-3">
-                        <div class="form-group">
-                            <label><strong>{{__('db.date')}}</strong></label>
-                            <input type="text" class="daterangepicker-field form-control" value="{{$starting_date}} To {{$ending_date}}" required />
-                            <input type="hidden" name="starting_date" value="{{$starting_date}}" />
-                            <input type="hidden" name="ending_date" value="{{$ending_date}}" />
-                        </div>
-                    </div>
-                    <div class="col-md-3 @if(\Auth::user()->role_id > 2){{'d-none'}}@endif">
-                        <div class="form-group">
-                            <label><strong>{{__('db.Warehouse')}}</strong></label>
-                            <select id="warehouse_id" name="warehouse_id" class="selectpicker form-control" data-live-search="true" data-live-search-style="begins" >
-                                <option value="0">{{__('db.All Warehouse')}}</option>
-                                @foreach($lims_warehouse_list as $warehouse)
-                                    <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-md-2">
-                        <div class="form-group">
-                            <label><strong>{{__('db.Sale Status')}}</strong></label>
-                            <select id="sale-status" class="form-control" name="sale_status">
-                                <option value="0">{{__('db.All')}}</option>
-                                <option value="1">{{__('db.Completed')}}</option>
-                                <option value="2">{{__('db.Pending')}}</option>
-                                <option value="4">{{__('db.Returned')}}</option>
-                                <option value="5">{{__('db.Processing')}}</option>
-                                @if(in_array('restaurant',explode(',',$general_setting->modules)))
-                                <option value="6">{{__('db.Cooked')}}</option>
-                                @endif
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-md-2">
-                        <div class="form-group">
-                            <label><strong>{{__('db.Payment Status')}}</strong></label>
-                            <select id="payment-status" class="form-control" name="payment_status">
-                                <option value="0">{{__('db.All')}}</option>
-                                <option value="1">{{__('db.Pending')}}</option>
-                                <option value="2">{{__('db.Due')}}</option>
-                                <option value="3">{{__('db.Partial')}}</option>
-                                <option value="4">{{__('db.Paid')}}</option>
-                            </select>
-                        </div>
-                    </div>
+                <a href="{{url('sales/sale_by_csv')}}" class="btn sale-import-btn add-sale-btn">+ Import Sale</a>
+                <a href="{{route('sales.create')}}" class="btn sale-add-btn add-sale-btn">+ Add Sale</a>
+            @endif
+        </div>
+        </div>
+        <!-- Sale Navigation Container -->
+        <div class="sale-nav-container">
+            <div class="sale-nav-left">
+            </div>
+            <div class="sale-nav-right">
+                <!-- Search Input -->
+                <div class="sale-nav-search">
+                    <span class="sale-nav-search-icon">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="7.37593" cy="7.37593" r="4.70796" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M13.3415 13.339L10.707 10.7046" stroke="black" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <input type="text" class="sale-nav-search-input" placeholder="Search by reference or customer">
+                </div>
 
-                    <div class="col-md-2">
-                        <div class="form-group">
-                            <label><strong>{{__('db.Payment Method')}}</strong></label>
-                            <select id="payment-method" class="form-control" name="payment_method">
-                                <option value="0">All</option>
-                                <option value="Cash">Cash</option>
-                                <option value="Gift Card">Gift Card</option>
-                                <option value="Credit Card">Credit Card</option>
-                                <option value="Cheque">Cheque</option>
-                                <option value="Deposit">Deposit</option>
-                                <option value="Points">Points</option>
-                                <option value="Pesapal">Pesapal</option>
-                                @foreach($options as $option)
-                                    @if($option !== 'cash' && $option !== 'card' && $option !== 'card' && $option !== 'cheque' && $option !== 'gift_card' && $option !== 'deposit' && $option !== 'paypal' && $option !== 'pesapal')
-                                        <option value="{{$option}}">{{$option}}</option>
+                <!-- Filter Button -->
+                <div class="sale-nav-dropdown sale-filter-container">
+                    <button class="sale-nav-dropdown-btn sale-nav-filter-btn" type="button" id="sale-filter-btn">
+                        <span class="sale-nav-filter-icon">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 3.33333H14" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 3.33333H9.33333" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M6.66669 7.99935H14" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 7.99935H4" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12.6673H14" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 12.6673H9.33333" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M11.6095 2.39052C12.1302 2.91122 12.1302 3.75544 11.6095 4.27614C11.0888 4.79684 10.2445 4.79684 9.72384 4.27614C9.20314 3.75545 9.20314 2.91122 9.72384 2.39052C10.2445 1.86983 11.0888 1.86983 11.6095 2.39052" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M6.27614 7.05654C6.79684 7.57724 6.79684 8.42146 6.27614 8.94216C5.75545 9.46286 4.91122 9.46286 4.39052 8.94216C3.86983 8.42146 3.86983 7.57724 4.39052 7.05654C4.91122 6.53584 5.75544 6.53584 6.27614 7.05654" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M11.6095 11.7245C12.1302 12.2452 12.1302 13.0894 11.6095 13.6101C11.0888 14.1308 10.2445 14.1308 9.72384 13.6101C9.20314 13.0894 9.20314 12.2452 9.72384 11.7245C10.2445 11.2038 11.0888 11.2038 11.6095 11.7245" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="sale-nav-dropdown-text">Filter</span>
+                    </button>
+
+                    <!-- Filter Dropdown -->
+                    <div class="sale-filter-dropdown" id="sale-filter-dropdown">
+                        {!! Form::open(['route' => 'sales.index', 'method' => 'get', 'id' => 'sale-filter-form']) !!}
+                        <!-- Filter by Date Section -->
+                        <div class="sale-filter-section">
+                            <div class="sale-filter-section-header">
+                                <h4 class="sale-filter-section-title">Filter by Date</h4>
+                            </div>
+                            <div class="sale-filter-date-wrapper">
+                                <div class="sale-filter-date-input">
+                                    <input type="text" class="daterangepicker-field form-control sale-filter-date-field" value="{{$starting_date}} To {{$ending_date}}" required />
+                                    <input type="hidden" name="starting_date" value="{{$starting_date}}" />
+                                    <input type="hidden" name="ending_date" value="{{$ending_date}}" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Filter by Location Section -->
+                        <div class="sale-filter-section @if(\Auth::user()->role_id > 2){{'d-none'}}@endif">
+                            <div class="sale-filter-section-header">
+                                <h4 class="sale-filter-section-title">Filter by Location</h4>
+                            </div>
+                            <div class="sale-filter-location-wrapper">
+                                <div class="sale-filter-location-badges" id="sale-filter-location-badges">
+                                    @if($warehouse_id == 0)
+                                        <span class="sale-filter-location-badge" data-value="0">
+                                            <span class="sale-filter-badge-text">{{__('db.All Warehouse')}}</span>
+                                            <span class="sale-filter-badge-close">×</span>
+                                        </span>
+                                    @else
+                                        @foreach($lims_warehouse_list as $warehouse)
+                                            @if($warehouse->id == $warehouse_id)
+                                                <span class="sale-filter-location-badge" data-value="{{$warehouse->id}}">
+                                                    <span class="sale-filter-badge-text">{{$warehouse->name}}</span>
+                                                    <span class="sale-filter-badge-close">×</span>
+                                                </span>
+                                        @endif
+                                        @endforeach
                                     @endif
+                                </div>
+                                <select id="sale-filter-warehouse-id" name="warehouse_id" class="selectpicker form-control sale-filter-warehouse-select" data-live-search="true" data-live-search-style="begins" style="display: none;">
+                                    <option value="0" @if($warehouse_id == 0) selected @endif>{{__('db.All Warehouse')}}</option>
+                                @foreach($lims_warehouse_list as $warehouse)
+                                        <option value="{{$warehouse->id}}" @if($warehouse->id == $warehouse_id) selected @endif>{{$warehouse->name}}</option>
                                 @endforeach
                             </select>
                         </div>
                     </div>
 
-                    <div class="col-md-2 @if(!in_array('ecommerce',explode(',',$general_setting->modules))) d-none @endif">
-                        <div class="form-group">
-                            <label><strong>{{__('db.Sale Type')}}</strong></label>
-                            <select id="sale-type" class="form-control" name="sale_type">
-                                <option value="0">{{__('db.All')}}</option>
-                                <option value="pos">{{__('db.POS')}}</option>
-                                <option value="online">{{__('db.eCommerce')}}</option>
-                            </select>
+                        <!-- Filter by Status Section -->
+                        <div class="sale-filter-section">
+                            <div class="sale-filter-section-header">
+                                <h4 class="sale-filter-section-title">Filter by Status</h4>
+                            </div>
+                            <div class="sale-filter-status-wrapper">
+                                <div class="sale-filter-status-row">
+                                    <label class="sale-filter-status-label">Sale Status:</label>
+                                    <select id="sale-status" class="form-control sale-filter-status-select" name="sale_status">
+                                        <option value="0">{{__('db.All')}}</option>
+                                        <option value="1">{{__('db.Completed')}}</option>
+                                        <option value="2">{{__('db.Pending')}}</option>
+                                        <option value="4">{{__('db.Returned')}}</option>
+                                        <option value="5">{{__('db.Processing')}}</option>
+                                        @if(in_array('restaurant',explode(',',$general_setting->modules)))
+                                        <option value="6">{{__('db.Cooked')}}</option>
+                                        @endif
+                                    </select>
+                                </div>
+                                <div class="sale-filter-status-row">
+                                    <label class="sale-filter-status-label">Payment Status:</label>
+                                    <select id="payment-status" class="form-control sale-filter-status-select" name="payment_status">
+                                        <option value="0">{{__('db.All')}}</option>
+                                        <option value="1">{{__('db.Pending')}}</option>
+                                        <option value="2">{{__('db.Due')}}</option>
+                                        <option value="3">{{__('db.Partial')}}</option>
+                                        <option value="4">{{__('db.Paid')}}</option>
+                                    </select>
+                                </div>
+                                <div class="sale-filter-status-row">
+                                    <label class="sale-filter-status-label">Payment Method:</label>
+                                    <select id="payment-method" class="form-control sale-filter-status-select" name="payment_method">
+                                        <option value="0">All</option>
+                                        <option value="Cash">Cash</option>
+                                        <option value="Gift Card">Gift Card</option>
+                                        <option value="Credit Card">Credit Card</option>
+                                        <option value="Cheque">Cheque</option>
+                                        <option value="Deposit">Deposit</option>
+                                        <option value="Points">Points</option>
+                                        <option value="Pesapal">Pesapal</option>
+                                        @foreach($options as $option)
+                                            @if($option !== 'cash' && $option !== 'card' && $option !== 'card' && $option !== 'cheque' && $option !== 'gift_card' && $option !== 'deposit' && $option !== 'paypal' && $option !== 'pesapal')
+                                                <option value="{{$option}}">{{$option}}</option>
+                                            @endif
+                                        @endforeach
+                                    </select>
+                                </div>
+                                @if(in_array('ecommerce',explode(',',$general_setting->modules)))
+                                <div class="sale-filter-status-row">
+                                    <label class="sale-filter-status-label">Sale Type:</label>
+                                    <select id="sale-type" class="form-control sale-filter-status-select" name="sale_type">
+                                        <option value="0">{{__('db.All')}}</option>
+                                        <option value="pos">{{__('db.POS')}}</option>
+                                        <option value="online">{{__('db.eCommerce')}}</option>
+                                    </select>
+                                </div>
+                                @endif
+                            </div>
                         </div>
+
+                        <!-- Filter Submit Button -->
+                        <div class="sale-filter-section">
+                            <button type="submit" class="sale-filter-submit-btn">Apply Filter</button>
+                        </div>
+                        {!! Form::close() !!}
                     </div>
-                    <div class="col-md-2 mt-3">
-                        <div class="form-group">
-                            <button class="btn btn-primary" id="filter-btn" type="submit">{{__('db.submit')}}</button>
+                </div>
+
+                <!-- Show Row Dropdown -->
+                <div class="sale-nav-dropdown sale-show-row-container">
+                    <button class="sale-nav-dropdown-btn sale-nav-dropdown-btn-show" type="button" id="sale-show-row-btn">
+                        <span class="sale-nav-dropdown-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M11.7683 8.23312C12.7441 9.20896 12.7441 10.7931 11.7683 11.7706C10.7924 12.7465 9.20828 12.7465 8.23078 11.7706C7.25494 10.7948 7.25494 9.21062 8.23078 8.23312C9.20828 7.25563 10.7916 7.25563 11.7683 8.23312" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 9.99935C2.5 9.45018 2.62667 8.90685 2.87167 8.40602V8.40602C4.13417 5.82518 6.92417 4.16602 10 4.16602C13.0758 4.16602 15.8658 5.82518 17.1283 8.40602V8.40602C17.3733 8.90685 17.5 9.45018 17.5 9.99935C17.5 10.5485 17.3733 11.0918 17.1283 11.5927V11.5927C15.8658 14.1735 13.0758 15.8327 10 15.8327C6.92417 15.8327 4.13417 14.1735 2.87167 11.5927V11.5927C2.62667 11.0918 2.5 10.5485 2.5 9.99935Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="sale-nav-dropdown-text">Show Row</span>
+                        <span class="sale-nav-dropdown-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+
+                    <!-- Show Row Dropdown Menu -->
+                    <div class="sale-show-row-dropdown" id="sale-show-row-dropdown">
+                        <div class="sale-show-row-option" data-column="all">
+                            <span class="sale-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="sale-show-row-text">Show all</span>
+                    </div>
+                        <div class="sale-show-row-option" data-column="date">
+                            <span class="sale-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="sale-show-row-text">Date</span>
+                    </div>
+                        <div class="sale-show-row-option" data-column="reference">
+                            <span class="sale-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="sale-show-row-text">Reference</span>
+                    </div>
+                        <div class="sale-show-row-option" data-column="biller">
+                            <span class="sale-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="sale-show-row-text">Biller</span>
+                        </div>
+                        <div class="sale-show-row-option" data-column="customer">
+                            <span class="sale-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="sale-show-row-text">Customer</span>
+                        </div>
+                        <div class="sale-show-row-option" data-column="warehouse">
+                            <span class="sale-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="sale-show-row-text">Warehouse</span>
+                        </div>
+                        <div class="sale-show-row-option" data-column="sale_status">
+                            <span class="sale-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="sale-show-row-text">Sale Status</span>
+                        </div>
+                        <div class="sale-show-row-option" data-column="payment_status">
+                            <span class="sale-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="sale-show-row-text">Payment Status</span>
+                        </div>
+                        <div class="sale-show-row-option" data-column="payment_method">
+                            <span class="sale-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="sale-show-row-text">Payment Method</span>
+                        </div>
+                        <div class="sale-show-row-option" data-column="delivery_status">
+                            <span class="sale-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="sale-show-row-text">Delivery Status</span>
+                        </div>
+                        <div class="sale-show-row-option" data-column="grand_total">
+                            <span class="sale-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="sale-show-row-text">Grand Total</span>
+                        </div>
+                        <div class="sale-show-row-option" data-column="returned_amount">
+                            <span class="sale-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="sale-show-row-text">Returned Amount</span>
+                        </div>
+                        <div class="sale-show-row-option" data-column="paid_amount">
+                            <span class="sale-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="sale-show-row-text">Paid</span>
+                        </div>
+                        <div class="sale-show-row-option" data-column="due">
+                            <span class="sale-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="sale-show-row-text">Due</span>
+                        </div>
+                        <div class="sale-show-row-option" data-column="actions">
+                            <span class="sale-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="sale-show-row-text">Actions</span>
                         </div>
                     </div>
                 </div>
-                {!! Form::close() !!}
+
+                <!-- Export/Print List Dropdown -->
+                <div class="sale-nav-dropdown sale-export-container">
+                    <button class="sale-nav-dropdown-btn" type="button" id="sale-export-btn">
+                        <span class="sale-nav-dropdown-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 14.1667V2.5" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.6667 17.5007H3.33337" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M14.1667 10L9.99919 14.1675L5.83252 10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="sale-nav-dropdown-text">Export/Print List</span>
+                        <span class="sale-nav-dropdown-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+
+                    <!-- Export Dropdown Menu -->
+                    <div class="sale-export-dropdown" id="sale-export-dropdown">
+                        <div class="sale-export-option" data-export="pdf">
+                            <span class="sale-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="13" viewBox="0 0 12 13" fill="none">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 12.5H9.16667C10.2712 12.5 11.1667 11.6046 11.1667 10.5V4.08111C11.1667 3.55068 10.956 3.04197 10.5809 2.6669L8.99977 1.08579C8.62469 0.710714 8.11599 0.5 7.58555 0.5H2.5C1.39543 0.5 0.5 1.39543 0.5 2.5V10.5C0.5 11.6046 1.39543 12.5 2.5 12.5Z" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8.49984 9.83333H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8.49984 7.49935H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5.1665 5.16732H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11.1667 4.16667H8.83333C8.09695 4.16667 7.5 3.56971 7.5 2.83333V0.5" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="sale-export-text">Export as .PDF</span>
+                        </div>
+                        <div class="sale-export-option" data-export="xlsx">
+                            <span class="sale-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M4.6687 4.66778V3.33389C4.6687 2.5972 5.2659 2 6.00259 2H12.672C13.4087 2 14.0059 2.5972 14.0059 3.33389V12.6711C14.0059 13.4078 13.4087 14.005 12.672 14.005H6.00259C5.2659 14.005 4.6687 13.4078 4.6687 12.6711V11.3372" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="2.66772" y="4.66797" width="6.66944" height="6.66944" rx="1.33333" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14.0058 6.05613H9.33716" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14.0058 10.0034H9.33716" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M9.33713 2V14.005" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M7.04771 9.17024L5.04688 6.83594" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5.04688 9.17024L7.04771 6.83594" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="sale-export-text">Export as .XLSX</span>
+                        </div>
+                        <div class="sale-export-option" data-export="csv">
+                            <span class="sale-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="10" viewBox="0 0 13 10" fill="none">
+                                    <path d="M12.5 0H0.5C0.367392 0 0.240215 0.0526785 0.146447 0.146447C0.0526784 0.240215 0 0.367392 0 0.5V9C0 9.26522 0.105357 9.51957 0.292893 9.70711C0.48043 9.89464 0.734784 10 1 10H12C12.2652 10 12.5196 9.89464 12.7071 9.70711C12.8946 9.51957 13 9.26522 13 9V0.5C13 0.367392 12.9473 0.240215 12.8536 0.146447C12.7598 0.0526785 12.6326 0 12.5 0ZM1 4H3.5V6H1V4ZM4.5 4H12V6H4.5V4ZM12 1V3H1V1H12ZM1 7H3.5V9H1V7ZM12 9H4.5V7H12V9Z" fill="black"/>
+                                </svg>
+                            </span>
+                            <span class="sale-export-text">Export as .CSV</span>
+                        </div>
+                        <div class="sale-export-option" data-export="print">
+                            <span class="sale-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                    <path d="M3.29175 3.95833V1.29167C3.29175 0.923667 3.59041 0.625 3.95841 0.625H9.29175C9.65975 0.625 9.95841 0.923667 9.95841 1.29167V3.95833" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M3.29167 9.95898H1.95833C1.22167 9.95898 0.625 9.36232 0.625 8.62565V5.29232C0.625 4.55565 1.22167 3.95898 1.95833 3.95898H11.2917C12.0283 3.95898 12.625 4.55565 12.625 5.29232V5.95898" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M3.29175 5.95833H3.95841" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5.95841 12.6257H3.95841C3.59041 12.6257 3.29175 12.335 3.29175 11.9777V7.95898H5.95841" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12.4504 12.2755C12.3537 12.2755 12.2757 12.3549 12.2757 12.4509C12.2757 12.5469 12.3544 12.6255 12.4504 12.6255C12.5464 12.6255 12.625 12.5469 12.6244 12.4502C12.625 12.3542 12.547 12.2755 12.4504 12.2755" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12.6251 10.291C11.2591 10.321 10.3217 11.2583 10.2917 12.6243" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M7.95825 12.6257C7.96492 12.0357 8.06492 11.4823 8.24359 10.9763C8.70092 9.68098 9.68025 8.70232 10.9756 8.24432C11.4816 8.06565 12.0349 7.96565 12.6249 7.95898" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="sale-export-text">Print Sale List</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
+    </div>
+    <!-- Sale List Content -->
+    <div class="sale-content-section" id="sale-list-content">
     <div class="table-responsive">
-        <table id="sale-table" class="table sale-list" style="width: 100%">
+        <table id="sale-table" class="table sale-list modern-table" style="width: 100%">
             <thead>
                 <tr>
                     <th class="not-exported"></th>
@@ -148,6 +440,42 @@
                 <th></th>
             </tfoot>
         </table>
+    </div>
+
+    <!-- Pagination Container -->
+    <div class="sale-pagination-container">
+        <!-- Left: Page Info -->
+        <div class="sale-pagination-left">
+            <span class="sale-pagination-info">Page 1 of 1</span>
+        </div>
+
+        <!-- Middle: Pagination Buttons -->
+        <div class="sale-pagination-middle">
+            <button class="sale-pagination-btn sale-pagination-prev" type="button" disabled>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <!-- Page numbers will be dynamically generated -->
+            <button class="sale-pagination-btn sale-pagination-next" type="button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Right: Rows Per Page -->
+        <div class="sale-pagination-right">
+            <div class="sale-pagination-rows">
+                <span class="sale-pagination-rows-text">10 data per row</span>
+                <span class="sale-pagination-rows-arrow">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </div>
+        </div>
+    </div>
     </div>
 </section>
 
@@ -570,10 +898,1459 @@
         </div>
     </div>
 </div>
+@push('css')
+<style>
+    /* Sale Page Header Container */
+    .sale-page-header {
+        display: flex;
+        padding: 20px;
+        align-items: center;
+        gap: 20px;
+        align-self: stretch;
+        margin-bottom: 20px;
+    }
+
+    /* Sale Page Title */
+    .sale-page-title {
+        align-self: stretch;
+        color: var(--text-black-900, #000);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 28px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.56px;
+        margin: 0;
+        flex: 1;
+    }
+
+    /* Sale Header Buttons Container */
+    .sale-header-buttons {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    /* Sale Add Button */
+    .sale-add-btn,
+    .sale-import-btn,
+    .sale-secondary-btn {
+        display: flex;
+        height: 40px;
+        padding: 0 20px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        transition: all 0.2s ease;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+    .sale-add-btn:hover,
+    .sale-import-btn:hover,
+    .sale-secondary-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+        color: var(--Greyscale-0, #FFF);
+        text-decoration: none;
+    }
+
+    .sale-import-btn {
+        background: var(--Greyscale-0, #FFF);
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        color: var(--Greyscale-900, #030712);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+    }
+
+    .sale-import-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+        color: var(--Greyscale-900, #030712);
+    }
+
+    .sale-secondary-btn {
+        background: var(--Greyscale-900, #030712);
+        border: 1px solid var(--Greyscale-900, #030712);
+        color: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.10);
+    }
+
+    .sale-secondary-btn:hover {
+        background: var(--Greyscale-800, #1F2937);
+        border-color: var(--Greyscale-800, #1F2937);
+        color: var(--Greyscale-0, #FFF);
+    }
+
+    /* Sale Navigation Container */
+    .sale-nav-container {
+        display: flex;
+        padding: 0 20px 16px 20px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+    }
+
+    /* Sale Navigation Left Side */
+    .sale-nav-left {
+        display: flex;
+        align-items: center;
+    }
+
+    .sale-nav-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.32px;
+    }
+
+    /* Sale Navigation Right Side */
+    .sale-nav-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    /* Sale Navigation Dropdown Container */
+    .sale-nav-dropdown {
+        position: relative;
+    }
+
+    /* Sale Navigation Dropdown Button */
+    .sale-nav-dropdown-btn {
+        display: flex;
+        height: 40px;
+        padding: 0 20px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--bg-white-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .sale-nav-dropdown-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .sale-nav-dropdown-btn:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset, 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Dropdown Icon */
+    .sale-nav-dropdown-icon {
+        display: flex;
+        width: 20px;
+        height: 20px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .sale-nav-dropdown-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Dropdown Text */
+    .sale-nav-dropdown-text {
+        white-space: nowrap;
+    }
+
+    /* Dropdown Arrow */
+    .sale-nav-dropdown-arrow {
+        display: flex;
+        width: 20px;
+        height: 20px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .sale-nav-dropdown-arrow svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Show Row Button - Different text color */
+    .sale-nav-dropdown-btn-show {
+        color: var(--text-black-900, #000);
+    }
+
+    /* Filter Icon - Smaller size */
+    .sale-nav-filter-icon {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        justify-content: center;
+        align-items: center;
+        aspect-ratio: 1/1;
+        flex-shrink: 0;
+    }
+
+    .sale-nav-filter-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Sale Navigation Search Container */
+    .sale-nav-search {
+        display: flex;
+        width: 200px;
+        height: 40px;
+        padding: 0 12px 0 16px;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        position: relative;
+    }
+
+    /* Search Icon */
+    .sale-nav-search-icon {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+        aspect-ratio: 1/1;
+    }
+
+    .sale-nav-search-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Search Input */
+    .sale-nav-search-input {
+        flex: 1;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .sale-nav-search-input::placeholder {
+        color: var(--Greyscale-300, #99A1AF);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    .sale-nav-search-input:focus {
+        outline: none;
+    }
+
+    .sale-nav-search:focus-within {
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset, 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Sale Filter Container */
+    .sale-filter-container {
+        position: relative;
+    }
+
+    /* Sale Filter Dropdown */
+    .sale-filter-dropdown {
+        display: none;
+        position: absolute;
+        width: 400px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        top: calc(100% + 8px);
+        right: 0;
+        z-index: 1000;
+    }
+
+    .sale-filter-dropdown.show {
+        display: flex;
+    }
+
+    /* Filter Form - Full Width */
+    #sale-filter-form {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+    }
+
+    /* Filter Section */
+    .sale-filter-section {
+        display: flex;
+        padding: 12px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 12px;
+        align-self: stretch;
+    }
+
+    /* Filter Section Header */
+    .sale-filter-section-header {
+        display: flex;
+        padding: 0;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 12px;
+        align-self: stretch;
+    }
+
+    /* Filter Section Title */
+    .sale-filter-section-title {
+        color: var(--text-black-900, #000);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        margin: 0;
+    }
+
+    /* Filter Date Wrapper */
+    .sale-filter-date-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        align-self: stretch;
+        width: 100%;
+    }
+
+    .sale-filter-date-input {
+        width: 100%;
+    }
+
+    .sale-filter-date-field {
+        width: 100%;
+        height: 48px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    /* Filter Location Wrapper */
+    .sale-filter-location-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        align-self: stretch;
+        width: 100%;
+    }
+
+    /* Filter Location Badges Container */
+    .sale-filter-location-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+        min-height: 40px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        cursor: pointer;
+        align-self: stretch;
+    }
+
+    /* Filter Location Badge */
+    .sale-filter-location-badge {
+        display: flex;
+        padding: 4px 8px;
+        align-items: center;
+        gap: 8px;
+        border-radius: 6px;
+        border: 1px solid var(--Greyscale-50, #F3F4F6);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    .sale-filter-badge-text {
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.12px;
+    }
+
+    .sale-filter-badge-close {
+        color: var(--Greyscale-600, #4B5563);
+        cursor: pointer;
+        font-size: 16px;
+        line-height: 1;
+        padding-left: 4px;
+        transition: color 0.2s ease;
+    }
+
+    .sale-filter-badge-close:hover {
+        color: var(--Greyscale-900, #030712);
+    }
+
+    /* Filter Warehouse Select - Hidden */
+    .sale-filter-warehouse-select {
+        display: none !important;
+    }
+
+    /* Filter Status Wrapper */
+    .sale-filter-status-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        align-self: stretch;
+        width: 100%;
+    }
+
+    .sale-filter-status-row {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        align-self: stretch;
+        width: 100%;
+    }
+
+    .sale-filter-status-label {
+        color: var(--Greyscale-700, #374151);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 13px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.13px;
+    }
+
+    .sale-filter-status-select {
+        width: 100%;
+        height: 48px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    .sale-filter-status-select:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Filter Submit Button */
+    .sale-filter-submit-btn {
+        display: flex;
+        height: 40px;
+        padding: 0 20px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: none;
+        background: var(--Primary-500---Base, #2D71F8);
+        color: var(--Greyscale-0, #FFF);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        width: 100%;
+    }
+
+    .sale-filter-submit-btn:hover {
+        background: #1e5fd8;
+    }
+
+    /* Show Row Container */
+    .sale-show-row-container {
+        position: relative;
+    }
+
+    /* Show Row Dropdown */
+    .sale-show-row-dropdown {
+        display: none;
+        position: absolute;
+        width: 163px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        top: calc(100% + 8px);
+        right: 0;
+        z-index: 1000;
+    }
+
+    .sale-show-row-dropdown.show {
+        display: flex;
+    }
+
+    /* Show Row Option */
+    .sale-show-row-option {
+        display: flex;
+        height: 36px;
+        padding: 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 8px;
+        background: var(--Greyscale-0, #FFF);
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .sale-show-row-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Show Row Checkmark */
+    .sale-show-row-checkmark {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        padding: 2.667px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 5.333px;
+        background: var(--Primary-500---Base, #2D71F8);
+        flex-shrink: 0;
+    }
+
+    .sale-show-row-checkmark svg {
+        width: 10.667px;
+        height: 10.667px;
+    }
+
+    /* Show Row Text */
+    .sale-show-row-text {
+        flex: 1 0 0;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+    }
+
+    /* Show Row Option - Unchecked State */
+    .sale-show-row-option.unchecked .sale-show-row-checkmark {
+        background: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .sale-show-row-option.unchecked .sale-show-row-checkmark svg {
+        display: none;
+    }
+
+    /* Export Container */
+    .sale-export-container {
+        position: relative;
+    }
+
+    /* Export Dropdown */
+    .sale-export-dropdown {
+        display: none;
+        position: absolute;
+        width: 202px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        top: calc(100% + 8px);
+        right: 0;
+        z-index: 1000;
+    }
+
+    .sale-export-dropdown.show {
+        display: flex;
+    }
+
+    /* Export Option */
+    .sale-export-option {
+        display: flex;
+        height: 36px;
+        padding: 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 8px;
+        background: var(--Greyscale-0, #FFF);
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .sale-export-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Export Icon */
+    .sale-export-icon {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        padding: 2px 2.667px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .sale-export-icon svg {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+    }
+
+    /* Specific icon sizes */
+    .sale-export-option[data-export="pdf"] .sale-export-icon svg {
+        width: 12px;
+        height: 13px;
+    }
+
+    .sale-export-option[data-export="xlsx"] .sale-export-icon svg {
+        width: 16.007px;
+        height: 16.007px;
+    }
+
+    .sale-export-option[data-export="csv"] .sale-export-icon svg {
+        width: 13px;
+        height: 10px;
+    }
+
+    .sale-export-option[data-export="print"] .sale-export-icon svg {
+        width: 12.158px;
+        height: 12.159px;
+    }
+
+    /* Export Text */
+    .sale-export-text {
+        flex: 1 0 0;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+    }
+
+    /* Table Responsive Container - No border */
+    .table-responsive {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Modern Table Design */
+    .modern-table {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        position: relative;
+    }
+
+    .modern-table tbody td:last-child,
+    .modern-table thead th:last-child {
+        overflow: visible;
+    }
+
+    .modern-table thead {
+        background: #f8f9fa;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .modern-table thead th {
+        font-weight: 600;
+        font-size: 13px;
+        color: #030712;
+        padding: 12px 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        text-transform: none;
+        letter-spacing: 0;
+        vertical-align: middle;
+    }
+
+    .modern-table thead th:not(.not-exported) {
+        cursor: pointer;
+        position: relative;
+        user-select: none;
+    }
+
+    .modern-table thead th:not(.not-exported):hover {
+        background: #f1f3f5;
+    }
+
+    .modern-table tbody td {
+        padding: 14px 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        font-size: 14px;
+        color: #374151;
+        vertical-align: middle;
+    }
+
+    .modern-table tbody tr {
+        transition: background-color 0.15s ease;
+    }
+
+    .modern-table tbody tr:hover {
+        background: #f9fafb;
+    }
+
+    .modern-table tbody tr.selected {
+        background: #eff6ff;
+    }
+
+    /* Checkbox styling */
+    .modern-table .checkbox {
+        margin: 0;
+    }
+
+    .modern-table .checkbox input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        accent-color: #2d71f8;
+    }
+
+    /* Sale Content Sections */
+    .sale-content-section {
+        width: 100%;
+    }
+
+    /* Sale Pagination Container */
+    .sale-pagination-container {
+        display: flex;
+        padding: 16px 0;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-radius: 0 0 8px 8px;
+        position: relative;
+    }
+
+    /* Pagination Left - Page Info */
+    .sale-pagination-left {
+        display: flex;
+        width: 200px;
+        align-items: flex-end;
+        gap: 10px;
+    }
+
+    .sale-pagination-info {
+        color: var(--Greyscale-400, #6A7282);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    /* Pagination Middle - Buttons */
+    .sale-pagination-middle {
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+    }
+
+    /* Pagination Button Base */
+    .sale-pagination-btn {
+        display: flex;
+        width: 32px;
+        height: 32px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 6px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 0.5px 1px 0 rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+        border: none;
+    }
+
+    .sale-pagination-btn:hover:not(:disabled) {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .sale-pagination-btn:disabled {
+        background: var(--Greyscale-100, #E5E7EB);
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    /* Previous/Next Buttons */
+    .sale-pagination-prev,
+    .sale-pagination-next {
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .sale-pagination-prev:disabled {
+        background: var(--Greyscale-100, #E5E7EB);
+    }
+
+    /* Page Number Buttons */
+    .sale-pagination-page {
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    .sale-pagination-page.active {
+        border: 1px solid var(--Primary-500---Base, #2D71F8);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    .sale-pagination-page:hover:not(.active) {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Pagination Ellipsis */
+    .sale-pagination-ellipsis {
+        color: var(--Greyscale-400, #6A7282);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 0 4px;
+    }
+
+    /* Pagination Right - Rows Per Page */
+    .sale-pagination-right {
+        display: flex;
+        align-items: center;
+    }
+
+    .sale-pagination-rows {
+        display: flex;
+        height: 32px;
+        padding: 0 12px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+        border-radius: 6px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 0.5px 1px 0 rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .sale-pagination-rows:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .sale-pagination-rows-text {
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.12px;
+    }
+
+    .sale-pagination-rows-arrow {
+        display: flex;
+        width: 20px;
+        height: 20px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .sale-pagination-rows-arrow svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Hide default DataTables pagination */
+    .dataTables_wrapper .dataTables_paginate {
+        display: none !important;
+    }
+
+    .dataTables_wrapper .dataTables_info {
+        display: none !important;
+    }
+
+    .dataTables_wrapper .dataTables_length {
+        display: none !important;
+    }
+
+    /* Hide default DataTables buttons toolbar */
+    .dataTables_wrapper .dt-buttons {
+        display: none !important;
+    }
+
+    /* Hide default DataTables search box */
+    .dataTables_wrapper .dataTables_filter {
+        display: none !important;
+    }
+
+    /* Rows Per Page Dropdown */
+    .sale-pagination-rows-dropdown {
+        position: absolute;
+        background: var(--Greyscale-0, #FFF);
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        border-radius: 8px;
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        padding: 4px;
+        min-width: 120px;
+        z-index: 1000;
+    }
+
+    .sale-pagination-rows-option {
+        padding: 8px 12px;
+        cursor: pointer;
+        border-radius: 6px;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        transition: background 0.2s ease;
+    }
+
+    .sale-pagination-rows-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .sale-pagination-rows-option.active {
+        background: var(--Primary-50, #EFF5FF);
+        color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    /* Sale Action Menu Container */
+    .sale-action-menu-container {
+        position: relative;
+        display: inline-block;
+        z-index: 1;
+    }
+
+    /* Action Menu Button (Three Dots) */
+    .sale-action-menu-btn {
+        display: flex;
+        width: 32px;
+        height: 32px;
+        justify-content: center;
+        align-items: center;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        color: var(--Greyscale-900, #030712);
+        padding: 0;
+        border-radius: 4px;
+        transition: background 0.2s ease;
+    }
+
+    .sale-action-menu-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .sale-action-menu-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Action Menu Dropdown */
+    .sale-action-menu-dropdown {
+        display: none;
+        position: fixed;
+        width: 202px;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        z-index: 99999;
+    }
+
+    .sale-action-menu-dropdown.show {
+        display: flex;
+    }
+
+    /* Action Menu Option */
+    .sale-action-menu-option {
+        display: flex;
+        height: 36px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .sale-action-menu-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .sale-action-menu-option svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+
+    .sale-action-menu-option span {
+        flex: 1 0 0;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+    }
+
+    .sale-action-delete span {
+        color: var(--Alert-Error-100, #D54033);
+    }
+</style>
+@endpush
+
 @endsection
 
 @push('scripts')
 <script type="text/javascript">
+
+    // Sale Navigation Dropdown Functionality
+    $(document).on('click', '#sale-filter-btn', function(e) {
+        e.stopPropagation();
+        $('.sale-filter-dropdown').toggleClass('show');
+        $('.sale-show-row-dropdown').removeClass('show');
+        $('.sale-export-dropdown').removeClass('show');
+    });
+
+    $(document).on('click', '#sale-show-row-btn', function(e) {
+        e.stopPropagation();
+        $('.sale-show-row-dropdown').toggleClass('show');
+        $('.sale-filter-dropdown').removeClass('show');
+        $('.sale-export-dropdown').removeClass('show');
+    });
+
+    $(document).on('click', '#sale-export-btn', function(e) {
+        e.stopPropagation();
+        $('.sale-export-dropdown').toggleClass('show');
+        $('.sale-filter-dropdown').removeClass('show');
+        $('.sale-show-row-dropdown').removeClass('show');
+    });
+
+    $(document).on('click', function(e) {
+        if (!$(e.target).closest('.sale-filter-container').length) {
+            $('.sale-filter-dropdown').removeClass('show');
+        }
+        if (!$(e.target).closest('.sale-show-row-container').length) {
+            $('.sale-show-row-dropdown').removeClass('show');
+        }
+        if (!$(e.target).closest('.sale-export-container').length) {
+            $('.sale-export-dropdown').removeClass('show');
+        }
+    });
+
+    // Filter Badge Close Functionality
+    $(document).on('click', '.sale-filter-badge-close', function(e) {
+        e.stopPropagation();
+        
+        var badge = $(this).closest('.sale-filter-location-badge');
+        var value = badge.data('value');
+
+        // Update the select to "All Warehouse"
+        $('#sale-filter-warehouse-id').val('0');
+        $('#sale-filter-warehouse-id').selectpicker('refresh');
+
+        // Update badges
+        $('.sale-filter-location-badges').empty();
+        $('.sale-filter-location-badges').append('<span class="sale-filter-location-badge" data-value="0"><span class="sale-filter-badge-text">All Warehouse</span><span class="sale-filter-badge-close">×</span></span>');
+    });
+
+    // Click on badges container to show warehouse dropdown
+    $(document).on('click', '.sale-filter-location-badges', function(e) {
+        if (!$(e.target).hasClass('sale-filter-badge-close') && !$(e.target).closest('.sale-filter-badge-close').length) {
+            $('#sale-filter-warehouse-id').selectpicker('toggle');
+        }
+    });
+
+    // Warehouse Select Change
+    $(document).on('change', '#sale-filter-warehouse-id', function() {
+        var selectedValue = $(this).val();
+        var badgesContainer = $('.sale-filter-location-badges');
+
+        badgesContainer.empty();
+
+        if (selectedValue && selectedValue != '0') {
+            var optionText = $('#sale-filter-warehouse-id option[value="' + selectedValue + '"]').text();
+            badgesContainer.append('<span class="sale-filter-location-badge" data-value="' + selectedValue + '"><span class="sale-filter-badge-text">' + optionText + '</span><span class="sale-filter-badge-close">×</span></span>');
+        } else {
+            badgesContainer.append('<span class="sale-filter-location-badge" data-value="0"><span class="sale-filter-badge-text">All Warehouse</span><span class="sale-filter-badge-close">×</span></span>');
+        }
+    });
+
+    // Get column index mapping function
+    function getSaleColumnIndex(columnName, table) {
+        var columnMap = {
+            'date': 1,
+            'reference': 2,
+            'biller': 3,
+            'customer': 4,
+            'warehouse': 5,
+            'sale_status': 6,
+            'payment_status': 7,
+            'payment_method': 8,
+            'delivery_status': 9,
+            'grand_total': 10,
+            'returned_amount': 11,
+            'paid_amount': 12,
+            'due': 13
+        };
+        
+        if (columnName === 'actions') {
+            // Actions column is the last column (after custom fields)
+            return table.columns().count() - 1;
+        }
+        
+        return columnMap[columnName];
+    }
+
+    // Show Row Option Click Handler
+    $(document).on('click', '.sale-show-row-option', function(e) {
+        e.stopPropagation();
+        var option = $(this);
+        var column = option.data('column');
+        var table = $('#sale-table').DataTable();
+        
+        if (!table) return;
+        
+        // Toggle unchecked class
+        if (option.hasClass('unchecked')) {
+            option.removeClass('unchecked');
+        } else {
+            option.addClass('unchecked');
+        }
+        
+        // Handle "all" option
+        if (column === 'all') {
+            var showAll = !option.hasClass('unchecked');
+            
+            if (showAll) {
+                // Show all columns (except checkbox and actions which are not-exported)
+                $('.sale-show-row-option').removeClass('unchecked');
+                // Show all columns except first (checkbox) and last (actions)
+                var totalCols = table.columns().count();
+                for (var i = 1; i < totalCols - 1; i++) {
+                    table.column(i).visible(true);
+                }
+            } else {
+                // Hide all columns
+                $('.sale-show-row-option').addClass('unchecked');
+                var totalCols = table.columns().count();
+                for (var i = 1; i < totalCols - 1; i++) {
+                    table.column(i).visible(false);
+                }
+            }
+        } else {
+            // Handle individual column
+            var columnIndex = getSaleColumnIndex(column, table);
+            
+            if (columnIndex !== undefined && columnIndex >= 0) {
+                var show = !option.hasClass('unchecked');
+                table.column(columnIndex).visible(show);
+            }
+            
+            // Update "all" option state based on actual column visibility
+            var allVisible = true;
+            $('.sale-show-row-option').not('[data-column="all"]').each(function() {
+                var colName = $(this).data('column');
+                var colIdx = getSaleColumnIndex(colName, table);
+                if (colIdx >= 0 && !table.column(colIdx).visible()) {
+                    allVisible = false;
+                    return false;
+                }
+            });
+            
+            if (allVisible) {
+                $('.sale-show-row-option[data-column="all"]').removeClass('unchecked');
+            } else {
+                $('.sale-show-row-option[data-column="all"]').addClass('unchecked');
+            }
+        }
+    });
+
+    // Sync show row options when DataTables column visibility changes (e.g., via colvis button)
+    $(document).on('column-visibility.dt', '#sale-table', function(e, settings, column, state) {
+        var table = $('#sale-table').DataTable();
+        if (!table) return;
+        
+        // Find the corresponding show row option and update its state
+        var columnMap = {
+            1: 'date',
+            2: 'reference',
+            3: 'biller',
+            4: 'customer',
+            5: 'warehouse',
+            6: 'sale_status',
+            7: 'payment_status',
+            8: 'payment_method',
+            9: 'delivery_status',
+            10: 'grand_total',
+            11: 'returned_amount',
+            12: 'paid_amount',
+            13: 'due'
+        };
+        
+        var totalCols = table.columns().count();
+        if (column === totalCols - 1) {
+            // Actions column
+            var option = $('.sale-show-row-option[data-column="actions"]');
+            if (state) {
+                option.removeClass('unchecked');
+            } else {
+                option.addClass('unchecked');
+            }
+        } else if (columnMap[column]) {
+            var option = $('.sale-show-row-option[data-column="' + columnMap[column] + '"]');
+            if (state) {
+                option.removeClass('unchecked');
+            } else {
+                option.addClass('unchecked');
+            }
+        }
+        
+        // Update "all" option state
+        var allVisible = true;
+        $('.sale-show-row-option').not('[data-column="all"]').each(function() {
+            if ($(this).hasClass('unchecked')) {
+                allVisible = false;
+                return false;
+            }
+        });
+        
+        if (allVisible) {
+            $('.sale-show-row-option[data-column="all"]').removeClass('unchecked');
+        } else {
+            $('.sale-show-row-option[data-column="all"]').addClass('unchecked');
+        }
+    });
+
+    // Export Option Click
+    $(document).on('click', '.sale-export-option', function(e) {
+        var exportType = $(this).data('export');
+        var table = $('#sale-table').DataTable();
+
+        switch(exportType) {
+            case 'pdf':
+                table.button('.buttons-pdf').trigger();
+                break;
+            case 'xlsx':
+                table.button('.buttons-excel').trigger();
+                break;
+            case 'csv':
+                table.button('.buttons-csv').trigger();
+                break;
+            case 'print':
+                table.button('.buttons-print').trigger();
+                break;
+        }
+
+        $('.sale-export-dropdown').removeClass('show');
+    });
+
+    // Pagination Functionality
+    function updateSalePagination(currentPage, totalPages, totalRows) {
+        $('.sale-pagination-info').text('Page ' + currentPage + ' of ' + totalPages);
+        $('.sale-pagination-prev').prop('disabled', currentPage === 1);
+        $('.sale-pagination-next').prop('disabled', currentPage === totalPages || totalPages === 0);
+
+        var middleContainer = $('.sale-pagination-middle');
+        middleContainer.find('.sale-pagination-page, .sale-pagination-ellipsis').remove();
+
+        var prevBtn = middleContainer.find('.sale-pagination-prev');
+        var nextBtn = middleContainer.find('.sale-pagination-next');
+
+        // Add page numbers
+        var startPage = Math.max(1, currentPage - 2);
+        var endPage = Math.min(totalPages, currentPage + 2);
+
+        // Add ellipsis if needed
+        if (startPage > 1) {
+            prevBtn.after('<span class="sale-pagination-ellipsis">...</span>');
+        }
+
+        for (var i = startPage; i <= endPage; i++) {
+            var pageBtn = $('<button class="sale-pagination-btn sale-pagination-page" type="button">' + i + '</button>');
+            if (i === currentPage) {
+                pageBtn.addClass('active');
+            }
+            nextBtn.before(pageBtn);
+        }
+
+        if (endPage < totalPages) {
+            nextBtn.before('<span class="sale-pagination-ellipsis">...</span>');
+        }
+    }
+
+    $(document).on('click', '.sale-pagination-page', function() {
+        var page = parseInt($(this).text());
+        $('#sale-table').DataTable().page(page - 1).draw(false);
+    });
+
+    $(document).on('click', '.sale-pagination-prev', function() {
+        $('#sale-table').DataTable().page('previous').draw(false);
+    });
+
+    $(document).on('click', '.sale-pagination-next', function() {
+        $('#sale-table').DataTable().page('next').draw(false);
+    });
+
+    // Rows Per Page Dropdown
+    $(document).on('click', '.sale-pagination-rows', function(e) {
+        e.stopPropagation();
+
+        // Remove existing dropdown
+        $('.sale-pagination-rows-dropdown').remove();
+
+        var rowsText = $(this).find('.sale-pagination-rows-text').text().split(' ')[0];
+        var currentRows = parseInt(rowsText);
+
+        var dropdown = $('<div class="sale-pagination-rows-dropdown"></div>');
+        var options = [10, 25, 50, 100];
+
+        options.forEach(function(option) {
+            var optionEl = $('<div class="sale-pagination-rows-option">' + option + '</div>');
+            if (option === currentRows) {
+                optionEl.addClass('active');
+            }
+            dropdown.append(optionEl);
+        });
+
+        var containerOffset = $('.sale-pagination-container').offset();
+        dropdown.css({
+            top: $(this).offset().top + $(this).outerHeight() + 4,
+            right: containerOffset.left + $('.sale-pagination-container').outerWidth() - $(this).offset().left - $(this).outerWidth()
+        });
+
+        $('body').append(dropdown);
+
+        // Handle option click
+        dropdown.on('click', '.sale-pagination-rows-option', function(e) {
+            e.stopPropagation();
+            var newRows = parseInt($(this).text());
+            $('#sale-table').DataTable().page.len(newRows).draw();
+            $('.sale-pagination-rows-text').text(newRows + ' data per row');
+            dropdown.remove();
+        });
+
+        // Close dropdown when clicking outside
+        $(document).one('click', function() {
+            dropdown.remove();
+        });
+    });
+
+    // Search functionality
+    $('.sale-nav-search-input').on('keyup', function() {
+        $('#sale-table').DataTable().search($(this).val()).draw();
+    });
+
+    $('.sale-nav-search-input').on('keydown', function(e) {
+        if (e.keyCode === 13) {
+            e.preventDefault();
+        }
+    });
 
     $("ul#sale").siblings('a').attr('aria-expanded','true');
     $("ul#sale").addClass("show");
@@ -1251,6 +3028,72 @@
         drawCallback: function () {
             var api = this.api();
             datatable_sum(api, false);
+            // Update custom pagination
+            var info = api.page.info();
+            updateSalePagination(info.page + 1, info.pages, info.recordsTotal);
+        },
+        initComplete: function() {
+            // Initialize select pickers for filter dropdown
+            $('#sale-filter-warehouse-id').selectpicker();
+            $('#sale-status').selectpicker();
+            $('#payment-status').selectpicker();
+            $('#payment-method').selectpicker();
+            if ($('#sale-type').length) {
+                $('#sale-type').selectpicker();
+            }
+
+            // Set initial values
+            $('#sale-filter-warehouse-id').val(warehouse_id);
+            $('#sale-status').val(sale_status);
+            $('#payment-status').val(payment_status);
+            $('#payment-method').val(payment_method);
+            if ($('#sale-type').length) {
+                $('#sale-type').val(sale_type);
+            }
+
+            // Refresh all select pickers
+            $('.selectpicker').selectpicker('refresh');
+
+            // Initialize warehouse badges based on current warehouse_id
+            var badgesContainer = $('.sale-filter-location-badges');
+            badgesContainer.empty();
+            
+            if (warehouse_id && warehouse_id != 0) {
+                var optionText = $('#sale-filter-warehouse-id option[value="' + warehouse_id + '"]').text();
+                badgesContainer.append('<span class="sale-filter-location-badge" data-value="' + warehouse_id + '"><span class="sale-filter-badge-text">' + optionText + '</span><span class="sale-filter-badge-close">×</span></span>');
+            } else {
+                badgesContainer.append('<span class="sale-filter-location-badge" data-value="0"><span class="sale-filter-badge-text">All Warehouse</span><span class="sale-filter-badge-close">×</span></span>');
+            }
+
+            // Initialize show row options and sync with DataTables column visibility
+            var table = $('#sale-table').DataTable();
+            
+            // All columns are visible by default, so remove unchecked from all
+            $('.sale-show-row-option').removeClass('unchecked');
+            
+            // Sync the state with actual DataTables column visibility
+            $('.sale-show-row-option').not('[data-column="all"]').each(function() {
+                var colName = $(this).data('column');
+                var colIdx = getSaleColumnIndex(colName, table);
+                if (colIdx >= 0) {
+                    if (!table.column(colIdx).visible()) {
+                        $(this).addClass('unchecked');
+                    }
+                }
+            });
+            
+            // Update "all" option based on individual column states
+            var allVisible = true;
+            $('.sale-show-row-option').not('[data-column="all"]').each(function() {
+                if ($(this).hasClass('unchecked')) {
+                    allVisible = false;
+                    return false;
+                }
+            });
+            
+            if (!allVisible) {
+                $('.sale-show-row-option[data-column="all"]').addClass('unchecked');
+            }
         }
     } );
 
@@ -1264,6 +3107,7 @@
             $( dt_selector.column( 13 ).footer() ).html(dt_selector.cells( rows, 12, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
         }
         else {
+            var rows = dt_selector.rows().indexes();
             $( dt_selector.column( 10).footer() ).html(dt_selector.cells( rows, 10, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
             $( dt_selector.column( 11 ).footer() ).html(dt_selector.cells( rows, 11, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
             $( dt_selector.column( 12 ).footer() ).html(dt_selector.cells( rows, 12, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
