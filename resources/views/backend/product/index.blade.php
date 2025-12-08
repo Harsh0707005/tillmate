@@ -1368,11 +1368,22 @@
                 style: 'btn-default',
                 width: '100%'
             });
+            
+            // Reset steps banner scroll position to start (left)
+            $('.add-product-steps-banner').scrollLeft(0);
+            
+            // Reset to step 1 when modal opens
+            currentStep = 1;
+            showStep(1);
         });
 
+        // Close dropdown when option is selected
         $(document).on('changed.bs.select', '#add-product-modal .selectpicker', function (e) {
-            // Find the button associated with the selectpicker and blur it to close the dropdown
-            $(this).next('.bootstrap-select').find('.dropdown-toggle').focus().blur();
+            var $bootstrapSelect = $(this).closest('.bootstrap-select');
+            // Remove open class and close the dropdown
+            $bootstrapSelect.removeClass('open show');
+            $bootstrapSelect.find('.dropdown-menu').removeClass('show');
+            $bootstrapSelect.find('.dropdown-toggle').attr('aria-expanded', 'false').blur();
         });
 
         // Generate code button in modal (same logic as create page)
@@ -1759,32 +1770,40 @@
             var $activeStepItem = $('.add-product-step-item').eq(step - 1);
             $activeStepItem.addClass('active');
             
-            // Auto-scroll to center the current step
+            // Auto-scroll to show the current step
             setTimeout(function() {
                 var $stepsBanner = $('.add-product-steps-banner');
-                var bannerWidth = $stepsBanner.width();
-                var stepItemWidth = $activeStepItem.outerWidth(true);
-                var gap = 32; // Gap between step items from CSS
                 
-                // Calculate cumulative width of all previous step items including gaps
-                var cumulativeWidth = 0;
-                for (var i = 0; i < step - 1; i++) {
-                    cumulativeWidth += $('.add-product-step-item').eq(i).outerWidth(true);
-                    cumulativeWidth += gap; // Add gap after each previous item
+                // For step 1, always scroll to start
+                if (step === 1) {
+                    $stepsBanner.animate({
+                        scrollLeft: 0
+                    }, 300);
+                } else {
+                    var bannerWidth = $stepsBanner.width();
+                    var stepItemWidth = $activeStepItem.outerWidth(true);
+                    var gap = 32; // Gap between step items from CSS
+                    
+                    // Calculate cumulative width of all previous step items including gaps
+                    var cumulativeWidth = 0;
+                    for (var i = 0; i < step - 1; i++) {
+                        cumulativeWidth += $('.add-product-step-item').eq(i).outerWidth(true);
+                        cumulativeWidth += gap; // Add gap after each previous item
+                    }
+                    
+                    // Add half the width of the current step item to center it
+                    var stepCenterPosition = cumulativeWidth + (stepItemWidth / 2);
+                    
+                    // Calculate scroll position to center the step
+                    var scrollPosition = stepCenterPosition - (bannerWidth / 2);
+                    
+                    // Ensure scroll position is not negative
+                    scrollPosition = Math.max(0, scrollPosition);
+                    
+                    $stepsBanner.animate({
+                        scrollLeft: scrollPosition
+                    }, 300);
                 }
-                
-                // Add half the width of the current step item to center it
-                var stepCenterPosition = cumulativeWidth + (stepItemWidth / 2);
-                
-                // Calculate scroll position to center the step
-                var scrollPosition = stepCenterPosition - (bannerWidth / 2);
-                
-                // Ensure scroll position is not negative
-                scrollPosition = Math.max(0, scrollPosition);
-                
-                $stepsBanner.animate({
-                    scrollLeft: scrollPosition
-                }, 300);
             }, 50);
             
             // Update buttons
@@ -3878,8 +3897,8 @@
     /* Steps Banner */
     .add-product-steps-banner {
         display: flex;
-        padding: 24px 0 24px 24px;
-        justify-content: flex-end;
+        padding: 24px 24px 24px 24px;
+        justify-content: flex-start;
         align-items: center;
         align-self: stretch;
         background: var(--Primary-50, #EFF5FF);
