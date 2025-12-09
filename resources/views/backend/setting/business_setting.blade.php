@@ -241,13 +241,13 @@
         </div>
 
         <!-- Financial Settings Tab Content -->
-        <div id="financial-content" style="display: none;">
+        <div id="financial-content" style="display: none; font-family: Geist, 'Inter', sans-serif !important;">
             <div style="padding: 20px;">
                 <div style="display: flex; flex-direction: column; gap: 16px; align-self: stretch;">
                     <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; align-self: stretch;">
                         <div style="display: flex; flex-direction: column; gap: 4px;">
-                            <div style="color: #030712; font-size: 24px; font-weight: 500; line-height: 120%;">Currencies Used</div>
-                            <div style="color: #6A7282; font-size: 14px; font-weight: 400; line-height: 150%;">List of currency options that you can use</div>
+                            <div style="color: #030712; font-size: 24px; font-weight: 500; line-height: 120%; font-family: Geist, 'Inter', sans-serif !important;">Currencies Used</div>
+                            <div style="color: #6A7282; font-size: 14px; font-weight: 400; line-height: 150%; font-family: Geist, 'Inter', sans-serif !important;">List of currency options that you can use</div>
                         </div>
                         <div style="display: flex; gap: 12px; align-items: center;">
                             <div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #E5E7EB; border-radius: 10px; background: #FFF; box-shadow: 0 1.5px 0.5px rgba(255,255,255,0.3) inset;">
@@ -255,7 +255,7 @@
                                     <circle cx="7.37575" cy="7.37593" r="4.70796" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                                     <path d="M13.3389 13.3395L10.7045 10.7051" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
-                                <input type="text" placeholder="Search by name or ID" style="border: none; outline: none; font-size: 14px; color: #99A1AF; background: transparent; min-width: 220px;">
+                                <input type="text" placeholder="Search by name or ID" style="border: none; outline: none; font-size: 14px; color: #99A1AF; background: transparent; min-width: 220px; font-family: Geist, 'Inter', sans-serif !important;">
                             </div>
                             <button type="button" style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1.5px 0.5px rgba(255,255,255,0.3) inset; cursor: pointer;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px;">
@@ -263,7 +263,7 @@
                                     <path d="M16.6667 17.5007H3.33337" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                     <path d="M14.1667 10L9.99919 14.1675L5.83252 10" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
-                                <span style="font-size: 14px; font-weight: 500; color: #030712;">Export/Print List</span>
+                                <span style="font-size: 14px; font-weight: 500; color: #030712; font-family: Geist, 'Inter', sans-serif !important;">Export/Print List</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" style="width: 16px; height: 16px;">
                                     <path d="M4 6L8 10L12 6" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
@@ -278,30 +278,30 @@
                                     <path d="M16 6.66699V25.3337" stroke="#2D71F8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                     <path d="M6.66663 16H25.3333" stroke="#2D71F8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
-                                <div style="font-size: 14px; font-weight: 500;">Add new currency</div>
+                                <div style="font-size: 14px; font-weight: 500; font-family: Geist, 'Inter', sans-serif !important;">Add new currency</div>
                             </div>
                         </a>
 
                         @foreach($currencies as $currency)
-                        <div class="currency-card" data-id="{{$currency->id}}" style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid #E5E7EB; border-radius: 12px; background: #FFF; box-shadow: 0 1px 1px rgba(16, 24, 40, 0.05);">
+                        <div class="currency-card" data-id="{{$currency->id}}" style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid #E5E7EB; border-radius: 12px; background: #FFF; box-shadow: 0 1px 1px rgba(16, 24, 40, 0.05); font-family: Geist, 'Inter', sans-serif !important;">
                             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-                                <div style="font-size: 16px; font-weight: 600; color: #030712; line-height: 140%;">{{ $currency->name }} / {{ $currency->code }}</div>
+                                <div style="font-size: 16px; font-weight: 600; color: #030712; line-height: 140%; font-family: Geist, 'Inter', sans-serif !important;">{{ $currency->name }} / {{ $currency->code }}</div>
                                 <div style="display: flex; align-items: center; gap: 8px; position: relative;">
                                     @if(isset($general_setting) && $general_setting->currency == $currency->id)
-                                    <span style="padding: 2px 8px; border-radius: 999px; border: 1px solid #2D71F8; background: #DBE8FE; color: #2D71F8; font-size: 11px; font-weight: 600; line-height: 150%;">Default</span>
+                                    <span style="padding: 2px 8px; border-radius: 999px; border: 1px solid #2D71F8; background: #DBE8FE; color: #2D71F8; font-size: 11px; font-weight: 600; line-height: 150%; font-family: Geist, 'Inter', sans-serif !important;">Default</span>
                                     @endif
                                     <div class="currency-more-options" style="display: flex; width: 16px; height: 16px; padding: 0 3.665px; justify-content: center; align-items: center; cursor: pointer; position: relative;">
                                         <span style="color: #707070; font-size: 20px; line-height: 20px;">•••</span>
                                         <!-- Dropdown Menu -->
-                                        <div class="currency-dropdown-menu" style="display: none; position: absolute; top: 100%; right: 0; background: white; border: 1px solid #E5E7EB; border-radius: 6px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); z-index: 1000; min-width: 150px; margin-top: 4px;">
-                                            <button type="button" data-id="{{$currency->id}}" data-name="{{$currency->name}}" data-code="{{$currency->code}}" data-exchange_rate="{{$currency->exchange_rate}}" class="open-EditCurrencyDialog btn btn-link" style="display: block; width: 100%; padding: 8px 12px; text-align: left; color: #030712; text-decoration: none; border: none; background: none; cursor: pointer; font-size: 14px;">
+                                        <div class="currency-dropdown-menu" style="display: none; position: absolute; top: 100%; right: 0; background: white; border: 1px solid #E5E7EB; border-radius: 6px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); z-index: 1000; min-width: 150px; margin-top: 4px; font-family: Geist, 'Inter', sans-serif !important;">
+                                            <button type="button" data-id="{{$currency->id}}" data-name="{{$currency->name}}" data-code="{{$currency->code}}" data-exchange_rate="{{$currency->exchange_rate}}" class="open-EditCurrencyDialog btn btn-link" style="display: block; width: 100%; padding: 8px 12px; text-align: left; color: #030712; text-decoration: none; border: none; background: none; cursor: pointer; font-size: 14px; font-family: Geist, 'Inter', sans-serif !important;">
                                                 <i class="dripicons-document-edit"></i> Edit
                                             </button>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div style="color: #6A7282; font-size: 14px; font-weight: 500; line-height: 150%;">Exchange Rate 1:{{ rtrim(rtrim(number_format($currency->exchange_rate, 4, '.', ''), '0'), '.') }}</div>
+                            <div style="color: #6A7282; font-size: 14px; font-weight: 500; line-height: 150%; font-family: Geist, 'Inter', sans-serif !important;">Exchange Rate 1:{{ rtrim(rtrim(number_format($currency->exchange_rate, 4, '.', ''), '0'), '.') }}</div>
                         </div>
                         @endforeach
                     </div>
@@ -312,8 +312,8 @@
                 <div style="display: flex; flex-direction: column; gap: 16px; align-self: stretch;">
                     <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; align-self: stretch;">
                         <div style="display: flex; flex-direction: column; gap: 4px;">
-                            <div style="color: #030712; font-size: 24px; font-weight: 500; line-height: 120%;">Tax Configuration</div>
-                            <div style="color: #6A7282; font-size: 14px; font-weight: 400; line-height: 150%;">Manage tax rates available across invoices and POS</div>
+                            <div style="color: #030712; font-size: 24px; font-weight: 500; line-height: 120%; font-family: Geist, 'Inter', sans-serif !important;">Tax Configuration</div>
+                            <div style="color: #6A7282; font-size: 14px; font-weight: 400; line-height: 150%; font-family: Geist, 'Inter', sans-serif !important;">Manage tax rates available across invoices and POS</div>
                         </div>
                         <div style="display: flex; gap: 12px; align-items: center;">
                             <button type="button" onclick="window.location='{{ route('tax.index') }}';" style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1.5px 0.5px rgba(255,255,255,0.3) inset; cursor: pointer; text-decoration: none;">
@@ -321,7 +321,7 @@
                                     <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                     <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
-                                <span style="font-size: 14px; font-weight: 500; color: #030712;">Manage Taxes</span>
+                                <span style="font-size: 14px; font-weight: 500; color: #030712; font-family: Geist, 'Inter', sans-serif !important;">Manage Taxes</span>
                             </button>
                         </div>
                     </div>
@@ -333,17 +333,17 @@
                                     <path d="M16 6.66699V25.3337" stroke="#2D71F8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                     <path d="M6.66663 16H25.3333" stroke="#2D71F8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
-                                <div style="font-size: 14px; font-weight: 500;">Add new tax</div>
+                                <div style="font-size: 14px; font-weight: 500; font-family: Geist, 'Inter', sans-serif !important;">Add new tax</div>
                             </div>
                         </a>
 
                         @foreach($taxes as $tax)
-                        <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid #E5E7EB; border-radius: 12px; background: #FFF; box-shadow: 0 1px 1px rgba(16, 24, 40, 0.05);">
+                        <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid #E5E7EB; border-radius: 12px; background: #FFF; box-shadow: 0 1px 1px rgba(16, 24, 40, 0.05); font-family: Geist, 'Inter', sans-serif !important;">
                             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-                                <div style="font-size: 16px; font-weight: 600; color: #030712; line-height: 140%;">{{ $tax->name }}</div>
+                                <div style="font-size: 16px; font-weight: 600; color: #030712; line-height: 140%; font-family: Geist, 'Inter', sans-serif !important;">{{ $tax->name }}</div>
                                 <span style="color: #707070; font-size: 20px; line-height: 20px; cursor: pointer;">•••</span>
                             </div>
-                            <div style="color: #6A7282; font-size: 14px; font-weight: 500; line-height: 150%;">Rate: {{ rtrim(rtrim(number_format($tax->rate, 2, '.', ''), '0'), '.') }}%</div>
+                            <div style="color: #6A7282; font-size: 14px; font-weight: 500; line-height: 150%; font-family: Geist, 'Inter', sans-serif !important;">Rate: {{ rtrim(rtrim(number_format($tax->rate, 2, '.', ''), '0'), '.') }}%</div>
                         </div>
                         @endforeach
                     </div>
@@ -522,7 +522,7 @@
             <input type="text" name="code" placeholder="{{__('db.Type currency code')}}" class="form-control" required style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
           </div>
           <div class="form-group" style="display: flex; height: 75px; flex-direction: column; align-items: flex-start; gap: 6px; align-self: stretch;">
-            <label style="display: flex; height: 21px; flex-direction: row; align-items: center; gap: 4px; flex-shrink: 0; align-self: stretch; color: var(--Greyscale-900, #030712); font-family: 'Public Sans'; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px; margin: 0;">{{__('db.Exchange Rate')}} * <i class="dripicons-question" data-toggle="tooltip" title="{{__('db.If this is your default currency, the exchange rate must be 1')}}" style="cursor: help;"></i></label>
+            <label style="display: flex; flex-direction: row; align-items: center; gap: 4px; flex-shrink: 0; align-self: stretch; overflow: hidden; color: var(--Greyscale-900, #030712); text-overflow: ellipsis; font-family: Geist; font-size: 16px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.32px; margin: 0;">{{__('db.Exchange Rate')}} * <i class="dripicons-question" data-toggle="tooltip" title="{{__('db.If this is your default currency, the exchange rate must be 1')}}" style="cursor: help; flex-shrink: 0;"></i></label>
             <input type="text" name="exchange_rate" id="edit_currency_exchange_rate" placeholder="{{__('db.Type exchange rate')}}" class="form-control" required style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
           </div>
       </div>
