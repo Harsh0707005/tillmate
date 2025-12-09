@@ -711,8 +711,17 @@ nav.navbar .badge.notification-number {
                 <div style="background: white; border: 1px solid #e8e8e9; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
                   <div style="display: flex; gap: 20px; align-items: center; justify-content: space-between;">
                     <div style="display: flex; gap: 8px; align-items: center; flex: 1;">
-                      <div style="width: 48px; height: 48px; background: #F3F4F6; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
-                        <i class="fa fa-store" style="font-size: 24px; color: #1C38B1;"></i>
+                      <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                          <mask id="path-1-inside-1_379_100874" fill="white">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M28 10H36C38.21 10 40 11.79 40 14V40C40 42.21 38.21 44 36 44H12C9.79 44 8 42.21 8 40V14C8 11.79 9.79 10 12 10H20"/>
+                          </mask>
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M28 10H36C38.21 10 40 11.79 40 14V40C40 42.21 38.21 44 36 44H12C9.79 44 8 42.21 8 40V14C8 11.79 9.79 10 12 10H20" fill="#92C0FE"/>
+                          <path d="M28 7C26.3431 7 25 8.34315 25 10C25 11.6569 26.3431 13 28 13V10V7ZM20 13C21.6569 13 23 11.6569 23 10C23 8.34315 21.6569 7 20 7V10V13ZM28 10V13H36V10V7H28V10ZM36 10V13C36.5531 13 37 13.4469 37 14H40H43C43 10.1331 39.8669 7 36 7V10ZM40 14H37V40H40H43V14H40ZM40 40H37C37 40.5531 36.5531 41 36 41V44V47C39.8669 47 43 43.8669 43 40H40ZM36 44V41H12V44V47H36V44ZM12 44V41C11.4469 41 11 40.5531 11 40H8H5C5 43.8669 8.13315 47 12 47V44ZM8 40H11V14H8H5V40H8ZM8 14H11C11 13.4469 11.4469 13 12 13V10V7C8.13315 7 5 10.1331 5 14H8ZM12 10V13H20V10V7H12V10Z" fill="#2D71F8" mask="url(#path-1-inside-1_379_100874)"/>
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M28.2426 21.7574C30.5858 24.1005 30.5858 27.8995 28.2426 30.2426C25.8995 32.5858 22.1005 32.5858 19.7574 30.2426C17.4142 27.8995 17.4142 24.1005 19.7574 21.7574C22.1005 19.4142 25.8995 19.4142 28.2426 21.7574Z" fill="#2D71F8"/>
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M33 41C32.5619 39.683 31.886 38.501 31.0172 37.538C29.5477 35.906 27.62 35 25.6172 35H22.3828C20.38 35 18.4523 35.906 16.9828 37.538C16.114 38.501 15.4381 39.683 15 41" fill="#2D71F8"/>
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M26 16H22C20.896 16 20 14.9248 20 13.6V6.4C20 5.0752 20.896 4 22 4H26C27.104 4 28 5.0752 28 6.4V13.6C28 14.9248 27.104 16 26 16Z" fill="#BED8FF"/>
+                        </svg>
                       </div>
                       <div>
                         <div style="color: #161924; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 21.6px; margin-bottom: 8px;">
@@ -734,8 +743,46 @@ nav.navbar .badge.notification-number {
                   <!-- Add Product Card -->
                   <div style="background: white; border: 1px solid #e8e8e9; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 20px;">
                     <div style="display: flex; flex-direction: column; gap: 8px;">
-                      <div style="width: 48px; height: 48px; background: #F3F4F6; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
-                        <i class="fa fa-shopping-bag" style="font-size: 24px; color: #1C38B1;"></i>
+                      <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
+                        @if((isset($hasProducts) && $hasProducts) || !(isset($companyNameFilled) && $companyNameFilled))
+                          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M8 14V10C8 8.89543 8.89543 8 10 8H38C39.1046 8 40 8.89543 40 10V14" fill="#99A1AF"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M40 14H8C6.89543 14 6 14.8954 6 16V38C6 40.2091 7.79086 42 10 42H38C40.2091 42 42 40.2091 42 38V16C42 14.8954 41.1046 14 40 14Z" fill="#D1D5DC"/>
+                            <g filter="url(#filter0_d_1475_73750)">
+                              <path d="M32 22C32 26.4183 28.4183 30 24 30C19.5817 30 16 26.4183 16 22" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="crispEdges"/>
+                            </g>
+                            <defs>
+                              <filter id="filter0_d_1475_73750" x="15" y="21" width="18" height="11.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                                <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                                <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+                                <feOffset dy="1.5"/>
+                                <feComposite in2="hardAlpha" operator="out"/>
+                                <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+                                <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1475_73750"/>
+                                <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1475_73750" result="shape"/>
+                              </filter>
+                            </defs>
+                          </svg>
+                        @else
+                          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M8 14V10C8 8.89543 8.89543 8 10 8H38C39.1046 8 40 8.89543 40 10V14" fill="#1B44DA"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M40 14H8C6.89543 14 6 14.8954 6 16V38C6 40.2091 7.79086 42 10 42H38C40.2091 42 42 40.2091 42 38V16C42 14.8954 41.1046 14 40 14Z" fill="#2D71F8"/>
+                            <g filter="url(#filter0_d_1475_71676)">
+                              <path d="M32 22C32 26.4183 28.4183 30 24 30C19.5817 30 16 26.4183 16 22" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="crispEdges"/>
+                            </g>
+                            <defs>
+                              <filter id="filter0_d_1475_71676" x="15" y="21" width="18" height="11.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                                <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                                <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+                                <feOffset dy="1.5"/>
+                                <feComposite in2="hardAlpha" operator="out"/>
+                                <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+                                <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1475_71676"/>
+                                <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1475_71676" result="shape"/>
+                              </filter>
+                            </defs>
+                          </svg>
+                        @endif
                       </div>
                       <div style="color: #161924; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 21.6px;">
                         Add Your First Product
@@ -762,8 +809,22 @@ nav.navbar .badge.notification-number {
                   <!-- Add Stock Card -->
                   <div style="background: white; border: 1px solid #e8e8e9; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 20px;">
                     <div style="display: flex; flex-direction: column; gap: 8px;">
-                      <div style="width: 48px; height: 48px; background: #F3F4F6; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
-                        <i class="fa fa-box-open" style="font-size: 24px; color: #1C38B1;"></i>
+                      <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
+                        @if((isset($hasStock) && $hasStock) || !(isset($companyNameFilled) && $companyNameFilled))
+                          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M38.2126 21.6821V32.5574C38.2126 34.0356 37.3981 35.3934 36.0937 36.0889L25.8895 41.5372C24.7127 42.1646 23.3007 42.1646 22.1239 41.5372L11.9197 36.0889C10.6153 35.3934 9.80078 34.0356 9.80078 32.5574V21.6821" fill="#D1D5DC"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M18.2824 6.43905L42.4065 18.8902C43.0674 19.2313 43.4847 19.9109 43.4897 20.6547C43.4947 21.3985 43.0868 22.0837 42.4305 22.4337L33.4267 27.2357C32.267 27.8544 30.8774 27.8641 29.7092 27.2617L5.59113 14.8065C4.93015 14.4654 4.51294 13.7858 4.50786 13.0421C4.50286 12.2983 4.91083 11.6131 5.56712 11.2631L14.5709 6.46106C15.7296 5.84572 17.1164 5.8375 18.2824 6.43905Z" fill="#D1D5DC"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M29.7152 6.43905L5.59113 18.8902C4.93015 19.2313 4.51294 19.9109 4.50786 20.6547C4.50286 21.3985 4.91083 22.0837 5.56712 22.4337L14.5709 27.2357C15.7306 27.8544 17.1202 27.8641 18.2884 27.2617L42.4065 14.8065C43.0674 14.4654 43.4847 13.7858 43.4897 13.0421C43.4947 12.2983 43.0868 11.6131 42.4305 11.2631L33.4267 6.46106C32.268 5.84572 30.8812 5.8375 29.7152 6.43905Z" fill="#D1D5DC"/>
+                            <path d="M38.4502 16.8486L23.998 24.3125L9.54688 16.8486L23.998 9.38965L38.4502 16.8486Z" fill="#99A1AF"/>
+                          </svg>
+                        @else
+                          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M38.2126 21.6821V32.5574C38.2126 34.0356 37.3981 35.3934 36.0937 36.0889L25.8895 41.5372C24.7127 42.1646 23.3007 42.1646 22.1239 41.5372L11.9197 36.0889C10.6153 35.3934 9.80078 34.0356 9.80078 32.5574V21.6821" fill="#2D71F8"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M18.2824 6.43905L42.4065 18.8902C43.0674 19.2313 43.4847 19.9109 43.4897 20.6547C43.4947 21.3985 43.0868 22.0837 42.4305 22.4337L33.4267 27.2357C32.267 27.8544 30.8774 27.8641 29.7092 27.2617L5.59113 14.8065C4.93015 14.4654 4.51294 13.7858 4.50786 13.0421C4.50286 12.2983 4.91083 11.6131 5.56712 11.2631L14.5709 6.46106C15.7296 5.84572 17.1164 5.8375 18.2824 6.43905Z" fill="#5E9EFC"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M29.7152 6.43905L5.59113 18.8902C4.93015 19.2313 4.51294 19.9109 4.50786 20.6547C4.50286 21.3985 4.91083 22.0837 5.56712 22.4337L14.5709 27.2357C15.7306 27.8544 17.1202 27.8641 18.2884 27.2617L42.4065 14.8065C43.0674 14.4654 43.4847 13.7858 43.4897 13.0421C43.4947 12.2983 43.0868 11.6131 42.4305 11.2631L33.4267 6.46106C32.268 5.84572 30.8812 5.8375 29.7152 6.43905Z" fill="#5E9EFC"/>
+                            <path d="M38.4502 16.8486L23.998 24.3125L9.54688 16.8486L23.998 9.38965L38.4502 16.8486Z" fill="#2259EE"/>
+                          </svg>
+                        @endif
                       </div>
                       <div style="color: #161924; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 21.6px;">
                         Add Opening Stock
@@ -790,8 +851,30 @@ nav.navbar .badge.notification-number {
                   <!-- Add Staff Card -->
                   <div style="background: white; border: 1px solid #e8e8e9; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 20px;">
                     <div style="display: flex; flex-direction: column; gap: 8px;">
-                      <div style="width: 48px; height: 48px; background: #F3F4F6; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
-                        <i class="fa fa-users" style="font-size: 24px; color: #1C38B1;"></i>
+                      <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
+                        @if((isset($hasStaff) && $hasStaff) || !(isset($companyNameFilled) && $companyNameFilled))
+                          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <mask id="path-1-inside-1_379_101301_gray" fill="white">
+                              <path fill-rule="evenodd" clip-rule="evenodd" d="M28 10H36C38.21 10 40 11.79 40 14V40C40 42.21 38.21 44 36 44H12C9.79 44 8 42.21 8 40V14C8 11.79 9.79 10 12 10H20"/>
+                            </mask>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M28 10H36C38.21 10 40 11.79 40 14V40C40 42.21 38.21 44 36 44H12C9.79 44 8 42.21 8 40V14C8 11.79 9.79 10 12 10H20" fill="#D1D5DC"/>
+                            <path d="M28 7C26.3431 7 25 8.34315 25 10C25 11.6569 26.3431 13 28 13V10V7ZM20 13C21.6569 13 23 11.6569 23 10C23 8.34315 21.6569 7 20 7V10V13ZM28 10V13H36V10V7H28V10ZM36 10V13C36.5531 13 37 13.4469 37 14H40H43C43 10.1331 39.8669 7 36 7V10ZM40 14H37V40H40H43V14H40ZM40 40H37C37 40.5531 36.5531 41 36 41V44V47C39.8669 47 43 43.8669 43 40H40ZM36 44V41H12V44V47H36V44ZM12 44V41C11.4469 41 11 40.5531 11 40H8H5C5 43.8669 8.13315 47 12 47V44ZM8 40H11V14H8H5V40H8ZM8 14H11C11 13.4469 11.4469 13 12 13V10V7C8.13315 7 5 10.1331 5 14H8ZM12 10V13H20V10V7H12V10Z" fill="#99A1AF" mask="url(#path-1-inside-1_379_101301_gray)"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M28.2426 21.7574C30.5858 24.1005 30.5858 27.8995 28.2426 30.2426C25.8995 32.5858 22.1005 32.5858 19.7574 30.2426C17.4142 27.8995 17.4142 24.1005 19.7574 21.7574C22.1005 19.4142 25.8995 19.4142 28.2426 21.7574Z" fill="#99A1AF"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M33 41C32.5619 39.683 31.886 38.501 31.0172 37.538C29.5477 35.906 27.62 35 25.6172 35H22.3828C20.38 35 18.4523 35.906 16.9828 37.538C16.114 38.501 15.4381 39.683 15 41" fill="#99A1AF"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M26 16H22C20.896 16 20 14.9248 20 13.6V6.4C20 5.0752 20.896 4 22 4H26C27.104 4 28 5.0752 28 6.4V13.6C28 14.9248 27.104 16 26 16Z" fill="#D1D5DC"/>
+                          </svg>
+                        @else
+                          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <mask id="path-1-inside-1_379_101301" fill="white">
+                              <path fill-rule="evenodd" clip-rule="evenodd" d="M28 10H36C38.21 10 40 11.79 40 14V40C40 42.21 38.21 44 36 44H12C9.79 44 8 42.21 8 40V14C8 11.79 9.79 10 12 10H20"/>
+                            </mask>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M28 10H36C38.21 10 40 11.79 40 14V40C40 42.21 38.21 44 36 44H12C9.79 44 8 42.21 8 40V14C8 11.79 9.79 10 12 10H20" fill="#92C0FE"/>
+                            <path d="M28 7C26.3431 7 25 8.34315 25 10C25 11.6569 26.3431 13 28 13V10V7ZM20 13C21.6569 13 23 11.6569 23 10C23 8.34315 21.6569 7 20 7V10V13ZM28 10V13H36V10V7H28V10ZM36 10V13C36.5531 13 37 13.4469 37 14H40H43C43 10.1331 39.8669 7 36 7V10ZM40 14H37V40H40H43V14H40ZM40 40H37C37 40.5531 36.5531 41 36 41V44V47C39.8669 47 43 43.8669 43 40H40ZM36 44V41H12V44V47H36V44ZM12 44V41C11.4469 41 11 40.5531 11 40H8H5C5 43.8669 8.13315 47 12 47V44ZM8 40H11V14H8H5V40H8ZM8 14H11C11 13.4469 11.4469 13 12 13V10V7C8.13315 7 5 10.1331 5 14H8ZM12 10V13H20V10V7H12V10Z" fill="#2D71F8" mask="url(#path-1-inside-1_379_101301)"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M28.2426 21.7574C30.5858 24.1005 30.5858 27.8995 28.2426 30.2426C25.8995 32.5858 22.1005 32.5858 19.7574 30.2426C17.4142 27.8995 17.4142 24.1005 19.7574 21.7574C22.1005 19.4142 25.8995 19.4142 28.2426 21.7574Z" fill="#2D71F8"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M33 41C32.5619 39.683 31.886 38.501 31.0172 37.538C29.5477 35.906 27.62 35 25.6172 35H22.3828C20.38 35 18.4523 35.906 16.9828 37.538C16.114 38.501 15.4381 39.683 15 41" fill="#2D71F8"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M26 16H22C20.896 16 20 14.9248 20 13.6V6.4C20 5.0752 20.896 4 22 4H26C27.104 4 28 5.0752 28 6.4V13.6C28 14.9248 27.104 16 26 16Z" fill="#BED8FF"/>
+                          </svg>
+                        @endif
                       </div>
                       <div style="color: #161924; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 21.6px;">
                         Add Staff Member
@@ -818,8 +901,16 @@ nav.navbar .badge.notification-number {
                   <!-- Integrate Tools Card -->
                   <div style="background: white; border: 1px solid #e8e8e9; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 20px;">
                     <div style="display: flex; flex-direction: column; gap: 8px;">
-                      <div style="width: 48px; height: 48px; background: #F3F4F6; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
-                        <i class="fa fa-plug" style="font-size: 24px; color: #1C38B1;"></i>
+                      <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
+                        @if((isset($hasIntegrations) && $hasIntegrations) || !(isset($companyNameFilled) && $companyNameFilled))
+                          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M40.0975 14.4992L38.648 14.8876C35.9796 15.6026 34.396 18.3455 35.111 21.0139C35.4544 22.2953 36.2927 23.3879 37.4416 24.0512C38.5905 24.7145 39.9558 24.8943 41.2373 24.5509L42.6868 24.1625L43.9814 28.9942C44.5534 31.1289 43.2866 33.3232 41.1518 33.8952L35.3538 35.4488L35.6128 36.4151C36.3278 39.0835 34.7442 41.8263 32.0758 42.5414C29.4073 43.2564 26.6645 41.6728 25.9495 39.0043L25.6905 38.038L19.8926 39.5916C17.7578 40.1636 15.5636 38.8967 14.9916 36.762L13.6969 31.9303L12.7306 32.1893C10.0622 32.9043 7.31933 31.3207 6.60432 28.6523C5.88931 25.9838 7.47288 23.241 10.1413 22.526L11.1077 22.267L9.81302 17.4354C9.24101 15.3007 10.5079 13.1064 12.6426 12.5344L18.4406 10.9808L18.1817 10.0145C17.4667 7.34605 19.0502 4.60323 21.7187 3.88822C24.3871 3.17321 27.1299 4.75678 27.845 7.42523L28.1039 8.39156L33.9018 6.83799C36.0366 6.26599 38.2309 7.53285 38.8029 9.6676L40.0975 14.4992Z" fill="#D1D5DC"/>
+                          </svg>
+                        @else
+                          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M40.0975 14.4992L38.648 14.8876C35.9796 15.6026 34.396 18.3455 35.111 21.0139C35.4544 22.2953 36.2927 23.3879 37.4416 24.0512C38.5905 24.7145 39.9558 24.8943 41.2373 24.5509L42.6868 24.1625L43.9814 28.9942C44.5534 31.1289 43.2866 33.3232 41.1518 33.8952L35.3538 35.4488L35.6128 36.4151C36.3278 39.0835 34.7442 41.8263 32.0758 42.5414C29.4073 43.2564 26.6645 41.6728 25.9495 39.0043L25.6905 38.038L19.8926 39.5916C17.7578 40.1636 15.5636 38.8967 14.9916 36.762L13.6969 31.9303L12.7306 32.1893C10.0622 32.9043 7.31933 31.3207 6.60432 28.6523C5.88931 25.9838 7.47288 23.241 10.1413 22.526L11.1077 22.267L9.81302 17.4354C9.24101 15.3007 10.5079 13.1064 12.6426 12.5344L18.4406 10.9808L18.1817 10.0145C17.4667 7.34605 19.0502 4.60323 21.7187 3.88822C24.3871 3.17321 27.1299 4.75678 27.845 7.42523L28.1039 8.39156L33.9018 6.83799C36.0366 6.26599 38.2309 7.53285 38.8029 9.6676L40.0975 14.4992Z" fill="#2D71F8"/>
+                          </svg>
+                        @endif
                       </div>
                       <div style="color: #161924; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 21.6px;">
                         Integrate Tools (Optional)
