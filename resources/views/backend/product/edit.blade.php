@@ -52,7 +52,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label>{{__('db.Product Name')}} * </label>
-                                        <input type="text" name="name" value="{{$lims_product_data->name}}" required class="form-control">
+                                        <input type="text" name="name" value="{!! html_entity_decode($lims_product_data->name, ENT_QUOTES, 'UTF-8') !!}" required class="form-control">
                                         <span class="validation-msg" id="name-error"></span>
                                     </div>
                                 </div>
@@ -60,7 +60,7 @@
                                     <div class="form-group">
                                         <label>{{__('db.Product Code')}} * </label>
                                         <div class="input-group">
-                                            <input type="text" name="code" id="code" value="{{$lims_product_data->code}}" class="form-control" required>
+                                            <input type="text" name="code" id="code" value="{!! html_entity_decode($lims_product_data->code, ENT_QUOTES, 'UTF-8') !!}" class="form-control" required>
                                             <div class="input-group-append">
                                                 <button id="genbutton" type="button" class="btn btn-sm btn-default" title="{{__('db.Generate')}}"><i class="fa fa-refresh"></i></button>
                                             </div>
@@ -300,11 +300,11 @@
                                             <div class="form-group">
                                                 <label>{{$field->name}}</label>
                                                 @if($field->type == 'text')
-                                                    <input type="text" name="{{$field_name}}" value="{{$lims_product_data->$field_name}}" class="form-control" @if($field->is_required){{'required'}}@endif>
+                                                    <input type="text" name="{{$field_name}}" value="{!! html_entity_decode($lims_product_data->$field_name ?? '', ENT_QUOTES, 'UTF-8') !!}" class="form-control" @if($field->is_required){{'required'}}@endif>
                                                 @elseif($field->type == 'number')
                                                     <input type="number" name="{{$field_name}}" value="{{$lims_product_data->$field_name}}" class="form-control" @if($field->is_required){{'required'}}@endif>
                                                 @elseif($field->type == 'textarea')
-                                                    <textarea rows="5" name="{{$field_name}}" value="{{$lims_product_data->$field_name}}" class="form-control" @if($field->is_required){{'required'}}@endif></textarea>
+                                                    <textarea rows="5" name="{{$field_name}}" class="form-control" @if($field->is_required){{'required'}}@endif>{!! html_entity_decode($lims_product_data->$field_name ?? '', ENT_QUOTES, 'UTF-8') !!}</textarea>
                                                 @elseif($field->type == 'checkbox')
                                                     <br>
                                                     <?php
@@ -484,7 +484,7 @@
                                         <div class="row">
                                             <div class="col-sm-4 form-group mt-2">
                                                 <label>{{__('db.Option')}} *</label>
-                                                <input type="text" name="variant_option[]" class="form-control variant-field" value="{{$lims_product_data->variant_option[$key]}}">
+                                                <input type="text" name="variant_option[]" class="form-control variant-field" value="{!! html_entity_decode($lims_product_data->variant_option[$key] ?? '', ENT_QUOTES, 'UTF-8') !!}">
                                             </div>
                                             <div class="col-sm-7 form-group mt-2">
                                                 <label>{{__('db.Value')}} *</label>
@@ -530,9 +530,9 @@
                                                 @foreach($lims_product_variant_data as $key=> $variant)
                                                 <tr>
                                                     <td>{{$variant->name}}
-                                                        <input type="hidden" class="form-control variant-name" name="variant_name[]" value="{{$variant->name}}" />
+                                                        <input type="hidden" class="form-control variant-name" name="variant_name[]" value="{!! html_entity_decode($variant->name, ENT_QUOTES, 'UTF-8') !!}" />
                                                     </td>
-                                                    <td><input type="text" class="form-control" name="item_code[]" value="{{$variant->pivot['item_code']}}" /></td>
+                                                    <td><input type="text" class="form-control" name="item_code[]" value="{!! html_entity_decode($variant->pivot['item_code'] ?? '', ENT_QUOTES, 'UTF-8') !!}" /></td>
                                                     <td><input type="number" class="form-control additional-cost" name="additional_cost[]" value="{{$variant->pivot['additional_cost']}}" step="any" /></td>
                                                     <td><input type="number" class="form-control additional-price" name="additional_price[]" value="{{$variant->pivot['additional_price']}}" step="any" /></td>
                                                 </tr>
@@ -597,7 +597,7 @@
                                 <div class="col-12 mt-3">
                                     <div class="form-group">
                                         <label>{{__('db.Product Tags')}} </label>
-                                        <input type="text" name="tags" class="form-control" value="{{$lims_product_data->tags}}">
+                                        <input type="text" name="tags" class="form-control" value="{!! html_entity_decode($lims_product_data->tags ?? '', ENT_QUOTES, 'UTF-8') !!}">
                                         <span class="validation-msg" id="tags-error"></span>
                                     </div>
                                 </div>
@@ -612,7 +612,7 @@
                                 </div>
                                 <div class="col-md-12 form-group">
                                     <label>{{ __('Meta Description') }}</label>
-                                    <input type="text" name="meta_description" class="form-control" value="{{$lims_product_data->meta_description}}">
+                                    <input type="text" name="meta_description" class="form-control" value="{!! html_entity_decode($lims_product_data->meta_description ?? '', ENT_QUOTES, 'UTF-8') !!}">
                                 </div>
                                 <div class="col-md-12 form-group related-section">
                                     <label>{{__('db.Related Products')}}</label>
