@@ -3481,17 +3481,17 @@
 
                             <!-- Body -->
                             <div class="modal-body" style="display: flex; padding: 24px; flex-direction: column; justify-content: center; align-items: center; gap: 16px; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
-                                <!-- Confirm section (hidden when QR is shown) -->
-                                <div id="qr-confirm-section" class="text-center" style="display: none;">
-                                    <p class="mb-3">{{__('db.Proceed with QR payment for amount')}}</p>
-                                    <h3 class="mb-4"><span id="qr-confirm-amount">$0.00</span></h3>
-                                    <div>
-                                        <button type="button" class="btn btn-success" id="qr-confirm-yes"><i class="fa fa-check mr-1"></i> {{__('db.Yes')}}</button>
-                                        <button type="button" class="btn btn-secondary ml-2" id="qr-confirm-no"><i class="fa fa-times mr-1"></i> {{__('db.No')}}</button>
+                                <!-- Confirm section (visible by default, hidden when QR is shown) -->
+                                <div id="qr-confirm-section" class="text-center">
+                                    <p class="mb-3" style="color: var(--Greyscale-600, #364153); font-family: Geist, sans-serif; font-size: 16px;">{{__('db.Proceed with QR payment for amount')}}</p>
+                                    <h3 class="mb-4" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 28px; font-weight: 600;"><span id="qr-confirm-amount">$0.00</span></h3>
+                                    <div style="display: flex; gap: 12px; justify-content: center;">
+                                        <button type="button" class="btn" id="qr-confirm-yes" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; border-radius: 12px; border: none; background: #22C55E; color: white; font-family: Geist, sans-serif; font-size: 16px; font-weight: 500; cursor: pointer;"><i class="fa fa-check mr-1"></i> {{__('db.Yes')}}</button>
+                                        <button type="button" class="btn" id="qr-confirm-no" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; border-radius: 12px; border: 1px solid var(--Greyscale-200, #E5E7EB); background: var(--Greyscale-0, #FFF); color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 16px; font-weight: 500; cursor: pointer;"><i class="fa fa-times mr-1"></i> {{__('db.No')}}</button>
                                     </div>
                                 </div>
 
-                                <!-- QR display section -->
+                                <!-- QR display section (hidden by default, shown when QR is generated) -->
                                 <div id="qr-display-section" style="display: none; width: 100%; flex-direction: column; align-items: center; gap: 16px;">
                                     <!-- Waiting for Payment -->
                                     <span style="align-self: stretch; color: var(--Greyscale-600, #364153); text-align: center; font-family: Geist, sans-serif; font-size: 28px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.56px;">
@@ -4921,10 +4921,9 @@ $(document).ready(function(){
                 success: function(response) {
                     if (response.success) {
                         // After successful initiate, generate fresh QR
-                        var qrUrl = '/public/qr-cash.php?' + $.param({
+                        var qrUrl = '/qr-cash.php?' + $.param({
                             amount: amount,
                             order_id: orderId,
-                            // description: description,
                             subdomain: subdomain
                         });
                         $('#qr-payment-img').attr('src', qrUrl);
@@ -4967,10 +4966,9 @@ $(document).ready(function(){
                 data: { order_id: orderId, amount: amount },
                 success: function(response) {
                     if (response.success) {
-                        var qrUrl = '/public/qr-cash.php?' + $.param({
+                        var qrUrl = '/qr-cash.php?' + $.param({
                             amount: amount,
                             order_id: orderId,
-                            // description: description,
                             subdomain: subdomain
                         });
                         $('#qr-payment-img').attr('src', qrUrl);
@@ -4995,11 +4993,12 @@ $(document).ready(function(){
         $('#qr-payment-modal').off('hidden.bs.modal').on('hidden.bs.modal', function() {
             clearQrTimers();
             $('#qr-payment-img').attr('src', '');
-            $('#qr-order-id').text('');
-            $('#qr-status').html('');
-            $('#qr-timer').text('');
+            $('#qr-order-id').text('').hide();
+            $('#qr-status').html('').hide();
+            $('#qr-timer').text('02:00');
             $('#qr-retry-btn').hide();
             $('#qr-display-section').hide();
+            $('#qr-empty-section').hide();
             $('#qr-confirm-section').show();
         });
     });
