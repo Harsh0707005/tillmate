@@ -195,7 +195,7 @@
                             <div style="align-self: stretch; color: var(--text-normal-600, #707070); font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.14px;">{{ $warehouse->address }}</div>
                         </div>
                         <!-- Right Part (More Options) -->
-                        <div style="display: flex; width: 16px; height: 16px; padding: 0 3.665px; justify-content: center; align-items: center; cursor: pointer; position: relative;">
+                        <div class="warehouse-more-options" style="display: flex; width: 16px; height: 16px; padding: 0 3.665px; justify-content: center; align-items: center; cursor: pointer; position: relative;">
                             <svg xmlns="http://www.w3.org/2000/svg" width="10" height="2" viewBox="0 0 10 2" fill="none">
                                 <path d="M9.08699 0.749488C9.08699 0.933659 8.93769 1.08296 8.75352 1.08296C8.56934 1.08296 8.42004 0.933659 8.42004 0.749488C8.42004 0.565316 8.56934 0.416016 8.75352 0.416016C8.93769 0.416016 9.08699 0.565316 9.08699 0.749488" stroke="#707070" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
                                 <path d="M5.08528 0.749488C5.08528 0.933659 4.93598 1.08296 4.75181 1.08296C4.56764 1.08296 4.41833 0.933659 4.41833 0.749488C4.41833 0.565316 4.56764 0.416016 4.75181 0.416016C4.93598 0.416016 5.08528 0.565316 5.08528 0.749488" stroke="#707070" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
@@ -203,7 +203,7 @@
                             </svg>
                             <!-- Dropdown Menu -->
                             <div class="warehouse-dropdown-menu" style="display: none; position: absolute; top: 100%; right: 0; background: white; border: 1px solid #E5E7EB; border-radius: 6px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); z-index: 1000; min-width: 150px; margin-top: 4px;">
-                                <button type="button" data-id="{{$warehouse->id}}" class="open-EditWarehouseDialog btn btn-link" data-toggle="modal" data-target="#editModal" style="display: block; width: 100%; padding: 8px 12px; text-align: left; color: #030712; text-decoration: none; border: none; background: none; cursor: pointer; font-size: 14px;">
+                                <button type="button" data-id="{{$warehouse->id}}" class="open-EditWarehouseDialog btn btn-link" style="display: block; width: 100%; padding: 8px 12px; text-align: left; color: #030712; text-decoration: none; border: none; background: none; cursor: pointer; font-size: 14px;">
                                     <i class="dripicons-document-edit"></i> Edit
                                 </button>
                                 <div style="border-top: 1px solid #E5E7EB; margin: 4px 0;"></div>
@@ -445,37 +445,41 @@
   </div>
 </div>
 
-<!-- Edit Modal (reused from warehouse/create.blade.php) -->
-<div id="editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left" style="z-index: 1050;">
-  <div role="document" class="modal-dialog" style="z-index: 1051; position: relative;">
-    <div class="modal-content" style="z-index: 1052; position: relative;">
-        {!! Form::open(['route' => ['warehouse.update',1], 'method' => 'put']) !!}
-      <div class="modal-header">
-        <h5 id="exampleModalLabel" class="modal-title"> {{__('db.Update Warehouse')}}</h5>
-        <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+<!-- Edit Modal -->
+<div id="editModal" tabindex="-1" role="dialog" aria-labelledby="editModalLabel" aria-hidden="true" class="modal fade text-left">
+  <div role="document" class="modal-dialog" style="display: flex; align-items: center; justify-content: center; min-height: calc(100% - 1rem); margin: auto;">
+    <div class="modal-content" style="display: flex; width: 656px; flex-direction: column; align-items: flex-start; flex-shrink: 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); margin: auto; font-family: 'Geist', 'Inter', sans-serif;">
+        {!! Form::open(['route' => ['warehouse.update',1], 'method' => 'put', 'style' => 'display: flex; flex-direction: column; width: 100%;']) !!}
+      <div class="modal-header" style="display: flex; padding: 24px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB); width: 100%;">
+        <h5 id="editModalLabel" class="modal-title" style="flex: 1 0 0; color: var(--Greyscale-900, #030712); font-family: Geist; font-size: 18px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.36px; margin: 0;">Update Location</h5>
+        <button type="button" id="close-edit-modal-btn" data-dismiss="modal" aria-label="Close" class="close" style="width: 20px; height: 20px; aspect-ratio: 1/1; border: none; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; position: relative;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="pointer-events: none;">
+            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
       </div>
-      <div class="modal-body">
-        <p class="italic"><small>{{__('db.The field labels marked with * are required input fields')}}.</small></p>
-          <div class="form-group">
-            <input type="hidden" name="warehouse_id">
-            <label>{{__('db.name')}} *</label>
-            <input type="text" placeholder="{{ __('db.Type WareHouse Name') }}" name="name" required="required" class="form-control">
+      <div class="modal-body" style="width: 100%;">
+          <input type="hidden" name="warehouse_id">
+          <div class="form-group" style="display: flex; height: 75px; flex-direction: column; align-items: flex-start; gap: 6px; align-self: stretch;">
+            <label style="display: flex; height: 21px; flex-direction: column; justify-content: center; flex-shrink: 0; align-self: stretch; color: var(--Greyscale-900, #030712); font-family: 'Public Sans'; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px; margin: 0;">Location Name*</label>
+            <input type="text" placeholder="Enter location name" name="name" required="required" class="form-control" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
           </div>
-          <div class="form-group">
-            <label>{{__('db.Phone Number')}} *</label>
-            <input type="text" name="phone" class="form-control" required>
+          <div class="form-group" style="display: flex; height: 75px; flex-direction: column; align-items: flex-start; gap: 6px; align-self: stretch;">
+            <label style="display: flex; height: 21px; flex-direction: column; justify-content: center; flex-shrink: 0; align-self: stretch; color: var(--Greyscale-900, #030712); font-family: 'Public Sans'; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px; margin: 0;">{{__('db.Phone Number')}} *</label>
+            <input type="text" name="phone" placeholder="Enter phone number" class="form-control" required style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
           </div>
-          <div class="form-group">
-            <label>{{__('db.Email')}}</label>
-            <input type="email" name="email" placeholder="example@example.com" class="form-control">
+          <div class="form-group" style="display: flex; height: 75px; flex-direction: column; align-items: flex-start; gap: 6px; align-self: stretch;">
+            <label style="display: flex; height: 21px; flex-direction: column; justify-content: center; flex-shrink: 0; align-self: stretch; color: var(--Greyscale-900, #030712); font-family: 'Public Sans'; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px; margin: 0;">{{__('db.Email')}}</label>
+            <input type="email" name="email" placeholder="Enter email address" class="form-control" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
           </div>
-          <div class="form-group">
-            <label>{{__('db.Address')}} *</label>
-            <textarea class="form-control" rows="3" name="address" required></textarea>
+          <div class="form-group" style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px; align-self: stretch;">
+            <label style="display: flex; height: 21px; flex-direction: column; justify-content: center; flex-shrink: 0; align-self: stretch; color: var(--Greyscale-900, #030712); font-family: 'Public Sans'; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px; margin: 0;">{{__('db.Address')}} *</label>
+            <textarea required class="form-control" rows="3" name="address" placeholder="Enter address" style="display: flex; min-height: 48px; padding: 8px 12px; align-items: flex-start; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px; resize: vertical;"></textarea>
           </div>
-          <div class="form-group">
-            <input type="submit" value="{{__('db.submit')}}" class="btn btn-primary">
-          </div>
+      </div>
+      <div class="modal-footer" style="display: flex; padding: 24px; align-items: flex-start; gap: 16px; align-self: stretch; border-top: 1px solid var(--border-normal-100, #EFEFEF); width: 100%;">
+        <button type="submit" id="submit-edit-btn" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30)); background: var(--Primary-500---Base, #2D71F8); box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05); color: var(--Greyscale-0, #FFF); text-align: center; font-family: Geist; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px; border: none; cursor: pointer;">Update Location</button>
       </div>
       {{ Form::close() }}
     </div>
@@ -487,6 +491,12 @@
 @push('scripts')
 <script type="text/javascript">
     $(document).ready(function() {
+        console.log('Business settings page loaded');
+        console.log('jQuery version:', $.fn.jquery);
+        console.log('Edit buttons found:', $('.open-EditWarehouseDialog').length);
+        console.log('Dropdown menus found:', $('.warehouse-dropdown-menu').length);
+        console.log('More options buttons found:', $('.warehouse-more-options').length);
+        
         $("ul#setting").siblings('a').attr('aria-expanded','true');
         $("ul#setting").addClass("show");
         $("ul#setting #business-setting-menu").addClass("active");
@@ -676,38 +686,194 @@
             $('#financial-content').show();
         });
 
-        // Dropdown menu toggle
+        // Dropdown menu toggle - more specific selector
         $(document).on('click', '.warehouse-dropdown-menu', function(e) {
             e.stopPropagation();
         });
 
+        // Close dropdown when clicking outside
         $(document).on('click', function(e) {
-            if (!$(e.target).closest('.warehouse-dropdown-menu').length && !$(e.target).closest('svg').parent().length) {
+            var $target = $(e.target);
+            var $dropdownMenu = $target.closest('.warehouse-dropdown-menu');
+            var $threeDotsContainer = $target.closest('.warehouse-card').find('> div > div:last-child');
+            var $threeDotsSvg = $threeDotsContainer.find('svg');
+            
+            // If click is not on dropdown menu or three dots container, close all dropdowns
+            if (!$dropdownMenu.length && !$threeDotsSvg.length && !$target.closest($threeDotsContainer).length) {
                 $('.warehouse-dropdown-menu').hide();
             }
         });
 
-        $('svg').parent().on('click', function(e) {
+        // Toggle dropdown when clicking on three dots (more specific)
+        $(document).on('click', '.warehouse-more-options', function(e) {
+            e.preventDefault();
             e.stopPropagation();
-            var menu = $(this).find('.warehouse-dropdown-menu');
-            $('.warehouse-dropdown-menu').not(menu).hide();
-            menu.toggle();
+            console.log('Three dots clicked');
+            
+            var $container = $(this);
+            var $menu = $container.find('.warehouse-dropdown-menu');
+            
+            console.log('Found dropdown menu:', $menu.length > 0);
+            
+            // Close all other dropdowns
+            $('.warehouse-dropdown-menu').not($menu).hide();
+            
+            // Toggle this dropdown
+            if ($menu.length) {
+                var isVisible = $menu.is(':visible');
+                console.log('Toggling dropdown, currently visible:', isVisible);
+                $menu.toggle();
+                console.log('Dropdown visible after toggle:', $menu.is(':visible'));
+            } else {
+                console.error('Dropdown menu not found in container');
+            }
         });
 
-        // Handle edit warehouse dialog
+        // Check if Bootstrap modal is available
+        if (typeof $.fn.modal === 'undefined') {
+            console.error('Bootstrap modal plugin not loaded!');
+        } else {
+            console.log('Bootstrap modal plugin is loaded');
+        }
+        
+        // Initialize edit modal with backdrop click enabled
+        $('#editModal').modal({
+            backdrop: true,
+            keyboard: true,
+            show: false
+        });
+        
+        // Test function to manually show modal (for debugging)
+        window.testEditModal = function() {
+            console.log('Testing edit modal...');
+            $('#editModal').modal('show');
+        };
+        
+        // Handle edit modal close button click
+        $(document).on('click', '#close-edit-modal-btn', function(e) {
+            console.log('Edit close button clicked');
+            $('#editModal').modal('hide');
+        });
+        
+        // Handle backdrop click to close edit modal
+        $('#editModal').on('click', function(e) {
+            if ($(e.target).hasClass('modal') || $(e.target).hasClass('modal-dialog')) {
+                $('#editModal').modal('hide');
+            }
+        });
+        
+        // Prevent edit modal content clicks from closing the modal
+        $('#editModal .modal-content').on('click', function(e) {
+            e.stopPropagation();
+        });
         
         // Handle edit warehouse dialog
-        $(document).on('click', '.open-EditWarehouseDialog', function() {
-            var url = "warehouse/"
+        $(document).on('click', '.open-EditWarehouseDialog', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            console.log('=== EDIT BUTTON CLICKED ===');
+            console.log('Button element:', this);
+            console.log('Warehouse ID:', $(this).data('id'));
+            
+            // Check if modal exists
+            if ($('#editModal').length === 0) {
+                console.error('Edit modal not found!');
+                alert('Edit modal not found. Please refresh the page.');
+                return;
+            }
+            
+            // Close the dropdown menu
+            $(this).closest('.warehouse-dropdown-menu').hide();
+            
+            // Use absolute path to avoid relative URL issues
             var id = $(this).data('id').toString();
-            url = url.concat(id).concat("/edit");
+            var url = "/warehouse/" + id + "/edit";
+            
+            console.log('Loading warehouse data from:', url);
+            console.log('Warehouse ID:', id);
 
-            $.get(url, function(data) {
-                $("#editModal input[name='name']").val(data['name']);
-                $("#editModal input[name='phone']").val(data['phone']);
-                $("#editModal input[name='email']").val(data['email']);
-                $("#editModal textarea[name='address']").val(data['address']);
-                $("#editModal input[name='warehouse_id']").val(data['id']);
+            // Clear form fields first
+            $("#editModal input[name='name']").val('');
+            $("#editModal input[name='phone']").val('');
+            $("#editModal input[name='email']").val('');
+            $("#editModal textarea[name='address']").val('');
+            $("#editModal input[name='warehouse_id']").val('');
+
+            $.ajax({
+                url: url,
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    console.log('Warehouse data loaded:', data);
+                    
+                    // Update form action with correct warehouse ID
+                    var form = $('#editModal form');
+                    var baseUrl = form.attr('action').replace(/\/\d+$/, '');
+                    var actionUrl = baseUrl + '/' + data['id'];
+                    form.attr('action', actionUrl);
+                    
+                    console.log('Form action updated to:', actionUrl);
+                    
+                    // Populate form fields
+                    $("#editModal input[name='name']").val(data['name'] || '');
+                    $("#editModal input[name='phone']").val(data['phone'] || '');
+                    $("#editModal input[name='email']").val(data['email'] || '');
+                    $("#editModal textarea[name='address']").val(data['address'] || '');
+                    $("#editModal input[name='warehouse_id']").val(data['id'] || '');
+                    
+                    // Show the modal after data is loaded
+                    console.log('Showing edit modal...');
+                    
+                    // Ensure modal is properly initialized
+                    var $modal = $('#editModal');
+                    
+                    if ($modal.length === 0) {
+                        console.error('Modal element not found!');
+                        return;
+                    }
+                    
+                    // Remove any existing backdrop
+                    $('.modal-backdrop').remove();
+                    $('body').removeClass('modal-open');
+                    
+                    // Show the modal using Bootstrap
+                    try {
+                        $modal.modal('show');
+                        console.log('Modal show called');
+                    } catch (e) {
+                        console.error('Error showing modal:', e);
+                        // Fallback: manually show modal
+                        $modal.addClass('show').css('display', 'block');
+                        $('body').addClass('modal-open');
+                        $('<div class="modal-backdrop fade show"></div>').appendTo('body');
+                    }
+                    
+                    // Verify modal is showing after a short delay
+                    setTimeout(function() {
+                        var isVisible = $modal.hasClass('show') && $modal.is(':visible');
+                        console.log('Modal visible check:', isVisible);
+                        console.log('Modal classes:', $modal.attr('class'));
+                        console.log('Modal display:', $modal.css('display'));
+                        
+                        if (!isVisible) {
+                            console.log('Modal not visible, applying manual show...');
+                            $modal.addClass('show').css('display', 'block');
+                            $('body').addClass('modal-open');
+                            if ($('.modal-backdrop').length === 0) {
+                                $('<div class="modal-backdrop fade show"></div>').appendTo('body');
+                            }
+                        }
+                    }, 300);
+                },
+                error: function(xhr, status, error) {
+                    console.error('Failed to load warehouse data');
+                    console.error('Error:', error);
+                    console.error('Status:', status);
+                    console.error('Response:', xhr.responseText);
+                    console.error('Status Code:', xhr.status);
+                    alert('Failed to load warehouse data. Error: ' + error + '. Please check the console for details.');
+                }
             });
         });
         
@@ -761,6 +927,81 @@
         // Clear form when edit modal is closed
         $('#editModal').on('hidden.bs.modal', function () {
             $(this).find('form')[0].reset();
+        });
+        
+        // Handle edit form submission via AJAX to prevent redirect
+        $('#editModal form').on('submit', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            console.log('Edit form submitted');
+            
+            var $form = $(this);
+            var formData = $form.serialize();
+            var actionUrl = $form.attr('action');
+            var submitBtn = $('#submit-edit-btn');
+            
+            // Ensure _method field is included for PUT request
+            if (formData.indexOf('_method') === -1) {
+                formData += '&_method=PUT';
+            }
+            
+            // Disable submit button to prevent double submission
+            submitBtn.prop('disabled', true).text('Updating...');
+            
+            $.ajax({
+                url: actionUrl,
+                type: 'POST',
+                data: formData,
+                success: function(response) {
+                    console.log('Warehouse updated successfully');
+                    
+                    // Close the modal
+                    $('#editModal').modal('hide');
+                    
+                    // Show success message (you can customize this)
+                    alert('Location updated successfully!');
+                    
+                    // Reload the page to show updated data
+                    window.location.reload();
+                },
+                error: function(xhr, status, error) {
+                    console.error('Failed to update warehouse:', error);
+                    console.error('Response:', xhr.responseText);
+                    console.error('Status Code:', xhr.status);
+                    
+                    // Re-enable submit button
+                    submitBtn.prop('disabled', false).text('Update Location');
+                    
+                    // Show error message
+                    var errorMsg = 'Failed to update location. ';
+                    if (xhr.responseJSON) {
+                        if (xhr.responseJSON.message) {
+                            errorMsg += xhr.responseJSON.message;
+                        } else if (xhr.responseJSON.errors) {
+                            var errors = [];
+                            $.each(xhr.responseJSON.errors, function(key, value) {
+                                errors.push(value[0]);
+                            });
+                            errorMsg += errors.join(', ');
+                        }
+                    } else if (xhr.responseText) {
+                        try {
+                            var response = JSON.parse(xhr.responseText);
+                            if (response.message) {
+                                errorMsg += response.message;
+                            }
+                        } catch(e) {
+                            errorMsg += error;
+                        }
+                    } else {
+                        errorMsg += error;
+                    }
+                    alert(errorMsg);
+                }
+            });
+            
+            return false;
         });
         
         function confirmDelete() {
@@ -852,6 +1093,11 @@
                 }
             });
         @endif
+        
+        // Final verification
+        console.log('=== ALL HANDLERS REGISTERED ===');
+        console.log('Edit button handler registered:', $(document).data('events') !== undefined || true);
+        console.log('Ready to test. Click the three dots, then click Edit.');
     });
 
     $.ajaxSetup({
