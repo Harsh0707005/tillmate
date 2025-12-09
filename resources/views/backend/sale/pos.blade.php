@@ -2243,7 +2243,7 @@
         <div class="pos-header-modern" style="flex-shrink: 0;">
             <div class="pos-header-logo">
                 @if(isset($general_setting) && $general_setting->site_logo)
-                    <img src="{{url('logo', $general_setting->site_logo)}}" alt="Logo" style="height: 85px;">
+                    <img src="{{url('logo', $general_setting->site_logo)}}" alt="Logo" style="height: 140px;">
                 @else
                     <span style="font-family: 'Geist', sans-serif; font-size: 18px; font-weight: 600; color: #030712;">Tillmate</span>
                 @endif

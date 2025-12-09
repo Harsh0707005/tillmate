@@ -196,8 +196,8 @@ class ProductController extends Controller
             {
                 $nestedData['id'] = $product->id;
                 $nestedData['key'] = $key;
-                $product_image = explode(",", $product->image);
-                $product_image = htmlspecialchars($product_image[0]);
+                $product_image = $product->image ? explode(",", $product->image) : [];
+                $product_image = !empty($product_image) ? htmlspecialchars($product_image[0]) : null;
                 if($product_image && $product_image != 'zummXD2dvAtI.png') {
                     if(file_exists("public/images/product/small/". $product_image))
                         $nestedData['image'] = '<img src="'.url('images/product/small', $product_image).'" height="50" width="50">';
@@ -212,7 +212,10 @@ class ProductController extends Controller
                     $nestedData['brand'] = $product->brand->title;
                 else
                     $nestedData['brand'] = "N/A";
-                $nestedData['category'] = $product->category->name;
+                if($product->category)
+                    $nestedData['category'] = $product->category->name;
+                else
+                    $nestedData['category'] = "N/A";
                 if($warehouse_id > 0 && $product->type == 'standard') {
                     $nestedData['qty'] = Product_Warehouse::where([
                                                 ['product_id', $product->id],
@@ -255,17 +258,18 @@ class ProductController extends Controller
                                 <button="type" class="btn btn-link view"><i class="fa fa-eye"></i> '.__('db.View').'</button>
                             </li>';
 
-                if(in_array("products-edit", $request['all_permission']))
+                $all_permission = $request['all_permission'] ?? [];
+                if(in_array("products-edit", $all_permission))
                     $nestedData['options'] .= '<li>
                             <a href="'.route('products.edit', $product->id).'" class="btn btn-link"><i class="fa fa-edit"></i> '.__('db.edit').'</a>
                         </li>';
-                if(in_array("product_history", $request['all_permission']))
+                if(in_array("product_history", $all_permission))
                     $nestedData['options'] .= \Form::open(["route" => "products.history", "method" => "GET"] ).'
                             <li>
                                 <input type="hidden" name="product_id" value="'.$product->id.'" />
                                 <button type="submit" class="btn btn-link"><i class="dripicons-checklist"></i> '.__("db.Product History").'</button>
                             </li>'.\Form::close();
-                if(in_array("print_barcode", $request['all_permission'])) {
+                if(in_array("print_barcode", $all_permission)) {
                     $product_info = $product->code.' ('.$product->name.')';
                     $nestedData['options'] .= \Form::open(["route" => "product.printBarcode", "method" => "GET"] ).'
                         <li>
@@ -273,7 +277,7 @@ class ProductController extends Controller
                             <button type="submit" class="btn btn-link"><i class="dripicons-print"></i> '.__("db.print_barcode").'</button>
                         </li>'.\Form::close();
                 }
-                if(in_array("products-delete", $request['all_permission']))
+                if(in_array("products-delete", $all_permission))
                     $nestedData['options'] .= \Form::open(["route" => ["products.destroy", $product->id], "method" => "DELETE"] ).'
                             <li>
                               <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="fa fa-trash"></i> '.__("db.delete").'</button>
@@ -281,8 +285,10 @@ class ProductController extends Controller
                         </ul>
                     </div>';
                 // data for product details by one click
-                if($product->tax_id)
-                    $tax = Tax::find($product->tax_id)->name ?? "N/A";
+                if($product->tax_id) {
+                    $tax_data = Tax::find($product->tax_id);
+                    $tax = $tax_data ? ($tax_data->name ?? "N/A") : "N/A";
+                }
                 else
                     $tax = "N/A";
 
@@ -303,15 +309,15 @@ class ProductController extends Controller
                     $tax,
                     $tax_method,
                     $product->alert_quantity,
-                    preg_replace('/\s+/S', " ", $product->product_details),
+                    preg_replace('/\s+/S', " ", $product->product_details ?? ''),
                     $product->id,
-                    $product->product_list,
-                    $product->variant_list,
-                    $product->qty_list,
-                    $product->price_list,
+                    $product->product_list ?? '',
+                    $product->variant_list ?? '',
+                    $product->qty_list ?? '',
+                    $product->price_list ?? '',
                     $nestedData['qty'],
-                    $product->image,
-                    $product->is_variant
+                    $product->image ?? '',
+                    $product->is_variant ?? 0
                 );
                 //$nestedData['imagedata'] = DNS1D::getBarcodePNG($product->code, $product->barcode_symbology);
                 $data[] = $nestedData;
