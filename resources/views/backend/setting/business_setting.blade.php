@@ -18,13 +18,15 @@
     /* Modal Z-Index Fixes */
     #createModal,
     #importWarehouse,
-    #editModal {
+    #editModal,
+    #editCurrencyModal {
         z-index: 1050 !important;
     }
     
     #createModal .modal-dialog,
     #importWarehouse .modal-dialog,
-    #editModal .modal-dialog {
+    #editModal .modal-dialog,
+    #editCurrencyModal .modal-dialog {
         z-index: 1051 !important;
         position: relative;
         margin: auto;
@@ -41,7 +43,8 @@
     
     #createModal .modal-content,
     #importWarehouse .modal-content,
-    #editModal .modal-content {
+    #editModal .modal-content,
+    #editCurrencyModal .modal-content {
         z-index: 1052 !important;
         position: relative;
     }
@@ -280,14 +283,22 @@
                         </a>
 
                         @foreach($currencies as $currency)
-                        <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid #E5E7EB; border-radius: 12px; background: #FFF; box-shadow: 0 1px 1px rgba(16, 24, 40, 0.05);">
+                        <div class="currency-card" data-id="{{$currency->id}}" style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid #E5E7EB; border-radius: 12px; background: #FFF; box-shadow: 0 1px 1px rgba(16, 24, 40, 0.05);">
                             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
                                 <div style="font-size: 16px; font-weight: 600; color: #030712; line-height: 140%;">{{ $currency->name }} / {{ $currency->code }}</div>
-                                <div style="display: flex; align-items: center; gap: 8px;">
+                                <div style="display: flex; align-items: center; gap: 8px; position: relative;">
                                     @if(isset($general_setting) && $general_setting->currency == $currency->id)
                                     <span style="padding: 2px 8px; border-radius: 999px; border: 1px solid #2D71F8; background: #DBE8FE; color: #2D71F8; font-size: 11px; font-weight: 600; line-height: 150%;">Default</span>
                                     @endif
-                                    <span style="color: #707070; font-size: 20px; line-height: 20px; cursor: pointer;">•••</span>
+                                    <div class="currency-more-options" style="display: flex; width: 16px; height: 16px; padding: 0 3.665px; justify-content: center; align-items: center; cursor: pointer; position: relative;">
+                                        <span style="color: #707070; font-size: 20px; line-height: 20px;">•••</span>
+                                        <!-- Dropdown Menu -->
+                                        <div class="currency-dropdown-menu" style="display: none; position: absolute; top: 100%; right: 0; background: white; border: 1px solid #E5E7EB; border-radius: 6px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); z-index: 1000; min-width: 150px; margin-top: 4px;">
+                                            <button type="button" data-id="{{$currency->id}}" data-name="{{$currency->name}}" data-code="{{$currency->code}}" data-exchange_rate="{{$currency->exchange_rate}}" class="open-EditCurrencyDialog btn btn-link" style="display: block; width: 100%; padding: 8px 12px; text-align: left; color: #030712; text-decoration: none; border: none; background: none; cursor: pointer; font-size: 14px;">
+                                                <i class="dripicons-document-edit"></i> Edit
+                                            </button>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div style="color: #6A7282; font-size: 14px; font-weight: 500; line-height: 150%;">Exchange Rate 1:{{ rtrim(rtrim(number_format($currency->exchange_rate, 4, '.', ''), '0'), '.') }}</div>
@@ -480,6 +491,43 @@
       </div>
       <div class="modal-footer" style="display: flex; padding: 24px; align-items: flex-start; gap: 16px; align-self: stretch; border-top: 1px solid var(--border-normal-100, #EFEFEF); width: 100%;">
         <button type="submit" id="submit-edit-btn" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30)); background: var(--Primary-500---Base, #2D71F8); box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05); color: var(--Greyscale-0, #FFF); text-align: center; font-family: Geist; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px; border: none; cursor: pointer;">Update Location</button>
+      </div>
+      {{ Form::close() }}
+    </div>
+  </div>
+</div>
+
+<!-- Currency Edit Modal -->
+<div id="editCurrencyModal" tabindex="-1" role="dialog" aria-labelledby="editCurrencyModalLabel" aria-hidden="true" class="modal fade text-left">
+  <div role="document" class="modal-dialog" style="display: flex; align-items: center; justify-content: center; min-height: calc(100% - 1rem); margin: auto;">
+    <div class="modal-content" style="display: flex; width: 656px; flex-direction: column; align-items: flex-start; flex-shrink: 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); margin: auto; font-family: 'Geist', 'Inter', sans-serif;">
+        {!! Form::open(['route' => ['currency.update',1], 'method' => 'put', 'style' => 'display: flex; flex-direction: column; width: 100%;']) !!}
+      <div class="modal-header" style="display: flex; padding: 24px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB); width: 100%;">
+        <h5 id="editCurrencyModalLabel" class="modal-title" style="flex: 1 0 0; color: var(--Greyscale-900, #030712); font-family: Geist; font-size: 18px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.36px; margin: 0;">Update Currency</h5>
+        <button type="button" id="close-edit-currency-modal-btn" data-dismiss="modal" aria-label="Close" class="close" style="width: 20px; height: 20px; aspect-ratio: 1/1; border: none; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; position: relative;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="pointer-events: none;">
+            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" style="width: 100%;">
+          <input type="hidden" name="currency_id">
+          <div class="form-group" style="display: flex; height: 75px; flex-direction: column; align-items: flex-start; gap: 6px; align-self: stretch;">
+            <label style="display: flex; height: 21px; flex-direction: column; justify-content: center; flex-shrink: 0; align-self: stretch; color: var(--Greyscale-900, #030712); font-family: 'Public Sans'; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px; margin: 0;">{{__('db.name')}} *</label>
+            <input type="text" placeholder="{{__('db.Type currency name')}}" name="name" required="required" class="form-control" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
+          </div>
+          <div class="form-group" style="display: flex; height: 75px; flex-direction: column; align-items: flex-start; gap: 6px; align-self: stretch;">
+            <label style="display: flex; height: 21px; flex-direction: column; justify-content: center; flex-shrink: 0; align-self: stretch; color: var(--Greyscale-900, #030712); font-family: 'Public Sans'; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px; margin: 0;">{{__('db.Code')}} *</label>
+            <input type="text" name="code" placeholder="{{__('db.Type currency code')}}" class="form-control" required style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
+          </div>
+          <div class="form-group" style="display: flex; height: 75px; flex-direction: column; align-items: flex-start; gap: 6px; align-self: stretch;">
+            <label style="display: flex; height: 21px; flex-direction: row; align-items: center; gap: 4px; flex-shrink: 0; align-self: stretch; color: var(--Greyscale-900, #030712); font-family: 'Public Sans'; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px; margin: 0;">{{__('db.Exchange Rate')}} * <i class="dripicons-question" data-toggle="tooltip" title="{{__('db.If this is your default currency, the exchange rate must be 1')}}" style="cursor: help;"></i></label>
+            <input type="text" name="exchange_rate" id="edit_currency_exchange_rate" placeholder="{{__('db.Type exchange rate')}}" class="form-control" required style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
+          </div>
+      </div>
+      <div class="modal-footer" style="display: flex; padding: 24px; align-items: flex-start; gap: 16px; align-self: stretch; border-top: 1px solid var(--border-normal-100, #EFEFEF); width: 100%;">
+        <button type="submit" id="submit-edit-currency-btn" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30)); background: var(--Primary-500---Base, #2D71F8); box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05); color: var(--Greyscale-0, #FFF); text-align: center; font-family: Geist; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px; border: none; cursor: pointer;">Update Currency</button>
       </div>
       {{ Form::close() }}
     </div>
@@ -702,6 +750,12 @@
             if (!$dropdownMenu.length && !$threeDotsSvg.length && !$target.closest($threeDotsContainer).length) {
                 $('.warehouse-dropdown-menu').hide();
             }
+            // Also close currency dropdowns if not clicking on them
+            var $currencyDropdown = $target.closest('.currency-dropdown-menu');
+            var $currencyMoreOptions = $target.closest('.currency-more-options');
+            if (!$currencyDropdown.length && !$currencyMoreOptions.length) {
+                $('.currency-dropdown-menu').hide();
+            }
         });
 
         // Toggle dropdown when clicking on three dots (more specific)
@@ -715,8 +769,9 @@
             
             console.log('Found dropdown menu:', $menu.length > 0);
             
-            // Close all other dropdowns
+            // Close all other dropdowns (warehouse and currency)
             $('.warehouse-dropdown-menu').not($menu).hide();
+            $('.currency-dropdown-menu').hide();
             
             // Toggle this dropdown
             if ($menu.length) {
@@ -726,6 +781,44 @@
                 console.log('Dropdown visible after toggle:', $menu.is(':visible'));
             } else {
                 console.error('Dropdown menu not found in container');
+            }
+        });
+        
+        // Toggle currency dropdown when clicking on three dots
+        $(document).on('click', '.currency-more-options', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            console.log('Currency three dots clicked');
+            
+            var $container = $(this);
+            var $menu = $container.find('.currency-dropdown-menu');
+            
+            console.log('Found currency dropdown menu:', $menu.length > 0);
+            
+            // Close all other dropdowns (warehouse and currency)
+            $('.warehouse-dropdown-menu').hide();
+            $('.currency-dropdown-menu').not($menu).hide();
+            
+            // Toggle this dropdown
+            if ($menu.length) {
+                var isVisible = $menu.is(':visible');
+                console.log('Toggling currency dropdown, currently visible:', isVisible);
+                $menu.toggle();
+                console.log('Currency dropdown visible after toggle:', $menu.is(':visible'));
+            } else {
+                console.error('Currency dropdown menu not found in container');
+            }
+        });
+        
+        // Close currency dropdown when clicking outside
+        $(document).on('click', function(e) {
+            var $target = $(e.target);
+            var $dropdownMenu = $target.closest('.currency-dropdown-menu');
+            var $moreOptions = $target.closest('.currency-more-options');
+            
+            // If click is not on dropdown menu or more options button, close all currency dropdowns
+            if (!$dropdownMenu.length && !$moreOptions.length) {
+                $('.currency-dropdown-menu').hide();
             }
         });
 
@@ -975,6 +1068,150 @@
                     
                     // Show error message
                     var errorMsg = 'Failed to update location. ';
+                    if (xhr.responseJSON) {
+                        if (xhr.responseJSON.message) {
+                            errorMsg += xhr.responseJSON.message;
+                        } else if (xhr.responseJSON.errors) {
+                            var errors = [];
+                            $.each(xhr.responseJSON.errors, function(key, value) {
+                                errors.push(value[0]);
+                            });
+                            errorMsg += errors.join(', ');
+                        }
+                    } else if (xhr.responseText) {
+                        try {
+                            var response = JSON.parse(xhr.responseText);
+                            if (response.message) {
+                                errorMsg += response.message;
+                            }
+                        } catch(e) {
+                            errorMsg += error;
+                        }
+                    } else {
+                        errorMsg += error;
+                    }
+                    alert(errorMsg);
+                }
+            });
+            
+            return false;
+        });
+        
+        // Initialize currency edit modal
+        $('#editCurrencyModal').modal({
+            backdrop: true,
+            keyboard: true,
+            show: false
+        });
+        
+        // Handle currency edit modal close button click
+        $(document).on('click', '#close-edit-currency-modal-btn', function(e) {
+            console.log('Currency edit close button clicked');
+            $('#editCurrencyModal').modal('hide');
+        });
+        
+        // Handle backdrop click to close currency edit modal
+        $('#editCurrencyModal').on('click', function(e) {
+            if ($(e.target).hasClass('modal') || $(e.target).hasClass('modal-dialog')) {
+                $('#editCurrencyModal').modal('hide');
+            }
+        });
+        
+        // Prevent currency edit modal content clicks from closing the modal
+        $('#editCurrencyModal .modal-content').on('click', function(e) {
+            e.stopPropagation();
+        });
+        
+        // Handle edit currency dialog
+        $(document).on('click', '.open-EditCurrencyDialog', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            console.log('=== CURRENCY EDIT BUTTON CLICKED ===');
+            console.log('Button element:', this);
+            console.log('Currency ID:', $(this).data('id'));
+            
+            // Close the dropdown menu
+            $(this).closest('.currency-dropdown-menu').hide();
+            
+            // Populate form fields from data attributes
+            var currencyId = $(this).data('id');
+            var currencyName = $(this).data('name');
+            var currencyCode = $(this).data('code');
+            var exchangeRate = $(this).data('exchange_rate');
+            
+            console.log('Currency data:', {
+                id: currencyId,
+                name: currencyName,
+                code: currencyCode,
+                exchange_rate: exchangeRate
+            });
+            
+            // Update form action with correct currency ID
+            var form = $('#editCurrencyModal form');
+            var baseUrl = form.attr('action').replace(/\/\d+$/, '');
+            var actionUrl = baseUrl + '/' + currencyId;
+            form.attr('action', actionUrl);
+            
+            console.log('Form action updated to:', actionUrl);
+            
+            // Populate form fields
+            $("#editCurrencyModal input[name='currency_id']").val(currencyId);
+            $("#editCurrencyModal input[name='name']").val(currencyName);
+            $("#editCurrencyModal input[name='code']").val(currencyCode);
+            $("#editCurrencyModal input[name='exchange_rate']").val(exchangeRate);
+            
+            // Show the modal
+            console.log('Showing currency edit modal...');
+            $('#editCurrencyModal').modal('show');
+        });
+        
+        // Handle currency edit form submission via AJAX to prevent redirect
+        $('#editCurrencyModal form').on('submit', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            console.log('Currency edit form submitted');
+            
+            var $form = $(this);
+            var formData = $form.serialize();
+            var actionUrl = $form.attr('action');
+            var submitBtn = $('#submit-edit-currency-btn');
+            
+            // Ensure _method field is included for PUT request
+            if (formData.indexOf('_method') === -1) {
+                formData += '&_method=PUT';
+            }
+            
+            // Disable submit button to prevent double submission
+            submitBtn.prop('disabled', true).text('Updating...');
+            
+            $.ajax({
+                url: actionUrl,
+                type: 'POST',
+                data: formData,
+                success: function(response) {
+                    console.log('Currency updated successfully');
+                    
+                    // Close the modal
+                    $('#editCurrencyModal').modal('hide');
+                    
+                    // Show success message
+                    alert('Currency updated successfully!');
+                    
+                    // Reload the page to show updated data
+                    window.location.reload();
+                },
+                error: function(xhr, status, error) {
+                    console.error('Failed to update currency:', error);
+                    console.error('Response:', xhr.responseText);
+                    console.error('Status Code:', xhr.status);
+                    
+                    // Re-enable submit button
+                    submitBtn.prop('disabled', false).text('Update Currency');
+                    
+                    // Show error message
+                    var errorMsg = 'Failed to update currency. ';
                     if (xhr.responseJSON) {
                         if (xhr.responseJSON.message) {
                             errorMsg += xhr.responseJSON.message;
