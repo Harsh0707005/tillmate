@@ -320,13 +320,8 @@ class HomeController extends Controller
         $staffCount = DB::table('users')->where('role_id', '>', 1)->count();
         $hasProducts = $productCount > 0;
         
-        // Check if stock count has been performed (at least one completed stock count)
-        $hasStock = DB::table('stock_counts')
-            ->where(function($query) {
-                $query->where('is_adjusted', true)
-                      ->orWhereNotNull('final_file');
-            })
-            ->exists();
+        // Check if purchase has been added (at least one purchase exists)
+        $hasStock = Purchase::exists();
         
         $hasStaff = $staffCount > 1; // More than just the admin
         
