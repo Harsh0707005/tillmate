@@ -1360,6 +1360,20 @@ $(document).ready(function() {
         // Add export functionality here if needed
         $('#department-export-dropdown').removeClass('show');
     });
+
+    // Live search departments by name or ID
+    $('.department-nav-search-input').on('input', function() {
+        var query = $(this).val().toString().toLowerCase().trim();
+
+        $('.department-card').each(function() {
+            var $card = $(this);
+            var deptName = $card.find('.department-name').text().toLowerCase();
+            var deptId = ($card.data('id') || '').toString().toLowerCase();
+
+            var matches = !query || deptName.includes(query) || deptId.includes(query);
+            $card.toggle(matches);
+        });
+    });
 });
 </script>
 @endpush
