@@ -260,28 +260,63 @@
     <div role="document" class="modal-dialog">
       <div class="modal-content">
         {!! Form::open(['route' => 'customer.import', 'method' => 'post', 'files' => true]) !!}
-        <div class="modal-header">
-          <h5 id="exampleModalLabel" class="modal-title">{{__('db.Import Customer')}}</h5>
-          <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+        <div class="modal-header customer-import-modal-header">
+          <h5 id="exampleModalLabel" class="modal-title customer-import-modal-title">{{__('db.Import Customers')}}</h5>
+          <button type="button" data-dismiss="modal" aria-label="Close" class="close customer-import-close-btn">
+            <span aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
         </div>
-        <div class="modal-body">
-          <p class="italic"><small>{{__('db.The field labels marked with * are required input fields')}}.</small></p>
-           <p>{{__('db.The correct column order is')}} (customer_group*, name*, company_name, email, phone_number*, address*, city*, state, postal_code, country) {{__('db.and you must follow this')}}.</p>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="form-group">
-                        <label>{{__('db.Upload CSV File')}} *</label>
-                        {{Form::file('file', array('class' => 'form-control','required'))}}
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="form-group">
-                        <label> {{__('db.Sample File')}}</label>
-                        <a href="sample_file/sample_customer.csv" class="btn btn-info btn-block btn-md"><i class="dripicons-download"></i>  {{__('db.Download')}}</a>
-                    </div>
-                </div>
+        <div class="modal-body customer-import-modal-body">
+          <!-- Upload CSV File Card -->
+          <div class="customer-import-upload-card">
+            <div class="customer-import-upload-content">
+              <div class="customer-import-upload-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                  <path d="M28 6H4C3.73478 6 3.48043 6.10536 3.29289 6.29289C3.10536 6.48043 3 6.73478 3 7V24C3 24.5304 3.21071 25.0391 3.58579 25.4142C3.96086 25.7893 4.46957 26 5 26H27C27.5304 26 28.0391 25.7893 28.4142 25.4142C28.7893 25.0391 29 24.5304 29 24V7C29 6.73478 28.8946 6.48043 28.7071 6.29289C28.5196 6.10536 28.2652 6 28 6ZM5 14H10V18H5V14ZM12 14H27V18H12V14ZM27 8V12H5V8H27ZM5 20H10V24H5V20ZM27 24H12V20H27V24Z" fill="#707070"/>
+                </svg>
+              </div>
+              <div class="customer-import-upload-info">
+                <h6 class="customer-import-upload-title">Upload CSV file</h6>
+                <ul class="customer-import-upload-instructions">
+                  <li>Formats allowed is .CSV</li>
+                  <li>Follow instructions below</li>
+                </ul>
+              </div>
             </div>
-            <input type="submit" value="{{__('db.submit')}}" class="btn btn-primary" id="submit-button">
+            <label for="customer-csv-file-input" class="customer-import-upload-btn">
+              <span class="customer-import-upload-btn-text">Upload</span>
+              {{Form::file('file', array('id' => 'customer-csv-file-input', 'name' => 'file', 'class' => 'customer-import-file-input','required', 'accept' => '.csv'))}}
+            </label>
+          </div>
+
+          <!-- File Formatting Instructions -->
+          <div class="customer-import-instructions-section">
+            <h6 class="customer-import-instructions-title">File formatting instructions</h6>
+            <ul class="customer-import-instructions-list">
+              <li>The correct column order is (customer_group*, name*, company_name, email, phone_number*, address*, city*, state, postal_code, country)</li>
+              <li>Download and modify the sample file below to make sure the .CSV file meet the requirements</li>
+            </ul>
+          </div>
+
+          <!-- Download Sample CSV Card -->
+          <div class="customer-import-download-card">
+            <a href="{{asset('sample_file/sample_customer.csv')}}" class="customer-import-download-btn" download>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M9.99967 14.1667V2.5" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16.6663 17.5002H3.33301" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14.1662 10L9.9987 14.1675L5.83203 10" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Download Sample CSV</span>
+            </a>
+          </div>
+
+          <!-- Hidden Submit Button -->
+          <input type="submit" value="submit" class="customer-import-submit-btn" id="submit-button" style="display: none;">
         </div>
         {!! Form::close() !!}
       </div>
@@ -293,7 +328,7 @@
     <div role="document" class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 id="exampleModalLabel" class="modal-title">{{__('db.Add Customer')}}</h5>
+                <h5 id="exampleModalLabel" class="modal-title">Add Customer</h5>
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close">
                     <span aria-hidden="true">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -311,7 +346,7 @@
                     <!-- Row 1: Customer Group and Name -->
                     <div class="edit-modal-form-row">
                         <div class="col-md-6 form-group">
-                            <label class="customer-group-label">{{__('db.Customer Group')}} *</label>
+                            <label class="customer-group-label">Customer Group *</label>
                             <div class="customer-group-wrapper">
                                 <select class="form-control selectpicker customer-group-select" name="customer_group_id" required data-live-search="true" data-live-search-style="begins" title="Select customer group">
                                     <!-- Options will be loaded dynamically -->
@@ -324,7 +359,7 @@
                             </div>
                         </div>
                         <div class="col-md-6 form-group">
-                            <label class="customer-name-label">{{__('db.name')}} *</label>
+                            <label class="customer-name-label">name *</label>
                             <input type="text" name="customer_name" required class="form-control customer-name-input" placeholder="Enter customer name">
                         </div>
                     </div>
@@ -332,11 +367,11 @@
                     <!-- Row 2: Company Name and Email -->
                     <div class="edit-modal-form-row">
                         <div class="col-md-6 form-group">
-                            <label class="customer-company-label">{{__('db.Company Name')}}</label>
+                            <label class="customer-company-label">Company Name</label>
                             <input type="text" name="company_name" class="form-control customer-company-input" placeholder="Enter company name">
                         </div>
                         <div class="col-md-6 form-group">
-                            <label class="customer-email-label">{{__('db.Email')}}</label>
+                            <label class="customer-email-label">Email</label>
                             <input type="email" name="email" class="form-control customer-email-input" placeholder="example@example.com">
                         </div>
                     </div>
@@ -344,11 +379,11 @@
                     <!-- Row 3: Phone Number and Tax Number -->
                     <div class="edit-modal-form-row">
                         <div class="col-md-6 form-group">
-                            <label class="customer-phone-label">{{__('db.Phone Number')}} *</label>
+                            <label class="customer-phone-label">Phone Number *</label>
                             <input type="text" name="phone_number" required class="form-control customer-phone-input" placeholder="Enter phone number">
                         </div>
                         <div class="col-md-6 form-group">
-                            <label class="customer-tax-label">{{__('db.Tax Number')}}</label>
+                            <label class="customer-tax-label">Tax Number</label>
                             <input type="text" name="tax_no" class="form-control customer-tax-input" placeholder="Enter tax number">
                         </div>
                     </div>
@@ -356,11 +391,11 @@
                     <!-- Row 4: Address and City -->
                     <div class="edit-modal-form-row">
                         <div class="col-md-6 form-group">
-                            <label class="customer-address-label">{{__('db.Address')}}</label>
+                            <label class="customer-address-label">Address</label>
                             <input type="text" name="address" class="form-control customer-address-input" placeholder="Enter address">
                         </div>
                         <div class="col-md-6 form-group">
-                            <label class="customer-city-label">{{__('db.City')}}</label>
+                            <label class="customer-city-label">City</label>
                             <input type="text" name="city" class="form-control customer-city-input" placeholder="Enter city">
                         </div>
                     </div>
@@ -368,11 +403,11 @@
                     <!-- Row 5: State and Postal Code -->
                     <div class="edit-modal-form-row">
                         <div class="col-md-6 form-group">
-                            <label class="customer-state-label">{{__('db.State')}}</label>
+                            <label class="customer-state-label">State</label>
                             <input type="text" name="state" class="form-control customer-state-input" placeholder="Enter state">
                         </div>
                         <div class="col-md-6 form-group">
-                            <label class="customer-postal-label">{{__('db.Postal Code')}}</label>
+                            <label class="customer-postal-label">Postal Code</label>
                             <input type="text" name="postal_code" class="form-control customer-postal-input" placeholder="Enter postal code">
                         </div>
                     </div>
@@ -380,7 +415,7 @@
                     <!-- Row 6: Country -->
                     <div class="edit-modal-form-row">
                         <div class="col-md-6 form-group">
-                            <label class="customer-country-label">{{__('db.Country')}}</label>
+                            <label class="customer-country-label">Country</label>
                             <input type="text" name="country" class="form-control customer-country-input" placeholder="Enter country">
                         </div>
                     </div>
@@ -388,7 +423,7 @@
                 
                 <!-- Submit Button Section -->
                 <div class="customer-submit-btn-container">
-                    <button type="submit" class="customer-submit-btn">{{__('Add New Customer')}}</button>
+                    <button type="submit" class="customer-submit-btn">Add New Customer</button>
                 </div>
                 {{ Form::close() }}
             </div>
@@ -401,7 +436,7 @@
     <div role="document" class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 id="exampleModalLabel" class="modal-title">{{__('db.Update Customer')}}</h5>
+                <h5 id="exampleModalLabel" class="modal-title">Update Customer</h5>
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close">
                     <span aria-hidden="true">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -420,7 +455,7 @@
                     <!-- Row 1: Customer Group and Name -->
                     <div class="edit-modal-form-row">
                         <div class="col-md-6 form-group">
-                            <label class="customer-group-label">{{__('db.Customer Group')}} *</label>
+                            <label class="customer-group-label">Customer Group *</label>
                             <div class="customer-group-wrapper">
                                 <select class="form-control selectpicker customer-group-select" name="customer_group_id" required data-live-search="true" data-live-search-style="begins" title="Select customer group">
                                     <!-- Options will be loaded dynamically -->
@@ -433,7 +468,7 @@
                             </div>
                         </div>
                         <div class="col-md-6 form-group">
-                            <label class="customer-name-label">{{__('db.name')}} *</label>
+                            <label class="customer-name-label">name *</label>
                             <input type="text" name="customer_name" required class="form-control customer-name-input" placeholder="Enter customer name">
                         </div>
                     </div>
@@ -441,11 +476,11 @@
                     <!-- Row 2: Company Name and Email -->
                     <div class="edit-modal-form-row">
                         <div class="col-md-6 form-group">
-                            <label class="customer-company-label">{{__('db.Company Name')}}</label>
+                            <label class="customer-company-label">Company Name</label>
                             <input type="text" name="company_name" class="form-control customer-company-input" placeholder="Enter company name">
                         </div>
                         <div class="col-md-6 form-group">
-                            <label class="customer-email-label">{{__('db.Email')}}</label>
+                            <label class="customer-email-label">Email</label>
                             <input type="email" name="email" class="form-control customer-email-input" placeholder="example@example.com">
                         </div>
                     </div>
@@ -453,11 +488,11 @@
                     <!-- Row 3: Phone Number and Tax Number -->
                     <div class="edit-modal-form-row">
                         <div class="col-md-6 form-group">
-                            <label class="customer-phone-label">{{__('db.Phone Number')}} *</label>
+                            <label class="customer-phone-label">Phone Number *</label>
                             <input type="text" name="phone_number" required class="form-control customer-phone-input" placeholder="Enter phone number">
                         </div>
                         <div class="col-md-6 form-group">
-                            <label class="customer-tax-label">{{__('db.Tax Number')}}</label>
+                            <label class="customer-tax-label">Tax Number</label>
                             <input type="text" name="tax_no" class="form-control customer-tax-input" placeholder="Enter tax number">
                         </div>
                     </div>
@@ -863,6 +898,326 @@
         color: var(--Greyscale-900, #030712);
     }
 
+    /* Customer Import Modal Styles */
+    #importCustomer.modal {
+        display: none;
+    }
+
+    #importCustomer.modal.show {
+        display: flex !important;
+        width: 100vw;
+        height: 100vh;
+        padding: 12px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1050;
+    }
+
+    #importCustomer.modal.fade:not(.show) {
+        display: none !important;
+    }
+
+    #importCustomer .modal-dialog {
+        max-width: 656px;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+
+    #importCustomer .modal-content {
+        display: flex;
+        width: 656px;
+        flex-direction: column;
+        align-items: flex-start;
+        flex-shrink: 0;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: none;
+    }
+
+    .customer-import-modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .customer-import-modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    .customer-import-close-btn {
+        width: 20px;
+        height: 20px;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        opacity: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    .customer-import-close-btn:hover {
+        opacity: 0.7;
+    }
+
+    .customer-import-modal-body {
+        display: flex;
+        padding: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        align-self: stretch;
+    }
+
+    /* Upload CSV File Card */
+    .customer-import-upload-card {
+        display: flex;
+        padding: 16px 24px 16px 16px;
+        align-items: center;
+        gap: 16px;
+        align-self: stretch;
+        border-radius: 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    .customer-import-upload-content {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex: 1 0 0;
+    }
+
+    .customer-import-upload-icon {
+        display: flex;
+        width: 64px;
+        padding: 16px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        align-self: stretch;
+        aspect-ratio: 1/1;
+        border-radius: 8px;
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .customer-import-upload-icon svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .customer-import-upload-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        flex: 1 0 0;
+    }
+
+    .customer-import-upload-title {
+        color: var(--Greyscale-800, #161924);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.16px;
+        margin: 0;
+    }
+
+    .customer-import-upload-instructions {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 233px;
+    }
+
+    .customer-import-upload-instructions li {
+        color: var(--Greyscale-600, #5A5C66);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: -0.12px;
+        position: relative;
+        padding-left: 16px;
+    }
+
+    .customer-import-upload-instructions li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: var(--Greyscale-600, #5A5C66);
+    }
+
+    .customer-import-upload-btn {
+        display: flex;
+        height: 36px;
+        padding: 0 16px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 9px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+        text-decoration: none;
+        position: relative;
+    }
+
+    .customer-import-upload-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-300, #9CA3AF);
+        text-decoration: none;
+        color: var(--Greyscale-900, #030712);
+    }
+
+    .customer-import-file-input {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+    }
+
+    /* File Formatting Instructions Section */
+    .customer-import-instructions-section {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        align-self: stretch;
+    }
+
+    .customer-import-instructions-title {
+        display: flex;
+        width: 584px;
+        height: 21px;
+        flex-direction: column;
+        justify-content: center;
+        color: var(--Greyscale-70, #434343);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 120%;
+        letter-spacing: -0.32px;
+        margin: 0;
+    }
+
+    .customer-import-instructions-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-self: stretch;
+    }
+
+    .customer-import-instructions-list li {
+        color: var(--Greyscale-400, #6A7282);
+        font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 150%;
+        position: relative;
+        padding-left: 16px;
+    }
+
+    .customer-import-instructions-list li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: var(--Greyscale-400, #6A7282);
+    }
+
+    /* Download Sample CSV Card */
+    .customer-import-download-card {
+        display: flex;
+        padding: 24px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 24px;
+        align-self: stretch;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .customer-import-download-btn {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        text-decoration: none;
+        transition: opacity 0.2s ease;
+    }
+
+    .customer-import-download-btn:hover {
+        opacity: 0.7;
+        text-decoration: none;
+        color: var(--Greyscale-900, #030712);
+    }
+
+    .customer-import-download-btn svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+
     /* Customer Navigation Container */
     .customer-nav-container {
         display: flex;
@@ -1128,6 +1483,20 @@
     .modal-backdrop.customer-modal-backdrop {
         background: var(--Overlay, rgba(10, 10, 10, 0.40));
         backdrop-filter: blur(8px);
+    }
+
+    /* Import Customer Modal Backdrop - Only apply when import modal is open */
+    body.modal-open .modal-backdrop.show {
+        background: var(--Overlay, rgba(10, 10, 10, 0.20));
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+    }
+    
+    /* Only apply special backdrop styling when import modal is the active one */
+    body:has(#importCustomer.show) .modal-backdrop.show {
+        background: var(--Overlay, rgba(10, 10, 10, 0.20)) !important;
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
     }
 
     #customer-modal .modal-content,
@@ -1898,6 +2267,68 @@
         
         $('#deleteCustomerModal').on('hidden.bs.modal', function() {
             $('.modal-backdrop').removeClass('customer-modal-backdrop');
+        });
+        
+        // Import Customer Modal - Handle backdrop and centering
+        $('#importCustomer').on('shown.bs.modal', function() {
+            $('.modal-backdrop').css({
+                'background': 'rgba(10, 10, 10, 0.20)',
+                'backdrop-filter': 'blur(4px)',
+                '-webkit-backdrop-filter': 'blur(4px)'
+            });
+        });
+        
+        // Reset backdrop when import modal is hidden
+        $('#importCustomer').on('hidden.bs.modal', function() {
+            $('.modal-backdrop').css({
+                'background': '',
+                'backdrop-filter': '',
+                '-webkit-backdrop-filter': ''
+            });
+        });
+        
+        // Import Customer Modal - Handle file selection
+        $('#customer-csv-file-input').on('change', function(e) {
+            var fileInput = this;
+            var fileName = fileInput.files[0]?.name;
+            if (fileName) {
+                // Validate file extension
+                var fileExtension = fileName.split('.').pop().toLowerCase();
+                if (fileExtension !== 'csv') {
+                    alert('Please select a CSV file. Selected file: ' + fileName);
+                    $(fileInput).val('');
+                    return;
+                }
+                
+                // Update button text to show selected file
+                $('.customer-import-upload-btn-text').text(fileName.length > 20 ? fileName.substring(0, 20) + '...' : fileName);
+                
+                // Auto-submit form when file is selected
+                setTimeout(function() {
+                    var form = $('#importCustomer form')[0];
+                    if (form.checkValidity()) {
+                        form.submit();
+                    } else {
+                        form.reportValidity();
+                    }
+                }, 100);
+            }
+        });
+        
+        // Reset import modal when closed
+        $('#importCustomer').on('hidden.bs.modal', function() {
+            $('#customer-csv-file-input').val('');
+            $('.customer-import-upload-btn-text').text("Upload");
+        });
+        
+        // Handle form submission errors
+        $('#importCustomer form').on('submit', function(e) {
+            var fileInput = $('#customer-csv-file-input')[0];
+            if (!fileInput.files || !fileInput.files[0]) {
+                e.preventDefault();
+                alert('Please select a CSV file to upload.');
+                return false;
+            }
         });
         
         // Connect search input to DataTables
