@@ -991,6 +991,13 @@
         transition: background 0.2s ease;
     }
 
+    .customer-show-row-text {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        flex: 1;
+    }
+
     .customer-show-row-option:hover,
     .customer-export-option:hover {
         background: var(--Greyscale-50, #F3F4F6);
