@@ -115,26 +115,33 @@
                     {{ $employee_count }} employees
                 </div>
             </div>
-            <div class="department-card-right" style="display: flex; width: 16px; height: 16px; padding: 0 3.665px; justify-content: center; align-items: center; position: relative;">
-                <button type="button" class="department-action-menu-btn" data-department-id="{{$department->id}}">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="2" viewBox="0 0 10 2" fill="none" style="width: 8.67px; height: 1.73px;">
-                        <path d="M9.08696 0.75022C9.08696 0.934392 8.93766 1.08369 8.75349 1.08369C8.56931 1.08369 8.42001 0.934392 8.42001 0.75022C8.42001 0.566049 8.56931 0.416748 8.75349 0.416748C8.93766 0.416748 9.08696 0.566049 9.08696 0.75022" stroke="#707070" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M5.08528 0.75022C5.08528 0.934392 4.93598 1.08369 4.75181 1.08369C4.56764 1.08369 4.41833 0.934392 4.41833 0.75022C4.41833 0.566049 4.56764 0.416748 4.75181 0.416748C4.93598 0.416748 5.08528 0.566049 5.08528 0.75022" stroke="#707070" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M1.0836 0.75022C1.0836 0.934392 0.9343 1.08369 0.750129 1.08369C0.565957 1.08369 0.416656 0.934392 0.416656 0.75022C0.416656 0.566049 0.565957 0.416748 0.750129 0.416748C0.9343 0.416748 1.0836 0.566049 1.0836 0.75022" stroke="#707070" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </button>
-                <div class="department-action-menu-dropdown">
-                    <div class="department-action-menu-option department-action-edit" data-department-id="{{$department->id}}" data-department-name="{{$department->name}}">
-                        <span class="department-action-menu-icon">
-                            <img src="/landlord/images/logo/edit_icon.svg" alt="Edit">
-                        </span>
-                        <span class="department-action-menu-text">Edit Department</span>
-                    </div>
-                    <div class="department-action-menu-option department-action-delete" data-department-id="{{$department->id}}" data-department-name="{{$department->name}}" data-employee-count="{{$employee_count}}">
-                        <span class="department-action-menu-icon">
-                            <img src="/landlord/images/logo/delete_icon.svg" alt="Delete">
-                        </span>
-                        <span class="department-action-menu-text department-action-delete-text">Delete Department</span>
+            <div class="department-card-right" style="position: relative;">
+                <div class="department-action-menu-container" style="position: relative;">
+                    <button type="button" class="department-action-menu-btn" data-department-id="{{$department->id}}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="4" cy="10" r="1.5" fill="currentColor"/>
+                            <circle cx="10" cy="10" r="1.5" fill="currentColor"/>
+                            <circle cx="16" cy="10" r="1.5" fill="currentColor"/>
+                        </svg>
+                    </button>
+                    <div class="department-action-menu-dropdown">
+                        <div class="department-action-menu-option department-action-edit" data-department-id="{{$department->id}}" data-department-name="{{$department->name}}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M14.0057 8.0025V10.6703C14.0057 12.512 12.5127 14.005 10.671 14.005H5.33545C3.49374 14.005 2.00073 12.512 2.00073 10.6703V5.33472C2.00073 3.49301 3.49374 2 5.33545 2H8.00323" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M11.5911 2.41368C11.8565 2.14849 12.2164 1.99967 12.5916 2C12.9668 2.00034 13.3264 2.1498 13.5913 2.41547V2.41547C13.8567 2.68077 14.0057 3.04064 14.0057 3.41588C14.0057 3.79111 13.8565 4.15095 13.5911 4.41618C13.5907 4.41575 10.8059 7.20042 9.84285 8.16338C9.63305 8.37317 9.35904 8.50667 9.06453 8.54261L8.07892 8.66433C7.87451 8.68958 7.67 8.61815 7.52575 8.47114C7.38149 8.32412 7.31396 8.1183 7.34307 7.9144L7.48889 6.89331C7.5286 6.60885 7.65992 6.34507 7.86294 6.14191C8.5369 5.46766 10.1839 3.82062 11.5911 2.41368Z" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Edit Department</span>
+                        </div>
+                        <div class="department-action-menu-option department-action-delete" data-department-id="{{$department->id}}" data-department-name="{{$department->name}}" data-employee-count="{{$employee_count}}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M2 4H14" stroke="#D54033" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M6.5 4V2.5C6.5 2.22386 6.72386 2 7 2H9C9.27614 2 9.5 2.22386 9.5 2.5V4" stroke="#D54033" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12.5 4V13.5C12.5 13.7761 12.2761 14 12 14H4C3.72386 14 3.5 13.7761 3.5 13.5V4" stroke="#D54033" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M6.5 7.5V11.5" stroke="#D54033" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9.5 7.5V11.5" stroke="#D54033" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Delete Department</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -609,11 +616,18 @@
         border-top: 1px solid var(--Greyscale-100, #E5E7EB);
     }
 
-    /* Department Action Menu Button */
+    /* Department Action Menu Container */
+    .department-action-menu-container {
+        position: relative;
+        display: inline-block;
+        z-index: 1;
+    }
+
+    /* Department Action Menu Button (Three Dots) */
     .department-action-menu-btn {
         display: flex;
-        width: 16px;
-        height: 16px;
+        width: 32px;
+        height: 32px;
         justify-content: center;
         align-items: center;
         background: transparent;
@@ -627,6 +641,11 @@
 
     .department-action-menu-btn:hover {
         background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .department-action-menu-btn svg {
+        width: 20px;
+        height: 20px;
     }
 
     /* Department Action Menu Dropdown */
@@ -666,34 +685,23 @@
         background: var(--Greyscale-50, #F3F4F6);
     }
 
-    /* Department Action Menu Icon */
-    .department-action-menu-icon {
-        display: flex;
+    .department-action-menu-option svg {
         width: 16px;
         height: 16px;
-        justify-content: center;
-        align-items: center;
         flex-shrink: 0;
     }
 
-    .department-action-menu-icon img {
-        width: 16px;
-        height: 16px;
-    }
-
-    /* Department Action Menu Text */
-    .department-action-menu-text {
+    .department-action-menu-option span {
         flex: 1 0 0;
         color: var(--Greyscale-900, #030712);
         font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         font-size: 12px;
         font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.12px;
+        font-weight: 400;
+        line-height: 20px;
     }
 
-    .department-action-delete-text {
+    .department-action-delete span {
         color: var(--Alert-Error-100, #D54033);
     }
 
