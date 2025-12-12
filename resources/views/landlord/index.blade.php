@@ -3895,63 +3895,114 @@
                             </div>
         
         <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex;">
-            <!-- FAQ Item 1 - Expanded -->
-            <div style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex;">
-                <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
-                    <div style="text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">How does the free trial work?</div>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
-                        <path opacity="0.5" d="M3.22178 3.22182L11 8.8L18.7781 3.22182L13.2 11L18.7781 18.7782L11 13.2L3.22178 18.7782L8.79996 11L3.22178 3.22182Z" fill="#0064EB"/>
+            <!-- FAQ Item 1 -->
+            <div class="faq-item" style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; cursor: pointer; transition: all 0.3s ease;">
+                <div class="faq-header" style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
+                    <div style="flex: 1; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; line-height: 36px; word-wrap: break-word; text-align: left;">How does the free trial work?</div>
+                    <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="flex-shrink: 0; margin-left: 16px;">
+                        <path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>
                     </svg>
-                            </div>
-                <div style="align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; word-wrap: break-word">B2B product and engineering-led teams that want fast, collaborative customer support</div>
-                        </div>
+                </div>
+                <div class="faq-answer" style="display: none; align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 28px; word-wrap: break-word; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EEEEEE;">You get 7 days of full access—no credit card needed.</div>
+            </div>
             
             <!-- FAQ Item 2 -->
-            <div style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; justify-content: space-between; align-items: center; display: flex;">
-                <div style="text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">Do you support payments across the region?</div>
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
-                    <path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>
-                </svg>
-                    </div>
+            <div class="faq-item" style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; cursor: pointer; transition: all 0.3s ease;">
+                <div class="faq-header" style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
+                    <div style="flex: 1; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; line-height: 36px; word-wrap: break-word; text-align: left;">Do I need special hardware?</div>
+                    <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="flex-shrink: 0; margin-left: 16px;">
+                        <path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>
+                    </svg>
+                </div>
+                <div class="faq-answer" style="display: none; align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 28px; word-wrap: break-word; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EEEEEE;">No. Any phone, tablet, or computer works, plus most printers and scanners.</div>
+            </div>
             
             <!-- FAQ Item 3 -->
-            <div style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; justify-content: space-between; align-items: center; display: flex;">
-                <div style="text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">Can I sell digital products?</div>
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
-                    <path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>
-                </svg>
+            <div class="faq-item" style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; cursor: pointer; transition: all 0.3s ease;">
+                <div class="faq-header" style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
+                    <div style="flex: 1; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; line-height: 36px; word-wrap: break-word; text-align: left;">Can I sell digital products?</div>
+                    <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="flex-shrink: 0; margin-left: 16px;">
+                        <path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>
+                    </svg>
                 </div>
+                <div class="faq-answer" style="display: none; align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 28px; word-wrap: break-word; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EEEEEE;">Yes. You can sell mobile top-ups, gift cards, and more with your own markups.</div>
+            </div>
             
             <!-- FAQ Item 4 -->
-            <div style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; justify-content: space-between; align-items: center; display: flex;">
-                <div style="text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">Does it work offline?</div>
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
-                    <path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>
-                </svg>
+            <div class="faq-item" style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; cursor: pointer; transition: all 0.3s ease;">
+                <div class="faq-header" style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
+                    <div style="flex: 1; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; line-height: 36px; word-wrap: break-word; text-align: left;">Does Tillmate work offline?</div>
+                    <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="flex-shrink: 0; margin-left: 16px;">
+                        <path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>
+                    </svg>
+                </div>
+                <div class="faq-answer" style="display: none; align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 28px; word-wrap: break-word; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EEEEEE;">Yes. You can keep selling during outages and sync once you're back online.</div>
             </div>
             
             <!-- FAQ Item 5 -->
-            <div style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; justify-content: space-between; align-items: center; display: flex;">
-                <div style="text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">Do you support Spanish / French?</div>
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
-                    <path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>
-                </svg>
+            <div class="faq-item" style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; cursor: pointer; transition: all 0.3s ease;">
+                <div class="faq-header" style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
+                    <div style="flex: 1; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; line-height: 36px; word-wrap: break-word; text-align: left;">Can I accept payments through Tillmate?</div>
+                    <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="flex-shrink: 0; margin-left: 16px;">
+                        <path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>
+                    </svg>
+                </div>
+                <div class="faq-answer" style="display: none; align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 28px; word-wrap: break-word; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EEEEEE;">Yes. QR payments work today, with Tap-to-Pay and more options coming.</div>
             </div>
             
             <!-- FAQ Item 6 -->
-            <div style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; justify-content: space-between; align-items: center; display: flex;">
-                <div style="text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">Does Tillmate sync with QuickBooks?</div>
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
-                    <path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>
-                </svg>
+            <div class="faq-item" style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; cursor: pointer; transition: all 0.3s ease;">
+                <div class="faq-header" style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
+                    <div style="flex: 1; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; line-height: 36px; word-wrap: break-word; text-align: left;">Does Tillmate manage inventory?</div>
+                    <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="flex-shrink: 0; margin-left: 16px;">
+                        <path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>
+                    </svg>
+                </div>
+                <div class="faq-answer" style="display: none; align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 28px; word-wrap: break-word; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EEEEEE;">Yes. Real-time stock tracking, low-stock alerts, and purchase orders are included.</div>
             </div>
             
             <!-- FAQ Item 7 -->
-            <div style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; justify-content: space-between; align-items: center; display: flex;">
-                <div style="text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">Do I need special hardware?</div>
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
-                    <path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>
-                </svg>
+            <div class="faq-item" style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; cursor: pointer; transition: all 0.3s ease;">
+                <div class="faq-header" style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
+                    <div style="flex: 1; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; line-height: 36px; word-wrap: break-word; text-align: left;">Can I order wholesale items inside Tillmate?</div>
+                    <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="flex-shrink: 0; margin-left: 16px;">
+                        <path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>
+                    </svg>
+                </div>
+                <div class="faq-answer" style="display: none; align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 28px; word-wrap: break-word; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EEEEEE;">Yes. Browse distributors, place B2B orders, and get payouts handled through Tillmate.</div>
+            </div>
+            
+            <!-- FAQ Item 8 -->
+            <div class="faq-item" style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; cursor: pointer; transition: all 0.3s ease;">
+                <div class="faq-header" style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
+                    <div style="flex: 1; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; line-height: 36px; word-wrap: break-word; text-align: left;">Can Tillmate help me get funding?</div>
+                    <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="flex-shrink: 0; margin-left: 16px;">
+                        <path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>
+                    </svg>
+                </div>
+                <div class="faq-answer" style="display: none; align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 28px; word-wrap: break-word; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EEEEEE;">Yes. Use "Fund My Business" to share a funding link or unlock financing based on your Tillmate activity.</div>
+            </div>
+            
+            <!-- FAQ Item 9 -->
+            <div class="faq-item" style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; cursor: pointer; transition: all 0.3s ease;">
+                <div class="faq-header" style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
+                    <div style="flex: 1; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; line-height: 36px; word-wrap: break-word; text-align: left;">Does Tillmate support multiple staff or locations?</div>
+                    <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="flex-shrink: 0; margin-left: 16px;">
+                        <path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>
+                    </svg>
+                </div>
+                <div class="faq-answer" style="display: none; align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 28px; word-wrap: break-word; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EEEEEE;">Yes. Add staff with permissions and manage multiple branches with unified reporting.</div>
+            </div>
+            
+            <!-- FAQ Item 10 -->
+            <div class="faq-item" style="align-self: stretch; padding-left: 32px; padding-right: 32px; padding-top: 24px; padding-bottom: 24px; background: var(--Base-Color-White, white); border-radius: 12px; cursor: pointer; transition: all 0.3s ease;">
+                <div class="faq-header" style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
+                    <div style="flex: 1; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; line-height: 36px; word-wrap: break-word; text-align: left;">What kind of support do you offer?</div>
+                    <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" style="flex-shrink: 0; margin-left: 16px;">
+                        <path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>
+                    </svg>
+                </div>
+                <div class="faq-answer" style="display: none; align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 28px; word-wrap: break-word; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EEEEEE;">You get in-app help, WhatsApp support, and Tilly—your AI business assistant available 24/7.</div>
             </div>
         </div>
     </section>
@@ -5052,6 +5103,33 @@
                     header.classList.remove('sticky');
                     document.body.classList.remove('navbar-sticky');
                 }
+            });
+        })();
+
+        // FAQ Expand/Collapse Functionality
+        (function() {
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(function(item) {
+                const header = item.querySelector('.faq-header');
+                const answer = item.querySelector('.faq-answer');
+                const icon = item.querySelector('.faq-icon');
+                
+                if (!header || !answer || !icon) return;
+                
+                header.addEventListener('click', function() {
+                    const isExpanded = answer.style.display === 'block';
+                    
+                    if (isExpanded) {
+                        // Collapse
+                        answer.style.display = 'none';
+                        icon.innerHTML = '<path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>';
+                    } else {
+                        // Expand
+                        answer.style.display = 'block';
+                        icon.innerHTML = '<path opacity="0.5" d="M3.22178 3.22182L11 8.8L18.7781 3.22182L13.2 11L18.7781 18.7782L11 13.2L3.22178 18.7782L8.79996 11L3.22178 3.22182Z" fill="#0064EB"/>';
+                    }
+                });
             });
         })();
     </script>
