@@ -873,6 +873,18 @@
         var end = pageInfo.end;
         var totalRecords = pageInfo.recordsTotal;
 
+        // Handle 0 results case
+        if (totalPages === 0 || totalRecords === 0) {
+            $('.category-pagination-info').text('No data available');
+            $('.category-pagination-prev').prop('disabled', true);
+            $('.category-pagination-next').prop('disabled', true);
+            $('.category-pagination-middle').find('.category-pagination-page, .category-pagination-ellipsis').remove();
+            
+            var rowsText = pageLength === -1 ? 'All' : pageLength;
+            $('.category-pagination-rows-text').text(rowsText + ' data per row');
+            return;
+        }
+
         // Update page info text
         $('.category-pagination-info').text('Page ' + currentPage + ' of ' + totalPages);
 

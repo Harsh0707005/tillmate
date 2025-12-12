@@ -2903,6 +2903,19 @@
         var currentPage = pageInfo.page + 1;
         var totalPages = pageInfo.pages;
         var pageLength = pageInfo.length;
+        var totalRecords = pageInfo.recordsTotal;
+
+        // Handle 0 results case
+        if (totalPages === 0 || totalRecords === 0) {
+            $('.product-pagination-info').text('No data available');
+            $('.product-pagination-prev').prop('disabled', true);
+            $('.product-pagination-next').prop('disabled', true);
+            $('.product-pagination-middle').find('.product-pagination-page, .product-pagination-ellipsis').remove();
+            
+            var rowsText = pageLength === -1 ? 'All' : pageLength;
+            $('.product-pagination-rows-text').text(rowsText + ' data per row');
+            return;
+        }
 
         $('.product-pagination-info').text('Page ' + currentPage + ' of ' + totalPages);
 

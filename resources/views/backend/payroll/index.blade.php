@@ -2379,6 +2379,18 @@
         var end = pageInfo.end;
         var totalRecords = pageInfo.recordsTotal;
 
+        // Handle 0 results case
+        if (totalPages === 0 || totalRecords === 0) {
+            $('.payroll-pagination-info').text('No data available');
+            $('.payroll-pagination-prev').prop('disabled', true);
+            $('.payroll-pagination-next').prop('disabled', true);
+            $('.payroll-pagination-middle').find('.payroll-pagination-page, .payroll-pagination-ellipsis').remove();
+            
+            var rowsText = pageLength === -1 ? 'All' : pageLength;
+            $('.payroll-pagination-rows-text').text(rowsText + ' data per row');
+            return;
+        }
+
         // Update page info text
         $('.payroll-pagination-info').text('Page ' + currentPage + ' of ' + totalPages);
 

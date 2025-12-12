@@ -3,19 +3,36 @@
 <x-success-message key="message" />
 <x-error-message key="not_permitted" />
 
-<section>
+<section style="padding:0;">
+    <!-- Breadcrumbs - Full Width -->
+    <div class="breadcrumb-section" style="background: #f3f4f6; padding: 6px 20px; border-bottom: 1px solid #e5e7eb; font-size: 12px; display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; margin-top: 0;">
+        <a href="{{ url('/dashboard') }}" style="color: #6a7282; text-decoration: none; font-weight: 500;">MENU</a>
+        <span style="color: #6a7282;">›</span>
+        <span class="active" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 6px 8px; color: #000000; font-weight: 500;">STOCK TRANSFER</span>
+    </div>
+    
     <div class="container-fluid">
-        <!-- Transfer Page Header Container -->
-        <div class="transfer-page-header">
-            <h1 class="transfer-page-title">Stock Transfer</h1>
-            @if(in_array("transfers-add", $all_permission))
-                <a href="{{route('transfers.create')}}" class="btn transfer-add-btn">+ Add Transfer</a>
-            @endif
+        <!-- Main Transfer Container -->
+        <div class="transfer-main-container">
+            <!-- Transfer Page Header Container -->
+            <div class="transfer-page-header">
+                <div class="transfer-page-header-content">
+                    <h1 class="transfer-page-title">Stock Transfer</h1>
+                </div>
+                @if(in_array("transfers-add", $all_permission))
+                    <a href="{{route('transfers.create')}}" class="btn transfer-add-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M4.16663 10H15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M10 4.16666V15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Add Transfer</span>
+                    </a>
+                @endif
             </div>
         
-        <!-- Transfer Navigation Container -->
-        <div class="transfer-nav-container">
-            <div class="transfer-nav-right">
+            <!-- Transfer Navigation Container -->
+            <div class="transfer-nav-container">
+                <div class="transfer-nav-right">
                 <!-- Search Input -->
                 <div class="transfer-nav-search">
                     <span class="transfer-nav-search-icon">
@@ -325,12 +342,13 @@
                 </div>
             </div>
         </div>
-    </div>
-    
-    <!-- Transfer List Content -->
-    <div class="transfer-content-section" id="transfer-list-content">
-    <div class="table-responsive">
-        <table id="transfer-table" class="table transfer-list modern-table" style="width: 100%">
+            </div>
+            
+            <!-- Transfer List Content -->
+            <div class="transfer-content-section" id="transfer-list-content">
+                <div class="transfer-table-wrapper">
+                    <div class="table-responsive">
+                        <table id="transfer-table" class="table transfer-list modern-table" style="width: 100%">
             <thead>
                 <tr>
                     <th class="not-exported"></th>
@@ -358,43 +376,46 @@
                 <th></th>
                 <th></th>
             </tfoot>
-        </table>
-    </div>
-    
-    <!-- Pagination Container -->
-    <div class="transfer-pagination-container">
-        <!-- Left: Page Info -->
-        <div class="transfer-pagination-left">
-            <span class="transfer-pagination-info">Page 1 of 1</span>
-        </div>
-        
-        <!-- Middle: Pagination Buttons -->
-        <div class="transfer-pagination-middle">
-            <button class="transfer-pagination-btn transfer-pagination-prev" type="button" disabled>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </button>
-            <!-- Page numbers will be dynamically generated -->
-            <button class="transfer-pagination-btn transfer-pagination-next" type="button">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </button>
-        </div>
-        
-        <!-- Right: Rows Per Page -->
-        <div class="transfer-pagination-right">
-            <div class="transfer-pagination-rows">
-                <span class="transfer-pagination-rows-text">10 data per row</span>
-                <span class="transfer-pagination-rows-arrow">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                        <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination Container -->
+                    <div class="transfer-pagination-container">
+                        <!-- Left: Page Info -->
+                        <div class="transfer-pagination-left">
+                            <span class="transfer-pagination-info">Page 1 of 1</span>
+                        </div>
+                        
+                        <!-- Middle: Pagination Buttons -->
+                        <div class="transfer-pagination-middle">
+                            <button class="transfer-pagination-btn transfer-pagination-prev" type="button" disabled>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <!-- Page numbers will be dynamically generated -->
+                            <button class="transfer-pagination-btn transfer-pagination-next" type="button">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <!-- Right: Rows Per Page -->
+                        <div class="transfer-pagination-right">
+                            <div class="transfer-pagination-rows">
+                                <span class="transfer-pagination-rows-text">10 data per row</span>
+                                <span class="transfer-pagination-rows-arrow">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
     </div>
 </section>
 
@@ -943,6 +964,19 @@
         var currentPage = pageInfo.page + 1;
         var totalPages = pageInfo.pages;
         var pageLength = pageInfo.length;
+        var totalRecords = pageInfo.recordsTotal;
+
+        // Handle 0 results case
+        if (totalPages === 0 || totalRecords === 0) {
+            $('.transfer-pagination-info').text('No data available');
+            $('.transfer-pagination-prev').prop('disabled', true);
+            $('.transfer-pagination-next').prop('disabled', true);
+            $('.transfer-pagination-middle').find('.transfer-pagination-page, .transfer-pagination-ellipsis').remove();
+            
+            var rowsText = pageLength === -1 ? 'All' : pageLength;
+            $('.transfer-pagination-rows-text').text(rowsText + ' data per row');
+            return;
+        }
 
         $('.transfer-pagination-info').text('Page ' + currentPage + ' of ' + totalPages);
 
@@ -967,6 +1001,7 @@
         }
 
         if (totalPages <= 7) {
+            // Show all pages if 7 or fewer
             for (var i = 1; i <= totalPages; i++) {
                 var $btn = $('<button>')
                     .addClass('transfer-pagination-btn transfer-pagination-page')
@@ -976,21 +1011,24 @@
                 if (i === currentPage) {
                     $btn.addClass('active');
                 }
-                prevBtn.after($btn);
+                nextBtn.before($btn);
             }
         } else {
+            // Show first page
             var $first = $('<button>')
                 .addClass('transfer-pagination-btn transfer-pagination-page')
                 .attr('type', 'button')
                 .attr('data-page', 1)
                 .text('1');
             if (currentPage === 1) $first.addClass('active');
-            prevBtn.after($first);
+            nextBtn.before($first);
 
             if (currentPage > 3) {
-                prevBtn.after($('<span>').addClass('transfer-pagination-ellipsis').text('...'));
+                // Add ellipsis after first page
+                nextBtn.before($('<span>').addClass('transfer-pagination-ellipsis').text('...'));
             }
 
+            // Show pages around current page
             var startPage = Math.max(2, currentPage - 1);
             var endPage = Math.min(totalPages - 1, currentPage + 1);
 
@@ -1003,20 +1041,22 @@
                 if (i === currentPage) {
                     $btn.addClass('active');
                 }
-                prevBtn.after($btn);
+                nextBtn.before($btn);
             }
 
             if (currentPage < totalPages - 2) {
-                prevBtn.after($('<span>').addClass('transfer-pagination-ellipsis').text('...'));
+                // Add ellipsis before last page
+                nextBtn.before($('<span>').addClass('transfer-pagination-ellipsis').text('...'));
             }
 
+            // Show last page
             var $last = $('<button>')
                 .addClass('transfer-pagination-btn transfer-pagination-page')
                 .attr('type', 'button')
                 .attr('data-page', totalPages)
                 .text(totalPages);
             if (currentPage === totalPages) $last.addClass('active');
-            prevBtn.after($last);
+            nextBtn.before($last);
         }
     }
 
@@ -1176,6 +1216,16 @@
 
 @push('css')
 <style>
+    /* Main Transfer Container */
+    .transfer-main-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        align-self: stretch;
+        border-radius: 12px;
+        background: var(--Greyscale-0, #FFF);
+    }
+
     /* Transfer Page Header Container */
     .transfer-page-header {
         display: flex;
@@ -1183,7 +1233,21 @@
         align-items: center;
         gap: 20px;
         align-self: stretch;
-        margin-bottom: 20px;
+    }
+
+    /* Transfer Page Header Content */
+    .transfer-page-header-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 8px;
+        flex: 1 0 0;
+        align-self: stretch;
+    }
+
+    #transfer-table_wrapper {
+        margin: 0 !important;
     }
 
     /* Transfer Page Title */
@@ -1227,6 +1291,23 @@
         text-decoration: none;
     }
 
+    .transfer-add-btn svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+
+    .transfer-add-btn span {
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
     .transfer-add-btn:hover {
         background: #1e5fd8;
         box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
@@ -1236,11 +1317,15 @@
 
     /* Transfer Navigation Container */
     .transfer-nav-container {
-        display: flex;
-        padding: 0 20px 16px 20px;
+        align-self: stretch;
+        padding-bottom: 16px;
+        padding-left: 20px;
+        padding-right: 20px;
         justify-content: flex-end;
         align-items: center;
-        align-self: stretch;
+        gap: 24px;
+        display: inline-flex;
+        width: 100%;
     }
 
     /* Transfer Navigation Right Side */
@@ -1811,7 +1896,9 @@
     }
 
     /* Table Responsive Container - No border */
-    .table-responsive {
+    .transfer-table-wrapper .table-responsive {
+        width: 100% !important;
+        overflow-x: auto;
         border: none !important;
         box-shadow: none !important;
     }
@@ -1901,7 +1988,48 @@
 
     /* Transfer Content Sections */
     .transfer-content-section {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        align-self: stretch;
         width: 100%;
+        padding: 0 20px 20px 20px;
+    }
+
+    /* Transfer Table Wrapper */
+    .transfer-table-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        flex: 1 0 0;
+        align-self: stretch;
+        width: 100%;
+    }
+
+    .transfer-table-wrapper .table-responsive {
+        width: 100% !important;
+        overflow-x: auto;
+    }
+
+    .transfer-table-wrapper .modern-table {
+        width: 100% !important;
+        margin: 0;
+    }
+
+    #transfer-table_wrapper {
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    #transfer-table_wrapper .dataTables_scroll {
+        width: 100% !important;
+    }
+
+    #transfer-table_wrapper .dataTables_scrollHead,
+    #transfer-table_wrapper .dataTables_scrollBody {
+        width: 100% !important;
     }
 
     /* Transfer Pagination Container */

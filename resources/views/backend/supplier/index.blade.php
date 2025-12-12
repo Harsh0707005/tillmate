@@ -2497,6 +2497,20 @@
         var currentPage = pageInfo.page + 1;
         var totalPages = pageInfo.pages;
         var pageLength = pageInfo.length;
+        var totalRecords = pageInfo.recordsTotal;
+
+        // Handle 0 results case
+        if (totalPages === 0 || totalRecords === 0) {
+            $('.supplier-pagination-info').text('No data available');
+            $('.supplier-pagination-prev').prop('disabled', true);
+            $('.supplier-pagination-next').prop('disabled', true);
+            $('.supplier-pagination-middle').find('.supplier-pagination-page, .supplier-pagination-ellipsis').remove();
+            
+            var rowsText = pageLength === -1 ? 'All' : pageLength;
+            $('.supplier-pagination-rows-text').text(rowsText + ' data per row');
+            return;
+        }
+
         var rowsText = pageLength === -1 ? 'All' : pageLength;
 
         $('.supplier-pagination-info').text('Page ' + currentPage + ' of ' + totalPages);

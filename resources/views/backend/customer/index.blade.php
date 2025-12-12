@@ -3003,6 +3003,20 @@
         var currentPage = pageInfo.page + 1;
         var totalPages = pageInfo.pages;
         var pageLength = pageInfo.length;
+        var totalRecords = pageInfo.recordsTotal;
+
+        // Handle 0 results case
+        if (totalPages === 0 || totalRecords === 0) {
+            $('.customer-pagination-info').text('No data available');
+            $('.customer-pagination-prev').prop('disabled', true);
+            $('.customer-pagination-next').prop('disabled', true);
+            $('.customer-pagination-middle').find('.customer-pagination-page, .customer-pagination-ellipsis').remove();
+            
+            var rowsText = pageLength === -1 ? 'All' : pageLength;
+            $('.customer-pagination-rows-text').text(rowsText + ' data per row');
+            return;
+        }
+
         var rowsText = pageLength === -1 ? 'All' : pageLength;
 
         $('.customer-pagination-info').text('Page ' + currentPage + ' of ' + totalPages);
