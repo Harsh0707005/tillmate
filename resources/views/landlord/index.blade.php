@@ -971,10 +971,10 @@
         background-color: white !important;
     }
     
-    /* Menu hover color white */
+    /* Menu hover - make bold instead of white */
     .main-menu ul li a:hover,
     .main-menu ul li a:focus {
-        color: white !important;
+        font-weight: 700 !important;
     }
     
     /* Hero section text color */
@@ -1440,23 +1440,18 @@
             
             /* Sticky Navbar Styles */
             #header-middle {
-                position: relative;
-                transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-                z-index: 1000;
-                background: white;
-            }
-            
-            #header-middle.sticky {
-                position: fixed;
+                position: sticky;
                 top: 0;
                 left: 0;
                 right: 0;
                 width: 100%;
-                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+                background: white;
+                transition: box-shadow 0.3s ease-in-out;
             }
             
-            #header-middle.sticky.hidden {
-                transform: translateY(-100%);
+            #header-middle.sticky {
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
             }
             
             /* Add padding to body when navbar is sticky to prevent content jump */
@@ -1503,8 +1498,6 @@
                     <li><a href="{{url('/')}}#integrations" style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">Integrations</a></li>
 
                     <li><a href="{{url('/')}}#packages" style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">Pricing</a></li>
-
-                    <li><a href="{{url('/')}}#contact" style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">{{trans('file.Contact')}}</a></li>
 
 
                             <li class="d-lg-none dropdown">
@@ -5048,42 +5041,17 @@
             const header = document.getElementById('header-middle');
             if (!header) return;
             
-            let lastScrollTop = 0;
-            let scrollThreshold = 100; // Show navbar after scrolling 100px
-            let isAtTop = true;
-            
             window.addEventListener('scroll', function() {
                 const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
                 
-                // Check if at the top of the page
-                if (scrollTop < 50) {
-                    isAtTop = true;
-                    header.classList.remove('sticky', 'hidden');
-                    document.body.classList.remove('navbar-sticky');
-                    lastScrollTop = scrollTop;
-                    return;
-                }
-                
-                // If we were at top and now scrolling down, make it sticky
-                if (isAtTop && scrollTop > scrollThreshold) {
-                    isAtTop = false;
+                // Add shadow when scrolled, remove when at top
+                if (scrollTop > 50) {
                     header.classList.add('sticky');
-                    header.classList.remove('hidden');
                     document.body.classList.add('navbar-sticky');
+                } else {
+                    header.classList.remove('sticky');
+                    document.body.classList.remove('navbar-sticky');
                 }
-                
-                // If already sticky, handle show/hide based on scroll direction
-                if (header.classList.contains('sticky')) {
-                    if (scrollTop > lastScrollTop && scrollTop > scrollThreshold) {
-                        // Scrolling down - show navbar
-                        header.classList.remove('hidden');
-                    } else if (scrollTop < lastScrollTop) {
-                        // Scrolling up - hide navbar
-                        header.classList.add('hidden');
-                    }
-                }
-                
-                lastScrollTop = scrollTop;
             });
         })();
     </script>
