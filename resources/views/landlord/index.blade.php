@@ -42,6 +42,11 @@
     @endif
 
     <style>
+    /* Smooth scrolling for anchor links */
+    html {
+        scroll-behavior: smooth;
+    }
+    
     @media (max-width: 767px) {
         .logo img {
             width: 300px !important;
@@ -1491,13 +1496,13 @@
                     </div>
             <div id="main-menu" class="main-menu d-none d-lg-flex d-xl-flex">
                 <ul class="pl-0" style="display: flex; list-style: none; margin: 0; padding: 0; gap: 32px;">
-                    <li><a href="{{url('/')}}#features" style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">{{trans('file.Features')}}</a></li>
+                    <li><a href="{{url('/')}}#product" style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">Product</a></li>
 
-                    <li><a href="{{url('/')}}#faq" style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">{{trans('file.FAQ')}}</a></li>
+                    <li><a href="{{url('/')}}#customers" style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">Customers</a></li>
 
-                    <li><a href="{{url('/')}}#packages" style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">{{trans('file.Pricing')}}</a></li>
+                    <li><a href="{{url('/')}}#integrations" style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">Integrations</a></li>
 
-                    <li><a href="{{url('/blog')}}" style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">{{trans('file.Blog')}}</a></li>
+                    <li><a href="{{url('/')}}#packages" style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">Pricing</a></li>
 
                     <li><a href="{{url('/')}}#contact" style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">{{trans('file.Contact')}}</a></li>
 
@@ -1707,7 +1712,7 @@
         </div>
         
         <!-- Testimonials Section -->
-        <div style="align-self: stretch; padding-left: 120px; padding-right: 120px; padding-top: 100px; padding-bottom: 100px; position: relative; background: var(--Base-Color-Secondary-BG, #F9FBFC); overflow: hidden; flex-direction: column; justify-content: center; align-items: center; gap: 80px; display: inline-flex">
+        <div id="customers" style="align-self: stretch; padding-left: 120px; padding-right: 120px; padding-top: 100px; padding-bottom: 100px; position: relative; background: var(--Base-Color-Secondary-BG, #F9FBFC); overflow: hidden; flex-direction: column; justify-content: center; align-items: center; gap: 80px; display: inline-flex">
             <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex">
                 <div style="width: 549px; color: var(--Text-Color-Primary-Text, #111111); font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 37.40px; word-wrap: break-word">What People Are Saying About Tillmate</div>
                 <div style="width: 464px; opacity: 0.75; color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">Tillmate helped us cut response times in half while keeping our engineers looped in—without endless Slack messages.</div>
@@ -1928,7 +1933,7 @@
     </section>
 
     <!-- Features Deep-dives Section -->
-    <section style="align-self: stretch; padding-left: 120px; padding-right: 120px; padding-top: 100px; padding-bottom: 100px; background: white; overflow: hidden;">
+    <section id="product" style="align-self: stretch; padding-left: 120px; padding-right: 120px; padding-top: 100px; padding-bottom: 100px; background: white; overflow: hidden;">
         <div style="max-width: 1440px; margin: 0 auto; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 80px; display: flex">
             <div style="display: flex; width: 1240px; justify-content: center; align-items: center; margin: 0 auto;">
                 <div style="color: var(--Text-Color-Primary-Text, #111); font-family: Poppins; font-size: 34px; font-style: normal; font-weight: 500; line-height: 110%; letter-spacing: -0.68px; word-wrap: break-word">Features Deep-dives</div>
@@ -2656,7 +2661,7 @@
     <!-- End Features Deep-dives Section -->
 
     <!-- Integration Section -->
-    <section style="width: 100%; height: 589px; position: relative; background: #F9FBFC; overflow: hidden;">
+    <section id="integrations" style="width: 100%; height: 589px; position: relative; background: #F9FBFC; overflow: hidden;">
         <!-- Background gradient circles -->
         <div style="width: 1896.34px; height: 832.28px; left: calc(50% - 948.17px); top: -316px; position: absolute;">
             <div style="width: 1896.34px; height: 832.28px; left: 0px; top: 0px; position: absolute; background: radial-gradient(ellipse 50.00% 50.00% at 50.00% 50.00%, white 0%, rgba(255, 255, 255, 0) 91%)"></div>
