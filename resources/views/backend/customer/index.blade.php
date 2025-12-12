@@ -5,21 +5,38 @@
 <x-success-message key="import_message" />
 <x-error-message key="not_permitted" />
 
-<section>
+<section style="padding:0;">
+    <!-- Breadcrumbs - Full Width -->
+    <div class="breadcrumb-section" style="background: #f3f4f6; padding: 6px 20px; border-bottom: 1px solid #e5e7eb; font-size: 12px; display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; margin-top: 0;">
+        <a href="{{ url('/dashboard') }}" style="color: #6a7282; text-decoration: none; font-weight: 500;">MENU</a>
+        <span style="color: #6a7282;">›</span>
+        <span class="active" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 6px 8px; color: #000000; font-weight: 500;">CUSTOMERS</span>
+    </div>
+    
     <div class="container-fluid">
-        <!-- Customer Page Header Container -->
-        <div class="customer-page-header">
-            <h1 class="customer-page-title">Customers</h1>
-            @if(in_array("customers-add", $all_permission))
-                <button class="btn customer-add-btn" id="customer-add-btn" data-toggle="modal" data-target="#customer-modal">+ Add Customer</button>
-                <a href="#" data-toggle="modal" data-target="#importCustomer" class="btn customer-import-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path d="M8 2V14M2 8H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    Import Customer
-                </a>
-            @endif
-        </div>
+        <!-- Main Customer Container -->
+        <div class="customer-main-container">
+            <!-- Customer Page Header Container -->
+            <div class="customer-page-header">
+                <div class="customer-page-header-content">
+                    <h1 class="customer-page-title">Customers</h1>
+                </div>
+                @if(in_array("customers-add", $all_permission))
+                    <button class="btn customer-add-btn" id="customer-add-btn" data-toggle="modal" data-target="#customer-modal">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M4.16663 10H15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M10 4.16666V15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Add Customer</span>
+                    </button>
+                    <a href="#" data-toggle="modal" data-target="#importCustomer" class="btn customer-import-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M8 2V14M2 8H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Import Customer
+                    </a>
+                @endif
+            </div>
         
         <!-- Customer Navigation Container -->
         <div class="customer-nav-container">
@@ -195,61 +212,65 @@
         </div>
     </div>
     
-    <!-- Customer List Content -->
-    <div class="customer-content-section" id="customer-list-content">
-    <div class="table-responsive">
-            <table id="customer-table" class="table customer-list modern-table" style="width: 100%">
-            <thead>
-                <tr>
-                    <th class="not-exported"></th>
-                    <th>{{__('db.Customer Group')}}</th>
-                    <th>{{__('db.Customer Details')}}</th>
-                    <th>{{__('db.Discount Plan')}}</th>
-                    <th>{{__('db.Reward Points')}}</th>
-                    <th>{{__('db.Deposited Balance')}}</th>
-                    <th>{{__('db.Total Due')}}</th>
-                    @foreach($custom_fields as $fieldName)
-                    <th>{{$fieldName}}</th>
-                    @endforeach
-                    <th class="not-exported">{{__('db.action')}}</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
-        </div>
-        
-        <!-- Pagination Container -->
-        <div class="customer-pagination-container">
-            <!-- Left: Page Info -->
-            <div class="customer-pagination-left">
-                <span class="customer-pagination-info">Page 1 of 1</span>
-            </div>
-            
-            <!-- Middle: Pagination Buttons -->
-            <div class="customer-pagination-middle">
-                <button class="customer-pagination-btn customer-pagination-prev" type="button" disabled>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </button>
-                <!-- Page numbers will be dynamically generated -->
-                <button class="customer-pagination-btn customer-pagination-next" type="button">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </button>
-            </div>
-            
-            <!-- Right: Rows Per Page -->
-            <div class="customer-pagination-right">
-                <div class="customer-pagination-rows">
-                    <span class="customer-pagination-rows-text">10 data per row</span>
-                    <span class="customer-pagination-rows-arrow">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                            <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </span>
+            <!-- Customer List Content -->
+            <div class="customer-content-section" id="customer-list-content">
+                <div class="customer-table-wrapper">
+                    <div class="table-responsive">
+                        <table id="customer-table" class="table customer-list modern-table" style="width: 100%">
+                            <thead>
+                                <tr>
+                                    <th class="not-exported"></th>
+                                    <th>{{__('db.Customer Group')}}</th>
+                                    <th>{{__('db.Customer Details')}}</th>
+                                    <th>{{__('db.Discount Plan')}}</th>
+                                    <th>{{__('db.Reward Points')}}</th>
+                                    <th>{{__('db.Deposited Balance')}}</th>
+                                    <th>{{__('db.Total Due')}}</th>
+                                    @foreach($custom_fields as $fieldName)
+                                    <th>{{$fieldName}}</th>
+                                    @endforeach
+                                    <th class="not-exported">{{__('db.action')}}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination Container -->
+                    <div class="customer-pagination-container">
+                        <!-- Left: Page Info -->
+                        <div class="customer-pagination-left">
+                            <span class="customer-pagination-info">Page 1 of 1</span>
+                        </div>
+                        
+                        <!-- Middle: Pagination Buttons -->
+                        <div class="customer-pagination-middle">
+                            <button class="customer-pagination-btn customer-pagination-prev" type="button" disabled>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <!-- Page numbers will be dynamically generated -->
+                            <button class="customer-pagination-btn customer-pagination-next" type="button">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <!-- Right: Rows Per Page -->
+                        <div class="customer-pagination-right">
+                            <div class="customer-pagination-rows">
+                                <span class="customer-pagination-rows-text">10 data per row</span>
+                                <span class="customer-pagination-rows-arrow">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -809,6 +830,17 @@
 
 @push('css')
 <style>
+    /* Main Customer Container */
+    .customer-main-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        align-self: stretch;
+        border-radius: 12px;
+        background: var(--Greyscale-0, #FFF);
+        width: 100%;
+    }
+
     /* Customer Page Header Container */
     .customer-page-header {
         display: flex;
@@ -816,7 +848,31 @@
         align-items: center;
         gap: 20px;
         align-self: stretch;
-        margin-bottom: 20px;
+    }
+
+    /* Customer Page Header Content */
+    .customer-page-header-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 8px;
+        flex: 1 0 0;
+        align-self: stretch;
+    }
+
+    #customer-table_wrapper{
+        margin:0 !important;
+        width: 100% !important;
+        padding: 0 !important;
+    }
+    
+    #customer-table_wrapper .dataTables_scroll {
+        width: 100% !important;
+    }
+    
+    #customer-table_wrapper .dataTables_scrollBody {
+        width: 100% !important;
     }
 
     /* Customer Page Title */
@@ -830,7 +886,6 @@
         line-height: 120%;
         letter-spacing: -0.56px;
         margin: 0;
-        flex: 1;
     }
 
     /* Customer Add Button */
@@ -857,6 +912,23 @@
         border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
         transition: all 0.2s ease;
         white-space: nowrap;
+    }
+
+    .customer-add-btn svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+
+    .customer-add-btn span {
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
     }
 
     .customer-add-btn:hover {
@@ -1940,6 +2012,37 @@
     .delete-customer-delete-btn:hover {
         background: #c0392b;
         box-shadow: 0 0 0 1px #c0392b, 0 0 0 2px #a93226, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    /* Customer Content Section */
+    .customer-content-section {
+        display: flex;
+        height: 634px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        align-self: stretch;
+        width: 100%;
+        padding: 0;
+    }
+
+    /* Customer Table Wrapper */
+    .customer-table-wrapper {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-self: stretch;
+    }
+
+    .customer-table-wrapper .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .customer-table-wrapper .modern-table {
+        width: 100%;
+        margin: 0;
+        min-width: 100%;
     }
 
     /* Pagination - Same as employee */
