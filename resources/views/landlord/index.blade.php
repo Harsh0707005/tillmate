@@ -3612,7 +3612,7 @@
             </div>
             
             <!-- Start Your Free Trial Button -->
-            <div style="width: 100%; display: flex; justify-content: center; align-items: center; margin-top: 40px; z-index: 1;">
+            <div style="width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; margin-top: 40px; z-index: 1; gap: 12px;">
                 @if($general_setting->disable_frontend_signup)
                     <a href="{{ url('/') }}#contact" style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; text-decoration: none; cursor: pointer;">
                         <div style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">{{ trans('file.Contact') }}</div>
@@ -3622,6 +3622,7 @@
                         <div style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Start Your Free Trial</div>
                     </a>
                 @endif
+                <div style="color: var(--Text-Color-Secondary-Text, #393939); font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 20px; word-wrap: break-word; opacity: 0.75; text-align: center;">No card required</div>
             </div>
             
             <!-- Gradient Overlay at Bottom -->
