@@ -1432,6 +1432,32 @@
                 background: transparent !important;
                 color: #042F2F !important;
             }
+            
+            /* Sticky Navbar Styles */
+            #header-middle {
+                position: relative;
+                transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+                z-index: 1000;
+                background: white;
+            }
+            
+            #header-middle.sticky {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                width: 100%;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            #header-middle.sticky.hidden {
+                transform: translateY(-100%);
+            }
+            
+            /* Add padding to body when navbar is sticky to prevent content jump */
+            body.navbar-sticky {
+                padding-top: 0;
+            }
     </style>
 </head>
 
@@ -5011,6 +5037,50 @@
                 });
             }
         });
+
+        // Sticky Navbar Scroll Behavior
+        (function() {
+            const header = document.getElementById('header-middle');
+            if (!header) return;
+            
+            let lastScrollTop = 0;
+            let scrollThreshold = 100; // Show navbar after scrolling 100px
+            let isAtTop = true;
+            
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                
+                // Check if at the top of the page
+                if (scrollTop < 50) {
+                    isAtTop = true;
+                    header.classList.remove('sticky', 'hidden');
+                    document.body.classList.remove('navbar-sticky');
+                    lastScrollTop = scrollTop;
+                    return;
+                }
+                
+                // If we were at top and now scrolling down, make it sticky
+                if (isAtTop && scrollTop > scrollThreshold) {
+                    isAtTop = false;
+                    header.classList.add('sticky');
+                    header.classList.remove('hidden');
+                    document.body.classList.add('navbar-sticky');
+                }
+                
+                // If already sticky, handle show/hide based on scroll direction
+                if (header.classList.contains('sticky')) {
+                    if (scrollTop > lastScrollTop && scrollTop > scrollThreshold) {
+                        // Scrolling down - show navbar
+                        header.classList.remove('hidden');
+                    } else if (scrollTop < lastScrollTop) {
+                        // Scrolling up - hide navbar
+                        header.classList.add('hidden');
+                    }
+                }
+                
+                lastScrollTop = scrollTop;
+            });
+        })();
     </script>
 </body>
 </html>
