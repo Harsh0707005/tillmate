@@ -3783,14 +3783,14 @@
                         <div style="align-self: stretch; color: #7C7C7C; font-size: 16px; font-family: DM Sans; font-weight: 400; line-height: 22.40px; word-wrap: break-word">Your built-in business coach that helps you make smarter moves every day — from managing stock to setting the right prices.</div>
                     </div>
                 </div>
-                <div style="display: inline-flex; padding: 4px; border-radius: 16px; background: linear-gradient(0deg, #BD79E5 0%, #ADE8FF 50%, rgba(229, 214, 121, 0.25) 100%); cursor: pointer;">
+                <a href="https://wa.me/message/XP2SA44JQU44L1" target="_blank" style="display: inline-flex; padding: 4px; border-radius: 16px; background: linear-gradient(0deg, #BD79E5 0%, #ADE8FF 50%, rgba(229, 214, 121, 0.25) 100%); cursor: pointer; text-decoration: none;">
                     <div style="display: flex; padding: 16px; justify-content: center; align-items: center; gap: 10px; border-radius: 12px; background: linear-gradient(0deg, #FFF 0%, #FFF 100%);">
                         <div style="color: var(--Plantation-950, #042F2F); font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px; word-wrap: break-word">Meet Tilly AI</div>
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                            <path d="M9.29624 5.7041C9.29624 6.2641 9.74624 6.7041 10.2962 6.7041H15.8862L4.99624 17.5941C4.60624 17.9841 4.60624 18.6141 4.99624 19.0041C5.38624 19.3941 6.01624 19.3941 6.40624 19.0041L17.2962 8.1141V13.7041C17.2962 14.2541 17.7462 14.7041 18.2962 14.7041C18.8462 14.7041 19.2962 14.2541 19.2962 13.7041V5.7041C19.2962 5.1541 18.8462 4.7041 18.2962 4.7041H10.2962C9.74624 4.7041 9.29624 5.1541 9.29624 5.7041Z" fill="#042F2F"/>
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="#25D366"/>
                         </svg>
                     </div>
-                </div>
+                </a>
             </div>
             
             <!-- Right Feature List -->
