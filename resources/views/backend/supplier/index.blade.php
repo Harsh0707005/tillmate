@@ -3,21 +3,38 @@
 <x-success-message key="message" />
 <x-error-message key="not_permitted" />
 
-<section>
+<section style="padding:0;">
+    <!-- Breadcrumbs - Full Width -->
+    <div class="breadcrumb-section" style="background: #f3f4f6; padding: 6px 20px; border-bottom: 1px solid #e5e7eb; font-size: 12px; display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; margin-top: 0;">
+        <a href="{{ url('/dashboard') }}" style="color: #6a7282; text-decoration: none; font-weight: 500;">MENU</a>
+        <span style="color: #6a7282;">›</span>
+        <span class="active" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 6px 8px; color: #000000; font-weight: 500;">SUPPLIERS</span>
+    </div>
+    
     <div class="container-fluid">
-        <!-- Supplier Page Header Container -->
-        <div class="supplier-page-header">
-            <h1 class="supplier-page-title">Suppliers</h1>
-            @if(in_array("suppliers-add", $all_permission))
-                <button class="btn supplier-add-btn" id="supplier-add-btn" data-toggle="modal" data-target="#supplier-modal">+ Add Supplier</button>
-                <a href="#" data-toggle="modal" data-target="#importSupplier" class="btn supplier-import-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path d="M8 2V14M2 8H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    Import Supplier
-                </a>
-            @endif
-        </div>
+        <!-- Main Supplier Container -->
+        <div class="supplier-main-container">
+            <!-- Supplier Page Header Container -->
+            <div class="supplier-page-header">
+                <div class="supplier-page-header-content">
+                    <h1 class="supplier-page-title">Suppliers</h1>
+                </div>
+                @if(in_array("suppliers-add", $all_permission))
+                    <button class="btn supplier-add-btn" id="supplier-add-btn" data-toggle="modal" data-target="#supplier-modal">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M4.16663 10H15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M10 4.16666V15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Add Supplier</span>
+                    </button>
+                    <a href="#" data-toggle="modal" data-target="#importSupplier" class="btn supplier-import-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M8 2V14M2 8H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Import Supplier
+                    </a>
+                @endif
+            </div>
         
         <!-- Supplier Navigation Container -->
         <div class="supplier-nav-container">
@@ -169,21 +186,22 @@
         </div>
     </div>
     
-    <!-- Supplier List Content -->
-    <div class="supplier-content-section" id="supplier-list-content">
-    <div class="table-responsive">
-            <table id="supplier-table" class="table modern-table" style="width: 100%">
-            <thead>
-                <tr>
-                    <th class="not-exported"></th>
-                    <th>{{__('db.Image')}}</th>
-                    <th>{{__('db.Supplier Details')}}</th>
-                    <th>{{__('db.Total Due')}}</th>
-                    <th class="not-exported">{{__('db.action')}}</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($lims_supplier_all as $key => $supplier)
+            <!-- Supplier List Content -->
+            <div class="supplier-content-section" id="supplier-list-content">
+                <div class="supplier-table-wrapper">
+                    <div class="table-responsive">
+                        <table id="supplier-table" class="table modern-table" style="width: 100%">
+                            <thead>
+                                <tr>
+                                    <th class="not-exported"></th>
+                                    <th>{{__('db.Image')}}</th>
+                                    <th>{{__('db.Supplier Details')}}</th>
+                                    <th>{{__('db.Total Due')}}</th>
+                                    <th class="not-exported">{{__('db.action')}}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($lims_supplier_all as $key => $supplier)
                 <?php
                     $returned_amount = DB::table('purchases')
                                     ->join('return_purchases', 'purchases.id', '=', 'return_purchases.purchase_id')
@@ -294,42 +312,45 @@
                         </div>
                     </td>
                 </tr>
-                @endforeach
-            </tbody>
-        </table>
-        </div>
-        
-        <!-- Pagination Container -->
-        <div class="supplier-pagination-container">
-            <!-- Left: Page Info -->
-            <div class="supplier-pagination-left">
-                <span class="supplier-pagination-info">Page 1 of 1</span>
-            </div>
-            
-            <!-- Middle: Pagination Buttons -->
-            <div class="supplier-pagination-middle">
-                <button class="supplier-pagination-btn supplier-pagination-prev" type="button" disabled>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </button>
-                <!-- Page numbers will be dynamically generated -->
-                <button class="supplier-pagination-btn supplier-pagination-next" type="button">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </button>
-            </div>
-            
-            <!-- Right: Rows Per Page -->
-            <div class="supplier-pagination-right">
-                <div class="supplier-pagination-rows">
-                    <span class="supplier-pagination-rows-text">10 data per row</span>
-                    <span class="supplier-pagination-rows-arrow">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                            <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </span>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination Container -->
+                    <div class="supplier-pagination-container">
+                        <!-- Left: Page Info -->
+                        <div class="supplier-pagination-left">
+                            <span class="supplier-pagination-info">Page 1 of 1</span>
+                        </div>
+                        
+                        <!-- Middle: Pagination Buttons -->
+                        <div class="supplier-pagination-middle">
+                            <button class="supplier-pagination-btn supplier-pagination-prev" type="button" disabled>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <!-- Page numbers will be dynamically generated -->
+                            <button class="supplier-pagination-btn supplier-pagination-next" type="button">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <!-- Right: Rows Per Page -->
+                        <div class="supplier-pagination-right">
+                            <div class="supplier-pagination-rows">
+                                <span class="supplier-pagination-rows-text">10 data per row</span>
+                                <span class="supplier-pagination-rows-arrow">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -690,6 +711,17 @@
 
 @push('css')
 <style>
+    /* Main Supplier Container */
+    .supplier-main-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        align-self: stretch;
+        border-radius: 12px;
+        background: var(--Greyscale-0, #FFF);
+        width: 100%;
+    }
+
     /* Supplier Page Header Container */
     .supplier-page-header {
         display: flex;
@@ -697,7 +729,31 @@
         align-items: center;
         gap: 20px;
         align-self: stretch;
-        margin-bottom: 20px;
+    }
+
+    /* Supplier Page Header Content */
+    .supplier-page-header-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 8px;
+        flex: 1 0 0;
+        align-self: stretch;
+    }
+
+    #supplier-table_wrapper{
+        margin:0 !important;
+        width: 100% !important;
+        padding: 0 !important;
+    }
+    
+    #supplier-table_wrapper .dataTables_scroll {
+        width: 100% !important;
+    }
+    
+    #supplier-table_wrapper .dataTables_scrollBody {
+        width: 100% !important;
     }
 
     /* Supplier Page Title */
@@ -711,7 +767,6 @@
         line-height: 120%;
         letter-spacing: -0.56px;
         margin: 0;
-        flex: 1;
     }
 
     /* Supplier Add Button */
@@ -738,6 +793,23 @@
         border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
         transition: all 0.2s ease;
         white-space: nowrap;
+    }
+
+    .supplier-add-btn svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+
+    .supplier-add-btn span {
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
     }
 
     .supplier-add-btn:hover {
@@ -1669,6 +1741,37 @@
     .delete-supplier-delete-btn:hover {
         background: #c0392b;
         box-shadow: 0 0 0 1px #c0392b, 0 0 0 2px #a93226, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    /* Supplier Content Section */
+    .supplier-content-section {
+        display: flex;
+        height: 634px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        align-self: stretch;
+        width: 100%;
+        padding: 0;
+    }
+
+    /* Supplier Table Wrapper */
+    .supplier-table-wrapper {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-self: stretch;
+    }
+
+    .supplier-table-wrapper .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .supplier-table-wrapper .modern-table {
+        width: 100%;
+        margin: 0;
+        min-width: 100%;
     }
 
     /* Pagination */
