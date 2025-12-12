@@ -3137,78 +3137,40 @@
                         </div>
                         @foreach($packages_list as $pkg)
                         <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                            @if($pkg->is_free_trial && $pkg->trial_days > 0)
-                                {{ $pkg->trial_days }} days
-                            @else
-                                <div style="width: 24px; height: 24px; margin: 0 auto; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
-                                        <path d="M6.82142 10.8216L12.875 4.768C13.0178 4.62514 13.1845 4.55371 13.375 4.55371C13.5655 4.55371 13.7321 4.62514 13.875 4.768C14.0178 4.91085 14.0893 5.08062 14.0893 5.27728C14.0893 5.47395 14.0178 5.64347 13.875 5.78585L7.32142 12.3573C7.17856 12.5001 7.01189 12.5716 6.82142 12.5716C6.63094 12.5716 6.46428 12.5001 6.32142 12.3573L3.24999 9.28585C3.10713 9.143 3.03856 8.97347 3.04427 8.77728C3.04999 8.58109 3.12451 8.41133 3.26785 8.268C3.41118 8.12466 3.58094 8.05323 3.77713 8.05371C3.97332 8.05419 4.14285 8.12562 4.2857 8.268L6.82142 10.8216Z" fill="white"/>
-                                    </svg>
-                                </div>
-                                @endif
+                            7 days
                         </div>
-                            @endforeach
-                        </div>
+                        @endforeach
+                    </div>
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
-                    <!-- POS Row -->
+                    <!-- POS & Sales Row -->
                     <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
                         <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
-                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">POS</div>
-                    </div>
+                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">POS & Sales</div>
+                        </div>
                         @foreach($packages_list as $pkg)
-                        <?php $pkg_features = json_decode($pkg->features); ?>
                         <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex;">
-                            @php
-                                $has_pos = false;
-                                // Check if POS feature exists in package features
-                                foreach($all_features as $key => $feature) {
-                                    if(in_array($key, $pkg_features)) {
-                                        $featureName = strtolower($feature['name']);
-                                        if(stripos($featureName, 'pos') !== false || stripos($featureName, 'point of sale') !== false || stripos($featureName, 'point-of-sale') !== false) {
-                                            $has_pos = true;
-                                            break;
-                                        }
-                                    }
-                                }
-                                // Default to true if no specific check (POS is usually included)
-                                if(!$has_pos && count($pkg_features) > 0) {
-                                    $has_pos = true; // Assume POS is included if package has features
-                                }
-                            @endphp
-                            @if($has_pos)
                             <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
                                     <path d="M6.82142 10.8216L12.875 4.768C13.0178 4.62514 13.1845 4.55371 13.375 4.55371C13.5655 4.55371 13.7321 4.62514 13.875 4.768C14.0178 4.91085 14.0893 5.08062 14.0893 5.27728C14.0893 5.47395 14.0178 5.64347 13.875 5.78585L7.32142 12.3573C7.17856 12.5001 7.01189 12.5716 6.82142 12.5716C6.63094 12.5716 6.46428 12.5001 6.32142 12.3573L3.24999 9.28585C3.10713 9.143 3.03856 8.97347 3.04427 8.77728C3.04999 8.58109 3.12451 8.41133 3.26785 8.268C3.41118 8.12466 3.58094 8.05323 3.77713 8.05371C3.97332 8.05419 4.14285 8.12562 4.2857 8.268L6.82142 10.8216Z" fill="white"/>
                                 </svg>
-                </div>
-                            @else
-                            <div style="width: 24px; height: 24px; position: relative; display: flex; align-items: center; justify-content: center;">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M13.6496 12L18.6579 6.99171C19.114 6.53556 19.114 5.79826 18.6579 5.34211C18.2017 4.88596 17.4644 4.88596 17.0083 5.34211L12 10.3504L6.99171 5.34211C6.53556 4.88596 5.79826 4.88596 5.34211 5.34211C4.88596 5.79826 4.88596 6.53556 5.34211 6.99171L10.3504 12L5.34211 17.0083C4.88596 17.4644 4.88596 18.2017 5.34211 18.6579C5.5696 18.8854 5.86826 18.9997 6.16691 18.9997C6.46556 18.9997 6.76422 18.8854 6.99171 18.6579L12 13.6496L17.0083 18.6579C17.2358 18.8854 17.5344 18.9997 17.8331 18.9997C18.1317 18.9997 18.4304 18.8854 18.6579 18.6579C19.114 18.2017 19.114 17.4644 18.6579 17.0083L13.6496 12Z" fill="#6D6D6D"/>
-                                </svg>
                             </div>
-                            @endif
                         </div>
                         @endforeach
                     </div>
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
-                    <!-- Inventory Row -->
+                    <!-- Inventory Management Row -->
                     <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
                         <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
-                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Inventory</div>
+                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Inventory Management</div>
                         </div>
                         @foreach($packages_list as $pkg)
                         <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                            @if($pkg->number_of_warehouse && $pkg->number_of_warehouse < 10)
-                                Limited
-                                    @else
-                                Full Inventory
-                                    @endif
-                                </div>
+                            Full
+                        </div>
                         @endforeach
-                            </div>
+                    </div>
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
                     <!-- Staff Row -->
@@ -3266,30 +3228,29 @@
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Digital Product</div>
                         </div>
                         @foreach($packages_list as $pkg)
-                        <?php $pkg_features = json_decode($pkg->features); ?>
-                        @php
-                            $has_digital = false;
-                            foreach($all_features as $key => $feature) {
-                                if(in_array($key, $pkg_features) && (stripos($feature['name'], 'digital') !== false || stripos($feature['name'], 'product delivery') !== false)) {
-                                    $has_digital = true;
-                                    break;
-                                }
-                            }
-                        @endphp
                         <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex;">
-                            @if($has_digital)
                             <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
                                     <path d="M6.82142 10.8216L12.875 4.768C13.0178 4.62514 13.1845 4.55371 13.375 4.55371C13.5655 4.55371 13.7321 4.62514 13.875 4.768C14.0178 4.91085 14.0893 5.08062 14.0893 5.27728C14.0893 5.47395 14.0178 5.64347 13.875 5.78585L7.32142 12.3573C7.17856 12.5001 7.01189 12.5716 6.82142 12.5716C6.63094 12.5716 6.46428 12.5001 6.32142 12.3573L3.24999 9.28585C3.10713 9.143 3.03856 8.97347 3.04427 8.77728C3.04999 8.58109 3.12451 8.41133 3.26785 8.268C3.41118 8.12466 3.58094 8.05323 3.77713 8.05371C3.97332 8.05419 4.14285 8.12562 4.2857 8.268L6.82142 10.8216Z" fill="white"/>
                                 </svg>
                             </div>
-                            @else
-                            <div style="width: 24px; height: 24px; position: relative; display: flex; align-items: center; justify-content: center;">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M13.6496 12L18.6579 6.99171C19.114 6.53556 19.114 5.79826 18.6579 5.34211C18.2017 4.88596 17.4644 4.88596 17.0083 5.34211L12 10.3504L6.99171 5.34211C6.53556 4.88596 5.79826 4.88596 5.34211 5.34211C4.88596 5.79826 4.88596 6.53556 5.34211 6.99171L10.3504 12L5.34211 17.0083C4.88596 17.4644 4.88596 18.2017 5.34211 18.6579C5.5696 18.8854 5.86826 18.9997 6.16691 18.9997C6.46556 18.9997 6.76422 18.8854 6.99171 18.6579L12 13.6496L17.0083 18.6579C17.2358 18.8854 17.5344 18.9997 17.8331 18.9997C18.1317 18.9997 18.4304 18.8854 18.6579 18.6579C19.114 18.2017 19.114 17.4644 18.6579 17.0083L13.6496 12Z" fill="#6D6D6D"/>
+                        </div>
+                        @endforeach
+                    </div>
+                    <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
+                    
+                    <!-- Wholesale Ordering Row -->
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
+                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Wholesale Ordering</div>
+                        </div>
+                        @foreach($packages_list as $pkg)
+                        <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex;">
+                            <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                    <path d="M6.82142 10.8216L12.875 4.768C13.0178 4.62514 13.1845 4.55371 13.375 4.55371C13.5655 4.55371 13.7321 4.62514 13.875 4.768C14.0178 4.91085 14.0893 5.08062 14.0893 5.27728C14.0893 5.47395 14.0178 5.64347 13.875 5.78585L7.32142 12.3573C7.17856 12.5001 7.01189 12.5716 6.82142 12.5716C6.63094 12.5716 6.46428 12.5001 6.32142 12.3573L3.24999 9.28585C3.10713 9.143 3.03856 8.97347 3.04427 8.77728C3.04999 8.58109 3.12451 8.41133 3.26785 8.268C3.41118 8.12466 3.58094 8.05323 3.77713 8.05371C3.97332 8.05419 4.14285 8.12562 4.2857 8.268L6.82142 10.8216Z" fill="white"/>
                                 </svg>
                             </div>
-                            @endif
                         </div>
                         @endforeach
                     </div>
@@ -3300,15 +3261,14 @@
                         <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Support</div>
                         </div>
-                        @foreach($packages_list as $pkg)
-                        @php
-                            $is_premium = stripos(strtolower($pkg->name), 'premium') !== false || stripos(strtolower($pkg->name), 'max') !== false;
-                        @endphp
+                        @foreach($packages_list as $index => $pkg)
                         <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                            @if($is_premium)
-                                Premium Support
+                            @if($index == 0)
+                                Email
+                            @elseif($index == 1)
+                                Email + WhatsApp
                             @else
-                                Limited
+                                Priority + WhatsApp
                             @endif
                         </div>
                         @endforeach
@@ -3420,12 +3380,14 @@
                         <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Locations</div>
                         </div>
-                        @foreach($packages_list as $pkg)
+                        @foreach($packages_list as $index => $pkg)
                         <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                            @if($pkg->number_of_warehouse)
-                                {{ $pkg->number_of_warehouse }}
+                            @if($index == 0)
+                                1
+                            @elseif($index == 1)
+                                3
                             @else
-                                {{ trans('file.Unlimited') }}
+                                10
                             @endif
                         </div>
                         @endforeach
@@ -3437,12 +3399,14 @@
                         <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">{{ __('Products') }}</div>
                         </div>
-                        @foreach($packages_list as $pkg)
+                        @foreach($packages_list as $index => $pkg)
                         <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                            @if($pkg->number_of_product)
-                                {{ $pkg->number_of_product }}
+                            @if($index == 0)
+                                Up to 50
+                            @elseif($index == 1)
+                                Up to 500
                             @else
-                                {{ trans('file.Unlimited') }}
+                                Up to 5000
                             @endif
                         </div>
                         @endforeach
@@ -3471,29 +3435,33 @@
                         <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">{{ __('Users') }}</div>
                         </div>
-                        @foreach($packages_list as $pkg)
+                        @foreach($packages_list as $index => $pkg)
                         <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                            @if($pkg->number_of_user_account)
-                                {{ $pkg->number_of_user_account }}
+                            @if($index == 0)
+                                3
+                            @elseif($index == 1)
+                                10
                             @else
-                                {{ trans('file.Unlimited') }}
+                                35
                             @endif
                         </div>
                         @endforeach
                     </div>
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
-                    <!-- Employees Row -->
+                    <!-- Staff Profiles Row -->
                     <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
                         <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
-                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">{{ __('Employees') }}</div>
+                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Staff Profiles</div>
                         </div>
-                        @foreach($packages_list as $pkg)
+                        @foreach($packages_list as $index => $pkg)
                         <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                            @if($pkg->number_of_employee)
-                                {{ $pkg->number_of_employee }}
+                            @if($index == 0)
+                                20
+                            @elseif($index == 1)
+                                50
                             @else
-                                {{ trans('file.Unlimited') }}
+                                100
                             @endif
                         </div>
                         @endforeach
