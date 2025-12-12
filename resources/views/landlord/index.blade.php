@@ -3856,7 +3856,7 @@
             <div style="width: 756px; max-width: 100%; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">Want a guided tour? Talk with our team.</div>
                             </div>
         
-        <div style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; cursor: pointer; z-index: 1;">
+        <div id="bookMeetingBtn" style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; cursor: pointer; z-index: 1;">
             <div style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Book a Meeting</div>
                         </div>
     </section>
@@ -4202,6 +4202,25 @@
     </div>
     <!-- end account details modal -->
 
+    <!-- Calendly Meeting Modal -->
+    <div id="calendlyModal" class="modal fade" tabindex="-1" aria-labelledby="calendlyModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 16px; border: none;">
+                <div class="modal-header" style="border-bottom: none; padding: 20px 20px 0 20px;">
+                    <button type="button" class="close position-absolute" data-bs-dismiss="modal" data-dismiss="modal" aria-label="Close" style="right: 20px; top: 20px; z-index: 10; font-size: 2rem; line-height: 1; padding: 0 0.5rem; opacity: 0.6; background: none; border: none;">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="padding: 20px;">
+                    <!-- Calendly inline widget begin -->
+                    <div class="calendly-inline-widget" data-url="https://calendly.com/hello-usetillmate" style="min-width:320px;height:700px;"></div>
+                    <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+                    <!-- Calendly inline widget end -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end Calendly Meeting Modal -->
 
     <!--Plugin js -->
     <script src="{{ asset('landlord/js/plugin.js')}}"></script>
@@ -4982,6 +5001,14 @@
             });
             
             // No sync needed - cards and table scroll together as one unit in pricing-container
+
+            // Book a Meeting button click handler
+            const bookMeetingBtn = document.getElementById('bookMeetingBtn');
+            if (bookMeetingBtn) {
+                bookMeetingBtn.addEventListener('click', function() {
+                    $('#calendlyModal').modal('show');
+                });
+            }
         });
     </script>
 </body>
