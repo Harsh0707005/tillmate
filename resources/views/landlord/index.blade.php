@@ -2671,22 +2671,22 @@
             <div style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">Tillmate integrates with leading providers to enable payments, digital product fulfillment, and accounting — while keeping operators inside one seamless workflow.</div>
         </div>
         
-        <!-- Integration Icons - Left to Right: LYNK, Stripe, PowerTranz, QuickBooks -->
-        
-        <!-- LYNK Logo -->
-        <img style="width: 108px; height: 29px; left: calc(50% - 720px + 465px); top: 432.72px; position: absolute" src="{{ url('/') }}/images/integrations/lynk.png" alt="LYNK" />
-        
-        <!-- Stripe Icon -->
-        <img style="width: 70px; height: 70px; left: calc(50% - 720px + 637px); top: 411.72px; position: absolute; border-radius: 16px; object-fit: contain;" src="{{ url('/') }}/images/integrations/stripe.png" alt="Stripe" />
-        
-        <!-- PowerTranz Icon -->
-        <div style="width: 70px; height: 70px; padding: 8px; left: calc(50% - 720px + 771px); top: 411.72px; position: absolute; background: var(--Base-Color-White, white); box-shadow: 0px 1px 3px rgba(47, 43, 67, 0.10); overflow: hidden; border-radius: 16px; outline: 1px var(--Base-Color-Stroke, #E3E1E1) solid; outline-offset: -1px; justify-content: center; align-items: center; display: inline-flex">
-            <img style="width: 60px; height: 60px; object-fit: contain;" src="{{ url('/') }}/images/integrations/powertranz.png" alt="PowerTranz" />
-        </div>
-        
-        <!-- QuickBooks Icon -->
-        <div style="width: 70px; height: 70px; padding: 16.36px; left: calc(50% - 720px + 905px); top: 411.72px; position: absolute; background: var(--Base-Color-White, white); box-shadow: 0px 1px 3px rgba(47, 43, 67, 0.10); overflow: hidden; border-radius: 16px; outline: 1px var(--Base-Color-Stroke, #E3E1E1) solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 16.36px; display: inline-flex">
-            <img style="width: 38px; height: 37px" src="https://www.figma.com/api/mcp/asset/d2ab1894-71c2-4174-b4ba-d6e154ea1415" alt="QuickBooks" />
+        <!-- Integration Icons - Centered Container: PrepayNation, PowerTranz, QuickBooks -->
+        <div style="left: 50%; top: 411.72px; position: absolute; transform: translateX(-50%); display: flex; gap: 40px; align-items: center; justify-content: center;">
+            <!-- PrepayNation Logo -->
+            <div style="width: 160px; height: 160px; padding: 16px; background: transparent; overflow: hidden; justify-content: center; align-items: center; display: inline-flex">
+                <img style="width: 100%; height: 100%; object-fit: contain;" src="{{ url('/') }}/images/integrations/prepaynation_logo.png" alt="PrepayNation" />
+            </div>
+            
+            <!-- PowerTranz Logo -->
+            <div style="width: 160px; height: 160px; padding: 16px; background: transparent; overflow: hidden; justify-content: center; align-items: center; display: inline-flex">
+                <img style="width: 100%; height: 100%; object-fit: contain;" src="{{ url('/') }}/images/integrations/powertranz_logo.png" alt="PowerTranz" />
+            </div>
+            
+            <!-- QuickBooks Logo -->
+            <div style="width: 160px; height: 160px; padding: 16px; background: transparent; overflow: hidden; justify-content: center; align-items: center; display: inline-flex">
+                <img style="width: 100%; height: 100%; object-fit: contain;" src="{{ url('/') }}/images/integrations/quickbooks_logo.png" alt="QuickBooks" />
+            </div>
         </div>
     </section>
     <!-- End Integration Section -->
