@@ -2786,9 +2786,15 @@
             </div>
         </div>
         
-        <div style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex">
-            <div style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Start Your Free Trial</div>
-        </div>
+        @if($general_setting->disable_frontend_signup)
+            <a href="{{ url('/') }}#contact" style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; text-decoration: none; cursor: pointer;">
+                <div style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">{{ trans('file.Contact') }}</div>
+            </a>
+        @else
+            <a href="{{ route('onboarding', ['package_id' => $packages->first()->id ?? 1]) }}" class="signup-btn" style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; border: none; cursor: pointer; text-decoration: none;">
+                <div style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Start Your Free Trial</div>
+            </a>
+        @endif
     </section>
     <!-- End Get Started in Minutes Section -->
 
@@ -4469,6 +4475,24 @@
                     
                     $signupBtn.attr('data-package_id', packageId);
                     $signupBtn.attr('data-free', isFreeTrial);
+                    // Update href to include selected package ID
+                    var currentHref = $signupBtn.attr('href');
+                    if(currentHref && currentHref.includes('onboarding')) {
+                        var newHref;
+                        // Handle route parameter format: /onboarding/123
+                        if(currentHref.match(/\/onboarding\/\d+/)) {
+                            newHref = currentHref.replace(/\/onboarding\/\d+/, '/onboarding/' + packageId);
+                        }
+                        // Handle query parameter format: /onboarding?package_id=123
+                        else if(currentHref.includes('package_id=')) {
+                            newHref = currentHref.replace(/package_id=\d+/, 'package_id=' + packageId);
+                        }
+                        // Add package_id if it doesn't exist
+                        else {
+                            newHref = currentHref + (currentHref.includes('?') ? '&' : '?') + 'package_id=' + packageId;
+                        }
+                        $signupBtn.attr('href', newHref);
+                    }
                 }
             });
             
