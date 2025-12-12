@@ -1499,6 +1499,17 @@
         -webkit-backdrop-filter: blur(4px);
     }
 
+    /* Customer and Edit Modal Centering */
+    #customer-modal .modal-dialog,
+    #editModal .modal-dialog {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(100% - 1rem);
+        margin: 0.5rem auto;
+        height: auto;
+    }
+
     #customer-modal .modal-content,
     #editModal .modal-content {
         display: flex;
@@ -1509,6 +1520,8 @@
         border-radius: 12px;
         border: 1px solid var(--Greyscale-100, #E5E7EB);
         background: var(--Greyscale-0, #FFF);
+        margin: 0;
+        position: relative;
     }
 
     #customer-modal .modal-header,
@@ -2233,11 +2246,21 @@
     $(document).ready(function() {
         $('select[name="paid_by_id"]').trigger("change");
         
-        // Load customer groups for modals
+        // Load customer groups for modals (initialize selectpicker once)
         $.get('{{route("customer_group.all")}}', function(data) {
             var $select = $('.customer-group-select');
             $select.html(data);
-            $select.selectpicker('refresh');
+            $select.each(function() {
+                if (!$(this).data('selectpicker')) {
+                    $(this).selectpicker({
+                        liveSearch: true,
+                        liveSearchStyle: 'begins',
+                        title: 'Select customer group'
+                    });
+                } else {
+                    $(this).selectpicker('refresh');
+                }
+            });
         });
         
         // Add blur backdrop class when customer modal is shown
@@ -2254,10 +2277,31 @@
         // Edit Modal backdrop blur
         $('#editModal').on('shown.bs.modal', function() {
             $('.modal-backdrop').addClass('customer-modal-backdrop');
+            // Ensure selectpicker is properly initialized
+            $('#editModal .selectpicker').each(function() {
+                if (!$(this).data('selectpicker')) {
+                    $(this).selectpicker();
+                } else {
+                    $(this).selectpicker('refresh');
+                }
+            });
         });
         
         $('#editModal').on('hidden.bs.modal', function() {
             $('.modal-backdrop').removeClass('customer-modal-backdrop');
+            // Reset form and reload customer groups
+            $('#editModal form')[0].reset();
+            $.get('{{route("customer_group.all")}}', function(data) {
+                var $select = $('#editModal .customer-group-select');
+                $select.html(data);
+                
+                // Initialize or refresh selectpicker
+                if (!$select.data('selectpicker')) {
+                    $select.selectpicker();
+                } else {
+                    $select.selectpicker('refresh');
+                }
+            });
         });
         
         // Delete Modal backdrop blur
@@ -2494,32 +2538,59 @@
         // Edit Customer Action
         $(document).on('click', '.customer-action-edit', function(e) {
             e.stopPropagation();
-            var customerId = $(this).data('customer-id');
+            var $option = $(this);
             
-            $(this).closest('.customer-action-menu-dropdown').removeClass('show');
+            $option.closest('.customer-action-menu-dropdown').removeClass('show');
             
-            // Fetch customer data via AJAX
-            $.get('customer/' + customerId + '/edit', function(data) {
-                $("#editModal input[name='customer_id']").val(data.id);
-                $("#editModal input[name='customer_name']").val(data.name);
-                $("#editModal select[name='customer_group_id']").val(data.customer_group_id);
-                $("#editModal input[name='company_name']").val(data.company_name || '');
-                $("#editModal input[name='email']").val(data.email || '');
-                $("#editModal input[name='phone_number']").val(data.phone_number);
-                $("#editModal input[name='tax_no']").val(data.tax_no || '');
-                $("#editModal input[name='address']").val(data.address || '');
-                $("#editModal input[name='city']").val(data.city || '');
-                $("#editModal input[name='state']").val(data.state || '');
-                $("#editModal input[name='postal_code']").val(data.postal_code || '');
-                $("#editModal input[name='country']").val(data.country || '');
-                
-                var form = $('#editModal form');
-                var actionUrl = form.attr('action').replace(/\/\d+$/, '') + '/' + customerId;
-                form.attr('action', actionUrl);
-                
-                $('#editModal .selectpicker').selectpicker('refresh');
+            // Populate edit modal with data from data attributes
+            var customerId = $option.data('customer-id');
+            var customerGroupId = $option.data('customer-group-id') || '';
+            
+            $("#editModal input[name='customer_id']").val(customerId);
+            $("#editModal input[name='customer_name']").val($option.data('customer-name') || '');
+            $("#editModal input[name='company_name']").val($option.data('company-name') || '');
+            $("#editModal input[name='email']").val($option.data('email') || '');
+            $("#editModal input[name='phone_number']").val($option.data('phone-number') || '');
+            $("#editModal input[name='tax_no']").val($option.data('tax-no') || '');
+            $("#editModal input[name='address']").val($option.data('address') || '');
+            $("#editModal input[name='city']").val($option.data('city') || '');
+            $("#editModal input[name='state']").val($option.data('state') || '');
+            $("#editModal input[name='postal_code']").val($option.data('postal-code') || '');
+            $("#editModal input[name='country']").val($option.data('country') || '');
+            
+            // Update form action URL
+            var form = $('#editModal form');
+            var actionUrl = form.attr('action').replace(/\/\d+$/, '') + '/' + customerId;
+            form.attr('action', actionUrl);
+            
+            // Ensure customer groups are loaded; if empty, load once then set value
+            var $select = $('#editModal .customer-group-select');
+            var setAndShow = function() {
+                if (!$select.data('selectpicker')) {
+                    $select.selectpicker({
+                        liveSearch: true,
+                        liveSearchStyle: 'begins',
+                        title: 'Select customer group'
+                    });
+                }
+                if (customerGroupId) {
+                    $select.val(customerGroupId);
+                }
+                $select.selectpicker('refresh');
                 $('#editModal').modal('show');
-            });
+            };
+            
+            if ($select.children('option').length === 0) {
+                $.get('{{route("customer_group.all")}}', function(data) {
+                    $select.html(data);
+                    setAndShow();
+                }).fail(function() {
+                    console.error('Failed to load customer groups');
+                    setAndShow();
+                });
+            } else {
+                setAndShow();
+            }
         });
         
         // Delete Customer Action

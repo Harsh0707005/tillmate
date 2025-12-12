@@ -161,59 +161,59 @@ class CustomerController extends Controller
                     $nestedData[$field_name] = $customer->$field_name;
                 }
 
-                $nestedData['options'] = '<div class="btn-group">
-                            <button type="button" class="btn btn-default btn-sm dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">'.__("db.action").'
-                              <span class="caret"></span>
-                              <span class="sr-only">Toggle Dropdown</span>
+                $nestedData['options'] = '<div class="customer-action-menu-container" style="position: relative;">
+                            <button type="button" class="customer-action-menu-btn" data-customer-id="'.$customer->id.'">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <circle cx="4" cy="10" r="1.5" fill="currentColor"/>
+                                    <circle cx="10" cy="10" r="1.5" fill="currentColor"/>
+                                    <circle cx="16" cy="10" r="1.5" fill="currentColor"/>
+                                </svg>
                             </button>
-                            <ul class="dropdown-menu edit-options dropdown-menu-right dropdown-default" user="menu">';
+                            <div class="customer-action-menu-dropdown">';
 
                 if(in_array("customers-edit", $request['all_permission'])){
-                    $nestedData['options'] .= '<li>
-                        <a href="'.route('customer.edit', $customer->id).'" class="btn btn-link"><i class="dripicons-document-edit"></i> '.__('db.edit').'</a>
-                        </li>';
+                    $nestedData['options'] .= '<div class="customer-action-menu-option customer-action-edit" 
+                        data-customer-id="'.$customer->id.'"
+                        data-customer-name="'.htmlspecialchars($customer->name, ENT_QUOTES).'"
+                        data-customer-group-id="'.$customer->customer_group_id.'"
+                        data-company-name="'.htmlspecialchars($customer->company_name ?? '', ENT_QUOTES).'"
+                        data-email="'.htmlspecialchars($customer->email ?? '', ENT_QUOTES).'"
+                        data-phone-number="'.htmlspecialchars($customer->phone_number, ENT_QUOTES).'"
+                        data-tax-no="'.htmlspecialchars($customer->tax_no ?? '', ENT_QUOTES).'"
+                        data-address="'.htmlspecialchars($customer->address ?? '', ENT_QUOTES).'"
+                        data-city="'.htmlspecialchars($customer->city ?? '', ENT_QUOTES).'"
+                        data-state="'.htmlspecialchars($customer->state ?? '', ENT_QUOTES).'"
+                        data-postal-code="'.htmlspecialchars($customer->postal_code ?? '', ENT_QUOTES).'"
+                        data-country="'.htmlspecialchars($customer->country ?? '', ENT_QUOTES).'">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M14.0057 8.0025V10.6703C14.0057 12.512 12.5127 14.005 10.671 14.005H5.33545C3.49374 14.005 2.00073 12.512 2.00073 10.6703V5.33472C2.00073 3.49301 3.49374 2 5.33545 2H8.00323" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M11.5911 2.41368C11.8565 2.14849 12.2164 1.99967 12.5916 2C12.9668 2.00034 13.3264 2.1498 13.5913 2.41547V2.41547C13.8567 2.68077 14.0057 3.04064 14.0057 3.41588C14.0057 3.79111 13.8565 4.15095 13.5911 4.41618C13.5907 4.41575 10.8059 7.20042 9.84285 8.16338C9.63305 8.37317 9.35904 8.50667 9.06453 8.54261L8.07892 8.66433C7.87451 8.68958 7.67 8.61815 7.52575 8.47114C7.38149 8.32412 7.31396 8.1183 7.34307 7.9144L7.48889 6.89331C7.5286 6.60885 7.65992 6.34507 7.86294 6.14191C8.5369 5.46766 10.1839 3.82062 11.5911 2.41368Z" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Edit Customer</span>
+                        </div>';
                 }
 
-                if(in_array("due-report", $request['all_permission'])) {
-                    $nestedData['options'] .= '<li>
-                        '.\Form::open(['route' => 'report.customerDueByDate', 'method' => 'post', 'id' => 'due-report-form']).'
-                            <input type="hidden" name="start_date" value="'.date('Y-m-d', strtotime('-30 year')).'" />
-                            <input type="hidden" name="end_date" value="'.date('Y-m-d').'" />
-                            <input type="hidden" name="customer_id" value="'.$customer->id.'" />
-                            <button type="submit" class="btn btn-link"><i class="dripicons-pulse"></i>'.__('db.Due Report').'</button>
-                        '.\Form::close().'
-                    </li>';
+                if(in_array("customers-delete", $request['all_permission'])){
+                    $nestedData['options'] .= '<div class="customer-action-menu-option customer-action-delete" 
+                        data-customer-id="'.$customer->id.'"
+                        data-href="'.route('customer.destroy', $customer->id).'"
+                        data-customer-name="'.htmlspecialchars($customer->name, ENT_QUOTES).'"
+                        data-customer-phone="'.htmlspecialchars($customer->phone_number, ENT_QUOTES).'"
+                        data-customer-email="'.htmlspecialchars($customer->email ?? '', ENT_QUOTES).'">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M10.7585 13.9993H5.23855C4.54055 13.9993 3.96055 13.4607 3.90855 12.764L3.31055 4.66602H12.6665L12.0885 12.7607C12.0385 13.4587 11.4579 13.9993 10.7585 13.9993V13.9993Z" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8.00008 7.33398V11.334" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M5.33325 7.33398V11.334" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M10.6667 7.33398V11.334" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2.66675 4.66602H13.3334" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M6.66675 4.66602V2.66602C6.66675 2.31339 6.80723 1.97525 7.05727 1.7252C7.30732 1.47516 7.64546 1.33467 7.99808 1.33467C8.35071 1.33467 8.68885 1.47516 8.9389 1.7252C9.18894 1.97525 9.32942 2.31339 9.32942 2.66602V4.66602" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Delete Customer</span>
+                        </div>';
                 }
-                
-                if ($total_due > 0) {
-                    $nestedData['options'] .=
-                        '<li>
-                            <button type="button" data-id="'.$customer->id.'" class="clear-due btn btn-link" data-toggle="modal" data-target="#clearDueModal" ><i class="dripicons-brush"></i>'.__('db.Clear Due').'</button>
-                        </li>';
-                }
 
-                $nestedData['options'] .=
-                    '<li>
-                        <button type="button" data-id="'.$customer->id.'" class="deposit btn btn-link" data-toggle="modal" data-target="#depositModal" ><i class="dripicons-plus"></i>'.__('db.Add Deposit').'</button>
-                    </li>';
-
-                $nestedData['options'] .=
-                    '<li>
-                        <button type="button" data-id="'.$customer->id.'" class="getDeposit btn btn-link" ><i class="fa fa-money"></i>'.__('db.View Deposit').'</button>
-                    </li>';
-
-                $nestedData['options'] .=
-                    '<li>
-                        <button type="button" data-id="'.$customer->id.'" class="point btn btn-link" data-toggle="modal" data-target="#pointModal" ><i class="dripicons-plus"></i>'.__('db.Add Point').'</button>
-                    </li>';
-
-                if(in_array("customers-delete", $request['all_permission']))
-                    $nestedData['options'] .= \Form::open(["route" => ["customer.destroy", $customer->id], "method" => "DELETE"] ).'
-                            <li>
-                              <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> '.__("db.delete").'</button>
-                            </li>'.\Form::close().'
-                        </ul>
-                    </div>';
+                $nestedData['options'] .= '</div>
+                        </div>';
 
                 $data[] = $nestedData;
             }
