@@ -2529,7 +2529,7 @@
                 if (i === currentPage) {
                     $btn.addClass('active');
                 }
-                prevBtn.after($btn);
+                nextBtn.before($btn);
             }
         } else {
             var $first = $('<button>')
@@ -2538,10 +2538,10 @@
                 .attr('data-page', 1)
                 .text('1');
             if (currentPage === 1) $first.addClass('active');
-            prevBtn.after($first);
+            nextBtn.before($first);
 
             if (currentPage > 3) {
-                prevBtn.after($('<span>').addClass('supplier-pagination-ellipsis').text('...'));
+                nextBtn.before($('<span>').addClass('supplier-pagination-ellipsis').text('...'));
             }
 
             var startPage = Math.max(2, currentPage - 1);
@@ -2556,11 +2556,11 @@
                 if (i === currentPage) {
                     $btn.addClass('active');
                 }
-                prevBtn.after($btn);
+                nextBtn.before($btn);
             }
 
             if (currentPage < totalPages - 2) {
-                prevBtn.after($('<span>').addClass('supplier-pagination-ellipsis').text('...'));
+                nextBtn.before($('<span>').addClass('supplier-pagination-ellipsis').text('...'));
             }
 
             var $last = $('<button>')
@@ -2569,7 +2569,7 @@
                 .attr('data-page', totalPages)
                 .text(totalPages);
             if (currentPage === totalPages) $last.addClass('active');
-            prevBtn.after($last);
+            nextBtn.before($last);
         }
     }
 

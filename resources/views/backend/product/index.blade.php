@@ -15,36 +15,46 @@
     </div>
     
     <div class="container-fluid">
-        <!-- Product Page Header Container -->
-        <div class="product-page-header">
-            <h1 class="product-page-title">Product List</h1>
-            <div class="product-header-buttons">
-        @if(in_array("products-add", $all_permission))
-                    <a href="#" data-toggle="modal" data-target="#importProduct" class="btn product-import-btn add-product-btn">+ Import Product</a>
-                    <button type="button" class="btn product-add-btn add-product-btn" data-toggle="modal" data-target="#add-product-modal">+ Add Product</button>
+        <!-- Main Product Container -->
+        <div class="product-main-container">
+            <!-- Product Page Header Container -->
+            <div class="product-page-header">
+                <div class="product-page-header-content">
+                    <h1 class="product-page-title">Product List</h1>
+                </div>
+                @if(in_array("products-add", $all_permission))
+                    <a href="#" data-toggle="modal" data-target="#importProduct" class="btn product-import-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M8 2V14M2 8H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Import Product
+                    </a>
+                    <button type="button" class="btn product-add-btn" data-toggle="modal" data-target="#add-product-modal">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M4.16663 10H15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M10 4.16666V15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Add Product</span>
+                    </button>
                 @endif
             </div>
-        </div>
-        
-        <!-- Product Navigation Container -->
-        <div class="product-nav-container">
-            <div class="product-nav-left">
-                <span class="product-nav-title">Product List</span>
-            </div>
-            <div class="product-nav-right">
-                <!-- Search Input -->
-                <div class="product-nav-search">
+            
+            <!-- Product Navigation Container -->
+            <div class="product-nav-container">
+                <div class="product-nav-right">
+                    <!-- Search Input -->
+                    <div class="product-nav-search">
                     <span class="product-nav-search-icon">
                         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <circle cx="7.37593" cy="7.37593" r="4.70796" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             <path d="M13.3415 13.339L10.707 10.7046" stroke="black" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </span>
-                    <input type="text" class="product-nav-search-input" placeholder="Search by name or ID">
-                </div>
-                
-                <!-- Filter Button -->
-                <div class="product-nav-dropdown product-filter-container">
+                        <input type="text" class="product-nav-search-input" placeholder="Search by name or ID">
+                    </div>
+                    
+                    <!-- Filter Button -->
+                    <div class="product-nav-dropdown product-filter-container">
                     <button class="product-nav-dropdown-btn product-nav-filter-btn" type="button" id="product-filter-btn">
                         <span class="product-nav-filter-icon">
                             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -103,10 +113,10 @@
                         </div>
                         {!! Form::close() !!}
                     </div>
-                </div>
-                
-                <!-- Show Row Dropdown -->
-                <div class="product-nav-dropdown product-show-row-container">
+                    </div>
+                    
+                    <!-- Show Row Dropdown -->
+                    <div class="product-nav-dropdown product-show-row-container">
                     <button class="product-nav-dropdown-btn product-nav-dropdown-btn-show" type="button" id="product-show-row-btn">
                         <span class="product-nav-dropdown-icon">
                             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -213,10 +223,10 @@
                             <span class="product-show-row-text">Actions</span>
                         </div>
                     </div>
-                </div>
-                
-                <!-- Export/Print List Dropdown -->
-                <div class="product-nav-dropdown product-export-container">
+                    </div>
+                    
+                    <!-- Export/Print List Dropdown -->
+                    <div class="product-nav-dropdown product-export-container">
                     <button class="product-nav-dropdown-btn" type="button" id="product-export-btn">
                         <span class="product-nav-dropdown-icon">
                             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -284,18 +294,18 @@
                             <span class="product-export-text">Print Product List</span>
                         </div>
                     </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </div>
-    
-    <!-- Product List Content -->
-    <div class="product-content-section" id="product-list-content">
-    <div class="table-responsive">
+            
+            <!-- Product List Content -->
+            <div class="product-content-section" id="product-list-content">
+                <div class="product-table-wrapper">
+                    <div class="table-responsive">
         <table id="product-data-table" class="table product-list modern-table" style="width: 100%">
             <thead>
                 <tr>
-                    <th class="not-exported"></th>
+                    <th class="not-exported dtr-control" style="display: none !important;"></th>
                     <th>{{__('db.product')}}</th>
                     <th>{{__('db.Code')}}</th>
                     <th>{{__('db.Brand')}}</th>
@@ -312,42 +322,45 @@
                 </tr>
             </thead>
         </table>
-    </div>
-    
-    <!-- Pagination Container -->
-    <div class="product-pagination-container">
-        <!-- Left: Page Info -->
-        <div class="product-pagination-left">
-            <span class="product-pagination-info">Page 1 of 1</span>
-        </div>
-        
-        <!-- Middle: Pagination Buttons -->
-        <div class="product-pagination-middle">
-            <button class="product-pagination-btn product-pagination-prev" type="button" disabled>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </button>
-            <!-- Page numbers will be dynamically generated -->
-            <button class="product-pagination-btn product-pagination-next" type="button">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </button>
-        </div>
-        
-        <!-- Right: Rows Per Page -->
-        <div class="product-pagination-right">
-            <div class="product-pagination-rows">
-                <span class="product-pagination-rows-text">10 data per row</span>
-                <span class="product-pagination-rows-arrow">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                        <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
+                    </div>
+                    
+                    <!-- Pagination Container -->
+                    <div class="product-pagination-container">
+                        <!-- Left: Page Info -->
+                        <div class="product-pagination-left">
+                            <span class="product-pagination-info">Page 1 of 1</span>
+                        </div>
+                        
+                        <!-- Middle: Pagination Buttons -->
+                        <div class="product-pagination-middle">
+                            <button class="product-pagination-btn product-pagination-prev" type="button" disabled>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <!-- Page numbers will be dynamically generated -->
+                            <button class="product-pagination-btn product-pagination-next" type="button">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <!-- Right: Rows Per Page -->
+                        <div class="product-pagination-right">
+                            <div class="product-pagination-rows">
+                                <span class="product-pagination-rows-text">10 data per row</span>
+                                <span class="product-pagination-rows-arrow">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
     </div>
 </section>
 
@@ -384,58 +397,128 @@
     </div>
 </div>
 
-<div id="product-details" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
-    <div role="document" class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 id="exampleModalLabel" class="modal-title">{{trans('Product Details')}}</h5>
-          <button id="print-btn" type="button" class="btn btn-default btn-sm ml-3"><i class="dripicons-print"></i> {{__('db.Print')}}</button>
-          <button type="button" id="close-btn" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+<div id="product-details" tabindex="-1" role="dialog" aria-labelledby="productDetailsModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog product-details-modal-dialog">
+      <div class="modal-content product-details-modal-content">
+        <div class="modal-header product-details-modal-header">
+          <h5 id="productDetailsModalLabel" class="modal-title product-details-modal-title">Product Details</h5>
+          <button type="button" id="product-details-close-btn" data-dismiss="modal" aria-label="Close" class="product-details-modal-close">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
         </div>
-        <div class="modal-body">
-            <div class="row">
-                <div class="col-md-5" id="slider-content"></div>
-                <div class="col-md-5 offset-1" id="product-content"></div>
-                @if($role_id <= 2)
-                <div class="col-md-12 mt-2" id="product-warehouse-section">
-                    <h5>{{__('db.Warehouse Quantity')}}</h5>
-                    <table class="table table-bordered table-hover product-warehouse-list">
-                        <thead>
-                        </thead>
-                        <tbody>
-                        </tbody>
-                    </table>
+        <div class="modal-body product-details-modal-body">
+            <div class="product-details-main-content">
+                <div class="product-details-images-section">
+                    <div class="product-details-main-image" id="product-details-main-image"></div>
+                    <div class="product-details-thumbnails" id="product-details-thumbnails"></div>
                 </div>
-                @endif
-                <div class="col-md-7 mt-2" id="product-variant-section">
-                    <h5>{{__('db.Product Variant Information')}}</h5>
-                    <table class="table table-bordered table-hover product-variant-list">
-                        <thead>
-                        </thead>
-                        <tbody>
-                        </tbody>
-                    </table>
+                <div class="product-details-info-section">
+                    <div class="product-details-info-content" id="product-details-info-content"></div>
                 </div>
-                @if($role_id <= 2)
-                <div class="col-md-5 mt-2" id="product-variant-warehouse-section">
-                    <h5>{{__('db.Warehouse quantity of product variants')}}</h5>
-                    <table class="table table-bordered table-hover product-variant-warehouse-list">
-                        <thead>
-                        </thead>
-                        <tbody>
-                        </tbody>
-                    </table>
-                </div>
-                @endif
             </div>
-
-            <h5 id="combo-header"></h5>
-            <table class="table table-bordered table-hover item-list">
+            
+            <!-- Additional sections (warehouse, variants, combo) - hidden by default -->
+            @if($role_id <= 2)
+            <div class="col-md-12 mt-2" id="product-warehouse-section" style="display: none;">
+                <h5>{{__('db.Warehouse Quantity')}}</h5>
+                <table class="table table-bordered table-hover product-warehouse-list">
+                    <thead>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+            @endif
+            <div class="col-md-7 mt-2" id="product-variant-section" style="display: none;">
+                <h5>{{__('db.Product Variant Information')}}</h5>
+                <table class="table table-bordered table-hover product-variant-list">
+                    <thead>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+            @if($role_id <= 2)
+            <div class="col-md-5 mt-2" id="product-variant-warehouse-section" style="display: none;">
+                <h5>{{__('db.Warehouse quantity of product variants')}}</h5>
+                <table class="table table-bordered table-hover product-variant-warehouse-list">
+                    <thead>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+            @endif
+            <h5 id="combo-header" style="display: none;"></h5>
+            <table class="table table-bordered table-hover item-list" style="display: none;">
                 <thead>
                 </thead>
                 <tbody>
                 </tbody>
             </table>
+        </div>
+        <div class="modal-footer product-details-modal-footer">
+            <button type="button" class="product-details-action-btn product-details-delete-btn" id="product-details-delete-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M13.4482 17.4997H6.54818C5.67568 17.4997 4.95068 16.8263 4.88568 15.9555L4.13818 5.83301H15.8332L15.1107 15.9513C15.0482 16.8238 14.3224 17.4997 13.4482 17.4997V17.4997Z" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M10.0002 9.16699V14.167" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3.3335 5.83366H16.6668" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14.1668 5.83333L13.3227 3.58167C13.0785 2.93083 12.4568 2.5 11.7618 2.5H8.2385C7.5435 2.5 6.92183 2.93083 6.67766 3.58167L5.8335 5.83333" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12.8585 9.16699L12.5002 14.167" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M7.1418 9.16699L7.50013 14.167" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Delete Product</span>
+            </button>
+            <button type="button" class="product-details-action-btn product-details-edit-btn" id="product-details-edit-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M17.5072 10.0041V13.3388C17.5072 15.641 15.641 17.5072 13.3388 17.5072H6.66938C4.36723 17.5072 2.50098 15.641 2.50098 13.3388V6.66938C2.50098 4.36723 4.36723 2.50098 6.66938 2.50098H10.0041" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M14.4888 3.01808C14.8205 2.68658 15.2704 2.50056 15.7394 2.50098C16.2084 2.5014 16.6579 2.68823 16.9891 3.02031V3.02031C17.3208 3.35193 17.507 3.80178 17.507 4.27082C17.507 4.73987 17.3205 5.18966 16.9887 5.5212C16.9882 5.52066 13.5072 9.0015 12.3034 10.2052C12.0412 10.4674 11.6987 10.6343 11.3305 10.6792L10.0985 10.8314C9.84301 10.8629 9.58738 10.7737 9.40706 10.5899C9.22674 10.4061 9.14233 10.1488 9.17872 9.89398L9.36099 8.61761C9.41063 8.26204 9.57477 7.93232 9.82856 7.67837C10.671 6.83555 12.7297 4.77675 14.4888 3.01808Z" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Edit Product</span>
+            </button>
+            <button type="button" class="product-details-action-btn product-details-history-btn" id="product-details-history-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M10.0042 6.66895V17.1802" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5.00195 7.08676H7.50299" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5.00195 10.0038H7.50299" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5.00195 12.9217H7.50299" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12.5054 7.08676H15.0064" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12.5054 10.0038H15.0064" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12.5054 12.9217H15.0064" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M10.0041 17.5075C9.49287 16.4844 8.44671 15.8387 7.30298 15.8403H3.751C3.41947 15.8403 3.10152 15.7086 2.8671 15.4742C2.63267 15.2398 2.50098 14.9218 2.50098 14.5903V4.58498C2.50098 4.25345 2.63267 3.93551 2.8671 3.70108C3.10152 3.46666 3.41947 3.33496 3.751 3.33496H6.66971C7.55405 3.33496 8.40216 3.68626 9.02748 4.31158C9.6528 4.9369 10.0041 5.78501 10.0041 6.66935C10.0041 4.82782 11.497 3.33496 13.3385 3.33496H16.2572C16.5887 3.33496 16.9067 3.46666 17.1411 3.70108C17.3755 3.93551 17.5072 4.25345 17.5072 4.58498V14.5903C17.5072 15.2795 16.9494 15.8387 16.2602 15.8403H12.7052C11.5615 15.8387 10.5153 16.4844 10.0041 17.5075Z" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Purchase History</span>
+            </button>
+            <button type="button" class="product-details-action-btn product-details-print-btn" id="product-details-print-details-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M5.8335 6.66667V3.33333C5.8335 2.87333 6.20683 2.5 6.66683 2.5H13.3335C13.7935 2.5 14.1668 2.87333 14.1668 3.33333V6.66667" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5.83333 14.167H4.16667C3.24583 14.167 2.5 13.4212 2.5 12.5003V8.33366C2.5 7.41283 3.24583 6.66699 4.16667 6.66699H15.8333C16.7542 6.66699 17.5 7.41283 17.5 8.33366V9.16699" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5.8335 9.16667H6.66683" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9.16683 17.5003H6.66683C6.20683 17.5003 5.8335 17.137 5.8335 16.6903V11.667H9.16683" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M17.2818 17.0622C17.161 17.0622 17.0635 17.1613 17.0635 17.2813C17.0635 17.4013 17.1618 17.4997 17.2818 17.4997C17.4018 17.4997 17.5002 17.4013 17.4993 17.2805C17.5002 17.1605 17.4027 17.0622 17.2818 17.0622" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M17.5002 14.583C15.7927 14.6205 14.621 15.7922 14.5835 17.4997" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M11.6665 17.5003C11.6748 16.7628 11.7998 16.0712 12.0232 15.4387C12.5948 13.8195 13.819 12.5962 15.4382 12.0237C16.0707 11.8003 16.7623 11.6753 17.4998 11.667" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Print Details</span>
+            </button>
+            <button type="button" class="product-details-action-btn product-details-print-barcode-btn" id="product-details-print-barcode-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M17.0836 7.89801V4.99967C17.0836 4.07884 16.3377 3.33301 15.4169 3.33301H12.5186" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M7.4815 3.33301H4.58317C3.66234 3.33301 2.9165 4.07884 2.9165 4.99967V7.89801" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2.9165 12.1016V14.9999C2.9165 15.9207 3.66234 16.6666 4.58317 16.6666H7.4815" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12.5186 16.6666H15.4169C16.3377 16.6666 17.0836 15.9207 17.0836 14.9999V12.1016" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M8.77963 13.3042C8.7959 13.3205 8.7959 13.3468 8.77963 13.3631C8.76335 13.3794 8.73697 13.3794 8.7207 13.3631C8.70443 13.3468 8.70443 13.3205 8.7207 13.3042C8.73697 13.2879 8.76335 13.2879 8.77963 13.3042" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M11.2796 13.3042C11.2959 13.3205 11.2959 13.3468 11.2796 13.3631C11.2634 13.3794 11.237 13.3794 11.2207 13.3631C11.2044 13.3468 11.2044 13.3205 11.2207 13.3042C11.237 13.2879 11.2634 13.2879 11.2796 13.3042" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M13.7502 6.66699V13.3337" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M6.25016 6.66699V13.3337" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M11.2502 6.66699V10.8337" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M8.75016 6.66699V10.8337" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Print Barcode</span>
+            </button>
         </div>
       </div>
     </div>
@@ -2120,6 +2203,22 @@
             var product = $row.data('product');
             var imagedata = $row.data('imagedata');
             
+            // Try to extract image filename from row's image element if product[18] is invalid
+            if(product && product[18] && /^\d+$/.test(product[18].trim())) {
+                var $rowImage = $row.find('img').first();
+                if($rowImage.length) {
+                    var imgSrc = $rowImage.attr('src');
+                    if(imgSrc && imgSrc.indexOf('product') !== -1) {
+                        // Extract filename from URL
+                        var urlParts = imgSrc.split('/');
+                        var filename = urlParts[urlParts.length - 1];
+                        if(filename && filename !== 'zummXD2dvAtI.png') {
+                            product[18] = filename;
+                        }
+                    }
+                }
+            }
+            
             // Close menu
             $(this).closest('.product-action-menu-dropdown').removeClass('show');
             
@@ -2187,61 +2286,240 @@
     });
 
     $(document).on("click", "tr.product-link td:not(:first-child, :last-child)", function() {
-        productDetails( $(this).parent().data('product'), $(this).parent().data('imagedata') );
-    });
-
-    $(document).on("click", ".view", function(){
-        var product = $(this).parent().parent().parent().parent().parent().data('product');
-        var imagedata = $(this).parent().parent().parent().parent().parent().data('imagedata');
-        // console.log(product);
+        var $row = $(this).parent();
+        var product = $row.data('product');
+        var imagedata = $row.data('imagedata');
+        // Try to extract image filename from row's image element if product[18] is invalid
+        if(product && product[18] && /^\d+$/.test(product[18].trim())) {
+            var $rowImage = $row.find('img').first();
+            if($rowImage.length) {
+                var imgSrc = $rowImage.attr('src');
+                if(imgSrc && imgSrc.indexOf('product') !== -1) {
+                    // Extract filename from URL
+                    var urlParts = imgSrc.split('/');
+                    var filename = urlParts[urlParts.length - 1];
+                    if(filename && filename !== 'zummXD2dvAtI.png') {
+                        product[18] = filename;
+                    }
+                }
+            }
+        }
         productDetails(product, imagedata);
     });
 
-    $("#print-btn").on("click", function() {
-          var divToPrint=document.getElementById('product-details');
-          var newWin=window.open('','Print-Window');
-          newWin.document.open();
-          newWin.document.write('<link rel="stylesheet" href="<?php echo asset('vendor/bootstrap/css/bootstrap.min.css') ?>" type="text/css"><style type="text/css">@media print {.modal-dialog { max-width: 1000px;} }</style><body onload="window.print()">'+divToPrint.innerHTML+'</body>');
-          newWin.document.close();
-          setTimeout(function(){newWin.close();},10);
+    $(document).on("click", ".view", function(){
+        var $row = $(this).parent().parent().parent().parent().parent();
+        var product = $row.data('product');
+        var imagedata = $row.data('imagedata');
+        
+        // Try to extract image filename from row's image element if product[18] is invalid
+        if(product && product[18] && /^\d+$/.test(product[18].trim())) {
+            var $rowImage = $row.find('img').first();
+            if($rowImage.length) {
+                var imgSrc = $rowImage.attr('src');
+                if(imgSrc && imgSrc.indexOf('product') !== -1) {
+                    // Extract filename from URL
+                    var urlParts = imgSrc.split('/');
+                    var filename = urlParts[urlParts.length - 1];
+                    if(filename && filename !== 'zummXD2dvAtI.png') {
+                        product[18] = filename;
+                    }
+                }
+            }
+        }
+        
+        productDetails(product, imagedata);
+    });
+
+    // Product Details Modal Action Buttons
+    $(document).on('click', '#product-details-delete-btn', function() {
+        var productId = $(this).data('product-id');
+        var href = $(this).data('href') || 'products/' + productId;
+        
+        if (confirmDelete()) {
+            var form = $('<form>', {
+                'method': 'POST',
+                'action': href
+            });
+            form.append($('<input>', {
+                'type': 'hidden',
+                'name': '_method',
+                'value': 'DELETE'
+            }));
+            form.append($('<input>', {
+                'type': 'hidden',
+                'name': '_token',
+                'value': $('meta[name="csrf-token"]').attr('content')
+            }));
+            $('body').append(form);
+            form.submit();
+        }
+    });
+
+    $(document).on('click', '#product-details-edit-btn', function() {
+        var editUrl = $(this).data('edit-url');
+        if (editUrl) {
+            window.location.href = editUrl;
+        }
+    });
+
+    $(document).on('click', '#product-details-history-btn', function() {
+        var historyUrl = $(this).data('history-url');
+        if (historyUrl) {
+            window.location.href = historyUrl;
+        }
+    });
+
+    $(document).on('click', '#product-details-print-details-btn', function() {
+        var divToPrint = document.getElementById('product-details');
+        var newWin = window.open('', 'Print-Window');
+        newWin.document.open();
+        newWin.document.write('<link rel="stylesheet" href="<?php echo asset('vendor/bootstrap/css/bootstrap.min.css') ?>" type="text/css"><style type="text/css">@media print {.modal-dialog { max-width: 1000px;} }</style><body onload="window.print()">' + divToPrint.innerHTML + '</body>');
+        newWin.document.close();
+        setTimeout(function(){newWin.close();}, 10);
+    });
+
+    $(document).on('click', '#product-details-print-barcode-btn', function() {
+        var productId = $(this).data('product-id');
+        if (productId) {
+            window.open('products/print_barcode/' + productId, '_blank');
+        }
     });
 
     function productDetails(product, imagedata) {
         product[11] = product[11].replace(/@/g, '"');
-        htmltext = slidertext = '';
-
-        htmltext = '<p><strong>{{__("db.Type")}}: </strong>'+product[0]+
-            '</p><p><strong>{{__("db.name")}}: </strong>'+product[1]+
-            '</p><p><strong>{{__("db.Code")}}: </strong>'+product[2]+
-            '</p><p><strong>{{__("db.Brand")}}: </strong>'+product[3]+
-            '</p><p><strong>{{__("db.category")}}: </strong>'+product[4]+
-            '</p><p><strong>{{__("db.Quantity")}}: </strong>'+product[17]+
-            '</p><p><strong>{{__("db.Unit")}}: </strong>'+product[5]+
-            '</p><p><strong>{{__("db.Cost")}}: </strong>'+product[6]+
-            '</p><p><strong>{{__("db.Price")}}: </strong>'+product[7]+
-            '</p><p><strong>{{__("db.Tax")}}: </strong>'+product[8]+
-            '</p><p><strong>{{__("db.Tax Method")}} : </strong>'+product[9]+
-            '</p><p><strong>{{__("db.Alert Quantity")}} : </strong>'+product[10]+
-            '</p><p><strong>{{__("db.Product Details")}}: </strong></p>'+product[11];
-
-        if(product[18]) {
-            var product_image = product[18].split(",");
-            if(product_image.length > 1) {
-                slidertext = '<div id="product-img-slider" class="carousel slide" data-ride="carousel"><div class="carousel-inner">';
-                for (var i = 0; i < product_image.length; i++) {
-                    if(!i)
-                        slidertext += '<div class="carousel-item active"><img src="images/product/'+product_image[i]+'" height="300" width="100%"></div>';
-                    else
-                        slidertext += '<div class="carousel-item"><img src="images/product/'+product_image[i]+'" height="300" width="100%"></div>';
+        var htmltext = '';
+        var mainImageHtml = '';
+        var thumbnailsHtml = '';
+        
+        // Try to get image filename from the table row if product[18] is invalid
+        var imageFilename = product[18] || '';
+        // If product[18] is just a number (like "7"), try to extract from table row
+        if(imageFilename && /^\d+$/.test(imageFilename.trim())) {
+            // product[18] is just a number, not a filename
+            // Try to get the image from the clicked row
+            var $clickedRow = $('tr[data-product-id="' + product[12] + '"]');
+            if($clickedRow.length) {
+                var $rowImage = $clickedRow.find('img').first();
+                if($rowImage.length) {
+                    var imgSrc = $rowImage.attr('src');
+                    if(imgSrc) {
+                        // Extract filename from URL (e.g., "images/product/small/filename.png" -> "filename.png")
+                        var urlParts = imgSrc.split('/');
+                        var filename = urlParts[urlParts.length - 1];
+                        if(filename && filename !== 'zummXD2dvAtI.png') {
+                            imageFilename = filename;
+                        }
+                    }
                 }
-                slidertext += '</div><a class="carousel-control-prev" href="#product-img-slider" data-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="sr-only">Previous</span></a><a class="carousel-control-next" href="#product-img-slider" data-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="sr-only">Next</span></a></div>';
-            }
-            else {
-                slidertext = '<img src="images/product/'+product[18]+'" height="300" width="100%">';
             }
         }
-        else {
-            slidertext = '<img src="images/product/zummXD2dvAtI.png" height="300" width="100%">';
+
+        // Build product details HTML in new format
+        htmltext = '<div class="product-details-info-row">' +
+            '<div class="product-details-info-item">' +
+                '<div class="product-details-info-label">{{__("db.Type")}}</div>' +
+                '<div class="product-details-info-value">' + product[0] + '</div>' +
+            '</div>' +
+            '<div class="product-details-info-item">' +
+                '<div class="product-details-info-label">{{__("db.Code")}}</div>' +
+                '<div class="product-details-info-value">' + product[2] + '</div>' +
+            '</div>' +
+        '</div>' +
+        '<div class="product-details-info-row">' +
+            '<div class="product-details-info-item">' +
+                '<div class="product-details-info-label">{{__("db.Brand")}}</div>' +
+                '<div class="product-details-info-value">' + product[3] + '</div>' +
+            '</div>' +
+            '<div class="product-details-info-item">' +
+                '<div class="product-details-info-label">{{__("db.category")}}</div>' +
+                '<div class="product-details-info-value">' + product[4] + '</div>' +
+            '</div>' +
+        '</div>' +
+        '<div class="product-details-info-row">' +
+            '<div class="product-details-info-item">' +
+                '<div class="product-details-info-label">{{__("db.Quantity")}}</div>' +
+                '<div class="product-details-info-value">' + product[17] + '</div>' +
+            '</div>' +
+            '<div class="product-details-info-item">' +
+                '<div class="product-details-info-label">{{__("db.Price")}}</div>' +
+                '<div class="product-details-info-value">' + product[7] + '</div>' +
+            '</div>' +
+        '</div>' +
+        '<div class="product-details-info-row">' +
+            '<div class="product-details-info-item">' +
+                '<div class="product-details-info-label">{{__("db.Alert Quantity")}}</div>' +
+                '<div class="product-details-info-value">' + product[10] + '</div>' +
+            '</div>' +
+        '</div>' +
+        '<div class="product-details-info-row">' +
+            '<div class="product-details-info-item">' +
+                '<div class="product-details-info-label">{{__("db.Tax")}}</div>' +
+                '<div class="product-details-info-value">' + product[8] + '</div>' +
+            '</div>' +
+            '<div class="product-details-info-item">' +
+                '<div class="product-details-info-label">{{__("db.Tax Method")}}</div>' +
+                '<div class="product-details-info-value">' + product[9] + '</div>' +
+            '</div>' +
+        '</div>' +
+        '<div class="product-details-info-row">' +
+            '<div class="product-details-info-item product-details-full-width">' +
+                '<div class="product-details-info-label">{{__("db.Product Details")}}</div>' +
+                '<div class="product-details-info-value">' + product[11] + '</div>' +
+            '</div>' +
+        '</div>';
+
+        // Build image gallery
+        // Use imageFilename which may have been corrected from table row
+        if(imageFilename && imageFilename !== '' && imageFilename !== 'zummXD2dvAtI.png') {
+            var product_image = imageFilename.split(",");
+            if(product_image.length > 0) {
+                // Filter out empty strings and ensure we have valid filenames
+                product_image = product_image.filter(function(img) {
+                    return img && img.trim() !== '' && img.trim() !== 'zummXD2dvAtI.png';
+                });
+                
+                if(product_image.length > 0) {
+                    // Main image (first image) - use small directory for consistency
+                    var firstImage = product_image[0].trim();
+                    // Check if filename has extension, if not it might be invalid
+                    if(firstImage.indexOf('.') === -1) {
+                        // If no extension, it's likely not a valid filename, use default
+                        mainImageHtml = '<img src="images/product/zummXD2dvAtI.png" alt="No image" class="product-details-main-img">';
+                        thumbnailsHtml = '';
+                    } else {
+                        // Use small directory for main image (as per working URL format)
+                        var mainImagePath = 'images/product/small/' + firstImage;
+                        mainImageHtml = '<img src="' + mainImagePath + '" alt="Product image" class="product-details-main-img" onerror="this.onerror=null; this.src=\'images/product/zummXD2dvAtI.png\'">';
+                        
+                        // Thumbnails - use small directory
+                        thumbnailsHtml = '<div class="product-details-thumbnails-row">';
+                        for (var i = 0; i < product_image.length; i++) {
+                            var imgName = product_image[i].trim();
+                            // Skip if no extension
+                            if(imgName.indexOf('.') === -1) continue;
+                            
+                            if(i > 0 && i % 2 === 0) {
+                                thumbnailsHtml += '</div><div class="product-details-thumbnails-row">';
+                            }
+                            var thumbnailPath = 'images/product/small/' + imgName;
+                            thumbnailsHtml += '<div class="product-details-thumbnail" data-image-index="' + i + '">' +
+                                '<img src="' + thumbnailPath + '" alt="Product thumbnail" class="product-details-thumbnail-img" onerror="this.onerror=null; this.src=\'images/product/zummXD2dvAtI.png\'">' +
+                            '</div>';
+                        }
+                        thumbnailsHtml += '</div>';
+                    }
+                } else {
+                    mainImageHtml = '<img src="images/product/zummXD2dvAtI.png" alt="No image" class="product-details-main-img">';
+                    thumbnailsHtml = '';
+                }
+            } else {
+                mainImageHtml = '<img src="images/product/zummXD2dvAtI.png" alt="No image" class="product-details-main-img">';
+                thumbnailsHtml = '';
+            }
+        } else {
+            mainImageHtml = '<img src="images/product/zummXD2dvAtI.png" alt="No image" class="product-details-main-img">';
+            thumbnailsHtml = '';
         }
         $("#combo-header").text('');
         $("table.item-list thead").remove();
@@ -2384,15 +2662,39 @@
             }
         }
 
-        $('#product-content').html(htmltext);
-        $('#slider-content').html(slidertext);
+        $('#product-details-info-content').html(htmltext);
+        $('#product-details-main-image').html(mainImageHtml);
+        $('#product-details-thumbnails').html(thumbnailsHtml);
+        
+        // Set product ID and URLs for action buttons
+        var productId = product[12] || '';
+        var editUrl = 'products/' + productId + '/edit';
+        var deleteUrl = 'products/' + productId;
+        var historyUrl = 'products/history/' + productId;
+        
+        $('#product-details-delete-btn').data('product-id', productId).data('href', deleteUrl);
+        $('#product-details-edit-btn').data('product-id', productId).data('edit-url', editUrl);
+        $('#product-details-history-btn').data('product-id', productId).data('history-url', historyUrl);
+        
+        // Thumbnail click handler
+        $(document).off('click', '.product-details-thumbnail').on('click', '.product-details-thumbnail', function() {
+            var imgSrc = $(this).find('img').attr('src');
+            // Use the same small image for main display (since both use small directory)
+            var $mainImg = $('#product-details-main-image img');
+            $mainImg.attr('src', imgSrc);
+            $('.product-details-thumbnail').removeClass('active');
+            $(this).addClass('active');
+        });
+        
+        // Set first thumbnail as active
+        $('.product-details-thumbnail').first().addClass('active');
+        
         $('#product-details').modal('show');
-        $('#product-img-slider').carousel(0);
     }
 
     $(document).ready(function() {
         var table = $('#product-data-table').DataTable( {
-            responsive: true,
+            responsive: false,
             fixedHeader: {
                 header: true,
                 footer: true
@@ -2634,7 +2936,7 @@
                 if (i === currentPage) {
                     $btn.addClass('active');
                 }
-                prevBtn.after($btn);
+                nextBtn.before($btn);
             }
         } else {
             var $first = $('<button>')
@@ -2643,10 +2945,10 @@
                 .attr('data-page', 1)
                 .text('1');
             if (currentPage === 1) $first.addClass('active');
-            prevBtn.after($first);
+            nextBtn.before($first);
 
             if (currentPage > 3) {
-                prevBtn.after($('<span>').addClass('product-pagination-ellipsis').text('...'));
+                nextBtn.before($('<span>').addClass('product-pagination-ellipsis').text('...'));
             }
 
             var startPage = Math.max(2, currentPage - 1);
@@ -2661,11 +2963,11 @@
                 if (i === currentPage) {
                     $btn.addClass('active');
                 }
-                prevBtn.after($btn);
+                nextBtn.before($btn);
             }
 
             if (currentPage < totalPages - 2) {
-                prevBtn.after($('<span>').addClass('product-pagination-ellipsis').text('...'));
+                nextBtn.before($('<span>').addClass('product-pagination-ellipsis').text('...'));
             }
 
             var $last = $('<button>')
@@ -2674,7 +2976,7 @@
                 .attr('data-page', totalPages)
                 .text(totalPages);
             if (currentPage === totalPages) $last.addClass('active');
-            prevBtn.after($last);
+            nextBtn.before($last);
         }
     }
 
@@ -2760,6 +3062,16 @@
 
 @push('css')
 <style>
+    /* Main Product Container */
+    .product-main-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        align-self: stretch;
+        border-radius: 12px;
+        background: var(--Greyscale-0, #FFF);
+    }
+
     /* Product Page Header Container */
     .product-page-header {
         display: flex;
@@ -2767,8 +3079,19 @@
         align-items: center;
         gap: 20px;
         align-self: stretch;
-        margin-bottom: 20px;
     }
+
+    /* Product Page Header Content */
+    .product-page-header-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 8px;
+        flex: 1 0 0;
+        align-self: stretch;
+    }
+
 
     /* Product Page Title */
     .product-page-title {
@@ -2781,21 +3104,10 @@
         line-height: 120%;
         letter-spacing: -0.56px;
         margin: 0;
-        flex: 1;
-    }
-
-    /* Product Header Buttons Container */
-    .product-header-buttons {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        flex-wrap: wrap;
     }
 
     /* Product Add Button */
-    .product-add-btn,
-    .product-import-btn,
-    .product-secondary-btn {
+    .product-add-btn {
         display: flex;
         height: 40px;
         padding: 0 20px;
@@ -2818,79 +3130,110 @@
         border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
         transition: all 0.2s ease;
         white-space: nowrap;
-        text-decoration: none;
     }
 
-    .product-add-btn:hover,
-    .product-import-btn:hover,
-    .product-secondary-btn:hover {
+    .product-add-btn svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+
+    .product-add-btn span {
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    .product-add-btn:hover {
         background: #1e5fd8;
         box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
         color: var(--Greyscale-0, #FFF);
-        text-decoration: none;
+    }
+
+    .product-add-btn:active {
+        background: #1a5bc4;
+        box-shadow: 0 0 0 1px #164fa0, 0 0 0 2px #0c4088, 0 3px 1px 0 rgba(16, 24, 40, 0.1);
+    }
+
+    .product-add-btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
     }
 
     .product-import-btn {
-        background: var(--Greyscale-0, #FFF);
+        display: flex;
+        height: 40px;
+        padding: 0 20px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
         border: 1px solid var(--Greyscale-100, #E5E7EB);
-        color: var(--Greyscale-900, #030712);
+        background: var(--Greyscale-0, #FFF);
         box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        white-space: nowrap;
     }
 
     .product-import-btn:hover {
         background: var(--Greyscale-50, #F3F4F6);
         border-color: var(--Greyscale-200, #D1D5DB);
         color: var(--Greyscale-900, #030712);
+        text-decoration: none;
     }
 
-    .product-secondary-btn {
-        background: var(--Greyscale-900, #030712);
-        border: 1px solid var(--Greyscale-900, #030712);
-        color: var(--Greyscale-0, #FFF);
-        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.10);
-    }
-
-    .product-secondary-btn:hover {
-        background: var(--Greyscale-800, #1F2937);
-        border-color: var(--Greyscale-800, #1F2937);
-        color: var(--Greyscale-0, #FFF);
+    .product-import-btn svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
     }
 
     /* Product Navigation Container */
     .product-nav-container {
-        display: flex;
-        padding: 0 20px 16px 20px;
-        justify-content: space-between;
-        align-items: center;
         align-self: stretch;
-    }
-
-    /* Product Navigation Left Side */
-    .product-nav-left {
-        display: flex;
+        padding-bottom: 16px;
+        padding-left: 20px;
+        padding-right: 20px;
+        justify-content: flex-end;
         align-items: center;
-    }
-
-    .product-nav-title {
-        color: var(--Greyscale-900, #030712);
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: 120%;
-        letter-spacing: -0.32px;
+        gap: 12px;
+        display: flex !important;
+        width: 100%;
+        visibility: visible !important;
+        opacity: 1 !important;
     }
 
     /* Product Navigation Right Side */
     .product-nav-right {
-        display: flex;
+        display: flex !important;
+        justify-content: flex-start;
         align-items: center;
         gap: 12px;
+        visibility: visible !important;
+        opacity: 1 !important;
+        width: auto;
     }
 
     /* Product Navigation Dropdown Container */
     .product-nav-dropdown {
         position: relative;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
     }
 
     /* Product Navigation Dropdown Button */
@@ -2986,7 +3329,7 @@
 
     /* Product Navigation Search Container */
     .product-nav-search {
-        display: flex;
+        display: flex !important;
         width: 200px;
         height: 40px;
         padding: 0 12px 0 16px;
@@ -2997,6 +3340,8 @@
         background: var(--Greyscale-0, #FFF);
         box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
         position: relative;
+        visibility: visible !important;
+        opacity: 1 !important;
     }
 
     /* Search Icon */
@@ -3395,6 +3740,35 @@
         box-shadow: none !important;
     }
 
+    /* Hide DataTables responsive control column (+ icon) */
+    .dtr-control,
+    .dtr-data,
+    td.dtr-control,
+    th.dtr-control,
+    .dtr-control:before {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    /* Hide responsive control column in table */
+    #product-data-table thead th.dtr-control,
+    #product-data-table tbody td.dtr-control,
+    #product-data-table thead th:first-child.dtr-control,
+    #product-data-table tbody td:first-child.dtr-control {
+        display: none !important;
+        visibility: hidden !important;
+        width: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Hide any plus icons in first column */
+    #product-data-table tbody td:first-child:before,
+    #product-data-table tbody td:first-child .dtr-control:before {
+        display: none !important;
+        content: none !important;
+    }
+
     /* Modern Table Design */
     .modern-table {
         background: #fff;
@@ -3474,6 +3848,40 @@
     /* Product Content Sections */
     .product-content-section {
         width: 100%;
+        padding: 0 20px 20px 20px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Product Table Wrapper */
+    .product-table-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        flex: 1 0 0;
+        align-self: stretch;
+        width: 100%;
+    }
+
+    .product-table-wrapper .table-responsive {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-table-wrapper .modern-table {
+        width: 100% !important;
+        min-width: 100%;
+        margin: 0;
+    }
+
+    #product-data-table_wrapper {
+        width: 100% !important;
+        padding: 0 !important;
+    }
+
+    #product-data-table_wrapper .dataTables_scroll {
+        width: 100% !important;
     }
 
     /* Product Pagination Container */
@@ -5271,6 +5679,279 @@
     #category-modal .category-submit-btn:focus {
         outline: none;
         box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
+    }
+
+    /* Product Details Modal Styles */
+    .product-details-modal-dialog {
+        max-width: 656px;
+        margin: auto;
+    }
+
+    .product-details-modal-content {
+        display: flex;
+        width: 656px;
+        flex-direction: column;
+        align-items: flex-start;
+        flex-shrink: 0;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    .product-details-modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .product-details-modal-title {
+        flex: 1 0 0;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    .product-details-modal-close {
+        width: 20px;
+        height: 20px;
+        aspect-ratio: 1/1;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.2s ease;
+    }
+
+    .product-details-modal-close:hover {
+        opacity: 0.7;
+    }
+
+    .product-details-modal-close svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .product-details-modal-body {
+        display: flex;
+        padding: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 40px;
+        align-self: stretch;
+        border-bottom: 1px solid var(--border-normal-100, #EFEFEF);
+    }
+
+    .product-details-main-content {
+        display: flex;
+        align-items: flex-start;
+        gap: 24px;
+        align-self: stretch;
+    }
+
+    .product-details-images-section {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .product-details-main-image {
+        width: 180px;
+        height: 180px;
+        aspect-ratio: 1/1;
+        border-radius: 4px;
+        background: lightgray 50% / cover no-repeat;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .product-details-main-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 4px;
+    }
+
+    .product-details-thumbnails {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        align-self: stretch;
+    }
+
+    .product-details-thumbnails-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 4px;
+        align-self: stretch;
+    }
+
+    .product-details-thumbnail {
+        height: 88px;
+        flex: 1 0 0;
+        aspect-ratio: 1/1;
+        border-radius: 4px;
+        background: lightgray 50% / cover no-repeat;
+        overflow: hidden;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: border-color 0.2s ease;
+    }
+
+    .product-details-thumbnail:hover {
+        border-color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    .product-details-thumbnail.active {
+        border-color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    .product-details-thumbnail-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 2px;
+    }
+
+    .product-details-info-section {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        flex: 1 0 0;
+    }
+
+    .product-details-info-content {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+    }
+
+    .product-details-info-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 24px;
+        align-self: stretch;
+    }
+
+    .product-details-info-item {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 4px;
+        flex: 1 0 0;
+    }
+
+    .product-details-info-item.product-details-full-width {
+        flex: 1 0 0;
+        width: 100%;
+    }
+
+    .product-details-info-label {
+        align-self: stretch;
+        color: var(--text-normal-600, #707070);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: -0.14px;
+    }
+
+    .product-details-info-value {
+        align-self: stretch;
+        color: var(--text-black-900, #000);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.16px;
+    }
+
+    .product-details-modal-footer {
+        display: flex;
+        padding: 24px;
+        align-items: flex-start;
+        gap: 16px;
+        align-self: stretch;
+    }
+
+    .product-details-action-btn {
+        display: flex;
+        height: 108px;
+        padding: 32px 16px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .product-details-action-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .product-details-action-btn svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+
+    .product-details-action-btn span {
+        align-self: stretch;
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    .product-details-delete-btn span {
+        color: var(--Alert-Error-100, #D54033);
+    }
+
+    .product-details-print-barcode-btn {
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+    }
+
+    .product-details-print-barcode-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    .product-details-print-barcode-btn span {
+        color: var(--text-white-0, #FFF);
     }
 </style>
 @endpush

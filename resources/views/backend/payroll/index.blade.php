@@ -2417,7 +2417,7 @@
                 if (i === currentPage) {
                     $btn.addClass('active');
                 }
-                prevBtn.after($btn);
+                nextBtn.before($btn);
             }
         } else {
             // Show first page
@@ -2427,11 +2427,11 @@
                 .attr('data-page', 1)
                 .text('1');
             if (currentPage === 1) $first.addClass('active');
-            prevBtn.after($first);
+            nextBtn.before($first);
 
             if (currentPage > 3) {
                 // Add ellipsis after first page
-                prevBtn.after($('<span>').addClass('payroll-pagination-ellipsis').text('...'));
+                nextBtn.before($('<span>').addClass('payroll-pagination-ellipsis').text('...'));
             }
 
             // Show pages around current page
@@ -2447,12 +2447,12 @@
                 if (i === currentPage) {
                     $btn.addClass('active');
                 }
-                prevBtn.after($btn);
+                nextBtn.before($btn);
             }
 
             if (currentPage < totalPages - 2) {
                 // Add ellipsis before last page
-                prevBtn.after($('<span>').addClass('payroll-pagination-ellipsis').text('...'));
+                nextBtn.before($('<span>').addClass('payroll-pagination-ellipsis').text('...'));
             }
 
             // Show last page
@@ -2462,7 +2462,7 @@
                 .attr('data-page', totalPages)
                 .text(totalPages);
             if (currentPage === totalPages) $last.addClass('active');
-            prevBtn.after($last);
+            nextBtn.before($last);
         }
     }
 
