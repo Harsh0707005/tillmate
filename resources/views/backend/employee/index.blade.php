@@ -18,200 +18,210 @@
     </div>
     
     <div class="container-fluid">
-        <!-- Employee Page Header Container -->
-        <div class="employee-page-header">
-            <h1 class="employee-page-title">Employees</h1>
-            @if(in_array("employees-add", $all_permission))
-                <button class="btn employee-add-btn" id="employee-add-btn" data-toggle="modal" data-target="#employee-modal">+ Add Employee</button>
-    @endif
-        </div>
-        
-        <!-- Employee Navigation Container -->
-        <div class="employee-nav-container">
-            <div class="employee-nav-right">
-                <!-- Search Input -->
-                <div class="employee-nav-search">
-                    <span class="employee-nav-search-icon">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="7.37593" cy="7.37593" r="4.70796" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M13.3415 13.339L10.707 10.7046" stroke="black" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </span>
-                    <input type="text" class="employee-nav-search-input" placeholder="Search by name or ID">
+        <!-- Main Employee Container -->
+        <div class="employee-main-container">
+            <!-- Employee Page Header Container -->
+            <div class="employee-page-header">
+                <div class="employee-page-header-content">
+                    <h1 class="employee-page-title">Employees</h1>
                 </div>
-                
-                <!-- Show Row Dropdown -->
-                <div class="employee-nav-dropdown employee-show-row-container">
-                    <button class="employee-nav-dropdown-btn employee-nav-dropdown-btn-show" type="button" id="employee-show-row-btn">
-                        <span class="employee-nav-dropdown-icon">
-                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M11.7683 8.23312C12.7441 9.20896 12.7441 10.7931 11.7683 11.7706C10.7924 12.7465 9.20828 12.7465 8.23078 11.7706C7.25494 10.7948 7.25494 9.21062 8.23078 8.23312C9.20828 7.25563 10.7916 7.25563 11.7683 8.23312" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 9.99935C2.5 9.45018 2.62667 8.90685 2.87167 8.40602V8.40602C4.13417 5.82518 6.92417 4.16602 10 4.16602C13.0758 4.16602 15.8658 5.82518 17.1283 8.40602V8.40602C17.3733 8.90685 17.5 9.45018 17.5 9.99935C17.5 10.5485 17.3733 11.0918 17.1283 11.5927V11.5927C15.8658 14.1735 13.0758 15.8327 10 15.8327C6.92417 15.8327 4.13417 14.1735 2.87167 11.5927V11.5927C2.62667 11.0918 2.5 10.5485 2.5 9.99935Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </span>
-                        <span class="employee-nav-dropdown-text">Show Row</span>
-                        <span class="employee-nav-dropdown-arrow">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </span>
+                @if(in_array("employees-add", $all_permission))
+                    <button class="btn employee-add-btn" id="employee-add-btn" data-toggle="modal" data-target="#employee-modal">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M4.16663 10H15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M10 4.16666V15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Add Employee</span>
                     </button>
+                @endif
+            </div>
+            
+            <!-- Employee Navigation Container -->
+            <div class="employee-nav-container">
+                <div class="employee-nav-right">
+                    <!-- Search Input -->
+                    <div class="employee-nav-search">
+                        <span class="employee-nav-search-icon">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="7.37593" cy="7.37593" r="4.70796" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M13.3415 13.339L10.707 10.7046" stroke="black" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <input type="text" class="employee-nav-search-input" placeholder="Search by name or ID">
+                    </div>
                     
-                    <!-- Show Row Dropdown Menu -->
-                    <div class="employee-show-row-dropdown" id="employee-show-row-dropdown">
-                        <div class="employee-show-row-option" data-column="all">
-                            <span class="employee-show-row-checkmark">
-                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Show Row Dropdown -->
+                    <div class="employee-nav-dropdown employee-show-row-container">
+                        <button class="employee-nav-dropdown-btn employee-nav-dropdown-btn-show" type="button" id="employee-show-row-btn">
+                            <span class="employee-nav-dropdown-icon">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M11.7683 8.23312C12.7441 9.20896 12.7441 10.7931 11.7683 11.7706C10.7924 12.7465 9.20828 12.7465 8.23078 11.7706C7.25494 10.7948 7.25494 9.21062 8.23078 8.23312C9.20828 7.25563 10.7916 7.25563 11.7683 8.23312" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 9.99935C2.5 9.45018 2.62667 8.90685 2.87167 8.40602V8.40602C4.13417 5.82518 6.92417 4.16602 10 4.16602C13.0758 4.16602 15.8658 5.82518 17.1283 8.40602V8.40602C17.3733 8.90685 17.5 9.45018 17.5 9.99935C17.5 10.5485 17.3733 11.0918 17.1283 11.5927V11.5927C15.8658 14.1735 13.0758 15.8327 10 15.8327C6.92417 15.8327 4.13417 14.1735 2.87167 11.5927V11.5927C2.62667 11.0918 2.5 10.5485 2.5 9.99935Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="employee-show-row-text">Show all</span>
-                        </div>
-                        <div class="employee-show-row-option" data-column="image">
-                            <span class="employee-show-row-checkmark">
-                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <span class="employee-nav-dropdown-text">Show Row</span>
+                            <span class="employee-nav-dropdown-arrow">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="employee-show-row-text">Image</span>
-                        </div>
-                        <div class="employee-show-row-option" data-column="name">
-                            <span class="employee-show-row-checkmark">
-                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </span>
-                            <span class="employee-show-row-text">Name</span>
-                        </div>
-                        <div class="employee-show-row-option" data-column="email">
-                            <span class="employee-show-row-checkmark">
-                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </span>
-                            <span class="employee-show-row-text">Email</span>
-                        </div>
-                        <div class="employee-show-row-option" data-column="phone">
-                            <span class="employee-show-row-checkmark">
-                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </span>
-                            <span class="employee-show-row-text">Phone Number</span>
-                        </div>
-                        <div class="employee-show-row-option" data-column="department">
-                            <span class="employee-show-row-checkmark">
-                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </span>
-                            <span class="employee-show-row-text">Department</span>
-                        </div>
-                        <div class="employee-show-row-option" data-column="address">
-                            <span class="employee-show-row-checkmark">
-                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </span>
-                            <span class="employee-show-row-text">Address</span>
-                        </div>
-                        <div class="employee-show-row-option" data-column="staff_id">
-                            <span class="employee-show-row-checkmark">
-                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </span>
-                            <span class="employee-show-row-text">Staff ID</span>
-                        </div>
-                        <div class="employee-show-row-option" data-column="actions">
-                            <span class="employee-show-row-checkmark">
-                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </span>
-                            <span class="employee-show-row-text">Actions</span>
+                        </button>
+                        
+                        <!-- Show Row Dropdown Menu -->
+                        <div class="employee-show-row-dropdown" id="employee-show-row-dropdown">
+                            <div class="employee-show-row-option" data-column="all">
+                                <span class="employee-show-row-checkmark">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span class="employee-show-row-text">Show all</span>
+                            </div>
+                            <div class="employee-show-row-option" data-column="image">
+                                <span class="employee-show-row-checkmark">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span class="employee-show-row-text">Image</span>
+                            </div>
+                            <div class="employee-show-row-option" data-column="name">
+                                <span class="employee-show-row-checkmark">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span class="employee-show-row-text">Name</span>
+                            </div>
+                            <div class="employee-show-row-option" data-column="email">
+                                <span class="employee-show-row-checkmark">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span class="employee-show-row-text">Email</span>
+                            </div>
+                            <div class="employee-show-row-option" data-column="phone">
+                                <span class="employee-show-row-checkmark">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span class="employee-show-row-text">Phone Number</span>
+                            </div>
+                            <div class="employee-show-row-option" data-column="department">
+                                <span class="employee-show-row-checkmark">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span class="employee-show-row-text">Department</span>
+                            </div>
+                            <div class="employee-show-row-option" data-column="address">
+                                <span class="employee-show-row-checkmark">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span class="employee-show-row-text">Address</span>
+                            </div>
+                            <div class="employee-show-row-option" data-column="staff_id">
+                                <span class="employee-show-row-checkmark">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span class="employee-show-row-text">Staff ID</span>
+                            </div>
+                            <div class="employee-show-row-option" data-column="actions">
+                                <span class="employee-show-row-checkmark">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span class="employee-show-row-text">Actions</span>
+                            </div>
                         </div>
                     </div>
-                </div>
-                
-                <!-- Export/Print List Dropdown -->
-                <div class="employee-nav-dropdown employee-export-container">
-                    <button class="employee-nav-dropdown-btn" type="button" id="employee-export-btn">
-                        <span class="employee-nav-dropdown-icon">
-                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M10 14.1667V2.5" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M16.6667 17.5007H3.33337" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M14.1667 10L9.99919 14.1675L5.83252 10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </span>
-                        <span class="employee-nav-dropdown-text">Export/Print List</span>
-                        <span class="employee-nav-dropdown-arrow">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </span>
-                    </button>
                     
-                    <!-- Export Dropdown Menu -->
-                    <div class="employee-export-dropdown" id="employee-export-dropdown">
-                        <div class="employee-export-option" data-export="pdf">
-                            <span class="employee-export-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="13" viewBox="0 0 12 13" fill="none">
-                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 12.5H9.16667C10.2712 12.5 11.1667 11.6046 11.1667 10.5V4.08111C11.1667 3.55068 10.956 3.04197 10.5809 2.6669L8.99977 1.08579C8.62469 0.710714 8.11599 0.5 7.58555 0.5H2.5C1.39543 0.5 0.5 1.39543 0.5 2.5V10.5C0.5 11.6046 1.39543 12.5 2.5 12.5Z" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M8.49984 9.83333H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M8.49984 7.49935H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M5.1665 5.16732H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M11.1667 4.16667H8.83333C8.09695 4.16667 7.5 3.56971 7.5 2.83333V0.5" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Export/Print List Dropdown -->
+                    <div class="employee-nav-dropdown employee-export-container">
+                        <button class="employee-nav-dropdown-btn" type="button" id="employee-export-btn">
+                            <span class="employee-nav-dropdown-icon">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10 14.1667V2.5" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M16.6667 17.5007H3.33337" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14.1667 10L9.99919 14.1675L5.83252 10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="employee-export-text">Export as .PDF</span>
-                        </div>
-                        <div class="employee-export-option" data-export="xlsx">
-                            <span class="employee-export-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                    <path d="M4.6687 4.66778V3.33389C4.6687 2.5972 5.2659 2 6.00259 2H12.672C13.4087 2 14.0059 2.5972 14.0059 3.33389V12.6711C14.0059 13.4078 13.4087 14.005 12.672 14.005H6.00259C5.2659 14.005 4.6687 13.4078 4.6687 12.6711V11.3372" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <rect x="2.66772" y="4.66797" width="6.66944" height="6.66944" rx="1.33333" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M14.0058 6.05613H9.33716" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M14.0058 10.0034H9.33716" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M9.33713 2V14.005" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M7.04771 9.17024L5.04688 6.83594" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M5.04688 9.17024L7.04771 6.83594" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                            <span class="employee-nav-dropdown-text">Export/Print List</span>
+                            <span class="employee-nav-dropdown-arrow">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="employee-export-text">Export as .XLSX</span>
-                        </div>
-                        <div class="employee-export-option" data-export="csv">
-                            <span class="employee-export-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="10" viewBox="0 0 13 10" fill="none">
-                                    <path d="M12.5 0H0.5C0.367392 0 0.240215 0.0526785 0.146447 0.146447C0.0526784 0.240215 0 0.367392 0 0.5V9C0 9.26522 0.105357 9.51957 0.292893 9.70711C0.48043 9.89464 0.734784 10 1 10H12C12.2652 10 12.5196 9.89464 12.7071 9.70711C12.8946 9.51957 13 9.26522 13 9V0.5C13 0.367392 12.9473 0.240215 12.8536 0.146447C12.7598 0.0526785 12.6326 0 12.5 0ZM1 4H3.5V6H1V4ZM4.5 4H12V6H4.5V4ZM12 1V3H1V1H12ZM1 7H3.5V9H1V7ZM12 9H4.5V7H12V9Z" fill="black"/>
-                                </svg>
-                            </span>
-                            <span class="employee-export-text">Export as .CSV</span>
-                        </div>
-                        <div class="employee-export-option" data-export="print">
-                            <span class="employee-export-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
-                                    <path d="M3.29175 3.95833V1.29167C3.29175 0.923667 3.59041 0.625 3.95841 0.625H9.29175C9.65975 0.625 9.95841 0.923667 9.95841 1.29167V3.95833" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M3.29167 9.95898H1.95833C1.22167 9.95898 0.625 9.36232 0.625 8.62565V5.29232C0.625 4.55565 1.22167 3.95898 1.95833 3.95898H11.2917C12.0283 3.95898 12.625 4.55565 12.625 5.29232V5.95898" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M3.29175 5.95833H3.95841" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M5.95841 12.6257H3.95841C3.59041 12.6257 3.29175 12.335 3.29175 11.9777V7.95898H5.95841" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M12.4504 12.2755C12.3537 12.2755 12.2757 12.3549 12.2757 12.4509C12.2757 12.5469 12.3544 12.6255 12.4504 12.6255C12.5464 12.6255 12.625 12.5469 12.6244 12.4502C12.625 12.3542 12.547 12.2755 12.4504 12.2755" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M12.6251 10.291C11.2591 10.321 10.3217 11.2583 10.2917 12.6243" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M7.95825 12.6257C7.96492 12.0357 8.06492 11.4823 8.24359 10.9763C8.70092 9.68098 9.68025 8.70232 10.9756 8.24432C11.4816 8.06565 12.0349 7.96565 12.6249 7.95898" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </span>
-                            <span class="employee-export-text">Print Employee List</span>
+                        </button>
+                        
+                        <!-- Export Dropdown Menu -->
+                        <div class="employee-export-dropdown" id="employee-export-dropdown">
+                            <div class="employee-export-option" data-export="pdf">
+                                <span class="employee-export-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="13" viewBox="0 0 12 13" fill="none">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 12.5H9.16667C10.2712 12.5 11.1667 11.6046 11.1667 10.5V4.08111C11.1667 3.55068 10.956 3.04197 10.5809 2.6669L8.99977 1.08579C8.62469 0.710714 8.11599 0.5 7.58555 0.5H2.5C1.39543 0.5 0.5 1.39543 0.5 2.5V10.5C0.5 11.6046 1.39543 12.5 2.5 12.5Z" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M8.49984 9.83333H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M8.49984 7.49935H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M5.1665 5.16732H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M11.1667 4.16667H8.83333C8.09695 4.16667 7.5 3.56971 7.5 2.83333V0.5" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span class="employee-export-text">Export as .PDF</span>
+                            </div>
+                            <div class="employee-export-option" data-export="xlsx">
+                                <span class="employee-export-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M4.6687 4.66778V3.33389C4.6687 2.5972 5.2659 2 6.00259 2H12.672C13.4087 2 14.0059 2.5972 14.0059 3.33389V12.6711C14.0059 13.4078 13.4087 14.005 12.672 14.005H6.00259C5.2659 14.005 4.6687 13.4078 4.6687 12.6711V11.3372" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <rect x="2.66772" y="4.66797" width="6.66944" height="6.66944" rx="1.33333" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M14.0058 6.05613H9.33716" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M14.0058 10.0034H9.33716" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M9.33713 2V14.005" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M7.04771 9.17024L5.04688 6.83594" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M5.04688 9.17024L7.04771 6.83594" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span class="employee-export-text">Export as .XLSX</span>
+                            </div>
+                            <div class="employee-export-option" data-export="csv">
+                                <span class="employee-export-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="10" viewBox="0 0 13 10" fill="none">
+                                        <path d="M12.5 0H0.5C0.367392 0 0.240215 0.0526785 0.146447 0.146447C0.0526784 0.240215 0 0.367392 0 0.5V9C0 9.26522 0.105357 9.51957 0.292893 9.70711C0.48043 9.89464 0.734784 10 1 10H12C12.2652 10 12.5196 9.89464 12.7071 9.70711C12.8946 9.51957 13 9.26522 13 9V0.5C13 0.367392 12.9473 0.240215 12.8536 0.146447C12.7598 0.0526785 12.6326 0 12.5 0ZM1 4H3.5V6H1V4ZM4.5 4H12V6H4.5V4ZM12 1V3H1V1H12ZM1 7H3.5V9H1V7ZM12 9H4.5V7H12V9Z" fill="black"/>
+                                    </svg>
+                                </span>
+                                <span class="employee-export-text">Export as .CSV</span>
+                            </div>
+                            <div class="employee-export-option" data-export="print">
+                                <span class="employee-export-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                        <path d="M3.29175 3.95833V1.29167C3.29175 0.923667 3.59041 0.625 3.95841 0.625H9.29175C9.65975 0.625 9.95841 0.923667 9.95841 1.29167V3.95833" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M3.29167 9.95898H1.95833C1.22167 9.95898 0.625 9.36232 0.625 8.62565V5.29232C0.625 4.55565 1.22167 3.95898 1.95833 3.95898H11.2917C12.0283 3.95898 12.625 4.55565 12.625 5.29232V5.95898" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M3.29175 5.95833H3.95841" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M5.95841 12.6257H3.95841C3.59041 12.6257 3.29175 12.335 3.29175 11.9777V7.95898H5.95841" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M12.4504 12.2755C12.3537 12.2755 12.2757 12.3549 12.2757 12.4509C12.2757 12.5469 12.3544 12.6255 12.4504 12.6255C12.5464 12.6255 12.625 12.5469 12.6244 12.4502C12.625 12.3542 12.547 12.2755 12.4504 12.2755" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M12.6251 10.291C11.2591 10.321 10.3217 11.2583 10.2917 12.6243" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M7.95825 12.6257C7.96492 12.0357 8.06492 11.4823 8.24359 10.9763C8.70092 9.68098 9.68025 8.70232 10.9756 8.24432C11.4816 8.06565 12.0349 7.96565 12.6249 7.95898" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span class="employee-export-text">Print Employee List</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-    
-    <!-- Employee List Content -->
-    <div class="employee-content-section" id="employee-list-content">
-    <div class="table-responsive">
-            <table id="employee-table" class="table employee-list modern-table" style="width: 100%">
+            
+            <!-- Employee List Content -->
+            <div class="employee-content-section" id="employee-list-content">
+                <div class="employee-table-wrapper">
+                    <div class="table-responsive">
+                        <table id="employee-table" class="table employee-list modern-table" style="width: 100%">
             <thead>
                 <tr>
                     <th class="not-exported"></th>
@@ -291,40 +301,43 @@
                 </tr>
                 @endforeach
             </tbody>
-        </table>
-        </div>
-        
-        <!-- Pagination Container -->
-        <div class="employee-pagination-container">
-            <!-- Left: Page Info -->
-            <div class="employee-pagination-left">
-                <span class="employee-pagination-info">Page 1 of 1</span>
-            </div>
-            
-            <!-- Middle: Pagination Buttons -->
-            <div class="employee-pagination-middle">
-                <button class="employee-pagination-btn employee-pagination-prev" type="button" disabled>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </button>
-                <!-- Page numbers will be dynamically generated -->
-                <button class="employee-pagination-btn employee-pagination-next" type="button">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </button>
-            </div>
-            
-            <!-- Right: Rows Per Page -->
-            <div class="employee-pagination-right">
-                <div class="employee-pagination-rows">
-                    <span class="employee-pagination-rows-text">10 data per row</span>
-                    <span class="employee-pagination-rows-arrow">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                            <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </span>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination Container -->
+                    <div class="employee-pagination-container">
+                        <!-- Left: Page Info -->
+                        <div class="employee-pagination-left">
+                            <span class="employee-pagination-info">Page 1 of 1</span>
+                        </div>
+                        
+                        <!-- Middle: Pagination Buttons -->
+                        <div class="employee-pagination-middle">
+                            <button class="employee-pagination-btn employee-pagination-prev" type="button" disabled>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <!-- Page numbers will be dynamically generated -->
+                            <button class="employee-pagination-btn employee-pagination-next" type="button">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <!-- Right: Rows Per Page -->
+                        <div class="employee-pagination-right">
+                            <div class="employee-pagination-rows">
+                                <span class="employee-pagination-rows-text">10 data per row</span>
+                                <span class="employee-pagination-rows-arrow">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -839,6 +852,16 @@
 
 @push('css')
 <style>
+    /* Main Employee Container */
+    .employee-main-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        align-self: stretch;
+        border-radius: 12px;
+        background: var(--Greyscale-0, #FFF);
+    }
+
     /* Employee Page Header Container */
     .employee-page-header {
         display: flex;
@@ -846,7 +869,21 @@
         align-items: center;
         gap: 20px;
         align-self: stretch;
-        margin-bottom: 20px;
+    }
+
+    /* Employee Page Header Content */
+    .employee-page-header-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 8px;
+        flex: 1 0 0;
+        align-self: stretch;
+    }
+
+    #employee-table_wrapper{
+        margin:0 !important;
     }
 
     /* Employee Page Title */
@@ -860,7 +897,6 @@
         line-height: 120%;
         letter-spacing: -0.56px;
         margin: 0;
-        flex: 1;
     }
 
     /* Employee Add Button */
@@ -889,6 +925,23 @@
         white-space: nowrap;
     }
 
+    .employee-add-btn svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+
+    .employee-add-btn span {
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
     .employee-add-btn:hover {
         background: #1e5fd8;
         box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
@@ -907,19 +960,22 @@
 
     /* Employee Navigation Container */
     .employee-nav-container {
-        display: flex;
-        padding: 0 20px 16px 20px;
-        justify-content: space-between;
-        align-items: center;
         align-self: stretch;
+        padding-bottom: 16px;
+        padding-left: 20px;
+        padding-right: 20px;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 24px;
+        display: inline-flex;
     }
 
     /* Employee Navigation Right Side */
     .employee-nav-right {
         display: flex;
+        justify-content: flex-start;
         align-items: center;
         gap: 12px;
-        margin-left: auto;
     }
 
     /* Employee Navigation Dropdown Container */
@@ -1250,9 +1306,14 @@
     }
 
     /* Table Responsive Container - No border */
-    .table-responsive {
-        border: none !important;
+    .employee-table-wrapper .table-responsive {
+        /* border: none !important;
         box-shadow: none !important;
+        display: flex;
+        flex-direction: column;
+        flex: 1 0 0;
+        align-self: stretch;
+        overflow: auto; */
     }
 
     /* Modern Table Design - Border on table itself */
@@ -1443,7 +1504,31 @@
 
     /* Employee Content Sections */
     .employee-content-section {
+        display: flex;
+        height: 634px;
+        /* padding: 0 16px 16px 16px; */
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        align-self: stretch;
+    }
+
+    /* Employee Table Wrapper */
+    .employee-table-wrapper {
+        /* display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        flex: 1 0 0;
+        align-self: stretch;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        overflow: hidden; */
+    }
+
+    .employee-table-wrapper .modern-table {
         width: 100%;
+        margin: 0;
     }
 
     /* Popup Blur - Employee Modal Backdrop */
@@ -2595,7 +2680,7 @@
     /* Employee Pagination Container */
     .employee-pagination-container {
         display: flex;
-        padding: 16px 0;
+        padding: 16px;
         justify-content: space-between;
         align-items: center;
         align-self: stretch;
