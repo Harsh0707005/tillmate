@@ -3,7 +3,7 @@
 <x-success-message key="message" />
 <x-error-message key="not_permitted" />
 
-<section style="padding:0;">
+<section style="padding:0; background: white; min-height: 100vh;">
     <!-- Breadcrumbs - Full Width -->
     <div class="breadcrumb-section" style="background: #f3f4f6; padding: 6px 20px; border-bottom: 1px solid #e5e7eb; font-size: 12px; display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; margin-top: 0;">
         <a href="{{ url('/dashboard') }}" style="color: #6a7282; text-decoration: none; font-weight: 500;">MENU</a>
@@ -12,15 +12,25 @@
     </div>
     
     <div class="container-fluid">
-        <!-- Payroll Page Header Container -->
-        <div class="payroll-page-header">
-            <h1 class="payroll-page-title">Payroll</h1>
-            <button class="btn payroll-add-btn" id="payroll-add-btn" data-toggle="modal" data-target="#payroll-modal">+ Add Payroll</button>
-        </div>
-        
-        <!-- Payroll Navigation Container -->
-        <div class="payroll-nav-container">
-            <div class="payroll-nav-right">
+        <!-- Main Payroll Container -->
+        <div class="payroll-main-container">
+            <!-- Payroll Page Header Container -->
+            <div class="payroll-page-header">
+                <div class="payroll-page-header-content">
+                    <h1 class="payroll-page-title">Payroll</h1>
+                </div>
+                <button class="btn payroll-add-btn" id="payroll-add-btn" data-toggle="modal" data-target="#payroll-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M4.16663 10H15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M10 4.16666V15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Add Payroll</span>
+                </button>
+            </div>
+            
+            <!-- Payroll Navigation Container -->
+            <div class="payroll-nav-container">
+                <div class="payroll-nav-right">
                 <!-- Search Input -->
                 <div class="payroll-nav-search">
                     <span class="payroll-nav-search-icon">
@@ -190,12 +200,12 @@
                 </div>
             </div>
         </div>
-    </div>
-    
-    <!-- Payroll List Content -->
-    <div class="payroll-content-section" id="payroll-list-content">
-        <div class="table-responsive">
-            <table id="payroll-table" class="table payroll-list modern-table" style="width: 100%">
+        
+        <!-- Payroll List Content -->
+        <div class="payroll-content-section" id="payroll-list-content">
+            <div class="payroll-table-wrapper">
+                <div class="table-responsive">
+                    <table id="payroll-table" class="table payroll-list modern-table" style="width: 100%">
                 <thead>
                     <tr>
                         <th class="not-exported"></th>
@@ -286,11 +296,11 @@
                     <th></th>
                     <th></th>
                 </tfoot>
-            </table>
-        </div>
-        
-        <!-- Pagination Container -->
-        <div class="payroll-pagination-container">
+                    </table>
+                </div>
+                
+                <!-- Pagination Container -->
+                <div class="payroll-pagination-container">
             <!-- Left: Page Info -->
             <div class="payroll-pagination-left">
                 <span class="payroll-pagination-info">Page 1 of 1</span>
@@ -323,6 +333,7 @@
                 </div>
             </div>
         </div>
+    </div>
     </div>
 </section>
 
@@ -619,6 +630,27 @@
 
 @push('css')
 <style>
+    /* Page Background */
+    section {
+        background: white !important;
+        min-height: 100vh;
+    }
+    
+    .container-fluid {
+        background: white;
+    }
+    
+    /* Main Payroll Container */
+    .payroll-main-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        align-self: stretch;
+        width: 100%;
+        border-radius: 12px;
+        background: var(--Greyscale-0, #FFF);
+    }
+
     /* Payroll Page Header Container */
     .payroll-page-header {
         display: flex;
@@ -626,7 +658,21 @@
         align-items: center;
         gap: 20px;
         align-self: stretch;
-        margin-bottom: 20px;
+    }
+
+    /* Payroll Page Header Content */
+    .payroll-page-header-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 8px;
+        flex: 1 0 0;
+        align-self: stretch;
+    }
+
+    #payroll-table_wrapper{
+        margin:0 !important;
     }
 
     /* Payroll Page Title */
@@ -669,6 +715,23 @@
         white-space: nowrap;
     }
 
+    .payroll-add-btn svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+
+    .payroll-add-btn span {
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
     .payroll-add-btn:hover {
         background: #1e5fd8;
         box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
@@ -687,19 +750,22 @@
 
     /* Payroll Navigation Container */
     .payroll-nav-container {
-        display: flex;
-        padding: 0 20px 16px 20px;
-        justify-content: space-between;
-        align-items: center;
         align-self: stretch;
+        padding-bottom: 16px;
+        padding-left: 20px;
+        padding-right: 20px;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 24px;
+        display: inline-flex;
     }
 
     /* Payroll Navigation Right Side */
     .payroll-nav-right {
         display: flex;
+        justify-content: flex-start;
         align-items: center;
         gap: 12px;
-        margin-left: auto;
     }
 
     /* Payroll Navigation Dropdown Container */
@@ -775,21 +841,20 @@
     /* Payroll Navigation Search */
     .payroll-nav-search {
         display: flex;
+        width: 200px;
         height: 40px;
-        padding: 0 16px;
+        padding: 0 12px 0 16px;
         align-items: center;
-        gap: 12px;
-        flex: 1 0 0;
+        gap: 8px;
         border-radius: 10px;
         border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--bg-white-0, #FFF);
+        background: var(--Greyscale-0, #FFF);
         box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
-        transition: all 0.2s ease;
-        min-width: 200px;
+        position: relative;
     }
 
     .payroll-nav-search:focus-within {
-        border-color: var(--Primary-500---Base, #2D71F8);
+        border-color: var(--Greyscale-200, #D1D5DB);
         box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset, 0 0 0 3px rgba(45, 113, 248, 0.1);
     }
 
@@ -803,21 +868,32 @@
     }
 
     .payroll-nav-search-input {
-        flex: 1 0 0;
+        flex: 1;
         border: none;
+        outline: none;
         background: transparent;
         color: var(--Greyscale-900, #030712);
         font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         font-size: 14px;
         font-style: normal;
-        font-weight: 400;
+        font-weight: 500;
         line-height: normal;
         letter-spacing: -0.14px;
-        outline: none;
+        padding: 0;
     }
 
     .payroll-nav-search-input::placeholder {
-        color: var(--Greyscale-400, #6A7282);
+        color: var(--Greyscale-300, #99A1AF);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    .payroll-nav-search-input:focus {
+        outline: none;
     }
 
     /* Show Row Dropdown */
@@ -828,31 +904,35 @@
     .payroll-show-row-dropdown {
         display: none;
         position: absolute;
-        top: calc(100% + 8px);
-        right: 0;
-        width: 200px;
+        width: 163px;
         padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
         border-radius: 12px;
         border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--bg-white-0, #FFF);
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        top: calc(100% + 8px);
+        right: 0;
         z-index: 1000;
-        max-height: 300px;
-        overflow-y: auto;
     }
 
-    .payroll-show-row-container.active .payroll-show-row-dropdown {
-        display: block;
+    .payroll-show-row-dropdown.show {
+        display: flex;
     }
 
     .payroll-show-row-option {
         display: flex;
-        padding: 10px 12px;
+        height: 36px;
+        padding: 12px;
         align-items: center;
-        gap: 12px;
+        gap: 8px;
+        align-self: stretch;
         border-radius: 8px;
+        background: var(--Greyscale-0, #FFF);
         cursor: pointer;
-        transition: all 0.2s ease;
+        transition: background 0.2s ease;
     }
 
     .payroll-show-row-option:hover {
@@ -863,21 +943,28 @@
         display: flex;
         width: 16px;
         height: 16px;
+        padding: 2.667px;
         justify-content: center;
         align-items: center;
-        border-radius: 4px;
+        border-radius: 5.333px;
         background: var(--Primary-500---Base, #2D71F8);
         flex-shrink: 0;
     }
 
+    .payroll-show-row-checkmark svg {
+        width: 10.667px;
+        height: 10.667px;
+    }
+
     .payroll-show-row-text {
+        flex: 1 0 0;
         color: var(--Greyscale-900, #030712);
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
         font-style: normal;
-        font-weight: 400;
+        font-weight: 500;
         line-height: normal;
-        letter-spacing: -0.14px;
+        letter-spacing: -0.12px;
     }
 
     /* Export Dropdown */
@@ -888,29 +975,35 @@
     .payroll-export-dropdown {
         display: none;
         position: absolute;
-        top: calc(100% + 8px);
-        right: 0;
-        width: 200px;
+        width: 202px;
         padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
         border-radius: 12px;
         border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--bg-white-0, #FFF);
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        top: calc(100% + 8px);
+        right: 0;
         z-index: 1000;
     }
 
-    .payroll-export-container.active .payroll-export-dropdown {
-        display: block;
+    .payroll-export-dropdown.show {
+        display: flex;
     }
 
     .payroll-export-option {
         display: flex;
-        padding: 10px 12px;
+        height: 36px;
+        padding: 12px;
         align-items: center;
-        gap: 12px;
+        gap: 8px;
+        align-self: stretch;
         border-radius: 8px;
+        background: var(--Greyscale-0, #FFF);
         cursor: pointer;
-        transition: all 0.2s ease;
+        transition: background 0.2s ease;
     }
 
     .payroll-export-option:hover {
@@ -921,72 +1014,176 @@
         display: flex;
         width: 16px;
         height: 16px;
+        padding: 2px 2.667px;
         justify-content: center;
         align-items: center;
         flex-shrink: 0;
     }
 
+    .payroll-export-icon svg {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+    }
+
+    /* Specific icon sizes */
+    .payroll-export-option[data-export="pdf"] .payroll-export-icon svg {
+        width: 12px;
+        height: 13px;
+    }
+
+    .payroll-export-option[data-export="xlsx"] .payroll-export-icon svg {
+        width: 16.007px;
+        height: 16.007px;
+    }
+
+    .payroll-export-option[data-export="csv"] .payroll-export-icon svg {
+        width: 13px;
+        height: 10px;
+    }
+
+    .payroll-export-option[data-export="print"] .payroll-export-icon svg {
+        width: 12.158px;
+        height: 12.159px;
+    }
+
     .payroll-export-text {
+        flex: 1 0 0;
         color: var(--Greyscale-900, #030712);
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
         font-style: normal;
-        font-weight: 400;
+        font-weight: 500;
         line-height: normal;
-        letter-spacing: -0.14px;
+        letter-spacing: -0.12px;
     }
 
     /* Payroll Content Section */
     .payroll-content-section {
-        padding: 0 20px 20px 20px;
+        display: flex;
+        height: 634px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        align-self: stretch;
+        width: 100%;
+        /* padding: 0 20px 20px 20px; */
+        box-sizing: border-box;
     }
 
-    /* Modern Table */
+    /* Payroll Table Wrapper */
+    .payroll-table-wrapper {
+        width: 100%;
+        flex: 1 0 0;
+        align-self: stretch;
+    }
+
+    .payroll-table-wrapper .modern-table {
+        width: 100%;
+        margin: 0;
+    }
+
+    /* Table Responsive Container - No border */
+    .payroll-table-wrapper .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    /* Modern Table Design - Border on table itself */
     .modern-table {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         width: 100%;
         border-collapse: separate;
         border-spacing: 0;
-        background: var(--bg-white-0, #FFF);
-        border-radius: 12px;
-        overflow: hidden;
-        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        position: relative;
+    }
+    
+    /* Ensure action menu cells allow overflow for dropdown */
+    .modern-table tbody td:last-child,
+    .modern-table thead th:last-child {
+        overflow: visible;
     }
 
     .modern-table thead {
-        background: var(--Greyscale-50, #F3F4F6);
+        background: #f8f9fa;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
     }
 
     .modern-table thead th {
-        padding: 16px;
-        text-align: left;
-        color: var(--Greyscale-900, #030712);
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-        letter-spacing: -0.14px;
-        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        font-weight: 600;
+        font-size: 13px;
+        color: #030712;
+        padding: 12px 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        text-transform: none;
+        letter-spacing: 0;
+        vertical-align: middle;
+    }
+
+    .modern-table thead th:not(.not-exported) {
+        cursor: pointer;
+        position: relative;
+        user-select: none;
+    }
+
+    .modern-table thead th:not(.not-exported):hover {
+        background: #f1f3f5;
+    }
+
+    /* Sort icons */
+    .modern-table thead th.sorting:before,
+    .modern-table thead th.sorting:after,
+    .modern-table thead th.sorting_asc:before,
+    .modern-table thead th.sorting_asc:after,
+    .modern-table thead th.sorting_desc:before,
+    .modern-table thead th.sorting_desc:after {
+        opacity: 0.5;
+        font-size: 10px;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .modern-table thead th.sorting_asc:before,
+    .modern-table thead th.sorting_desc:after {
+        opacity: 1;
     }
 
     .modern-table tbody td {
-        padding: 16px;
-        color: var(--Greyscale-900, #030712);
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        padding: 14px 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
         font-size: 14px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: normal;
-        letter-spacing: -0.14px;
-        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        color: #374151;
+        vertical-align: middle;
     }
 
-    .modern-table tbody tr:last-child td {
-        border-bottom: none;
+    .modern-table tbody tr {
+        transition: background-color 0.15s ease;
     }
 
     .modern-table tbody tr:hover {
-        background: var(--Greyscale-50, #F3F4F6);
+        background: #f9fafb;
+    }
+
+    .modern-table tbody tr.selected {
+        background: #eff6ff;
+    }
+
+    /* Checkbox styling */
+    .modern-table .checkbox {
+        margin: 0;
+    }
+
+    .modern-table .checkbox input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        accent-color: #2d71f8;
     }
 
     .modern-table tfoot th {
@@ -1031,27 +1228,32 @@
     .payroll-action-menu-dropdown {
         display: none;
         position: fixed;
-        min-width: 180px;
+        width: 202px;
         padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
         border-radius: 12px;
         border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--bg-white-0, #FFF);
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-        z-index: 1000;
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        z-index: 99999;
     }
 
-    .payroll-action-menu-container.active .payroll-action-menu-dropdown {
-        display: block;
+    .payroll-action-menu-dropdown.show {
+        display: flex;
     }
 
     .payroll-action-menu-option {
         display: flex;
-        padding: 10px 12px;
+        height: 36px;
+        padding: 8px 12px;
         align-items: center;
-        gap: 12px;
+        gap: 8px;
+        align-self: stretch;
         border-radius: 8px;
         cursor: pointer;
-        transition: all 0.2s ease;
+        transition: background 0.2s ease;
     }
 
     .payroll-action-menu-option:hover {
@@ -1065,57 +1267,74 @@
     }
 
     .payroll-action-menu-option span {
+        flex: 1 0 0;
         color: var(--Greyscale-900, #030712);
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
         font-style: normal;
-        font-weight: 400;
+        font-weight: 500;
         line-height: normal;
-        letter-spacing: -0.14px;
+        letter-spacing: -0.12px;
     }
 
     /* Pagination Container */
     .payroll-pagination-container {
         display: flex;
-        padding: 20px 0;
+        padding: 16px;
         justify-content: space-between;
         align-items: center;
         align-self: stretch;
+        border-radius: 0 0 8px 8px;
+        position: relative;
     }
 
+    /* Pagination Left - Page Info */
     .payroll-pagination-left {
         display: flex;
-        align-items: center;
+        width: 200px;
+        align-items: flex-end;
+        gap: 10px;
     }
 
     .payroll-pagination-info {
-        color: var(--Greyscale-600, #364153);
+        color: var(--Greyscale-400, #6A7282);
         font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         font-size: 14px;
         font-style: normal;
-        font-weight: 400;
+        font-weight: 500;
         line-height: normal;
         letter-spacing: -0.14px;
     }
 
+    /* Pagination Middle - Buttons */
     .payroll-pagination-middle {
         display: flex;
-        align-items: center;
-        gap: 8px;
+        align-items: flex-end;
+        gap: 12px;
     }
 
+    /* Pagination Button Base */
     .payroll-pagination-btn {
         display: flex;
         width: 32px;
         height: 32px;
         justify-content: center;
         align-items: center;
-        border-radius: 8px;
+        gap: 8px;
+        border-radius: 6px;
         border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--bg-white-0, #FFF);
-        color: var(--Greyscale-900, #030712);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 0.5px 1px 0 rgba(0, 0, 0, 0.05);
         cursor: pointer;
         transition: all 0.2s ease;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+        border: none;
     }
 
     .payroll-pagination-btn:hover:not(:disabled) {
@@ -1124,8 +1343,44 @@
     }
 
     .payroll-pagination-btn:disabled {
-        opacity: 0.5;
+        background: var(--Greyscale-100, #E5E7EB);
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
         cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    .payroll-pagination-prev,
+    .payroll-pagination-next {
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .payroll-pagination-prev:disabled {
+        background: var(--Greyscale-100, #E5E7EB);
+    }
+
+    /* Page Number Buttons */
+    .payroll-pagination-page {
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    .payroll-pagination-page.active {
+        border: 1px solid var(--Primary-500---Base, #2D71F8);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    .payroll-pagination-page:hover:not(.active) {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Pagination Ellipsis */
+    .payroll-pagination-ellipsis {
+        color: var(--Greyscale-400, #6A7282);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 0 4px;
     }
 
     .payroll-pagination-right {
@@ -1135,77 +1390,149 @@
 
     .payroll-pagination-rows {
         display: flex;
+        height: 32px;
+        padding: 0 12px;
+        justify-content: center;
         align-items: center;
         gap: 8px;
-        padding: 8px 12px;
-        border-radius: 8px;
+        border-radius: 6px;
         border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--bg-white-0, #FFF);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 0.5px 1px 0 rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        position: relative;
+    }
+
+    .payroll-pagination-rows:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
     }
 
     .payroll-pagination-rows-text {
         color: var(--Greyscale-900, #030712);
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 14px;
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
         font-style: normal;
-        font-weight: 400;
+        font-weight: 500;
         line-height: normal;
-        letter-spacing: -0.14px;
+        letter-spacing: -0.12px;
     }
 
-    /* Modal Styles */
+    .payroll-pagination-rows-arrow {
+        display: flex;
+        width: 20px;
+        height: 20px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .payroll-pagination-rows-arrow svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Popup Blur - Payroll Modal Backdrop */
     .modal-backdrop.payroll-modal-backdrop {
-        backdrop-filter: blur(4px);
-        -webkit-backdrop-filter: blur(4px);
-        background-color: rgba(0, 0, 0, 0.3);
+        background: var(--Overlay, rgba(10, 10, 10, 0.40));
+        backdrop-filter: blur(8px);
     }
 
+    /* Payroll Modal Container */
     #payroll-modal .modal-content,
     #editModal .modal-content {
-        border-radius: 16px;
+        display: flex;
+        width: 656px;
+        flex-direction: column;
+        align-items: flex-start;
+        flex-shrink: 0;
+        border-radius: 12px;
         border: 1px solid var(--Greyscale-100, #E5E7EB);
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        background: var(--Greyscale-0, #FFF);
     }
 
+    /* Center Payroll Modal Horizontally and Vertically */
+    #payroll-modal.show,
+    #editModal.show {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #payroll-modal .modal-dialog,
+    #editModal .modal-dialog {
+        max-width: 656px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        min-height: calc(100% - 1rem);
+    }
+
+    #payroll-modal.show .modal-dialog,
+    #editModal.show .modal-dialog {
+        transform: none;
+    }
+
+    /* Payroll Modal Header */
     #payroll-modal .modal-header,
     #editModal .modal-header {
         display: flex;
         padding: 24px;
         justify-content: space-between;
         align-items: center;
+        align-self: stretch;
         border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
     }
 
+    /* Payroll Modal Title */
     #payroll-modal .modal-title,
     #editModal .modal-title {
         color: var(--Greyscale-900, #030712);
         font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 20px;
+        font-size: 18px;
         font-style: normal;
-        font-weight: 600;
-        line-height: normal;
-        letter-spacing: -0.4px;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
         margin: 0;
     }
 
-    #payroll-modal .close,
-    #editModal .close {
-        display: flex;
-        width: 32px;
-        height: 32px;
-        justify-content: center;
-        align-items: center;
-        border-radius: 8px;
+    /* Payroll Modal Close Button */
+    #payroll-modal .modal-header .close,
+    #editModal .modal-header .close {
+        width: 20px;
+        height: 20px;
+        aspect-ratio: 1/1;
+        padding: 0;
+        margin: 0;
         border: none;
         background: transparent;
         opacity: 1;
-        padding: 0;
-        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
-    #payroll-modal .close:hover,
-    #editModal .close:hover {
-        background: var(--Greyscale-100, #E5E7EB);
+    #payroll-modal .modal-header .close span,
+    #editModal .modal-header .close span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+    }
+
+    #payroll-modal .modal-header .close svg,
+    #editModal .modal-header .close svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    #payroll-modal .modal-header .close:hover,
+    #editModal .modal-header .close:hover {
+        opacity: 0.7;
     }
 
     /* Payroll Form Fields Section */
@@ -1646,7 +1973,7 @@
     .dataTables_wrapper .dataTables_filter,
     .dataTables_wrapper .dataTables_info,
     .dataTables_wrapper .dataTables_paginate {
-        display: none;
+        display: none !important;
     }
 
     .dataTables_wrapper .dataTables_processing {
@@ -1658,6 +1985,17 @@
     .dataTables_wrapper .btn-group,
     .dataTables_wrapper .dt-button-collection {
         display: none !important;
+    }
+
+    /* Ensure pagination buttons are visible */
+    .payroll-pagination-btn {
+        visibility: visible !important;
+        display: flex !important;
+    }
+
+    .payroll-pagination-page {
+        visibility: visible !important;
+        display: flex !important;
     }
 </style>
 @endpush
@@ -1837,8 +2175,8 @@
     // Show Row Dropdown
     $('#payroll-show-row-btn').on('click', function(e) {
         e.stopPropagation();
-        $('.payroll-show-row-container').toggleClass('active');
-        $('.payroll-export-container').removeClass('active');
+        $('#payroll-show-row-dropdown').toggleClass('show');
+        $('#payroll-export-dropdown').removeClass('show');
     });
 
     // Show Row Options
@@ -1858,7 +2196,7 @@
             }
         }
         
-        $('.payroll-show-row-container').removeClass('active');
+        $('#payroll-show-row-dropdown').removeClass('show');
     });
 
     function getColumnIndex(columnName) {
@@ -1877,8 +2215,8 @@
     // Export Dropdown
     $('#payroll-export-btn').on('click', function(e) {
         e.stopPropagation();
-        $('.payroll-export-container').toggleClass('active');
-        $('.payroll-show-row-container').removeClass('active');
+        $('#payroll-export-dropdown').toggleClass('show');
+        $('#payroll-show-row-dropdown').removeClass('show');
     });
 
     // Export Options
@@ -1896,42 +2234,44 @@
             payrollTable.button('.buttons-print').trigger();
         }
         
-        $('.payroll-export-container').removeClass('active');
+        $('#payroll-export-dropdown').removeClass('show');
     });
 
     // Close dropdowns when clicking outside
     $(document).on('click', function(e) {
         if (!$(e.target).closest('.payroll-nav-dropdown').length) {
-            $('.payroll-show-row-container').removeClass('active');
-            $('.payroll-export-container').removeClass('active');
+            $('#payroll-show-row-dropdown').removeClass('show');
+            $('#payroll-export-dropdown').removeClass('show');
         }
         if (!$(e.target).closest('.payroll-action-menu-container').length) {
-            $('.payroll-action-menu-container').removeClass('active');
+            $('.payroll-action-menu-dropdown').removeClass('show');
         }
     });
 
     // Action Menu
     $(document).on('click', '.payroll-action-menu-btn', function(e) {
         e.stopPropagation();
-        var $container = $(this).closest('.payroll-action-menu-container');
-        var $dropdown = $container.find('.payroll-action-menu-dropdown');
+        var $btn = $(this);
+        var $menu = $btn.siblings('.payroll-action-menu-dropdown');
         
         // Close all other menus
-        $('.payroll-action-menu-container').not($container).removeClass('active');
+        $('.payroll-action-menu-dropdown').not($menu).removeClass('show');
+        
+        // Calculate position for fixed positioning
+        var btnOffset = $btn.offset();
+        var btnHeight = $btn.outerHeight();
+        
+        // Position dropdown absolutely relative to viewport
+        $menu.css({
+            'position': 'fixed',
+            'top': (btnOffset.top + btnHeight + 4) + 'px',
+            'right': ($(window).width() - btnOffset.left - $btn.outerWidth()) + 'px',
+            'left': 'auto',
+            'bottom': 'auto'
+        });
         
         // Toggle current menu
-        $container.toggleClass('active');
-        
-        // Position dropdown
-        if ($container.hasClass('active')) {
-            var offset = $(this).offset();
-            var tableOffset = $('#payroll-table').offset();
-            $dropdown.css({
-                'position': 'fixed',
-                'top': offset.top + $(this).outerHeight() + 8 + 'px',
-                'left': offset.left + 'px'
-            });
-        }
+        $menu.toggleClass('show');
     });
 
     // Edit Payroll Action
@@ -1947,7 +2287,7 @@
         var payingMethod = $(this).data('paying-method');
         
         // Close menu
-        $(this).closest('.payroll-action-menu-dropdown').parent().removeClass('active');
+        $(this).closest('.payroll-action-menu-dropdown').removeClass('show');
         
         // Populate edit modal
         $("#editModal input[name='payroll_id']").val(payrollId);
@@ -1975,7 +2315,7 @@
         var method = $(this).data('method');
         
         // Close menu
-        $(this).closest('.payroll-action-menu-dropdown').parent().removeClass('active');
+        $(this).closest('.payroll-action-menu-dropdown').removeClass('show');
         
         // Populate delete modal
         $('#delete-payroll-reference').text(reference || 'N/A');
@@ -2031,38 +2371,114 @@
 
     // Custom Pagination Functions
     function updateCustomPagination(api) {
-        var info = api.page.info();
-        var currentPage = info.page + 1;
-        var totalPages = info.pages;
-        
-        // Update page info
+        var pageInfo = api.page.info();
+        var currentPage = pageInfo.page + 1; // DataTables is 0-indexed
+        var totalPages = pageInfo.pages;
+        var pageLength = pageInfo.length;
+        var start = pageInfo.start + 1;
+        var end = pageInfo.end;
+        var totalRecords = pageInfo.recordsTotal;
+
+        // Update page info text
         $('.payroll-pagination-info').text('Page ' + currentPage + ' of ' + totalPages);
-        
-        // Update prev/next buttons
-        if (currentPage === 1) {
-            $('.payroll-pagination-prev').prop('disabled', true);
-        } else {
-            $('.payroll-pagination-prev').prop('disabled', false);
-        }
-        
-        if (currentPage === totalPages) {
-            $('.payroll-pagination-next').prop('disabled', true);
-        } else {
-            $('.payroll-pagination-next').prop('disabled', false);
-        }
-        
+
         // Update rows per page text
-        $('.payroll-pagination-rows-text').text(info.length + ' data per row');
+        var rowsText = pageLength === -1 ? 'All' : pageLength;
+        $('.payroll-pagination-rows-text').text(rowsText + ' data per row');
+
+        // Update previous/next buttons
+        $('.payroll-pagination-prev').prop('disabled', currentPage === 1);
+        $('.payroll-pagination-next').prop('disabled', currentPage === totalPages || totalPages === 0);
+
+        // Generate page numbers
+        generatePageNumbers(currentPage, totalPages, api);
     }
 
-    // Pagination button handlers
-    $('.payroll-pagination-prev').on('click', function() {
+    function generatePageNumbers(currentPage, totalPages, api) {
+        var $middle = $('.payroll-pagination-middle');
+        // Remove existing page buttons and ellipsis, but keep prev/next
+        $middle.find('.payroll-pagination-page, .payroll-pagination-ellipsis').remove();
+
+        var prevBtn = $middle.find('.payroll-pagination-prev');
+        var nextBtn = $middle.find('.payroll-pagination-next');
+
+        if (totalPages === 0) {
+            return; // No pages to show
+        }
+
+        if (totalPages <= 7) {
+            // Show all pages if 7 or fewer
+            for (var i = 1; i <= totalPages; i++) {
+                var $btn = $('<button>')
+                    .addClass('payroll-pagination-btn payroll-pagination-page')
+                    .attr('type', 'button')
+                    .attr('data-page', i)
+                    .text(i);
+                if (i === currentPage) {
+                    $btn.addClass('active');
+                }
+                prevBtn.after($btn);
+            }
+        } else {
+            // Show first page
+            var $first = $('<button>')
+                .addClass('payroll-pagination-btn payroll-pagination-page')
+                .attr('type', 'button')
+                .attr('data-page', 1)
+                .text('1');
+            if (currentPage === 1) $first.addClass('active');
+            prevBtn.after($first);
+
+            if (currentPage > 3) {
+                // Add ellipsis after first page
+                prevBtn.after($('<span>').addClass('payroll-pagination-ellipsis').text('...'));
+            }
+
+            // Show pages around current page
+            var startPage = Math.max(2, currentPage - 1);
+            var endPage = Math.min(totalPages - 1, currentPage + 1);
+
+            for (var i = startPage; i <= endPage; i++) {
+                var $btn = $('<button>')
+                    .addClass('payroll-pagination-btn payroll-pagination-page')
+                    .attr('type', 'button')
+                    .attr('data-page', i)
+                    .text(i);
+                if (i === currentPage) {
+                    $btn.addClass('active');
+                }
+                prevBtn.after($btn);
+            }
+
+            if (currentPage < totalPages - 2) {
+                // Add ellipsis before last page
+                prevBtn.after($('<span>').addClass('payroll-pagination-ellipsis').text('...'));
+            }
+
+            // Show last page
+            var $last = $('<button>')
+                .addClass('payroll-pagination-btn payroll-pagination-page')
+                .attr('type', 'button')
+                .attr('data-page', totalPages)
+                .text(totalPages);
+            if (currentPage === totalPages) $last.addClass('active');
+            prevBtn.after($last);
+        }
+    }
+
+    // Pagination button click handlers
+    $(document).on('click', '.payroll-pagination-page', function() {
+        var page = parseInt($(this).data('page')) - 1; // DataTables is 0-indexed
+        payrollTable.page(page).draw('page');
+    });
+
+    $(document).on('click', '.payroll-pagination-prev', function() {
         if (!$(this).prop('disabled')) {
             payrollTable.page('previous').draw('page');
         }
     });
 
-    $('.payroll-pagination-next').on('click', function() {
+    $(document).on('click', '.payroll-pagination-next', function() {
         if (!$(this).prop('disabled')) {
             payrollTable.page('next').draw('page');
         }
