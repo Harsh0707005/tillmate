@@ -1513,9 +1513,9 @@
                         </ul>
                     </div>
             <div class="d-none d-lg-flex d-xl-flex">
-                            <a class="button style2" href="#packages">{{trans('file.Try Now')}}</a>
+                            <a class="button style2" href="#packages" style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; border: none; cursor: pointer; text-decoration: none; color: white; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px;">{{trans('file.Try Now')}}</a>
             </div>
-                    <a class="button style2 d-lg-none" href="#packages">{{trans('file.Try Now')}}</a>
+                    <a class="button style2 d-lg-none" href="#packages" style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; border: none; cursor: pointer; text-decoration: none; color: white; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px;">{{trans('file.Try Now')}}</a>
         </div>
         <nav id="mobile-nav">
             <div class="mobile-menu-close-icon d-lg-none" styel="line-height:50px"><i class="ti-close"></i></div>
