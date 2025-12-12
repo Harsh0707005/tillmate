@@ -4,7 +4,7 @@
 <x-success-message key="message" />
 <x-error-message key="not_permitted" />
 
-<section style="padding:0;">
+<section style="padding:0; background: white; min-height: 100vh;">
     <!-- Breadcrumbs - Full Width -->
     <div class="breadcrumb-section" style="background: #f3f4f6; padding: 6px 20px; border-bottom: 1px solid #e5e7eb; font-size: 12px; display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; margin-top: 0;">
         <a href="{{ url('/dashboard') }}" style="color: #6a7282; text-decoration: none; font-weight: 500;">MENU</a>
@@ -282,6 +282,16 @@
 
 @push('css')
 <style>
+    /* Page Background */
+    section {
+        background: white !important;
+        min-height: 100vh;
+    }
+    
+    .container-fluid {
+        background: white;
+    }
+    
     /* Department Page Header Container */
     .department-page-header {
         display: flex;
@@ -289,7 +299,7 @@
         align-items: center;
         gap: 20px;
         align-self: stretch;
-        margin-bottom: 20px;
+        /* margin-bottom: 20px; */
     }
 
     /* Department Page Title */
@@ -614,6 +624,7 @@
         grid-template-rows: repeat(2, minmax(0, 1fr));
         grid-template-columns: repeat(4, minmax(0, 1fr));
         border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: white;
     }
 
     /* Department Action Menu Container */
