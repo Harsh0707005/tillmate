@@ -2301,6 +2301,49 @@
                 }
             }
             
+            /* Mobile styles for Blog/Articles section */
+            @media (max-width: 768px) {
+                .blog-section {
+                    padding-left: 20px !important;
+                    padding-right: 20px !important;
+                    padding-top: 60px !important;
+                    padding-bottom: 60px !important;
+                }
+                
+                /* Enable horizontal scrolling for articles container */
+                .blog-articles-container {
+                    flex-wrap: nowrap !important;
+                    overflow-x: auto !important;
+                    overflow-y: hidden !important;
+                    -webkit-overflow-scrolling: touch !important;
+                    scrollbar-width: thin !important;
+                    scrollbar-color: #0064EB #F9FBFC !important;
+                }
+                
+                /* Style scrollbar for webkit browsers */
+                .blog-articles-container::-webkit-scrollbar {
+                    height: 8px !important;
+                }
+                
+                .blog-articles-container::-webkit-scrollbar-track {
+                    background: #F9FBFC !important;
+                    border-radius: 4px !important;
+                }
+                
+                .blog-articles-container::-webkit-scrollbar-thumb {
+                    background: #0064EB !important;
+                    border-radius: 4px !important;
+                }
+                
+                /* Set fixed width for article cards on mobile */
+                .blog-article-card {
+                    flex: 0 0 auto !important;
+                    min-width: 280px !important;
+                    max-width: 280px !important;
+                    width: 280px !important;
+                }
+            }
+            
             /* Monthly/Yearly Toggle Styles */
             #pricingTab .nav-link {
                 transition: all 0.3s ease;
@@ -5545,7 +5588,7 @@
     <!-- End FAQ Section -->
 
     @if(count($blogs) > 0)
-    <section id="blog" style="align-self: stretch; padding-left: 120px; padding-right: 120px; padding-top: 100px; padding-bottom: 100px; background: white; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 70px; display: flex; width: 100%;">
+    <section id="blog" class="blog-section" style="align-self: stretch; padding-left: 120px; padding-right: 120px; padding-top: 100px; padding-bottom: 100px; background: white; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 70px; display: flex; width: 100%;">
         <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; flex-wrap: wrap;">
             <div style="flex: 1 1 0; min-width: 300px; color: #042F2F; font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 40.80px; word-wrap: break-word">Helpful Articles for You!</div>
             <a href="{{url('blog')}}" style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: flex; text-decoration: none; cursor: pointer;">
@@ -5553,9 +5596,9 @@
             </a>
                 </div>
         
-        <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex; flex-wrap: wrap;">
+        <div class="blog-articles-container" style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex; flex-wrap: wrap;">
             @foreach($blogs->take(4) as $blog)
-            <div style="flex: 1 1 0; min-width: 250px; background: #F9FBFC; overflow: hidden; border-radius: 24px; outline: 1px #E1E1E1 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex;">
+            <div class="blog-article-card" style="flex: 1 1 0; min-width: 250px; background: #F9FBFC; overflow: hidden; border-radius: 24px; outline: 1px #E1E1E1 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex;">
                 <a href="{{url('/blog')}}/{{$blog->slug}}" style="text-decoration: none; width: 100%;">
                     <div style="align-self: stretch; padding: 24px; box-shadow: 0px 1px 3px rgba(47, 43, 67, 0.10); overflow: hidden; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 24px; display: flex;">
                         <img style="align-self: stretch; height: 213px; width: 100%; object-fit: cover; position: relative; border-radius: 12px" src="{{asset('landlord/images/blog')}}/{{$blog->featured_image}}" alt="{{$blog->title}}" />
