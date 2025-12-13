@@ -136,12 +136,17 @@
             max-width: 100% !important;
             height: auto !important;
             border-radius: 8px !important;
-            border: 6px solid rgba(255, 255, 255, 0.14) !important;
+            border: none !important;
         }
         
         /* Hero image inner container */
         .hero-text > div[style*="margin-top: 110px"] > div > div[style*="padding: 8px"] {
             padding: 4px !important;
+        }
+        
+        /* Hero image inner column container - make width 100% on mobile */
+        .hero-text > div[style*="margin-top: 110px"] > div > div > div[style*="flex-direction: column"] {
+            width: 100% !important;
         }
         
         /* Hero image browser bar */
@@ -163,14 +168,39 @@
             height: 16px !important;
         }
         
-        /* Browser URL bar */
+        /* Browser URL bar - make dynamic in mobile */
         .hero-text div[style*="width: 437.66px"] {
-            width: 180px !important;
+            width: auto !important;
+            max-width: 100% !important;
+            flex: 1 !important;
+            min-width: 0 !important;
             height: 20px !important;
         }
         
         .hero-text div[style*="width: 437.66px"] span {
             font-size: 9px !important;
+        }
+        
+        /* Make search bar container flexible */
+        .hero-text div[style*="position: absolute"][style*="left: 50%"] {
+            position: relative !important;
+            left: auto !important;
+            transform: none !important;
+            flex: 1 !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            margin-left: 8px !important;
+            margin-right: 8px !important;
+        }
+        
+        /* Hide sidebar button in mobile view */
+        .hero-text div[style*="display: flex"][style*="align-items: center"][style*="gap: 14px"] > svg[width="22"][height="22"]:first-of-type {
+            display: none !important;
+        }
+        
+        /* Hide back and forward buttons container in mobile view */
+        .hero-text div[style*="display: flex"][style*="align-items: center"][style*="gap: 8.76px"] {
+            display: none !important;
         }
         
         /* Hero image itself */
@@ -1650,8 +1680,8 @@
                 </div>
                     <div style="margin-top: 110px; width: 1128px; flex-shrink: 0; border-radius: 12.441px; border: 10px solid rgba(255, 255, 255, 0.14); background: #FFF; box-shadow: 0 21.772px 45.618px -41.471px rgba(63, 70, 75, 0.50), 0 26.956px 31.103px -23.846px rgba(39, 44, 48, 0.10), 0 14.515px 41.471px 0 rgba(39, 44, 48, 0.05), 0 0 0 1.037px rgba(39, 44, 48, 0.10), 0 4.147px 9.331px 0 rgba(39, 44, 48, 0.07);">
                             <div style="display: flex; width: 100%; height: 100%; padding: 8px; justify-content: center; align-items: center; flex-shrink: 0; background: rgba(123, 142, 149, 0.06);">
-                                <div style="display: flex; flex-direction: column; align-items: center;">
-                                    <div style="width: 1128.09px; height: 45.552px; flex-shrink: 0; border-radius: 8.76px 8.76px 0 0; border: 0.876px solid rgba(227, 232, 234, 0.30); background: #FDFDFD; display: flex; align-items: center; justify-content: space-between; padding-left: 16px; padding-right: 16px;">
+                                <div style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+                                    <div style="width: 1128.09px; height: 45.552px; flex-shrink: 0; border-radius: 8.76px 8.76px 0 0; border: 0.876px solid rgba(227, 232, 234, 0.30); background: #FDFDFD; display: flex; flex-direction: row; align-items: center; justify-content: space-between; padding-left: 16px; padding-right: 16px;">
                                         <div style="display: flex; align-items: center; gap: 21px;">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="46" height="11" viewBox="0 0 46 11" fill="none" style="width: 45.552px; height: 10.512px; flex-shrink: 0;">
                                                 <g clip-path="url(#clip0_4_11356)">
@@ -1691,7 +1721,7 @@
                                                     <path d="M0 8.40951C0 5.46591 0 3.99411 0.572864 2.8698C1.07677 1.88083 1.88083 1.07677 2.8698 0.572864C3.99411 0 5.46591 0 8.40951 0H429.251C432.195 0 433.666 0 434.791 0.572864C435.78 1.07677 436.584 1.88083 437.088 2.8698C437.66 3.99411 437.66 5.46591 437.66 8.40951V16.1182C437.66 19.0618 437.66 20.5336 437.088 21.658C436.584 22.6469 435.78 23.451 434.791 23.9549C433.666 24.5278 432.195 24.5278 429.251 24.5278H8.40951C5.46591 24.5278 3.99411 24.5278 2.8698 23.9549C1.88083 23.451 1.07677 22.6469 0.572864 21.658C0 20.5336 0 19.0618 0 16.1182V8.40951Z" fill="#F0F0F0"/>
                                                 </svg>
                                                 <span style="position: relative; z-index: 1; color: #4C4C4C; text-align: center; font-family: 'Plus Jakarta Sans'; font-size: 12.264px; font-style: normal; font-weight: 500; line-height: normal;">usetillmate.com</span>
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="13" viewBox="0 0 12 13" fill="none" style="position: absolute; right: 7px; width: 11.388px; height: 12.264px; flex-shrink: 0;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="13" viewBox="0 0 12 13" fill="none" class="d-none d-md-block" style="position: absolute; right: 7px; width: 11.388px; height: 12.264px; flex-shrink: 0;">
                                                     <g clip-path="url(#clip0_4_11365)">
                                                         <path d="M5.54506 5.89761C5.69391 5.89761 5.81197 5.85142 5.90436 5.75389L8.00879 3.63406C8.12171 3.52114 8.17304 3.39796 8.17304 3.25424C8.17304 3.11566 8.11657 2.9822 8.00879 2.87955L5.90436 0.739188C5.81197 0.636533 5.69391 0.585205 5.54506 0.585205C5.26789 0.585205 5.04718 0.816179 5.04718 1.09848C5.04718 1.23707 5.09851 1.34999 5.18577 1.44751L6.4125 2.64857C6.17126 2.61265 5.92489 2.59211 5.67851 2.59211C3.1378 2.59211 1.10522 4.62469 1.10522 7.17054C1.10522 9.71638 3.1532 11.7644 5.69391 11.7644C8.23976 11.7644 10.2826 9.71638 10.2826 7.17054C10.2826 6.86257 10.067 6.64186 9.75906 6.64186C9.46136 6.64186 9.26118 6.86257 9.26118 7.17054C9.26118 9.15178 7.67516 10.7429 5.69391 10.7429C3.7178 10.7429 2.12664 9.15178 2.12664 7.17054C2.12664 5.17389 3.7024 3.593 5.67851 3.593C6.01214 3.593 6.32011 3.61867 6.59214 3.66486L5.1909 5.05071C5.09851 5.1431 5.04718 5.25602 5.04718 5.3946C5.04718 5.6769 5.26789 5.89761 5.54506 5.89761Z" fill="#787878"/>
                                                     </g>
