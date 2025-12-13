@@ -664,6 +664,116 @@
         .text-center {
             text-align: center !important;
         }
+        
+        /* ===== INTEGRATION SECTION MOBILE OPTIMIZATION ===== */
+        section[id="integrations"] {
+            height: auto !important;
+            min-height: 500px !important;
+            padding-top: 60px !important;
+            padding-bottom: 60px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+        }
+        
+        /* Integration header container - mobile */
+        .integration-header-container {
+            width: 100% !important;
+            max-width: 100% !important;
+            left: 0 !important;
+            top: 0 !important;
+            position: relative !important;
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+            margin-bottom: 40px !important;
+        }
+        
+        .integration-header-container > div:first-child {
+            font-size: 28px !important;
+            line-height: 34px !important;
+        }
+        
+        .integration-header-container > div:last-child {
+            font-size: 16px !important;
+            line-height: 24px !important;
+        }
+        
+        /* Integration logos container - mobile */
+        .integration-logos-container {
+            position: relative !important;
+            left: 0 !important;
+            top: 0 !important;
+            transform: none !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 0 20px !important;
+            margin-top: 0 !important;
+            justify-content: center !important;
+            align-items: center !important;
+            gap: 24px !important;
+            flex-wrap: wrap !important;
+        }
+        
+        .integration-logos-container > div {
+            width: 120px !important;
+            height: 120px !important;
+            flex: 0 0 auto !important;
+            min-width: 120px !important;
+        }
+        
+        /* Ensure gradient background is visible on mobile - scale and position appropriately */
+        .integration-gradient-bg {
+            width: 100vw !important;
+            max-width: 100vw !important;
+            height: 500px !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            top: -150px !important;
+            overflow: visible !important;
+        }
+        
+        /* Scale gradient circles for mobile - maintain semi-circular appearance */
+        .integration-gradient-bg > div:first-child {
+            width: 100vw !important;
+            height: 400px !important;
+            left: 0 !important;
+        }
+        
+        .integration-gradient-bg > div:nth-child(2) {
+            width: 120vw !important;
+            height: 120vw !important;
+            left: -10vw !important;
+            top: -300px !important;
+        }
+        
+        .integration-gradient-bg > div:nth-child(3) {
+            width: 110vw !important;
+            height: 110vw !important;
+            left: -5vw !important;
+            top: -250px !important;
+        }
+        
+        .integration-gradient-bg > div:nth-child(4) {
+            width: 100vw !important;
+            height: 100vw !important;
+            left: 0 !important;
+            top: -200px !important;
+        }
+        
+        .integration-gradient-bg > div:nth-child(5) {
+            width: 90vw !important;
+            height: 90vw !important;
+            left: 5vw !important;
+            top: -150px !important;
+        }
+        
+        .integration-gradient-bg > div:nth-child(6) {
+            width: 80vw !important;
+            height: 80vw !important;
+            left: 10vw !important;
+            top: -100px !important;
+        }
     }
     
     /* Desktop: Feature cards second row - responsive row layout */
@@ -3255,7 +3365,7 @@
     <!-- Integration Section -->
     <section id="integrations" style="width: 100%; height: 589px; position: relative; background: #F9FBFC; overflow: hidden;">
         <!-- Background gradient circles -->
-        <div style="width: 1896.34px; height: 832.28px; left: calc(50% - 948.17px); top: -316px; position: absolute;">
+        <div class="integration-gradient-bg" style="width: 1896.34px; height: 832.28px; left: calc(50% - 948.17px); top: -316px; position: absolute;">
             <div style="width: 1896.34px; height: 832.28px; left: 0px; top: 0px; position: absolute; background: radial-gradient(ellipse 50.00% 50.00% at 50.00% 50.00%, white 0%, rgba(255, 255, 255, 0) 91%)"></div>
             <div style="width: 1896.34px; height: 1896.34px; left: 0px; top: -532.03px; position: absolute; background: #F6F6F8; box-shadow: 0px 6.085832118988037px 17.164234161376953px rgba(51, 37, 87, 0.03); border-radius: 9999px"></div>
             <div style="width: 1632.96px; height: 1632.96px; left: 131.69px; top: -400.34px; position: absolute; background: #F6F6F8; box-shadow: 0px 6.085832118988037px 17.164234161376953px rgba(51, 37, 87, 0.03); border-radius: 9999px"></div>
@@ -3265,13 +3375,13 @@
         </div>
         
         <!-- Header Container -->
-        <div style="width: 533px; left: calc(50% - 266.5px); top: 100.28px; position: absolute; flex-direction: column; justify-content: flex-start; align-items: center; gap: 16px; display: inline-flex">
+        <div class="integration-header-container" style="width: 533px; left: calc(50% - 266.5px); top: 100.28px; position: absolute; flex-direction: column; justify-content: flex-start; align-items: center; gap: 16px; display: inline-flex">
             <div style="align-self: stretch; text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 50px; font-family: Poppins; font-weight: 500; line-height: 55px; word-wrap: break-word">Integrate effortlessly.<br/>Collaborate better.</div>
             <div style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">Tillmate integrates with leading providers to enable payments, digital product fulfillment, and accounting — while keeping operators inside one seamless workflow.</div>
         </div>
         
         <!-- Integration Icons - Centered Container: PrepayNation, PowerTranz, QuickBooks -->
-        <div style="left: 50%; top: 411.72px; position: absolute; transform: translateX(-50%); display: flex; gap: 40px; align-items: center; justify-content: center;">
+        <div class="integration-logos-container" style="left: 50%; top: 411.72px; position: absolute; transform: translateX(-50%); display: flex; gap: 40px; align-items: center; justify-content: center; flex-wrap: wrap;">
             <!-- PrepayNation Logo -->
             <div style="width: 160px; height: 160px; padding: 16px; background: transparent; overflow: hidden; justify-content: center; align-items: center; display: inline-flex">
                 <img style="width: 100%; height: 100%; object-fit: contain;" src="{{ url('/') }}/images/integrations/prepaynation_logo.png" alt="PrepayNation" />
