@@ -1476,6 +1476,45 @@
             section[id] {
                 scroll-margin-top: 100px;
             }
+            
+            /* Mobile Navbar Styles */
+            @media (max-width: 991px) {
+                #header-middle .container {
+                    padding: 16px 20px !important;
+                }
+                
+                #mobile-nav {
+                    display: none !important;
+                }
+                
+                #mobile-nav.active {
+                    display: block !important;
+                }
+                
+                body.mobile-menu-open {
+                    overflow: hidden;
+                }
+                
+                .mobile-menu-icon {
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: center;
+                    width: 40px;
+                    height: 40px;
+                }
+                
+                #mobile-nav {
+                    padding: 24px 20px !important;
+                }
+                
+                #mobile-nav .mobile-nav-link {
+                    border-bottom: 1px solid #EFEFEF;
+                }
+                
+                #mobile-nav .mobile-nav-link:last-of-type {
+                    border-bottom: none;
+                }
+            }
     </style>
 </head>
 
@@ -1499,45 +1538,55 @@
     @endif -->
 
     <header id="header-middle" class="header-middle">
-
-        <div class="container" style="display: flex; width: 1440px; padding: 24px 120px; justify-content: space-between; align-items: center; max-width: 1440px;">
-                    <div class="mobile-menu-icon d-lg-none"><i class="ti-menu"></i></div>
-                    <div class="logo">
-                        <a href="{{url('/')}}">
-                            <img class="lazy" src="landlord/images/logo/tillmate.png" alt="Brand logo" width="160">
-                        </a>
-                    </div>
-            <div id="main-menu" class="main-menu d-none d-lg-flex d-xl-flex">
-                <ul class="pl-0" style="display: flex; list-style: none; margin: 0; padding: 0; gap: 32px;">
-                    <li><a href="{{url('/')}}#product" style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">Product</a></li>
-
-                    <li><a href="{{url('/')}}#customers" style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">Customers</a></li>
-
-                    <li><a href="{{url('/')}}#integrations" style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">Integrations</a></li>
-
-                    <li><a href="{{url('/')}}#packages" style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">Pricing</a></li>
-
-
-                            <li class="d-lg-none dropdown">
-                                <a class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                {{trans('file.language')}}
-                                </a>
-                                <div class="dropdown-menu">
-                                @foreach($languages as $language)
-                                    <a class="dropdown-item" href="{{url('switch-landing-page-language/'.$language->id)}}">{{$language->name}}</a>
-                                @endforeach
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-            <div class="d-none d-lg-flex d-xl-flex">
-                            <a class="button style2" href="#packages" style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; border: none; cursor: pointer; text-decoration: none; color: white; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px;">{{trans('file.Try Now')}}</a>
+        <div class="container" style="display: flex; width: 100%; max-width: 1440px; padding: 24px 120px; justify-content: space-between; align-items: center;">
+            <!-- Mobile: Logo on left, Hamburger on right -->
+            <div class="d-lg-none" style="display: flex; width: 100%; justify-content: space-between; align-items: center;">
+                <div class="logo">
+                    <a href="{{url('/')}}">
+                        <img class="lazy" src="landlord/images/logo/tillmate.png" alt="Brand logo" width="160">
+                    </a>
+                </div>
+                <div class="mobile-menu-icon" style="cursor: pointer; font-size: 24px; color: #042F2F;"><i class="ti-menu"></i></div>
             </div>
-                    <a class="button style2 d-lg-none" href="#packages" style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; border: none; cursor: pointer; text-decoration: none; color: white; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px;">{{trans('file.Try Now')}}</a>
+            
+            <!-- Desktop: Normal layout -->
+            <div class="d-none d-lg-block" style="display: flex; width: 100%; justify-content: space-between; align-items: center;">
+                <div class="logo">
+                    <a href="{{url('/')}}">
+                        <img class="lazy" src="landlord/images/logo/tillmate.png" alt="Brand logo" width="160">
+                    </a>
+                </div>
+                <div id="main-menu" class="main-menu">
+                    <ul class="pl-0" style="display: flex; list-style: none; margin: 0; padding: 0; gap: 32px;">
+                        <li><a href="{{url('/')}}#product" style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">Product</a></li>
+                        <li><a href="{{url('/')}}#customers" style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">Customers</a></li>
+                        <li><a href="{{url('/')}}#integrations" style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">Integrations</a></li>
+                        <li><a href="{{url('/')}}#packages" style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">Pricing</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <a class="button style2" href="#packages" style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; border: none; cursor: pointer; text-decoration: none; color: white; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px;">{{trans('file.Try Now')}}</a>
+                </div>
+            </div>
         </div>
-        <nav id="mobile-nav">
-            <div class="mobile-menu-close-icon d-lg-none" styel="line-height:50px"><i class="ti-close"></i></div>
-            <div class="container"></div>
+        
+        <!-- Mobile Navigation Menu -->
+        <nav id="mobile-nav" class="mobile-nav" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: white; z-index: 9999; overflow-y: auto; padding: 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; padding: 0 4px;">
+                <div class="logo">
+                    <a href="{{url('/')}}">
+                        <img class="lazy" src="landlord/images/logo/tillmate.png" alt="Brand logo" width="160">
+                    </a>
+                </div>
+                <div class="mobile-menu-close-icon" style="cursor: pointer; font-size: 24px; color: #042F2F; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px;"><i class="ti-close"></i></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+                <a href="{{url('/')}}#product" class="mobile-nav-link" style="color: #042F2F; font-family: Poppins; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none; padding: 12px 0;">Product</a>
+                <a href="{{url('/')}}#customers" class="mobile-nav-link" style="color: #042F2F; font-family: Poppins; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none; padding: 12px 0;">Customers</a>
+                <a href="{{url('/')}}#integrations" class="mobile-nav-link" style="color: #042F2F; font-family: Poppins; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none; padding: 12px 0;">Integrations</a>
+                <a href="{{url('/')}}#packages" class="mobile-nav-link" style="color: #042F2F; font-family: Poppins; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none; padding: 12px 0;">Pricing</a>
+                <a class="button style2 mobile-nav-link" href="#packages" style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; border: none; cursor: pointer; text-decoration: none; color: white; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px; margin-top: 8px;">{{trans('file.Try Now')}}</a>
+            </div>
         </nav>
     </header>
 
@@ -4757,6 +4806,37 @@
                         }, 800);
                     }
                 }
+            });
+            
+            // Mobile Menu Toggle Functionality
+            $(document).ready(function() {
+                // Open mobile menu
+                $('.mobile-menu-icon').on('click', function() {
+                    $('#mobile-nav').addClass('active').fadeIn(300);
+                    $('body').addClass('mobile-menu-open');
+                });
+                
+                // Close mobile menu
+                $('.mobile-menu-close-icon').on('click', function() {
+                    $('#mobile-nav').removeClass('active').fadeOut(300);
+                    $('body').removeClass('mobile-menu-open');
+                });
+                
+                // Close mobile menu when clicking on a link
+                $('.mobile-nav-link').on('click', function() {
+                    $('#mobile-nav').removeClass('active').fadeOut(300);
+                    $('body').removeClass('mobile-menu-open');
+                });
+                
+                // Close mobile menu when clicking outside
+                $(document).on('click', function(e) {
+                    if ($(e.target).closest('#mobile-nav').length === 0 && 
+                        $(e.target).closest('.mobile-menu-icon').length === 0 &&
+                        $('#mobile-nav').hasClass('active')) {
+                        $('#mobile-nav').removeClass('active').fadeOut(300);
+                        $('body').removeClass('mobile-menu-open');
+                    }
+                });
             });
 
             // Username availability check - variables and functions
