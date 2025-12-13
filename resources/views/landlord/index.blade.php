@@ -857,6 +857,109 @@
             gap: 0 !important;
             justify-content: center !important;
         }
+        
+        /* ===== BUILT FOR BUSINESSES LIKE YOURS SECTION MOBILE OPTIMIZATION ===== */
+        .businesses-section {
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+            padding-top: 60px !important;
+            padding-bottom: 60px !important;
+            gap: 40px !important;
+        }
+        
+        /* Businesses header - mobile */
+        .businesses-header {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 24px !important;
+        }
+        
+        .businesses-header-text {
+            width: 100% !important;
+        }
+        
+        .businesses-header-text > div:first-child {
+            font-size: 24px !important;
+            line-height: 30px !important;
+        }
+        
+        .businesses-header-text > div:last-child {
+            font-size: 16px !important;
+            line-height: 24px !important;
+        }
+        
+        /* Businesses cards wrapper - convert to flex grid */
+        .businesses-cards-wrapper {
+            flex-direction: row !important;
+            flex-wrap: wrap !important;
+            gap: 16px !important;
+        }
+        
+        /* Make rows disappear (display: contents) so cards become direct children of wrapper */
+        .businesses-row {
+            display: contents !important;
+        }
+        
+        /* Business cards - 2 per row on mobile */
+        .business-card {
+            width: calc(50% - 8px) !important;
+            flex: 0 0 calc(50% - 8px) !important;
+            min-width: 0 !important;
+            max-width: calc(50% - 8px) !important;
+            height: 180px !important;
+            padding: 0 !important;
+            border-radius: 16px !important;
+            overflow: hidden !important;
+        }
+        
+        /* Make images full width and height */
+        .business-card > img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            border-radius: 16px !important;
+        }
+        
+        /* Ensure overlay covers full area */
+        .business-card > div[style*="background: rgba(64, 64, 64, 0.58)"] {
+            width: 100% !important;
+            height: 100% !important;
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            border-radius: 16px !important;
+        }
+        
+        /* Text container - full width, positioned at bottom */
+        .business-card > div[style*="z-index: 1"] {
+            width: 100% !important;
+            padding: 20px 16px !important;
+            position: absolute !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            z-index: 2 !important;
+        }
+        
+        /* Scale text on image containers - pure white color */
+        .business-card > div[style*="z-index: 1"] > div {
+            font-size: 18px !important;
+            line-height: 22px !important;
+            letter-spacing: -0.18px !important;
+            color: #FFFFFF !important;
+            font-weight: 500 !important;
+        }
+        
+        /* On very small screens (below 360px), 1 per row */
+        @media (max-width: 360px) {
+            .business-card {
+                width: 100% !important;
+                flex: 0 0 100% !important;
+                max-width: 100% !important;
+            }
+        }
     }
     
     /* Desktop: Feature cards second row - responsive row layout */
@@ -3686,9 +3789,9 @@
     <!-- End Get Started in Minutes Section -->
 
     <!-- Built for Businesses Like Yours Section -->
-    <section style="width: 100%; padding-left: 120px; padding-right: 120px; padding-top: 80px; padding-bottom: 80px; background: white; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 80px; display: flex;">
-        <div style="width: 100%; display: flex; align-items: flex-end; justify-content: space-between;">
-            <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; width: 537px;">
+    <section class="businesses-section" style="width: 100%; padding-left: 120px; padding-right: 120px; padding-top: 80px; padding-bottom: 80px; background: white; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 80px; display: flex;">
+        <div class="businesses-header" style="width: 100%; display: flex; align-items: flex-end; justify-content: space-between;">
+            <div class="businesses-header-text" style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; width: 537px;">
                 <div style="color: #042F2F; font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 1.2; letter-spacing: -0.34px; word-wrap: break-word; white-space: pre-wrap;">Built for Businesses Like Yours</div>
                 <div style="color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; letter-spacing: -0.4px; opacity: 0.75; word-wrap: break-word;">Sell faster. Track smarter. Restock on time. Capture new revenue streams.</div>
             </div>
@@ -3702,11 +3805,11 @@
             </div>
         </div>
         
-        <div style="width: 100%; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex;">
+        <div class="businesses-cards-wrapper" style="width: 100%; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex;">
             <!-- First Row -->
-            <div style="width: 100%; display: flex; gap: 24px; align-items: flex-start;">
+            <div class="businesses-row" style="width: 100%; display: flex; gap: 24px; align-items: flex-start;">
                 <!-- Mini-mart / Grocery (wider) -->
-                <div style="width: 578px; height: 250px; position: relative; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px 24px; box-sizing: border-box;">
+                <div class="business-card" style="width: 578px; height: 250px; position: relative; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px 24px; box-sizing: border-box;">
                     <img src="/images/landing-page/mini-mart-image.png" alt="Mini-mart / Grocery" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(64, 64, 64, 0.58); border-radius: 16px;"></div>
                     <div style="position: relative; z-index: 1; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; width: 100%;">
@@ -3715,7 +3818,7 @@
                 </div>
                 
                 <!-- Pharmacy -->
-                <div style="flex: 1 1 0; min-width: 0; height: 250px; position: relative; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px 24px; box-sizing: border-box;">
+                <div class="business-card" style="flex: 1 1 0; min-width: 0; height: 250px; position: relative; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px 24px; box-sizing: border-box;">
                     <img src="/images/landing-page/pharmacy-image.png" alt="Pharmacy" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(64, 64, 64, 0.58); border-radius: 16px;"></div>
                     <div style="position: relative; z-index: 1; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; width: 100%;">
@@ -3724,7 +3827,7 @@
                 </div>
                 
                 <!-- Restaurant -->
-                <div style="flex: 1 1 0; min-width: 0; height: 250px; position: relative; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px 24px; box-sizing: border-box;">
+                <div class="business-card" style="flex: 1 1 0; min-width: 0; height: 250px; position: relative; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px 24px; box-sizing: border-box;">
                     <img src="/images/landing-page/restaurant-image.png" alt="Restaurant" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(64, 64, 64, 0.58); border-radius: 16px;"></div>
                     <div style="position: relative; z-index: 1; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; width: 100%;">
@@ -3734,9 +3837,9 @@
             </div>
             
             <!-- Second Row -->
-            <div style="width: 100%; display: flex; gap: 24px; align-items: flex-start;">
+            <div class="businesses-row" style="width: 100%; display: flex; gap: 24px; align-items: flex-start;">
                 <!-- Hardware -->
-                <div style="flex: 1 1 0; min-width: 0; height: 250px; position: relative; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px 24px; box-sizing: border-box;">
+                <div class="business-card" style="flex: 1 1 0; min-width: 0; height: 250px; position: relative; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px 24px; box-sizing: border-box;">
                     <img src="/images/landing-page/hardware-image.png" alt="Hardware" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(64, 64, 64, 0.58); border-radius: 16px;"></div>
                     <div style="position: relative; z-index: 1; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; width: 100%;">
@@ -3745,7 +3848,7 @@
                 </div>
                 
                 <!-- Clothing (wider) -->
-                <div style="width: 578px; height: 250px; position: relative; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px 24px; box-sizing: border-box;">
+                <div class="business-card" style="width: 578px; height: 250px; position: relative; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px 24px; box-sizing: border-box;">
                     <img src="/images/landing-page/clothing-image.png" alt="Clothing" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(64, 64, 64, 0.58); border-radius: 16px;"></div>
                     <div style="position: relative; z-index: 1; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; width: 100%;">
@@ -3754,7 +3857,7 @@
                 </div>
                 
                 <!-- Electronics -->
-                <div style="flex: 1 1 0; min-width: 0; height: 250px; position: relative; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px 24px; box-sizing: border-box;">
+                <div class="business-card" style="flex: 1 1 0; min-width: 0; height: 250px; position: relative; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px 24px; box-sizing: border-box;">
                     <img src="/images/landing-page/electronics-image.png" alt="Electronics" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(64, 64, 64, 0.58); border-radius: 16px;"></div>
                     <div style="position: relative; z-index: 1; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; width: 100%;">
