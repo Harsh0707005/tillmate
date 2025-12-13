@@ -2344,6 +2344,198 @@
                 }
             }
             
+            /* Footer responsive styles */
+            @media (max-width: 1350px) {
+                .main-footer {
+                    padding-left: 60px !important;
+                    padding-right: 60px !important;
+                    padding-top: 60px !important;
+                    padding-bottom: 30px !important;
+                    gap: 60px !important;
+                }
+                
+                .footer-top-section {
+                    gap: 60px !important;
+                }
+                
+                .footer-logo-section {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                }
+                
+                .footer-nav-section {
+                    gap: 40px !important;
+                    width: 100% !important;
+                }
+                
+                .footer-newsletter-section {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                }
+            }
+            
+            @media (max-width: 1024px) {
+                .main-footer {
+                    padding-left: 40px !important;
+                    padding-right: 40px !important;
+                    gap: 50px !important;
+                }
+                
+                .footer-top-section {
+                    flex-direction: column !important;
+                    gap: 40px !important;
+                }
+                
+                .footer-logo-section {
+                    width: 100% !important;
+                }
+                
+                .footer-nav-section {
+                    flex-direction: column !important;
+                    gap: 40px !important;
+                    width: 100% !important;
+                }
+                
+                .footer-nav-links {
+                    width: 100% !important;
+                }
+                
+                .footer-newsletter-section {
+                    width: 100% !important;
+                }
+                
+                .footer-newsletter-form {
+                    flex-direction: column !important;
+                }
+                
+                .footer-newsletter-form input {
+                    width: 100% !important;
+                }
+                
+                .footer-newsletter-form button {
+                    width: 100% !important;
+                }
+            }
+            
+            @media (max-width: 768px) {
+                .main-footer {
+                    padding-left: 20px !important;
+                    padding-right: 20px !important;
+                    padding-top: 40px !important;
+                    padding-bottom: 30px !important;
+                    gap: 40px !important;
+                }
+                
+                .footer-top-section {
+                    gap: 30px !important;
+                }
+                
+                .footer-logo-section {
+                    width: 100% !important;
+                    gap: 20px !important;
+                }
+                
+                .footer-logo-section img {
+                    width: 120px !important;
+                    height: auto !important;
+                }
+                
+                .footer-logo-section > div {
+                    font-size: 13px !important;
+                    line-height: 20px !important;
+                }
+                
+                .footer-nav-section {
+                    gap: 30px !important;
+                }
+                
+                .footer-nav-links {
+                    gap: 16px !important;
+                }
+                
+                .footer-nav-links a {
+                    font-size: 14px !important;
+                }
+                
+                .footer-newsletter-section {
+                    gap: 24px !important;
+                }
+                
+                .footer-newsletter-section > div:first-child > div:first-child {
+                    font-size: 28px !important;
+                    line-height: 34px !important;
+                }
+                
+                .footer-newsletter-section > div:first-child > div:last-child {
+                    font-size: 14px !important;
+                    line-height: 20px !important;
+                }
+                
+                .footer-newsletter-form {
+                    flex-direction: column !important;
+                    gap: 12px !important;
+                }
+                
+                .footer-newsletter-form input {
+                    width: 100% !important;
+                    padding-left: 16px !important;
+                    padding-right: 16px !important;
+                    font-size: 14px !important;
+                }
+                
+                .footer-newsletter-form button {
+                    width: 100% !important;
+                    padding: 14px !important;
+                }
+                
+                .footer-bottom-bar {
+                    flex-direction: column !important;
+                    align-items: flex-start !important;
+                    gap: 16px !important;
+                }
+                
+                .footer-copyright {
+                    text-align: left !important;
+                    width: 100% !important;
+                }
+                
+                .footer-bottom-links {
+                    flex-direction: column !important;
+                    align-items: flex-start !important;
+                    gap: 16px !important;
+                    width: 100% !important;
+                }
+                
+                .footer-bottom-links a {
+                    font-size: 12px !important;
+                }
+                
+                .footer-social-icons {
+                    gap: 12px !important;
+                }
+                
+                .footer-social-icons a {
+                    width: 32px !important;
+                    height: 32px !important;
+                }
+            }
+            
+            /* Tablet styles (768px - 1024px) */
+            @media (min-width: 769px) and (max-width: 1024px) {
+                .footer-newsletter-form {
+                    flex-wrap: wrap !important;
+                }
+                
+                .footer-newsletter-form input {
+                    flex: 1 1 auto !important;
+                    min-width: 200px !important;
+                }
+                
+                .footer-newsletter-form button {
+                    flex-shrink: 0 !important;
+                }
+            }
+            
             /* Monthly/Yearly Toggle Styles */
             #pricingTab .nav-link {
                 transition: all 0.3s ease;
@@ -5631,13 +5823,13 @@
     @endif
 
     <!-- Footer section Starts-->
-    <footer style="align-self: stretch; padding-top: 80px; padding-bottom: 40px; padding-left: 120px; padding-right: 120px; background: white; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 80px; display: flex; width: 100%;">
-        <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 248px; display: flex; flex-wrap: wrap;">
+    <footer class="main-footer" style="align-self: stretch; padding-top: 80px; padding-bottom: 40px; padding-left: 120px; padding-right: 120px; background: white; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 80px; display: flex; width: 100%;">
+        <div class="footer-top-section" style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 248px; display: flex; flex-wrap: wrap;">
             <!-- Logo and Description Section -->
-            <div style="width: 372px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex;">
+            <div class="footer-logo-section" style="width: 372px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex;">
                 <img style="width: 157.76px; height: 41px" src="{{url('/')}}/landlord/images/logo/tillmate.png" alt="Tillmate Logo" />
                 <div style="align-self: stretch; color: #042F2F; font-size: 14px; font-family: Instrument Sans; font-weight: 400; line-height: 22.40px; word-wrap: break-word">Tillmate is the all-in-one POS and inventory system built for small businesses. Sell, track stock, and manage staff all from your phone, tablet, or computer.</div>
-                <div style="justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex;">
+                <div class="footer-social-icons" style="justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex;">
                     <!-- Social Media Icons -->
                     <a href="#" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -5664,9 +5856,9 @@
                 </div>
             
             <!-- Navigation and Newsletter Section -->
-            <div style="justify-content: flex-start; align-items: flex-start; gap: 96px; display: flex; flex-wrap: wrap;">
+            <div class="footer-nav-section" style="justify-content: flex-start; align-items: flex-start; gap: 96px; display: flex; flex-wrap: wrap;">
                 <!-- Navigation Links -->
-                <div style="flex-direction: column; justify-content: center; align-items: flex-start; gap: 24px; display: flex;">
+                <div class="footer-nav-links" style="flex-direction: column; justify-content: center; align-items: flex-start; gap: 24px; display: flex;">
                     <div style="justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
                         <a href="#" style="color: #1D174F; font-size: 14px; font-family: Instrument Sans; font-weight: 500; line-height: 22.40px; word-wrap: break-word; text-decoration: none;">Home</a>
                 </div>
@@ -5685,12 +5877,12 @@
                 </div>
                 
                 <!-- Newsletter Subscription -->
-                <div style="width: 373px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 40px; display: flex;">
+                <div class="footer-newsletter-section" style="width: 373px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 40px; display: flex;">
                     <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 15px; display: flex;">
                         <div style="align-self: stretch; color: #042F2F; font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 40.80px; word-wrap: break-word">Subscribe</div>
                         <div style="align-self: stretch; color: #042F2F; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Sign up to our newsletter for feature updates an our undying love.</div>
                     </div>
-                    <form style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex;" method="POST" action="{{url('newsletter/subscribe')}}">
+                    <form class="footer-newsletter-form" style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex;" method="POST" action="{{url('newsletter/subscribe')}}">
                         @csrf
                         <input type="email" name="email" placeholder="youremail@domain.com" required style="flex: 1 1 0; padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; border-radius: 12px; outline: 1px #EFEFEF solid; outline-offset: -1px; border: none; color: #989898; font-size: 16px; font-family: Instrument Sans; font-weight: 500; line-height: 24px;">
                         <button type="submit" style="padding: 16px; background: #0064EB; border-radius: 12px; border: none; cursor: pointer; justify-content: center; align-items: center; gap: 10px; display: flex;">
@@ -5704,9 +5896,9 @@
         </div>
         
         <!-- Bottom Bar -->
-        <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex; flex-wrap: wrap; gap: 20px;">
-            <div style="text-align: center; color: #042F2F; font-size: 12px; font-family: Instrument Sans; font-weight: 500; line-height: 19.20px; word-wrap: break-word">© {{date('Y')}} Tillmate. All Rights Reserved.</div>
-            <div style="justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
+        <div class="footer-bottom-bar" style="align-self: stretch; justify-content: space-between; align-items: center; display: flex; flex-wrap: wrap; gap: 20px;">
+            <div class="footer-copyright" style="text-align: center; color: #042F2F; font-size: 12px; font-family: Instrument Sans; font-weight: 500; line-height: 19.20px; word-wrap: break-word">© {{date('Y')}} Tillmate. All Rights Reserved.</div>
+            <div class="footer-bottom-links" style="justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
                 <a href="{{url('page/privacy-policy')}}" style="text-align: center; color: #042F2F; font-size: 12px; font-family: Instrument Sans; font-weight: 500; line-height: 19.20px; word-wrap: break-word; text-decoration: none;">Privacy policy</a>
                 <a href="{{url('page/terms-of-service')}}" style="text-align: center; color: #042F2F; font-size: 12px; font-family: Instrument Sans; font-weight: 500; line-height: 19.20px; word-wrap: break-word; text-decoration: none;">Terms of service</a>
             </div>
