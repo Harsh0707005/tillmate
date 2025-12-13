@@ -1515,6 +1515,28 @@
                     border-bottom: none;
                 }
             }
+            
+            /* Desktop Navbar Styles */
+            @media (min-width: 992px) {
+                #header-middle .container {
+                    padding: 24px 40px !important;
+                }
+                
+                #header-middle .d-lg-flex {
+                    display: flex !important;
+                }
+                
+                #header-middle .main-menu {
+                    flex: 1;
+                    display: flex;
+                    justify-content: center;
+                }
+                
+                #header-middle .main-menu ul {
+                    margin: 0;
+                    padding: 0;
+                }
+            }
     </style>
 </head>
 
@@ -1538,7 +1560,7 @@
     @endif -->
 
     <header id="header-middle" class="header-middle">
-        <div class="container" style="display: flex; width: 100%; max-width: 1440px; padding: 24px 120px; justify-content: space-between; align-items: center;">
+        <div class="container" style="display: flex; width: 100%; max-width: 1440px; padding: 24px 40px; justify-content: space-between; align-items: center;">
             <!-- Mobile: Logo on left, Hamburger on right -->
             <div class="d-lg-none" style="display: flex; width: 100%; justify-content: space-between; align-items: center;">
                 <div class="logo">
@@ -1550,7 +1572,7 @@
             </div>
             
             <!-- Desktop: Normal layout -->
-            <div class="d-none d-lg-block" style="display: flex; width: 100%; justify-content: space-between; align-items: center;">
+            <div class="d-none d-lg-flex" style="width: 100%; justify-content: space-between; align-items: center;">
                 <div class="logo">
                     <a href="{{url('/')}}">
                         <img class="lazy" src="landlord/images/logo/tillmate.png" alt="Brand logo" width="160">
