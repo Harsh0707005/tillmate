@@ -2255,6 +2255,52 @@
                 }
             }
             
+            /* Mobile styles for CTA section */
+            @media (max-width: 768px) {
+                .cta-section {
+                    align-items: center !important;
+                    padding-left: 20px !important;
+                    padding-right: 20px !important;
+                    padding-top: 60px !important;
+                    padding-bottom: 60px !important;
+                }
+                
+                /* Fix content container */
+                .cta-content-container {
+                    align-items: center !important;
+                    width: 100% !important;
+                }
+                
+                /* Fix heading - prevent overflow and center align */
+                .cta-heading {
+                    text-align: center !important;
+                    font-size: 32px !important;
+                    line-height: 38px !important;
+                    word-wrap: break-word !important;
+                    overflow-wrap: break-word !important;
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    align-self: center !important;
+                }
+                
+                /* Fix description text */
+                .cta-description {
+                    text-align: center !important;
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    font-size: 18px !important;
+                    line-height: 26px !important;
+                    word-wrap: break-word !important;
+                    overflow-wrap: break-word !important;
+                    align-self: center !important;
+                }
+                
+                /* Center align button */
+                .cta-section #bookMeetingBtn {
+                    align-self: center !important;
+                }
+            }
+            
             /* Monthly/Yearly Toggle Styles */
             #pricingTab .nav-link {
                 transition: all 0.3s ease;
@@ -5349,7 +5395,7 @@
     <!-- End Meet Tilly AI Section -->
 
     <!-- CTA Section -->
-    <section style="align-self: stretch; padding-left: 120px; padding-right: 120px; padding-top: 100px; padding-bottom: 100px; position: relative; background: white; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: center; gap: 40px; display: flex; width: 100%;">
+    <section class="cta-section" style="align-self: stretch; padding-left: 120px; padding-right: 120px; padding-top: 100px; padding-bottom: 100px; position: relative; background: white; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: center; gap: 40px; display: flex; width: 100%;">
         <div style="width: 1440px; height: 192px; left: 0px; top: 207.72px; position: absolute; overflow: hidden">
             <div style="width: 1440px; height: 192px; left: 0px; top: 0px; position: absolute; overflow: hidden">
                 <div style="width: 1440px; height: 192px; left: 0px; top: 0px; position: absolute; overflow: hidden">
@@ -5366,9 +5412,9 @@
             </div>
         </div>
         
-        <div style="flex-direction: column; justify-content: flex-start; align-items: center; gap: 16px; display: flex; z-index: 1;">
-            <div style="align-self: stretch; text-align: center; color: #042F2F; font-size: 48px; font-family: Poppins; font-weight: 500; line-height: 57.60px; word-wrap: break-word">Be the first to use Tillmate!</div>
-            <div style="width: 756px; max-width: 100%; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">Want a guided tour? Talk with our team.</div>
+        <div class="cta-content-container" style="flex-direction: column; justify-content: flex-start; align-items: center; gap: 16px; display: flex; z-index: 1;">
+            <div class="cta-heading" style="align-self: stretch; text-align: center; color: #042F2F; font-size: 48px; font-family: Poppins; font-weight: 500; line-height: 57.60px; word-wrap: break-word">Be the first to use Tillmate!</div>
+            <div class="cta-description" style="width: 756px; max-width: 100%; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">Want a guided tour? Talk with our team.</div>
                             </div>
         
         <div id="bookMeetingBtn" style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; cursor: pointer; z-index: 1;">
