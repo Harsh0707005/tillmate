@@ -4497,9 +4497,9 @@
                         @csrf
                         <input type="email" name="email" placeholder="youremail@domain.com" required style="flex: 1 1 0; padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; border-radius: 12px; outline: 1px #EFEFEF solid; outline-offset: -1px; border: none; color: #989898; font-size: 16px; font-family: Instrument Sans; font-weight: 500; line-height: 24px;">
                         <button type="submit" style="padding: 16px; background: #0064EB; border-radius: 12px; border: none; cursor: pointer; justify-content: center; align-items: center; gap: 10px; display: flex;">
-                            <div data-style="Round" style="width: 24px; height: 24px; position: relative; overflow: hidden">
-                                <div style="width: 14.59px; height: 14.59px; left: 4.70px; top: 4.70px; position: absolute; background: white"></div>
-                            </div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M9.29636 5.7041C9.29636 6.2641 9.74636 6.7041 10.2964 6.7041H15.8864L4.99636 17.5941C4.60636 17.9841 4.60636 18.6141 4.99636 19.0041C5.38636 19.3941 6.01636 19.3941 6.40636 19.0041L17.2964 8.1141V13.7041C17.2964 14.2541 17.7464 14.7041 18.2964 14.7041C18.8464 14.7041 19.2964 14.2541 19.2964 13.7041V5.7041C19.2964 5.1541 18.8464 4.7041 18.2964 4.7041H10.2964C9.74636 4.7041 9.29636 5.1541 9.29636 5.7041Z" fill="white"/>
+                            </svg>
                         </button>
                     </form>
                 </div>
