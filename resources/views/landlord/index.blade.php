@@ -3479,6 +3479,9 @@
             </svg>
         </div>
         
+        <!-- Bottom 10% Gradient Overlay - Lightens to white -->
+        <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 10%; background: linear-gradient(to top, rgba(255, 255, 255, 1) 0%, rgba(234, 241, 255, 0) 100%); pointer-events: none; z-index: 1;"></div>
+        
         <!-- Header Section -->
         <div style="flex-direction: column; justify-content: flex-start; align-items: center; gap: 16px; display: flex; z-index: 1;">
             <div style="padding-left: 16px; padding-right: 16px; padding-top: 8px; padding-bottom: 8px; border-radius: 26px; outline: 1px #042F2F solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex">
