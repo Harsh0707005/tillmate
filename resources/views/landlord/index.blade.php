@@ -1468,7 +1468,12 @@
                 scroll-margin-top: 120px;
             }
             
-            #product, #customers, #packages {
+            #product, #customers, #packages, #home, #features, #demo, #testimonials, #pricing {
+                scroll-margin-top: 100px;
+            }
+            
+            /* Apply scroll margin to all section elements */
+            section[id] {
                 scroll-margin-top: 100px;
             }
     </style>
@@ -4714,9 +4719,25 @@
                 $('#newsletter-modal').modal('toggle');
             });
             
-            // Smooth scroll with offset for anchor links
+            // Smooth scroll with offset for all anchor links (navbar, footer, everywhere)
             $(document).on('click', 'a[href^="#"]', function(e) {
-                var target = $(this.getAttribute('href'));
+                var href = this.getAttribute('href');
+                
+                // Skip if it's just # or empty
+                if (href === '#' || href === '#!') {
+                    e.preventDefault();
+                    $('html, body').animate({
+                        scrollTop: 0
+                    }, 800);
+                    return;
+                }
+                
+                // Skip if it's a modal or tab trigger
+                if ($(this).data('bs-toggle') === 'modal' || $(this).data('bs-toggle') === 'tab') {
+                    return;
+                }
+                
+                var target = $(href);
                 if (target.length) {
                     e.preventDefault();
                     var navbarHeight = $('#header-middle').outerHeight() || 100;
@@ -4724,13 +4745,13 @@
                     var windowHeight = $(window).height();
                     
                     // For #start-trial, center it on screen
-                    if (this.getAttribute('href') === '#start-trial') {
+                    if (href === '#start-trial') {
                         var scrollPosition = targetOffset - (windowHeight / 2) + (target.outerHeight() / 2);
                         $('html, body').animate({
                             scrollTop: Math.max(0, scrollPosition)
                         }, 800);
                     } else {
-                        // For other links, use standard offset
+                        // For other links, use standard offset with navbar height
                         $('html, body').animate({
                             scrollTop: targetOffset - navbarHeight - 20
                         }, 800);
