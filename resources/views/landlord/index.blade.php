@@ -1639,9 +1639,22 @@
             <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 24px; display: inline-flex">
                 <!-- Card 1 -->
                 <div style="flex: 1 1 0; padding: 40px; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 40px; display: inline-flex">
-                    <div style="width: 120px; height: 119.56px; position: relative; background: white">
-                        <div style="width: 75.19px; height: 75.19px; left: 35.55px; top: 36.01px; position: absolute; background: linear-gradient(90deg, #0E4185 0%, #0064EB 100%); border-radius: 14.15px"></div>
-                        <div style="width: 67.16px; height: 128px; left: -16px; top: 31.49px; position: absolute; transform: rotate(-45deg); transform-origin: top left; background: rgba(127.02, 183.96, 244.83, 0.34); border-radius: 10.62px; border: 0.88px white solid; backdrop-filter: blur(10.62px)"></div>
+                    <div style="width: 120px; height: 120px; display: flex; align-items: center; justify-content: center;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
+  <rect x="35.5476" y="36.0093" width="75.1924" height="75.1924" rx="14.1539" fill="url(#paint0_linear_19_1619)"/>
+  <foreignObject x="-9.79818" y="-13.4557" width="125.596" height="132.422"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(10.62px);clip-path:url(#bgblur_0_19_1619_clip_path);height:100%;width:100%"></div></foreignObject><path data-figma-bg-blur-radius="21.2308" d="M11.8755 32.4124C11.8755 28.4184 14.2119 24.7936 17.85 23.1455L48.8018 9.12416C51.4699 7.91548 54.5299 7.91481 57.198 9.12347L88.1498 23.1461C91.7878 24.7943 94.125 28.4185 94.125 32.4124V73.5047C94.125 77.539 91.7411 81.1928 88.0483 82.8173L57.0965 96.4325C54.4864 97.5806 51.514 97.5806 48.904 96.4325L17.9522 82.8173C14.2594 81.1929 11.8749 77.5396 11.8748 73.5054L11.8755 32.4124Z" fill="#7FB8F5" fill-opacity="0.34" stroke="url(#paint1_linear_19_1619)" stroke-width="0.884617"/>
+  <defs>
+    <clipPath id="bgblur_0_19_1619_clip_path" transform="translate(9.79818 13.4557)"><path d="M11.8755 32.4124C11.8755 28.4184 14.2119 24.7936 17.85 23.1455L48.8018 9.12416C51.4699 7.91548 54.5299 7.91481 57.198 9.12347L88.1498 23.1461C91.7878 24.7943 94.125 28.4185 94.125 32.4124V73.5047C94.125 77.539 91.7411 81.1928 88.0483 82.8173L57.0965 96.4325C54.4864 97.5806 51.514 97.5806 48.904 96.4325L17.9522 82.8173C14.2594 81.1929 11.8749 77.5396 11.8748 73.5054L11.8755 32.4124Z"/>
+  </clipPath><linearGradient id="paint0_linear_19_1619" x1="35.5476" y1="73.6055" x2="110.74" y2="73.6055" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#0E4185"/>
+  <stop offset="1" stop-color="#0064EB"/>
+</linearGradient>
+<linearGradient id="paint1_linear_19_1619" x1="3.02226" y1="50.0549" x2="101.55" y2="60.5535" gradientUnits="userSpaceOnUse">
+  <stop stop-color="white" stop-opacity="0.25"/>
+  <stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
                     </div>
                     <div style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
                         <div style="align-self: stretch; text-align: center; color: #292929; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">Prevent stock-outs + waste</div>
@@ -1650,10 +1663,44 @@
                 </div>
                 <!-- Card 2 -->
                 <div style="flex: 1 1 0; padding: 40px; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 40px; display: inline-flex">
-                    <div style="width: 120px; height: 119.56px; position: relative; background: white">
-                        <div style="width: 75.19px; height: 75.19px; left: 35.55px; top: 36.01px; position: absolute; background: linear-gradient(90deg, #0E4185 0%, #0064EB 100%); border-radius: 14.15px"></div>
-                        <div style="width: 67.16px; height: 128px; left: -16px; top: 31.49px; position: absolute; transform: rotate(-45deg); transform-origin: top left; background: rgba(127.02, 183.96, 244.83, 0.34); border-radius: 10.62px; border: 0.88px white solid; backdrop-filter: blur(10.62px)"></div>
-                        <div style="width: 42.72px; height: 43.02px; left: 38.49px; top: 25.69px; position: absolute; transform: rotate(16deg); transform-origin: top left; background: linear-gradient(223deg, white 0%, rgba(255, 255, 255, 0.20) 100%); box-shadow: 5px 5px 10px rgba(33.67, 98.53, 155.29, 0.50); outline: 1px white solid; outline-offset: -0.50px; backdrop-filter: blur(7.50px)"></div>
+                    <div style="width: 120px; height: 120px; display: flex; align-items: center; justify-content: center;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
+  <rect x="35.5476" y="36.0093" width="75.1924" height="75.1924" rx="14.1539" fill="url(#paint0_linear_19_1636)"/>
+  <foreignObject x="-9.79818" y="-13.4557" width="125.596" height="132.422"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(10.62px);clip-path:url(#bgblur_0_19_1636_clip_path);height:100%;width:100%"></div></foreignObject><path data-figma-bg-blur-radius="21.2308" d="M11.8755 32.4124C11.8755 28.4184 14.2119 24.7936 17.85 23.1455L48.8018 9.12416C51.4699 7.91548 54.5299 7.91482 57.198 9.12347L88.1498 23.1461C91.7878 24.7943 94.125 28.4185 94.125 32.4124V73.5047C94.125 77.5391 91.7411 81.1928 88.0483 82.8173L57.0965 96.4325C54.4864 97.5806 51.514 97.5806 48.904 96.4325L17.9522 82.8173C14.2594 81.1929 11.8749 77.5396 11.8748 73.5054L11.8755 32.4124Z" fill="#7FB8F5" fill-opacity="0.34" stroke="url(#paint1_linear_19_1636)" stroke-width="0.884617"/>
+  <foreignObject x="15.5715" y="14.5004" width="75.1836" height="75.4996"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(7.5px);clip-path:url(#bgblur_1_19_1636_clip_path);height:100%;width:100%"></div></foreignObject><g filter="url(#filter1_d_19_1636)" data-figma-bg-blur-radius="15">
+    <path d="M51.0419 30.8791C52.2134 29.7076 54.1125 29.7074 55.2841 30.8787L74.3768 49.971C75.548 51.1426 75.5478 53.0415 74.3763 54.213C73.2048 55.3844 71.3057 55.3847 70.1341 54.2134L56.1623 40.2423L56.1631 71.5001C56.163 73.1568 54.8204 74.4998 53.1638 74.5C51.507 74.5 50.1631 73.157 50.163 71.5003L50.1641 40.243L36.1922 54.2136C35.0206 55.3848 33.1217 55.3845 31.9503 54.2131C30.7788 53.0416 30.7786 51.1425 31.9499 49.9709L51.0419 30.8791Z" fill="url(#paint2_linear_19_1636)"/>
+    <path d="M51.0419 30.8791C52.2134 29.7076 54.1125 29.7074 55.2841 30.8787L74.3768 49.971C75.548 51.1426 75.5478 53.0415 74.3763 54.213C73.2048 55.3844 71.3057 55.3847 70.1341 54.2134L56.1623 40.2423L56.1631 71.5001C56.163 73.1568 54.8204 74.4998 53.1638 74.5C51.507 74.5 50.1631 73.157 50.163 71.5003L50.1641 40.243L36.1922 54.2136C35.0206 55.3848 33.1217 55.3845 31.9503 54.2131C30.7788 53.0416 30.7786 51.1425 31.9499 49.9709L51.0419 30.8791Z" stroke="url(#paint3_linear_19_1636)"/>
+  </g>
+  <defs>
+    <clipPath id="bgblur_0_19_1636_clip_path" transform="translate(9.79818 13.4557)"><path d="M11.8755 32.4124C11.8755 28.4184 14.2119 24.7936 17.85 23.1455L48.8018 9.12416C51.4699 7.91548 54.5299 7.91482 57.198 9.12347L88.1498 23.1461C91.7878 24.7943 94.125 28.4185 94.125 32.4124V73.5047C94.125 77.5391 91.7411 81.1928 88.0483 82.8173L57.0965 96.4325C54.4864 97.5806 51.514 97.5806 48.904 96.4325L17.9522 82.8173C14.2594 81.1929 11.8749 77.5396 11.8748 73.5054L11.8755 32.4124Z"/>
+  </clipPath><filter id="filter1_d_19_1636" x="15.5715" y="14.5004" width="75.1836" height="75.4996" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+  <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+  <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+  <feOffset dx="5" dy="5"/>
+  <feGaussianBlur stdDeviation="5"/>
+  <feColorMatrix type="matrix" values="0 0 0 0 0.132032 0 0 0 0 0.386398 0 0 0 0 0.608968 0 0 0 0.5 0"/>
+  <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_19_1636"/>
+  <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_19_1636" result="shape"/>
+</filter>
+<clipPath id="bgblur_1_19_1636_clip_path" transform="translate(-15.5715 -14.5004)"><path d="M51.0419 30.8791C52.2134 29.7076 54.1125 29.7074 55.2841 30.8787L74.3768 49.971C75.548 51.1426 75.5478 53.0415 74.3763 54.213C73.2048 55.3844 71.3057 55.3847 70.1341 54.2134L56.1623 40.2423L56.1631 71.5001C56.163 73.1568 54.8204 74.4998 53.1638 74.5C51.507 74.5 50.1631 73.157 50.163 71.5003L50.1641 40.243L36.1922 54.2136C35.0206 55.3848 33.1217 55.3845 31.9503 54.2131C30.7788 53.0416 30.7786 51.1425 31.9499 49.9709L51.0419 30.8791Z"/>
+</clipPath><linearGradient id="paint0_linear_19_1636" x1="35.5476" y1="73.6055" x2="110.74" y2="73.6055" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0E4185"/>
+<stop offset="1" stop-color="#0064EB"/>
+</linearGradient>
+<linearGradient id="paint1_linear_19_1636" x1="3.02226" y1="50.0549" x2="101.55" y2="60.5535" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.25"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint2_linear_19_1636" x1="74.5199" y1="44.0565" x2="28.3413" y2="32.4745" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0.2"/>
+</linearGradient>
+<linearGradient id="paint3_linear_19_1636" x1="43.6515" y1="32.3766" x2="60.8003" y2="72.4216" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.25"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
                     </div>
                     <div style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
                         <div style="align-self: stretch; text-align: center; color: #292929; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">Sell 10,000+ digital products</div>
@@ -1662,11 +1709,66 @@
                 </div>
                 <!-- Card 3 -->
                 <div style="flex: 1 1 0; padding: 40px; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 40px; display: inline-flex">
-                    <div style="width: 120px; height: 119.56px; position: relative">
-                        <div style="width: 72.80px; height: 72.80px; left: 35.57px; top: 13px; position: absolute; transform: rotate(13deg); transform-origin: top left; background: linear-gradient(90deg, #0E4185 0%, #0064EB 100%)"></div>
-                        <div style="width: 72px; height: 51px; left: 13px; top: 34px; position: absolute; background: rgba(127.02, 183.96, 244.83, 0.34); border: 1px white solid; backdrop-filter: blur(12px)"></div>
-                        <div style="width: 8px; height: 70px; left: 14px; top: 53px; position: absolute; transform: rotate(-90deg); transform-origin: top left; background: linear-gradient(223deg, white 0%, rgba(255, 255, 255, 0.20) 100%); box-shadow: 5px 5px 10px rgba(33.67, 98.53, 155.29, 0.50); outline: 0.40px white solid; outline-offset: -0.20px; backdrop-filter: blur(7.50px)"></div>
-                        <div style="width: 8px; height: 24px; left: 18px; top: 80px; position: absolute; transform: rotate(-90deg); transform-origin: top left; background: linear-gradient(223deg, white 0%, rgba(255, 255, 255, 0.20) 100%); box-shadow: 5px 5px 10px rgba(33.67, 98.53, 155.29, 0.50); outline: 0.40px white solid; outline-offset: -0.20px; backdrop-filter: blur(7.50px)"></div>
+                    <div style="width: 120px; height: 120px; display: flex; align-items: center; justify-content: center;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
+  <path d="M98.5872 27.7313L43.4491 14.8414C39.1169 13.8286 34.7436 16.5446 33.7309 20.8769L20.841 76.015C19.8282 80.3473 22.5441 84.7205 26.8764 85.7333L82.0145 98.6232C86.3468 99.6359 90.72 96.92 91.7328 92.5877L104.623 37.4496C105.635 33.1173 102.92 28.7441 98.5872 27.7313Z" fill="url(#paint0_linear_19_1529)"/>
+  <foreignObject x="-11" y="10" width="120" height="99"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(12px);clip-path:url(#bgblur_0_19_1529_clip_path);height:100%;width:100%"></div></foreignObject><path data-figma-bg-blur-radius="24" d="M21 34.5H77C81.1239 34.5 84.5 37.8761 84.5 42V77C84.5 81.1239 81.1239 84.5 77 84.5H21C16.8761 84.5 13.5 81.1239 13.5 77V42C13.5 37.8761 16.8761 34.5 21 34.5Z" fill="#7FB8F5" fill-opacity="0.34" stroke="url(#paint1_linear_19_1529)"/>
+  <foreignObject x="-1.19995" y="29.8" width="100.4" height="38.3999"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(7.5px);clip-path:url(#bgblur_1_19_1529_clip_path);height:100%;width:100%"></div></foreignObject><g filter="url(#filter1_d_19_1529)" data-figma-bg-blur-radius="15">
+    <path d="M84 49C84 51.2 82.2 53 80 53L18 53C15.8 53 14 51.2 14 49C14 46.8 15.8 45 18 45L35 45L80 45C82.2 45 84 46.8 84 49Z" fill="url(#paint2_linear_19_1529)"/>
+    <path d="M84 49C84 51.2 82.2 53 80 53L18 53C15.8 53 14 51.2 14 49C14 46.8 15.8 45 18 45L35 45L80 45C82.2 45 84 46.8 84 49Z" stroke="url(#paint3_linear_19_1529)" stroke-width="0.4"/>
+  </g>
+  <foreignObject x="2.80005" y="56.8" width="54.3999" height="38.3999"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(7.5px);clip-path:url(#bgblur_2_19_1529_clip_path);height:100%;width:100%"></div></foreignObject><g filter="url(#filter2_d_19_1529)" data-figma-bg-blur-radius="15">
+    <path d="M42 76C42 78.2 40.2 80 38 80L22 80C19.8 80 18 78.2 18 76C18 73.8 19.8 72 22 72L38 72C40.2 72 42 73.8 42 76Z" fill="url(#paint4_linear_19_1529)"/>
+    <path d="M42 76C42 78.2 40.2 80 38 80L22 80C19.8 80 18 78.2 18 76C18 73.8 19.8 72 22 72L38 72C40.2 72 42 73.8 42 76Z" stroke="url(#paint5_linear_19_1529)" stroke-width="0.4"/>
+  </g>
+  <defs>
+    <clipPath id="bgblur_0_19_1529_clip_path" transform="translate(11 -10)"><path d="M21 34.5H77C81.1239 34.5 84.5 37.8761 84.5 42V77C84.5 81.1239 81.1239 84.5 77 84.5H21C16.8761 84.5 13.5 81.1239 13.5 77V42C13.5 37.8761 16.8761 34.5 21 34.5Z"/>
+  </clipPath><filter id="filter1_d_19_1529" x="-1.19995" y="29.8" width="100.4" height="38.3999" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+  <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+  <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+  <feOffset dx="5" dy="5"/>
+  <feGaussianBlur stdDeviation="5"/>
+  <feColorMatrix type="matrix" values="0 0 0 0 0.132032 0 0 0 0 0.386398 0 0 0 0 0.608968 0 0 0 0.5 0"/>
+  <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_19_1529"/>
+  <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_19_1529" result="shape"/>
+</filter>
+<clipPath id="bgblur_1_19_1529_clip_path" transform="translate(1.19995 -29.8)"><path d="M84 49C84 51.2 82.2 53 80 53L18 53C15.8 53 14 51.2 14 49C14 46.8 15.8 45 18 45L35 45L80 45C82.2 45 84 46.8 84 49Z"/>
+</clipPath><filter id="filter2_d_19_1529" x="2.80005" y="56.8" width="54.3999" height="38.3999" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="5" dy="5"/>
+<feGaussianBlur stdDeviation="5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.132032 0 0 0 0 0.386398 0 0 0 0 0.608968 0 0 0 0.5 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_19_1529"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_19_1529" result="shape"/>
+</filter>
+<clipPath id="bgblur_2_19_1529_clip_path" transform="translate(-2.80005 -56.8)"><path d="M42 76C42 78.2 40.2 80 38 80L22 80C19.8 80 18 78.2 18 76C18 73.8 19.8 72 22 72L38 72C40.2 72 42 73.8 42 76Z"/>
+</clipPath><linearGradient id="paint0_linear_19_1529" x1="27.2859" y1="48.4459" x2="98.1778" y2="65.0187" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0E4185"/>
+<stop offset="1" stop-color="#0064EB"/>
+</linearGradient>
+<linearGradient id="paint1_linear_19_1529" x1="24.4612" y1="39.9416" x2="53.1455" y2="90.0961" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.25"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint2_linear_19_1529" x1="26.6406" y1="45.5672" x2="26.6738" y2="54.4878" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0.2"/>
+</linearGradient>
+<linearGradient id="paint3_linear_19_1529" x1="22.1551" y1="51.7265" x2="23.9495" y2="39.0494" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.25"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint4_linear_19_1529" x1="22.3339" y1="72.5672" x2="22.4309" y2="81.4869" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0.2"/>
+</linearGradient>
+<linearGradient id="paint5_linear_19_1529" x1="20.796" y1="78.7265" x2="25.3571" y2="67.6785" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.25"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
                     </div>
                     <div style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
                         <div style="align-self: stretch; text-align: center; color: #292929; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">Accept in-store + remote payments</div>
@@ -1678,10 +1780,49 @@
             <div style="align-self: stretch; justify-content: center; align-items: flex-start; gap: 24px; display: inline-flex">
                 <!-- Card 4 -->
                 <div style="width: 373px; padding: 40px; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 40px; display: inline-flex">
-                    <div style="width: 120px; height: 119.56px; position: relative">
-                        <div style="width: 82.73px; height: 82.73px; left: 23.27px; top: 22.99px; position: absolute; background: linear-gradient(90deg, #0E4185 0%, #0064EB 100%), linear-gradient(319deg, #FF37DF 0%, #6E00FF 100%)"></div>
-                        <div style="width: 82.73px; height: 82.73px; left: 10px; top: 9.44px; position: absolute; background: rgba(127.02, 183.96, 244.83, 0.34); border: 1.38px white solid; backdrop-filter: blur(14.64px)"></div>
-                        <div style="width: 38.61px; height: 38.61px; left: 32.06px; top: 25.99px; position: absolute; background: linear-gradient(223deg, white 0%, rgba(255, 255, 255, 0.20) 100%); box-shadow: 6.8939385414123535px 6.8939385414123535px 13.787877082824707px rgba(33.67, 98.53, 155.29, 0.50); border: 1.38px white solid; backdrop-filter: blur(10.34px)"></div>
+                    <div style="width: 120px; height: 120px; display: flex; align-items: center; justify-content: center;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M23.2729 39.5353C23.2729 30.3975 30.6806 22.9899 39.8184 22.9899H89.4548C98.5925 22.9899 106 30.3975 106 39.5353V78.1414C106 87.2792 98.5925 94.6868 89.4548 94.6868H75.5394L66.7119 104.775C66.1883 105.374 65.4317 105.717 64.6366 105.717C63.8414 105.717 63.0849 105.374 62.5612 104.775L53.7338 94.6868H39.8184C30.6806 94.6868 23.2729 87.2792 23.2729 78.1414V39.5353Z" fill="url(#paint0_linear_19_1576)"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M23.2729 39.5353C23.2729 30.3975 30.6806 22.9899 39.8184 22.9899H89.4548C98.5925 22.9899 106 30.3975 106 39.5353V78.1414C106 87.2792 98.5925 94.6868 89.4548 94.6868H75.5394L66.7119 104.775C66.1883 105.374 65.4317 105.717 64.6366 105.717C63.8414 105.717 63.0849 105.374 62.5612 104.775L53.7338 94.6868H39.8184C30.6806 94.6868 23.2729 87.2792 23.2729 78.1414V39.5353Z" fill="url(#paint1_linear_19_1576)"/>
+  <foreignObject x="-19.2728" y="-19.8283" width="141.273" height="141.273"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(14.64px);clip-path:url(#bgblur_0_19_1576_clip_path);height:100%;width:100%"></div></foreignObject><path data-figma-bg-blur-radius="29.2728" d="M26.5459 10.1339H76.1816C84.9387 10.1339 92.0381 17.2333 92.0381 25.9904V64.5958C92.0381 73.3529 84.9387 80.4523 76.1816 80.4523H61.9531L61.748 80.6876L52.9199 90.7765C52.5272 91.2251 51.9594 91.4825 51.3633 91.4825C50.7671 91.4824 50.1993 91.2252 49.8066 90.7765L40.9795 80.6876L40.7734 80.4523H26.5459C17.7888 80.4523 10.6895 73.3529 10.6895 64.5958V25.9904C10.6895 17.2333 17.7888 10.1339 26.5459 10.1339Z" fill="#7FB8F5" fill-opacity="0.34" stroke="url(#paint2_linear_19_1576)" stroke-width="1.37879"/>
+  <foreignObject x="11.3787" y="5.30805" width="79.9696" height="79.9696"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(10.34px);clip-path:url(#bgblur_1_19_1576_clip_path);height:100%;width:100%"></div></foreignObject><g filter="url(#filter1_d_19_1576)" data-figma-bg-blur-radius="20.6818">
+    <path d="M54.0525 28.136C53.7671 26.8807 52.651 25.9899 51.3636 25.9899C50.0762 25.9899 48.9601 26.8807 48.6747 28.136L47.1489 34.8457C46.4432 37.9492 44.0199 40.3726 40.9164 41.0782L34.2066 42.604C32.9514 42.8894 32.0605 44.0055 32.0605 45.2929C32.0605 46.5803 32.9514 47.6964 34.2066 47.9818L40.9164 49.5076C44.0199 50.2132 46.4432 52.6366 47.1489 55.7401L48.6747 62.4498C48.9601 63.7051 50.0762 64.5959 51.3636 64.5959C52.651 64.5959 53.7671 63.7051 54.0525 62.4498L55.5783 55.7401C56.2839 52.6366 58.7073 50.2132 61.8108 49.5076L68.5205 47.9818C69.7758 47.6964 70.6666 46.5803 70.6666 45.2929C70.6666 44.0055 69.7758 42.8894 68.5205 42.604L61.8108 41.0782C58.7073 40.3726 56.2839 37.9492 55.5783 34.8457L54.0525 28.136Z" fill="url(#paint3_linear_19_1576)"/>
+    <path d="M51.3633 26.6793C52.3288 26.6793 53.1658 27.3474 53.3799 28.2887L54.9062 34.9987C55.6708 38.3607 58.2961 40.9862 61.6582 41.7506L68.3672 43.276C69.3085 43.49 69.9774 44.3272 69.9775 45.2926C69.9775 46.2581 69.3086 47.0952 68.3672 47.3092L61.6582 48.8356C58.2961 49.6 55.6707 52.2254 54.9062 55.5875L53.3799 62.2965C53.1658 63.2379 52.3288 63.9069 51.3633 63.9069C50.3979 63.9067 49.5607 63.2378 49.3467 62.2965L47.8213 55.5875C47.0568 52.2254 44.4314 49.6001 41.0693 48.8356L34.3594 47.3092C33.4181 47.0951 32.75 46.2581 32.75 45.2926C32.7501 44.3272 33.4181 43.49 34.3594 43.276L41.0693 41.7506C44.4314 40.9861 47.0568 38.3607 47.8213 34.9987L49.3467 28.2887C49.5607 27.3474 50.3979 26.6795 51.3633 26.6793Z" stroke="url(#paint4_linear_19_1576)" stroke-width="1.37879"/>
+  </g>
+  <defs>
+    <clipPath id="bgblur_0_19_1576_clip_path" transform="translate(19.2728 19.8283)"><path d="M26.5459 10.1339H76.1816C84.9387 10.1339 92.0381 17.2333 92.0381 25.9904V64.5958C92.0381 73.3529 84.9387 80.4523 76.1816 80.4523H61.9531L61.748 80.6876L52.9199 90.7765C52.5272 91.2251 51.9594 91.4825 51.3633 91.4825C50.7671 91.4824 50.1993 91.2252 49.8066 90.7765L40.9795 80.6876L40.7734 80.4523H26.5459C17.7888 80.4523 10.6895 73.3529 10.6895 64.5958V25.9904C10.6895 17.2333 17.7888 10.1339 26.5459 10.1339Z"/>
+  </clipPath><filter id="filter1_d_19_1576" x="11.3787" y="5.30805" width="79.9696" height="79.9696" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+  <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+  <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+  <feOffset dx="6.89394" dy="6.89394"/>
+  <feGaussianBlur stdDeviation="6.89394"/>
+  <feColorMatrix type="matrix" values="0 0 0 0 0.132032 0 0 0 0 0.386398 0 0 0 0 0.608968 0 0 0 0.5 0"/>
+  <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_19_1576"/>
+  <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_19_1576" result="shape"/>
+</filter>
+<clipPath id="bgblur_1_19_1576_clip_path" transform="translate(-11.3787 -5.30805)"><path d="M54.0525 28.136C53.7671 26.8807 52.651 25.9899 51.3636 25.9899C50.0762 25.9899 48.9601 26.8807 48.6747 28.136L47.1489 34.8457C46.4432 37.9492 44.0199 40.3726 40.9164 41.0782L34.2066 42.604C32.9514 42.8894 32.0605 44.0055 32.0605 45.2929C32.0605 46.5803 32.9514 47.6964 34.2066 47.9818L40.9164 49.5076C44.0199 50.2132 46.4432 52.6366 47.1489 55.7401L48.6747 62.4498C48.9601 63.7051 50.0762 64.5959 51.3636 64.5959C52.651 64.5959 53.7671 63.7051 54.0525 62.4498L55.5783 55.7401C56.2839 52.6366 58.7073 50.2132 61.8108 49.5076L68.5205 47.9818C69.7758 47.6964 70.6666 46.5803 70.6666 45.2929C70.6666 44.0055 69.7758 42.8894 68.5205 42.604L61.8108 41.0782C58.7073 40.3726 56.2839 37.9492 55.5783 34.8457L54.0525 28.136Z"/>
+</clipPath><linearGradient id="paint0_linear_19_1576" x1="128.949" y1="122.432" x2="55.5711" y2="36.5889" gradientUnits="userSpaceOnUse">
+<stop offset="0.00265844" stop-color="#FF37DF"/>
+<stop offset="1" stop-color="#6E00FF"/>
+</linearGradient>
+<linearGradient id="paint1_linear_19_1576" x1="23.2729" y1="64.3535" x2="106" y2="64.3535" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0E4185"/>
+<stop offset="1" stop-color="#0064EB"/>
+</linearGradient>
+<linearGradient id="paint2_linear_19_1576" x1="23.1688" y1="19.0823" x2="75.94" y2="84.4407" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.25"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint3_linear_19_1576" x1="67.9295" y1="32.9613" x2="24.926" y2="34.3635" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0.2"/>
+</linearGradient>
+<linearGradient id="paint4_linear_19_1576" x1="38.206" y1="30.4875" x2="62.8326" y2="60.9881" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.25"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
                     </div>
                     <div style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
                         <div style="align-self: stretch; text-align: center; color: #292929; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">Use AI to drive daily decisions</div>
@@ -1690,11 +1831,83 @@
                 </div>
                 <!-- Card 5 -->
                 <div style="width: 373px; padding: 40px; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 40px; display: inline-flex">
-                    <div style="width: 120px; height: 119.56px; position: relative">
-                        <div style="width: 69.13px; height: 79.31px; left: 39.41px; top: 23.20px; position: absolute; transform: rotate(12deg); transform-origin: top left; background: linear-gradient(90deg, #0E4185 0%, #0064EB 100%); border-radius: 8px"></div>
-                        <div style="width: 69.13px; height: 79.31px; left: 14px; top: 15.70px; position: absolute; background: rgba(127.02, 183.96, 244.83, 0.34); border-radius: 8px; border: 12px white solid; backdrop-filter: blur(14.64px)"></div>
-                        <div style="width: 51.98px; height: 37.51px; left: 22.57px; top: 39.81px; position: absolute; background: linear-gradient(223deg, white 0%, rgba(255, 255, 255, 0.20) 100%); box-shadow: 6.8939385414123535px 6.8939385414123535px 13.787877082824707px rgba(33.67, 98.53, 155.29, 0.50); border: 1px white solid; backdrop-filter: blur(10.34px)"></div>
-                        <div style="width: 22.51px; height: 22.51px; left: 37.58px; top: 4.44px; position: absolute; background: linear-gradient(223deg, white 0%, rgba(255, 255, 255, 0.20) 100%); box-shadow: 6.8939385414123535px 6.8939385414123535px 13.787877082824707px rgba(33.67, 98.53, 155.29, 0.50); border-radius: 9999px; border: 1px white solid; backdrop-filter: blur(10.34px)"></div>
+                    <div style="width: 120px; height: 122px; display: flex; align-items: center; justify-content: center;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="120" height="122" viewBox="0 0 120 122" fill="none">
+  <rect x="39.4133" y="25.649" width="69.1268" height="79.3083" rx="8" transform="rotate(12.2589 39.4133 25.649)" fill="url(#paint0_linear_19_1585)"/>
+  <foreignObject x="-15.2728" y="-11.1257" width="127.672" height="137.854"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(14.64px);clip-path:url(#bgblur_0_19_1585_clip_path);height:100%;width:100%"></div></foreignObject><g data-figma-bg-blur-radius="29.2728">
+    <mask id="path-2-inside-1_19_1585" fill="white">
+      <rect x="14" y="18.1471" width="69.1268" height="79.3083" rx="8"/>
+    </mask>
+    <rect x="14" y="18.1471" width="69.1268" height="79.3083" rx="8" fill="#7FB8F5" fill-opacity="0.34" stroke="url(#paint1_linear_19_1585)" stroke-width="24" mask="url(#path-2-inside-1_19_1585)"/>
+  </g>
+  <foreignObject x="1.89216" y="21.5793" width="93.3426" height="78.8744"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(10.34px);clip-path:url(#bgblur_1_19_1585_clip_path);height:100%;width:100%"></div></foreignObject><g filter="url(#filter1_d_19_1585)" data-figma-bg-blur-radius="20.6818">
+    <path d="M26.2868 79.7718H55.9891C58.0685 79.7718 59.7019 78.1211 59.7019 76.0207C59.7019 73.9199 58.0685 72.2697 55.9891 72.2697H26.2868C24.2074 72.2697 22.574 73.9199 22.574 76.0207C22.574 78.1211 24.2074 79.7718 26.2868 79.7718Z" fill="url(#paint2_linear_19_1585)"/>
+    <path d="M26.2868 64.7675H70.8403C72.9197 64.7675 74.5531 63.1168 74.5531 61.0165C74.5531 58.9156 72.9197 57.2654 70.8403 57.2654H26.2868C24.2074 57.2654 22.574 58.9156 22.574 61.0165C22.574 63.1168 24.2074 64.7675 26.2868 64.7675Z" fill="url(#paint3_linear_19_1585)"/>
+    <path d="M26.2868 49.7632H70.8403C72.9197 49.7632 74.5531 48.1125 74.5531 46.0122C74.5531 43.9113 72.9197 42.2611 70.8403 42.2611H26.2868C24.2074 42.2611 22.574 43.9113 22.574 46.0122C22.574 48.1125 24.2074 49.7632 26.2868 49.7632Z" fill="url(#paint4_linear_19_1585)"/>
+    <path d="M26.2869 72.7689H55.989C57.7879 72.7689 59.2029 74.1909 59.2029 76.0209C59.2028 77.8503 57.7878 79.2728 55.989 79.2728H26.2869C24.4881 79.2728 23.0731 77.8503 23.073 76.0209C23.073 74.1909 24.488 72.7689 26.2869 72.7689ZM26.2869 57.765H70.8406C72.6391 57.7652 74.0532 59.1864 74.0535 61.016C74.0535 62.8454 72.6392 64.2678 70.8406 64.2679H26.2869C24.4881 64.2679 23.073 62.8455 23.073 61.016C23.0732 59.1863 24.4882 57.765 26.2869 57.765ZM26.2869 42.7601H70.8406C72.6393 42.7603 74.0534 44.1823 74.0535 46.0121C74.0535 47.8415 72.6392 49.2639 70.8406 49.264H26.2869C24.4881 49.264 23.073 47.8416 23.073 46.0121C23.073 44.1822 24.488 42.7601 26.2869 42.7601Z" stroke="url(#paint5_linear_19_1585)" stroke-width="0.998557"/>
+  </g>
+  <foreignObject x="16.8966" y="-13.7879" width="63.87" height="63.87"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(10.34px);clip-path:url(#bgblur_2_19_1585_clip_path);height:100%;width:100%"></div></foreignObject><g filter="url(#filter2_d_19_1585)" data-figma-bg-blur-radius="20.6818">
+    <circle cx="48.8316" cy="18.1471" r="11.2532" fill="url(#paint6_linear_19_1585)"/>
+    <circle cx="48.8316" cy="18.1471" r="10.7532" stroke="url(#paint7_linear_19_1585)"/>
+  </g>
+  <defs>
+    <clipPath id="bgblur_0_19_1585_clip_path" transform="translate(15.2728 11.1257)"><rect x="14" y="18.1471" width="69.1268" height="79.3083" rx="8"/>
+  </clipPath><filter id="filter1_d_19_1585" x="1.89216" y="21.5793" width="93.3426" height="78.8744" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+  <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+  <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+  <feOffset dx="6.89394" dy="6.89394"/>
+  <feGaussianBlur stdDeviation="6.89394"/>
+  <feColorMatrix type="matrix" values="0 0 0 0 0.132032 0 0 0 0 0.386398 0 0 0 0 0.608968 0 0 0 0.5 0"/>
+  <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_19_1585"/>
+  <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_19_1585" result="shape"/>
+</filter>
+<clipPath id="bgblur_1_19_1585_clip_path" transform="translate(-1.89216 -21.5793)"><path d="M26.2868 79.7718H55.9891C58.0685 79.7718 59.7019 78.1211 59.7019 76.0207C59.7019 73.9199 58.0685 72.2697 55.9891 72.2697H26.2868C24.2074 72.2697 22.574 73.9199 22.574 76.0207C22.574 78.1211 24.2074 79.7718 26.2868 79.7718Z"/>
+<path d="M26.2868 64.7675H70.8403C72.9197 64.7675 74.5531 63.1168 74.5531 61.0165C74.5531 58.9156 72.9197 57.2654 70.8403 57.2654H26.2868C24.2074 57.2654 22.574 58.9156 22.574 61.0165C22.574 63.1168 24.2074 64.7675 26.2868 64.7675Z"/>
+<path d="M26.2868 49.7632H70.8403C72.9197 49.7632 74.5531 48.1125 74.5531 46.0122C74.5531 43.9113 72.9197 42.2611 70.8403 42.2611H26.2868C24.2074 42.2611 22.574 43.9113 22.574 46.0122C22.574 48.1125 24.2074 49.7632 26.2868 49.7632Z"/>
+</clipPath><filter id="filter2_d_19_1585" x="16.8966" y="-13.7879" width="63.87" height="63.87" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="6.89394" dy="6.89394"/>
+<feGaussianBlur stdDeviation="6.89394"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.132032 0 0 0 0 0.386398 0 0 0 0 0.608968 0 0 0 0.5 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_19_1585"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_19_1585" result="shape"/>
+</filter>
+<clipPath id="bgblur_2_19_1585_clip_path" transform="translate(-16.8966 13.7879)"><circle cx="48.8316" cy="18.1471" r="11.2532"/>
+</clipPath><linearGradient id="paint0_linear_19_1585" x1="39.4133" y1="65.3032" x2="108.54" y2="65.3032" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0E4185"/>
+<stop offset="1" stop-color="#0064EB"/>
+</linearGradient>
+<linearGradient id="paint1_linear_19_1585" x1="25.0039" y1="27.3866" x2="76.6049" y2="83.0912" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.25"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint2_linear_19_1585" x1="70.8678" y1="49.0348" x2="13.0245" y2="51.6482" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0.2"/>
+</linearGradient>
+<linearGradient id="paint3_linear_19_1585" x1="70.8678" y1="49.0348" x2="13.0245" y2="51.6482" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0.2"/>
+</linearGradient>
+<linearGradient id="paint4_linear_19_1585" x1="70.8678" y1="49.0348" x2="13.0245" y2="51.6482" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0.2"/>
+</linearGradient>
+<linearGradient id="paint5_linear_19_1585" x1="30.8482" y1="46.6312" x2="52.143" y2="83.1782" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.25"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint6_linear_19_1585" x1="58.4891" y1="10.9581" x2="33.4191" y2="11.7755" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0.2"/>
+</linearGradient>
+<linearGradient id="paint7_linear_19_1585" x1="41.161" y1="9.51595" x2="55.5177" y2="27.2971" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.25"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
                     </div>
                     <div style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
                         <div style="align-self: stretch; text-align: center; color: #292929; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">Sync finances to QuickBooks</div>
@@ -2632,7 +2845,7 @@
             <div style="width: 756px; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">Setting up your store is quick and effortless—just three simple steps to start selling and managing your business with ease.</div>
         </div>
         
-        <div style="align-self: stretch; position: relative; justify-content: flex-start; align-items: stretch; gap: 24px; display: flex">
+        <div style="align-self: stretch; justify-content: flex-start; align-items: stretch; display: flex; flex-direction: row;">
             <!-- Step 1: Create Account -->
             <div style="flex: 1 1 0; background: #F9FBFC; overflow: hidden; border-radius: 24px; outline: 1px #E1E1E1 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
                 <div style="flex: 1 1 auto; align-self: stretch; padding-left: 24px; padding-right: 24px; padding-top: 40px; padding-bottom: 40px; box-shadow: 0px 1px 3px rgba(47, 43, 67, 0.10); overflow: hidden; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 24px; display: flex">
@@ -2669,12 +2882,20 @@
                 </div>
                 <div style="align-self: stretch; padding-left: 24px; padding-right: 24px; padding-top: 16px; padding-bottom: 16px; background: #F1F6F8; justify-content: flex-start; align-items: flex-start; gap: 162px; display: inline-flex">
                     <div style="padding-left: 8px; padding-right: 8px; padding-top: 4px; padding-bottom: 4px; background: white; overflow: hidden; border-radius: 50px; justify-content: center; align-items: center; gap: 7px; display: flex">
-                        <div style="width: 24px; height: 24px; position: relative; overflow: hidden">
-                            <div style="width: 15.46px; height: 11.23px; left: 4.26px; top: 6.38px; position: absolute; background: #696A6A"></div>
-                        </div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M9.55006 15.15L18.0251 6.675C18.2251 6.475 18.4584 6.375 18.7251 6.375C18.9917 6.375 19.2251 6.475 19.4251 6.675C19.6251 6.875 19.7251 7.11267 19.7251 7.388C19.7251 7.66333 19.6251 7.90067 19.4251 8.1L10.2501 17.3C10.0501 17.5 9.81673 17.6 9.55006 17.6C9.28339 17.6 9.05006 17.5 8.85006 17.3L4.55006 13C4.35006 12.8 4.25406 12.5627 4.26206 12.288C4.27006 12.0133 4.37439 11.7757 4.57506 11.575C4.77572 11.3743 5.01339 11.2743 5.28806 11.275C5.56272 11.2757 5.80006 11.3757 6.00006 11.575L9.55006 15.15Z" fill="#696A6A"/>
+                        </svg>
                         <div style="opacity: 0.75; color: black; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Step 1</div>
                     </div>
                 </div>
+            </div>
+            
+            <!-- Arrow Connector 1 -->
+            <div style="width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; align-self: center; z-index: 10; margin-left: -10px; margin-right: -10px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 42 42" fill="none">
+                    <rect width="42" height="42" rx="21" fill="#6F97AC"/>
+                    <path d="M14 21H28M28 21L21 14M28 21L21 28" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
             </div>
             
             <!-- Step 2: Configure Shop -->
@@ -2717,8 +2938,17 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div data-property-1="Success" style="width: 23.73px; height: 23.73px; position: relative; overflow: hidden">
-                                    <div style="width: 20.76px; height: 20.76px; left: 1.48px; top: 1.48px; position: absolute; background: #0064EB; outline: 1.14px white solid"></div>
+                                <div data-property-1="Success" style="width: 24px; height: 24px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <g clip-path="url(#clip0_48_8775)">
+                                            <path d="M11.8628 0.914551C13.0974 0.914551 13.9881 1.80558 14.5894 2.3833L14.8579 2.63721C14.9444 2.71737 15.0281 2.79268 15.1099 2.86084C15.278 3.00104 15.4019 3.08106 15.4858 3.11572H15.4868C15.554 3.14365 15.6834 3.17163 15.8931 3.18896C16.0946 3.20561 16.322 3.2096 16.5698 3.21338C17.423 3.22649 18.7025 3.21907 19.605 4.12158C20.5072 5.02417 20.4991 6.30364 20.5122 7.15674C20.516 7.40448 20.52 7.63196 20.5366 7.8335C20.5453 7.93807 20.5562 8.02262 20.5688 8.08936L20.6099 8.23877L20.6108 8.24072C20.6455 8.32483 20.7246 8.44871 20.8647 8.6167C21.001 8.78003 21.1651 8.95006 21.3433 9.13623H21.3423C21.9195 9.7378 22.811 10.6278 22.811 11.8628C22.811 13.0972 21.92 13.9872 21.3423 14.5884C21.1644 14.7742 21.002 14.9465 20.8657 15.1099C20.7254 15.2782 20.6455 15.4018 20.6108 15.4858L20.6099 15.4868C20.5819 15.554 20.554 15.6834 20.5366 15.8931C20.52 16.0946 20.516 16.322 20.5122 16.5698C20.4991 17.423 20.5075 18.7025 19.605 19.605C18.7025 20.5075 17.423 20.4991 16.5698 20.5122C16.322 20.516 16.0946 20.52 15.8931 20.5366C15.6834 20.554 15.554 20.5819 15.4868 20.6099L15.4849 20.6108C15.4008 20.6455 15.2775 20.7249 15.1099 20.8647C14.9465 21.001 14.7755 21.1651 14.5894 21.3433L14.5884 21.3423C13.9868 21.9195 13.0974 22.811 11.8628 22.811C10.6283 22.811 9.73743 21.921 9.13623 21.3433L8.86768 21.0884C8.78132 21.0083 8.69738 20.9338 8.61572 20.8657C8.44746 20.7254 8.32373 20.6455 8.23975 20.6108L8.23877 20.6099C8.17165 20.582 8.04284 20.5539 7.8335 20.5366C7.63196 20.52 7.40448 20.516 7.15674 20.5122C6.30364 20.4991 5.02417 20.5072 4.12158 19.605C3.21907 18.7025 3.22649 17.423 3.21338 16.5698C3.2096 16.322 3.20561 16.0946 3.18896 15.8931C3.17163 15.6834 3.14365 15.554 3.11572 15.4868V15.4849C3.08109 15.4008 3.00085 15.2777 2.86084 15.1099C2.79266 15.0281 2.7174 14.9443 2.63721 14.8579L2.3833 14.5894C1.80608 13.9878 0.914551 13.0977 0.914551 11.8628C0.91462 10.6278 1.80659 9.73647 2.38428 9.13525C2.56167 8.94986 2.72489 8.77878 2.86084 8.61572C3.00095 8.44763 3.08107 8.32367 3.11572 8.23975V8.23877C3.14363 8.17167 3.17163 8.04291 3.18896 7.8335C3.20562 7.63196 3.2096 7.40448 3.21338 7.15674V7.15381C3.23075 6.30622 3.21891 5.02425 4.12158 4.12158C5.02419 3.21898 6.30353 3.22649 7.15674 3.21338C7.40439 3.20961 7.63177 3.20561 7.8335 3.18896C8.04383 3.1716 8.17236 3.14408 8.23779 3.1167L8.24072 3.11572C8.32484 3.08109 8.44864 3.00105 8.6167 2.86084C8.7799 2.72468 8.95024 2.56127 9.13623 2.3833L9.37549 2.15479C9.96575 1.59751 10.7822 0.914611 11.8628 0.914551ZM15.5034 9.47803C15.4824 9.48676 15.4629 9.5 15.4468 9.51611L10.7817 14.1821L10.3804 14.5835L9.97803 14.1821L8.27881 12.4819C8.24621 12.4493 8.20187 12.4302 8.15576 12.4302C8.10967 12.4302 8.06531 12.4493 8.03271 12.4819C8.0004 12.5144 7.98203 12.5582 7.98193 12.604C7.98193 12.65 8.00024 12.6945 8.03271 12.7271L10.2573 14.9517L10.314 14.9897C10.3349 14.9984 10.3577 15.0024 10.3804 15.0024C10.4031 15.0024 10.4258 14.9984 10.4468 14.9897C10.4677 14.981 10.4864 14.9677 10.5024 14.9517H10.5034L15.6929 9.76123C15.7089 9.74517 15.7222 9.72652 15.731 9.70557C15.7397 9.68447 15.7437 9.66101 15.7437 9.63818C15.7436 9.61552 15.7396 9.59273 15.731 9.57178C15.7222 9.55082 15.7089 9.53217 15.6929 9.51611C15.6767 9.49997 15.6573 9.48676 15.6362 9.47803C15.6152 9.46938 15.5925 9.46436 15.5698 9.46436C15.5471 9.46439 15.5244 9.46933 15.5034 9.47803Z" fill="#0064EB" stroke="white" stroke-width="1.13601"/>
+                                        </g>
+                                        <defs>
+                                            <clipPath id="clip0_48_8775">
+                                                <rect width="23.7258" height="23.7258" fill="white"/>
+                                            </clipPath>
+                                        </defs>
+                                    </svg>
                                 </div>
                             </div>
                         </div>
@@ -2726,12 +2956,20 @@
                 </div>
                 <div style="align-self: stretch; padding-left: 24px; padding-right: 24px; padding-top: 16px; padding-bottom: 16px; background: #F1F6F8; justify-content: flex-start; align-items: flex-start; gap: 162px; display: inline-flex">
                     <div style="padding-left: 8px; padding-right: 8px; padding-top: 4px; padding-bottom: 4px; background: white; overflow: hidden; border-radius: 50px; justify-content: center; align-items: center; gap: 7px; display: flex">
-                        <div style="width: 24px; height: 24px; position: relative; overflow: hidden">
-                            <div style="width: 15.46px; height: 11.23px; left: 4.26px; top: 6.38px; position: absolute; background: #696A6A"></div>
-                        </div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M9.55006 15.15L18.0251 6.675C18.2251 6.475 18.4584 6.375 18.7251 6.375C18.9917 6.375 19.2251 6.475 19.4251 6.675C19.6251 6.875 19.7251 7.11267 19.7251 7.388C19.7251 7.66333 19.6251 7.90067 19.4251 8.1L10.2501 17.3C10.0501 17.5 9.81673 17.6 9.55006 17.6C9.28339 17.6 9.05006 17.5 8.85006 17.3L4.55006 13C4.35006 12.8 4.25406 12.5627 4.26206 12.288C4.27006 12.0133 4.37439 11.7757 4.57506 11.575C4.77572 11.3743 5.01339 11.2743 5.28806 11.275C5.56272 11.2757 5.80006 11.3757 6.00006 11.575L9.55006 15.15Z" fill="#696A6A"/>
+                        </svg>
                         <div style="opacity: 0.75; color: black; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Step 2</div>
                     </div>
                 </div>
+            </div>
+            
+            <!-- Arrow Connector 2 -->
+            <div style="width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; align-self: center; z-index: 10; margin-left: -10px; margin-right: -10px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 42 42" fill="none">
+                    <rect width="42" height="42" rx="21" fill="#6F97AC"/>
+                    <path d="M14 21H28M28 21L21 14M28 21L21 28" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
             </div>
             
             <!-- Step 3: Start Selling -->
@@ -2746,9 +2984,17 @@
                         <div style="width: 39px; height: 39px; left: 148px; top: 27.13px; position: absolute; overflow: hidden; border-radius: 50px">
                             <div style="width: 39px; height: 39px; left: 0px; top: 0px; position: absolute">
                                 <div style="width: 39px; height: 39px; left: 0px; top: 0px; position: absolute; background: #E8F0F3"></div>
-                                <div style="width: 24px; height: 24px; left: 8px; top: 8px; position: absolute; overflow: hidden">
-                                    <div style="width: 24px; height: 24px; left: 0px; top: 0px; position: absolute"></div>
-                                    <div style="width: 13px; height: 18px; left: 5.50px; top: 3px; position: absolute; background: #6F97AC"></div>
+                                <div style="width: 24px; height: 24px; left: 8px; top: 8px; position: absolute; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <g clip-path="url(#clip0_49_8888_dollar)">
+                                            <path d="M13 4C13 3.73478 12.8946 3.48043 12.7071 3.29289C12.5196 3.10536 12.2652 3 12 3C11.7348 3 11.4804 3.10536 11.2929 3.29289C11.1054 3.48043 11 3.73478 11 4V5H9.5C8.43913 5 7.42172 5.42143 6.67157 6.17157C5.92143 6.92172 5.5 7.93913 5.5 9C5.5 10.0609 5.92143 11.0783 6.67157 11.8284C7.42172 12.5786 8.43913 13 9.5 13H14.5C15.0304 13 15.5391 13.2107 15.9142 13.5858C16.2893 13.9609 16.5 14.4696 16.5 15C16.5 15.5304 16.2893 16.0391 15.9142 16.4142C15.5391 16.7893 15.0304 17 14.5 17H7C6.73478 17 6.48043 17.1054 6.29289 17.2929C6.10536 17.4804 6 17.7348 6 18C6 18.2652 6.10536 18.5196 6.29289 18.7071C6.48043 18.8946 6.73478 19 7 19H11V20C11 20.2652 11.1054 20.5196 11.2929 20.7071C11.4804 20.8946 11.7348 21 12 21C12.2652 21 12.5196 20.8946 12.7071 20.7071C12.8946 20.5196 13 20.2652 13 20V19H14.5C15.5609 19 16.5783 18.5786 17.3284 17.8284C18.0786 17.0783 18.5 16.0609 18.5 15C18.5 13.9391 18.0786 12.9217 17.3284 12.1716C16.5783 11.4214 15.5609 11 14.5 11H9.5C8.96957 11 8.46086 10.7893 8.08579 10.4142C7.71071 10.0391 7.5 9.53043 7.5 9C7.5 8.46957 7.71071 7.96086 8.08579 7.58579C8.46086 7.21071 8.96957 7 9.5 7H17C17.2652 7 17.5196 6.89464 17.7071 6.70711C17.8946 6.51957 18 6.26522 18 6C18 5.73478 17.8946 5.48043 17.7071 5.29289C17.5196 5.10536 17.2652 5 17 5H13V4Z" fill="#6F97AC"/>
+                                        </g>
+                                        <defs>
+                                            <clipPath id="clip0_49_8888_dollar">
+                                                <rect width="24" height="24" fill="white"/>
+                                            </clipPath>
+                                        </defs>
+                                    </svg>
                                 </div>
                             </div>
                         </div>
@@ -2757,31 +3003,27 @@
                         </div>
                         <div style="width: 91px; height: 7px; left: 122px; top: 113.13px; position: absolute; background: #E8F0F3; border-radius: 25px"></div>
                         <div style="width: 77px; height: 6px; left: 129px; top: 123.13px; position: absolute; background: #E8F0F3; border-radius: 25px"></div>
-                        <div style="width: 24px; height: 24px; left: 217px; top: 56.13px; position: absolute; overflow: hidden">
-                            <div style="width: 24px; height: 24px; left: 0px; top: 0px; position: absolute"></div>
-                            <div style="width: 19.75px; height: 20.01px; left: 2.01px; top: 1.98px; position: absolute; background: #0064EB"></div>
+                        <div style="width: 24px; height: 24px; left: 217px; top: 56.13px; position: absolute; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <g clip-path="url(#clip0_49_8893)">
+                                    <path d="M10.0769 2.61415C10.4149 1.85415 11.4559 1.81715 11.8639 2.50015L11.9229 2.61415L12.9649 4.95915C13.8748 7.00606 15.3879 8.72641 17.3019 9.89015L17.6239 10.0791L19.4739 11.1191C19.621 11.2015 19.7451 11.3193 19.835 11.4619C19.9248 11.6045 19.9776 11.7673 19.9884 11.9355C19.9993 12.1037 19.9678 12.2719 19.897 12.4249C19.8262 12.5778 19.7182 12.7106 19.5829 12.8111L19.4749 12.8811L17.6239 13.9211C15.6713 15.0195 14.1006 16.6879 13.1219 18.7031L12.9649 19.0411L11.9229 21.3861C11.5849 22.1461 10.5439 22.1831 10.1359 21.5001L10.0769 21.3861L9.0349 19.0411C8.12503 16.9942 6.61192 15.2739 4.6979 14.1101L4.3759 13.9211L2.5259 12.8811C2.37883 12.7988 2.2547 12.681 2.16483 12.5384C2.07496 12.3958 2.0222 12.233 2.01137 12.0648C2.00053 11.8966 2.03196 11.7283 2.10279 11.5754C2.17363 11.4225 2.28161 11.2897 2.4169 11.1891L2.5249 11.1191L4.3759 10.0791C6.32852 8.98079 7.89922 7.31241 8.8779 5.29715L9.0349 4.95915L10.0769 2.61415ZM19.2209 2.12115C19.7173 3.24875 20.5638 4.18641 21.6349 4.79515C21.7949 4.88515 21.7949 5.11515 21.6349 5.20515C20.5632 5.81398 19.7164 6.75203 19.2199 7.88015C19.2009 7.92262 19.17 7.95868 19.131 7.98398C19.092 8.00929 19.0464 8.02275 18.9999 8.02275C18.9534 8.02275 18.9079 8.00929 18.8688 7.98398C18.8298 7.95868 18.7989 7.92262 18.7799 7.88015C18.2833 6.7524 17.4364 5.81472 16.3649 5.20615C16.3287 5.18552 16.2987 5.15569 16.2778 5.11968C16.2568 5.08368 16.2458 5.04278 16.2458 5.00115C16.2458 4.95951 16.2568 4.91861 16.2778 4.88261C16.2987 4.84661 16.3287 4.81678 16.3649 4.79615C17.4367 4.18706 18.2836 3.24864 18.7799 2.12015C18.7989 2.07768 18.8298 2.04161 18.8688 2.01631C18.9079 1.991 18.9534 1.97754 18.9999 1.97754C19.0464 1.97754 19.092 1.991 19.131 2.01631C19.17 2.04161 19.2009 2.07768 19.2199 2.12015L19.2209 2.12115Z" fill="#0064EB"/>
+                                </g>
+                                <defs>
+                                    <clipPath id="clip0_49_8893">
+                                        <rect width="24" height="24" fill="white"/>
+                                    </clipPath>
+                                </defs>
+                            </svg>
                         </div>
                     </div>
                 </div>
                 <div style="align-self: stretch; padding-left: 24px; padding-right: 24px; padding-top: 16px; padding-bottom: 16px; background: #F1F6F8; justify-content: flex-start; align-items: flex-start; gap: 162px; display: inline-flex">
                     <div style="padding-left: 8px; padding-right: 8px; padding-top: 4px; padding-bottom: 4px; background: white; overflow: hidden; border-radius: 50px; justify-content: center; align-items: center; gap: 7px; display: flex">
-                        <div style="width: 24px; height: 24px; position: relative; overflow: hidden">
-                            <div style="width: 15.46px; height: 11.23px; left: 4.26px; top: 6.38px; position: absolute; background: #696A6A"></div>
-                        </div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M9.55006 15.15L18.0251 6.675C18.2251 6.475 18.4584 6.375 18.7251 6.375C18.9917 6.375 19.2251 6.475 19.4251 6.675C19.6251 6.875 19.7251 7.11267 19.7251 7.388C19.7251 7.66333 19.6251 7.90067 19.4251 8.1L10.2501 17.3C10.0501 17.5 9.81673 17.6 9.55006 17.6C9.28339 17.6 9.05006 17.5 8.85006 17.3L4.55006 13C4.35006 12.8 4.25406 12.5627 4.26206 12.288C4.27006 12.0133 4.37439 11.7757 4.57506 11.575C4.77572 11.3743 5.01339 11.2743 5.28806 11.275C5.56272 11.2757 5.80006 11.3757 6.00006 11.575L9.55006 15.15Z" fill="#696A6A"/>
+                        </svg>
                         <div style="opacity: 0.75; color: black; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Step 3</div>
                     </div>
-                </div>
-            </div>
-            
-            <!-- Connector Circles -->
-            <div style="width: 64px; height: 64px; left: 364px; top: 177.89px; position: absolute; background: #E4EBEE; border-radius: 50px">
-                <div style="width: 42px; height: 42px; left: 11px; top: 11px; position: absolute; background: #6F97AC; overflow: hidden; border-radius: 50px">
-                    <div style="width: 14px; height: 14px; left: 14px; top: 14px; position: absolute; outline: 2px white solid; outline-offset: -1px"></div>
-                </div>
-            </div>
-            <div style="width: 64px; height: 64px; left: 770px; top: 177.89px; position: absolute; background: #E4EBEE; border-radius: 50px">
-                <div style="width: 42px; height: 42px; left: 11px; top: 11px; position: absolute; background: #6F97AC; overflow: hidden; border-radius: 50px">
-                    <div style="width: 14px; height: 14px; left: 14px; top: 14px; position: absolute; outline: 2px white solid; outline-offset: -1px"></div>
                 </div>
             </div>
         </div>
@@ -2820,7 +3062,7 @@
             <div style="width: 100%; display: flex; gap: 24px; align-items: flex-start;">
                 <!-- Mini-mart / Grocery (wider) -->
                 <div style="width: 578px; height: 250px; position: relative; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px 24px; box-sizing: border-box;">
-                    <img src="https://www.figma.com/api/mcp/asset/e1d52cd4-0598-4626-83e4-9e1dcf8b1b46" alt="Mini-mart / Grocery" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                    <img src="/images/landing-page/mini-mart-image.png" alt="Mini-mart / Grocery" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(64, 64, 64, 0.58); border-radius: 16px;"></div>
                     <div style="position: relative; z-index: 1; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; width: 100%;">
                         <div style="color: white; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 1.2; letter-spacing: -0.28px; word-wrap: break-word;">Mini-mart / Grocery</div>
@@ -2829,7 +3071,7 @@
                 
                 <!-- Pharmacy -->
                 <div style="flex: 1 1 0; min-width: 0; height: 250px; position: relative; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px 24px; box-sizing: border-box;">
-                    <img src="https://www.figma.com/api/mcp/asset/582e2724-a749-4b18-b435-e2f309819f6f" alt="Pharmacy" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                    <img src="/images/landing-page/pharmacy-image.png" alt="Pharmacy" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(64, 64, 64, 0.58); border-radius: 16px;"></div>
                     <div style="position: relative; z-index: 1; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; width: 100%;">
                         <div style="color: white; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 1.2; letter-spacing: -0.28px; word-wrap: break-word;">Pharmacy</div>
@@ -2838,7 +3080,7 @@
                 
                 <!-- Restaurant -->
                 <div style="flex: 1 1 0; min-width: 0; height: 250px; position: relative; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px 24px; box-sizing: border-box;">
-                    <img src="https://www.figma.com/api/mcp/asset/97f3a036-e31f-466a-8a19-84d9706f3fa3" alt="Restaurant" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                    <img src="/images/landing-page/restaurant-image.png" alt="Restaurant" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(64, 64, 64, 0.58); border-radius: 16px;"></div>
                     <div style="position: relative; z-index: 1; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; width: 100%;">
                         <div style="color: white; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 1.2; letter-spacing: -0.28px; word-wrap: break-word;">Restaurant</div>
@@ -2850,7 +3092,7 @@
             <div style="width: 100%; display: flex; gap: 24px; align-items: flex-start;">
                 <!-- Hardware -->
                 <div style="flex: 1 1 0; min-width: 0; height: 250px; position: relative; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px 24px; box-sizing: border-box;">
-                    <img src="https://www.figma.com/api/mcp/asset/883cdbd2-ca27-4231-bb8e-2994f786129c" alt="Hardware" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                    <img src="/images/landing-page/hardware-image.png" alt="Hardware" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(64, 64, 64, 0.58); border-radius: 16px;"></div>
                     <div style="position: relative; z-index: 1; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; width: 100%;">
                         <div style="color: white; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 1.2; letter-spacing: -0.28px; word-wrap: break-word;">Hardware</div>
@@ -2859,7 +3101,7 @@
                 
                 <!-- Clothing (wider) -->
                 <div style="width: 578px; height: 250px; position: relative; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px 24px; box-sizing: border-box;">
-                    <img src="https://www.figma.com/api/mcp/asset/2e189e58-bb28-4907-a1e8-6a526b830f33" alt="Clothing" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                    <img src="/images/landing-page/clothing-image.png" alt="Clothing" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(64, 64, 64, 0.58); border-radius: 16px;"></div>
                     <div style="position: relative; z-index: 1; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; width: 100%;">
                         <div style="color: white; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 1.2; letter-spacing: -0.28px; word-wrap: break-word;">Clothing</div>
@@ -2868,7 +3110,7 @@
                 
                 <!-- Electronics -->
                 <div style="flex: 1 1 0; min-width: 0; height: 250px; position: relative; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px 24px; box-sizing: border-box;">
-                    <img src="https://www.figma.com/api/mcp/asset/f07a64b4-a9aa-433e-ae0c-66250ac40ec1" alt="Electronics" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                    <img src="/images/landing-page/electronics-image.png" alt="Electronics" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(64, 64, 64, 0.58); border-radius: 16px;"></div>
                     <div style="position: relative; z-index: 1; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; width: 100%;">
                         <div style="color: white; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 1.2; letter-spacing: -0.28px; word-wrap: break-word;">Electronics</div>
