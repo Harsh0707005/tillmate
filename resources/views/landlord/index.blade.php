@@ -960,6 +960,110 @@
                 max-width: 100% !important;
             }
         }
+        
+        /* ===== WHY CHOOSE TILLMATE SECTION MOBILE OPTIMIZATION ===== */
+        .why-choose-section {
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+            padding-top: 60px !important;
+            padding-bottom: 60px !important;
+            gap: 40px !important;
+        }
+        
+        /* Why Choose Tillmate header - mobile */
+        .why-choose-section > div:first-child > div:first-child {
+            font-size: 24px !important;
+            line-height: 30px !important;
+        }
+        
+        .why-choose-section > div:first-child > div:last-child {
+            font-size: 30px !important;
+            line-height: 24px !important;
+        }
+        
+        /* Why Choose cards container - mobile */
+        .why-choose-section > div:last-child {
+            width: 100% !important;
+            max-width: 100% !important;
+            gap: 16px !important;
+        }
+        
+        /* Why Choose cards - horizontal layout on mobile */
+        .why-choose-card {
+            display: flex !important;
+            flex-direction: row !important;
+            padding: 24px 16px !important;
+            align-items: center !important;
+            gap: 30px !important;
+            align-self: stretch !important;
+            border-radius: 16px !important;
+            background: #F9FBFC !important;
+            min-width: 0 !important;
+            width: 100% !important;
+            flex: 1 1 auto !important;
+            justify-content: flex-start !important;
+        }
+        
+        /* Hide decorative background on mobile */
+        .why-choose-card .card-decorative-bg {
+            display: none !important;
+        }
+        
+        /* Icon container - left side, smaller on mobile */
+        .why-choose-card > div[style*="width: 96px"][style*="height: 96px"] {
+            width: 64px !important;
+            height: 64px !important;
+            min-width: 64px !important;
+            flex-shrink: 0 !important;
+            position: relative !important;
+            z-index: 1 !important;
+        }
+        
+        /* Icon SVG - scale down */
+        .why-choose-card > div[style*="width: 96px"] svg,
+        .why-choose-card > div[style*="width: 96px"] > div svg {
+            width: 64px !important;
+            height: 64px !important;
+        }
+        
+        /* Text container - right side */
+        .why-choose-text-content {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 16px !important;
+            flex: 1 0 0 !important;
+            align-self: stretch !important;
+            text-align: left !important;
+            min-width: 0 !important;
+        }
+        
+        /* Title - right side */
+        .why-choose-title {
+            align-self: stretch !important;
+            color: var(--Wild-Sand-950, #292929) !important;
+            font-family: Poppins !important;
+            font-size: 20px !important;
+            font-style: normal !important;
+            font-weight: 500 !important;
+            line-height: 120% !important; /* 24px */
+            letter-spacing: -0.2px !important;
+            text-align: left !important;
+        }
+        
+        /* Subtitle - right side */
+        .why-choose-subtitle {
+            align-self: stretch !important;
+            color: var(--Text-Color-Secondary-Text, #393939) !important;
+            font-family: Poppins !important;
+            font-size: 16px !important;
+            font-style: normal !important;
+            font-weight: 400 !important;
+            line-height: 110% !important; /* 17.6px */
+            letter-spacing: -0.32px !important;
+            opacity: 0.75 !important;
+            text-align: left !important;
+        }
     }
     
     /* Desktop: Feature cards second row - responsive row layout */
@@ -3870,10 +3974,10 @@
     <!-- End Built for Businesses Like Yours Section -->
 
     <!-- Why Choose Tillmate Section -->
-    <section style="width: 100%; padding-left: 120px; padding-right: 120px; padding-top: 80px; padding-bottom: 80px; background: white; flex-direction: column; justify-content: flex-start; align-items: center; gap: 80px; display: flex">
+    <section class="why-choose-section" style="width: 100%; padding-left: 120px; padding-right: 120px; padding-top: 80px; padding-bottom: 80px; background: white; flex-direction: column; justify-content: flex-start; align-items: center; gap: 80px; display: flex">
         <div style="flex-direction: column; justify-content: flex-start; align-items: center; gap: 16px; display: flex">
             <div style="align-self: stretch; text-align: center; color: #042F2F; font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 40.80px; word-wrap: break-word">Why Choose Tillmate</div>
-            <div style="opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">Built for real-world retail — flexible, reliable, and ready for how business actually runs.</div>
+            <div style="opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 15px !important; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">Built for real-world retail — flexible, reliable, and ready for how business actually runs.</div>
         </div>
         
         <div style="width: 1200px; max-width: 100%; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex">
@@ -3925,9 +4029,9 @@
 </defs>
 </svg>
                     </div>
-                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
-                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Works<br/>online + offline</div>
-                        <div style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Keep selling even without an internet connection.</div>
+                    <div class="why-choose-text-content" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
+                        <div class="why-choose-title" style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Works<br/>online + offline</div>
+                        <div class="why-choose-subtitle" style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Keep selling even without an internet connection.</div>
                     </div>
                 </div>
                 
@@ -4002,9 +4106,9 @@
                             </div>
                         </div>
                     </div>
-                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
-                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Unified payments across 24+ markets</div>
-                        <div style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Quickly accept multiple payment methods globally.</div>
+                    <div class="why-choose-text-content" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
+                        <div class="why-choose-title" style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Unified payments across 24+ markets</div>
+                        <div class="why-choose-subtitle" style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Quickly accept multiple payment methods globally.</div>
                     </div>
                 </div>
                 
@@ -4076,9 +4180,9 @@
 </defs>
 </svg>
                     </div>
-                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
-                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Digital goods<br/>built in</div>
-                        <div style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Quickly sell mobile top-ups, vouchers, and digital goods.</div>
+                    <div class="why-choose-text-content" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
+                        <div class="why-choose-title" style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Digital goods<br/>built in</div>
+                        <div class="why-choose-subtitle" style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Quickly sell mobile top-ups, vouchers, and digital goods.</div>
                     </div>
                 </div>
                 
@@ -4096,9 +4200,9 @@
                             <div style="width: 16.95px; height: 16.95px; left: 19.05px; top: 0px; position: absolute; background: linear-gradient(229deg, white 0%, rgba(255, 255, 255, 0.20) 100%); border: 1px white solid"></div>
                         </div>
                     </div>
-                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
-                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Smart inventory + expiry tracking</div>
-                        <div style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Avoid stockouts and expired items with automated alerts.</div>
+                    <div class="why-choose-text-content" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
+                        <div class="why-choose-title" style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Smart inventory + expiry tracking</div>
+                        <div class="why-choose-subtitle" style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Avoid stockouts and expired items with automated alerts.</div>
                     </div>
                 </div>
             </div>
@@ -4118,9 +4222,9 @@
                             <div style="width: 31.67px; height: 39.90px; left: 5.17px; top: 1.05px; position: absolute; background: linear-gradient(252deg, white 0%, rgba(255, 255, 255, 0.20) 100%); box-shadow: 6.8939385414123535px 6.8939385414123535px 13.787877082824707px rgba(33.67, 98.53, 155.29, 0.50); border: 1px white solid; backdrop-filter: blur(10.34px)"></div>
                         </div>
                     </div>
-                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
-                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Multi<br/>staff permissions</div>
-                        <div style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Oversee access and track your team's performance.</div>
+                    <div class="why-choose-text-content" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
+                        <div class="why-choose-title" style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Multi<br/>staff permissions</div>
+                        <div class="why-choose-subtitle" style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Oversee access and track your team's performance.</div>
                     </div>
                 </div>
                 
@@ -4170,9 +4274,9 @@
 </defs>
 </svg>
                     </div>
-                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
-                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">AI-coached<br/>operations</div>
-                        <div style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Receive daily AI-driven insights and tips.</div>
+                    <div class="why-choose-text-content" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
+                        <div class="why-choose-title" style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">AI-coached<br/>operations</div>
+                        <div class="why-choose-subtitle" style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Receive daily AI-driven insights and tips.</div>
                     </div>
                 </div>
                 
@@ -4201,9 +4305,9 @@
 </defs>
 </svg>
                     </div>
-                    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
-                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Financial visibility via QuickBooks</div>
-                        <div style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Sync transactions for accurate financial reporting.</div>
+                    <div class="why-choose-text-content" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
+                        <div class="why-choose-title" style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Financial visibility via QuickBooks</div>
+                        <div class="why-choose-subtitle" style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">Sync transactions for accurate financial reporting.</div>
                     </div>
                 </div>
             </div>
