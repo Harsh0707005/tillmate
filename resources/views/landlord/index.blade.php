@@ -1493,6 +1493,27 @@
         flex-shrink: 0;
     }
     
+    /* Fix tick icons to be perfectly circular on all screens */
+    .feature-accordion-item div[style*="width: 20px"][style*="height: 20px"][style*="border-radius: 50%"] {
+        width: 20px !important;
+        height: 20px !important;
+        min-width: 20px !important;
+        min-height: 20px !important;
+        max-width: 20px !important;
+        max-height: 20px !important;
+        border-radius: 50% !important;
+        aspect-ratio: 1 / 1 !important;
+        flex-shrink: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+    
+    /* Fix Outcome div to be rectangle with 16px border-radius on all screens */
+    .feature-accordion-item div[style*="background: #EDF7F5"][style*="border-radius: 50px"] {
+        border-radius: 16px !important;
+    }
+    
     @media (max-width: 1024px) {
         section[style*="padding-left: 120px"] {
             padding-left: 40px !important;
@@ -1501,17 +1522,49 @@
     }
     
     @media (max-width: 768px) {
+        /* Features Deep-dives title visibility */
+        .features-deepdive-title {
+            width: 100% !important;
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+        }
+        
+        .features-deepdive-title > div {
+            font-size: 24px !important;
+            text-align: center !important;
+        }
+        
         .feature-accordion-item {
             padding: 16px !important;
         }
         
+        /* Hide desktop image container on mobile */
         #feature-image-container {
-            display: none;
+            display: none !important;
+        }
+        
+        /* Show mobile image containers */
+        .feature-mobile-image {
+            display: block !important;
+            width: 100% !important;
+            margin-top: 24px !important;
+            border-radius: 16px !important;
+            overflow: hidden !important;
+            background: #F9FBFC !important;
+        }
+        
+        .feature-accordion-item:not(.active) .feature-mobile-image {
+            display: none !important;
         }
         
         section[style*="padding-left: 120px"] {
             padding-left: 20px !important;
             padding-right: 20px !important;
+        }
+        
+        /* Stack layout on mobile */
+        section[id="product"] > div > div[style*="justify-content: flex-start"] {
+            flex-direction: column !important;
         }
         
         .feature-overlay {
@@ -1528,6 +1581,32 @@
         .feature-overlay div[style*="font-size: 28px"] {
             font-size: 20px !important;
             line-height: 28px !important;
+        }
+        
+        /* Fix tick icons to be perfectly circular */
+        .feature-accordion-item div[style*="width: 20px"][style*="height: 20px"][style*="border-radius: 50%"] {
+            width: 20px !important;
+            height: 20px !important;
+            min-width: 20px !important;
+            min-height: 20px !important;
+            max-width: 20px !important;
+            max-height: 20px !important;
+            border-radius: 50% !important;
+            aspect-ratio: 1 / 1 !important;
+            flex-shrink: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        
+        /* Fix Outcome div to be rectangle with 16px border-radius */
+        .feature-accordion-item div[style*="background: #EDF7F5"][style*="border-radius: 50px"] {
+            border-radius: 16px !important;
+        }
+        
+        /* Show mobile image for active card on page load */
+        .feature-accordion-item.active .feature-mobile-image {
+            display: block !important;
         }
     }
     
@@ -2340,7 +2419,7 @@
     <!-- Features Deep-dives Section -->
     <section id="product" style="align-self: stretch; padding-left: 120px; padding-right: 120px; padding-top: 100px; padding-bottom: 100px; background: white; overflow: hidden;">
         <div style="max-width: 1440px; margin: 0 auto; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 80px; display: flex">
-            <div style="display: flex; width: 1240px; justify-content: center; align-items: center; margin: 0 auto;">
+            <div class="features-deepdive-title" style="display: flex; width: 1240px; justify-content: center; align-items: center; margin: 0 auto;">
                 <div style="color: var(--Text-Color-Primary-Text, #111); font-family: Poppins; font-size: 34px; font-style: normal; font-weight: 500; line-height: 110%; letter-spacing: -0.68px; word-wrap: break-word">Features Deep-dives</div>
             </div>
 
@@ -2421,6 +2500,18 @@
                                 <div style="flex: 1 1 0"><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 600;">Outcome:</span><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 400;"> Shorter lines, easier training.</span></div>
                             </div>
                         </div>
+                        
+                        <!-- Mobile Image Container -->
+                        <div class="feature-mobile-image" data-feature="pos" style="display: none; width: 100%; height: 400px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; margin-top: 24px;">
+                            <img src="{{url('/')}}/landlord/images/features_deepdive_pos.jpg" alt="Point-of-Sale" style="width: 100%; height: 100%; object-fit: cover;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #F8FBFC 16.36%, rgba(248, 251, 252, 0.00) 100%); pointer-events: none; z-index: 1;"></div>
+                            <div class="feature-overlay" data-feature="pos" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
+                                <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 34px; word-wrap: break-word">Point-of-Sale</div>
+                                    <div style="color: #9A9A9A; font-size: 18px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">An intuitive checkout built to handle real-world retail.</div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Payments -->
@@ -2477,6 +2568,18 @@
                                 </div>
                             </div>
                             <div style="align-self: stretch; color: #969696; font-size: 16px; font-family: Poppins; font-weight: 400;">Your shop gets one payment layer — simple, seamless, regional.</div>
+                        </div>
+                        
+                        <!-- Mobile Image Container -->
+                        <div class="feature-mobile-image" data-feature="payments" style="display: none; width: 100%; height: 400px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; margin-top: 24px;">
+                            <img src="{{url('/')}}/landlord/images/features_deepdive_payments.jpg" alt="Payments" style="width: 100%; height: 100%; object-fit: cover;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #F8FBFC 16.36%, rgba(248, 251, 252, 0.00) 100%); pointer-events: none; z-index: 1;"></div>
+                            <div class="feature-overlay" data-feature="payments" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
+                                <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 34px; word-wrap: break-word">Payments</div>
+                                    <div style="color: #9A9A9A; font-size: 18px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Accept payments anywhere—fast and secure.</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -2562,6 +2665,18 @@
                                 <div style="flex: 1 1 0"><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 600;">Outcome:</span><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 400;"> New revenue lines without cash investment.</span></div>
                             </div>
                         </div>
+                        
+                        <!-- Mobile Image Container -->
+                        <div class="feature-mobile-image" data-feature="digital-products" style="display: none; width: 100%; height: 400px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; margin-top: 24px;">
+                            <img src="{{url('/')}}/landlord/images/features_deepdive_digital_products_marketplace.jpg" alt="Digital Products Marketplace" style="width: 100%; height: 100%; object-fit: cover;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #F8FBFC 16.36%, rgba(248, 251, 252, 0.00) 100%); pointer-events: none; z-index: 1;"></div>
+                            <div class="feature-overlay" data-feature="digital-products" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
+                                <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 34px; word-wrap: break-word">Digital Products Marketplace</div>
+                                    <div style="color: #9A9A9A; font-size: 18px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Unlock instant access to a massive digital catalog.</div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Inventory Intelligence -->
@@ -2635,6 +2750,18 @@
                             </div>
                             <div style="align-self: stretch; padding: 8px 16px; background: #EDF7F5; border-radius: 50px; justify-content: center; align-items: center; gap: 4px; display: flex">
                                 <div style="flex: 1 1 0"><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 600;">Outcome:</span><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 400;"> Less spoilage. More margin. Zero blind spots.</span></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Mobile Image Container -->
+                        <div class="feature-mobile-image" data-feature="inventory" style="display: none; width: 100%; height: 400px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; margin-top: 24px;">
+                            <img src="{{url('/')}}/landlord/images/features_deepdive_inventory_intelligence.jpg" alt="Inventory Intelligence" style="width: 100%; height: 100%; object-fit: cover;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #F8FBFC 16.36%, rgba(248, 251, 252, 0.00) 100%); pointer-events: none; z-index: 1;"></div>
+                            <div class="feature-overlay" data-feature="inventory" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
+                                <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 34px; word-wrap: break-word">Inventory Intelligence</div>
+                                    <div style="color: #9A9A9A; font-size: 18px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Stay stocked and cut losses with smart inventory tracking.</div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -2712,6 +2839,18 @@
                                 <div style="flex: 1 1 0"><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 600;">Outcome:</span><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 400;"> An AI partner that grows your business without replacing your team.</span></div>
                             </div>
                         </div>
+                        
+                        <!-- Mobile Image Container -->
+                        <div class="feature-mobile-image" data-feature="tilly" style="display: none; width: 100%; height: 400px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; margin-top: 24px;">
+                            <img src="{{url('/')}}/landlord/images/features_deepdive_tilly.jpg" alt="AI Assistant — Tilly" style="width: 100%; height: 100%; object-fit: cover;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #F8FBFC 16.36%, rgba(248, 251, 252, 0.00) 100%); pointer-events: none; z-index: 1;"></div>
+                            <div class="feature-overlay" data-feature="tilly" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
+                                <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 34px; word-wrap: break-word">AI Assistant — Tilly</div>
+                                    <div style="color: #9A9A9A; font-size: 18px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Let AI guide smarter, faster business moves.</div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Staff & Permissions -->
@@ -2777,6 +2916,18 @@
                             </div>
                             <div style="align-self: stretch; padding: 8px 16px; background: #EDF7F5; border-radius: 50px; justify-content: center; align-items: center; gap: 4px; display: flex">
                                 <div style="flex: 1 1 0"><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 600;">Outcome:</span><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 400;"> Run your team with trust, transparency, and accountability.</span></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Mobile Image Container -->
+                        <div class="feature-mobile-image" data-feature="staff" style="display: none; width: 100%; height: 400px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; margin-top: 24px;">
+                            <img src="{{url('/')}}/landlord/images/features_deepdive_staff.jpg" alt="Staff & Permissions" style="width: 100%; height: 100%; object-fit: cover;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #F8FBFC 16.36%, rgba(248, 251, 252, 0.00) 100%); pointer-events: none; z-index: 1;"></div>
+                            <div class="feature-overlay" data-feature="staff" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
+                                <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 34px; word-wrap: break-word">Staff & Permissions</div>
+                                    <div style="color: #9A9A9A; font-size: 18px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Manage your team with granular controls.</div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -2846,6 +2997,18 @@
                                 <div style="flex: 1 1 0"><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 600;">Outcome:</span><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 400;"> Real data. Real decisions. Real growth.</span></div>
                             </div>
                         </div>
+                        
+                        <!-- Mobile Image Container -->
+                        <div class="feature-mobile-image" data-feature="reporting" style="display: none; width: 100%; height: 400px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; margin-top: 24px;">
+                            <img src="{{url('/')}}/landlord/images/features_deepdive_reporting.jpg" alt="Reporting & Insights" style="width: 100%; height: 100%; object-fit: cover;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #F8FBFC 16.36%, rgba(248, 251, 252, 0.00) 100%); pointer-events: none; z-index: 1;"></div>
+                            <div class="feature-overlay" data-feature="reporting" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
+                                <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 34px; word-wrap: break-word">Reporting & Insights</div>
+                                    <div style="color: #9A9A9A; font-size: 18px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Track smarter with real-time analytics.</div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Accounting Sync — QuickBooks -->
@@ -2903,6 +3066,18 @@
                             </div>
                             <div style="align-self: stretch; padding: 8px 16px; background: #EDF7F5; border-radius: 50px; justify-content: center; align-items: center; gap: 4px; display: flex">
                                 <div style="flex: 1 1 0"><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 600;">Outcome:</span><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 400;"> Stop double-entering your sales. Tax prep is done for you.</span></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Mobile Image Container -->
+                        <div class="feature-mobile-image" data-feature="quickbooks" style="display: none; width: 100%; height: 400px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; margin-top: 24px;">
+                            <img src="{{url('/')}}/landlord/images/features_deepdive_quickbooks.png" alt="Accounting Sync — QuickBooks" style="width: 100%; height: 100%; object-fit: cover;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #F8FBFC 16.36%, rgba(248, 251, 252, 0.00) 100%); pointer-events: none; z-index: 1;"></div>
+                            <div class="feature-overlay" data-feature="quickbooks" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
+                                <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 34px; word-wrap: break-word">Accounting Sync — QuickBooks</div>
+                                    <div style="color: #9A9A9A; font-size: 18px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Keep books clean with automatic syncing.</div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -2970,6 +3145,18 @@
                             </div>
                             <div style="align-self: stretch; padding: 8px 16px; background: #EDF7F5; border-radius: 50px; justify-content: center; align-items: center; gap: 4px; display: flex">
                                 <div style="flex: 1 1 0"><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 600;">Outcome:</span><span style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 400;"> Fresher catalog. Better margins. Zero upfront risk.</span></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Mobile Image Container -->
+                        <div class="feature-mobile-image" data-feature="wholesale" style="display: none; width: 100%; height: 400px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; margin-top: 24px;">
+                            <img src="{{url('/')}}/landlord/images/features_deepdive_wholesale.jpg" alt="Wholesale Marketplace" style="width: 100%; height: 100%; object-fit: cover;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #F8FBFC 16.36%, rgba(248, 251, 252, 0.00) 100%); pointer-events: none; z-index: 1;"></div>
+                            <div class="feature-overlay" data-feature="wholesale" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
+                                <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+                                    <div style="color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 34px; word-wrap: break-word">Wholesale Marketplace</div>
+                                    <div style="color: #9A9A9A; font-size: 18px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Reordering stock inside the app saves us hours every week.</div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -5692,6 +5879,7 @@
                 var $item = $(this);
                 var feature = $item.data('feature');
                 var isActive = $item.hasClass('active');
+                var isMobile = window.innerWidth <= 768;
                 
                 // If clicking on active item, collapse it
                 if (isActive) {
@@ -5700,6 +5888,11 @@
                     // Show plus, hide cross
                     $item.find('.icon-plus').css('opacity', '1');
                     $item.find('.icon-cross').css('opacity', '0');
+                    
+                    // Hide mobile image for this card
+                    if (isMobile) {
+                        $item.find('.feature-mobile-image').slideUp(300);
+                    }
                     return;
                 }
                 
@@ -5708,6 +5901,11 @@
                 
                 // Hide all content sections
                 $('.feature-accordion-item .feature-content').slideUp(300);
+                
+                // Hide all mobile images
+                if (isMobile) {
+                    $('.feature-mobile-image').slideUp(300);
+                }
                 
                 // Reset all icons to plus (show plus, hide cross)
                 $('.feature-accordion-item .icon-plus').css('opacity', '1');
@@ -5740,21 +5938,54 @@
                 };
                 
                 var newImage = imageMap[feature];
-                if (newImage) {
-                    var $img = $('#feature-image');
-                    var baseUrl = '{{url("/")}}/landlord/images/';
-                    
-                    // Fade out image, change src, fade in
-                    $img.css('opacity', '0');
-                    setTimeout(function() {
-                        $img.attr('src', baseUrl + newImage);
-                        $img.css('opacity', '1');
-                    }, 300);
-                }
                 
-                // Switch text overlays
-                $('.feature-overlay').css('opacity', '0');
-                $('.feature-overlay[data-feature="' + feature + '"]').css('opacity', '1');
+                if (isMobile) {
+                    // Mobile: Show image below the expanded card
+                    var $mobileImage = $item.find('.feature-mobile-image[data-feature="' + feature + '"]');
+                    if ($mobileImage.length > 0) {
+                        $mobileImage.slideDown(300);
+                    }
+                } else {
+                    // Desktop: Update the main image container
+                    if (newImage) {
+                        var $img = $('#feature-image');
+                        var baseUrl = '{{url("/")}}/landlord/images/';
+                        
+                        // Fade out image, change src, fade in
+                        $img.css('opacity', '0');
+                        setTimeout(function() {
+                            $img.attr('src', baseUrl + newImage);
+                            $img.css('opacity', '1');
+                        }, 300);
+                    }
+                    
+                    // Switch text overlays
+                    $('.feature-overlay').css('opacity', '0');
+                    $('.feature-overlay[data-feature="' + feature + '"]').css('opacity', '1');
+                }
+            });
+            
+            // Initialize mobile images on page load
+            function initMobileImages() {
+                if (window.innerWidth <= 768) {
+                    // Show mobile image for active card
+                    $('.feature-accordion-item.active .feature-mobile-image').show();
+                    // Hide desktop image container
+                    $('#feature-image-container').hide();
+                } else {
+                    // Hide all mobile images
+                    $('.feature-mobile-image').hide();
+                    // Show desktop image container
+                    $('#feature-image-container').show();
+                }
+            }
+            
+            // Initialize on page load
+            initMobileImages();
+            
+            // Handle window resize
+            $(window).on('resize', function() {
+                initMobileImages();
             });
 
         })(jQuery);
