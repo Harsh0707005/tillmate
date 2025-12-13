@@ -774,6 +774,89 @@
             left: 10vw !important;
             top: -100px !important;
         }
+        
+        /* ===== GET STARTED IN MINUTES SECTION MOBILE OPTIMIZATION ===== */
+        .get-started-section {
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+            padding-top: 60px !important;
+            padding-bottom: 60px !important;
+            gap: 40px !important;
+        }
+        
+        /* Get started header - mobile */
+        .get-started-header {
+            width: 100% !important;
+        }
+        
+        .get-started-header > div:first-child {
+            font-size: 24px !important;
+            line-height: 30px !important;
+        }
+        
+        .get-started-description {
+            width: 100% !important;
+            max-width: 100% !important;
+            font-size: 16px !important;
+            line-height: 24px !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        
+        /* Get started cards container - stack vertically on mobile */
+        .get-started-cards-container {
+            flex-direction: column !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            gap: 24px !important;
+            align-items: stretch !important;
+            overflow-x: hidden !important;
+        }
+        
+        /* Get started cards - full width on mobile */
+        .get-started-card {
+            width: 100% !important;
+            flex: 1 1 auto !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+        }
+        
+        /* Hide arrow connectors on mobile (or make them vertical) */
+        .get-started-arrow {
+            display: none !important;
+        }
+        
+        /* Ensure no horizontal scroll */
+        .get-started-section,
+        .get-started-cards-container,
+        .get-started-card {
+            overflow-x: hidden !important;
+        }
+        
+        /* Fix any internal elements that might cause overflow */
+        .get-started-card > div {
+            max-width: 100% !important;
+            overflow-x: hidden !important;
+        }
+        
+        /* Fix absolute positioned elements inside cards */
+        .get-started-card div[style*="position: absolute"] {
+            max-width: calc(100% - 48px) !important;
+        }
+        
+        /* Ensure step cards content doesn't overflow */
+        .get-started-card div[style*="padding-left: 24px"] {
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+        }
+        
+        /* Fix step badge container */
+        .get-started-card div[style*="background: #F1F6F8"] {
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+            gap: 0 !important;
+            justify-content: center !important;
+        }
     }
     
     /* Desktop: Feature cards second row - responsive row layout */
@@ -3401,15 +3484,15 @@
     <!-- End Integration Section -->
 
     <!-- Get Started in Minutes Section -->
-    <section style="width:100%; align-self: stretch; padding-left: 120px; padding-right: 120px; padding-top: 100px; padding-bottom: 100px; background: white; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: center; gap: 69px; display: inline-flex">
-        <div style="flex-direction: column; justify-content: flex-start; align-items: center; gap: 16px; display: flex">
+    <section class="get-started-section" style="width:100%; align-self: stretch; padding-left: 120px; padding-right: 120px; padding-top: 100px; padding-bottom: 100px; background: white; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: center; gap: 69px; display: inline-flex">
+        <div class="get-started-header" style="flex-direction: column; justify-content: flex-start; align-items: center; gap: 16px; display: flex">
             <div style="align-self: stretch; text-align: center; color: #042F2F; font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 40.80px; word-wrap: break-word">Get Started in Minutes</div>
-            <div style="width: 756px; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">Setting up your store is quick and effortless—just three simple steps to start selling and managing your business with ease.</div>
+            <div class="get-started-description" style="width: 756px; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">Setting up your store is quick and effortless—just three simple steps to start selling and managing your business with ease.</div>
         </div>
         
-        <div style="align-self: stretch; justify-content: flex-start; align-items: stretch; display: flex; flex-direction: row;">
+        <div class="get-started-cards-container" style="align-self: stretch; justify-content: flex-start; align-items: stretch; display: flex; flex-direction: row;">
             <!-- Step 1: Create Account -->
-            <div style="flex: 1 1 0; background: #F9FBFC; overflow: hidden; border-radius: 24px; outline: 1px #E1E1E1 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
+            <div class="get-started-card" style="flex: 1 1 0; background: #F9FBFC; overflow: hidden; border-radius: 24px; outline: 1px #E1E1E1 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
                 <div style="flex: 1 1 auto; align-self: stretch; padding-left: 24px; padding-right: 24px; padding-top: 40px; padding-bottom: 40px; box-shadow: 0px 1px 3px rgba(47, 43, 67, 0.10); overflow: hidden; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 24px; display: flex">
                     <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                         <div style="align-self: stretch; color: var(--Text-Color-Primary-Text, #111111); font-size: 32px; font-family: Poppins; font-weight: 500; line-height: 35.20px; word-wrap: break-word">Create Account</div>
@@ -3453,7 +3536,7 @@
             </div>
             
             <!-- Arrow Connector 1 -->
-            <div style="width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; align-self: center; z-index: 10; margin-left: -10px; margin-right: -10px;">
+            <div class="get-started-arrow" style="width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; align-self: center; z-index: 10; margin-left: -10px; margin-right: -10px;">
                 <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 42 42" fill="none">
                     <rect width="42" height="42" rx="21" fill="#6F97AC"/>
                     <path d="M14 21H28M28 21L21 14M28 21L21 28" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3461,7 +3544,7 @@
             </div>
             
             <!-- Step 2: Configure Shop -->
-            <div style="flex: 1 1 0; background: #F9FBFC; overflow: hidden; border-radius: 24px; outline: 1px #E1E1E1 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
+            <div class="get-started-card" style="flex: 1 1 0; background: #F9FBFC; overflow: hidden; border-radius: 24px; outline: 1px #E1E1E1 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
                 <div style="flex: 1 1 auto; align-self: stretch; padding-left: 24px; padding-right: 24px; padding-top: 40px; padding-bottom: 40px; box-shadow: 0px 1px 3px rgba(47, 43, 67, 0.10); overflow: hidden; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 24px; display: flex">
                     <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                         <div style="align-self: stretch; color: var(--Text-Color-Primary-Text, #111111); font-size: 32px; font-family: Poppins; font-weight: 500; line-height: 35.20px; word-wrap: break-word">Configure Shop</div>
@@ -3527,7 +3610,7 @@
             </div>
             
             <!-- Arrow Connector 2 -->
-            <div style="width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; align-self: center; z-index: 10; margin-left: -10px; margin-right: -10px;">
+            <div class="get-started-arrow" style="width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; align-self: center; z-index: 10; margin-left: -10px; margin-right: -10px;">
                 <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 42 42" fill="none">
                     <rect width="42" height="42" rx="21" fill="#6F97AC"/>
                     <path d="M14 21H28M28 21L21 14M28 21L21 28" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3535,7 +3618,7 @@
             </div>
             
             <!-- Step 3: Start Selling -->
-            <div style="flex: 1 1 0; background: #F9FBFC; overflow: hidden; border-radius: 24px; outline: 1px #E1E1E1 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
+            <div class="get-started-card" style="flex: 1 1 0; background: #F9FBFC; overflow: hidden; border-radius: 24px; outline: 1px #E1E1E1 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
                 <div style="flex: 1 1 auto; align-self: stretch; padding-left: 24px; padding-right: 24px; padding-top: 40px; padding-bottom: 40px; box-shadow: 0px 1px 3px rgba(47, 43, 67, 0.10); overflow: hidden; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 24px; display: flex">
                     <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                         <div style="align-self: stretch; color: var(--Text-Color-Primary-Text, #111111); font-size: 32px; font-family: Poppins; font-weight: 500; line-height: 35.20px; word-wrap: break-word">Start Selling</div>
