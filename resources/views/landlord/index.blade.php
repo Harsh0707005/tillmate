@@ -546,12 +546,12 @@
             max-width: 220px !important;
             flex-shrink: 0 !important;
             height: auto !important;
-            min-height: 180px !important;
+            /* min-height: 180px !important; */
             scroll-snap-align: start !important;
         }
         
         .pricing-card-wrapper > div[style*="width: 270px"] {
-            width: 220px !important;
+            /* width: 220px !important; */
         }
         
         /* Reduce font sizes for mobile */
@@ -1063,6 +1063,133 @@
             letter-spacing: -0.32px !important;
             opacity: 0.75 !important;
             text-align: left !important;
+        }
+        
+        /* ===== PRICING SECTION MOBILE OPTIMIZATION ===== */
+        .pricing-section {
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+            padding-top: 60px !important;
+            padding-bottom: 60px !important;
+            gap: 40px !important;
+        }
+        
+        /* Pricing header */
+        .pricing-section > div:nth-child(3) > div:nth-child(2) {
+            font-size: 24px !important;
+            line-height: 30px !important;
+        }
+        
+        .pricing-section > div:nth-child(3) > div:nth-child(3) {
+            font-size: 14px !important;
+            line-height: 22px !important;
+            width: 100% !important;
+        }
+        
+        /* Pricing container - enable horizontal scroll */
+        .pricing-container {
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+            width: 100% !important;
+            padding-bottom: 20px !important;
+        }
+        
+        /* Hide "What You Get" column on mobile */
+        .pricing-cards-row > div:first-child {
+            display: none !important;
+        }
+        
+        /* Pricing cards row - horizontal layout */
+        .pricing-cards-row {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            gap: 16px !important;
+            width: max-content !important;
+        }
+        
+        /* Individual pricing card - mobile layout */
+        .pricing-card-wrapper {
+            width: 270px !important;
+            min-width: 270px !important;
+            height: auto !important;
+            flex-shrink: 0 !important;
+        }
+        
+        /* Disable hover effects on mobile */
+        .pricing-card-wrapper:hover {
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        
+        /* Remove transition on mobile */
+        .pricing-card-wrapper {
+            transition: none !important;
+        }
+        
+        /* Card inner content - full width and height */
+        .pricing-card-wrapper > div[style*="padding: 32px"] {
+            width: 100% !important;
+            height: 100% !important;
+            padding: 16px !important;
+            gap: 16px !important;
+            position: relative !important;
+            left: 0 !important;
+            top: 0 !important;
+        }
+        
+        /* Plan name pill */
+        .pricing-card-wrapper div[style*="padding-left: 12px"][style*="padding-right: 12px"] {
+            padding: 6px 12px !important;
+            border-radius: 26px !important;
+            background: #EEE !important;
+        }
+        
+        /* Plan price */
+        .pricing-card-wrapper div[style*="font-size: 28px"] {
+            color: var(--Plantation-950, #042F2F) !important;
+            font-family: Poppins !important;
+            font-size: 28px !important;
+            font-style: normal !important;
+            font-weight: 500 !important;
+            line-height: 120% !important;
+            letter-spacing: -0.28px !important;
+        }
+        
+        /* Plan description */
+        .pricing-card-wrapper div[style*="font-size: 14px"] {
+            align-self: stretch !important;
+            color: var(--Plantation-950, #042F2F) !important;
+            font-family: "Instrument Sans" !important;
+            font-size: 14px !important;
+            font-style: normal !important;
+            font-weight: 400 !important;
+            line-height: 160% !important;
+        }
+        
+        /* Hide desktop feature comparison table on mobile */
+        .pricing-features-table {
+            display: none !important;
+        }
+        
+        /* Show mobile plan details */
+        .mobile-plan-details {
+            display: flex !important;
+            width: 270px !important;
+            min-width: 270px !important;
+        }
+        
+        /* Mobile plan details spacing */
+        .mobile-plan-details > div:nth-child(odd):not([style*="background: #DCDCDC"]) {
+            margin-top: 24px !important;
+            margin-bottom: 24px !important;
+        }
+        
+        /* Plan container for mobile */
+        .pricing-plan-container {
+            width: 270px !important;
+            min-width: 270px !important;
+            flex-shrink: 0 !important;
         }
     }
     
@@ -2043,6 +2170,30 @@
             .pricing-card-wrapper:hover {
                 transform: translateY(-4px);
                 box-shadow: 0px 8px 24px rgba(0, 100, 235, 0.15);
+            }
+            
+            /* Synchronized scrolling containers */
+            .pricing-scroll-container {
+                scrollbar-width: none; /* Firefox */
+                -ms-overflow-style: none; /* IE and Edge */
+                box-sizing: border-box;
+            }
+            
+            .pricing-scroll-container::-webkit-scrollbar {
+                display: none; /* Chrome, Safari, Opera */
+            }
+            
+            /* Ensure both containers have same width calculation */
+            .pricing-scroll-container,
+            .pricing-features-table {
+                width: 100%;
+                box-sizing: border-box;
+            }
+            
+            /* Ensure cards row and table inner container have matching padding */
+            .pricing-cards-row,
+            .pricing-features-table > div {
+                box-sizing: border-box;
             }
             
             @media (max-width: 1024px) {
@@ -4359,12 +4510,14 @@
         <div class="pricing-container" style="width: 100%; max-width: 1440px; position: relative; z-index: 1;">
             <!-- Pricing Cards Row -->
             <div class="pricing-cards-wrapper" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex;">
-                <div class="pricing-cards-row" style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 40px; display: flex; flex-wrap: wrap;">
-                    <!-- "What You Get" Column -->
-                    <div style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex;">
-                        <div style="align-self: stretch; color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">What You Get</div>
-                        <div style="align-self: stretch; color: #7C7C7C; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Choose the perfect plan to suit your needs.</div>
-                            </div>
+                <!-- Horizontal scroll container for cards -->
+                <div class="pricing-scroll-container" style="width: 100%; overflow-x: auto;">
+                    <div class="pricing-cards-row" style="padding-left: 24px; padding-right: 24px; min-width: max-content; justify-content: flex-start; align-items: flex-start; gap: 40px; display: flex;">
+                        <!-- "What You Get" Column -->
+                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; flex-shrink: 0;">
+                            <div style="align-self: stretch; color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">What You Get</div>
+                            <div style="align-self: stretch; color: #7C7C7C; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Choose the perfect plan to suit your needs.</div>
+                                </div>
                     
                     <!-- Package Cards -->
                     @php
@@ -4377,10 +4530,11 @@
                         $is_plus = stripos(strtolower($package->name), 'plus') !== false || stripos(strtolower($package->name), 'pro') !== false;
                         $is_premium = stripos(strtolower($package->name), 'premium') !== false || stripos(strtolower($package->name), 'max') !== false;
                     ?>
-                    <div class="pricing-card-wrapper" data-package-id="{{ $package->id }}" data-free="{{ $package->is_free_trial ? 1 : 0 }}" style="width: 270px; height: 197px; position: relative; overflow: hidden; border-radius: 20px; border: 1px solid transparent; cursor: pointer; transition: all 0.3s ease;">
+                    <div class="pricing-plan-container" style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px; flex-shrink: 0;">
+                        <!-- Plan Price Card -->
+                        <div class="pricing-card-wrapper" data-package-id="{{ $package->id }}" data-free="{{ $package->is_free_trial ? 1 : 0 }}" style="width: 270px; height: 197px; position: relative; overflow: hidden; border-radius: 20px; border: 1px solid transparent; cursor: pointer; transition: all 0.3s ease;">
                         @if($is_plus)
                         <!-- Plus Plan - Light Background (Same as Basic/Premium) -->
-                        <div style="width: 199px; height: 199px; left: 124px; top: -78px; position: absolute; background: linear-gradient(90deg, #0F3834 0%, #11B1BB 100%); pointer-events: none;"></div>
                         <div style="width: 270px; padding: 32px; left: 0px; top: 0px; position: absolute; background: white; border-radius: 20px; outline: 1px white solid; outline-offset: -1px; backdrop-filter: blur(36px); flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex;">
                             <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex">
                                 <div style="padding-left: 12px; padding-right: 12px; padding-top: 6px; padding-bottom: 6px; background: #EEEEEE; border-radius: 26px; justify-content: center; align-items: center; gap: 10px; display: inline-flex">
@@ -4392,7 +4546,6 @@
                         </div>
                         @else
                         <!-- Basic/Premium Plan - Light Background -->
-                        <div style="width: 199px; height: 199px; left: 124px; top: -78px; position: absolute; background: linear-gradient(90deg, #0F3834 0%, #11B1BB 100%); pointer-events: none;"></div>
                         <div style="width: 270px; padding: 32px; left: 0px; top: 0px; position: absolute; background: white; border-radius: 20px; outline: 1px white solid; outline-offset: -1px; backdrop-filter: blur(36px); flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex;">
                             <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex">
                                 <div style="padding-left: 12px; padding-right: 12px; padding-top: 6px; padding-bottom: 6px; background: #EEEEEE; border-radius: 26px; justify-content: center; align-items: center; gap: 10px; display: inline-flex">
@@ -4403,12 +4556,80 @@
                             <div style="align-self: stretch; color: #042F2F; font-size: 14px; font-family: Instrument Sans; font-weight: 400; line-height: 22.40px; word-wrap: break-word">{{ $package->description ?? ($is_premium ? 'Tailored for large organizations with specific needs.' : 'Ideal for small teams looking to manage limited projects.') }}</div>
                         </div>
                         @endif
+                        </div>
+                        
+                        <!-- Mobile Plan Details Card -->
+                        <div class="mobile-plan-details" style="display: none; padding: 24px 16px; flex-direction: column; align-items: center; gap: 24px; align-self: stretch; border-radius: 16px; border: 1px solid #DCDCDC; background: #FFF; box-shadow: 0 26.956px 31.103px -23.846px rgba(39, 44, 48, 0.10), 0 14.515px 41.471px 0 rgba(39, 44, 48, 0.05), 0 0 0 1.037px rgba(39, 44, 48, 0.10), 0 4.147px 9.331px 0 rgba(39, 44, 48, 0.07);">
+                            
+                            <!-- Free Trial -->
+                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">7 Days Free Trial</div>
+                            <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
+                            
+                            <!-- Inventory -->
+                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
+                                @if($index == 0)
+                                    Limited Inventory
+                                @else
+                                    Full Inventory Management
+                                @endif
+                            </div>
+                            <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
+                            
+                            <!-- Staff -->
+                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
+                                @if($index == 0)
+                                    1 Staff
+                                @elseif($index == 1)
+                                    5 Staff
+                                @else
+                                    Unlimited Staff
+                                @endif
+                            </div>
+                            <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
+                            
+                            <!-- Reports -->
+                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
+                                @if($is_premium)
+                                    Unlimited Reports
+                                @else
+                                    Limited Report
+                                @endif
+                            </div>
+                            <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
+                            
+                            <!-- Support -->
+                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
+                                @if($index == 0)
+                                    Limited Support
+                                @elseif($index == 1)
+                                    Email + WhatsApp Support
+                                @else
+                                    Priority + WhatsApp Support
+                                @endif
+                            </div>
+                            <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
+                            
+                            <!-- AI Insight -->
+                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
+                                @if($is_premium)
+                                    AI Insight
+                                @else
+                                    No AI Insight
+                                @endif
+                            </div>
+                            <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
+                            
+                            <!-- QuickBooks -->
+                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">QuickBooks Integration</div>
+                        </div>
                     </div>
                     @endforeach
                 </div>
+                </div>
                 
                 <!-- Feature Comparison Table -->
-                <div class="pricing-features-table" style="align-self: stretch; padding-left: 24px; padding-right: 24px; background: white; box-shadow: 0px 4.147058963775635px 9.33088207244873px rgba(39, 44, 48, 0.07); border-radius: 16px; outline: 10px rgba(255, 255, 255, 0.14) solid; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 40px; display: flex;">
+                <div class="pricing-features-table" style="width: 100%; align-self: stretch; background: white; box-shadow: 0px 4.147058963775635px 9.33088207244873px rgba(39, 44, 48, 0.07); border-radius: 16px; outline: 10px rgba(255, 255, 255, 0.14) solid; overflow-x: auto;">
+                    <div style="padding-left: 24px; padding-right: 24px; min-width: max-content; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 40px; display: flex;">
                     <div style="align-self: stretch; height: 0px; opacity: 0; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
                     @php
@@ -4427,12 +4648,12 @@
                                         @endphp
                     
                     <!-- Free Trial Row - First Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
+                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">{{ trans('file.Free Trial') }}</div>
                         </div>
                         @foreach($packages_list as $pkg)
-                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
+                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word; flex-shrink: 0;">
                             7 days
                         </div>
                         @endforeach
@@ -4440,12 +4661,12 @@
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
                     <!-- POS & Sales Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
+                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">POS & Sales</div>
                         </div>
                         @foreach($packages_list as $pkg)
-                        <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex;">
+                        <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
                             <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
                                     <path d="M6.82142 10.8216L12.875 4.768C13.0178 4.62514 13.1845 4.55371 13.375 4.55371C13.5655 4.55371 13.7321 4.62514 13.875 4.768C14.0178 4.91085 14.0893 5.08062 14.0893 5.27728C14.0893 5.47395 14.0178 5.64347 13.875 5.78585L7.32142 12.3573C7.17856 12.5001 7.01189 12.5716 6.82142 12.5716C6.63094 12.5716 6.46428 12.5001 6.32142 12.3573L3.24999 9.28585C3.10713 9.143 3.03856 8.97347 3.04427 8.77728C3.04999 8.58109 3.12451 8.41133 3.26785 8.268C3.41118 8.12466 3.58094 8.05323 3.77713 8.05371C3.97332 8.05419 4.14285 8.12562 4.2857 8.268L6.82142 10.8216Z" fill="white"/>
@@ -4457,12 +4678,12 @@
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
                     <!-- Inventory Management Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
+                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Inventory Management</div>
                         </div>
                         @foreach($packages_list as $pkg)
-                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
+                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word; flex-shrink: 0;">
                             Full
                         </div>
                         @endforeach
@@ -4470,12 +4691,12 @@
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
                     <!-- Staff Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
+                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Staff</div>
                         </div>
                         @foreach($packages_list as $pkg)
-                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
+                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word; flex-shrink: 0;">
                             @if($pkg->number_of_employee == 1)
                                 1
                             @elseif($pkg->number_of_employee && $pkg->number_of_employee > 1)
@@ -4489,13 +4710,13 @@
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
                     <!-- Report Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
+                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Report</div>
                         </div>
                         @foreach($packages_list as $index => $pkg)
                         <?php $pkg_features = json_decode($pkg->features); ?>
-                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
+                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word; flex-shrink: 0;">
                             @php
                                 $has_reports = false;
                                 foreach($all_features as $key => $feature) {
@@ -4519,12 +4740,12 @@
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
                     <!-- Digital Product Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
+                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Digital Product</div>
                         </div>
                         @foreach($packages_list as $pkg)
-                        <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex;">
+                        <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
                             <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
                                     <path d="M6.82142 10.8216L12.875 4.768C13.0178 4.62514 13.1845 4.55371 13.375 4.55371C13.5655 4.55371 13.7321 4.62514 13.875 4.768C14.0178 4.91085 14.0893 5.08062 14.0893 5.27728C14.0893 5.47395 14.0178 5.64347 13.875 5.78585L7.32142 12.3573C7.17856 12.5001 7.01189 12.5716 6.82142 12.5716C6.63094 12.5716 6.46428 12.5001 6.32142 12.3573L3.24999 9.28585C3.10713 9.143 3.03856 8.97347 3.04427 8.77728C3.04999 8.58109 3.12451 8.41133 3.26785 8.268C3.41118 8.12466 3.58094 8.05323 3.77713 8.05371C3.97332 8.05419 4.14285 8.12562 4.2857 8.268L6.82142 10.8216Z" fill="white"/>
@@ -4536,12 +4757,12 @@
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
                     <!-- Wholesale Ordering Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
+                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Wholesale Ordering</div>
                         </div>
                         @foreach($packages_list as $pkg)
-                        <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex;">
+                        <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
                             <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
                                     <path d="M6.82142 10.8216L12.875 4.768C13.0178 4.62514 13.1845 4.55371 13.375 4.55371C13.5655 4.55371 13.7321 4.62514 13.875 4.768C14.0178 4.91085 14.0893 5.08062 14.0893 5.27728C14.0893 5.47395 14.0178 5.64347 13.875 5.78585L7.32142 12.3573C7.17856 12.5001 7.01189 12.5716 6.82142 12.5716C6.63094 12.5716 6.46428 12.5001 6.32142 12.3573L3.24999 9.28585C3.10713 9.143 3.03856 8.97347 3.04427 8.77728C3.04999 8.58109 3.12451 8.41133 3.26785 8.268C3.41118 8.12466 3.58094 8.05323 3.77713 8.05371C3.97332 8.05419 4.14285 8.12562 4.2857 8.268L6.82142 10.8216Z" fill="white"/>
@@ -4553,12 +4774,12 @@
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
                     <!-- Support Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
+                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Support</div>
                         </div>
                         @foreach($packages_list as $index => $pkg)
-                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
+                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word; flex-shrink: 0;">
                             @if($index == 0)
                                 Email
                             @elseif($index == 1)
@@ -4572,15 +4793,15 @@
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
                     <!-- AI Insight Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
+                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">AI Insight</div>
                         </div>
                         @foreach($packages_list as $pkg)
                         @php
                             $is_premium = stripos(strtolower($pkg->name), 'premium') !== false || stripos(strtolower($pkg->name), 'max') !== false;
                         @endphp
-                        <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex;">
+                        <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
                             @if($is_premium)
                             <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -4600,8 +4821,8 @@
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
                     <!-- QuickBooks Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
+                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">QuickBooks</div>
                         </div>
                         @foreach($packages_list as $pkg)
@@ -4616,7 +4837,7 @@
                             }
                             $is_premium = stripos(strtolower($pkg->name), 'premium') !== false || stripos(strtolower($pkg->name), 'max') !== false;
                         @endphp
-                        <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex;">
+                        <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
                             @if($has_quickbooks || $is_premium)
                             <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -4644,13 +4865,13 @@
                             $featureName = str_replace('Report', 'Reports', $featureName);
                             $featureName = str_replace('Accounting', 'Accounts', $featureName);
                         @endphp
-                        <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
-                            <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                        <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
+                            <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                                 <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">{!! $featureName !!}</div>
                             </div>
                             @foreach($packages_list as $pkg)
                             <?php $pkg_features = json_decode($pkg->features); ?>
-                            <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex;">
+                            <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
                                 @if(in_array($key, $pkg_features))
                                 <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -4672,12 +4893,12 @@
                             @endforeach
                     
                     <!-- Locations Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
+                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Locations</div>
                         </div>
                         @foreach($packages_list as $index => $pkg)
-                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
+                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word; flex-shrink: 0;">
                             @if($index == 0)
                                 1
                             @elseif($index == 1)
@@ -4691,12 +4912,12 @@
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
                     <!-- Products Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
+                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">{{ __('Products') }}</div>
                         </div>
                         @foreach($packages_list as $index => $pkg)
-                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
+                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word; flex-shrink: 0;">
                             @if($index == 0)
                                 Up to 50
                             @elseif($index == 1)
@@ -4710,12 +4931,12 @@
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
                     <!-- Invoices Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
+                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">{{ __('Invoices') }}</div>
                         </div>
                         @foreach($packages_list as $pkg)
-                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
+                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word; flex-shrink: 0;">
                             @if($pkg->number_of_invoice)
                                 {{ $pkg->number_of_invoice }}
                             @else
@@ -4727,12 +4948,12 @@
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
                     <!-- Users Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
+                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">{{ __('Users') }}</div>
                         </div>
                         @foreach($packages_list as $index => $pkg)
-                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
+                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word; flex-shrink: 0;">
                             @if($index == 0)
                                 3
                             @elseif($index == 1)
@@ -4746,12 +4967,12 @@
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
                     <!-- Staff Profiles Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
+                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Staff Profiles</div>
                         </div>
                         @foreach($packages_list as $index => $pkg)
-                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
+                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word; flex-shrink: 0;">
                             @if($index == 0)
                                 20
                             @elseif($index == 1)
@@ -4765,12 +4986,12 @@
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
                     <!-- Ticketing Support Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
+                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Ticketing Support</div>
                         </div>
                         @foreach($packages_list as $pkg)
-                        <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex;">
+                        <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
                             <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
                                     <path d="M6.82142 10.8216L12.875 4.768C13.0178 4.62514 13.1845 4.55371 13.375 4.55371C13.5655 4.55371 13.7321 4.62514 13.875 4.768C14.0178 4.91085 14.0893 5.08062 14.0893 5.27728C14.0893 5.47395 14.0178 5.64347 13.875 5.78585L7.32142 12.3573C7.17856 12.5001 7.01189 12.5716 6.82142 12.5716C6.63094 12.5716 6.46428 12.5001 6.32142 12.3573L3.24999 9.28585C3.10713 9.143 3.03856 8.97347 3.04427 8.77728C3.04999 8.58109 3.12451 8.41133 3.26785 8.268C3.41118 8.12466 3.58094 8.05323 3.77713 8.05371C3.97332 8.05419 4.14285 8.12562 4.2857 8.268L6.82142 10.8216Z" fill="white"/>
@@ -4782,15 +5003,15 @@
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
                     <!-- WhatsApp Support Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
+                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">WhatsApp Support</div>
                         </div>
                         @foreach($packages_list as $pkg)
                         @php
                             $is_pro_or_max = stripos(strtolower($pkg->name), 'pro') !== false || stripos(strtolower($pkg->name), 'max') !== false;
                         @endphp
-                        <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex;">
+                        <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
                             @if($is_pro_or_max)
                             <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -4810,15 +5031,15 @@
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
                     <!-- Priority Support Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex; flex-wrap: wrap;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
+                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Priority Support</div>
                         </div>
                         @foreach($packages_list as $pkg)
                         @php
                             $is_max = stripos(strtolower($pkg->name), 'max') !== false;
                         @endphp
-                        <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex;">
+                        <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
                             @if($is_max)
                             <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -4835,29 +5056,18 @@
                         </div>
                         @endforeach
                     </div>
+                    </div>
                     <div style="align-self: stretch; height: 0px; opacity: 0; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
+                    </div>
                 </div>
-            </div>
-            
-            <!-- Start Your Free Trial Button -->
-            <div id="start-trial" style="width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; margin-top: 40px; z-index: 1; gap: 12px;">
-                @if($general_setting->disable_frontend_signup)
-                    <a href="{{ url('/') }}#contact" style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; text-decoration: none; cursor: pointer;">
-                        <div style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">{{ trans('file.Contact') }}</div>
-                    </a>
-                @else
-                    <a href="{{ route('onboarding', ['package_id' => $packages->first()->id ?? 1]) }}" class="signup-btn" style="z-index:100; padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; border: none; cursor: pointer; text-decoration: none;">
-                        <div style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Start Your Free Trial</div>
-                    </a>
-                @endif
-                <div style="color: var(--Text-Color-Secondary-Text, #393939); font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 20px; word-wrap: break-word; opacity: 0.75; text-align: center;">No card required</div>
             </div>
             
             <!-- Gradient Overlay at Bottom -->
             <div style="width: 100%; height: 322px; left: 0px; bottom: 0px; position: absolute; background: linear-gradient(180deg, rgba(249, 251, 252, 0) 0%, #F9FBFC 100%); pointer-events: none;"></div>
             </div>
 
-            @foreach($packages as $package)
+            {{-- Old pricing section - commented out --}}
+            {{-- @foreach($packages as $package)
             <?php $package_features = json_decode($package->features); ?>
             <div class="pricing-m d-block d-lg-none d-xl-none mb-5">
                 <div class="d-flex justify-content-between">
@@ -4957,9 +5167,23 @@
                     </div>
                 </div>
             </div>
-            @endforeach
+            @endforeach --}}
         </div>
     </section>
+
+    <!-- Start Your Free Trial Button -->
+    <div id="start-trial" style="width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; margin-top: 40px; z-index: 1; gap: 12px; padding-left: 120px; padding-right: 120px;">
+        @if($general_setting->disable_frontend_signup)
+            <a href="{{ url('/') }}#contact" style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; text-decoration: none; cursor: pointer;">
+                <div style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">{{ trans('file.Contact') }}</div>
+            </a>
+        @else
+            <a href="{{ route('onboarding', ['package_id' => $packages->first()->id ?? 1]) }}" class="signup-btn" style="z-index:100; padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; border: none; cursor: pointer; text-decoration: none;">
+                <div style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Start Your Free Trial</div>
+            </a>
+        @endif
+        <div style="color: var(--Text-Color-Secondary-Text, #393939); font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 20px; word-wrap: break-word; opacity: 0.75; text-align: center;">No card required</div>
+    </div>
 
     <!-- Meet Tilly AI Section -->
     <section style="width: 100%; padding-left: 120px; padding-right: 120px; padding-top: 80px; padding-bottom: 80px; position: relative; background: white; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: center; gap: 80px; display: flex;">
@@ -5852,6 +6076,89 @@
             if($('.pricing-card-wrapper').length > 0) {
                 $('.pricing-card-wrapper').first().trigger('click');
             }
+
+            // Synchronize scroll between pricing cards and table
+            var $cardsScrollContainer = $('.pricing-scroll-container');
+            var $tableScrollContainer = $('.pricing-features-table');
+            var isScrolling = false;
+            
+            // Function to sync scroll positions
+            function syncScrollPositions(sourceElement, targetElement) {
+                if (!isScrolling && sourceElement.length && targetElement.length) {
+                    isScrolling = true;
+                    var scrollLeft = sourceElement.scrollLeft();
+                    targetElement.scrollLeft(scrollLeft);
+                    setTimeout(function() { isScrolling = false; }, 50);
+                }
+            }
+            
+            // Initialize alignment on page load
+            function initializeAlignment() {
+                if ($cardsScrollContainer.length && $tableScrollContainer.length) {
+                    // Get the current scroll position from table (or default to 0)
+                    var currentScroll = $tableScrollContainer.scrollLeft() || 0;
+                    // Sync both to the same position
+                    $cardsScrollContainer.scrollLeft(currentScroll);
+                    $tableScrollContainer.scrollLeft(currentScroll);
+                }
+            }
+            
+            // Function to maintain alignment (call this whenever content might change)
+            function maintainAlignment() {
+                if ($cardsScrollContainer.length && $tableScrollContainer.length) {
+                    // Use the table as the source of truth for scroll position
+                    var tableScroll = $tableScrollContainer.scrollLeft();
+                    if (Math.abs($cardsScrollContainer.scrollLeft() - tableScroll) > 1) {
+                        $cardsScrollContainer.scrollLeft(tableScroll);
+                    }
+                }
+            }
+            
+            // Initialize alignment when DOM is ready
+            initializeAlignment();
+            
+            // Maintain alignment after images load
+            $(window).on('load', function() {
+                setTimeout(initializeAlignment, 50);
+            });
+            
+            // Sync on scroll events
+            $cardsScrollContainer.on('scroll', function() {
+                syncScrollPositions($(this), $tableScrollContainer);
+            });
+            
+            $tableScrollContainer.on('scroll', function() {
+                syncScrollPositions($(this), $cardsScrollContainer);
+            });
+            
+            // Maintain alignment on window resize
+            $(window).on('resize', function() {
+                // Sync based on table scroll position (as it's the primary scrollable)
+                if ($tableScrollContainer.length) {
+                    syncScrollPositions($tableScrollContainer, $cardsScrollContainer);
+                }
+                // Re-initialize alignment after resize
+                setTimeout(initializeAlignment, 100);
+            });
+            
+            // Maintain alignment when page becomes visible (tab switching)
+            document.addEventListener('visibilitychange', function() {
+                if (!document.hidden) {
+                    setTimeout(initializeAlignment, 50);
+                }
+            });
+            
+            // Also sync after a short delay to handle any dynamic content loading
+            setTimeout(function() {
+                initializeAlignment();
+            }, 100);
+            
+            // Periodic check to ensure alignment is maintained (runs every 500ms)
+            setInterval(function() {
+                if (!isScrolling) {
+                    maintainAlignment();
+                }
+            }, 500);
 
             $("#yearly-tab").on('click', function(){
                 $('input[name=subscription_type]').val('yearly');
