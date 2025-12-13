@@ -333,25 +333,53 @@
         }
         
         /* ===== TESTIMONIALS SECTION MOBILE OPTIMIZATION ===== */
-        div[style*="padding-left: 120px"][style*="padding-right: 120px"][style*="padding-top: 100px"] {
-            padding-left: 20px !important;
-            padding-right: 20px !important;
+        #customers {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
             padding-top: 60px !important;
             padding-bottom: 60px !important;
             gap: 40px !important;
         }
         
         /* Testimonials header row */
-        div[style*="padding-left: 120px"] > div[style*="justify-content: space-between"] {
+        #customers > div[style*="justify-content: space-between"] {
             flex-direction: column !important;
             gap: 24px !important;
+            padding-left: 20px !important;
+            padding-right: 20px !important;
         }
         
         /* Testimonials heading */
-        div[style*="padding-left: 120px"] > div > div[style*="width: 549px"] {
+        #customers > div > div[style*="width: 549px"] {
             width: 100% !important;
             font-size: 24px !important;
             line-height: 30px !important;
+        }
+        
+        /* Testimonials cards container padding - mobile */
+        .testimonials-cards-container {
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+        }
+        
+        /* Ensure #customers is full width with no margins */
+        #customers {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        
+        /* Testimonials cards container - column on mobile */
+        .testimonials-cards-container {
+            flex-direction: column !important;
+            align-items: stretch !important;
+        }
+        
+        /* Testimonial cards - full width on mobile */
+        .testimonial-card {
+            width: 100% !important;
+            max-width: 100% !important;
         }
         
         /* Testimonials description */
@@ -665,6 +693,68 @@
         @media (min-width: 1025px) {
             .feature-card-second-row {
                 flex: 0 1 373px !important;
+            }
+        }
+        
+        /* Testimonials cards - row layout with wrap on desktop */
+        .testimonials-cards-container {
+            flex-direction: row !important;
+            flex-wrap: wrap !important;
+            justify-content: center !important;
+        }
+        
+        /* Testimonials header row - desktop padding */
+        #customers > div[style*="justify-content: space-between"] {
+            padding-left: 40px !important;
+            padding-right: 40px !important;
+        }
+        
+        @media (min-width: 768px) {
+            .testimonials-cards-container {
+                padding-left: 40px !important;
+                padding-right: 40px !important;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            #customers > div[style*="justify-content: space-between"] {
+                padding-left: 60px !important;
+                padding-right: 60px !important;
+            }
+            
+            .testimonials-cards-container {
+                padding-left: 60px !important;
+                padding-right: 60px !important;
+            }
+        }
+        
+        /* Ensure #customers is full width on desktop too */
+        #customers {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+        
+        .testimonial-card {
+            flex: 0 1 calc(33.333% - 16px) !important;
+            min-width: 300px !important;
+            max-width: 336px !important;
+        }
+        
+        /* On medium screens, 2 columns */
+        @media (max-width: 1024px) {
+            .testimonial-card {
+                flex: 0 1 calc(50% - 12px) !important;
+                min-width: 280px !important;
+            }
+        }
+        
+        /* On larger screens, 3 columns */
+        @media (min-width: 1025px) {
+            .testimonial-card {
+                flex: 0 1 calc(33.333% - 16px) !important;
+                max-width: 336px !important;
             }
         }
     }
@@ -2089,153 +2179,157 @@
         </div>
         
         <!-- Testimonials Section -->
-        <div id="customers" style="align-self: stretch; padding-left: 120px; padding-right: 120px; padding-top: 100px; padding-bottom: 100px; position: relative; background: var(--Base-Color-Secondary-BG, #F9FBFC); overflow: hidden; flex-direction: column; justify-content: center; align-items: center; gap: 80px; display: inline-flex">
-            <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex">
+        <div id="customers" style="width: 100%; padding-left: 0; padding-right: 0; padding-top: 100px; padding-bottom: 100px; position: relative; background: var(--Base-Color-Secondary-BG, #F9FBFC); overflow: hidden; flex-direction: column; justify-content: center; align-items: center; gap: 80px; display: inline-flex">
+            <div style="width: 100%; max-width: 1200px; padding-left: 20px; padding-right: 20px; justify-content: space-between; align-items: center; display: inline-flex">
                 <div style="width: 549px; color: var(--Text-Color-Primary-Text, #111111); font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 37.40px; word-wrap: break-word">What People Are Saying About Tillmate</div>
                 <div style="width: 464px; opacity: 0.75; color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">Tillmate helped us cut response times in half while keeping our engineers looped in—without endless Slack messages.</div>
             </div>
             
-            <div style="width: 1072px; height: 576.17px; position: relative">
-                <!-- Card 1 - Top Left -->
-                <div style="width: 336px; height: 283.99px; left: 0px; top: 0px; position: absolute; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px">
-                    <div style="width: 272px; height: 108.19px; left: 32px; top: 32px; position: absolute; overflow: hidden">
-                        <div style="left: 0px; top: 0px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word">Super Easy to Use</div>
-                        <div style="width: 260.59px; height: 64.59px; left: 0px; top: 39.80px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #363D4F; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">Tillmate makes our daily operations fast and stress-free.</div>
+            <div class="testimonials-cards-container" style="width: 100%; max-width: 1200px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; align-items: flex-start; padding-left: 20px; padding-right: 20px;">
+                <!-- Card 1 -->
+                <div class="testimonial-card" style="width: 336px; min-height: 283.99px; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px; border: 1px #E9EBF1 solid; padding: 32px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div style="flex: 1; margin-bottom: 24px;">
+                        <div style="color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word; margin-bottom: 12px;">Super Easy to Use</div>
+                        <div style="color: #363D4F; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word;">Tillmate makes our daily operations fast and stress-free.</div>
                     </div>
-                    <div style="width: 272px; height: 48px; left: 32px; top: 180.19px; position: absolute; overflow: hidden">
-                        <div style="width: 200px; height: 48px; left: 0px; top: 0px; position: absolute; overflow: hidden">
-                            <div style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute; background: #E8E4F7; overflow: hidden; border-radius: 999px">
-                                <img style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute" src="https://placehold.co/48x48" />
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 16px;">
+                            <div style="width: 48px; height: 48px; background: #E8E4F7; overflow: hidden; border-radius: 999px; flex-shrink: 0;">
+                                <img style="width: 48px; height: 48px; object-fit: cover;" src="https://placehold.co/48x48" />
                             </div>
-                            <div style="left: 64px; top: -0.09px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">Omar</div>
-                            <div style="left: 64px; top: 25.70px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #6E51E0; font-size: 12px; font-family: Poppins; font-weight: 500; letter-spacing: 0.01px; word-wrap: break-word">Fenntech</div>
+                            <div>
+                                <div style="color: #060B13; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word;">Omar</div>
+                                <div style="color: #6E51E0; font-size: 12px; font-family: Poppins; font-weight: 500; letter-spacing: 0.01px; word-wrap: break-word;">Fenntech</div>
+                            </div>
                         </div>
-                        <div style="width: 48px; height: 48px; left: 224px; top: 0px; position: absolute; background: white; overflow: hidden; border-radius: 99px; border: 1px #E9EBF1 solid; display: flex; align-items: center; justify-content: center;">
+                        <div style="width: 48px; height: 48px; background: white; overflow: hidden; border-radius: 99px; border: 1px #E9EBF1 solid; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink: 0;">
                                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" fill="#0077B5"/>
                             </svg>
                         </div>
                     </div>
-                    <div style="width: 336px; height: 283.99px; left: 0px; top: 0px; position: absolute; border-radius: 12px; border: 1px #E9EBF1 solid"></div>
                 </div>
                 
-                <!-- Card 2 - Bottom Left -->
-                <div style="width: 336px; height: 283.99px; left: 0px; top: 292.19px; position: absolute; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px">
-                    <div style="width: 272px; height: 108.19px; left: 32px; top: 32px; position: absolute; overflow: hidden">
-                        <div style="left: 0px; top: 0px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word">All-in-One Tool</div>
-                        <div style="width: 254.42px; height: 64.59px; left: 0px; top: 39.80px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #363D4F; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">Everything we need—sales, inventory, and digital products—is finally in one place.</div>
+                <!-- Card 2 -->
+                <div class="testimonial-card" style="width: 336px; min-height: 283.99px; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px; border: 1px #E9EBF1 solid; padding: 32px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div style="flex: 1; margin-bottom: 24px;">
+                        <div style="color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word; margin-bottom: 12px;">All-in-One Tool</div>
+                        <div style="color: #363D4F; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word;">Everything we need—sales, inventory, and digital products—is finally in one place.</div>
                     </div>
-                    <div style="width: 272px; height: 48px; left: 32px; top: 180.19px; position: absolute; overflow: hidden">
-                        <div style="width: 200px; height: 48px; left: 0px; top: 0px; position: absolute; overflow: hidden">
-                            <div style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute; background: #E8E4F7; overflow: hidden; border-radius: 999px">
-                                <img style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute" src="https://placehold.co/48x48" />
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 16px;">
+                            <div style="width: 48px; height: 48px; background: #E8E4F7; overflow: hidden; border-radius: 999px; flex-shrink: 0;">
+                                <img style="width: 48px; height: 48px; object-fit: cover;" src="https://placehold.co/48x48" />
                             </div>
-                            <div style="left: 64px; top: -0.10px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">Dean</div>
-                            <div style="left: 64px; top: 25.70px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #6E51E0; font-size: 12px; font-family: Poppins; font-weight: 500; letter-spacing: 0.01px; word-wrap: break-word">Hardware Express</div>
+                            <div>
+                                <div style="color: #060B13; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word;">Dean</div>
+                                <div style="color: #6E51E0; font-size: 12px; font-family: Poppins; font-weight: 500; letter-spacing: 0.01px; word-wrap: break-word;">Hardware Express</div>
+                            </div>
                         </div>
-                        <div style="width: 48px; height: 48px; left: 224px; top: 0px; position: absolute; background: white; overflow: hidden; border-radius: 99px; border: 1px #E9EBF1 solid; display: flex; align-items: center; justify-content: center;">
+                        <div style="width: 48px; height: 48px; background: white; overflow: hidden; border-radius: 99px; border: 1px #E9EBF1 solid; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink: 0;">
                                 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.98-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.98-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" fill="#E4405F"/>
                             </svg>
                         </div>
                     </div>
-                    <div style="width: 336px; height: 283.99px; left: 0px; top: 0px; position: absolute; border-radius: 12px; border: 1px #E9EBF1 solid"></div>
                 </div>
                 
-                <!-- Card 3 - Top Middle -->
-                <div style="width: 336px; height: 283.99px; left: 368px; top: 0px; position: absolute; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px">
-                    <div style="width: 272px; height: 131.99px; left: 32px; top: 32px; position: absolute; overflow: hidden">
-                        <div style="left: 0px; top: 0px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word">Fast Setup</div>
-                        <div style="width: 273.14px; height: 88.39px; left: 0px; top: 39.80px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #363D4F; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">We were fully up and selling digital goods within minutes.</div>
+                <!-- Card 3 -->
+                <div class="testimonial-card" style="width: 336px; min-height: 283.99px; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px; border: 1px #E9EBF1 solid; padding: 32px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div style="flex: 1; margin-bottom: 24px;">
+                        <div style="color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word; margin-bottom: 12px;">Fast Setup</div>
+                        <div style="color: #363D4F; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word;">We were fully up and selling digital goods within minutes.</div>
                     </div>
-                    <div style="width: 272px; height: 48px; left: 32px; top: 203.99px; position: absolute; overflow: hidden">
-                        <div style="width: 200px; height: 48px; left: 0px; top: 0px; position: absolute; overflow: hidden">
-                            <div style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute; background: #E8E4F7; overflow: hidden; border-radius: 999px">
-                                <img style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute" src="https://placehold.co/48x48" />
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 16px;">
+                            <div style="width: 48px; height: 48px; background: #E8E4F7; overflow: hidden; border-radius: 999px; flex-shrink: 0;">
+                                <img style="width: 48px; height: 48px; object-fit: cover;" src="https://placehold.co/48x48" />
                             </div>
-                            <div style="left: 64px; top: -0.10px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">Adrian</div>
-                            <div style="left: 64px; top: 25.70px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #6E51E0; font-size: 12px; font-family: Poppins; font-weight: 500; letter-spacing: 0.01px; word-wrap: break-word">Lagooona</div>
+                            <div>
+                                <div style="color: #060B13; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word;">Adrian</div>
+                                <div style="color: #6E51E0; font-size: 12px; font-family: Poppins; font-weight: 500; letter-spacing: 0.01px; word-wrap: break-word;">Lagooona</div>
+                            </div>
                         </div>
-                        <div style="width: 48px; height: 48px; left: 224px; top: 0px; position: absolute; background: white; overflow: hidden; border-radius: 99px; border: 1px #E9EBF1 solid; display: flex; align-items: center; justify-content: center;">
+                        <div style="width: 48px; height: 48px; background: white; overflow: hidden; border-radius: 99px; border: 1px #E9EBF1 solid; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink: 0;">
                                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" fill="#0077B5"/>
                             </svg>
                         </div>
                     </div>
-                    <div style="width: 336px; height: 283.99px; left: 0px; top: 0px; position: absolute; border-radius: 12px; border: 1px #E9EBF1 solid"></div>
                 </div>
                 
-                <!-- Card 4 - Bottom Middle -->
-                <div style="width: 336px; height: 283.99px; left: 368px; top: 292.19px; position: absolute; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px">
-                    <div style="width: 272px; height: 108.18px; left: 32px; top: 32px; position: absolute; overflow: hidden">
-                        <div style="left: 0px; top: 0px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word">Wholesale Made Simple</div>
-                        <div style="width: 260.59px; height: 64.60px; left: 0px; top: 39.79px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #363D4F; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">Reordering stock inside the app saves us hours every week.</div>
+                <!-- Card 4 -->
+                <div class="testimonial-card" style="width: 336px; min-height: 283.99px; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px; border: 1px #E9EBF1 solid; padding: 32px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div style="flex: 1; margin-bottom: 24px;">
+                        <div style="color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word; margin-bottom: 12px;">Wholesale Made Simple</div>
+                        <div style="color: #363D4F; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word;">Reordering stock inside the app saves us hours every week.</div>
                     </div>
-                    <div style="width: 272px; height: 48px; left: 32px; top: 180.18px; position: absolute; overflow: hidden">
-                        <div style="width: 200px; height: 48px; left: 0px; top: 0px; position: absolute; overflow: hidden">
-                            <div style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute; background: #E8E4F7; overflow: hidden; border-radius: 999px">
-                                <img style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute" src="https://placehold.co/48x48" />
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 16px;">
+                            <div style="width: 48px; height: 48px; background: #E8E4F7; overflow: hidden; border-radius: 999px; flex-shrink: 0;">
+                                <img style="width: 48px; height: 48px; object-fit: cover;" src="https://placehold.co/48x48" />
                             </div>
-                            <div style="left: 64px; top: -0.09px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">Dale</div>
-                            <div style="left: 64px; top: 25.71px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #6E51E0; font-size: 12px; font-family: Poppins; font-weight: 500; letter-spacing: 0.01px; word-wrap: break-word">Merchandiser</div>
+                            <div>
+                                <div style="color: #060B13; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word;">Dale</div>
+                                <div style="color: #6E51E0; font-size: 12px; font-family: Poppins; font-weight: 500; letter-spacing: 0.01px; word-wrap: break-word;">Merchandiser</div>
+                            </div>
                         </div>
-                        <div style="width: 48px; height: 48px; left: 224px; top: 0px; position: absolute; background: white; overflow: hidden; border-radius: 99px; border: 1px #E9EBF1 solid; display: flex; align-items: center; justify-content: center;">
+                        <div style="width: 48px; height: 48px; background: white; overflow: hidden; border-radius: 99px; border: 1px #E9EBF1 solid; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink: 0;">
                                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" fill="#0077B5"/>
                             </svg>
                         </div>
                     </div>
-                    <div style="width: 336px; height: 283.99px; left: 0px; top: 0px; position: absolute; border-radius: 12px; border: 1px #E9EBF1 solid"></div>
                 </div>
                 
-                <!-- Card 5 - Top Right -->
-                <div style="width: 336px; height: 283.99px; left: 736px; top: 0px; position: absolute; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px">
-                    <div style="width: 272px; height: 108.19px; left: 32px; top: 32px; position: absolute; overflow: hidden">
-                        <div style="left: 0px; top: 0px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word">Smooth Checkout</div>
-                        <div style="width: 254.42px; height: 64.59px; left: 0px; top: 39.80px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #363D4F; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">QR payments and instant receipts made our checkout process faster.</div>
+                <!-- Card 5 -->
+                <div class="testimonial-card" style="width: 336px; min-height: 283.99px; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px; border: 1px #E9EBF1 solid; padding: 32px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div style="flex: 1; margin-bottom: 24px;">
+                        <div style="color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word; margin-bottom: 12px;">Smooth Checkout</div>
+                        <div style="color: #363D4F; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word;">QR payments and instant receipts made our checkout process faster.</div>
                     </div>
-                    <div style="width: 272px; height: 48px; left: 32px; top: 180.19px; position: absolute; overflow: hidden">
-                        <div style="width: 200px; height: 48px; left: 0px; top: 0px; position: absolute; overflow: hidden">
-                            <div style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute; background: #E8E4F7; overflow: hidden; border-radius: 999px">
-                                <img style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute" src="https://placehold.co/48x48" />
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 16px;">
+                            <div style="width: 48px; height: 48px; background: #E8E4F7; overflow: hidden; border-radius: 999px; flex-shrink: 0;">
+                                <img style="width: 48px; height: 48px; object-fit: cover;" src="https://placehold.co/48x48" />
                             </div>
-                            <div style="left: 64px; top: -0.09px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">Cynara</div>
-                            <div style="left: 64px; top: 25.70px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #6E51E0; font-size: 12px; font-family: Poppins; font-weight: 500; letter-spacing: 0.01px; word-wrap: break-word">Freelancer</div>
+                            <div>
+                                <div style="color: #060B13; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word;">Cynara</div>
+                                <div style="color: #6E51E0; font-size: 12px; font-family: Poppins; font-weight: 500; letter-spacing: 0.01px; word-wrap: break-word;">Freelancer</div>
+                            </div>
                         </div>
-                        <div style="width: 48px; height: 48px; left: 224px; top: 0px; position: absolute; background: white; overflow: hidden; border-radius: 99px; border: 1px #E9EBF1 solid; display: flex; align-items: center; justify-content: center;">
+                        <div style="width: 48px; height: 48px; background: white; overflow: hidden; border-radius: 99px; border: 1px #E9EBF1 solid; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink: 0;">
                                 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.98-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.98-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" fill="#E4405F"/>
                             </svg>
                         </div>
                     </div>
-                    <div style="width: 336px; height: 283.99px; left: 0px; top: 0px; position: absolute; border-radius: 12px; border: 1px #E9EBF1 solid"></div>
                 </div>
                 
-                <!-- Card 6 - Bottom Right -->
-                <div style="width: 336px; height: 283.99px; left: 736px; top: 292.19px; position: absolute; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px">
-                    <div style="width: 272px; height: 108.19px; left: 32px; top: 32px; position: absolute; overflow: hidden">
-                        <div style="left: 0px; top: 0px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word">Helpful AI Assistant</div>
-                        <div style="width: 260.59px; height: 64.59px; left: 0px; top: 39.80px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #363D4F; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">Tilly gives smart reminders that actually improve how we run the business.</div>
+                <!-- Card 6 -->
+                <div class="testimonial-card" style="width: 336px; min-height: 283.99px; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px; border: 1px #E9EBF1 solid; padding: 32px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div style="flex: 1; margin-bottom: 24px;">
+                        <div style="color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word; margin-bottom: 12px;">Helpful AI Assistant</div>
+                        <div style="color: #363D4F; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word;">Tilly gives smart reminders that actually improve how we run the business.</div>
                     </div>
-                    <div style="width: 272px; height: 48px; left: 32px; top: 180.19px; position: absolute; overflow: hidden">
-                        <div style="width: 200px; height: 48px; left: 0px; top: 0px; position: absolute; overflow: hidden">
-                            <div style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute; background: #E8E4F7; overflow: hidden; border-radius: 999px">
-                                <img style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute" src="https://placehold.co/48x48" />
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 16px;">
+                            <div style="width: 48px; height: 48px; background: #E8E4F7; overflow: hidden; border-radius: 999px; flex-shrink: 0;">
+                                <img style="width: 48px; height: 48px; object-fit: cover;" src="https://placehold.co/48x48" />
                             </div>
-                            <div style="left: 64px; top: -0.10px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #060B13; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word">Matthew Lewis</div>
-                            <div style="left: 64px; top: 25.70px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #6E51E0; font-size: 12px; font-family: Poppins; font-weight: 500; letter-spacing: 0.01px; word-wrap: break-word">Lewis Farms</div>
+                            <div>
+                                <div style="color: #060B13; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word;">Matthew Lewis</div>
+                                <div style="color: #6E51E0; font-size: 12px; font-family: Poppins; font-weight: 500; letter-spacing: 0.01px; word-wrap: break-word;">Lewis Farms</div>
+                            </div>
                         </div>
-                        <div style="width: 48px; height: 48px; left: 224px; top: 0px; position: absolute; background: white; overflow: hidden; border-radius: 99px; border: 1px #E9EBF1 solid; display: flex; align-items: center; justify-content: center;">
+                        <div style="width: 48px; height: 48px; background: white; overflow: hidden; border-radius: 99px; border: 1px #E9EBF1 solid; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink: 0;">
                                 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.98-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.98-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" fill="#E4405F"/>
                             </svg>
                         </div>
                     </div>
-                    <div style="width: 336px; height: 283.99px; left: 0px; top: 0px; position: absolute; border-radius: 12px; border: 1px #E9EBF1 solid"></div>
                 </div>
             </div>
-            
-            <div style="width: 1440px; height: 268px; left: 0px; top: 813.89px; position: absolute; background: linear-gradient(180deg, rgba(233, 235, 241, 0) 0%, #E9EBF1 100%)"></div>
             
             <div style="z-index:100; padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex">
                 <div style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Follow us on Social Media</div>
