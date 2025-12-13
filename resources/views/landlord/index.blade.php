@@ -1457,6 +1457,20 @@
             body.navbar-sticky {
                 padding-top: 0;
             }
+            
+            /* Smooth scrolling for anchor links */
+            html {
+                scroll-behavior: smooth;
+            }
+            
+            /* Scroll offset for elements to account for sticky navbar */
+            #start-trial {
+                scroll-margin-top: 120px;
+            }
+            
+            #product, #customers, #packages {
+                scroll-margin-top: 100px;
+            }
     </style>
 </head>
 
@@ -3987,7 +4001,7 @@
             </div>
             
             <!-- Start Your Free Trial Button -->
-            <div style="width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; margin-top: 40px; z-index: 1; gap: 12px;">
+            <div id="start-trial" style="width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; margin-top: 40px; z-index: 1; gap: 12px;">
                 @if($general_setting->disable_frontend_signup)
                     <a href="{{ url('/') }}#contact" style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; text-decoration: none; cursor: pointer;">
                         <div style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">{{ trans('file.Contact') }}</div>
@@ -4457,16 +4471,16 @@
                 <!-- Navigation Links -->
                 <div style="flex-direction: column; justify-content: center; align-items: flex-start; gap: 24px; display: flex;">
                     <div style="justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
-                        <a href="#home" style="color: #1D174F; font-size: 14px; font-family: Instrument Sans; font-weight: 500; line-height: 22.40px; word-wrap: break-word; text-decoration: none;">Home</a>
+                        <a href="#" style="color: #1D174F; font-size: 14px; font-family: Instrument Sans; font-weight: 500; line-height: 22.40px; word-wrap: break-word; text-decoration: none;">Home</a>
                 </div>
                     <div style="justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
-                        <a href="#features" style="color: #1D174F; font-size: 14px; font-family: Instrument Sans; font-weight: 500; line-height: 22.40px; word-wrap: break-word; text-decoration: none;">Features</a>
+                        <a href="#product" style="color: #1D174F; font-size: 14px; font-family: Instrument Sans; font-weight: 500; line-height: 22.40px; word-wrap: break-word; text-decoration: none;">Features</a>
             </div>
                     <div style="justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
-                        <a href="#demo" style="color: #1D174F; font-size: 14px; font-family: Instrument Sans; font-weight: 500; line-height: 22.40px; word-wrap: break-word; text-decoration: none;">Demo</a>
+                        <a href="#start-trial" style="color: #1D174F; font-size: 14px; font-family: Instrument Sans; font-weight: 500; line-height: 22.40px; word-wrap: break-word; text-decoration: none;">Demo</a>
         </div>
                     <div style="justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
-                        <a href="#testimonials" style="color: #1D174F; font-size: 14px; font-family: Instrument Sans; font-weight: 500; line-height: 22.40px; word-wrap: break-word; text-decoration: none;">Testimonials</a>
+                        <a href="#customers" style="color: #1D174F; font-size: 14px; font-family: Instrument Sans; font-weight: 500; line-height: 22.40px; word-wrap: break-word; text-decoration: none;">Testimonials</a>
     </div>
                     <div style="justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
                         <a href="#packages" style="color: #1D174F; font-size: 14px; font-family: Instrument Sans; font-weight: 500; line-height: 22.40px; word-wrap: break-word; text-decoration: none;">Pricing</a>
@@ -4698,6 +4712,30 @@
 
             $(document).ready(function () {
                 $('#newsletter-modal').modal('toggle');
+            });
+            
+            // Smooth scroll with offset for anchor links
+            $(document).on('click', 'a[href^="#"]', function(e) {
+                var target = $(this.getAttribute('href'));
+                if (target.length) {
+                    e.preventDefault();
+                    var navbarHeight = $('#header-middle').outerHeight() || 100;
+                    var targetOffset = target.offset().top;
+                    var windowHeight = $(window).height();
+                    
+                    // For #start-trial, center it on screen
+                    if (this.getAttribute('href') === '#start-trial') {
+                        var scrollPosition = targetOffset - (windowHeight / 2) + (target.outerHeight() / 2);
+                        $('html, body').animate({
+                            scrollTop: Math.max(0, scrollPosition)
+                        }, 800);
+                    } else {
+                        // For other links, use standard offset
+                        $('html, body').animate({
+                            scrollTop: targetOffset - navbarHeight - 20
+                        }, 800);
+                    }
+                }
             });
 
             // Username availability check - variables and functions
