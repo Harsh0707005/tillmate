@@ -303,11 +303,8 @@
             gap: 24px !important;
         }
         
-        /* Feature card icons */
-        section[style*="padding-top: 100px"] > div > div > div > div[style*="width: 120px"] {
-            width: 80px !important;
-            height: 80px !important;
-        }
+        /* Feature card icons - keep exact same size on mobile */
+        /* Removed mobile resize to keep icons at 120px x 120px */
         
         /* Feature card titles */
         section[style*="padding-top: 100px"] > div > div > div > div[style*="width: 270px"] {
@@ -323,6 +320,16 @@
         section[style*="padding-top: 100px"] > div > div > div > div > div[style*="font-size: 16px"][style*="color: #7C7C7C"] {
             font-size: 14px !important;
             line-height: 20px !important;
+        }
+        
+        /* Feature cards second row - column on mobile */
+        .feature-cards-second-row {
+            flex-direction: column !important;
+        }
+        
+        .feature-card-second-row {
+            width: 100% !important;
+            flex: none !important;
         }
         
         /* ===== TESTIMONIALS SECTION MOBILE OPTIMIZATION ===== */
@@ -628,6 +635,37 @@
         /* Ensure text alignment is centered on mobile */
         .text-center {
             text-align: center !important;
+        }
+    }
+    
+    /* Desktop: Feature cards second row - responsive row layout */
+    @media (min-width: 768px) {
+        .feature-cards-second-row {
+            flex-direction: row !important;
+            flex-wrap: wrap !important;
+            justify-content: center !important;
+        }
+        
+        .feature-card-second-row {
+            flex: 0 1 calc(50% - 12px) !important;
+            min-width: 300px !important;
+            max-width: 373px !important;
+            width: auto !important;
+        }
+        
+        /* On medium screens (768px - 1024px), allow wrapping */
+        @media (max-width: 1024px) {
+            .feature-card-second-row {
+                flex: 0 1 calc(50% - 12px) !important;
+                min-width: 280px !important;
+            }
+        }
+        
+        /* On larger screens, keep side by side */
+        @media (min-width: 1025px) {
+            .feature-card-second-row {
+                flex: 0 1 373px !important;
+            }
         }
     }
     
@@ -1773,16 +1811,16 @@
                 <!-- Card 1 -->
                 <div style="flex: 1 1 0; padding: 40px; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 40px; display: inline-flex">
                     <div style="width: 120px; height: 120px; display: flex; align-items: center; justify-content: center;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
-  <rect x="35.5476" y="36.0093" width="75.1924" height="75.1924" rx="14.1539" fill="url(#paint0_linear_19_1619)"/>
-  <foreignObject x="-9.79818" y="-13.4557" width="125.596" height="132.422"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(10.62px);clip-path:url(#bgblur_0_19_1619_clip_path);height:100%;width:100%"></div></foreignObject><path data-figma-bg-blur-radius="21.2308" d="M11.8755 32.4124C11.8755 28.4184 14.2119 24.7936 17.85 23.1455L48.8018 9.12416C51.4699 7.91548 54.5299 7.91481 57.198 9.12347L88.1498 23.1461C91.7878 24.7943 94.125 28.4185 94.125 32.4124V73.5047C94.125 77.539 91.7411 81.1928 88.0483 82.8173L57.0965 96.4325C54.4864 97.5806 51.514 97.5806 48.904 96.4325L17.9522 82.8173C14.2594 81.1929 11.8749 77.5396 11.8748 73.5054L11.8755 32.4124Z" fill="#7FB8F5" fill-opacity="0.34" stroke="url(#paint1_linear_19_1619)" stroke-width="0.884617"/>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
+  <rect x="35.5476" y="36.0093" width="75.1924" height="75.1924" rx="14.1539" fill="url(#paint0_linear_78_38717)"/>
+  <foreignObject x="-9.79818" y="-13.4557" width="125.596" height="132.422"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(10.62px);clip-path:url(#bgblur_0_78_38717_clip_path);height:100%;width:100%"></div></foreignObject><path data-figma-bg-blur-radius="21.2308" d="M11.8755 32.4124C11.8755 28.4184 14.2119 24.7936 17.85 23.1455L48.8018 9.12416C51.4699 7.91548 54.5299 7.91482 57.198 9.12347L88.1498 23.1461C91.7878 24.7943 94.125 28.4185 94.125 32.4124V73.5047C94.125 77.5391 91.7411 81.1928 88.0483 82.8173L57.0965 96.4325C54.4864 97.5806 51.514 97.5806 48.904 96.4325L17.9522 82.8173C14.2594 81.1929 11.8749 77.5396 11.8748 73.5054L11.8755 32.4124Z" fill="#7FB8F5" fill-opacity="0.34" stroke="url(#paint1_linear_78_38717)" stroke-width="0.884617"/>
   <defs>
-    <clipPath id="bgblur_0_19_1619_clip_path" transform="translate(9.79818 13.4557)"><path d="M11.8755 32.4124C11.8755 28.4184 14.2119 24.7936 17.85 23.1455L48.8018 9.12416C51.4699 7.91548 54.5299 7.91481 57.198 9.12347L88.1498 23.1461C91.7878 24.7943 94.125 28.4185 94.125 32.4124V73.5047C94.125 77.539 91.7411 81.1928 88.0483 82.8173L57.0965 96.4325C54.4864 97.5806 51.514 97.5806 48.904 96.4325L17.9522 82.8173C14.2594 81.1929 11.8749 77.5396 11.8748 73.5054L11.8755 32.4124Z"/>
-  </clipPath><linearGradient id="paint0_linear_19_1619" x1="35.5476" y1="73.6055" x2="110.74" y2="73.6055" gradientUnits="userSpaceOnUse">
+    <clipPath id="bgblur_0_78_38717_clip_path" transform="translate(9.79818 13.4557)"><path d="M11.8755 32.4124C11.8755 28.4184 14.2119 24.7936 17.85 23.1455L48.8018 9.12416C51.4699 7.91548 54.5299 7.91482 57.198 9.12347L88.1498 23.1461C91.7878 24.7943 94.125 28.4185 94.125 32.4124V73.5047C94.125 77.5391 91.7411 81.1928 88.0483 82.8173L57.0965 96.4325C54.4864 97.5806 51.514 97.5806 48.904 96.4325L17.9522 82.8173C14.2594 81.1929 11.8749 77.5396 11.8748 73.5054L11.8755 32.4124Z"/>
+  </clipPath><linearGradient id="paint0_linear_78_38717" x1="35.5476" y1="73.6055" x2="110.74" y2="73.6055" gradientUnits="userSpaceOnUse">
   <stop stop-color="#0E4185"/>
   <stop offset="1" stop-color="#0064EB"/>
 </linearGradient>
-<linearGradient id="paint1_linear_19_1619" x1="3.02226" y1="50.0549" x2="101.55" y2="60.5535" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint1_linear_78_38717" x1="3.02226" y1="50.0549" x2="101.55" y2="60.5535" gradientUnits="userSpaceOnUse">
   <stop stop-color="white" stop-opacity="0.25"/>
   <stop offset="1" stop-color="white" stop-opacity="0"/>
 </linearGradient>
@@ -1797,38 +1835,38 @@
                 <!-- Card 2 -->
                 <div style="flex: 1 1 0; padding: 40px; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 40px; display: inline-flex">
                     <div style="width: 120px; height: 120px; display: flex; align-items: center; justify-content: center;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
-  <rect x="35.5476" y="36.0093" width="75.1924" height="75.1924" rx="14.1539" fill="url(#paint0_linear_19_1636)"/>
-  <foreignObject x="-9.79818" y="-13.4557" width="125.596" height="132.422"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(10.62px);clip-path:url(#bgblur_0_19_1636_clip_path);height:100%;width:100%"></div></foreignObject><path data-figma-bg-blur-radius="21.2308" d="M11.8755 32.4124C11.8755 28.4184 14.2119 24.7936 17.85 23.1455L48.8018 9.12416C51.4699 7.91548 54.5299 7.91482 57.198 9.12347L88.1498 23.1461C91.7878 24.7943 94.125 28.4185 94.125 32.4124V73.5047C94.125 77.5391 91.7411 81.1928 88.0483 82.8173L57.0965 96.4325C54.4864 97.5806 51.514 97.5806 48.904 96.4325L17.9522 82.8173C14.2594 81.1929 11.8749 77.5396 11.8748 73.5054L11.8755 32.4124Z" fill="#7FB8F5" fill-opacity="0.34" stroke="url(#paint1_linear_19_1636)" stroke-width="0.884617"/>
-  <foreignObject x="15.5715" y="14.5004" width="75.1836" height="75.4996"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(7.5px);clip-path:url(#bgblur_1_19_1636_clip_path);height:100%;width:100%"></div></foreignObject><g filter="url(#filter1_d_19_1636)" data-figma-bg-blur-radius="15">
-    <path d="M51.0419 30.8791C52.2134 29.7076 54.1125 29.7074 55.2841 30.8787L74.3768 49.971C75.548 51.1426 75.5478 53.0415 74.3763 54.213C73.2048 55.3844 71.3057 55.3847 70.1341 54.2134L56.1623 40.2423L56.1631 71.5001C56.163 73.1568 54.8204 74.4998 53.1638 74.5C51.507 74.5 50.1631 73.157 50.163 71.5003L50.1641 40.243L36.1922 54.2136C35.0206 55.3848 33.1217 55.3845 31.9503 54.2131C30.7788 53.0416 30.7786 51.1425 31.9499 49.9709L51.0419 30.8791Z" fill="url(#paint2_linear_19_1636)"/>
-    <path d="M51.0419 30.8791C52.2134 29.7076 54.1125 29.7074 55.2841 30.8787L74.3768 49.971C75.548 51.1426 75.5478 53.0415 74.3763 54.213C73.2048 55.3844 71.3057 55.3847 70.1341 54.2134L56.1623 40.2423L56.1631 71.5001C56.163 73.1568 54.8204 74.4998 53.1638 74.5C51.507 74.5 50.1631 73.157 50.163 71.5003L50.1641 40.243L36.1922 54.2136C35.0206 55.3848 33.1217 55.3845 31.9503 54.2131C30.7788 53.0416 30.7786 51.1425 31.9499 49.9709L51.0419 30.8791Z" stroke="url(#paint3_linear_19_1636)"/>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
+  <rect x="35.5476" y="36.0093" width="75.1924" height="75.1924" rx="14.1539" fill="url(#paint0_linear_78_38724)"/>
+  <foreignObject x="-9.79818" y="-13.4557" width="125.596" height="132.422"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(10.62px);clip-path:url(#bgblur_0_78_38724_clip_path);height:100%;width:100%"></div></foreignObject><path data-figma-bg-blur-radius="21.2308" d="M11.8755 32.4124C11.8755 28.4184 14.2119 24.7936 17.85 23.1455L48.8018 9.12416C51.4699 7.91548 54.5299 7.91482 57.198 9.12347L88.1498 23.1461C91.7878 24.7943 94.125 28.4185 94.125 32.4124V73.5047C94.125 77.5391 91.7411 81.1928 88.0483 82.8173L57.0965 96.4325C54.4864 97.5806 51.514 97.5806 48.904 96.4325L17.9522 82.8173C14.2594 81.1929 11.8749 77.5396 11.8748 73.5054L11.8755 32.4124Z" fill="#7FB8F5" fill-opacity="0.34" stroke="url(#paint1_linear_78_38724)" stroke-width="0.884617"/>
+  <foreignObject x="15.5717" y="14.5004" width="75.1836" height="75.4996"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(7.5px);clip-path:url(#bgblur_1_78_38724_clip_path);height:100%;width:100%"></div></foreignObject><g filter="url(#filter1_d_78_38724)" data-figma-bg-blur-radius="15">
+    <path d="M51.042 30.8791C52.2135 29.7076 54.1127 29.7074 55.2843 30.8787L74.377 49.971C75.5481 51.1426 75.5479 53.0415 74.3765 54.213C73.205 55.3844 71.3058 55.3847 70.1342 54.2134L56.1624 40.2423L56.1632 71.5001C56.1632 73.1568 54.8206 74.4998 53.1639 74.5C51.5071 74.5 50.1633 73.157 50.1631 71.5003L50.1642 40.243L36.1924 54.2136C35.0208 55.3848 33.1219 55.3845 31.9504 54.2131C30.779 53.0416 30.7787 51.1425 31.95 49.9709L51.042 30.8791Z" fill="url(#paint2_linear_78_38724)"/>
+    <path d="M51.042 30.8791C52.2135 29.7076 54.1127 29.7074 55.2843 30.8787L74.377 49.971C75.5481 51.1426 75.5479 53.0415 74.3765 54.213C73.205 55.3844 71.3058 55.3847 70.1342 54.2134L56.1624 40.2423L56.1632 71.5001C56.1632 73.1568 54.8206 74.4998 53.1639 74.5C51.5071 74.5 50.1633 73.157 50.1631 71.5003L50.1642 40.243L36.1924 54.2136C35.0208 55.3848 33.1219 55.3845 31.9504 54.2131C30.779 53.0416 30.7787 51.1425 31.95 49.9709L51.042 30.8791Z" stroke="url(#paint3_linear_78_38724)"/>
   </g>
   <defs>
-    <clipPath id="bgblur_0_19_1636_clip_path" transform="translate(9.79818 13.4557)"><path d="M11.8755 32.4124C11.8755 28.4184 14.2119 24.7936 17.85 23.1455L48.8018 9.12416C51.4699 7.91548 54.5299 7.91482 57.198 9.12347L88.1498 23.1461C91.7878 24.7943 94.125 28.4185 94.125 32.4124V73.5047C94.125 77.5391 91.7411 81.1928 88.0483 82.8173L57.0965 96.4325C54.4864 97.5806 51.514 97.5806 48.904 96.4325L17.9522 82.8173C14.2594 81.1929 11.8749 77.5396 11.8748 73.5054L11.8755 32.4124Z"/>
-  </clipPath><filter id="filter1_d_19_1636" x="15.5715" y="14.5004" width="75.1836" height="75.4996" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    <clipPath id="bgblur_0_78_38724_clip_path" transform="translate(9.79818 13.4557)"><path d="M11.8755 32.4124C11.8755 28.4184 14.2119 24.7936 17.85 23.1455L48.8018 9.12416C51.4699 7.91548 54.5299 7.91482 57.198 9.12347L88.1498 23.1461C91.7878 24.7943 94.125 28.4185 94.125 32.4124V73.5047C94.125 77.5391 91.7411 81.1928 88.0483 82.8173L57.0965 96.4325C54.4864 97.5806 51.514 97.5806 48.904 96.4325L17.9522 82.8173C14.2594 81.1929 11.8749 77.5396 11.8748 73.5054L11.8755 32.4124Z"/>
+  </clipPath><filter id="filter1_d_78_38724" x="15.5717" y="14.5004" width="75.1836" height="75.4996" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
   <feFlood flood-opacity="0" result="BackgroundImageFix"/>
   <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
   <feOffset dx="5" dy="5"/>
   <feGaussianBlur stdDeviation="5"/>
   <feColorMatrix type="matrix" values="0 0 0 0 0.132032 0 0 0 0 0.386398 0 0 0 0 0.608968 0 0 0 0.5 0"/>
-  <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_19_1636"/>
-  <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_19_1636" result="shape"/>
+  <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_78_38724"/>
+  <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_78_38724" result="shape"/>
 </filter>
-<clipPath id="bgblur_1_19_1636_clip_path" transform="translate(-15.5715 -14.5004)"><path d="M51.0419 30.8791C52.2134 29.7076 54.1125 29.7074 55.2841 30.8787L74.3768 49.971C75.548 51.1426 75.5478 53.0415 74.3763 54.213C73.2048 55.3844 71.3057 55.3847 70.1341 54.2134L56.1623 40.2423L56.1631 71.5001C56.163 73.1568 54.8204 74.4998 53.1638 74.5C51.507 74.5 50.1631 73.157 50.163 71.5003L50.1641 40.243L36.1922 54.2136C35.0206 55.3848 33.1217 55.3845 31.9503 54.2131C30.7788 53.0416 30.7786 51.1425 31.9499 49.9709L51.0419 30.8791Z"/>
-</clipPath><linearGradient id="paint0_linear_19_1636" x1="35.5476" y1="73.6055" x2="110.74" y2="73.6055" gradientUnits="userSpaceOnUse">
+<clipPath id="bgblur_1_78_38724_clip_path" transform="translate(-15.5717 -14.5004)"><path d="M51.042 30.8791C52.2135 29.7076 54.1127 29.7074 55.2843 30.8787L74.377 49.971C75.5481 51.1426 75.5479 53.0415 74.3765 54.213C73.205 55.3844 71.3058 55.3847 70.1342 54.2134L56.1624 40.2423L56.1632 71.5001C56.1632 73.1568 54.8206 74.4998 53.1639 74.5C51.5071 74.5 50.1633 73.157 50.1631 71.5003L50.1642 40.243L36.1924 54.2136C35.0208 55.3848 33.1219 55.3845 31.9504 54.2131C30.779 53.0416 30.7787 51.1425 31.95 49.9709L51.042 30.8791Z"/>
+</clipPath><linearGradient id="paint0_linear_78_38724" x1="35.5476" y1="73.6055" x2="110.74" y2="73.6055" gradientUnits="userSpaceOnUse">
 <stop stop-color="#0E4185"/>
 <stop offset="1" stop-color="#0064EB"/>
 </linearGradient>
-<linearGradient id="paint1_linear_19_1636" x1="3.02226" y1="50.0549" x2="101.55" y2="60.5535" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint1_linear_78_38724" x1="3.02226" y1="50.0549" x2="101.55" y2="60.5535" gradientUnits="userSpaceOnUse">
 <stop stop-color="white" stop-opacity="0.25"/>
 <stop offset="1" stop-color="white" stop-opacity="0"/>
 </linearGradient>
-<linearGradient id="paint2_linear_19_1636" x1="74.5199" y1="44.0565" x2="28.3413" y2="32.4745" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint2_linear_78_38724" x1="74.52" y1="44.0565" x2="28.3414" y2="32.4745" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.2"/>
 </linearGradient>
-<linearGradient id="paint3_linear_19_1636" x1="43.6515" y1="32.3766" x2="60.8003" y2="72.4216" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint3_linear_78_38724" x1="43.6516" y1="32.3766" x2="60.8004" y2="72.4216" gradientUnits="userSpaceOnUse">
 <stop stop-color="white" stop-opacity="0.25"/>
 <stop offset="1" stop-color="white" stop-opacity="0"/>
 </linearGradient>
@@ -1910,9 +1948,9 @@
                 </div>
             </div>
             <!-- Second Row -->
-            <div style="align-self: stretch; justify-content: center; align-items: flex-start; gap: 24px; display: inline-flex">
+            <div class="feature-cards-second-row" style="align-self: stretch; justify-content: center; align-items: flex-start; gap: 24px; display: flex; flex-wrap: wrap;">
                 <!-- Card 4 -->
-                <div style="width: 373px; padding: 40px; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 40px; display: inline-flex">
+                <div class="feature-card-second-row" style="width: 373px; padding: 40px; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 40px; display: inline-flex">
                     <div style="width: 120px; height: 120px; display: flex; align-items: center; justify-content: center;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
   <path fill-rule="evenodd" clip-rule="evenodd" d="M23.2729 39.5353C23.2729 30.3975 30.6806 22.9899 39.8184 22.9899H89.4548C98.5925 22.9899 106 30.3975 106 39.5353V78.1414C106 87.2792 98.5925 94.6868 89.4548 94.6868H75.5394L66.7119 104.775C66.1883 105.374 65.4317 105.717 64.6366 105.717C63.8414 105.717 63.0849 105.374 62.5612 104.775L53.7338 94.6868H39.8184C30.6806 94.6868 23.2729 87.2792 23.2729 78.1414V39.5353Z" fill="url(#paint0_linear_19_1576)"/>
@@ -1963,7 +2001,7 @@
                     </div>
                 </div>
                 <!-- Card 5 -->
-                <div style="width: 373px; padding: 40px; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 40px; display: inline-flex">
+                <div class="feature-card-second-row" style="width: 373px; padding: 40px; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 40px; display: inline-flex">
                     <div style="width: 120px; height: 122px; display: flex; align-items: center; justify-content: center;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="120" height="122" viewBox="0 0 120 122" fill="none">
   <rect x="39.4133" y="25.649" width="69.1268" height="79.3083" rx="8" transform="rotate(12.2589 39.4133 25.649)" fill="url(#paint0_linear_19_1585)"/>
