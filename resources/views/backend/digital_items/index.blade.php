@@ -1335,11 +1335,59 @@ body {
                     <div class="gift-cards-section">
 
                         @if(count($giftCards) > 0)
+                        @php
+                            // Define excluded items for page 1 only
+                            $excludedItems = [
+                                'Google Play Italy',
+                                'Steam US',
+                                'Bass Pro Shops',
+                                'Bata',
+                                'Bed Bath & Beyond',
+                                'Burger King'
+                            ];
+                            
+                            // Count excluded items on page 1
+                            $excludedCountOnPage = 0;
+                            if ($page == 1) {
+                                foreach ($giftCards as $group) {
+                                    $productName = $group['productName'] ?? '';
+                                    if (in_array($productName, $excludedItems)) {
+                                        $excludedCountOnPage++;
+                                    }
+                                }
+                            }
+                            
+                            // Calculate displayed items count on current page
+                            $displayedCount = count($giftCards) - $excludedCountOnPage;
+                            
+                            // Keep original total (excluded items will appear on later pages)
+                            $adjustedTotalCards = $totalCards;
+                            
+                            // Calculate pagination range
+                            if ($page == 1) {
+                                // Page 1: Show 1 to displayedCount (fewer items due to exclusions)
+                                $startItem = 1;
+                                $endItem = $displayedCount;
+                            } else {
+                                // Other pages: Account for the 6 excluded items from page 1
+                                // Page 1 showed 14 items (20 - 6), so page 2 starts at 15
+                                $itemsPerPage = 20;
+                                $excludedOnPage1 = 6; // Number of items excluded on page 1
+                                $startItem = ($page - 1) * $itemsPerPage - $excludedOnPage1 + 1;
+                                $endItem = min($page * $itemsPerPage - $excludedOnPage1, $adjustedTotalCards);
+                            }
+                        @endphp
                         <!-- Gift Cards Grid -->
                         <div class="figma-gift-cards-grid" id="gift-cards-grid">
                             @foreach($giftCards as $group)
                             @php
                                 $productName = $group['productName'] ?? '';
+                                
+                                // Skip certain items on page 1
+                                if ($page == 1 && in_array($productName, $excludedItems)) {
+                                    continue;
+                                }
+                                
                                 $localImagePath = getGiftCardImagePath($productName);
                                 $imageUrl = $group['imageUrl'] ?? null;
                                 // Only use imageUrl if it's valid (not ending with /index/)
@@ -1377,13 +1425,13 @@ body {
                         </div>
 
                         <!-- Pagination -->
-                        @if($hasNextPage || $page > 1)
                         <div class="d-flex justify-content-between align-items-center mt-4">
                             <div>
                                 <p class="text-muted mb-0">
-                                    Showing {{ ($page - 1) * 20 + 1 }} - {{ min($page * 20, $totalCards) }} of {{ $totalCards }} gift cards
+                                    Showing {{ $startItem }} - {{ $endItem }} of {{ $adjustedTotalCards }} gift cards
                                 </p>
                             </div>
+                            @if($hasNextPage || $page > 1)
                             <div>
                                 @if($page > 1)
                                 <a href="{{ route('digital-items.index', array_merge(request()->query(), ['page' => $page - 1])) }}" 
@@ -1398,8 +1446,8 @@ body {
                                 </a>
                                 @endif
                             </div>
+                            @endif
                         </div>
-                        @endif
                         @else
                         <div class="text-center py-5">
                             <i class="fa fa-gift fa-4x text-muted mb-3"></i>
