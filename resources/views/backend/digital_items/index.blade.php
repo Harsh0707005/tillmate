@@ -1173,6 +1173,62 @@ body {
 @endpush
 
 @section('content')
+@php
+    // Helper function to get local image path based on gift card name
+    function getGiftCardImagePath($productName) {
+        if (!$productName) {
+            return null;
+        }
+        
+        $name = strtolower(trim($productName));
+        $imageMap = [
+            'amazon' => 'amazon_image.png',
+            'apple' => 'apple_image.png',
+            'app store' => 'apple_image.png',
+            'itunes' => 'apple_image.png',
+            'binance' => 'binance_image.png',
+            'disney' => 'disney_image.png',
+            'disney+' => 'disney_image.png',
+            'disney plus' => 'disney_image.png',
+            'fortnite' => 'fortnite_image.png',
+            'google play' => 'google_play_image.png',
+            'google' => 'google_play_image.png',
+            'hotels' => 'hotels_image.png',
+            'hulu' => 'hulu_image.png',
+            'mastercard' => 'mastercard_image.png',
+            'minecraft' => 'minecraft_image.png',
+            'netflix' => 'netflix_image.png',
+            'nintendo' => 'ninetendo_image.png',
+            'ninetendo' => 'ninetendo_image.png',
+            'playstation' => 'playstation_image.png',
+            'psn' => 'playstation_image.png',
+            'play station' => 'playstation_image.png',
+            'prime' => 'prime_image.png',
+            'amazon prime' => 'prime_image.png',
+            'pubg' => 'pubg_image.png',
+            'playerunknown' => 'pubg_image.png',
+            'roblox' => 'roblox_image.png',
+            'sephora' => 'sephora_image.png',
+            'spotify' => 'spotify_image.png',
+            'uber' => 'uber_image.png',
+            'uber eats' => 'uber_image.png',
+            'visa' => 'visa_image.png',
+            'walmart' => 'wallmart_image.png',
+            'wallmart' => 'wallmart_image.png',
+            'xbox' => 'xbox_image.png',
+            'microsoft' => 'xbox_image.png',
+        ];
+        
+        // Try exact match first
+        foreach ($imageMap as $key => $image) {
+            if (strpos($name, $key) !== false) {
+                return '/landlord/images/digital items images/' . $image;
+            }
+        }
+        
+        return null;
+    }
+@endphp
 <div class="container-fluid" style="background: #fff; min-height: 100vh;">
     <div class="row">
         <div class="col-12">
@@ -1245,12 +1301,18 @@ body {
                         <!-- Gift Cards Grid -->
                         <div class="figma-gift-cards-grid" id="gift-cards-grid">
                             @foreach($giftCards as $group)
+                            @php
+                                $productName = $group['productName'] ?? '';
+                                $localImagePath = getGiftCardImagePath($productName);
+                                $imageUrl = $group['imageUrl'] ?? null;
+                                $imageSrc = $localImagePath ?: $imageUrl;
+                            @endphp
                             <div class="figma-gift-card-item" data-group='@json($group)'>
                                 <div class="figma-gift-card-image-container">
-                                    @if(isset($group['imageUrl']) && $group['imageUrl'])
-                                    <img src="{{ $group['imageUrl'] }}" 
+                                    @if($imageSrc)
+                                    <img src="{{ $imageSrc }}" 
                                          class="figma-gift-card-image" 
-                                         alt="{{ $group['productName'] ?? 'Gift Card' }}"
+                                         alt="{{ $productName }}"
                                          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <div class="figma-gift-card-placeholder" style="display: none;">
                                         <i class="fa fa-gift"></i>
@@ -1669,6 +1731,61 @@ body {
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+    // Helper function to get local image path based on gift card name
+    function getGiftCardImagePathJS(productName) {
+        if (!productName) {
+            return null;
+        }
+        
+        const name = productName.toLowerCase().trim();
+        const imageMap = {
+            'amazon': 'amazon_image.png',
+            'apple': 'apple_image.png',
+            'app store': 'apple_image.png',
+            'itunes': 'apple_image.png',
+            'binance': 'binance_image.png',
+            'disney': 'disney_image.png',
+            'disney+': 'disney_image.png',
+            'disney plus': 'disney_image.png',
+            'fortnite': 'fortnite_image.png',
+            'google play': 'google_play_image.png',
+            'google': 'google_play_image.png',
+            'hotels': 'hotels_image.png',
+            'hulu': 'hulu_image.png',
+            'mastercard': 'mastercard_image.png',
+            'minecraft': 'minecraft_image.png',
+            'netflix': 'netflix_image.png',
+            'nintendo': 'ninetendo_image.png',
+            'ninetendo': 'ninetendo_image.png',
+            'playstation': 'playstation_image.png',
+            'psn': 'playstation_image.png',
+            'play station': 'playstation_image.png',
+            'prime': 'prime_image.png',
+            'amazon prime': 'prime_image.png',
+            'pubg': 'pubg_image.png',
+            'playerunknown': 'pubg_image.png',
+            'roblox': 'roblox_image.png',
+            'sephora': 'sephora_image.png',
+            'spotify': 'spotify_image.png',
+            'uber': 'uber_image.png',
+            'uber eats': 'uber_image.png',
+            'visa': 'visa_image.png',
+            'walmart': 'wallmart_image.png',
+            'wallmart': 'wallmart_image.png',
+            'xbox': 'xbox_image.png',
+            'microsoft': 'xbox_image.png',
+        };
+        
+        // Try to find a match
+        for (const key in imageMap) {
+            if (name.indexOf(key) !== -1) {
+                return '/landlord/images/digital items images/' + imageMap[key];
+            }
+        }
+        
+        return null;
+    }
+    
     let currentCardData = null;
     let currentTopupProduct = null;
     let currentTopupSku = null;
@@ -1744,10 +1861,14 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('modal-max-value').value = maxFace;
             document.getElementById('modal-allow-decimal').value = allowDecimal ? '1' : '0';
             
-            // Set image
+            // Set image using local image path, fallback to API imageUrl
             const imgEl = document.getElementById('modal-card-image');
-            if (currentCardData.imageUrl) {
-                imgEl.src = currentCardData.imageUrl;
+            const productName = currentCardData.productName || '';
+            const localImagePath = getGiftCardImagePathJS(productName);
+            const imageUrl = currentCardData.imageUrl || null;
+            const imageSrc = localImagePath || imageUrl;
+            if (imageSrc) {
+                imgEl.src = imageSrc;
                 imgEl.style.display = 'block';
             } else {
                 imgEl.style.display = 'none';
@@ -1981,12 +2102,17 @@ document.addEventListener('DOMContentLoaded', function() {
             titleEl.textContent = 'Send ' + (groupData.productName || 'Gift Card') + ' Gift Card';
         }
         
-        // Set image
+        // Set image using local image path, fallback to API imageUrl
         const imgEl = document.getElementById('giftcard-modal-image');
         const placeholderEl = document.getElementById('giftcard-modal-placeholder');
         if (imgEl && placeholderEl) {
-            if (groupData.imageUrl) {
-                imgEl.src = groupData.imageUrl;
+            const productName = groupData.productName || '';
+            const localImagePath = getGiftCardImagePathJS(productName);
+            const imageUrl = groupData.imageUrl || null;
+            const imageSrc = localImagePath || imageUrl;
+            
+            if (imageSrc) {
+                imgEl.src = imageSrc;
                 imgEl.style.display = 'block';
                 placeholderEl.style.display = 'none';
                 
