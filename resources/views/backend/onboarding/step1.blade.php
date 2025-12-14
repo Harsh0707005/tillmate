@@ -529,7 +529,7 @@
                     </div>
 
                     <div class="input-group-custom">
-                        <label class="input-label">WhatsApp Number</label>
+                        <label class="input-label"> Number</label>
                         <div class="phone-input-wrapper">
                             <div class="country-code">
                                 <img src="https://flagcdn.com/w20/jm.png" alt="JM">
