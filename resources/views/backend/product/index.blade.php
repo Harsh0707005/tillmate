@@ -24,10 +24,12 @@
                 </div>
                 @if(in_array("products-add", $all_permission))
                     <a href="#" data-toggle="modal" data-target="#importProduct" class="btn product-import-btn">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                            <path d="M8 2V14M2 8H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M9.99967 16.667V11.667" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M11.6663 13.3337L9.99967 11.667L8.33301 13.3337" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M13.3333 16.6663H15.8333C16.2754 16.6665 16.6994 16.4909 17.012 16.1783C17.3246 15.8657 17.5001 15.4417 17.5 14.9997V7.44967C17.5 6.52922 16.7538 5.78305 15.8333 5.78301H10.4408C10.1648 5.783 9.90675 5.64631 9.75167 5.41801L8.58083 3.69717C8.42574 3.46941 8.16805 3.33308 7.8925 3.33301H4.16667C3.7246 3.33289 3.30061 3.50844 2.98802 3.82103C2.67543 4.13362 2.49988 4.55761 2.5 4.99967V14.9997C2.49988 15.4417 2.67543 15.8657 2.98802 16.1783C3.30061 16.4909 3.7246 16.6665 4.16667 16.6663H6.66667" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
-                        Import Product
+                        Import CSV
                     </a>
                     <button type="button" class="btn product-add-btn" data-toggle="modal" data-target="#add-product-modal">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -363,6 +365,220 @@
         </div>
     </div>
 </section>
+
+<!-- Mobile Bottom Sheet Modal - Show Row -->
+<div class="mobile-bottom-sheet" id="mobile-show-row-modal">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">Show Row</h3>
+            <button type="button" class="mobile-bottom-sheet-close" aria-label="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body">
+            <div class="mobile-bottom-sheet-option" data-column="all">
+                <span class="mobile-bottom-sheet-checkmark">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="mobile-bottom-sheet-option-text">Show all</span>
+            </div>
+            <div class="mobile-bottom-sheet-option" data-column="name">
+                <span class="mobile-bottom-sheet-checkmark">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="mobile-bottom-sheet-option-text">Product</span>
+            </div>
+            <div class="mobile-bottom-sheet-option" data-column="code">
+                <span class="mobile-bottom-sheet-checkmark">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="mobile-bottom-sheet-option-text">Code</span>
+            </div>
+            <div class="mobile-bottom-sheet-option" data-column="brand">
+                <span class="mobile-bottom-sheet-checkmark">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="mobile-bottom-sheet-option-text">Brand</span>
+            </div>
+            <div class="mobile-bottom-sheet-option" data-column="category">
+                <span class="mobile-bottom-sheet-checkmark">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="mobile-bottom-sheet-option-text">Category</span>
+            </div>
+            <div class="mobile-bottom-sheet-option" data-column="qty">
+                <span class="mobile-bottom-sheet-checkmark">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="mobile-bottom-sheet-option-text">Quantity</span>
+            </div>
+            <div class="mobile-bottom-sheet-option" data-column="unit">
+                <span class="mobile-bottom-sheet-checkmark">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="mobile-bottom-sheet-option-text">Unit</span>
+            </div>
+            <div class="mobile-bottom-sheet-option" data-column="price">
+                <span class="mobile-bottom-sheet-checkmark">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="mobile-bottom-sheet-option-text">Price</span>
+            </div>
+            <div class="mobile-bottom-sheet-option" data-column="cost">
+                <span class="mobile-bottom-sheet-checkmark">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="mobile-bottom-sheet-option-text">Cost</span>
+            </div>
+            <div class="mobile-bottom-sheet-option" data-column="stock_worth">
+                <span class="mobile-bottom-sheet-checkmark">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="mobile-bottom-sheet-option-text">Stock Worth</span>
+            </div>
+            <div class="mobile-bottom-sheet-option" data-column="actions">
+                <span class="mobile-bottom-sheet-checkmark">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="mobile-bottom-sheet-option-text">Actions</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Bottom Sheet Modal - Export/Print -->
+<div class="mobile-bottom-sheet" id="mobile-export-modal">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">Export/Print List</h3>
+            <button type="button" class="mobile-bottom-sheet-close" aria-label="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body">
+            <div class="mobile-bottom-sheet-export-option" data-export="pdf">
+                <span class="mobile-bottom-sheet-export-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 12 13" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 12.5H9.16667C10.2712 12.5 11.1667 11.6046 11.1667 10.5V4.08111C11.1667 3.55068 10.956 3.04197 10.5809 2.6669L8.99977 1.08579C8.62469 0.710714 8.11599 0.5 7.58555 0.5H2.5C1.39543 0.5 0.5 1.39543 0.5 2.5V10.5C0.5 11.6046 1.39543 12.5 2.5 12.5Z" stroke="#030712" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8.49984 9.83333H3.1665" stroke="#030712" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8.49984 7.49935H3.1665" stroke="#030712" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5.1665 5.16732H3.1665" stroke="#030712" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M11.1667 4.16667H8.83333C8.09695 4.16667 7.5 3.56971 7.5 2.83333V0.5" stroke="#030712" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="mobile-bottom-sheet-export-text">Export as .PDF</span>
+            </div>
+            <div class="mobile-bottom-sheet-export-option" data-export="xlsx">
+                <span class="mobile-bottom-sheet-export-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none">
+                        <path d="M4.6687 4.66778V3.33389C4.6687 2.5972 5.2659 2 6.00259 2H12.672C13.4087 2 14.0059 2.5972 14.0059 3.33389V12.6711C14.0059 13.4078 13.4087 14.005 12.672 14.005H6.00259C5.2659 14.005 4.6687 13.4078 4.6687 12.6711V11.3372" stroke="#030712" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="2.66772" y="4.66797" width="6.66944" height="6.66944" rx="1.33333" stroke="#030712" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M14.0058 6.05613H9.33716" stroke="#030712" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M14.0058 10.0034H9.33716" stroke="#030712" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9.33713 2V14.005" stroke="#030712" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M7.04771 9.17024L5.04688 6.83594" stroke="#030712" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5.04688 9.17024L7.04771 6.83594" stroke="#030712" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="mobile-bottom-sheet-export-text">Export as .XLSX</span>
+            </div>
+            <div class="mobile-bottom-sheet-export-option" data-export="csv">
+                <span class="mobile-bottom-sheet-export-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 13 10" fill="none">
+                        <path d="M12.5 0H0.5C0.367392 0 0.240215 0.0526785 0.146447 0.146447C0.0526784 0.240215 0 0.367392 0 0.5V9C0 9.26522 0.105357 9.51957 0.292893 9.70711C0.48043 9.89464 0.734784 10 1 10H12C12.2652 10 12.5196 9.89464 12.7071 9.70711C12.8946 9.51957 13 9.26522 13 9V0.5C13 0.367392 12.9473 0.240215 12.8536 0.146447C12.7598 0.0526785 12.6326 0 12.5 0ZM1 4H3.5V6H1V4ZM4.5 4H12V6H4.5V4ZM12 1V3H1V1H12ZM1 7H3.5V9H1V7ZM12 9H4.5V7H12V9Z" fill="#030712"/>
+                    </svg>
+                </span>
+                <span class="mobile-bottom-sheet-export-text">Export as .CSV</span>
+            </div>
+            <div class="mobile-bottom-sheet-export-option" data-export="print">
+                <span class="mobile-bottom-sheet-export-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 14 14" fill="none">
+                        <path d="M3.29175 3.95833V1.29167C3.29175 0.923667 3.59041 0.625 3.95841 0.625H9.29175C9.65975 0.625 9.95841 0.923667 9.95841 1.29167V3.95833" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3.29167 9.95898H1.95833C1.22167 9.95898 0.625 9.36232 0.625 8.62565V5.29232C0.625 4.55565 1.22167 3.95898 1.95833 3.95898H11.2917C12.0283 3.95898 12.625 4.55565 12.625 5.29232V5.95898" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3.29175 5.95833H3.95841" stroke="#030712" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5.95841 12.6257H3.95841C3.59041 12.6257 3.29175 12.335 3.29175 11.9777V7.95898H5.95841" stroke="#030712" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12.4504 12.2755C12.3537 12.2755 12.2757 12.3549 12.2757 12.4509C12.2757 12.5469 12.3544 12.6255 12.4504 12.6255C12.5464 12.6255 12.625 12.5469 12.6244 12.4502C12.625 12.3542 12.547 12.2755 12.4504 12.2755" stroke="#030712" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12.6251 10.291C11.2591 10.321 10.3217 11.2583 10.2917 12.6243" stroke="#030712" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M7.95825 12.6257C7.96492 12.0357 8.06492 11.4823 8.24359 10.9763C8.70092 9.68098 9.68025 8.70232 10.9756 8.24432C11.4816 8.06565 12.0349 7.96565 12.6249 7.95898" stroke="#030712" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="mobile-bottom-sheet-export-text">Print Product List</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Bottom Sheet Modal - Filter -->
+<div class="mobile-bottom-sheet" id="mobile-filter-modal">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">Filter</h3>
+            <button type="button" class="mobile-bottom-sheet-close" aria-label="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body">
+            {!! Form::open(['route' => 'products.index', 'method' => 'get', 'id' => 'mobile-product-filter-form']) !!}
+            <!-- Filter by Location Section -->
+            <div class="mobile-filter-section @if(\Auth::user()->role_id > 2){{'d-none'}}@endif">
+                <div class="mobile-filter-section-header">
+                    <h4 class="mobile-filter-section-title">Filter by Location</h4>
+                </div>
+                <div class="mobile-filter-select-wrapper">
+                    <select id="mobile-filter-warehouse-id" name="warehouse_id" class="mobile-filter-select">
+                        <option value="0" @if($warehouse_id == 0) selected @endif>{{__('db.All Warehouse')}}</option>
+                        @foreach($lims_warehouse_list as $warehouse)
+                            <option value="{{$warehouse->id}}" @if($warehouse->id == $warehouse_id) selected @endif>{{$warehouse->name}}</option>
+                        @endforeach
+                    </select>
+                    <span class="mobile-filter-select-arrow">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Filter Actions -->
+            <div class="mobile-filter-actions">
+                <button type="button" class="mobile-filter-reset-btn" onclick="$('#mobile-filter-warehouse-id').val('0'); closeMobileBottomSheet('mobile-filter-modal');">Reset</button>
+                <button type="submit" class="mobile-filter-apply-btn">Apply Filter</button>
+            </div>
+            {!! Form::close() !!}
+        </div>
+    </div>
+</div>
 
 <div id="importProduct" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
@@ -1153,7 +1369,12 @@
         // Filter Dropdown Toggle
         $('#product-filter-btn').on('click', function(e) {
             e.stopPropagation();
-            $('#product-filter-dropdown').toggleClass('show');
+            // Check if mobile view
+            if (window.innerWidth <= 768) {
+                openMobileBottomSheet('mobile-filter-modal');
+            } else {
+                $('#product-filter-dropdown').toggleClass('show');
+            }
         });
 
         // Close filter dropdown when clicking outside
@@ -1246,7 +1467,12 @@
         // Show Row Dropdown Toggle
         $('#product-show-row-btn').on('click', function(e) {
             e.stopPropagation();
-            $('#product-show-row-dropdown').toggleClass('show');
+            // Check if mobile view
+            if (window.innerWidth <= 768) {
+                openMobileBottomSheet('mobile-show-row-modal');
+            } else {
+                $('#product-show-row-dropdown').toggleClass('show');
+            }
         });
 
         // Close show row dropdown when clicking outside
@@ -1322,7 +1548,12 @@
         // Export Dropdown Toggle
         $('#product-export-btn').on('click', function(e) {
             e.stopPropagation();
-            $('#product-export-dropdown').toggleClass('show');
+            // Check if mobile view
+            if (window.innerWidth <= 768) {
+                openMobileBottomSheet('mobile-export-modal');
+            } else {
+                $('#product-export-dropdown').toggleClass('show');
+            }
         });
 
         // Close export dropdown when clicking outside
@@ -1363,6 +1594,21 @@
         });
 
         // Add Product Modal Handlers
+        // Mobile: Override Add Product button click to handle modal manually
+        $(document).on('click', '.product-add-btn', function(e) {
+            if (window.innerWidth <= 768) {
+                e.preventDefault();
+                e.stopPropagation();
+                // Remove any inline display styles first
+                $('#add-product-modal').css('display', '');
+                // Add show class for mobile animation
+                $('#add-product-modal').addClass('show');
+                $('body').addClass('modal-open');
+                // Remove any existing backdrop
+                $('.modal-backdrop').remove();
+            }
+        });
+
         $('#add-product-modal').on('show.bs.modal', function() {
             $(this).addClass('show');
             $('body').addClass('modal-open');
@@ -1370,10 +1616,12 @@
 
         $('#add-product-modal').on('hide.bs.modal', function() {
             // Force remove show class and modal-open
-            $(this).removeClass('show').css('display', 'none');
+            $(this).removeClass('show');
             $('body').removeClass('modal-open');
             // Remove any Bootstrap modal backdrop
             $('.modal-backdrop').remove();
+            // Remove inline display style to allow CSS to control it
+            $(this).css('display', '');
         });
         
         // Reset form when modal is fully hidden
@@ -1401,9 +1649,11 @@
         $(document).on('click', '#add-product-modal .add-product-modal-backdrop', function(e) {
             if ($(e.target).hasClass('add-product-modal-backdrop')) {
                 // Force close the modal
-                $('#add-product-modal').removeClass('show').css('display', 'none');
+                $('#add-product-modal').removeClass('show');
                 $('body').removeClass('modal-open');
                 $('.modal-backdrop').remove();
+                // Remove inline display style to allow CSS to control it
+                $('#add-product-modal').css('display', '');
                 $('#add-product-modal').modal('hide');
             }
         });
@@ -1413,12 +1663,15 @@
             e.preventDefault();
             e.stopPropagation();
             
-            // Force close the modal by removing show class and modal-open
-            $('#add-product-modal').removeClass('show').css('display', 'none');
+            // Force close the modal by removing show class
+            $('#add-product-modal').removeClass('show');
             $('body').removeClass('modal-open');
             
             // Remove any Bootstrap modal backdrop that might exist
             $('.modal-backdrop').remove();
+            
+            // Remove inline display style to allow CSS to control it
+            $('#add-product-modal').css('display', '');
             
             // Also try Bootstrap modal hide
             $('#add-product-modal').modal('hide');
@@ -2120,6 +2373,23 @@
             });
         });
 
+        // Ensure Brand modal appears above Add Product modal
+        $('#addBrand').on('show.bs.modal', function() {
+            $(this).css('z-index', '100000');
+            if ($('#add-product-modal').hasClass('show')) {
+                // Keep Add Product modal backdrop but dim it more
+                $('.modal-backdrop').not('#addBrand').css('z-index', '99999');
+            }
+        });
+
+        // When Brand modal closes, ensure Add Product modal is still visible
+        $('#addBrand').on('hidden.bs.modal', function() {
+            if ($('#add-product-modal').hasClass('show')) {
+                // Restore Add Product modal backdrop z-index
+                $('#add-product-modal').css('z-index', '99999');
+            }
+        });
+
         // Category create ajax
         $('.category-model').on("click", function() {
             $('.category-submit-btn').prop('type', 'button');
@@ -2143,6 +2413,23 @@
             });
         });
 
+        // Ensure Category modal appears above Add Product modal
+        $('#category-modal').on('show.bs.modal', function() {
+            $(this).css('z-index', '100000');
+            if ($('#add-product-modal').hasClass('show')) {
+                // Keep Add Product modal backdrop but dim it more
+                $('.modal-backdrop').not('#category-modal').css('z-index', '99999');
+            }
+        });
+
+        // When Category modal closes, ensure Add Product modal is still visible
+        $('#category-modal').on('hidden.bs.modal', function() {
+            if ($('#add-product-modal').hasClass('show')) {
+                // Restore Add Product modal backdrop z-index
+                $('#add-product-modal').css('z-index', '99999');
+            }
+        });
+
         // Tax create ajax
         $('.tax-submit-btn').on("click", function() {
             $.ajax({
@@ -2159,6 +2446,23 @@
                     $("#tax-form")[0].reset();
                 }
             });
+        });
+
+        // Ensure Tax modal appears above Add Product modal
+        $('#addTax').on('show.bs.modal', function() {
+            $(this).css('z-index', '100000');
+            if ($('#add-product-modal').hasClass('show')) {
+                // Keep Add Product modal backdrop but dim it more
+                $('.modal-backdrop').not('#addTax').css('z-index', '99999');
+            }
+        });
+
+        // When Tax modal closes, ensure Add Product modal is still visible
+        $('#addTax').on('hidden.bs.modal', function() {
+            if ($('#add-product-modal').hasClass('show')) {
+                // Restore Add Product modal backdrop z-index
+                $('#add-product-modal').css('z-index', '99999');
+            }
         });
 
         // Product Action Menu Dropdown Toggle
@@ -3069,6 +3373,150 @@
         $('.buttons-delete').addClass('d-none');
 
     $('select').selectpicker();
+
+    // Mobile Bottom Sheet Functions
+    function openMobileBottomSheet(modalId) {
+        var $modal = $('#' + modalId);
+        $modal.addClass('show');
+        $('body').css('overflow', 'hidden');
+        
+        // Sync checkmarks with desktop dropdown state
+        if (modalId === 'mobile-show-row-modal') {
+            syncMobileShowRowState();
+        }
+    }
+
+    function closeMobileBottomSheet(modalId) {
+        var $modal = $('#' + modalId);
+        $modal.removeClass('show');
+        $('body').css('overflow', '');
+    }
+
+    function syncMobileShowRowState() {
+        $('.mobile-bottom-sheet-option').each(function() {
+            var column = $(this).data('column');
+            var $desktopOption = $('.product-show-row-option[data-column="' + column + '"]');
+            if ($desktopOption.hasClass('unchecked')) {
+                $(this).removeClass('active');
+            } else {
+                $(this).addClass('active');
+            }
+        });
+    }
+
+    // Close mobile bottom sheet when clicking overlay or close button
+    $(document).on('click', '.mobile-bottom-sheet-overlay, .mobile-bottom-sheet-close', function() {
+        var $modal = $(this).closest('.mobile-bottom-sheet');
+        closeMobileBottomSheet($modal.attr('id'));
+    });
+
+    // Prevent closing when clicking on content
+    $(document).on('click', '.mobile-bottom-sheet-content', function(e) {
+        e.stopPropagation();
+    });
+
+    // Mobile Show Row Option Click Handler
+    $(document).on('click', '.mobile-bottom-sheet-option', function(e) {
+        e.stopPropagation();
+        var option = $(this);
+        var column = option.data('column');
+        var table = $('#product-data-table').DataTable();
+        
+        // Toggle active state
+        if (option.hasClass('active')) {
+            option.removeClass('active');
+        } else {
+            option.addClass('active');
+        }
+        
+        // Also update desktop dropdown state
+        var $desktopOption = $('.product-show-row-option[data-column="' + column + '"]');
+        if (option.hasClass('active')) {
+            $desktopOption.removeClass('unchecked');
+        } else {
+            $desktopOption.addClass('unchecked');
+        }
+        
+        if (column === 'all') {
+            if (option.hasClass('active')) {
+                $('.mobile-bottom-sheet-option').addClass('active');
+                $('.product-show-row-option').removeClass('unchecked');
+            } else {
+                $('.mobile-bottom-sheet-option').removeClass('active');
+                $('.product-show-row-option').addClass('unchecked');
+            }
+        } else {
+            if (!option.hasClass('active')) {
+                $('.mobile-bottom-sheet-option[data-column="all"]').removeClass('active');
+                $('.product-show-row-option[data-column="all"]').addClass('unchecked');
+            } else {
+                var allChecked = true;
+                $('.mobile-bottom-sheet-option').not('[data-column="all"]').each(function() {
+                    if (!$(this).hasClass('active')) {
+                        allChecked = false;
+                        return false;
+                    }
+                });
+                if (allChecked) {
+                    $('.mobile-bottom-sheet-option[data-column="all"]').addClass('active');
+                    $('.product-show-row-option[data-column="all"]').removeClass('unchecked');
+                }
+            }
+        }
+        
+        var columnMap = {
+            'name': 1,
+            'code': 2,
+            'brand': 3,
+            'category': 4,
+            'qty': 5,
+            'unit': 6,
+            'price': 7,
+            'cost': 8,
+            'stock_worth': 9,
+            'actions': -1
+        };
+        
+        if (column === 'all') {
+            var show = option.hasClass('active');
+            table.columns(':gt(0)').visible(show);
+        } else {
+            var columnIndex = columnMap[column];
+            if (columnIndex !== undefined && columnIndex >= 0) {
+                var show = option.hasClass('active');
+                table.column(columnIndex).visible(show);
+            }
+        }
+    });
+
+    // Mobile Export Option Click Handler
+    $(document).on('click', '.mobile-bottom-sheet-export-option', function(e) {
+        e.stopPropagation();
+        var option = $(this);
+        var exportType = option.data('export');
+        var table = $('#product-data-table').DataTable();
+        
+        closeMobileBottomSheet('mobile-export-modal');
+        
+        // Trigger the same export action as desktop
+        if (exportType === 'pdf') {
+            table.button('.buttons-pdf').trigger();
+        } else if (exportType === 'xlsx') {
+            table.button('.buttons-excel').trigger();
+        } else if (exportType === 'csv') {
+            table.button('.buttons-csv').trigger();
+        } else if (exportType === 'print') {
+            var divToPrint = document.getElementById("product-data-table");
+            var newWin = window.open("");
+            newWin.document.write('<link rel="stylesheet" href="<?php echo asset('vendor/bootstrap/css/bootstrap.min.css') ?>" type="text/css"><style type="text/css">@media print {.modal-dialog { max-width: 1000px;} }</style><body onload="window.print()">' + divToPrint.innerHTML + '</body>');
+            newWin.document.close();
+        }
+    });
+
+    // Initialize active state for mobile show row options
+    $(document).ready(function() {
+        $('.mobile-bottom-sheet-option').addClass('active');
+    });
 
 </script>
 @endpush
@@ -5487,9 +5935,15 @@
     }
 
     /* Category Modal Modern UI */
+    #category-modal .modal-dialog {
+        max-width: 519px;
+        width: 519px;
+        margin: 1.75rem auto;
+    }
+
     #category-modal .modal-content {
         display: flex;
-        width: 656px;
+        width: 519px;
         flex-direction: column;
         align-items: flex-start;
         flex-shrink: 0;
@@ -5965,6 +6419,1173 @@
 
     .product-details-print-barcode-btn span {
         color: var(--text-white-0, #FFF);
+    }
+
+    /* Mobile View Styles */
+    @media (max-width: 768px) {
+        /* Product Page Header - Mobile */
+        .product-page-header {
+            display: flex;
+            padding: 20px;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            align-items: flex-start;
+            gap: 20px;
+            align-self: stretch;
+        }
+
+        /* Product Page Header Content - Mobile */
+        .product-page-header-content {
+            width: 100%;
+            flex: 0 0 100%;
+        }
+
+        /* Product Page Title - Mobile */
+        .product-page-title {
+            align-self: stretch;
+            color: var(--text-black-900, #000);
+            font-family: Geist;
+            font-size: 28px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 120%; /* 33.6px */
+            letter-spacing: -0.56px;
+        }
+
+        /* Import CSV Button - Mobile */
+        .product-import-btn {
+            display: flex;
+            height: 40px;
+            padding: 0 20px;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex: 1 0 0;
+            border-radius: 10px;
+            border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+            background: var(--text-black-900, #000);
+            box-shadow: 0 0 0 1px #000, 0 0 0 2px #000, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+            color: var(--Greyscale-0, #FFF);
+            text-align: center;
+            font-family: "Public Sans";
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+            letter-spacing: -0.14px;
+            border: none;
+            border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        }
+
+        .product-import-btn svg {
+            display: flex;
+            width: 20px;
+            height: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        /* Add Product Button - Mobile */
+        .product-add-btn {
+            display: flex;
+            height: 40px;
+            padding: 0 20px;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex: 1 0 0;
+            border-radius: 10px;
+            border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+            background: var(--Primary-500---Base, #2D71F8);
+            box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        }
+
+        .product-add-btn svg {
+            display: flex;
+            width: 20px;
+            height: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        /* Product Navigation Container - Mobile */
+        .product-nav-container {
+            display: flex;
+            padding: 16px 20px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 24px;
+            align-self: stretch;
+        }
+
+        /* Product Navigation Title - Mobile */
+        .product-nav-container::before {
+            content: "Product List";
+            display: block;
+            color: var(--Greyscale-900, #030712);
+            font-family: Geist;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 120%; /* 19.2px */
+            letter-spacing: -0.32px;
+            margin-bottom: 0;
+        }
+
+        /* Product Nav Right - Mobile */
+        .product-nav-right {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            width: 100%;
+        }
+
+        /* Search and Filter Row - Mobile (same row, 75% and 25% width) */
+        .product-nav-search {
+            flex: 0 0 calc(75% - 6px);
+            width: calc(75% - 6px);
+        }
+
+        .product-filter-container {
+            flex: 0 0 calc(25% - 6px);
+            width: calc(25% - 6px);
+        }
+
+        .product-nav-filter-btn {
+            width: 100%;
+        }
+
+        /* Show Row Button - Mobile (separate row) */
+        .product-show-row-container {
+            flex: 0 0 100%;
+            width: 100%;
+        }
+
+        .product-show-row-container .product-nav-dropdown-btn {
+            width: 100%;
+        }
+
+        /* Export/Print List Button - Mobile (separate row) */
+        .product-export-container {
+            flex: 0 0 100%;
+            width: 100%;
+        }
+
+        .product-export-container .product-nav-dropdown-btn {
+            width: 100%;
+        }
+
+        /* Hide desktop dropdowns on mobile */
+        .product-show-row-dropdown,
+        .product-export-dropdown,
+        .product-filter-dropdown {
+            display: none !important;
+        }
+
+        /* Add Product Modal - Mobile (Slide from bottom) */
+        #add-product-modal {
+            z-index: 99999;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        #add-product-modal.show {
+            display: flex !important;
+        }
+
+        #add-product-modal .add-product-modal-backdrop {
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        #add-product-modal.show .add-product-modal-backdrop {
+            opacity: 1;
+        }
+
+        #add-product-modal .add-product-modal-container {
+            position: absolute;
+            right: 0;
+            left: 0;
+            top: auto;
+            bottom: 0;
+            width: 100% !important;
+            max-width: 100% !important;
+            height: auto;
+            max-height: 95vh;
+            margin: 0 !important;
+            padding: 0 !important;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            border-radius: 20px 20px 0 0;
+            overflow: hidden;
+        }
+
+        #add-product-modal.show .add-product-modal-container {
+            transform: translateY(0);
+        }
+
+        #add-product-modal .add-product-modal-content {
+            width: 100% !important;
+            max-width: 100% !important;
+            max-height: 95vh;
+            margin: 0 !important;
+            border-radius: 20px 20px 0 0;
+            overflow: hidden;
+        }
+
+        #add-product-modal .add-product-modal-header {
+            padding: 20px;
+            border-radius: 20px 20px 0 0;
+            position: sticky;
+            top: 0;
+            background: #fff;
+            z-index: 10;
+        }
+
+        #add-product-modal .add-product-modal-title {
+            font-size: 18px;
+        }
+
+        #add-product-modal .add-product-modal-close {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+        }
+
+        #add-product-modal .add-product-modal-close:hover {
+            background: var(--Greyscale-50, #F3F4F6);
+        }
+
+        /* Step content scrollable area for mobile */
+        #add-product-modal .add-product-step-content {
+            padding: 16px 20px;
+            max-height: calc(95vh - 220px);
+            overflow-y: auto;
+        }
+
+        #add-product-modal .add-product-steps-banner {
+            padding: 24px 24px 24px 24px;
+            gap: 32px;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            overflow-x: auto;
+            overflow-y: hidden;
+            /* Hide scrollbar but keep functionality */
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+        }
+
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        #add-product-modal .add-product-steps-banner::-webkit-scrollbar {
+            display: none;
+        }
+
+        #add-product-modal .add-product-step-item {
+            flex: 0 0 auto;
+        }
+
+        #add-product-modal .add-product-step-text {
+            font-size: 16px;
+        }
+
+        #add-product-modal .add-product-step-number {
+            width: 32px;
+            height: 32px;
+            font-size: 16px;
+        }
+
+        #add-product-modal .add-product-modal-footer {
+            padding: 16px 20px;
+            position: sticky;
+            bottom: 0;
+            background: #fff;
+            z-index: 10;
+            border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+        }
+
+        /* Step indicator adjustments for mobile */
+        #add-product-modal .add-product-step-indicator {
+            padding: 0;
+            margin-bottom: 16px;
+        }
+
+        /* Form field adjustments for mobile */
+        #add-product-modal .add-product-form-row {
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        #add-product-modal .add-product-form-group {
+            width: 100%;
+        }
+
+        #add-product-modal .add-product-form-group.half-width {
+            width: 100%;
+        }
+
+        /* Photo upload section for mobile */
+        #add-product-modal .product-photos-container {
+            flex-direction: column;
+        }
+
+        #add-product-modal .product-photos-list {
+            flex-wrap: wrap;
+            justify-content: flex-start;
+        }
+
+        /* Adjust input heights for mobile touch */
+        #add-product-modal input[type="text"],
+        #add-product-modal input[type="number"],
+        #add-product-modal textarea,
+        #add-product-modal .bootstrap-select > .dropdown-toggle {
+            min-height: 48px;
+        }
+
+        /* Advanced options section for mobile */
+        #add-product-modal .add-product-advanced-section {
+            padding: 16px;
+        }
+
+        #add-product-modal .add-product-advanced-toggle {
+            padding: 12px 16px;
+        }
+
+        /* Footer buttons for mobile */
+        #add-product-modal .add-product-back-btn,
+        #add-product-modal .add-product-continue-btn {
+            height: 48px;
+            font-size: 16px;
+        }
+
+        /* Brand, Tax, Category Modals - Mobile (Slide from bottom, above Add Product modal) */
+        #addBrand,
+        #addTax,
+        #category-modal {
+            z-index: 100000 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        #addBrand.show,
+        #addTax.show,
+        #category-modal.show {
+            display: block !important;
+        }
+
+        #addBrand .modal-backdrop,
+        #addTax .modal-backdrop,
+        #category-modal .modal-backdrop {
+            z-index: 99999 !important;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        #addBrand .modal-dialog,
+        #addTax .modal-dialog,
+        #category-modal .modal-dialog {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            margin: 0 !important;
+            max-width: 100% !important;
+            width: 100% !important;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            max-height: 90vh;
+        }
+
+        #addBrand.show .modal-dialog,
+        #addTax.show .modal-dialog,
+        #category-modal.show .modal-dialog {
+            transform: translateY(0);
+        }
+
+        #addBrand .modal-content,
+        #addTax .modal-content,
+        #category-modal .modal-content {
+            border-radius: 20px 20px 0 0;
+            margin: 0;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        #addBrand .modal-header,
+        #addTax .modal-header,
+        #category-modal .modal-header {
+            padding: 20px;
+            border-radius: 20px 20px 0 0;
+            position: sticky;
+            top: 0;
+            background: #fff;
+            z-index: 10;
+            border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        }
+
+        #addBrand .modal-title,
+        #addTax .modal-title,
+        #category-modal .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        #addBrand .close,
+        #addTax .close,
+        #category-modal .close {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            padding: 0;
+            margin: 0;
+        }
+
+        #addBrand .close:hover,
+        #addTax .close:hover,
+        #category-modal .close:hover {
+            background: var(--Greyscale-50, #F3F4F6);
+        }
+
+        #addBrand .modal-body,
+        #addTax .modal-body,
+        #category-modal .modal-body {
+            padding: 20px;
+            max-height: calc(90vh - 100px);
+            overflow-y: auto;
+            overflow-x: hidden;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        #addBrand .form-group,
+        #addTax .form-group,
+        #category-modal .form-group {
+            margin-bottom: 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        #addBrand input[type="text"],
+        #addBrand input[type="file"],
+        #addTax input[type="text"],
+        #addTax input[type="number"],
+        #category-modal input[type="text"],
+        #category-modal select,
+        #category-modal textarea {
+            min-height: 48px;
+            font-size: 16px;
+            width: 100%;
+            box-sizing: border-box;
+            max-width: 100%;
+        }
+
+        #category-modal .edit-modal-form-row {
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        #category-modal .edit-modal-form-row .form-group {
+            width: 100%;
+            flex: 1 1 100%;
+        }
+
+        #addBrand .btn,
+        #addTax .btn,
+        #category-modal .btn {
+            min-height: 48px;
+            font-size: 16px;
+        }
+    }
+
+    /* Brand Modal Modern UI - Match Category Modal Style */
+    #addBrand .modal-dialog {
+        max-width: 519px;
+        width: 519px;
+        margin: 1.75rem auto;
+    }
+
+    #addBrand .modal-content {
+        display: flex;
+        width: 519px;
+        flex-direction: column;
+        align-items: flex-start;
+        flex-shrink: 0;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    #addBrand .modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    #addBrand .modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    #addBrand .close {
+        width: 20px;
+        height: 20px;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        opacity: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #addBrand .close:hover {
+        opacity: 0.7;
+    }
+
+    #addBrand .close svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    #addBrand .modal-body {
+        padding: 24px;
+        width: 100%;
+    }
+
+    #addBrand .form-group {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        margin-bottom: 24px;
+    }
+
+    #addBrand .form-group:last-child {
+        margin-bottom: 0;
+    }
+
+    #addBrand label {
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    #addBrand input[type="text"],
+    #addBrand input[type="file"] {
+        display: flex;
+        height: 48px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        width: 100%;
+    }
+
+    #addBrand input[type="text"]:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    #addBrand .brand-submit-btn {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+        border-radius: 12px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        margin-top: 8px;
+    }
+
+    #addBrand .brand-submit-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    #addBrand .brand-submit-btn:active {
+        background: #1a5bc4;
+        box-shadow: 0 0 0 1px #164fa0, 0 0 0 2px #0c4088, 0 3px 1px 0 rgba(16, 24, 40, 0.1);
+    }
+
+    #addBrand .brand-submit-btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
+    }
+
+    #addBrand .italic {
+        color: var(--Greyscale-600, #4B5563);
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    #addBrand .row {
+        margin-left: 0;
+        margin-right: 0;
+        width: 100%;
+    }
+
+    #addBrand .col-md-12 {
+        padding-left: 0;
+        padding-right: 0;
+        width: 100%;
+    }
+
+    #addBrand h6 {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0 0 12px 0;
+    }
+
+    #addBrand hr {
+        margin: 12px 0 20px 0;
+        border-color: var(--Greyscale-100, #E5E7EB);
+    }
+
+    /* Tax Modal Modern UI - Match Category Modal Style */
+    #addTax .modal-dialog {
+        max-width: 519px;
+        width: 519px;
+        margin: 1.75rem auto;
+    }
+
+    #addTax .modal-content {
+        display: flex;
+        width: 519px;
+        flex-direction: column;
+        align-items: flex-start;
+        flex-shrink: 0;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    #addTax .modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    #addTax .modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    #addTax .close {
+        width: 20px;
+        height: 20px;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        opacity: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #addTax .close:hover {
+        opacity: 0.7;
+    }
+
+    #addTax .close svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    #addTax .modal-body {
+        padding: 24px;
+        width: 100%;
+    }
+
+    #addTax .form-group {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        margin-bottom: 24px;
+    }
+
+    #addTax .form-group:last-child {
+        margin-bottom: 0;
+    }
+
+    #addTax label {
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    #addTax input[type="text"],
+    #addTax input[type="number"] {
+        display: flex;
+        height: 48px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        width: 100%;
+    }
+
+    #addTax input[type="text"]:focus,
+    #addTax input[type="number"]:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    #addTax .tax-submit-btn {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+        border-radius: 12px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        margin-top: 8px;
+    }
+
+    #addTax .tax-submit-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    #addTax .tax-submit-btn:active {
+        background: #1a5bc4;
+        box-shadow: 0 0 0 1px #164fa0, 0 0 0 2px #0c4088, 0 3px 1px 0 rgba(16, 24, 40, 0.1);
+    }
+
+    #addTax .tax-submit-btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
+    }
+
+    #addTax .italic {
+        color: var(--Greyscale-600, #4B5563);
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    #addTax .row {
+        margin-left: 0;
+        margin-right: 0;
+        width: 100%;
+    }
+
+    #addTax .col-md-6,
+    #addTax .col-md-12 {
+        padding-left: 0;
+        padding-right: 0;
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+    /* Ensure all form controls in Brand and Tax modals have consistent styling */
+    #addBrand .form-control,
+    #addTax .form-control {
+        display: flex;
+        height: 48px;
+        padding: 8px 12px;
+        align-items: center;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-weight: 400;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #addBrand .form-control:focus,
+    #addTax .form-control:focus {
+        outline: none;
+        border-color: var(--Greyscale-200, #D1D5DB);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Mobile Bottom Sheet Styles */
+    .mobile-bottom-sheet {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 99999;
+    }
+
+    .mobile-bottom-sheet.show {
+        display: block;
+    }
+
+    .mobile-bottom-sheet-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .mobile-bottom-sheet.show .mobile-bottom-sheet-overlay {
+        opacity: 1;
+    }
+
+    .mobile-bottom-sheet-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--Greyscale-0, #FFF);
+        border-radius: 20px 20px 0 0;
+        max-height: 80vh;
+        overflow-y: auto;
+        transform: translateY(100%);
+        transition: transform 0.3s ease;
+    }
+
+    .mobile-bottom-sheet.show .mobile-bottom-sheet-content {
+        transform: translateY(0);
+    }
+
+    .mobile-bottom-sheet-header {
+        display: flex;
+        padding: 20px;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        position: sticky;
+        top: 0;
+        background: var(--Greyscale-0, #FFF);
+        border-radius: 20px 20px 0 0;
+    }
+
+    .mobile-bottom-sheet-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    .mobile-bottom-sheet-close {
+        display: flex;
+        width: 40px;
+        height: 40px;
+        justify-content: center;
+        align-items: center;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        border-radius: 8px;
+        transition: background 0.2s ease;
+    }
+
+    .mobile-bottom-sheet-close:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .mobile-bottom-sheet-body {
+        padding: 12px 20px 32px 20px;
+    }
+
+    /* Show Row Options */
+    .mobile-bottom-sheet-option {
+        display: flex;
+        padding: 16px 12px;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .mobile-bottom-sheet-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .mobile-bottom-sheet-checkmark {
+        display: flex;
+        width: 20px;
+        height: 20px;
+        padding: 2px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 4px;
+        background: var(--Greyscale-100, #E5E7EB);
+        transition: background 0.2s ease;
+    }
+
+    .mobile-bottom-sheet-option.active .mobile-bottom-sheet-checkmark {
+        background: var(--Primary-500---Base, #2D71F8);
+    }
+
+    .mobile-bottom-sheet-checkmark svg {
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    .mobile-bottom-sheet-option.active .mobile-bottom-sheet-checkmark svg {
+        opacity: 1;
+    }
+
+    .mobile-bottom-sheet-option-text {
+        flex: 1 0 0;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+    }
+
+    /* Export Options */
+    .mobile-bottom-sheet-export-option {
+        display: flex;
+        padding: 16px 12px;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .mobile-bottom-sheet-export-option:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .mobile-bottom-sheet-export-icon {
+        display: flex;
+        width: 24px;
+        height: 24px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .mobile-bottom-sheet-export-text {
+        flex: 1 0 0;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+    }
+
+    /* Mobile Filter Styles */
+    .mobile-filter-section {
+        margin-bottom: 24px;
+    }
+
+    .mobile-filter-section-header {
+        margin-bottom: 12px;
+    }
+
+    .mobile-filter-section-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 120%;
+        letter-spacing: -0.28px;
+        margin: 0;
+    }
+
+    .mobile-filter-select-wrapper {
+        position: relative;
+        width: 100%;
+    }
+
+    .mobile-filter-select {
+        width: 100%;
+        height: 48px;
+        padding: 0 40px 0 16px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-200, #D1D5DB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        cursor: pointer;
+        transition: border-color 0.2s ease;
+    }
+
+    .mobile-filter-select:focus {
+        outline: none;
+        border-color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    .mobile-filter-select-arrow {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .mobile-filter-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 24px;
+    }
+
+    .mobile-filter-reset-btn {
+        flex: 1;
+        height: 48px;
+        padding: 0 20px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-200, #D1D5DB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .mobile-filter-reset-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .mobile-filter-apply-btn {
+        flex: 1;
+        height: 48px;
+        padding: 0 20px;
+        border-radius: 10px;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .mobile-filter-apply-btn:hover {
+        background: #1e5fd8;
+    }
+
+    /* Hide bottom sheets on desktop */
+    @media (min-width: 769px) {
+        .mobile-bottom-sheet {
+            display: none !important;
+        }
     }
 </style>
 @endpush
