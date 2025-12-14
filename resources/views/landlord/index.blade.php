@@ -47,6 +47,165 @@
         scroll-behavior: smooth;
     }
     
+    /* ===== HERO SECTION RESPONSIVE (768px - 1300px) ===== */
+    @media (min-width: 768px) and (max-width: 1300px) {
+        .hero {
+            min-height: auto !important;
+            padding: 60px 40px !important;
+        }
+        
+        /* Hero main container - responsive width */
+        .hero > div[style*="width: 100%"][style*="max-width: 1392px"],
+        .hero > div[style*="margin: 0 auto"] {
+            width: 100% !important;
+            max-width: min(1100px, 90vw) !important;
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+        }
+        
+        /* Hero text container */
+        .hero-text {
+            height: auto !important;
+            margin-top: 40px !important;
+            gap: 32px !important;
+        }
+        
+        /* Hero text inner container */
+        .hero-text > div[style*="width: 100%"][style*="max-width: 1200px"],
+        .hero-text > div[style*="flex-direction: column"][style*="align-items: center"] {
+            width: 100% !important;
+            max-width: min(900px, 85vw) !important;
+            gap: 24px !important;
+        }
+        
+        /* Hero badge - scale proportionally */
+        .hero-text div[style*="padding-left: 16px"][style*="padding-right: 16px"][style*="padding-top: 8px"] {
+            padding-left: 14px !important;
+            padding-right: 14px !important;
+            padding-top: 7px !important;
+            padding-bottom: 7px !important;
+            font-size: 14px !important;
+            line-height: 22px !important;
+        }
+        
+        /* Hero heading - scale down proportionally */
+        .hero-text div[style*="font-size: 70px"][style*="line-height: 68px"] {
+            font-size: clamp(42px, 5.5vw, 60px) !important;
+            line-height: clamp(48px, 6vw, 64px) !important;
+            letter-spacing: -1px !important;
+            padding: 0 10px !important;
+        }
+        
+        /* Hero description - scale and center */
+        .hero-text div[style*="max-width: 912px"][style*="font-size: 20px"],
+        .hero-text div[style*="color: #656565"][style*="text-align: center"] {
+            width: 100% !important;
+            max-width: min(700px, 80vw) !important;
+            font-size: 18px !important;
+            line-height: 26px !important;
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+        }
+        
+        /* Hero CTA buttons container */
+        .hero-text .d-none.d-md-flex {
+            gap: 16px !important;
+            flex-wrap: wrap !important;
+        }
+        
+        /* Hero CTA buttons */
+        .hero-text .button,
+        .hero-text a[style*="padding: 16px 32px"] {
+            padding: 14px 28px !important;
+            font-size: 15px !important;
+            line-height: 22px !important;
+        }
+        
+        /* Hero image container */
+        .hero-text > div[style*="margin-top: 110px"] {
+            margin-top: 60px !important;
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        
+        /* Hero image wrapper */
+        .hero-text > div[style*="margin-top: 110px"] > div[style*="max-width: 1128px"],
+        .hero-text > div[style*="margin-top: 110px"] > div {
+            width: 100% !important;
+            max-width: min(950px, 85vw) !important;
+            margin: 0 auto !important;
+            height: auto !important;
+            border-radius: 10px !important;
+            border-width: 8px !important;
+        }
+        
+        /* Hero image padding */
+        .hero-text > div[style*="margin-top: 110px"] > div > div[style*="padding: 8px"] {
+            padding: 6px !important;
+        }
+        
+        /* Hero image browser bar */
+        .hero-text > div[style*="margin-top: 110px"] > div > div > div[style*="max-width: 1128.09px"],
+        .hero-text > div[style*="margin-top: 110px"] > div > div > div[style*="height: 45.552px"] {
+            width: 100% !important;
+            max-width: none !important;
+            height: 40px !important;
+            padding-left: 14px !important;
+            padding-right: 14px !important;
+        }
+        
+        /* Screenshot image - match browser bar width */
+        .hero-text > div[style*="margin-top: 110px"] > div > div > div[style*="aspect-ratio"] {
+            width: 100% !important;
+            max-width: none !important;
+        }
+        
+        /* Browser bar icons - scale */
+        .hero-text svg[width="46"][height="11"] {
+            width: 40px !important;
+            height: 9px !important;
+        }
+        
+        .hero-text svg[width="22"][height="22"] {
+            width: 19px !important;
+            height: 19px !important;
+        }
+        
+        /* Browser URL bar */
+        .hero-text div[style*="width: 437.66px"] {
+            width: auto !important;
+            max-width: 350px !important;
+            flex: 1 !important;
+            min-width: 0 !important;
+        }
+        
+        .hero-text div[style*="width: 437.66px"] span {
+            font-size: 11px !important;
+        }
+        
+        /* Hero section blur effects - scale appropriately */
+        .hero > div[style*="position: absolute"][style*="blur"] {
+            transform: scale(0.85) rotate(-15.952deg) !important;
+        }
+    }
+    
+    /* Additional responsive for narrower tablets (768px - 991px) */
+    @media (min-width: 768px) and (max-width: 991px) {
+        .hero {
+            padding: 50px 30px !important;
+        }
+        
+        .hero-text div[style*="font-size: 70px"] {
+            font-size: clamp(38px, 5vw, 50px) !important;
+            line-height: clamp(44px, 5.5vw, 56px) !important;
+        }
+        
+        .hero-text div[style*="color: #656565"] {
+            font-size: 17px !important;
+            line-height: 25px !important;
+        }
+    }
+    
     @media (max-width: 767px) {
         .logo img {
             width: 300px !important;
@@ -152,9 +311,17 @@
         /* Hero image browser bar */
         .hero-text > div[style*="margin-top: 110px"] > div > div > div[style*="width: 1128.09px"] {
             width: 100% !important;
+            max-width: none !important;
             height: 35px !important;
             padding-left: 12px !important;
             padding-right: 12px !important;
+        }
+        
+        /* Screenshot image - match browser bar width */
+        .hero-text > div[style*="margin-top: 110px"] > div > div > div[style*="aspect-ratio"] {
+            width: 100% !important;
+            max-width: none !important;
+            height: auto !important;
         }
         
         /* Browser bar icons */
@@ -2726,24 +2893,24 @@
         </nav>
     </header>
 
-    <section class="hero mt-0" style="position: relative; overflow: hidden; min-height: 1200px; align-self: stretch; border-radius: 24px; background: #F9FBFC; padding-top: 80px;">
+    <section class="hero mt-0" style="position: relative; overflow: hidden; min-height: 1200px; align-self: stretch; border-radius: 24px; background: #F9FBFC; padding-top: 80px; display: flex; justify-content: center;">
         <!-- Blur effect cutting through title -->
         <div style="position: absolute; width: 1847.928px; height: 364.555px; transform: rotate(-15.952deg); flex-shrink: 0; border-radius: 1847.928px; background: #F4F8F9; filter: blur(100px); top: 150px; left: -200px; z-index: 0;"></div>
         <!-- Blur effect from mid of image to bottom -->
         <div style="position: absolute; width: 2072.799px; height: 533.992px; transform: rotate(-19.669deg); flex-shrink: 0; border-radius: 2072.799px; background: #EAFEFF; filter: blur(100px); bottom: 100px; right: -300px; z-index: 0;"></div>
         <!-- Blur effect cutting image in half at bottom -->
         <div style="position: absolute; width: 2072.799px; height: 533.992px; flex-shrink: 0; border-radius: 2072.799px; background: #D1E3EB; filter: blur(100px); bottom: 250px; left: 50%; transform: translateX(-50%) rotate(-19.669deg); z-index: 2;"></div>
-        <div style="width: 1392px; flex-shrink: 0; position: relative; z-index: 3; margin: 0 auto;">
+        <div style="width: 100%; max-width: 1392px; flex-shrink: 0; position: relative; z-index: 3; margin: 0 auto; padding: 0 20px;">
             <div class="row">
                 <div class="col-md-8 offset-md-2 text-center hero-text mb-5" style="display: flex; flex-direction: column; align-items: center; gap: 40px; height: 1029px; margin-top:80px">
-                    <div style="display: flex; width: 1200px; flex-direction: column; align-items: center; gap: 32px;">
+                    <div style="display: flex; width: 100%; max-width: 1200px; flex-direction: column; align-items: center; gap: 32px;">
                         <div style="padding-left: 16px; padding-right: 16px; padding-top: 8px; padding-bottom: 8px; background: rgba(255, 255, 255, 0.60); border-radius: 26px; outline: 4px rgba(224.74, 224.74, 224.74, 0.28) solid; backdrop-filter: blur(6.95px); justify-content: center; align-items: flex-start; gap: 10px; display: inline-flex">
                             <div style="color: #185953; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px;">Secure • Fast setup • Cancel anytime</div>
                 </div>
                         <div style="text-align: center; font-family: Poppins; font-size: 70px; font-style: normal; font-weight: 500; line-height: 68px; letter-spacing: -1.4px; background: linear-gradient(274deg, #021A3A 25.19%, #2C93D3 73.23%, #47CBFF 77.42%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
                             Run Your Shop<br/>Smarter With AI
             </div>
-                        <div style="width: 912px; color: #656565; text-align: center; text-shadow: 0 4px 10px rgba(0, 0, 0, 0.10); font-family: Poppins; font-size: 20px; font-style: normal; font-weight: 400; line-height: 28px; letter-spacing: -0.28px;">
+                        <div style="width: 100%; max-width: 912px; color: #656565; text-align: center; text-shadow: 0 4px 10px rgba(0, 0, 0, 0.10); font-family: Poppins; font-size: 20px; font-style: normal; font-weight: 400; line-height: 28px; letter-spacing: -0.28px;">
                             Tillmate unifies POS, payments, inventory, digital products, and AI support into one operating system for small and growing businesses across the Caribbean + Central America.
         </div>
                         <!-- Desktop Buttons Container -->
@@ -2762,10 +2929,10 @@
                             <a href="#bookMeetingBtn" style="display: flex; height: 40px; padding: 12px 16px; justify-content: center; align-items: center; gap: 8px; border-radius: 12px; border: 1px solid var(--Base-Color-Stroke, #E3E1E1); background: var(--Base-Color-White, #FFF); box-shadow: 0 1px 3px 0 rgba(47, 43, 67, 0.10), 0 -1px 0 0 rgba(47, 43, 67, 0.10) inset; color: var(--Text-Color-Primary-Text, #111); text-align: center; font-family: Poppins; font-size: 14px; font-style: normal; font-weight: 500; line-height: 24px; letter-spacing: -0.14px; text-decoration: none; white-space: nowrap;">Book a Demo</a>
                         </div>
                 </div>
-                    <div style="margin-top: 110px; width: 1128px; flex-shrink: 0; border-radius: 12.441px; border: 10px solid rgba(255, 255, 255, 0.14); background: #FFF; box-shadow: 0 21.772px 45.618px -41.471px rgba(63, 70, 75, 0.50), 0 26.956px 31.103px -23.846px rgba(39, 44, 48, 0.10), 0 14.515px 41.471px 0 rgba(39, 44, 48, 0.05), 0 0 0 1.037px rgba(39, 44, 48, 0.10), 0 4.147px 9.331px 0 rgba(39, 44, 48, 0.07);">
-                            <div style="display: flex; width: 100%; height: 100%; padding: 8px; justify-content: center; align-items: center; flex-shrink: 0; background: rgba(123, 142, 149, 0.06);">
-                                <div style="display: flex; flex-direction: column; align-items: center; width: 100%;">
-                                    <div style="width: 1128.09px; height: 45.552px; flex-shrink: 0; border-radius: 8.76px 8.76px 0 0; border: 0.876px solid rgba(227, 232, 234, 0.30); background: #FDFDFD; display: flex; flex-direction: row; align-items: center; justify-content: space-between; padding-left: 16px; padding-right: 16px;">
+                    <div style="margin-top: 110px; width: 100%; max-width: 1128px; flex-shrink: 0; border-radius: 12.441px; border: 10px solid rgba(255, 255, 255, 0.14); background: #FFF; box-shadow: 0 21.772px 45.618px -41.471px rgba(63, 70, 75, 0.50), 0 26.956px 31.103px -23.846px rgba(39, 44, 48, 0.10), 0 14.515px 41.471px 0 rgba(39, 44, 48, 0.05), 0 0 0 1.037px rgba(39, 44, 48, 0.10), 0 4.147px 9.331px 0 rgba(39, 44, 48, 0.07);">
+                            <div style="display: flex; width: 100%; height: 100%; padding: 8px; justify-content: center; align-items: center; flex-shrink: 0; background: rgba(123, 142, 149, 0.06); overflow: hidden;">
+                                <div style="display: flex; flex-direction: column; align-items: stretch; width: 100%;">
+                                    <div style="width: 100%; height: 45.552px; flex-shrink: 0; border-radius: 8.76px 8.76px 0 0; border: 0.876px solid rgba(227, 232, 234, 0.30); background: #FDFDFD; display: flex; flex-direction: row; align-items: center; justify-content: space-between; padding-left: 16px; padding-right: 16px; position: relative;">
                                         <div style="display: flex; align-items: center; gap: 21px;">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="46" height="11" viewBox="0 0 46 11" fill="none" style="width: 45.552px; height: 10.512px; flex-shrink: 0;">
                                                 <g clip-path="url(#clip0_4_11356)">
@@ -2829,7 +2996,7 @@
                                             </svg>
                                         </div>
                                     </div>
-                                    <div style="width: 1120px; height: 700px; flex-shrink: 0; aspect-ratio: 8/5; background: url('/landlord/images/bd28609cb2d1de2c3d29f9a7b7f8cfdc22a8734b.png') lightgray 0px -2.33px / 100% 200.333% no-repeat;"></div>
+                                    <div style="width: 100%; height: 700px; flex-shrink: 0; aspect-ratio: 8/5; background: url('/landlord/images/bd28609cb2d1de2c3d29f9a7b7f8cfdc22a8734b.png') lightgray 0px -2.33px / 100% 200.333% no-repeat; border-radius: 0 0 8.76px 8.76px;"></div>
         </div>
                             </div>
                         </div>
