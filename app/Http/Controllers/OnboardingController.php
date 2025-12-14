@@ -9,6 +9,7 @@ use Cache;
 use App\Models\User;
 use App\Models\GeneralSetting;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Schema;
 
 class OnboardingController extends Controller
 {
@@ -101,7 +102,10 @@ class OnboardingController extends Controller
                     $file = $request->file('profile_photo');
                     $filename = time() . '_' . $file->getClientOriginalName();
                     $file->move(public_path('images'), $filename);
-                    $user->image = $filename;
+                    // Only set image if the column exists in the database
+                    if (Schema::hasColumn('users', 'image')) {
+                        $user->image = $filename;
+                    }
                 }
                 
                 $user->save();
