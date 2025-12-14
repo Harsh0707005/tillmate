@@ -26,11 +26,12 @@
 
     #side-main-menu > li > a {
         display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
         height: 40px;
         padding: 8px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        justify-content: space-between;
         border-radius: 8px;
         color: #707070;
         font-weight: 500;
@@ -68,8 +69,10 @@
     /* Expanded state */
     #side-main-menu > li > a[aria-expanded="true"] {
         display: flex;
-        flex-direction: row;
+        height: 40px;
+        padding: 8px;
         align-items: center;
+        gap: 8px;
         align-self: stretch;
         border-radius: 8px;
         border: 1px solid #EFEFEF;
@@ -166,35 +169,82 @@
         stroke: #111827;
     }
 
-    /* Submenus */
+    /* Submenus - base styles */
     #side-main-menu ul.collapse,
     #side-main-menu ul.collapsing {
-        padding: 0.15rem 0 0.4rem 2.1rem;
-        margin: 0.15rem 0 0.25rem;
+        padding: 0;
+        margin: 0;
         border: 0;
         background: transparent;
         box-shadow: none;
     }
 
+    /* Only apply flex when shown */
+    #side-main-menu ul.collapse.show {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #side-main-menu ul.collapse.show li,
+    #side-main-menu ul.collapsing li {
+        position: relative;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
     #side-main-menu ul.collapse li a,
     #side-main-menu ul.collapsing li a {
         display: flex;
-        flex-direction: row;
+        height: 40px;
+        padding: 8px;
         align-items: center;
-        gap: 0.5rem;
-        height: 32px;
-        padding: 0 0.25rem;
+        gap: 8px;
+        align-self: stretch;
+        flex: 1;
+        padding-left: 2.1rem;
         font-size: 0.85rem;
         color: #6a7282;
-        border-radius: 6px;
+        border-radius: 0;
         transition: color 0.16s ease, background 0.16s ease;
     }
 
-    #side-main-menu ul.collapse li a:hover,
-    #side-main-menu ul.collapse li.active > a {
+    #side-main-menu ul.collapse li a:hover {
         color: #111827;
         background: transparent;
         text-decoration: none;
+    }
+
+    #side-main-menu ul.collapse li.active,
+    #side-main-menu ul.collapsing li.active {
+        background: var(--bg-hover-100, #EFEFEF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        border-radius: 6px;
+    }
+
+    #side-main-menu ul.collapse li.active > a {
+        color: #111827;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #side-main-menu>li.active>ul>li{
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+    }
+
+    #side-main-menu li a{
+        margin:0;
+        border-bottom: 0;
+        /* border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important; */
+    }
+
+    #side-main-menu>li.active{
+        background: var(--bg-disabled-25, #FAFAFA);
+        border-radius: 10px;
+        border: 1px solid var(--border-normal-100, #EFEFEF);
+        border-top: 0px !important
     }
 
     @media (max-width: 991.98px) {
