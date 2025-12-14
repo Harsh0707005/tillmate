@@ -52,6 +52,11 @@
                 padding: 40px 120px;
             }
         }
+        @media (max-width: 600px) {
+            .left-panel {
+                margin: auto;
+            }
+        }
         .right-panel {
             display: flex;
             width: 702px;
@@ -259,6 +264,35 @@
         .auto-generate-btn:hover {
             background: #F9FAFB;
             border-color: #D1D5DB;
+        }
+        .auto-generate-btn-mobile {
+            display: none;
+            width: 100%;
+            /* height: 48px; */
+            margin-bottom: 16px;
+            justify-content: center;
+        }
+        @media (max-width: 600px) {
+            .input-field-wrapper {
+                flex-wrap: nowrap;
+            }
+
+            .input-field {
+                min-width: 0;
+                flex: 1;
+            }
+
+            .domain-suffix {
+                flex-shrink: 0;
+            }
+
+            .auto-generate-btn-inline {
+                display: none;
+            }
+
+            .auto-generate-btn-mobile {
+                display: flex;
+            }
         }
         .input-field-wrapper:focus-within {
             border-color: #2D71F8;
@@ -479,12 +513,13 @@
                                 <div class="input-field-wrapper">
                                     <input type="text" name="name" id="username" class="input-field" placeholder="username" required>
                                     <span class="domain-suffix">.{{ env('CENTRAL_DOMAIN') }}</span>
-                                    <button type="button" id="auto-generate-btn" class="auto-generate-btn">Auto Generate</button>
+                                    <button type="button" id="auto-generate-btn" class="auto-generate-btn auto-generate-btn-inline">Auto Generate</button>
                                 </div>
                                 <input type="hidden" name="tenant" id="subdomain">
                                 <span class="helper-text" id="username-helper"></span>
                             </div>
 
+                            <button type="button" id="auto-generate-btn-mobile" class="auto-generate-btn auto-generate-btn-mobile">Auto Generate</button>
                             <button type="button" class="btn-primary-custom" onclick="nextStep(1)">Continue</button>
                         </div>
 
@@ -727,8 +762,8 @@
             return adjective + noun + number;
         }
 
-        // Auto-generate button click
-        document.getElementById('auto-generate-btn').addEventListener('click', function() {
+        // Auto-generate button click handler
+        function handleAutoGenerate() {
             const generated = generateRandomUsername();
             document.getElementById('username').value = generated;
             document.getElementById('subdomain').value = generated;
@@ -739,7 +774,19 @@
             checkSubdomainAvailability(generated, function() {
                 // Username is available, proceed
             });
-        });
+        }
+
+        // Auto-generate button click (inline - desktop)
+        const autoGenerateBtn = document.getElementById('auto-generate-btn');
+        if (autoGenerateBtn) {
+            autoGenerateBtn.addEventListener('click', handleAutoGenerate);
+        }
+
+        // Auto-generate button click (mobile)
+        const autoGenerateBtnMobile = document.getElementById('auto-generate-btn-mobile');
+        if (autoGenerateBtnMobile) {
+            autoGenerateBtnMobile.addEventListener('click', handleAutoGenerate);
+        }
 
         // Password toggle
         document.getElementById('togglePassword').addEventListener('click', function() {
