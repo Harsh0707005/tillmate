@@ -328,7 +328,7 @@
                             <label class="input-label">Email</label>
                             <div class="input-field-wrapper">
                                 <i class="fa fa-envelope-o" style="color: #030712;"></i>
-                                <input id="login-username" type="text" name="name" required class="input-field" placeholder="Enter your username or email" value="">
+                                <input id="login-username" type="text" name="name" required class="input-field" placeholder="Enter your username or email" value="" style="overflow: hidden;">
                             </div>
                         </div>
 
@@ -336,7 +336,7 @@
                             <label class="input-label">{{__('db.Password')}}</label>
                             <div class="input-field-wrapper">
                                 <i class="fa fa-lock" style="color: #030712;"></i>
-                                <input id="login-password" type="password" name="password" required class="input-field" placeholder="Enter your password" value="">
+                                <input id="login-password" type="password" name="password" required class="input-field" placeholder="Enter your password" value="" style="overflow: hidden;">
                                 <span id="togglePassword" style="cursor: pointer;">
                                     <i class="fa fa-eye-slash" style="color: #6A7282;"></i>
                                 </span>
