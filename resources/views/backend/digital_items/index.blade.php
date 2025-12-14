@@ -1182,16 +1182,22 @@ body {
         
         $name = strtolower(trim($productName));
         $imageMap = [
+            // Longer/more specific matches first
+            'amazon prime' => 'prime_image.png',
+            'app store' => 'apple_image.png',
+            'disney+' => 'disney_image.png',
+            'disney plus' => 'disney_image.png',
+            'google play' => 'google_play_image.png',
+            'play station' => 'playstation_image.png',
+            'uber eats' => 'uber_image.png',
+            'playerunknown' => 'pubg_image.png',
+            // Then shorter matches
             'amazon' => 'amazon_image.png',
             'apple' => 'apple_image.png',
-            'app store' => 'apple_image.png',
             'itunes' => 'apple_image.png',
             'binance' => 'binance_image.png',
             'disney' => 'disney_image.png',
-            'disney+' => 'disney_image.png',
-            'disney plus' => 'disney_image.png',
             'fortnite' => 'fortnite_image.png',
-            'google play' => 'google_play_image.png',
             'google' => 'google_play_image.png',
             'hotels' => 'hotels_image.png',
             'hulu' => 'hulu_image.png',
@@ -1202,16 +1208,12 @@ body {
             'ninetendo' => 'ninetendo_image.png',
             'playstation' => 'playstation_image.png',
             'psn' => 'playstation_image.png',
-            'play station' => 'playstation_image.png',
             'prime' => 'prime_image.png',
-            'amazon prime' => 'prime_image.png',
             'pubg' => 'pubg_image.png',
-            'playerunknown' => 'pubg_image.png',
             'roblox' => 'roblox_image.png',
             'sephora' => 'sephora_image.png',
             'spotify' => 'spotify_image.png',
             'uber' => 'uber_image.png',
-            'uber eats' => 'uber_image.png',
             'visa' => 'visa_image.png',
             'walmart' => 'wallmart_image.png',
             'wallmart' => 'wallmart_image.png',
@@ -1219,9 +1221,17 @@ body {
             'microsoft' => 'xbox_image.png',
         ];
         
-        // Try exact match first
+        // Sort by key length (longest first) to match more specific terms first
+        uksort($imageMap, function($a, $b) {
+            return strlen($b) - strlen($a);
+        });
+        
+        // Try to find a match - check if key appears in the product name
         foreach ($imageMap as $key => $image) {
-            if (strpos($name, $key) !== false) {
+            // Use word boundary or check if key is at word boundary
+            // This ensures "xbox" matches "xbox us" but "uber" doesn't match "uber eats" when we want "uber eats"
+            if (preg_match('/\b' . preg_quote($key, '/') . '\b/i', $name) || 
+                strpos($name, $key) !== false) {
                 return '/landlord/images/digital items images/' . $image;
             }
         }
@@ -1739,16 +1749,22 @@ document.addEventListener('DOMContentLoaded', function() {
         
         const name = productName.toLowerCase().trim();
         const imageMap = {
+            // Longer/more specific matches first
+            'amazon prime': 'prime_image.png',
+            'app store': 'apple_image.png',
+            'disney+': 'disney_image.png',
+            'disney plus': 'disney_image.png',
+            'google play': 'google_play_image.png',
+            'play station': 'playstation_image.png',
+            'uber eats': 'uber_image.png',
+            'playerunknown': 'pubg_image.png',
+            // Then shorter matches
             'amazon': 'amazon_image.png',
             'apple': 'apple_image.png',
-            'app store': 'apple_image.png',
             'itunes': 'apple_image.png',
             'binance': 'binance_image.png',
             'disney': 'disney_image.png',
-            'disney+': 'disney_image.png',
-            'disney plus': 'disney_image.png',
             'fortnite': 'fortnite_image.png',
-            'google play': 'google_play_image.png',
             'google': 'google_play_image.png',
             'hotels': 'hotels_image.png',
             'hulu': 'hulu_image.png',
@@ -1759,16 +1775,12 @@ document.addEventListener('DOMContentLoaded', function() {
             'ninetendo': 'ninetendo_image.png',
             'playstation': 'playstation_image.png',
             'psn': 'playstation_image.png',
-            'play station': 'playstation_image.png',
             'prime': 'prime_image.png',
-            'amazon prime': 'prime_image.png',
             'pubg': 'pubg_image.png',
-            'playerunknown': 'pubg_image.png',
             'roblox': 'roblox_image.png',
             'sephora': 'sephora_image.png',
             'spotify': 'spotify_image.png',
             'uber': 'uber_image.png',
-            'uber eats': 'uber_image.png',
             'visa': 'visa_image.png',
             'walmart': 'wallmart_image.png',
             'wallmart': 'wallmart_image.png',
@@ -1776,9 +1788,15 @@ document.addEventListener('DOMContentLoaded', function() {
             'microsoft': 'xbox_image.png',
         };
         
-        // Try to find a match
-        for (const key in imageMap) {
-            if (name.indexOf(key) !== -1) {
+        // Sort keys by length (longest first) to match more specific terms first
+        const sortedKeys = Object.keys(imageMap).sort((a, b) => b.length - a.length);
+        
+        // Try to find a match - check if key appears in the product name
+        for (const key of sortedKeys) {
+            // Use word boundary regex or simple substring match
+            // This ensures "xbox" matches "xbox us" and longer keys are checked first
+            const regex = new RegExp('\\b' + key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
+            if (regex.test(name) || name.indexOf(key) !== -1) {
                 return '/landlord/images/digital items images/' + imageMap[key];
             }
         }
