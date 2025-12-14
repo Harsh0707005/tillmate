@@ -198,6 +198,25 @@
             gap: 16px;
             width: 100%;
         }
+        .btn-save-dashboard {
+            display: flex;
+            height: 48px;
+            padding: 0 24px;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            align-self: stretch;
+            border-radius: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.30);
+            background: #2D71F8;
+            box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+        }
         @media (max-width: 768px) {
             .onboarding-container {
                 padding: 8px;
@@ -234,7 +253,8 @@
                 font-size: 16px;
             }
             .btn-primary-custom,
-            .btn-secondary-custom {
+            .btn-secondary-custom,
+            .btn-save-dashboard {
                 height: 44px;
                 font-size: 16px;
             }
@@ -298,7 +318,7 @@
                         </div>
 
                         <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px; margin-bottom: 16px;">
-                            <button type="button" class="btn-secondary-custom" id="skip-btn" onclick="skipPayment()">Skip for Now</button>
+                            <button type="button" class="btn-secondary-custom" id="skip-btn" onclick="handleSkipOrSave()">Skip for Now</button>
                             <a href="{{ route('onboarding.step', 3) }}" class="btn-secondary-custom" style="text-decoration: none; text-align: center;">Back</a>
                         </div>
                     </form>
@@ -387,26 +407,76 @@
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
+        const skipBtn = document.getElementById('skip-btn');
+        const cardNumber = document.getElementById('card_number');
+        const cardOwner = document.getElementById('card_owner');
+        const expiryDate = document.getElementById('expiry_date');
+        const cvv = document.getElementById('cvv');
+
+        // Check if all payment fields are filled
+        function checkAllFieldsFilled() {
+            const cardNumberValue = cardNumber.value.replace(/\s+/g, '');
+            const expiryValue = expiryDate.value.replace(/\//g, '');
+            
+            return cardNumberValue.length >= 16 &&
+                   cardOwner.value.trim().length > 0 &&
+                   expiryValue.length === 4 &&
+                   cvv.value.length >= 3;
+        }
+
+        // Update button based on field completion
+        function updateButton() {
+            if (checkAllFieldsFilled()) {
+                skipBtn.textContent = 'Save and Go to Dashboard';
+                skipBtn.className = 'btn-save-dashboard';
+            } else {
+                skipBtn.textContent = 'Skip for Now';
+                skipBtn.className = 'btn-secondary-custom';
+            }
+        }
+
         // Format card number
-        document.getElementById('card_number').addEventListener('input', function(e) {
+        cardNumber.addEventListener('input', function(e) {
             let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
             let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
             e.target.value = formattedValue;
+            updateButton();
         });
 
         // Format expiry date
-        document.getElementById('expiry_date').addEventListener('input', function(e) {
+        expiryDate.addEventListener('input', function(e) {
             let value = e.target.value.replace(/\D/g, '');
             if (value.length >= 2) {
                 value = value.substring(0, 2) + '/' + value.substring(2, 4);
             }
             e.target.value = value;
+            updateButton();
         });
 
         // CVV only numbers
-        document.getElementById('cvv').addEventListener('input', function(e) {
+        cvv.addEventListener('input', function(e) {
             e.target.value = e.target.value.replace(/\D/g, '');
+            updateButton();
         });
+
+        // Card owner name
+        cardOwner.addEventListener('input', function(e) {
+            updateButton();
+        });
+
+        // Initial button state check on page load
+        updateButton();
+
+        // Handle skip or save button click
+        function handleSkipOrSave() {
+            if (checkAllFieldsFilled()) {
+                // Just redirect to dashboard without saving
+                window.location.href = '/dashboard';
+            } else {
+                // Use the original skip function
+                skipPayment();
+            }
+        }
 
         function skipPayment() {
             const errorDiv = document.getElementById('error-message');
