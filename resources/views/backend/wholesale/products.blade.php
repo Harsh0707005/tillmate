@@ -406,7 +406,7 @@
     <span class="active">
         @if($type === 'category')
             {{ strtoupper($category->name) }}
-        @else
+        @elseif($brand)
             {{ strtoupper($brand->title) }}
         @endif
     </span>
@@ -431,9 +431,9 @@
         <!-- Page Header -->
         <div class="page-header">
             <div class="page-title-section">
-                @if($type === 'category' && $category->image)
+                @if($type === 'category' && $category && $category->image)
                     <img src="{{ $category->image }}" alt="{{ $category->name }}" class="page-title-icon">
-                @elseif($type === 'brand' && $brand->image)
+                @elseif($type === 'brand' && $brand && $brand->image)
                     <img src="{{ $brand->image }}" alt="{{ $brand->title }}" class="page-title-icon">
                 @else
                     <svg class="page-title-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -444,16 +444,16 @@
                     </svg>
                 @endif
                 <h1 class="page-title">
-                    @if($type === 'category')
+                    @if($type === 'category' && $category)
                         {{ $category->name }}
-                    @else
+                    @elseif($brand)
                         {{ $brand->title }}
                     @endif
                 </h1>
             </div>
             
             <div class="search-filter-section">
-                <form method="GET" action="{{ $type === 'category' ? route('wholesale.category', $category->id) : route('wholesale.brand', $brand->id) }}" class="search-form" style="display: flex; gap: 16px; align-items: center;">
+                <form method="GET" action="{{ $type === 'category' ? route('wholesale.category', $category->id) : ($brand ? route('wholesale.brand', $brand->id) : '#') }}" class="search-form" style="display: flex; gap: 16px; align-items: center;">
                     <div class="search-input-wrapper">
                         <svg class="search-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
@@ -461,7 +461,7 @@
                         </svg>
                         <input type="text" 
                                name="search" 
-                               placeholder="@if($type === 'category')Search products in {{ $category->name }}@elseSearch products in {{ $brand->title }}@endif" 
+                               placeholder="@if($type === 'category')Search products in {{ $category->name }}@elseif($brand)Search products in {{ $brand->title }}@endif" 
                                value="{{ $search }}"
                                onkeyup="if(event.key === 'Enter') this.form.submit()">
                     </div>

@@ -77,6 +77,7 @@ class WholesaleController extends Controller
     public function showCategory($id, Request $request)
     {
         $category = MarketplaceCategory::findOrFail($id);
+        $brand = null; // Not used in category view, but needed for shared template
         $search = $request->get('search');
 
         $query = MarketplaceProduct::where('category_id', $id)
@@ -96,7 +97,7 @@ class WholesaleController extends Controller
         // Get wallet balance
         $walletBalance = $this->getWalletBalance();
         
-        return view('backend.wholesale.products', compact('category', 'products', 'search', 'type', 'walletBalance'));
+        return view('backend.wholesale.products', compact('category', 'brand', 'products', 'search', 'type', 'walletBalance'));
     }
 
     /**
@@ -105,6 +106,7 @@ class WholesaleController extends Controller
     public function showBrand($id, Request $request)
     {
         $brand = Brand::findOrFail($id);
+        $category = null; // Not used in brand view, but needed for shared template
         $search = $request->get('search');
         $type = 'brand';
         
@@ -127,7 +129,7 @@ class WholesaleController extends Controller
         // Get wallet balance
         $walletBalance = $this->getWalletBalance();
 
-        return view('backend.wholesale.products', compact('brand', 'products', 'search', 'type', 'walletBalance'));
+        return view('backend.wholesale.products', compact('category', 'brand', 'products', 'search', 'type', 'walletBalance'));
     }
 
     /**
