@@ -161,6 +161,7 @@
                 <ul id="marketplace" class="collapse list-unstyled ">
                     <li id="marketplace-categories-menu"><a href="{{route('superadmin.marketplace.categories.index')}}">Categories</a></li>
                     <li id="marketplace-subcategories-menu"><a href="{{route('superadmin.marketplace.subcategories.index')}}">Subcategories</a></li>
+                    <li id="marketplace-brands-menu"><a href="{{route('superadmin.marketplace.brands.index')}}">Brands</a></li>
                     <li id="marketplace-products-menu"><a href="{{route('superadmin.marketplace.products.index')}}">Products</a></li>
                     <li id="marketplace-orders-menu"><a href="{{route('superadmin.marketplace.orders.index')}}">Orders</a></li>
                 </ul>

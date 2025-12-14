@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\MarketplaceProduct;
 use App\Models\MarketplaceCategory;
+use App\Models\MarketplaceBrand;
 use App\Models\MarketplaceOrder;
-use App\Models\Brand;
 use App\Models\landlord\Wallet;
 use App\Models\landlord\WalletTransaction;
 use Illuminate\Http\Request;
@@ -40,29 +40,21 @@ class WholesaleController extends Controller
             ];
         });
         
-        // Fetch brands with product counts
-        // Note: Since marketplace_products doesn't have brand_id yet, we'll count by matching brand names in product names
-        // This is a temporary solution until brand_id is added to marketplace_products table
-        $brandsQuery = Brand::where('is_active', true);
+        // Fetch brands with product counts using proper relationship
+        $brandsQuery = MarketplaceBrand::withCount('products')
+            ->where('is_active', true);
         
         if ($search) {
             $like = '%' . $search . '%';
-            $brandsQuery->where('title', 'like', $like);
+            $brandsQuery->where('name', 'like', $like);
         }
         
         $brands = $brandsQuery->get()->map(function ($brand) {
-            // Count marketplace products that contain the brand name
-            // This is a workaround until brand_id is added to marketplace_products
-            $marketplaceCount = MarketplaceProduct::where(function($query) use ($brand) {
-                $query->where('name', 'like', '%' . $brand->title . '%')
-                      ->orWhere('description', 'like', '%' . $brand->title . '%');
-            })->count();
-            
             return [
                 'id' => $brand->id,
-                'name' => $brand->title,
+                'name' => $brand->name,
                 'image' => $brand->image,
-                'items_count' => $marketplaceCount,
+                'items_count' => $brand->products_count,
             ];
         })->filter(function ($brand) {
             return $brand['items_count'] > 0; // Only show brands with marketplace products
@@ -81,7 +73,7 @@ class WholesaleController extends Controller
         $search = $request->get('search');
 
         $query = MarketplaceProduct::where('category_id', $id)
-            ->with(['category', 'subcategory']);
+            ->with(['category', 'subcategory', 'brand']);
         
         if ($search) {
             $like = '%' . $search . '%';
@@ -105,16 +97,14 @@ class WholesaleController extends Controller
      */
     public function showBrand($id, Request $request)
     {
-        $brand = Brand::findOrFail($id);
+        $brand = MarketplaceBrand::findOrFail($id);
         $category = null; // Not used in brand view, but needed for shared template
         $search = $request->get('search');
         $type = 'brand';
         
-        // Since marketplace_products doesn't have brand_id, we'll match by brand name
-        $query = MarketplaceProduct::where(function($q) use ($brand) {
-            $q->where('name', 'like', '%' . $brand->title . '%')
-              ->orWhere('description', 'like', '%' . $brand->title . '%');
-        })->with(['category', 'subcategory']);
+        // Use proper brand_id relationship
+        $query = MarketplaceProduct::where('brand_id', $id)
+            ->with(['category', 'subcategory', 'brand']);
 
         if ($search) {
             $like = '%' . $search . '%';

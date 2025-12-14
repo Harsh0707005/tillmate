@@ -66,6 +66,11 @@
         background: #f9fafb;
         color: #6b7280;
     }
+    .product-badge.brand-badge {
+        background: #eff6ff;
+        border-color: #bfdbfe;
+        color: #1e40af;
+    }
     .product-description {
         font-size: 0.875rem;
         color: #6b7280;
@@ -192,12 +197,20 @@
                         @endforeach
                     </select>
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-2">
                     <select class="form-control" id="subcategoryFilter" onchange="filterProducts()" disabled>
                         <option value="">All Subcategories</option>
                     </select>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-2">
+                    <select class="form-control" id="brandFilter" onchange="filterProducts()">
+                        <option value="">All Brands</option>
+                        @foreach($brands as $brand)
+                        <option value="{{ $brand->id }}">{{ $brand->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-5">
                     <input type="text" id="searchInput" class="form-control" placeholder="Search products..." oninput="filterProducts()">
                 </div>
             </div>
@@ -207,7 +220,7 @@
     <!-- Products Grid -->
     <div id="productsGrid" class="row">
         @forelse($products as $product)
-        <div class="col-md-6 col-lg-4 col-xl-3 mb-3 product-item" data-name="{{ strtolower($product->name) }}" data-category="{{ $product->category_id }}" data-subcategory="{{ $product->subcategory_id }}">
+        <div class="col-md-6 col-lg-4 col-xl-3 mb-3 product-item" data-name="{{ strtolower($product->name) }}" data-category="{{ $product->category_id }}" data-subcategory="{{ $product->subcategory_id }}" data-brand="{{ $product->brand_id ?? '' }}">
             <div class="card product-card h-100">
                 <div class="product-image-wrapper">
                     <img src="{{ $product->image }}" alt="{{ $product->name }}" class="product-image">
@@ -220,6 +233,9 @@
                     <div class="product-badges">
                         <span class="product-badge">{{ $product->category->name }}</span>
                         <span class="product-badge">{{ $product->subcategory->name }}</span>
+                        @if($product->brand)
+                        <span class="product-badge brand-badge">{{ $product->brand->name }}</span>
+                        @endif
                     </div>
                     <p class="product-description">{{ $product->description }}</p>
                     <div class="mt-auto">
@@ -306,6 +322,16 @@
                                 </select>
                             </div>
                         </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="modal_brand_id">Brand (Optional)</label>
+                        <select class="form-control" id="modal_brand_id">
+                            <option value="">No Brand</option>
+                            @foreach($brands as $brand)
+                            <option value="{{ $brand->id }}">{{ $brand->name }}</option>
+                            @endforeach
+                        </select>
+                        <small class="form-text text-muted">Optionally associate this product with a brand</small>
                     </div>
                 </form>
                 <div id="formError" class="alert alert-danger mt-3" style="display: none;"></div>
@@ -499,6 +525,7 @@
         document.getElementById('modal_category_id').value = '';
         document.getElementById('modal_subcategory_id').innerHTML = '<option value="">Select category first</option>';
         document.getElementById('modal_subcategory_id').disabled = true;
+        document.getElementById('modal_brand_id').value = '';
         document.getElementById('imagePreview').style.display = 'none';
         document.getElementById('formError').style.display = 'none';
         
@@ -520,6 +547,7 @@
         document.getElementById('image').value = product.image;
         document.getElementById('description').value = product.description;
         document.getElementById('modal_category_id').value = product.category_id;
+        document.getElementById('modal_brand_id').value = product.brand_id || '';
         
         loadModalSubcategories();
         
@@ -543,13 +571,14 @@
         const description = document.getElementById('description').value.trim();
         const category_id = document.getElementById('modal_category_id').value;
         const subcategory_id = document.getElementById('modal_subcategory_id').value;
+        const brand_id = document.getElementById('modal_brand_id').value || null;
         const errorDiv = document.getElementById('formError');
         const saveBtn = document.getElementById('saveBtn');
         const saveBtnText = document.getElementById('saveBtnText');
         const saveBtnSpinner = document.getElementById('saveBtnSpinner');
 
         if (!name || !price || !image || !description || !category_id || !subcategory_id) {
-            errorDiv.textContent = 'All fields are required';
+            errorDiv.textContent = 'All required fields must be filled';
             errorDiv.style.display = 'block';
             return;
         }
@@ -571,7 +600,7 @@
                 'Content-Type': 'application/json',
                 'X-CSRF-TOKEN': '{{ csrf_token() }}'
             },
-            body: JSON.stringify({ name, price, image, description, category_id, subcategory_id })
+            body: JSON.stringify({ name, price, image, description, category_id, subcategory_id, brand_id })
         })
         .then(response => response.json())
         .then(data => {
@@ -622,19 +651,22 @@
     function filterProducts() {
         const categoryId = document.getElementById('categoryFilter').value;
         const subcategoryId = document.getElementById('subcategoryFilter').value;
+        const brandId = document.getElementById('brandFilter').value;
         const query = document.getElementById('searchInput').value.toLowerCase();
         const items = document.querySelectorAll('.product-item');
         
         items.forEach(item => {
             const itemCategoryId = item.getAttribute('data-category');
             const itemSubcategoryId = item.getAttribute('data-subcategory');
+            const itemBrandId = item.getAttribute('data-brand');
             const name = item.getAttribute('data-name');
             
             const matchesCategory = !categoryId || itemCategoryId === categoryId;
             const matchesSubcategory = !subcategoryId || itemSubcategoryId === subcategoryId;
+            const matchesBrand = !brandId || itemBrandId === brandId;
             const matchesSearch = !query || name.includes(query);
             
-            if (matchesCategory && matchesSubcategory && matchesSearch) {
+            if (matchesCategory && matchesSubcategory && matchesBrand && matchesSearch) {
                 item.style.display = 'block';
             } else {
                 item.style.display = 'none';

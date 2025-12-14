@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class MarketplaceBrand extends Model
+{
+    use HasFactory;
+    
+    /**
+     * Use landlord connection so brands are global across tenants.
+     */
+    protected $connection = 'saleprosaas_landlord';
+    
+    protected $fillable = [
+        'name',
+        'image',
+        'description',
+        'is_active',
+    ];
+    
+    protected $casts = [
+        'is_active' => 'boolean',
+    ];
+    
+    /**
+     * Get the products for the brand.
+     */
+    public function products()
+    {
+        return $this->hasMany(MarketplaceProduct::class, 'brand_id');
+    }
+    
+    /**
+     * Scope a query to only include active brands.
+     */
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
+}

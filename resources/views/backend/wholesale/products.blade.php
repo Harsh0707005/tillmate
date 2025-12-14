@@ -434,7 +434,7 @@
                 @if($type === 'category' && $category && $category->image)
                     <img src="{{ $category->image }}" alt="{{ $category->name }}" class="page-title-icon">
                 @elseif($type === 'brand' && $brand && $brand->image)
-                    <img src="{{ $brand->image }}" alt="{{ $brand->title }}" class="page-title-icon">
+                    <img src="{{ $brand->image }}" alt="{{ $brand->name }}" class="page-title-icon">
                 @else
                     <svg class="page-title-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M20 7H4C2.89543 7 2 7.89543 2 9V19C2 20.1046 2.89543 21 4 21H20C21.1046 21 22 20.1046 22 19V9C22 7.89543 21.1046 7 20 7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -447,7 +447,7 @@
                     @if($type === 'category' && $category)
                         {{ $category->name }}
                     @elseif($brand)
-                        {{ $brand->title }}
+                        {{ $brand->name }}
                     @endif
                 </h1>
             </div>
@@ -461,7 +461,7 @@
                         </svg>
                         <input type="text" 
                                name="search" 
-                               placeholder="@if($type === 'category')Search products in {{ $category->name }}@elseif($brand)Search products in {{ $brand->title }}@endif" 
+                               placeholder="@if($type === 'category')Search products in {{ $category->name }}@elseif($brand)Search products in {{ $brand->name }}@endif" 
                                value="{{ $search }}"
                                onkeyup="if(event.key === 'Enter') this.form.submit()">
                     </div>

@@ -21,6 +21,7 @@ class MarketplaceProduct extends Model
         'price',
         'category_id',
         'subcategory_id',
+        'brand_id',
     ];
     
     protected $casts = [
@@ -41,5 +42,13 @@ class MarketplaceProduct extends Model
     public function subcategory()
     {
         return $this->belongsTo(MarketplaceSubcategory::class, 'subcategory_id');
+    }
+    
+    /**
+     * Get the brand that owns the product.
+     */
+    public function brand()
+    {
+        return $this->belongsTo(MarketplaceBrand::class, 'brand_id');
     }
 }
