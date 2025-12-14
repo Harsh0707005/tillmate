@@ -150,9 +150,10 @@
     }
     
     .wholesale-card-image img {
-        width: 48px;
-        height: 48px;
-        object-fit: contain;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
     }
     
     .wholesale-card-image .placeholder-icon {
