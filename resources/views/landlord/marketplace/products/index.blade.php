@@ -236,6 +236,11 @@
                         @if($product->brand)
                         <span class="product-badge brand-badge">{{ $product->brand->name }}</span>
                         @endif
+                        @if($product->distributor)
+                        <span class="product-badge" style="background: #fef3c7; border-color: #fde68a; color: #92400e;">
+                            <i class="fa fa-truck" style="font-size: 0.7rem;"></i> {{ $product->distributor->name }}
+                        </span>
+                        @endif
                     </div>
                     <p class="product-description">{{ $product->description }}</p>
                     <div class="mt-auto">
@@ -323,15 +328,31 @@
                             </div>
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label for="modal_brand_id">Brand (Optional)</label>
-                        <select class="form-control" id="modal_brand_id">
-                            <option value="">No Brand</option>
-                            @foreach($brands as $brand)
-                            <option value="{{ $brand->id }}">{{ $brand->name }}</option>
-                            @endforeach
-                        </select>
-                        <small class="form-text text-muted">Optionally associate this product with a brand</small>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="modal_brand_id">Brand (Optional)</label>
+                                <select class="form-control" id="modal_brand_id">
+                                    <option value="">No Brand</option>
+                                    @foreach($brands as $brand)
+                                    <option value="{{ $brand->id }}">{{ $brand->name }}</option>
+                                    @endforeach
+                                </select>
+                                <small class="form-text text-muted">Optionally associate this product with a brand</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="modal_distributor_id">Distributor (Optional)</label>
+                                <select class="form-control" id="modal_distributor_id">
+                                    <option value="">No Distributor</option>
+                                    @foreach($distributors as $distributor)
+                                    <option value="{{ $distributor->id }}">{{ $distributor->name }}</option>
+                                    @endforeach
+                                </select>
+                                <small class="form-text text-muted">Optionally associate this product with a distributor</small>
+                            </div>
+                        </div>
                     </div>
                 </form>
                 <div id="formError" class="alert alert-danger mt-3" style="display: none;"></div>
@@ -526,6 +547,7 @@
         document.getElementById('modal_subcategory_id').innerHTML = '<option value="">Select category first</option>';
         document.getElementById('modal_subcategory_id').disabled = true;
         document.getElementById('modal_brand_id').value = '';
+        document.getElementById('modal_distributor_id').value = '';
         document.getElementById('imagePreview').style.display = 'none';
         document.getElementById('formError').style.display = 'none';
         
@@ -548,6 +570,7 @@
         document.getElementById('description').value = product.description;
         document.getElementById('modal_category_id').value = product.category_id;
         document.getElementById('modal_brand_id').value = product.brand_id || '';
+        document.getElementById('modal_distributor_id').value = product.distributor_id || '';
         
         loadModalSubcategories();
         
@@ -572,6 +595,7 @@
         const category_id = document.getElementById('modal_category_id').value;
         const subcategory_id = document.getElementById('modal_subcategory_id').value;
         const brand_id = document.getElementById('modal_brand_id').value || null;
+        const distributor_id = document.getElementById('modal_distributor_id').value || null;
         const errorDiv = document.getElementById('formError');
         const saveBtn = document.getElementById('saveBtn');
         const saveBtnText = document.getElementById('saveBtnText');
@@ -600,7 +624,7 @@
                 'Content-Type': 'application/json',
                 'X-CSRF-TOKEN': '{{ csrf_token() }}'
             },
-            body: JSON.stringify({ name, price, image, description, category_id, subcategory_id, brand_id })
+            body: JSON.stringify({ name, price, image, description, category_id, subcategory_id, brand_id, distributor_id })
         })
         .then(response => response.json())
         .then(data => {

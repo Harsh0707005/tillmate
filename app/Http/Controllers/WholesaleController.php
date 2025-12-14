@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\MarketplaceProduct;
 use App\Models\MarketplaceCategory;
 use App\Models\MarketplaceBrand;
+use App\Models\MarketplaceDistributor;
 use App\Models\MarketplaceOrder;
 use App\Models\landlord\Wallet;
 use App\Models\landlord\WalletTransaction;
@@ -20,7 +21,7 @@ class WholesaleController extends Controller
      */
     public function index(Request $request)
     {
-        $tab = $request->get('tab', 'categories'); // 'categories' or 'brands'
+        $tab = $request->get('tab', 'categories'); // 'categories', 'brands', or 'distributors'
         $search = $request->get('search');
         
         // Fetch categories with product counts
@@ -60,7 +61,27 @@ class WholesaleController extends Controller
             return $brand['items_count'] > 0; // Only show brands with marketplace products
         })->values();
 
-        return view('backend.wholesale.index', compact('categories', 'brands', 'tab', 'search'));
+        // Fetch distributors with product counts using proper relationship
+        $distributorsQuery = MarketplaceDistributor::withCount('products')
+            ->where('is_active', true);
+        
+        if ($search) {
+            $like = '%' . $search . '%';
+            $distributorsQuery->where('name', 'like', $like);
+        }
+        
+        $distributors = $distributorsQuery->get()->map(function ($distributor) {
+            return [
+                'id' => $distributor->id,
+                'name' => $distributor->name,
+                'image' => $distributor->image,
+                'items_count' => $distributor->products_count,
+            ];
+        })->filter(function ($distributor) {
+            return $distributor['items_count'] > 0; // Only show distributors with marketplace products
+        })->values();
+
+        return view('backend.wholesale.index', compact('categories', 'brands', 'distributors', 'tab', 'search'));
     }
 
     /**
@@ -73,7 +94,7 @@ class WholesaleController extends Controller
         $search = $request->get('search');
 
         $query = MarketplaceProduct::where('category_id', $id)
-            ->with(['category', 'subcategory', 'brand']);
+            ->with(['category', 'subcategory', 'brand', 'distributor']);
         
         if ($search) {
             $like = '%' . $search . '%';
@@ -104,7 +125,7 @@ class WholesaleController extends Controller
         
         // Use proper brand_id relationship
         $query = MarketplaceProduct::where('brand_id', $id)
-            ->with(['category', 'subcategory', 'brand']);
+            ->with(['category', 'subcategory', 'brand', 'distributor']);
 
         if ($search) {
             $like = '%' . $search . '%';
@@ -120,6 +141,37 @@ class WholesaleController extends Controller
         $walletBalance = $this->getWalletBalance();
 
         return view('backend.wholesale.products', compact('category', 'brand', 'products', 'search', 'type', 'walletBalance'));
+    }
+
+    /**
+     * Show products for a specific distributor.
+     */
+    public function showDistributor($id, Request $request)
+    {
+        $distributor = MarketplaceDistributor::findOrFail($id);
+        $category = null; // Not used in distributor view, but needed for shared template
+        $brand = null; // Not used in distributor view, but needed for shared template
+        $search = $request->get('search');
+        $type = 'distributor';
+        
+        // Use proper distributor_id relationship
+        $query = MarketplaceProduct::where('distributor_id', $id)
+            ->with(['category', 'subcategory', 'brand', 'distributor']);
+
+        if ($search) {
+            $like = '%' . $search . '%';
+            $query->where(function ($q) use ($like) {
+                $q->where('name', 'like', $like)
+                  ->orWhere('description', 'like', $like);
+            });
+        }
+
+        $products = $query->orderBy('name')->get();
+        
+        // Get wallet balance
+        $walletBalance = $this->getWalletBalance();
+
+        return view('backend.wholesale.products', compact('category', 'brand', 'distributor', 'products', 'search', 'type', 'walletBalance'));
     }
 
     /**

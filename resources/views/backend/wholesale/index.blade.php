@@ -103,7 +103,53 @@
         color: #6a7282;
     }
     
-    .wholesale-country-select {
+    /* Wrapper keeps the control aligned with search input */
+    .wholesale-country-select-wrapper {
+        width: 240px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+    }
+
+    /*
+     * IMPORTANT:
+     * Bootstrap-select copies the select's class onto its wrapper:
+     *   <div class="btn-group bootstrap-select wholesale-country-select ...">
+     * If we style `.wholesale-country-select` broadly, we end up with a "double"
+     * component (wrapper + button both styled). So we scope native styles to the
+     * actual <select>.
+     */
+    select.wholesale-country-select {
+        width: 100%;
+        height: 40px;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 8px 12px;
+        padding-right: 12px;
+        font-family: 'Geist', sans-serif;
+        font-size: 14px;
+        color: #000000;
+        background: #fff;
+        cursor: pointer;
+        outline: none;
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        background-image: none;
+    }
+
+    select.wholesale-country-select:hover {
+        border-color: #d1d5db;
+    }
+
+    select.wholesale-country-select:focus {
+        border-color: #9ca3af;
+        box-shadow: 0 0 0 3px rgba(229, 231, 235, 0.5);
+    }
+    
+    /* Override Bootstrap Select styling if it's being initialized */
+    .wholesale-country-select.bootstrap-select .btn,
+    .bootstrap-select.wholesale-country-select .btn {
         width: 240px;
         height: 40px;
         border: 1px solid #e5e7eb;
@@ -112,7 +158,77 @@
         font-family: 'Geist', sans-serif;
         font-size: 14px;
         color: #000000;
-        background: #fff;
+        background: #fff !important;
+        box-shadow: none;
+        outline: none;
+    }
+    
+    .wholesale-country-select.bootstrap-select .btn:hover,
+    .bootstrap-select.wholesale-country-select .btn:hover {
+        border-color: #d1d5db;
+        background: #fff !important;
+    }
+    
+    .wholesale-country-select.bootstrap-select .btn:focus,
+    .bootstrap-select.wholesale-country-select .btn:focus {
+        border-color: #9ca3af;
+        box-shadow: 0 0 0 3px rgba(229, 231, 235, 0.5);
+        background: #fff !important;
+    }
+    
+    .wholesale-country-select.bootstrap-select .btn.active,
+    .bootstrap-select.wholesale-country-select .btn.active,
+    .wholesale-country-select.bootstrap-select .btn:active,
+    .bootstrap-select.wholesale-country-select .btn:active {
+        background: #fff !important;
+        border-color: #9ca3af;
+        box-shadow: 0 0 0 3px rgba(229, 231, 235, 0.5);
+    }
+    
+    .wholesale-country-select.bootstrap-select .dropdown-toggle::after,
+    .bootstrap-select.wholesale-country-select .dropdown-toggle::after {
+        display: none !important;
+    }
+    
+    .wholesale-country-select.bootstrap-select .dropdown-menu,
+    .bootstrap-select.wholesale-country-select .dropdown-menu {
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        margin-top: 4px;
+        padding: 4px 0;
+    }
+    
+    .wholesale-country-select.bootstrap-select .dropdown-menu .dropdown-item,
+    .bootstrap-select.wholesale-country-select .dropdown-menu .dropdown-item {
+        padding: 8px 12px;
+        font-family: 'Geist', sans-serif;
+        font-size: 14px;
+        color: #000000;
+    }
+    
+    .wholesale-country-select.bootstrap-select .dropdown-menu .dropdown-item:hover,
+    .bootstrap-select.wholesale-country-select .dropdown-menu .dropdown-item:hover {
+        background: #f3f4f6;
+        color: #000000;
+    }
+    
+    .wholesale-country-select.bootstrap-select .dropdown-menu .dropdown-item.active,
+    .bootstrap-select.wholesale-country-select .dropdown-menu .dropdown-item.active {
+        background: #f3f4f6;
+        color: #000000;
+    }
+    
+    /* Prevent Bootstrap Select from adding weird backgrounds */
+    .wholesale-country-select.bootstrap-select,
+    .bootstrap-select.wholesale-country-select {
+        width: 240px !important;
+    }
+
+    .wholesale-country-select.bootstrap-select .btn-group,
+    .bootstrap-select.wholesale-country-select .btn-group {
+        background: transparent !important;
+        border: none !important;
     }
     
     .wholesale-content {
@@ -261,6 +377,10 @@
                         onclick="switchTab('brands')">
                     Brands
                 </button>
+                <button class="wholesale-tab {{ $tab === 'distributors' ? 'active' : '' }}" 
+                        onclick="switchTab('distributors')">
+                    Distributors
+                </button>
             </div>
             
             <div class="wholesale-search-section">
@@ -273,14 +393,16 @@
                         </svg>
                         <input type="text" 
                                name="search" 
-                               placeholder="Search categories or brand" 
+                               placeholder="Search categories, brands, or distributors" 
                                value="{{ $search }}"
                                onkeyup="if(event.key === 'Enter') this.form.submit()">
                     </div>
-                    <select name="country" class="wholesale-country-select">
-                        <option value="jamaica" selected>Jamaica</option>
-                        <!-- Add more countries as needed -->
-                    </select>
+                    <div class="wholesale-country-select-wrapper">
+                        <select name="country" class="wholesale-country-select">
+                            <option value="jamaica" selected>Jamaica</option>
+                            <!-- Add more countries as needed -->
+                        </select>
+                    </div>
                 </form>
             </div>
         </div>
@@ -319,7 +441,7 @@
                         @endforeach
                     </div>
                 @endif
-            @else
+            @elseif($tab === 'brands')
                 @if($brands->count() === 0)
                     <div class="wholesale-empty">
                         <div class="wholesale-empty-icon">
@@ -345,6 +467,38 @@
                                 <div class="wholesale-card-info">
                                     <h3 class="wholesale-card-title">{{ $brand['name'] }}</h3>
                                     <p class="wholesale-card-count">{{ $brand['items_count'] }} {{ $brand['items_count'] == 1 ? 'Item' : 'Items' }}</p>
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+                @endif
+            @elseif($tab === 'distributors')
+                @if($distributors->count() === 0)
+                    <div class="wholesale-empty">
+                        <div class="wholesale-empty-icon">
+                            <i class="dripicons-truck"></i>
+                        </div>
+                        <p>No distributors found.</p>
+                    </div>
+                @else
+                    <div class="wholesale-grid">
+                        @foreach($distributors as $distributor)
+                            <a href="{{ route('wholesale.distributor', $distributor['id']) }}" class="wholesale-card" style="text-decoration: none; color: inherit; cursor: pointer;">
+                                <div class="wholesale-card-image">
+                                    @if($distributor['image'])
+                                        <img src="{{ $distributor['image'] }}" alt="{{ $distributor['name'] }}">
+                                    @else
+                                        <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M1 3H23L21 19H3L1 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M8 19H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M6 7L7 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M18 7L17 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    @endif
+                                </div>
+                                <div class="wholesale-card-info">
+                                    <h3 class="wholesale-card-title">{{ $distributor['name'] }}</h3>
+                                    <p class="wholesale-card-count">{{ $distributor['items_count'] }} {{ $distributor['items_count'] == 1 ? 'Item' : 'Items' }}</p>
                                 </div>
                             </a>
                         @endforeach

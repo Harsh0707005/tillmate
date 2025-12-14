@@ -155,6 +155,7 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
             Route::get('wholesale', [\App\Http\Controllers\WholesaleController::class, 'index'])->name('wholesale.index');
             Route::get('wholesale/category/{id}', [\App\Http\Controllers\WholesaleController::class, 'showCategory'])->name('wholesale.category');
             Route::get('wholesale/brand/{id}', [\App\Http\Controllers\WholesaleController::class, 'showBrand'])->name('wholesale.brand');
+            Route::get('wholesale/distributor/{id}', [\App\Http\Controllers\WholesaleController::class, 'showDistributor'])->name('wholesale.distributor');
             
             // Cart checkout
             Route::post('wholesale/cart/checkout', [\App\Http\Controllers\WholesaleController::class, 'checkout'])->name('wholesale.cart.checkout');

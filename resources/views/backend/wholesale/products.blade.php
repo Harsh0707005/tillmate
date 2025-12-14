@@ -406,8 +406,10 @@
     <span class="active">
         @if($type === 'category')
             {{ strtoupper($category->name) }}
-        @elseif($brand)
-            {{ strtoupper($brand->title) }}
+        @elseif($type === 'brand' && $brand)
+            {{ strtoupper($brand->name) }}
+        @elseif($type === 'distributor' && $distributor)
+            {{ strtoupper($distributor->name) }}
         @endif
     </span>
 </div>
@@ -416,14 +418,16 @@
     <div class="wholesale-products-page">
         <!-- Back Button -->
         <div class="back-button-section">
-            <a href="{{ route('wholesale.index', ['tab' => $type === 'category' ? 'categories' : 'brands']) }}" class="back-button">
+            <a href="{{ route('wholesale.index', ['tab' => $type === 'category' ? 'categories' : ($type === 'brand' ? 'brands' : 'distributors')]) }}" class="back-button">
                 <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
                 @if($type === 'category')
                     Back to All Categories
-                @else
+                @elseif($type === 'brand')
                     Back to All Brands
+                @else
+                    Back to All Distributors
                 @endif
             </a>
         </div>
@@ -446,14 +450,16 @@
                 <h1 class="page-title">
                     @if($type === 'category' && $category)
                         {{ $category->name }}
-                    @elseif($brand)
+                    @elseif($type === 'brand' && $brand)
                         {{ $brand->name }}
+                    @elseif($type === 'distributor' && $distributor)
+                        {{ $distributor->name }}
                     @endif
                 </h1>
             </div>
             
             <div class="search-filter-section">
-                <form method="GET" action="{{ $type === 'category' ? route('wholesale.category', $category->id) : ($brand ? route('wholesale.brand', $brand->id) : '#') }}" class="search-form" style="display: flex; gap: 16px; align-items: center;">
+                <form method="GET" action="{{ $type === 'category' ? route('wholesale.category', $category->id) : ($type === 'brand' && $brand ? route('wholesale.brand', $brand->id) : ($type === 'distributor' && $distributor ? route('wholesale.distributor', $distributor->id) : '#')) }}" class="search-form" style="display: flex; gap: 16px; align-items: center;">
                     <div class="search-input-wrapper">
                         <svg class="search-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
@@ -461,7 +467,7 @@
                         </svg>
                         <input type="text" 
                                name="search" 
-                               placeholder="@if($type === 'category')Search products in {{ $category->name }}@elseif($brand)Search products in {{ $brand->name }}@endif" 
+                               placeholder="@if($type === 'category')Search products in {{ $category->name }}@elseif($type === 'brand' && $brand)Search products in {{ $brand->name }}@elseif($type === 'distributor' && $distributor)Search products in {{ $distributor->name }}@endif" 
                                value="{{ $search }}"
                                onkeyup="if(event.key === 'Enter') this.form.submit()">
                     </div>

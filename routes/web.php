@@ -178,6 +178,15 @@ Route::group(['prefix' => 'superadmin', 'middleware' => ['superadminauth']], fun
         Route::put('marketplace/brands/{id}', 'update')->name('superadmin.marketplace.brands.update');
         Route::delete('marketplace/brands/{id}', 'destroy')->name('superadmin.marketplace.brands.destroy');
     });
+    Route::controller(landlord\MarketplaceDistributorController::class)->group(function () {
+        Route::get('marketplace/distributors', 'index')->name('superadmin.marketplace.distributors.index');
+        Route::get('marketplace/distributors/all', 'getAll')->name('superadmin.marketplace.distributors.all');
+        Route::get('marketplace/distributors/active', 'getActive')->name('superadmin.marketplace.distributors.active');
+        Route::post('marketplace/distributors', 'store')->name('superadmin.marketplace.distributors.store');
+        Route::get('marketplace/distributors/{id}', 'show')->name('superadmin.marketplace.distributors.show');
+        Route::put('marketplace/distributors/{id}', 'update')->name('superadmin.marketplace.distributors.update');
+        Route::delete('marketplace/distributors/{id}', 'destroy')->name('superadmin.marketplace.distributors.destroy');
+    });
 
     // Marketplace Orders (wholesale orders from merchants)
     Route::controller(landlord\MarketplaceOrderController::class)->group(function () {

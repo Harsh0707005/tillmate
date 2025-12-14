@@ -4,6 +4,7 @@ namespace App\Http\Controllers\landlord;
 
 use App\Http\Controllers\Controller;
 use App\Models\MarketplaceBrand;
+use App\Models\MarketplaceDistributor;
 use App\Models\MarketplaceCategory;
 use App\Models\MarketplaceSubcategory;
 use App\Models\MarketplaceProduct;
@@ -17,7 +18,7 @@ class MarketplaceProductController extends Controller
      */
     public function index(Request $request)
     {
-        $query = MarketplaceProduct::with(['category', 'subcategory', 'brand']);
+        $query = MarketplaceProduct::with(['category', 'subcategory', 'brand', 'distributor']);
 
         // Filter by category if provided
         if ($request->has('category_id') && $request->category_id) {
@@ -34,6 +35,11 @@ class MarketplaceProductController extends Controller
             $query->where('brand_id', $request->brand_id);
         }
 
+        // Filter by distributor if provided
+        if ($request->has('distributor_id') && $request->distributor_id) {
+            $query->where('distributor_id', $request->distributor_id);
+        }
+
         // Search by name or description
         if ($request->has('search') && $request->search) {
             $search = $request->search;
@@ -46,8 +52,9 @@ class MarketplaceProductController extends Controller
         $products = $query->orderBy('created_at', 'desc')->get();
         $categories = MarketplaceCategory::orderBy('name')->get();
         $brands = MarketplaceBrand::active()->orderBy('name')->get();
+        $distributors = MarketplaceDistributor::active()->orderBy('name')->get();
 
-        return view('landlord.marketplace.products.index', compact('products', 'categories', 'brands'));
+        return view('landlord.marketplace.products.index', compact('products', 'categories', 'brands', 'distributors'));
     }
 
     /**
@@ -63,6 +70,7 @@ class MarketplaceProductController extends Controller
             'category_id' => 'required|exists:marketplace_categories,id',
             'subcategory_id' => 'required|exists:marketplace_subcategories,id',
             'brand_id' => 'nullable|exists:marketplace_brands,id',
+            'distributor_id' => 'nullable|exists:marketplace_distributors,id',
         ]);
 
         try {
@@ -86,12 +94,13 @@ class MarketplaceProductController extends Controller
                 'category_id' => $request->category_id,
                 'subcategory_id' => $request->subcategory_id,
                 'brand_id' => $request->brand_id,
+                'distributor_id' => $request->distributor_id,
             ]);
 
             return response()->json([
                 'success' => true,
                 'message' => 'Product created successfully',
-                'product' => $product->load(['category', 'subcategory', 'brand']),
+                'product' => $product->load(['category', 'subcategory', 'brand', 'distributor']),
             ], 201);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json([
@@ -117,7 +126,7 @@ class MarketplaceProductController extends Controller
     public function show($id)
     {
         try {
-            $product = MarketplaceProduct::with(['category', 'subcategory', 'brand'])
+            $product = MarketplaceProduct::with(['category', 'subcategory', 'brand', 'distributor'])
                 ->findOrFail($id);
 
             return response()->json([
@@ -145,6 +154,7 @@ class MarketplaceProductController extends Controller
             'category_id' => 'sometimes|required|exists:marketplace_categories,id',
             'subcategory_id' => 'sometimes|required|exists:marketplace_subcategories,id',
             'brand_id' => 'nullable|exists:marketplace_brands,id',
+            'distributor_id' => 'nullable|exists:marketplace_distributors,id',
         ]);
 
         try {
@@ -156,6 +166,7 @@ class MarketplaceProductController extends Controller
                 'description' => $request->description,
                 'price' => $request->price,
                 'brand_id' => $request->brand_id,
+                'distributor_id' => $request->distributor_id,
             ];
 
             if ($request->has('category_id') && $request->has('subcategory_id')) {
@@ -180,7 +191,7 @@ class MarketplaceProductController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Product updated successfully',
-                'product' => $product->fresh(['category', 'subcategory', 'brand']),
+                'product' => $product->fresh(['category', 'subcategory', 'brand', 'distributor']),
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json([
@@ -238,7 +249,7 @@ class MarketplaceProductController extends Controller
     public function getAll(Request $request)
     {
         try {
-            $query = MarketplaceProduct::with(['category', 'subcategory', 'brand']);
+            $query = MarketplaceProduct::with(['category', 'subcategory', 'brand', 'distributor']);
 
             // Filter by category if provided
             if ($request->has('category_id') && $request->category_id) {
@@ -253,6 +264,11 @@ class MarketplaceProductController extends Controller
             // Filter by brand if provided
             if ($request->has('brand_id') && $request->brand_id) {
                 $query->where('brand_id', $request->brand_id);
+            }
+
+            // Filter by distributor if provided
+            if ($request->has('distributor_id') && $request->distributor_id) {
+                $query->where('distributor_id', $request->distributor_id);
             }
 
             $products = $query->orderBy('created_at', 'desc')->get();
