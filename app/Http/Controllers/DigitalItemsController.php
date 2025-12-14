@@ -74,13 +74,13 @@ class DigitalItemsController extends Controller
                     $allGiftCards = array_values($allGiftCards);
                 }
 
-                // Filter out Visa and MasterCard giftcards
-                $allGiftCards = array_filter($allGiftCards, function ($card) {
-                    $productName = strtolower($card['productName'] ?? '');
-                    return stripos($productName, 'visa') === false && 
-                           stripos($productName, 'mastercard') === false &&
-                           stripos($productName, 'master card') === false;
-                });
+                // // Filter out Visa and MasterCard giftcards
+                // $allGiftCards = array_filter($allGiftCards, function ($card) {
+                //     $productName = strtolower($card['productName'] ?? '');
+                //     return stripos($productName, 'visa') === false && 
+                //            stripos($productName, 'mastercard') === false &&
+                //            stripos($productName, 'master card') === false;
+                // });
                 $allGiftCards = array_values($allGiftCards);
 
                 // Group by productName
@@ -566,7 +566,7 @@ class DigitalItemsController extends Controller
         // Each entry maps keywords to a priority number
         $priorityMap = [
             // Priority 1: Amazon (US) - must check first for exact match
-            ['keywords' => ['amazon (us)', 'amazon us'], 'priority' => 1],
+            ['keywords' => ['amazon (us)', 'amazon us', 'prepaid virtual mastercard europe', 'virtual visa card'], 'priority' => 1],
             // Priority 2: Apple / iTunes
             ['keywords' => ['apple', 'itunes', 'apple / itunes', 'apple/itunes'], 'priority' => 2],
             // Priority 3: Google Play
