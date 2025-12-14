@@ -5122,7 +5122,7 @@
                 
                 <!-- Feature Comparison Table -->
                 <div class="pricing-features-table" style="width: 100%; align-self: stretch; background: white; box-shadow: 0px 4.147058963775635px 9.33088207244873px rgba(39, 44, 48, 0.07); border-radius: 16px; outline: 10px rgba(255, 255, 255, 0.14) solid; overflow-x: auto;">
-                    <div style="padding-left: 24px; padding-right: 24px; min-width: max-content; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 40px; display: flex;">
+                    <div style="padding-left: 24px; padding-right: 24px; min-width: max-content; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 40px; display: flex; padding-bottom: 30px;">
                     <div style="align-self: stretch; height: 0px; opacity: 0; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
                     @php
@@ -5183,50 +5183,18 @@
                     </div>
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
-                    <!-- Staff Row -->
+                    <!-- Reports Row -->
                     <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
                         <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
-                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Staff</div>
+                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Reports</div>
                         </div>
                         @foreach($packages_list as $pkg)
-                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word; flex-shrink: 0;">
-                            @if($pkg->number_of_employee == 1)
-                                1
-                            @elseif($pkg->number_of_employee && $pkg->number_of_employee > 1)
-                                >1
-                            @else
-                                Unlimited
-                            @endif
-                        </div>
-                        @endforeach
-                    </div>
-                    <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
-                    
-                    <!-- Report Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
-                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Report</div>
-                        </div>
-                        @foreach($packages_list as $index => $pkg)
-                        <?php $pkg_features = json_decode($pkg->features); ?>
-                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word; flex-shrink: 0;">
-                            @php
-                                $has_reports = false;
-                                foreach($all_features as $key => $feature) {
-                                    if(in_array($key, $pkg_features) && stripos($feature['name'], 'report') !== false) {
-                                        $has_reports = true;
-                                        break;
-                                    }
-                                }
-                                $is_premium = stripos(strtolower($pkg->name), 'premium') !== false || stripos(strtolower($pkg->name), 'max') !== false;
-                            @endphp
-                            @if($is_premium && $has_reports)
-                                Unlimited
-                            @elseif($has_reports)
-                                Limited
-                            @else
-                                Limited
-                            @endif
+                        <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
+                            <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                    <path d="M6.82142 10.8216L12.875 4.768C13.0178 4.62514 13.1845 4.55371 13.375 4.55371C13.5655 4.55371 13.7321 4.62514 13.875 4.768C14.0178 4.91085 14.0893 5.08062 14.0893 5.27728C14.0893 5.47395 14.0178 5.64347 13.875 5.78585L7.32142 12.3573C7.17856 12.5001 7.01189 12.5716 6.82142 12.5716C6.63094 12.5716 6.46428 12.5001 6.32142 12.3573L3.24999 9.28585C3.10713 9.143 3.03856 8.97347 3.04427 8.77728C3.04999 8.58109 3.12451 8.41133 3.26785 8.268C3.41118 8.12466 3.58094 8.05323 3.77713 8.05371C3.97332 8.05419 4.14285 8.12562 4.2857 8.268L6.82142 10.8216Z" fill="white"/>
+                                </svg>
+                            </div>
                         </div>
                         @endforeach
                     </div>
@@ -5235,7 +5203,7 @@
                     <!-- Digital Product Row -->
                     <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
                         <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
-                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Digital Product</div>
+                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Digital Products (Top-ups, Gift Cards)</div>
                         </div>
                         @foreach($packages_list as $pkg)
                         <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
@@ -5285,106 +5253,6 @@
                     </div>
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
-                    <!-- AI Insight Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
-                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">AI Insight</div>
-                        </div>
-                        @foreach($packages_list as $pkg)
-                        @php
-                            $is_premium = stripos(strtolower($pkg->name), 'premium') !== false || stripos(strtolower($pkg->name), 'max') !== false;
-                        @endphp
-                        <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
-                            @if($is_premium)
-                            <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
-                                    <path d="M6.82142 10.8216L12.875 4.768C13.0178 4.62514 13.1845 4.55371 13.375 4.55371C13.5655 4.55371 13.7321 4.62514 13.875 4.768C14.0178 4.91085 14.0893 5.08062 14.0893 5.27728C14.0893 5.47395 14.0178 5.64347 13.875 5.78585L7.32142 12.3573C7.17856 12.5001 7.01189 12.5716 6.82142 12.5716C6.63094 12.5716 6.46428 12.5001 6.32142 12.3573L3.24999 9.28585C3.10713 9.143 3.03856 8.97347 3.04427 8.77728C3.04999 8.58109 3.12451 8.41133 3.26785 8.268C3.41118 8.12466 3.58094 8.05323 3.77713 8.05371C3.97332 8.05419 4.14285 8.12562 4.2857 8.268L6.82142 10.8216Z" fill="white"/>
-                                </svg>
-                            </div>
-                            @else
-                            <div style="width: 24px; height: 24px; position: relative; display: flex; align-items: center; justify-content: center;">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M13.6496 12L18.6579 6.99171C19.114 6.53556 19.114 5.79826 18.6579 5.34211C18.2017 4.88596 17.4644 4.88596 17.0083 5.34211L12 10.3504L6.99171 5.34211C6.53556 4.88596 5.79826 4.88596 5.34211 5.34211C4.88596 5.79826 4.88596 6.53556 5.34211 6.99171L10.3504 12L5.34211 17.0083C4.88596 17.4644 4.88596 18.2017 5.34211 18.6579C5.5696 18.8854 5.86826 18.9997 6.16691 18.9997C6.46556 18.9997 6.76422 18.8854 6.99171 18.6579L12 13.6496L17.0083 18.6579C17.2358 18.8854 17.5344 18.9997 17.8331 18.9997C18.1317 18.9997 18.4304 18.8854 18.6579 18.6579C19.114 18.2017 19.114 17.4644 18.6579 17.0083L13.6496 12Z" fill="#6D6D6D"/>
-                                </svg>
-                            </div>
-                            @endif
-                        </div>
-                        @endforeach
-                    </div>
-                    <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
-                    
-                    <!-- QuickBooks Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
-                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">QuickBooks</div>
-                        </div>
-                        @foreach($packages_list as $pkg)
-                        <?php $pkg_features = json_decode($pkg->features); ?>
-                        @php
-                            $has_quickbooks = false;
-                            foreach($all_features as $key => $feature) {
-                                if(in_array($key, $pkg_features) && (stripos($feature['name'], 'quickbooks') !== false || stripos($feature['name'], 'accounting') !== false)) {
-                                    $has_quickbooks = true;
-                                    break;
-                                }
-                            }
-                            $is_premium = stripos(strtolower($pkg->name), 'premium') !== false || stripos(strtolower($pkg->name), 'max') !== false;
-                        @endphp
-                        <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
-                            @if($has_quickbooks || $is_premium)
-                            <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
-                                    <path d="M6.82142 10.8216L12.875 4.768C13.0178 4.62514 13.1845 4.55371 13.375 4.55371C13.5655 4.55371 13.7321 4.62514 13.875 4.768C14.0178 4.91085 14.0893 5.08062 14.0893 5.27728C14.0893 5.47395 14.0178 5.64347 13.875 5.78585L7.32142 12.3573C7.17856 12.5001 7.01189 12.5716 6.82142 12.5716C6.63094 12.5716 6.46428 12.5001 6.32142 12.3573L3.24999 9.28585C3.10713 9.143 3.03856 8.97347 3.04427 8.77728C3.04999 8.58109 3.12451 8.41133 3.26785 8.268C3.41118 8.12466 3.58094 8.05323 3.77713 8.05371C3.97332 8.05419 4.14285 8.12562 4.2857 8.268L6.82142 10.8216Z" fill="white"/>
-                                </svg>
-                            </div>
-                            @else
-                            <div style="width: 24px; height: 24px; position: relative; display: flex; align-items: center; justify-content: center;">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M13.6496 12L18.6579 6.99171C19.114 6.53556 19.114 5.79826 18.6579 5.34211C18.2017 4.88596 17.4644 4.88596 17.0083 5.34211L12 10.3504L6.99171 5.34211C6.53556 4.88596 5.79826 4.88596 5.34211 5.34211C4.88596 5.79826 4.88596 6.53556 5.34211 6.99171L10.3504 12L5.34211 17.0083C4.88596 17.4644 4.88596 18.2017 5.34211 18.6579C5.5696 18.8854 5.86826 18.9997 6.16691 18.9997C6.46556 18.9997 6.76422 18.8854 6.99171 18.6579L12 13.6496L17.0083 18.6579C17.2358 18.8854 17.5344 18.9997 17.8331 18.9997C18.1317 18.9997 18.4304 18.8854 18.6579 18.6579C19.114 18.2017 19.114 17.4644 18.6579 17.0083L13.6496 12Z" fill="#6D6D6D"/>
-                                </svg>
-                            </div>
-                            @endif
-                        </div>
-                        @endforeach
-                    </div>
-                    <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
-                    
-                    <!-- All Features from $all_features -->
-                            @foreach ($all_features as $key => $feature)
-                                @if($feature['name'] !== 'Product Delivery' && $feature['name'] !== 'Manufacturing')
-                        @php
-                            $featureName = $feature['name'];
-                            $featureName = str_replace('Number of ', '', $featureName);
-                            $featureName = str_replace('Report', 'Reports', $featureName);
-                            $featureName = str_replace('Accounting', 'Accounts', $featureName);
-                        @endphp
-                        <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
-                            <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
-                                <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">{!! $featureName !!}</div>
-                            </div>
-                            @foreach($packages_list as $pkg)
-                            <?php $pkg_features = json_decode($pkg->features); ?>
-                            <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
-                                @if(in_array($key, $pkg_features))
-                                <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
-                                        <path d="M6.82142 10.8216L12.875 4.768C13.0178 4.62514 13.1845 4.55371 13.375 4.55371C13.5655 4.55371 13.7321 4.62514 13.875 4.768C14.0178 4.91085 14.0893 5.08062 14.0893 5.27728C14.0893 5.47395 14.0178 5.64347 13.875 5.78585L7.32142 12.3573C7.17856 12.5001 7.01189 12.5716 6.82142 12.5716C6.63094 12.5716 6.46428 12.5001 6.32142 12.3573L3.24999 9.28585C3.10713 9.143 3.03856 8.97347 3.04427 8.77728C3.04999 8.58109 3.12451 8.41133 3.26785 8.268C3.41118 8.12466 3.58094 8.05323 3.77713 8.05371C3.97332 8.05419 4.14285 8.12562 4.2857 8.268L6.82142 10.8216Z" fill="white"/>
-                                    </svg>
-                                </div>
-                                    @else
-                                <div style="width: 24px; height: 24px; position: relative; display: flex; align-items: center; justify-content: center;">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M13.6496 12L18.6579 6.99171C19.114 6.53556 19.114 5.79826 18.6579 5.34211C18.2017 4.88596 17.4644 4.88596 17.0083 5.34211L12 10.3504L6.99171 5.34211C6.53556 4.88596 5.79826 4.88596 5.34211 5.34211C4.88596 5.79826 4.88596 6.53556 5.34211 6.99171L10.3504 12L5.34211 17.0083C4.88596 17.4644 4.88596 18.2017 5.34211 18.6579C5.5696 18.8854 5.86826 18.9997 6.16691 18.9997C6.46556 18.9997 6.76422 18.8854 6.99171 18.6579L12 13.6496L17.0083 18.6579C17.2358 18.8854 17.5344 18.9997 17.8331 18.9997C18.1317 18.9997 18.4304 18.8854 18.6579 18.6579C19.114 18.2017 19.114 17.4644 18.6579 17.0083L13.6496 12Z" fill="#6D6D6D"/>
-                                    </svg>
-                                </div>
-                                    @endif
-                            </div>
-                            @endforeach
-                        </div>
-                        <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
-                                @endif
-                            @endforeach
-                    
                     <!-- Locations Row -->
                     <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
                         <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
@@ -5416,24 +5284,7 @@
                             @elseif($index == 1)
                                 Up to 500
                             @else
-                                Up to 5000
-                            @endif
-                        </div>
-                        @endforeach
-                    </div>
-                    <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
-                    
-                    <!-- Invoices Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
-                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">{{ __('Invoices') }}</div>
-                        </div>
-                        @foreach($packages_list as $pkg)
-                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word; flex-shrink: 0;">
-                            @if($pkg->number_of_invoice)
-                                {{ $pkg->number_of_invoice }}
-                            @else
-                                {{ trans('file.Unlimited') }}
+                                Up to 5,000
                             @endif
                         </div>
                         @endforeach
@@ -5443,7 +5294,7 @@
                     <!-- Users Row -->
                     <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
                         <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
-                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">{{ __('Users') }}</div>
+                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Users (Login Accounts)</div>
                         </div>
                         @foreach($packages_list as $index => $pkg)
                         <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word; flex-shrink: 0;">
@@ -5462,7 +5313,7 @@
                     <!-- Staff Profiles Row -->
                     <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
                         <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
-                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Staff Profiles</div>
+                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Staff Profiles (Cashiers, Clerks, Riders)</div>
                         </div>
                         @foreach($packages_list as $index => $pkg)
                         <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word; flex-shrink: 0;">
@@ -5478,10 +5329,10 @@
                     </div>
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
-                    <!-- Ticketing Support Row -->
+                    <!-- CRM tools Row -->
                     <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
                         <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
-                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Ticketing Support</div>
+                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">CRM tools</div>
                         </div>
                         @foreach($packages_list as $pkg)
                         <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
@@ -5495,57 +5346,18 @@
                     </div>
                     <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     
-                    <!-- WhatsApp Support Row -->
+                    <!-- Tilly—your AI business assistant Row -->
                     <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
                         <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
-                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">WhatsApp Support</div>
+                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Tilly—your AI business assistant.</div>
                         </div>
                         @foreach($packages_list as $pkg)
-                        @php
-                            $is_pro_or_max = stripos(strtolower($pkg->name), 'pro') !== false || stripos(strtolower($pkg->name), 'max') !== false;
-                        @endphp
                         <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
-                            @if($is_pro_or_max)
                             <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
                                     <path d="M6.82142 10.8216L12.875 4.768C13.0178 4.62514 13.1845 4.55371 13.375 4.55371C13.5655 4.55371 13.7321 4.62514 13.875 4.768C14.0178 4.91085 14.0893 5.08062 14.0893 5.27728C14.0893 5.47395 14.0178 5.64347 13.875 5.78585L7.32142 12.3573C7.17856 12.5001 7.01189 12.5716 6.82142 12.5716C6.63094 12.5716 6.46428 12.5001 6.32142 12.3573L3.24999 9.28585C3.10713 9.143 3.03856 8.97347 3.04427 8.77728C3.04999 8.58109 3.12451 8.41133 3.26785 8.268C3.41118 8.12466 3.58094 8.05323 3.77713 8.05371C3.97332 8.05419 4.14285 8.12562 4.2857 8.268L6.82142 10.8216Z" fill="white"/>
                                 </svg>
                             </div>
-                            @else
-                            <div style="width: 24px; height: 24px; position: relative; display: flex; align-items: center; justify-content: center;">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M13.6496 12L18.6579 6.99171C19.114 6.53556 19.114 5.79826 18.6579 5.34211C18.2017 4.88596 17.4644 4.88596 17.0083 5.34211L12 10.3504L6.99171 5.34211C6.53556 4.88596 5.79826 4.88596 5.34211 5.34211C4.88596 5.79826 4.88596 6.53556 5.34211 6.99171L10.3504 12L5.34211 17.0083C4.88596 17.4644 4.88596 18.2017 5.34211 18.6579C5.5696 18.8854 5.86826 18.9997 6.16691 18.9997C6.46556 18.9997 6.76422 18.8854 6.99171 18.6579L12 13.6496L17.0083 18.6579C17.2358 18.8854 17.5344 18.9997 17.8331 18.9997C18.1317 18.9997 18.4304 18.8854 18.6579 18.6579C19.114 18.2017 19.114 17.4644 18.6579 17.0083L13.6496 12Z" fill="#6D6D6D"/>
-                                </svg>
-                            </div>
-                            @endif
-                        </div>
-                        @endforeach
-                    </div>
-                    <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
-                    
-                    <!-- Priority Support Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
-                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Priority Support</div>
-                        </div>
-                        @foreach($packages_list as $pkg)
-                        @php
-                            $is_max = stripos(strtolower($pkg->name), 'max') !== false;
-                        @endphp
-                        <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
-                            @if($is_max)
-                            <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
-                                    <path d="M6.82142 10.8216L12.875 4.768C13.0178 4.62514 13.1845 4.55371 13.375 4.55371C13.5655 4.55371 13.7321 4.62514 13.875 4.768C14.0178 4.91085 14.0893 5.08062 14.0893 5.27728C14.0893 5.47395 14.0178 5.64347 13.875 5.78585L7.32142 12.3573C7.17856 12.5001 7.01189 12.5716 6.82142 12.5716C6.63094 12.5716 6.46428 12.5001 6.32142 12.3573L3.24999 9.28585C3.10713 9.143 3.03856 8.97347 3.04427 8.77728C3.04999 8.58109 3.12451 8.41133 3.26785 8.268C3.41118 8.12466 3.58094 8.05323 3.77713 8.05371C3.97332 8.05419 4.14285 8.12562 4.2857 8.268L6.82142 10.8216Z" fill="white"/>
-                                </svg>
-                            </div>
-                            @else
-                            <div style="width: 24px; height: 24px; position: relative; display: flex; align-items: center; justify-content: center;">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M13.6496 12L18.6579 6.99171C19.114 6.53556 19.114 5.79826 18.6579 5.34211C18.2017 4.88596 17.4644 4.88596 17.0083 5.34211L12 10.3504L6.99171 5.34211C6.53556 4.88596 5.79826 4.88596 5.34211 5.34211C4.88596 5.79826 4.88596 6.53556 5.34211 6.99171L10.3504 12L5.34211 17.0083C4.88596 17.4644 4.88596 18.2017 5.34211 18.6579C5.5696 18.8854 5.86826 18.9997 6.16691 18.9997C6.46556 18.9997 6.76422 18.8854 6.99171 18.6579L12 13.6496L17.0083 18.6579C17.2358 18.8854 17.5344 18.9997 17.8331 18.9997C18.1317 18.9997 18.4304 18.8854 18.6579 18.6579C19.114 18.2017 19.114 17.4644 18.6579 17.0083L13.6496 12Z" fill="#6D6D6D"/>
-                                </svg>
-                            </div>
-                            @endif
                         </div>
                         @endforeach
                     </div>
