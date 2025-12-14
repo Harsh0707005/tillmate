@@ -1490,6 +1490,80 @@
         }
     }
     
+    /* ===== RESPONSIVE FIXES FOR 800-900px SCREEN WIDTH ===== */
+    @media (min-width: 800px) and (max-width: 1024px) {
+        /* Why Choose Tillmate Section - ensure consistent card widths and wrapping */
+        .why-choose-section > div:last-child {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        
+        .why-choose-section > div:last-child > div {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            gap: 24px !important;
+            justify-content: center !important;
+            align-items: flex-start !important;
+            width: 100% !important;
+        }
+        
+        /* Why Choose cards - ensure 3 per row with fixed width */
+        .why-choose-section .why-choose-card {
+            flex: 0 0 calc((100% - 48px) / 3) !important;
+            /* 48px = 2 gaps of 24px each for 3 cards */
+            min-width: calc((100% - 48px) / 3) !important;
+            max-width: calc((100% - 48px) / 3) !important;
+            width: calc((100% - 48px) / 3) !important;
+            box-sizing: border-box !important;
+        }
+        
+        /* A modern commercial engine section - first row container */
+        section[style*="padding-top: 100px"] > div[style*="max-width: 1200px"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+        }
+        
+        section[style*="padding-top: 100px"] > div[style*="max-width: 1200px"] > div:first-child {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            gap: 24px !important;
+            justify-content: center !important;
+            align-items: flex-start !important;
+            width: 100% !important;
+        }
+        
+        /* First row feature cards - ensure 3 per row */
+        section[style*="padding-top: 100px"] > div[style*="max-width: 1200px"] > div:first-child > div[style*="flex: 1 1 0"] {
+            flex: 0 0 calc((100% - 48px) / 3) !important;
+            min-width: calc((100% - 48px) / 3) !important;
+            max-width: calc((100% - 48px) / 3) !important;
+            width: calc((100% - 48px) / 3) !important;
+            box-sizing: border-box !important;
+        }
+    }
+    
+    /* When container is wide enough for 3 cards (around 900px+), ensure proper wrapping */
+    @media (min-width: 900px) and (max-width: 1024px) {
+        /* Second row feature cards - consistent sizing (always 2 per row at this breakpoint) */
+        .feature-cards-second-row {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            gap: 24px !important;
+            justify-content: center !important;
+            width: 100% !important;
+        }
+        
+        .feature-card-second-row {
+            flex: 0 0 calc((100% - 24px) / 2) !important;
+            min-width: calc((100% - 24px) / 2) !important;
+            max-width: calc((100% - 24px) / 2) !important;
+            width: calc((100% - 24px) / 2) !important;
+            box-sizing: border-box !important;
+        }
+    }
+    
     /* Desktop: Feature cards second row - responsive row layout */
     @media (min-width: 768px) {
         .feature-cards-second-row {
