@@ -120,6 +120,13 @@
             width: 100%;
             max-width: 800px;
         }
+        @media (max-width: 600px) {
+            .steps-overview {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
         .step-item {
             display: flex;
             align-items: center;
