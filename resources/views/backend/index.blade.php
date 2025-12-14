@@ -650,7 +650,12 @@ nav.navbar .badge.notification-number {
               </div>
               <div style="width: 300px; min-width: 250px; position: relative;">
                 <div id="timeframe-dropdown" style="height: 48px; padding: 8px 12px; background: white; box-shadow: 0px 1px 1.5px rgba(44, 54, 53, 0.03); border-radius: 10px; outline: 1px #E5E7EB solid; display: flex; justify-content: flex-start; align-items: center; gap: 8px; cursor: pointer; position: relative;">
-                  <i class="fa fa-calendar-alt" style="width: 20px; height: 20px; color: #030712;"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+  <path d="M6.25278 2.50098V5.00202" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13.7567 2.50098V5.00202" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M2.5 7.91977H17.5062" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="2.5" y="3.75146" width="15.0062" height="13.7557" rx="3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
                   <div id="timeframe-display" style="flex: 1; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 400;">
                     Last 7 days
                   </div>
