@@ -1238,6 +1238,33 @@ body {
         
         return null;
     }
+    
+    // Helper function to check if imageUrl is invalid (ends with /index/ without additional IDs)
+    function isValidImageUrl($imageUrl) {
+        if (!$imageUrl) {
+            return false;
+        }
+        
+        // Check if URL ends with /index/ or /index (without additional path segments or query params that indicate a valid image)
+        $url = trim($imageUrl);
+        
+        // Remove query parameters and fragments for checking
+        $parsedUrl = parse_url($url);
+        $path = $parsedUrl['path'] ?? '';
+        
+        // Check if path ends with /index/ or /index
+        if (preg_match('#/index/?$#', $path)) {
+            // If it ends with /index/ or /index, it's likely invalid
+            return false;
+        }
+        
+        // Also check if the full URL (without query) ends with /index/
+        if (preg_match('#/index/?$#', rtrim($url, '/?&'))) {
+            return false;
+        }
+        
+        return true;
+    }
 @endphp
 <div class="container-fluid" style="background: #fff; min-height: 100vh;">
     <div class="row">
@@ -1315,7 +1342,9 @@ body {
                                 $productName = $group['productName'] ?? '';
                                 $localImagePath = getGiftCardImagePath($productName);
                                 $imageUrl = $group['imageUrl'] ?? null;
-                                $imageSrc = $localImagePath ?: $imageUrl;
+                                // Only use imageUrl if it's valid (not ending with /index/)
+                                $validImageUrl = ($imageUrl && isValidImageUrl($imageUrl)) ? $imageUrl : null;
+                                $imageSrc = $localImagePath ?: $validImageUrl;
                             @endphp
                             <div class="figma-gift-card-item" data-group='@json($group)'>
                                 <div class="figma-gift-card-image-container">
@@ -1804,6 +1833,37 @@ document.addEventListener('DOMContentLoaded', function() {
         return null;
     }
     
+    // Helper function to check if imageUrl is invalid (ends with /index/ without additional IDs)
+    function isValidImageUrlJS(imageUrl) {
+        if (!imageUrl) {
+            return false;
+        }
+        
+        const url = imageUrl.trim();
+        
+        try {
+            const urlObj = new URL(url);
+            const path = urlObj.pathname;
+            
+            // Check if path ends with /index/ or /index
+            if (/\/index\/?$/.test(path)) {
+                return false;
+            }
+            
+            // Also check if the full URL (without query) ends with /index/
+            if (/\/index\/?$/.test(url.split('?')[0].split('#')[0].replace(/\/$/, ''))) {
+                return false;
+            }
+        } catch (e) {
+            // If URL parsing fails, check with regex
+            if (/\/index\/?$/.test(url.split('?')[0].split('#')[0].replace(/\/$/, ''))) {
+                return false;
+            }
+        }
+        
+        return true;
+    }
+    
     let currentCardData = null;
     let currentTopupProduct = null;
     let currentTopupSku = null;
@@ -1879,12 +1939,14 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('modal-max-value').value = maxFace;
             document.getElementById('modal-allow-decimal').value = allowDecimal ? '1' : '0';
             
-            // Set image using local image path, fallback to API imageUrl
+            // Set image using local image path, fallback to API imageUrl (if valid)
             const imgEl = document.getElementById('modal-card-image');
             const productName = currentCardData.productName || '';
             const localImagePath = getGiftCardImagePathJS(productName);
             const imageUrl = currentCardData.imageUrl || null;
-            const imageSrc = localImagePath || imageUrl;
+            // Only use imageUrl if it's valid (not ending with /index/)
+            const validImageUrl = (imageUrl && isValidImageUrlJS(imageUrl)) ? imageUrl : null;
+            const imageSrc = localImagePath || validImageUrl;
             if (imageSrc) {
                 imgEl.src = imageSrc;
                 imgEl.style.display = 'block';
@@ -2120,14 +2182,16 @@ document.addEventListener('DOMContentLoaded', function() {
             titleEl.textContent = 'Send ' + (groupData.productName || 'Gift Card') + ' Gift Card';
         }
         
-        // Set image using local image path, fallback to API imageUrl
+        // Set image using local image path, fallback to API imageUrl (if valid)
         const imgEl = document.getElementById('giftcard-modal-image');
         const placeholderEl = document.getElementById('giftcard-modal-placeholder');
         if (imgEl && placeholderEl) {
             const productName = groupData.productName || '';
             const localImagePath = getGiftCardImagePathJS(productName);
             const imageUrl = groupData.imageUrl || null;
-            const imageSrc = localImagePath || imageUrl;
+            // Only use imageUrl if it's valid (not ending with /index/)
+            const validImageUrl = (imageUrl && isValidImageUrlJS(imageUrl)) ? imageUrl : null;
+            const imageSrc = localImagePath || validImageUrl;
             
             if (imageSrc) {
                 imgEl.src = imageSrc;
