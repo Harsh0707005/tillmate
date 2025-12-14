@@ -2916,7 +2916,7 @@
                         <!-- Desktop Buttons Container -->
                         <div class="d-none d-md-flex" style="display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 20px;">
                             <a href="#packages" class="button lg style2" style="display: flex; padding: 16px 32px; justify-content: center; align-items: center; gap: 10px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.25); background: #0064EB; color: #FFF; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px; text-decoration: none;">Start Your Free Trial</a>
-                            <a href="#bookMeetingBtn" style="display: flex; padding: 16px 32px; justify-content: center; align-items: center; gap: 10px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.25); background: white; color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px; text-decoration: none;">
+                            <a href="javascript:void(0);" class="book-demo-btn" style="display: flex; padding: 16px 32px; justify-content: center; align-items: center; gap: 10px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.25); background: white; color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px; text-decoration: none; cursor: pointer;">
                                 Book a Demo
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" style="width: 24px; height: 24px;">
                                     <path d="M9.29636 5.70374C9.29636 6.26374 9.74636 6.70374 10.2964 6.70374H15.8864L4.99636 17.5937C4.60636 17.9837 4.60636 18.6137 4.99636 19.0037C5.38636 19.3937 6.01636 19.3937 6.40636 19.0037L17.2964 8.11374V13.7037C17.2964 14.2537 17.7464 14.7037 18.2964 14.7037C18.8464 14.7037 19.2964 14.2537 19.2964 13.7037V5.70374C19.2964 5.15374 18.8464 4.70374 18.2964 4.70374H10.2964C9.74636 4.70374 9.29636 5.15374 9.29636 5.70374Z" fill="#042F2F"/>
@@ -2926,7 +2926,7 @@
                         <!-- Mobile Buttons Container -->
                         <div class="d-md-none" style="display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 20px;">
                             <a href="#packages" style="display: flex; height: 40px; padding: 12px 16px; justify-content: center; align-items: center; gap: 8px; border-radius: 12px; background: var(--Base-Color-Primary-Blue, #0064EB); box-shadow: 0 1px 3px 0 rgba(47, 43, 67, 0.10), 0 -1px 0 0 rgba(47, 43, 67, 0.10) inset; color: var(--Base-Color-White, #FFF); text-align: center; font-family: Poppins; font-size: 14px; font-style: normal; font-weight: 500; line-height: 24px; letter-spacing: -0.14px; text-decoration: none; white-space: nowrap;">Start Your Free Trial</a>
-                            <a href="#bookMeetingBtn" style="display: flex; height: 40px; padding: 12px 16px; justify-content: center; align-items: center; gap: 8px; border-radius: 12px; border: 1px solid var(--Base-Color-Stroke, #E3E1E1); background: var(--Base-Color-White, #FFF); box-shadow: 0 1px 3px 0 rgba(47, 43, 67, 0.10), 0 -1px 0 0 rgba(47, 43, 67, 0.10) inset; color: var(--Text-Color-Primary-Text, #111); text-align: center; font-family: Poppins; font-size: 14px; font-style: normal; font-weight: 500; line-height: 24px; letter-spacing: -0.14px; text-decoration: none; white-space: nowrap;">Book a Demo</a>
+                            <a href="javascript:void(0);" class="book-demo-btn" style="display: flex; height: 40px; padding: 12px 16px; justify-content: center; align-items: center; gap: 8px; border-radius: 12px; border: 1px solid var(--Base-Color-Stroke, #E3E1E1); background: var(--Base-Color-White, #FFF); box-shadow: 0 1px 3px 0 rgba(47, 43, 67, 0.10), 0 -1px 0 0 rgba(47, 43, 67, 0.10) inset; color: var(--Text-Color-Primary-Text, #111); text-align: center; font-family: Poppins; font-size: 14px; font-style: normal; font-weight: 500; line-height: 24px; letter-spacing: -0.14px; text-decoration: none; white-space: nowrap; cursor: pointer;">Book a Demo</a>
                         </div>
                 </div>
                     <div style="margin-top: 110px; width: 100%; max-width: 1128px; flex-shrink: 0; border-radius: 12.441px; border: 10px solid rgba(255, 255, 255, 0.14); background: #FFF; box-shadow: 0 21.772px 45.618px -41.471px rgba(63, 70, 75, 0.50), 0 26.956px 31.103px -23.846px rgba(39, 44, 48, 0.10), 0 14.515px 41.471px 0 rgba(39, 44, 48, 0.05), 0 0 0 1.037px rgba(39, 44, 48, 0.10), 0 4.147px 9.331px 0 rgba(39, 44, 48, 0.07);">
@@ -7232,13 +7232,22 @@
             
             // No sync needed - cards and table scroll together as one unit in pricing-container
 
-            // Book a Meeting button click handler
+            // Book a Meeting/Demo button click handler
             const bookMeetingBtn = document.getElementById('bookMeetingBtn');
             if (bookMeetingBtn) {
                 bookMeetingBtn.addEventListener('click', function() {
                     $('#calendlyModal').modal('show');
                 });
             }
+            
+            // Hero section Book a Demo buttons click handler
+            const bookDemoButtons = document.querySelectorAll('.book-demo-btn');
+            bookDemoButtons.forEach(function(button) {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    $('#calendlyModal').modal('show');
+                });
+            });
         });
 
         // Sticky Navbar Scroll Behavior
