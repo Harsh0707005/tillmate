@@ -2161,6 +2161,37 @@
     }
     
     /* Features Deep-dives Accordion Styles */
+    /* Fix alignment for all feature list items - ensure checkmark and text start on same line */
+    .feature-accordion-item div[style*="padding: 4px 8px"][style*="background: white"][style*="border-radius: 8px"] {
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+        flex-wrap: nowrap !important;
+        flex-direction: row !important;
+        display: flex !important;
+    }
+    
+    /* Ensure checkmark icon stays on same line as text start */
+    .feature-accordion-item div[style*="padding: 4px 8px"][style*="background: white"][style*="border-radius: 8px"] > div[style*="width: 20px"][style*="height: 20px"][style*="border-radius: 50%"] {
+        flex-shrink: 0 !important;
+        flex-grow: 0 !important;
+        align-self: flex-start !important;
+        margin-top: 0 !important;
+        display: inline-flex !important;
+        vertical-align: top !important;
+    }
+    
+    /* Ensure text container starts on same line as checkmark and wraps below if needed */
+    .feature-accordion-item div[style*="padding: 4px 8px"][style*="background: white"][style*="border-radius: 8px"] > div[style*="opacity: 0.75"][style*="color: #0F0F0F"][style*="font-size: 16px"] {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        line-height: 17.60px !important;
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+        white-space: normal !important;
+        align-self: flex-start !important;
+        display: block !important;
+    }
+    
     .feature-accordion-item {
         transition: all 0.3s ease;
     }
@@ -2301,6 +2332,80 @@
         /* Show mobile image for active card on page load */
         .feature-accordion-item.active .feature-mobile-image {
             display: block !important;
+        }
+        
+        /* Fix feature content container to prevent overflow */
+        .feature-content {
+            overflow: visible !important;
+            max-width: 100% !important;
+        }
+        
+        /* Fix feature content two-column layout to stack on mobile */
+        .feature-content > div[style*="justify-content: flex-start"][style*="align-items: flex-start"][style*="gap: 12px"] {
+            flex-direction: column !important;
+            gap: 12px !important;
+            flex-wrap: wrap !important;
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        
+        /* Make feature item columns full width on mobile */
+        .feature-content > div > div[style*="flex: 1 1 0"] {
+            flex: none !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+        }
+        
+        /* Ensure feature items wrap and don't overflow */
+        .feature-content div[style*="padding: 4px 8px"][style*="background: white"][style*="border-radius: 8px"] {
+            flex-wrap: nowrap !important;
+            flex-direction: row !important;
+            align-items: flex-start !important;
+            min-width: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            word-wrap: break-word !important;
+            overflow-wrap: break-word !important;
+            box-sizing: border-box !important;
+        }
+        
+        /* Ensure checkmark and text stay on same line on mobile */
+        .feature-content div[style*="padding: 4px 8px"][style*="background: white"][style*="border-radius: 8px"] > div[style*="width: 20px"][style*="height: 20px"][style*="border-radius: 50%"] {
+            flex-shrink: 0 !important;
+            flex-grow: 0 !important;
+            align-self: flex-start !important;
+        }
+        
+        /* Ensure text starts on same line as checkmark on mobile */
+        .feature-content div[style*="padding: 4px 8px"][style*="background: white"][style*="border-radius: 8px"] > div[style*="opacity: 0.75"][style*="color: #0F0F0F"][style*="font-size: 16px"] {
+            flex: 1 1 auto !important;
+            min-width: 0 !important;
+            align-self: flex-start !important;
+        }
+        
+        /* Ensure text inside feature items wraps */
+        .feature-content div[style*="opacity: 0.75"][style*="color: #0F0F0F"][style*="font-size: 16px"] {
+            word-wrap: break-word !important;
+            overflow-wrap: break-word !important;
+            white-space: normal !important;
+            flex: 1 1 auto !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+        }
+        
+        /* Fix Outcome div text wrapping */
+        .feature-content div[style*="background: #EDF7F5"][style*="border-radius: 50px"] {
+            flex-wrap: wrap !important;
+            word-wrap: break-word !important;
+            overflow-wrap: break-word !important;
+        }
+        
+        .feature-content div[style*="background: #EDF7F5"][style*="border-radius: 50px"] > div {
+            word-wrap: break-word !important;
+            overflow-wrap: break-word !important;
+            white-space: normal !important;
+            max-width: 100% !important;
         }
     }
     
@@ -3488,7 +3593,7 @@
                         <div class="feature-content" style="align-self: stretch; display: flex; flex-direction: column; gap: 24px;">
                             <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                                 <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3496,7 +3601,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Fast checkout</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3504,7 +3609,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Discounts + coupons</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3514,7 +3619,7 @@
                                     </div>
                                 </div>
                                 <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3522,7 +3627,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Offline mode</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3530,7 +3635,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Multi-staff roles + permissions</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3575,7 +3680,7 @@
                         <div class="feature-content" style="align-self: stretch; display: flex; flex-direction: column; gap: 24px;">
                             <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                                 <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3583,7 +3688,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">In-store card acceptance</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3593,7 +3698,7 @@
                                     </div>
                                 </div>
                                 <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3601,7 +3706,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Tap-to-Pay where supported</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3645,7 +3750,7 @@
                             <div style="align-self: stretch; color: #111111; font-size: 16px; font-family: Poppins; font-weight: 400;">Offer 10,000+ SKUs across:</div>
                             <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                                 <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3653,7 +3758,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Telecom top-ups + data</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3661,7 +3766,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Streaming & entertainment</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3669,7 +3774,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Gaming + gift cards</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3679,7 +3784,7 @@
                                     </div>
                                 </div>
                                 <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3687,7 +3792,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Always in stock</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3695,7 +3800,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Automatic delivery</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3740,7 +3845,7 @@
                         <div class="feature-content" style="align-self: stretch; display: flex; flex-direction: column; gap: 24px;">
                             <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                                 <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3748,7 +3853,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Product + variant tracking</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3756,7 +3861,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Purchase + vendor logging</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3766,7 +3871,7 @@
                                     </div>
                                 </div>
                                 <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3774,7 +3879,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Price + margin controls</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3782,7 +3887,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">COGS visibility</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3827,7 +3932,7 @@
                         <div class="feature-content" style="align-self: stretch; display: flex; flex-direction: column; gap: 24px;">
                             <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                                 <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3835,7 +3940,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Sales coaching</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3843,7 +3948,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Growth insights</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3853,7 +3958,7 @@
                                     </div>
                                 </div>
                                 <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3861,7 +3966,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Visual + voice input</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3869,7 +3974,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Reporting</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3914,7 +4019,7 @@
                         <div class="feature-content" style="align-self: stretch; display: flex; flex-direction: column; gap: 24px;">
                             <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                                 <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3922,7 +4027,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Granular role controls</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3930,7 +4035,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Clock-in + commission tracking</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3940,7 +4045,7 @@
                                     </div>
                                 </div>
                                 <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3948,7 +4053,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Pin + biometrics security</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3993,7 +4098,7 @@
                         <div class="feature-content" style="align-self: stretch; display: flex; flex-direction: column; gap: 24px;">
                             <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                                 <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -4001,7 +4106,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Sales + tax breakdowns</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -4009,7 +4114,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Top performing products</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -4019,7 +4124,7 @@
                                     </div>
                                 </div>
                                 <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -4027,7 +4132,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Payment method analytics</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -4072,7 +4177,7 @@
                         <div class="feature-content" style="align-self: stretch; display: flex; flex-direction: column; gap: 24px;">
                             <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                                 <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -4080,7 +4185,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Direct QuickBooks Online integration</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -4090,7 +4195,7 @@
                                     </div>
                                 </div>
                                 <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -4098,7 +4203,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Tax-ready in real-time</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -4143,7 +4248,7 @@
                         <div class="feature-content" style="align-self: stretch; display: flex; flex-direction: column; gap: 24px;">
                             <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                                 <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -4151,7 +4256,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Browse 20,000+ wholesale brands</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -4159,7 +4264,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Order directly in Till</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -4169,7 +4274,7 @@
                                     </div>
                                 </div>
                                 <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -4177,7 +4282,7 @@
                                         </div>
                                         <div style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">Pay 60 days later</div>
                                     </div>
-                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: center; align-items: center; gap: 7px; display: flex">
+                                    <div style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
                                         <div style="width: 20px; height: 20px; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                             <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 3.5L3.5 6L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
