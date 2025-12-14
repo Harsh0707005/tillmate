@@ -48,10 +48,12 @@
             align-items: center;
             min-height: calc(100vh - 24px);
         }
-        @media (max-width: 768px) {
-            .left-panel {
-                padding: 24px 20px;
-            }
+        .header-actions {
+            width: 100%;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 12px;
         }
         .right-panel {
             display: flex;
@@ -93,7 +95,9 @@
         .input-group-custom {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 16px;
+            margin-bottom: 16px;
+            width: 100%;
         }
         .input-label {
             color: #030712;
@@ -189,6 +193,60 @@
             font-size: 14px;
             margin-top: 16px;
         }
+        .card-fields-row {
+            display: flex;
+            gap: 16px;
+            width: 100%;
+        }
+        @media (max-width: 768px) {
+            .onboarding-container {
+                padding: 8px;
+            }
+            .left-panel {
+                padding: 20px 16px;
+                min-height: auto;
+                margin: auto;
+                width: 100%;
+                max-width: 100%;
+            }
+            .form-content {
+                padding: 0;
+                max-width: 100%;
+                gap: 24px;
+            }
+            .form-title {
+                font-size: 24px;
+                line-height: 28.8px;
+            }
+            .header-actions {
+                flex-wrap: wrap;
+            }
+            .footer-links {
+                flex-direction: column;
+                gap: 12px;
+                align-items: center;
+            }
+            .input-field-wrapper {
+                min-height: 44px;
+                padding: 6px 10px;
+            }
+            .input-field {
+                font-size: 16px;
+            }
+            .btn-primary-custom,
+            .btn-secondary-custom {
+                height: 44px;
+                font-size: 16px;
+            }
+            .info-message {
+                font-size: 13px;
+                padding: 10px 12px;
+            }
+            .card-fields-row {
+                flex-direction: column;
+                width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
@@ -222,7 +280,7 @@
                                 </div>
                             </div>
 
-                            <div style="display: flex; gap: 16px;">
+                            <div class="card-fields-row">
                                 <div class="input-group-custom" style="flex: 1;">
                                     <label class="input-label">Expiry Date</label>
                                     <div class="input-field-wrapper">
@@ -239,9 +297,9 @@
                             </div>
                         </div>
 
-                        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
+                        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px; margin-bottom: 16px;">
                             <button type="button" class="btn-secondary-custom" id="skip-btn" onclick="skipPayment()">Skip for Now</button>
-                            <a href="{{ route('onboarding.step', 3) }}" class="btn-secondary-custom">Back</a>
+                            <a href="{{ route('onboarding.step', 3) }}" class="btn-secondary-custom" style="text-decoration: none; text-align: center;">Back</a>
                         </div>
                     </form>
                 </div>
@@ -258,60 +316,68 @@
             <div style="flex: 1 1 0; flex-direction: column; justify-content: space-between; align-items: flex-start; display: flex; width: 100%;">
                 <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 40px; display: flex;">
                     <div data-property-1="Profile" style="width: 40px; height: 40px; position: relative; overflow: hidden;">
-                        <div style="width: 32.50px; height: 32.50px; left: 3.75px; top: 3.75px; position: absolute; background: white; border-radius: 50%;"></div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <path d="M26.875 18.75C26.875 20.1097 26.4718 21.439 25.7164 22.5695C24.9609 23.7001 23.8872 24.5813 22.631 25.1017C21.3747 25.622 19.9924 25.7582 18.6588 25.4929C17.3251 25.2276 16.1001 24.5728 15.1386 23.6114C14.1772 22.6499 13.5224 21.4249 13.2571 20.0912C12.9918 18.7576 13.128 17.3753 13.6483 16.1191C14.1687 14.8628 15.0499 13.7891 16.1805 13.0336C17.311 12.2782 18.6403 11.875 20 11.875C21.8227 11.8771 23.5702 12.6021 24.8591 13.8909C26.1479 15.1798 26.8729 16.9273 26.875 18.75ZM36.25 20C36.25 23.2139 35.297 26.3557 33.5114 29.028C31.7258 31.7003 29.1879 33.7831 26.2186 35.013C23.2493 36.243 19.982 36.5648 16.8298 35.9378C13.6776 35.3107 10.7821 33.7631 8.50952 31.4905C6.23692 29.2179 4.68926 26.3224 4.06225 23.1702C3.43524 20.018 3.75704 16.7507 4.98696 13.7814C6.21689 10.8121 8.29969 8.27419 10.972 6.48862C13.6443 4.70305 16.7861 3.75 20 3.75C24.3084 3.75455 28.439 5.46806 31.4855 8.51454C34.5319 11.561 36.2455 15.6916 36.25 20ZM33.75 20C33.748 18.1493 33.3728 16.318 32.6468 14.6156C31.9208 12.9132 30.8589 11.3747 29.5247 10.0921C28.1905 8.80949 26.6113 7.80915 24.8816 7.15088C23.1519 6.4926 21.3072 6.18992 19.4578 6.26094C12.0984 6.54531 6.22969 12.675 6.25001 20.0391C6.25706 23.3914 7.49348 26.6248 9.72501 29.1266C10.6338 27.8085 11.7882 26.6779 13.125 25.7969C13.239 25.7216 13.3745 25.6857 13.5108 25.6948C13.6471 25.7038 13.7766 25.7572 13.8797 25.8469C15.5784 27.3162 17.7493 28.1248 19.9953 28.1248C22.2413 28.1248 24.4122 27.3162 26.1109 25.8469C26.214 25.7572 26.3436 25.7038 26.4799 25.6948C26.6162 25.6857 26.7517 25.7216 26.8656 25.7969C28.2041 26.6775 29.3602 27.808 30.2703 29.1266C32.5129 26.6157 33.7517 23.3665 33.75 20Z" fill="white"/>
+</svg>
                     </div>
                     <div style="align-self: stretch; color: white; font-size: 32px; font-family: 'Inter', sans-serif; font-weight: 500; line-height: 38.40px; word-wrap: break-word;">Complete these steps to get your store ready!</div>
                 </div>
 
-                <div style="position: relative; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 32px; display: flex; width: 100%;">
-                    <div style="width: 280px; height: 4px; left: 20px; top: 0px; position: absolute; transform: rotate(90deg); transform-origin: top left; background: #E5E7EB;"></div>
+                <div style="position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 32px; width: 100%; padding-left: 0;">
+                    <div style="width: 4px; height: calc(100% - 20px); position: absolute; left: 20px; top: 10px; background: #E5E7EB; z-index: 0;"></div>
 
-                    <div style="justify-content: flex-start; align-items: center; gap: 16px; display: inline-flex;">
-                        <div style="width: 40px; height: 40px; padding: 10px; background: white; border-radius: 60px; border: 4px solid #E5E7EB; justify-content: center; align-items: center; gap: 10px; display: flex;">
-                            <div style="width: 20px; height: 20px; position: relative;">
-                                <div style="width: 8.75px; height: 6.20px; left: 7.47px; top: 5.57px; position: absolute; border-bottom: 1.50px solid #1C38B1; border-right: 1.50px solid #1C38B1; transform: rotate(45deg);"></div>
-                                <div style="width: 14.17px; height: 14.17px; left: 2.91px; top: 2.92px; position: absolute; border: 1.50px solid #1C38B1; border-radius: 50%;"></div>
+                    <div style="display: flex; align-items: center; gap: 16px; position: relative; z-index: 1;">
+                        <div style="display: flex; width: 40px; height: 40px; padding: 10px; justify-content: center; align-items: center; gap: 10px; border-radius: 60px; border: 4px solid #E99F00; background: #FFF; flex-shrink: 0;">
+                            <div style="display: flex; width: 20px; height: 20px; justify-content: center; align-items: center; flex-shrink: 0;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M16.2271 5.57568L10.0045 11.7758L7.47266 9.24388" stroke="#1C38B1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M16.9103 8.43441C17.667 11.7616 15.945 15.1556 12.8132 16.51C9.68129 17.8643 6.02894 16.7944 4.12288 13.9643C2.21682 11.1341 2.59836 7.34744 5.03069 4.9544C7.46303 2.56137 11.2554 2.24157 14.0541 4.19348" stroke="#1C38B1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
                             </div>
                         </div>
-                        <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 4px; display: inline-flex;">
-                            <div style="color: white; font-size: 18px; font-family: 'Inter', sans-serif; font-weight: 500; line-height: 21.60px;">Profile Setup</div>
-                            <div style="color: #D1D5DC; font-size: 14px; font-family: 'Inter', sans-serif; font-weight: 400; line-height: 21px;">Create your account information</div>
+                        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px;">
+                            <div style="color: #FFF; font-family: 'Inter', sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.36px;">Profile Setup</div>
+                            <div style="color: #D1D5DC; font-family: 'Inter', sans-serif; font-size: 14px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.14px;">Create your account information</div>
                         </div>
                     </div>
 
-                    <div style="justify-content: flex-start; align-items: center; gap: 16px; display: inline-flex;">
-                        <div style="width: 40px; height: 40px; padding: 10px; background: white; border-radius: 60px; border: 4px solid #E5E7EB; justify-content: center; align-items: center; gap: 10px; display: flex;">
-                            <div style="width: 20px; height: 20px; position: relative;">
-                                <div style="width: 8.75px; height: 6.20px; left: 7.47px; top: 5.57px; position: absolute; border-bottom: 1.50px solid #1C38B1; border-right: 1.50px solid #1C38B1; transform: rotate(45deg);"></div>
-                                <div style="width: 14.17px; height: 14.17px; left: 2.91px; top: 2.92px; position: absolute; border: 1.50px solid #1C38B1; border-radius: 50%;"></div>
+                    <div style="display: flex; align-items: center; gap: 16px; position: relative; z-index: 1;">
+                        <div style="display: flex; width: 40px; height: 40px; padding: 10px; justify-content: center; align-items: center; gap: 10px; border-radius: 60px; border: 4px solid #E99F00; background: #FFF; flex-shrink: 0;">
+                            <div style="display: flex; width: 20px; height: 20px; justify-content: center; align-items: center; flex-shrink: 0;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M16.2271 5.57568L10.0045 11.7758L7.47266 9.24388" stroke="#1C38B1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M16.9103 8.43441C17.667 11.7616 15.945 15.1556 12.8132 16.51C9.68129 17.8643 6.02894 16.7944 4.12288 13.9643C2.21682 11.1341 2.59836 7.34744 5.03069 4.9544C7.46303 2.56137 11.2554 2.24157 14.0541 4.19348" stroke="#1C38B1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
                             </div>
                         </div>
-                        <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 4px; display: inline-flex;">
-                            <div style="color: white; font-size: 18px; font-family: 'Inter', sans-serif; font-weight: 500; line-height: 21.60px;">Business Information</div>
-                            <div style="color: #D1D5DC; font-size: 14px; font-family: 'Inter', sans-serif; font-weight: 400; line-height: 21px;">Tell us about your store</div>
+                        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px;">
+                            <div style="color: #FFF; font-family: 'Inter', sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.36px;">Business Information</div>
+                            <div style="color: #D1D5DC; font-family: 'Inter', sans-serif; font-size: 14px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.14px;">Tell us about your store</div>
                         </div>
                     </div>
 
-                    <div style="justify-content: flex-start; align-items: center; gap: 16px; display: inline-flex;">
-                        <div style="width: 40px; height: 40px; padding: 10px; background: white; border-radius: 60px; border: 4px solid #E5E7EB; justify-content: center; align-items: center; gap: 10px; display: flex;">
-                            <div style="width: 20px; height: 20px; position: relative;">
-                                <div style="width: 8.75px; height: 6.20px; left: 7.47px; top: 5.57px; position: absolute; border-bottom: 1.50px solid #1C38B1; border-right: 1.50px solid #1C38B1; transform: rotate(45deg);"></div>
-                                <div style="width: 14.17px; height: 14.17px; left: 2.91px; top: 2.92px; position: absolute; border: 1.50px solid #1C38B1; border-radius: 50%;"></div>
+                    <div style="display: flex; align-items: center; gap: 16px; position: relative; z-index: 1;">
+                        <div style="display: flex; width: 40px; height: 40px; padding: 10px; justify-content: center; align-items: center; gap: 10px; border-radius: 60px; border: 4px solid #E99F00; background: #FFF; flex-shrink: 0;">
+                            <div style="display: flex; width: 20px; height: 20px; justify-content: center; align-items: center; flex-shrink: 0;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M16.2271 5.57568L10.0045 11.7758L7.47266 9.24388" stroke="#1C38B1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M16.9103 8.43441C17.667 11.7616 15.945 15.1556 12.8132 16.51C9.68129 17.8643 6.02894 16.7944 4.12288 13.9643C2.21682 11.1341 2.59836 7.34744 5.03069 4.9544C7.46303 2.56137 11.2554 2.24157 14.0541 4.19348" stroke="#1C38B1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
                             </div>
                         </div>
-                        <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 4px; display: inline-flex;">
-                            <div style="color: white; font-size: 18px; font-family: 'Inter', sans-serif; font-weight: 500; line-height: 21.60px;">POS Settings</div>
-                            <div style="color: #D1D5DC; font-size: 14px; font-family: 'Inter', sans-serif; font-weight: 400; line-height: 21px;">Set up your business basics</div>
+                        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px;">
+                            <div style="color: #FFF; font-family: 'Inter', sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.36px;">POS Settings</div>
+                            <div style="color: #D1D5DC; font-family: 'Inter', sans-serif; font-size: 14px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.14px;">Set up your business basics</div>
                         </div>
                     </div>
 
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 16px; display: inline-flex;">
-                        <div style="width: 40px; height: 40px; padding: 10px; background: white; border-radius: 60px; border: 4px solid #E99F00; justify-content: center; align-items: center; gap: 10px; display: flex;">
-                            <div style="color: #1C38B1; font-size: 18px; font-family: 'Inter', sans-serif; font-weight: 500; line-height: 21.60px;">4</div>
+                    <div style="display: flex; align-items: center; gap: 16px; position: relative; z-index: 1;">
+                        <div style="display: flex; width: 40px; height: 40px; padding: 10px; justify-content: center; align-items: center; gap: 10px; border-radius: 60px; border: 4px solid #E99F00; background: #FFF; flex-shrink: 0;">
+                            <div style="color: #1C38B1; font-family: 'Inter', sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.36px;">4</div>
                         </div>
-                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 4px; display: inline-flex;">
-                            <div style="align-self: stretch; color: white; font-size: 18px; font-family: 'Inter', sans-serif; font-weight: 500; line-height: 21.60px;">Payment Setup</div>
-                            <div style="align-self: stretch; color: #D1D5DC; font-size: 14px; font-family: 'Inter', sans-serif; font-weight: 400; line-height: 21px;">Input your card to ensure uninterrupted access after trial</div>
+                        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px;">
+                            <div style="color: #FFF; font-family: 'Inter', sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.36px;">Payment Setup</div>
+                            <div style="color: #D1D5DC; font-family: 'Inter', sans-serif; font-size: 14px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.14px;">Input your card to ensure uninterrupted access after trial</div>
                         </div>
                     </div>
                 </div>
