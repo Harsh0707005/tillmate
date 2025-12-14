@@ -71,6 +71,14 @@ class MarketplaceProductController extends Controller
             'subcategory_id' => 'required|exists:marketplace_subcategories,id',
             'brand_id' => 'nullable|exists:marketplace_brands,id',
             'distributor_id' => 'nullable|exists:marketplace_distributors,id',
+            'units_per_pack' => 'nullable|integer|min:1',
+            'unit_size_value' => 'nullable|numeric|min:0',
+            'unit_size_unit' => 'nullable|string|max:20',
+            'total_pack_weight_gml' => 'nullable|numeric|min:0',
+            'source_currency' => 'nullable|string|max:10',
+            'source_product_id' => 'nullable|string|max:255',
+            'source_product_url' => 'nullable|url|max:500',
+            'image_url_alt1' => 'nullable|url',
         ]);
 
         try {
@@ -95,6 +103,14 @@ class MarketplaceProductController extends Controller
                 'subcategory_id' => $request->subcategory_id,
                 'brand_id' => $request->brand_id,
                 'distributor_id' => $request->distributor_id,
+                'units_per_pack' => $request->units_per_pack,
+                'unit_size_value' => $request->unit_size_value,
+                'unit_size_unit' => $request->unit_size_unit,
+                'total_pack_weight_gml' => $request->total_pack_weight_gml,
+                'source_currency' => $request->source_currency ?? 'USD',
+                'source_product_id' => $request->source_product_id,
+                'source_product_url' => $request->source_product_url,
+                'image_url_alt1' => $request->image_url_alt1,
             ]);
 
             return response()->json([
@@ -155,6 +171,14 @@ class MarketplaceProductController extends Controller
             'subcategory_id' => 'sometimes|required|exists:marketplace_subcategories,id',
             'brand_id' => 'nullable|exists:marketplace_brands,id',
             'distributor_id' => 'nullable|exists:marketplace_distributors,id',
+            'units_per_pack' => 'nullable|integer|min:1',
+            'unit_size_value' => 'nullable|numeric|min:0',
+            'unit_size_unit' => 'nullable|string|max:20',
+            'total_pack_weight_gml' => 'nullable|numeric|min:0',
+            'source_currency' => 'nullable|string|max:10',
+            'source_product_id' => 'nullable|string|max:255',
+            'source_product_url' => 'nullable|url|max:500',
+            'image_url_alt1' => 'nullable|url',
         ]);
 
         try {
@@ -167,6 +191,14 @@ class MarketplaceProductController extends Controller
                 'price' => $request->price,
                 'brand_id' => $request->brand_id,
                 'distributor_id' => $request->distributor_id,
+                'units_per_pack' => $request->units_per_pack,
+                'unit_size_value' => $request->unit_size_value,
+                'unit_size_unit' => $request->unit_size_unit,
+                'total_pack_weight_gml' => $request->total_pack_weight_gml,
+                'source_currency' => $request->source_currency ?? $product->source_currency ?? 'USD',
+                'source_product_id' => $request->source_product_id,
+                'source_product_url' => $request->source_product_url,
+                'image_url_alt1' => $request->image_url_alt1,
             ];
 
             if ($request->has('category_id') && $request->has('subcategory_id')) {

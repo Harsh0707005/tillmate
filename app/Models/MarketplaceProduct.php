@@ -23,11 +23,70 @@ class MarketplaceProduct extends Model
         'subcategory_id',
         'brand_id',
         'distributor_id',
+        'units_per_pack',
+        'unit_size_value',
+        'unit_size_unit',
+        'total_pack_weight_gml',
+        'source_currency',
+        'source_product_id',
+        'source_product_url',
+        'image_url_alt1',
     ];
     
     protected $casts = [
         'price' => 'decimal:2',
+        'unit_size_value' => 'decimal:2',
+        'total_pack_weight_gml' => 'decimal:2',
+        'units_per_pack' => 'integer',
     ];
+    
+    /**
+     * Accessor for product_name (alias for name)
+     */
+    public function getProductNameAttribute()
+    {
+        return $this->name;
+    }
+    
+    /**
+     * Mutator for product_name (alias for name)
+     */
+    public function setProductNameAttribute($value)
+    {
+        $this->attributes['name'] = $value;
+    }
+    
+    /**
+     * Accessor for source_price (alias for price)
+     */
+    public function getSourcePriceAttribute()
+    {
+        return $this->price;
+    }
+    
+    /**
+     * Mutator for source_price (alias for price)
+     */
+    public function setSourcePriceAttribute($value)
+    {
+        $this->attributes['price'] = $value;
+    }
+    
+    /**
+     * Accessor for image_url_main (alias for image)
+     */
+    public function getImageUrlMainAttribute()
+    {
+        return $this->image;
+    }
+    
+    /**
+     * Mutator for image_url_main (alias for image)
+     */
+    public function setImageUrlMainAttribute($value)
+    {
+        $this->attributes['image'] = $value;
+    }
     
     /**
      * Get the category that owns the product.

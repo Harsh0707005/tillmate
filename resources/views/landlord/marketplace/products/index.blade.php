@@ -329,6 +329,84 @@
                         </div>
                     </div>
                     <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="units_per_pack">Units per Pack</label>
+                                <input type="number" class="form-control" id="units_per_pack" min="1" placeholder="e.g., 12">
+                                <small class="form-text text-muted">Number of units in one pack</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="unit_size_value">Unit Size Value</label>
+                                <input type="number" class="form-control" id="unit_size_value" min="0" step="0.01" placeholder="e.g., 500">
+                                <small class="form-text text-muted">Size value (e.g., 500)</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="unit_size_unit">Unit Size Unit</label>
+                                <select class="form-control" id="unit_size_unit">
+                                    <option value="">Select unit</option>
+                                    <option value="ml">ml</option>
+                                    <option value="g">g</option>
+                                    <option value="kg">kg</option>
+                                    <option value="oz">oz</option>
+                                    <option value="lb">lb</option>
+                                    <option value="l">L</option>
+                                    <option value="piece">piece</option>
+                                </select>
+                                <small class="form-text text-muted">Unit of measurement</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="total_pack_weight_gml">Total Pack Weight (g/ml)</label>
+                                <input type="number" class="form-control" id="total_pack_weight_gml" min="0" step="0.01" placeholder="e.g., 6000">
+                                <small class="form-text text-muted">Total weight/volume in grams or milliliters</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="source_currency">Source Currency</label>
+                                <select class="form-control" id="source_currency">
+                                    <option value="USD" selected>USD</option>
+                                    <option value="JMD">JMD</option>
+                                    <option value="EUR">EUR</option>
+                                    <option value="GBP">GBP</option>
+                                    <option value="CAD">CAD</option>
+                                </select>
+                                <small class="form-text text-muted">Currency for the source price</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="source_product_id">Source Product ID</label>
+                                <input type="text" class="form-control" id="source_product_id" placeholder="e.g., PROD-12345">
+                                <small class="form-text text-muted">Product ID from the source platform</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="source_product_url">Source Product URL</label>
+                                <input type="url" class="form-control" id="source_product_url" placeholder="https://example.com/product/12345">
+                                <small class="form-text text-muted">URL to the product on the source platform</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="image_url_alt1">Alternative Image URL</label>
+                        <input type="url" class="form-control" id="image_url_alt1" placeholder="https://example.com/image-alt.jpg">
+                        <small class="form-text text-muted">Optional: Secondary product image</small>
+                    </div>
+                    <div id="imageAltPreview" class="mb-3" style="display: none;">
+                        <img id="imageAltPreviewImg" src="" alt="Preview" class="img-fluid rounded" style="max-height: 200px;">
+                    </div>
+                    <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label for="modal_brand_id">Brand (Optional)</label>
@@ -406,6 +484,24 @@
             preview.style.display = 'none';
         }
     });
+
+    // Preview for alternative image
+    const imageAltInput = document.getElementById('image_url_alt1');
+    if (imageAltInput) {
+        imageAltInput.addEventListener('input', function() {
+            const url = this.value;
+            const preview = document.getElementById('imageAltPreview');
+            const img = document.getElementById('imageAltPreviewImg');
+            
+            if (url) {
+                img.src = url;
+                img.onerror = () => { preview.style.display = 'none'; };
+                img.onload = () => { preview.style.display = 'block'; };
+            } else {
+                preview.style.display = 'none';
+            }
+        });
+    }
 
     function onCategoryChange() {
         const categoryId = document.getElementById('categoryFilter').value;
@@ -548,7 +644,16 @@
         document.getElementById('modal_subcategory_id').disabled = true;
         document.getElementById('modal_brand_id').value = '';
         document.getElementById('modal_distributor_id').value = '';
+        document.getElementById('units_per_pack').value = '';
+        document.getElementById('unit_size_value').value = '';
+        document.getElementById('unit_size_unit').value = '';
+        document.getElementById('total_pack_weight_gml').value = '';
+        document.getElementById('source_currency').value = 'USD';
+        document.getElementById('source_product_id').value = '';
+        document.getElementById('source_product_url').value = '';
+        document.getElementById('image_url_alt1').value = '';
         document.getElementById('imagePreview').style.display = 'none';
+        document.getElementById('imageAltPreview').style.display = 'none';
         document.getElementById('formError').style.display = 'none';
         
         // Ensure event listener is attached
@@ -571,6 +676,14 @@
         document.getElementById('modal_category_id').value = product.category_id;
         document.getElementById('modal_brand_id').value = product.brand_id || '';
         document.getElementById('modal_distributor_id').value = product.distributor_id || '';
+        document.getElementById('units_per_pack').value = product.units_per_pack || '';
+        document.getElementById('unit_size_value').value = product.unit_size_value || '';
+        document.getElementById('unit_size_unit').value = product.unit_size_unit || '';
+        document.getElementById('total_pack_weight_gml').value = product.total_pack_weight_gml || '';
+        document.getElementById('source_currency').value = product.source_currency || 'USD';
+        document.getElementById('source_product_id').value = product.source_product_id || '';
+        document.getElementById('source_product_url').value = product.source_product_url || '';
+        document.getElementById('image_url_alt1').value = product.image_url_alt1 || '';
         
         loadModalSubcategories();
         
@@ -581,6 +694,13 @@
         if (product.image) {
             document.getElementById('imagePreviewImg').src = product.image;
             document.getElementById('imagePreview').style.display = 'block';
+        }
+        
+        if (product.image_url_alt1) {
+            document.getElementById('imageAltPreviewImg').src = product.image_url_alt1;
+            document.getElementById('imageAltPreview').style.display = 'block';
+        } else {
+            document.getElementById('imageAltPreview').style.display = 'none';
         }
         
         document.getElementById('formError').style.display = 'none';
@@ -624,7 +744,24 @@
                 'Content-Type': 'application/json',
                 'X-CSRF-TOKEN': '{{ csrf_token() }}'
             },
-            body: JSON.stringify({ name, price, image, description, category_id, subcategory_id, brand_id, distributor_id })
+            body: JSON.stringify({ 
+                name, 
+                price, 
+                image, 
+                description, 
+                category_id, 
+                subcategory_id, 
+                brand_id, 
+                distributor_id,
+                units_per_pack,
+                unit_size_value,
+                unit_size_unit,
+                total_pack_weight_gml,
+                source_currency,
+                source_product_id,
+                source_product_url,
+                image_url_alt1
+            })
         })
         .then(response => response.json())
         .then(data => {
