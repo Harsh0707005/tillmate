@@ -29,14 +29,39 @@ class MarketplaceBrandController extends Controller
         $request->validate([
             'name' => 'required|string|max:255|unique:marketplace_brands,name',
             'image' => 'nullable|url',
+            'image_file' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120', // 5MB max
             'description' => 'nullable|string',
             'is_active' => 'boolean',
         ]);
 
         try {
+            $imageUrl = null;
+
+            // Handle file upload
+            if ($request->hasFile('image_file')) {
+                $image = $request->file('image_file');
+                $ext = $image->getClientOriginalExtension();
+                $imageName = date("Ymdhis") . '_' . uniqid() . '.' . $ext;
+
+                // Ensure directory exists
+                $uploadPath = public_path('images/brand');
+                if (!file_exists($uploadPath)) {
+                    mkdir($uploadPath, 0755, true);
+                }
+
+                // Move uploaded file
+                $image->move($uploadPath, $imageName);
+                
+                // Store just the filename (view will handle URL generation)
+                $imageUrl = $imageName;
+            } elseif ($request->filled('image')) {
+                // Use provided URL
+                $imageUrl = $request->image;
+            }
+
             $brand = MarketplaceBrand::create([
                 'name' => $request->name,
-                'image' => $request->image,
+                'image' => $imageUrl,
                 'description' => $request->description,
                 'is_active' => $request->has('is_active') ? $request->is_active : true,
             ]);
@@ -88,6 +113,7 @@ class MarketplaceBrandController extends Controller
         $request->validate([
             'name' => 'required|string|max:255|unique:marketplace_brands,name,' . $id,
             'image' => 'nullable|url',
+            'image_file' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120', // 5MB max
             'description' => 'nullable|string',
             'is_active' => 'boolean',
         ]);
@@ -95,9 +121,62 @@ class MarketplaceBrandController extends Controller
         try {
             $brand = MarketplaceBrand::findOrFail($id);
             
+            $imageUrl = $brand->image; // Keep existing image by default
+
+            // Handle image deletion
+            if ($request->has('delete_image') && $request->delete_image) {
+                // Delete old image if it's a local file (not a URL)
+                if ($brand->image && !filter_var($brand->image, FILTER_VALIDATE_URL) && strpos($brand->image, 'http://') !== 0 && strpos($brand->image, 'https://') !== 0 && strpos($brand->image, '//') !== 0) {
+                    $oldImagePath = public_path('images/brand/' . $brand->image);
+                    if (file_exists($oldImagePath)) {
+                        @unlink($oldImagePath);
+                    }
+                }
+                $imageUrl = null;
+            }
+            // Handle file upload
+            elseif ($request->hasFile('image_file')) {
+                // Delete old image if it's a local file (not a URL)
+                if ($brand->image && !filter_var($brand->image, FILTER_VALIDATE_URL) && strpos($brand->image, 'http://') !== 0 && strpos($brand->image, 'https://') !== 0 && strpos($brand->image, '//') !== 0) {
+                    $oldImagePath = public_path('images/brand/' . $brand->image);
+                    if (file_exists($oldImagePath)) {
+                        @unlink($oldImagePath);
+                    }
+                }
+
+                $image = $request->file('image_file');
+                $ext = $image->getClientOriginalExtension();
+                $imageName = date("Ymdhis") . '_' . uniqid() . '.' . $ext;
+
+                // Ensure directory exists
+                $uploadPath = public_path('images/brand');
+                if (!file_exists($uploadPath)) {
+                    mkdir($uploadPath, 0755, true);
+                }
+
+                // Move uploaded file
+                $image->move($uploadPath, $imageName);
+                
+                // Store just the filename (view will handle URL generation)
+                $imageUrl = $imageName;
+            } elseif ($request->filled('image')) {
+                // Use provided URL (only update if explicitly provided)
+                $imageUrl = $request->image;
+            } elseif ($request->has('image') && $request->image === '') {
+                // Empty string means remove image
+                // Delete old image if it's a local file (not a URL)
+                if ($brand->image && !filter_var($brand->image, FILTER_VALIDATE_URL) && strpos($brand->image, 'http://') !== 0 && strpos($brand->image, 'https://') !== 0 && strpos($brand->image, '//') !== 0) {
+                    $oldImagePath = public_path('images/brand/' . $brand->image);
+                    if (file_exists($oldImagePath)) {
+                        @unlink($oldImagePath);
+                    }
+                }
+                $imageUrl = null;
+            }
+            
             $brand->update([
                 'name' => $request->name,
-                'image' => $request->image,
+                'image' => $imageUrl,
                 'description' => $request->description,
                 'is_active' => $request->has('is_active') ? $request->is_active : $brand->is_active,
             ]);

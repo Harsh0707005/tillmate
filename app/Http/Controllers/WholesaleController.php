@@ -36,7 +36,7 @@ class WholesaleController extends Controller
             return [
                 'id' => $category->id,
                 'name' => $category->name,
-                'image' => $category->image,
+                'image' => $category->image_url, // Use image_url accessor for proper URL resolution
                 'items_count' => $category->products_count,
             ];
         });
@@ -54,7 +54,7 @@ class WholesaleController extends Controller
             return [
                 'id' => $brand->id,
                 'name' => $brand->name,
-                'image' => $brand->image,
+                'image' => $brand->image_url, // Use image_url accessor for proper URL resolution
                 'items_count' => $brand->products_count,
             ];
         })->filter(function ($brand) {
@@ -74,7 +74,7 @@ class WholesaleController extends Controller
             return [
                 'id' => $distributor->id,
                 'name' => $distributor->name,
-                'image' => $distributor->image,
+                'image' => $distributor->image_url, // Use image_url accessor for proper URL resolution
                 'items_count' => $distributor->products_count,
             ];
         })->filter(function ($distributor) {

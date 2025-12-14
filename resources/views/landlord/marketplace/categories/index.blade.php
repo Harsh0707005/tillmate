@@ -177,7 +177,7 @@
                         </div>
                         @if($category->image)
                         <div class="category-image-wrapper ml-3">
-                            <img src="{{ $category->image }}" alt="{{ $category->name }}" class="category-image">
+                            <img src="{{ $category->image_url }}" alt="{{ $category->name }}" class="category-image">
                         </div>
                         @else
                         <div class="category-image-wrapper ml-3">
@@ -191,7 +191,11 @@
                         </small>
                     </div>
                     <div class="card-actions">
-                        <button class="btn btn-action btn-edit" onclick="editCategory({{ $category->id }}, '{{ addslashes($category->name) }}', '{{ $category->image ?? '' }}')">
+                        <button class="btn btn-action btn-edit" 
+                                data-category-id="{{ $category->id }}"
+                                data-category-name="{{ addslashes($category->name) }}"
+                                data-category-image="{{ $category->image ?? '' }}"
+                                onclick="editCategoryFromButton(this)">
                             <i class="fa fa-edit"></i> Edit
                         </button>
                         <button class="btn btn-action btn-delete" onclick="deleteCategory({{ $category->id }}, '{{ addslashes($category->name) }}')">
@@ -232,12 +236,40 @@
                         <input type="text" class="form-control" id="name" required placeholder="e.g., Electronics">
                     </div>
                     <div class="form-group">
-                        <label for="image">Image URL</label>
-                        <input type="url" class="form-control" id="image" placeholder="https://example.com/image.jpg">
-                        <small class="form-text text-muted">Optional: Provide a URL to an image</small>
+                        <label for="image">Image</label>
+                        <div class="mb-2">
+                            <ul class="nav nav-tabs" id="imageTab" role="tablist">
+                                <li class="nav-item">
+                                    <a class="nav-link active" id="url-tab" data-toggle="tab" href="#url-panel" role="tab" aria-controls="url-panel" aria-selected="true">
+                                        <i class="fa fa-link"></i> Enter URL
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="upload-tab" data-toggle="tab" href="#upload-panel" role="tab" aria-controls="upload-panel" aria-selected="false">
+                                        <i class="fa fa-upload"></i> Upload File
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" id="imageTabContent">
+                            <div class="tab-pane fade show active" id="url-panel" role="tabpanel" aria-labelledby="url-tab">
+                                <input type="url" class="form-control" id="image" placeholder="https://example.com/image.jpg">
+                                <small class="form-text text-muted">Enter a URL to an image</small>
+                            </div>
+                            <div class="tab-pane fade" id="upload-panel" role="tabpanel" aria-labelledby="upload-tab">
+                                <div class="custom-file">
+                                    <input type="file" class="custom-file-input" id="imageFile" accept="image/*">
+                                    <label class="custom-file-label" for="imageFile">Choose image file...</label>
+                                </div>
+                                <small class="form-text text-muted">Upload an image file (JPG, PNG, GIF, etc.)</small>
+                            </div>
+                        </div>
                     </div>
                     <div id="imagePreview" class="mt-3" style="display: none;">
                         <img id="imagePreviewImg" src="" alt="Preview" class="img-fluid rounded" style="max-height: 200px;">
+                        <button type="button" class="btn btn-sm btn-danger mt-2" onclick="clearImage()">
+                            <i class="fa fa-times"></i> Remove Image
+                        </button>
                     </div>
                 </form>
                 <div id="formError" class="alert alert-danger mt-3" style="display: none;"></div>
@@ -259,20 +291,77 @@
 <script>
     let isEditing = false;
     let editingId = null;
+    let imageFile = null;
+    let imageUrl = '';
+    let shouldDeleteImage = false;
 
     // Show image preview when URL is entered
     document.getElementById('image').addEventListener('input', function() {
-        const url = this.value;
+        imageUrl = this.value.trim();
+        imageFile = null;
+        shouldDeleteImage = false;
+        updateImagePreview();
+    });
+
+    // Handle file upload
+    document.getElementById('imageFile').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            if (!file.type.match('image.*')) {
+                alert('Please select an image file');
+                this.value = '';
+                return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Image size should be less than 5MB');
+                this.value = '';
+                return;
+            }
+            imageFile = file;
+            imageUrl = '';
+            document.getElementById('image').value = '';
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('imagePreviewImg').src = e.target.result;
+                document.getElementById('imagePreview').style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        } else {
+            imageFile = null;
+            updateImagePreview();
+        }
+    });
+
+    // Update file input label
+    document.getElementById('imageFile').addEventListener('change', function(e) {
+        const fileName = e.target.files[0] ? e.target.files[0].name : 'Choose image file...';
+        const label = this.nextElementSibling;
+        label.textContent = fileName;
+    });
+
+    function updateImagePreview() {
         const preview = document.getElementById('imagePreview');
         const img = document.getElementById('imagePreviewImg');
-        
-        if (url) {
-            img.src = url;
+        if (imageFile) {
             preview.style.display = 'block';
+        } else if (imageUrl) {
+            img.src = imageUrl;
+            img.onerror = () => { preview.style.display = 'none'; };
+            img.onload = () => { preview.style.display = 'block'; };
         } else {
             preview.style.display = 'none';
         }
-    });
+    }
+
+    function clearImage() {
+        imageFile = null;
+        imageUrl = '';
+        shouldDeleteImage = true;
+        document.getElementById('image').value = '';
+        document.getElementById('imageFile').value = '';
+        document.getElementById('imageFile').nextElementSibling.textContent = 'Choose image file...';
+        document.getElementById('imagePreview').style.display = 'none';
+    }
 
     function openCreateModal() {
         isEditing = false;
@@ -281,9 +370,22 @@
         document.getElementById('categoryId').value = '';
         document.getElementById('name').value = '';
         document.getElementById('image').value = '';
+        document.getElementById('imageFile').value = '';
+        document.getElementById('imageFile').nextElementSibling.textContent = 'Choose image file...';
         document.getElementById('imagePreview').style.display = 'none';
         document.getElementById('formError').style.display = 'none';
+        $('#url-tab').tab('show');
+        imageFile = null;
+        imageUrl = '';
+        shouldDeleteImage = false;
         $('#categoryModal').modal('show');
+    }
+
+    function editCategoryFromButton(button) {
+        const id = parseInt(button.getAttribute('data-category-id'));
+        const name = button.getAttribute('data-category-name');
+        const image = button.getAttribute('data-category-image') || '';
+        editCategory(id, name, image);
     }
 
     function editCategory(id, name, image) {
@@ -292,13 +394,37 @@
         document.getElementById('modalTitle').textContent = 'Edit Category';
         document.getElementById('categoryId').value = id;
         document.getElementById('name').value = name;
-        document.getElementById('image').value = image;
+        document.getElementById('imageFile').value = '';
+        document.getElementById('imageFile').nextElementSibling.textContent = 'Choose image file...';
+        
+        imageFile = null;
+        imageUrl = image || '';
+        shouldDeleteImage = false;
         
         if (image) {
-            document.getElementById('imagePreviewImg').src = image;
+            // image could be a full URL (external) or just a filename (local file)
+            const isUrl = image.startsWith('http://') || image.startsWith('https://') || image.startsWith('//');
+            if (isUrl) {
+                // It's already a full URL (external URL)
+                $('#url-tab').tab('show');
+                document.getElementById('image').value = image;
+                imageUrl = image;
+                document.getElementById('imagePreviewImg').src = image;
+            } else {
+                // It's just a filename, construct full URL for display
+                $('#url-tab').tab('show');
+                const centralDomain = '{{ env("CENTRAL_DOMAIN", "usetillmate.com") }}';
+                const scheme = window.location.protocol === 'https:' ? 'https' : 'http';
+                const fullUrl = scheme + '://' + centralDomain + '/images/category/' + image;
+                // Show full URL in input for user to see, but we'll save just the filename
+                document.getElementById('image').value = fullUrl;
+                imageUrl = fullUrl;
+                document.getElementById('imagePreviewImg').src = fullUrl;
+            }
             document.getElementById('imagePreview').style.display = 'block';
         } else {
             document.getElementById('imagePreview').style.display = 'none';
+            $('#url-tab').tab('show');
         }
         
         document.getElementById('formError').style.display = 'none';
@@ -307,7 +433,6 @@
 
     function saveCategory() {
         const name = document.getElementById('name').value.trim();
-        const image = document.getElementById('image').value.trim();
         const errorDiv = document.getElementById('formError');
         const saveBtn = document.getElementById('saveBtn');
         const saveBtnText = document.getElementById('saveBtnText');
@@ -330,33 +455,75 @@
         
         const method = isEditing ? 'PUT' : 'POST';
 
-        fetch(url, {
-            method: method,
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': '{{ csrf_token() }}'
-            },
-            body: JSON.stringify({ name, image })
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                location.reload();
-            } else {
-                errorDiv.textContent = data.error || 'Failed to save category';
-                errorDiv.style.display = 'block';
+        if (imageFile) {
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('image_file', imageFile);
+            formData.append('_method', method);
+            if (shouldDeleteImage) {
+                formData.append('delete_image', '1');
             }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            errorDiv.textContent = 'An error occurred. Please try again.';
-            errorDiv.style.display = 'block';
-        })
-        .finally(() => {
-            saveBtn.disabled = false;
-            saveBtnText.textContent = 'Save';
-            saveBtnSpinner.style.display = 'none';
-        });
+
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload();
+                } else {
+                    errorDiv.textContent = data.error || 'Failed to save category';
+                    errorDiv.style.display = 'block';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                errorDiv.textContent = 'An error occurred. Please try again.';
+                errorDiv.style.display = 'block';
+            })
+            .finally(() => {
+                saveBtn.disabled = false;
+                saveBtnText.textContent = 'Save';
+                saveBtnSpinner.style.display = 'none';
+            });
+        } else {
+            const image = shouldDeleteImage ? '' : document.getElementById('image').value.trim();
+            const payload = { name, image };
+            if (shouldDeleteImage) {
+                payload.delete_image = true;
+            }
+            fetch(url, {
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload();
+                } else {
+                    errorDiv.textContent = data.error || 'Failed to save category';
+                    errorDiv.style.display = 'block';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                errorDiv.textContent = 'An error occurred. Please try again.';
+                errorDiv.style.display = 'block';
+            })
+            .finally(() => {
+                saveBtn.disabled = false;
+                saveBtnText.textContent = 'Save';
+                saveBtnSpinner.style.display = 'none';
+            });
+        }
     }
 
     function deleteCategory(id, name) {

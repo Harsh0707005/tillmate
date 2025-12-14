@@ -240,7 +240,7 @@
                         </div>
                         @if($distributor->image)
                         <div class="distributor-image-wrapper ml-3">
-                            <img src="{{ $distributor->image }}" alt="{{ $distributor->name }}" class="distributor-image">
+                            <img src="{{ $distributor->image_url }}" alt="{{ $distributor->name }}" class="distributor-image">
                         </div>
                         @else
                         <div class="distributor-image-wrapper ml-3">
@@ -295,12 +295,40 @@
                         <input type="text" class="form-control" id="name" required placeholder="e.g., ABC Distributors Inc.">
                     </div>
                     <div class="form-group">
-                        <label for="image">Logo URL</label>
-                        <input type="url" class="form-control" id="image" placeholder="https://example.com/logo.png">
-                        <small class="form-text text-muted">Optional: Provide a URL to the distributor logo</small>
+                        <label for="image">Logo</label>
+                        <div class="mb-2">
+                            <ul class="nav nav-tabs" id="imageTab" role="tablist">
+                                <li class="nav-item">
+                                    <a class="nav-link active" id="url-tab" data-toggle="tab" href="#url-panel" role="tab" aria-controls="url-panel" aria-selected="true">
+                                        <i class="fa fa-link"></i> Enter URL
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="upload-tab" data-toggle="tab" href="#upload-panel" role="tab" aria-controls="upload-panel" aria-selected="false">
+                                        <i class="fa fa-upload"></i> Upload File
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" id="imageTabContent">
+                            <div class="tab-pane fade show active" id="url-panel" role="tabpanel" aria-labelledby="url-tab">
+                                <input type="url" class="form-control" id="image" placeholder="https://example.com/logo.png">
+                                <small class="form-text text-muted">Enter a URL to the distributor logo</small>
+                            </div>
+                            <div class="tab-pane fade" id="upload-panel" role="tabpanel" aria-labelledby="upload-tab">
+                                <div class="custom-file">
+                                    <input type="file" class="custom-file-input" id="imageFile" accept="image/*">
+                                    <label class="custom-file-label" for="imageFile">Choose image file...</label>
+                                </div>
+                                <small class="form-text text-muted">Upload an image file (JPG, PNG, GIF, etc.)</small>
+                            </div>
+                        </div>
                     </div>
                     <div id="imagePreview" class="mt-3" style="display: none;">
                         <img id="imagePreviewImg" src="" alt="Preview" class="img-fluid rounded" style="max-height: 150px;">
+                        <button type="button" class="btn btn-sm btn-danger mt-2" onclick="clearImage()">
+                            <i class="fa fa-times"></i> Remove Image
+                        </button>
                     </div>
                     <div class="form-group">
                         <label for="description">Description</label>
@@ -351,37 +379,132 @@
 <script>
     let isEditing = false;
     let editingId = null;
+    let imageFile = null;
+    let imageUrl = '';
+    let shouldDeleteImage = false;
 
-    // Show image preview when URL is entered
-    document.getElementById('image').addEventListener('input', function() {
-        const url = this.value;
+    // Wait for DOM to be ready before setting up event listeners
+    document.addEventListener('DOMContentLoaded', function() {
+        // Show image preview when URL is entered
+        const imageInput = document.getElementById('image');
+        if (imageInput) {
+            imageInput.addEventListener('input', function() {
+                imageUrl = this.value.trim();
+                imageFile = null;
+                shouldDeleteImage = false;
+                updateImagePreview();
+            });
+        }
+
+        // Handle file upload
+        const imageFileInput = document.getElementById('imageFile');
+        if (imageFileInput) {
+            imageFileInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    if (!file.type.match('image.*')) {
+                        alert('Please select an image file');
+                        this.value = '';
+                        return;
+                    }
+                    if (file.size > 5 * 1024 * 1024) {
+                        alert('Image size should be less than 5MB');
+                        this.value = '';
+                        return;
+                    }
+                    imageFile = file;
+                    imageUrl = '';
+                    const imageInput = document.getElementById('image');
+                    if (imageInput) {
+                        imageInput.value = '';
+                    }
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const previewImg = document.getElementById('imagePreviewImg');
+                        const preview = document.getElementById('imagePreview');
+                        if (previewImg) previewImg.src = e.target.result;
+                        if (preview) preview.style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    imageFile = null;
+                    updateImagePreview();
+                }
+                
+                // Update file input label
+                const fileName = e.target.files[0] ? e.target.files[0].name : 'Choose image file...';
+                const label = this.nextElementSibling;
+                if (label) label.textContent = fileName;
+            });
+        }
+    });
+
+    function updateImagePreview() {
         const preview = document.getElementById('imagePreview');
         const img = document.getElementById('imagePreviewImg');
+        if (!preview || !img) return;
         
-        if (url) {
-            img.src = url;
-            img.onerror = () => { preview.style.display = 'none'; };
-            img.onload = () => { preview.style.display = 'block'; };
+        if (imageFile) {
+            preview.style.display = 'block';
+        } else if (imageUrl) {
+            img.src = imageUrl;
+            img.onerror = () => { if (preview) preview.style.display = 'none'; };
+            img.onload = () => { if (preview) preview.style.display = 'block'; };
         } else {
             preview.style.display = 'none';
         }
-    });
+    }
+
+    function clearImage() {
+        imageFile = null;
+        imageUrl = '';
+        shouldDeleteImage = true;
+        document.getElementById('image').value = '';
+        document.getElementById('imageFile').value = '';
+        document.getElementById('imageFile').nextElementSibling.textContent = 'Choose image file...';
+        document.getElementById('imagePreview').style.display = 'none';
+    }
 
     function openCreateModal() {
         isEditing = false;
         editingId = null;
-        document.getElementById('modalTitle').textContent = 'Add Distributor';
-        document.getElementById('distributorId').value = '';
-        document.getElementById('name').value = '';
-        document.getElementById('image').value = '';
-        document.getElementById('description').value = '';
-        document.getElementById('contact_email').value = '';
-        document.getElementById('contact_phone').value = '';
-        document.getElementById('website').value = '';
-        document.getElementById('is_active').checked = true;
-        document.getElementById('imagePreview').style.display = 'none';
-        document.getElementById('formError').style.display = 'none';
-        $('#distributorModal').modal('show');
+        const modalTitle = document.getElementById('modalTitle');
+        if (modalTitle) modalTitle.textContent = 'Add Distributor';
+        const distributorId = document.getElementById('distributorId');
+        if (distributorId) distributorId.value = '';
+        const nameInput = document.getElementById('name');
+        if (nameInput) nameInput.value = '';
+        const imageInput = document.getElementById('image');
+        if (imageInput) imageInput.value = '';
+        const imageFileInput = document.getElementById('imageFile');
+        if (imageFileInput) {
+            imageFileInput.value = '';
+            const label = imageFileInput.nextElementSibling;
+            if (label) label.textContent = 'Choose image file...';
+        }
+        const description = document.getElementById('description');
+        if (description) description.value = '';
+        const contactEmail = document.getElementById('contact_email');
+        if (contactEmail) contactEmail.value = '';
+        const contactPhone = document.getElementById('contact_phone');
+        if (contactPhone) contactPhone.value = '';
+        const website = document.getElementById('website');
+        if (website) website.value = '';
+        const isActive = document.getElementById('is_active');
+        if (isActive) isActive.checked = true;
+        const imagePreview = document.getElementById('imagePreview');
+        if (imagePreview) imagePreview.style.display = 'none';
+        const formError = document.getElementById('formError');
+        if (formError) formError.style.display = 'none';
+        if (typeof $ !== 'undefined') {
+            $('#url-tab').tab('show');
+        }
+        imageFile = null;
+        imageUrl = '';
+        shouldDeleteImage = false;
+        if (typeof $ !== 'undefined') {
+            $('#distributorModal').modal('show');
+        }
     }
 
     function editDistributor(distributor) {
@@ -390,18 +513,42 @@
         document.getElementById('modalTitle').textContent = 'Edit Distributor';
         document.getElementById('distributorId').value = distributor.id;
         document.getElementById('name').value = distributor.name;
-        document.getElementById('image').value = distributor.image || '';
+        document.getElementById('imageFile').value = '';
+        document.getElementById('imageFile').nextElementSibling.textContent = 'Choose image file...';
         document.getElementById('description').value = distributor.description || '';
         document.getElementById('contact_email').value = distributor.contact_email || '';
         document.getElementById('contact_phone').value = distributor.contact_phone || '';
         document.getElementById('website').value = distributor.website || '';
         document.getElementById('is_active').checked = distributor.is_active;
         
-        if (distributor.image) {
-            document.getElementById('imagePreviewImg').src = distributor.image;
+        imageFile = null;
+        imageUrl = distributor.image || distributor.image_url || '';
+        shouldDeleteImage = false;
+        
+        if (distributor.image || distributor.image_url) {
+            // Use image_url if available (full URL), otherwise use image (filename or URL)
+            const imageToUse = distributor.image_url || distributor.image;
+            const isUrl = imageToUse && (imageToUse.startsWith('http://') || imageToUse.startsWith('https://') || imageToUse.startsWith('//'));
+            if (isUrl) {
+                // It's already a full URL (either external or from image_url accessor)
+                $('#url-tab').tab('show');
+                document.getElementById('image').value = imageToUse;
+                imageUrl = imageToUse;
+                document.getElementById('imagePreviewImg').src = imageToUse;
+            } else if (imageToUse) {
+                // It's just a filename, construct full URL
+                $('#url-tab').tab('show');
+                const centralDomain = '{{ env("CENTRAL_DOMAIN", "usetillmate.com") }}';
+                const scheme = window.location.protocol === 'https:' ? 'https' : 'http';
+                const fullUrl = scheme + '://' + centralDomain + '/images/distributor/' + imageToUse;
+                document.getElementById('image').value = fullUrl;
+                imageUrl = fullUrl;
+                document.getElementById('imagePreviewImg').src = fullUrl;
+            }
             document.getElementById('imagePreview').style.display = 'block';
         } else {
             document.getElementById('imagePreview').style.display = 'none';
+            $('#url-tab').tab('show');
         }
         
         document.getElementById('formError').style.display = 'none';
@@ -410,7 +557,6 @@
 
     function saveDistributor() {
         const name = document.getElementById('name').value.trim();
-        const image = document.getElementById('image').value.trim();
         const description = document.getElementById('description').value.trim();
         const contact_email = document.getElementById('contact_email').value.trim();
         const contact_phone = document.getElementById('contact_phone').value.trim();
@@ -438,33 +584,80 @@
         
         const method = isEditing ? 'PUT' : 'POST';
 
-        fetch(url, {
-            method: method,
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': '{{ csrf_token() }}'
-            },
-            body: JSON.stringify({ name, image, description, contact_email, contact_phone, website, is_active })
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                location.reload();
-            } else {
-                errorDiv.textContent = data.error || 'Failed to save distributor';
-                errorDiv.style.display = 'block';
+        if (imageFile) {
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('description', description);
+            formData.append('contact_email', contact_email);
+            formData.append('contact_phone', contact_phone);
+            formData.append('website', website);
+            formData.append('is_active', is_active ? 1 : 0);
+            formData.append('image_file', imageFile);
+            formData.append('_method', method);
+            if (shouldDeleteImage) {
+                formData.append('delete_image', '1');
             }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            errorDiv.textContent = 'An error occurred. Please try again.';
-            errorDiv.style.display = 'block';
-        })
-        .finally(() => {
-            saveBtn.disabled = false;
-            saveBtnText.textContent = 'Save';
-            saveBtnSpinner.style.display = 'none';
-        });
+
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload();
+                } else {
+                    errorDiv.textContent = data.error || 'Failed to save distributor';
+                    errorDiv.style.display = 'block';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                errorDiv.textContent = 'An error occurred. Please try again.';
+                errorDiv.style.display = 'block';
+            })
+            .finally(() => {
+                saveBtn.disabled = false;
+                saveBtnText.textContent = 'Save';
+                saveBtnSpinner.style.display = 'none';
+            });
+        } else {
+            const image = shouldDeleteImage ? '' : document.getElementById('image').value.trim();
+            const payload = { name, image, description, contact_email, contact_phone, website, is_active };
+            if (shouldDeleteImage) {
+                payload.delete_image = true;
+            }
+            fetch(url, {
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload();
+                } else {
+                    errorDiv.textContent = data.error || 'Failed to save distributor';
+                    errorDiv.style.display = 'block';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                errorDiv.textContent = 'An error occurred. Please try again.';
+                errorDiv.style.display = 'block';
+            })
+            .finally(() => {
+                saveBtn.disabled = false;
+                saveBtnText.textContent = 'Save';
+                saveBtnSpinner.style.display = 'none';
+            });
+        }
     }
 
     function deleteDistributor(id, name) {

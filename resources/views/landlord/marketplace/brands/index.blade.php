@@ -212,7 +212,7 @@
                         </div>
                         @if($brand->image)
                         <div class="brand-image-wrapper ml-3">
-                            <img src="{{ $brand->image }}" alt="{{ $brand->name }}" class="brand-image">
+                            <img src="{{ $brand->image_url }}" alt="{{ $brand->name }}" class="brand-image">
                         </div>
                         @else
                         <div class="brand-image-wrapper ml-3">
@@ -267,12 +267,40 @@
                         <input type="text" class="form-control" id="name" required placeholder="e.g., Apple, Samsung, Nike">
                     </div>
                     <div class="form-group">
-                        <label for="image">Logo URL</label>
-                        <input type="url" class="form-control" id="image" placeholder="https://example.com/logo.png">
-                        <small class="form-text text-muted">Optional: Provide a URL to the brand logo</small>
+                        <label for="image">Logo</label>
+                        <div class="mb-2">
+                            <ul class="nav nav-tabs" id="imageTab" role="tablist">
+                                <li class="nav-item">
+                                    <a class="nav-link active" id="url-tab" data-toggle="tab" href="#url-panel" role="tab" aria-controls="url-panel" aria-selected="true">
+                                        <i class="fa fa-link"></i> Enter URL
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="upload-tab" data-toggle="tab" href="#upload-panel" role="tab" aria-controls="upload-panel" aria-selected="false">
+                                        <i class="fa fa-upload"></i> Upload File
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" id="imageTabContent">
+                            <div class="tab-pane fade show active" id="url-panel" role="tabpanel" aria-labelledby="url-tab">
+                                <input type="url" class="form-control" id="image" placeholder="https://example.com/logo.png">
+                                <small class="form-text text-muted">Enter a URL to the brand logo</small>
+                            </div>
+                            <div class="tab-pane fade" id="upload-panel" role="tabpanel" aria-labelledby="upload-tab">
+                                <div class="custom-file">
+                                    <input type="file" class="custom-file-input" id="imageFile" accept="image/*">
+                                    <label class="custom-file-label" for="imageFile">Choose image file...</label>
+                                </div>
+                                <small class="form-text text-muted">Upload an image file (JPG, PNG, GIF, etc.)</small>
+                            </div>
+                        </div>
                     </div>
                     <div id="imagePreview" class="mt-3" style="display: none;">
                         <img id="imagePreviewImg" src="" alt="Preview" class="img-fluid rounded" style="max-height: 150px;">
+                        <button type="button" class="btn btn-sm btn-danger mt-2" onclick="clearImage()">
+                            <i class="fa fa-times"></i> Remove Image
+                        </button>
                     </div>
                     <div class="form-group">
                         <label for="description">Description</label>
@@ -306,20 +334,85 @@
     let isEditing = false;
     let editingId = null;
 
+    let imageFile = null;
+    let imageUrl = '';
+    let shouldDeleteImage = false; // Flag to track if image should be deleted
+
     // Show image preview when URL is entered
     document.getElementById('image').addEventListener('input', function() {
-        const url = this.value;
+        imageUrl = this.value.trim();
+        imageFile = null; // Clear file when URL is entered
+        shouldDeleteImage = false; // Reset delete flag when URL is entered
+        updateImagePreview();
+    });
+
+    // Handle file upload
+    document.getElementById('imageFile').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            // Validate file type
+            if (!file.type.match('image.*')) {
+                alert('Please select an image file');
+                this.value = '';
+                return;
+            }
+            
+            // Validate file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Image size should be less than 5MB');
+                this.value = '';
+                return;
+            }
+
+            imageFile = file;
+            imageUrl = ''; // Clear URL when file is selected
+            document.getElementById('image').value = ''; // Clear URL input
+            
+            // Show preview
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('imagePreviewImg').src = e.target.result;
+                document.getElementById('imagePreview').style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        } else {
+            imageFile = null;
+            updateImagePreview();
+        }
+    });
+
+    // Update file input label
+    document.getElementById('imageFile').addEventListener('change', function(e) {
+        const fileName = e.target.files[0] ? e.target.files[0].name : 'Choose image file...';
+        const label = this.nextElementSibling;
+        label.textContent = fileName;
+    });
+
+    function updateImagePreview() {
         const preview = document.getElementById('imagePreview');
         const img = document.getElementById('imagePreviewImg');
         
-        if (url) {
-            img.src = url;
+        if (imageFile) {
+            // File preview is already handled in change event
+            preview.style.display = 'block';
+        } else if (imageUrl) {
+            img.src = imageUrl;
             img.onerror = () => { preview.style.display = 'none'; };
             img.onload = () => { preview.style.display = 'block'; };
         } else {
             preview.style.display = 'none';
         }
-    });
+    }
+
+    function clearImage() {
+        imageFile = null;
+        imageUrl = '';
+        shouldDeleteImage = true; // Set flag to delete image on save
+        document.getElementById('image').value = '';
+        document.getElementById('imageFile').value = '';
+        document.getElementById('imageFile').nextElementSibling.textContent = 'Choose image file...';
+        document.getElementById('imagePreview').style.display = 'none';
+    }
 
     function openCreateModal() {
         isEditing = false;
@@ -328,10 +421,17 @@
         document.getElementById('brandId').value = '';
         document.getElementById('name').value = '';
         document.getElementById('image').value = '';
+        document.getElementById('imageFile').value = '';
+        document.getElementById('imageFile').nextElementSibling.textContent = 'Choose image file...';
         document.getElementById('description').value = '';
         document.getElementById('is_active').checked = true;
         document.getElementById('imagePreview').style.display = 'none';
         document.getElementById('formError').style.display = 'none';
+        // Reset tabs to URL tab
+        $('#url-tab').tab('show');
+        imageFile = null;
+        imageUrl = '';
+        shouldDeleteImage = false;
         $('#brandModal').modal('show');
     }
 
@@ -342,14 +442,50 @@
         document.getElementById('brandId').value = brand.id;
         document.getElementById('name').value = brand.name;
         document.getElementById('image').value = brand.image || '';
+        document.getElementById('imageFile').value = '';
+        document.getElementById('imageFile').nextElementSibling.textContent = 'Choose image file...';
         document.getElementById('description').value = brand.description || '';
         document.getElementById('is_active').checked = brand.is_active;
         
-        if (brand.image) {
-            document.getElementById('imagePreviewImg').src = brand.image;
-            document.getElementById('imagePreview').style.display = 'block';
+        imageFile = null;
+        imageUrl = brand.image || '';
+        shouldDeleteImage = false; // Reset delete flag when editing
+        
+        if (brand.image || brand.image_url) {
+            // Use image_url if available (from model accessor), otherwise construct it from image
+            let imageToUse = brand.image_url || brand.image;
+            
+            // If image_url is not available and image is just a filename, construct full URL
+            if (!brand.image_url && brand.image && !brand.image.startsWith('http://') && !brand.image.startsWith('https://') && !brand.image.startsWith('//')) {
+                imageToUse = '{{ asset("images/brand") }}/' + brand.image;
+            }
+            
+            // Check if it's a URL
+            const isUrl = imageToUse && (imageToUse.startsWith('http://') || imageToUse.startsWith('https://') || imageToUse.startsWith('//'));
+            
+            if (isUrl) {
+                // It's a URL, show URL tab
+                $('#url-tab').tab('show');
+                document.getElementById('image').value = imageToUse;
+                imageUrl = imageToUse;
+                document.getElementById('imagePreviewImg').src = imageToUse;
+                document.getElementById('imagePreview').style.display = 'block';
+            } else if (imageToUse) {
+                // Fallback: show URL tab with the constructed URL
+                $('#url-tab').tab('show');
+                document.getElementById('image').value = imageToUse;
+                imageUrl = imageToUse;
+                document.getElementById('imagePreviewImg').src = imageToUse;
+                document.getElementById('imagePreview').style.display = 'block';
+            } else {
+                document.getElementById('imagePreview').style.display = 'none';
+                $('#url-tab').tab('show');
+                imageUrl = '';
+            }
         } else {
             document.getElementById('imagePreview').style.display = 'none';
+            $('#url-tab').tab('show');
+            imageUrl = '';
         }
         
         document.getElementById('formError').style.display = 'none';
@@ -358,7 +494,6 @@
 
     function saveBrand() {
         const name = document.getElementById('name').value.trim();
-        const image = document.getElementById('image').value.trim();
         const description = document.getElementById('description').value.trim();
         const is_active = document.getElementById('is_active').checked;
         const errorDiv = document.getElementById('formError');
@@ -383,33 +518,79 @@
         
         const method = isEditing ? 'PUT' : 'POST';
 
-        fetch(url, {
-            method: method,
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': '{{ csrf_token() }}'
-            },
-            body: JSON.stringify({ name, image, description, is_active })
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                location.reload();
-            } else {
-                errorDiv.textContent = data.error || 'Failed to save brand';
-                errorDiv.style.display = 'block';
+        // If file is uploaded, use FormData, otherwise use JSON
+        if (imageFile) {
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('description', description);
+            formData.append('is_active', is_active ? 1 : 0);
+            formData.append('image_file', imageFile);
+            formData.append('_method', method);
+            if (shouldDeleteImage) {
+                formData.append('delete_image', '1');
             }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            errorDiv.textContent = 'An error occurred. Please try again.';
-            errorDiv.style.display = 'block';
-        })
-        .finally(() => {
-            saveBtn.disabled = false;
-            saveBtnText.textContent = 'Save';
-            saveBtnSpinner.style.display = 'none';
-        });
+
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload();
+                } else {
+                    errorDiv.textContent = data.error || 'Failed to save brand';
+                    errorDiv.style.display = 'block';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                errorDiv.textContent = 'An error occurred. Please try again.';
+                errorDiv.style.display = 'block';
+            })
+            .finally(() => {
+                saveBtn.disabled = false;
+                saveBtnText.textContent = 'Save';
+                saveBtnSpinner.style.display = 'none';
+            });
+        } else {
+            // Use URL or no image
+            const image = shouldDeleteImage ? '' : document.getElementById('image').value.trim();
+            const payload = { name, image, description, is_active };
+            if (shouldDeleteImage) {
+                payload.delete_image = true;
+            }
+            fetch(url, {
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload();
+                } else {
+                    errorDiv.textContent = data.error || 'Failed to save brand';
+                    errorDiv.style.display = 'block';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                errorDiv.textContent = 'An error occurred. Please try again.';
+                errorDiv.style.display = 'block';
+            })
+            .finally(() => {
+                saveBtn.disabled = false;
+                saveBtnText.textContent = 'Save';
+                saveBtnSpinner.style.display = 'none';
+            });
+        }
     }
 
     function deleteBrand(id, name) {

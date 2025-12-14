@@ -39,12 +39,46 @@ class MarketplaceCategoryController extends Controller
         $request->validate([
             'name' => 'required|string|max:255|unique:marketplace_categories,name',
             'image' => 'nullable|url',
+            'image_file' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120', // 5MB max
         ]);
 
         try {
+            $imageUrl = null;
+
+            // Handle file upload
+            if ($request->hasFile('image_file')) {
+                $image = $request->file('image_file');
+                $ext = $image->getClientOriginalExtension();
+                $imageName = date("Ymdhis") . '_' . uniqid() . '.' . $ext;
+
+                // Ensure directory exists
+                $uploadPath = public_path('images/category');
+                if (!file_exists($uploadPath)) {
+                    mkdir($uploadPath, 0755, true);
+                }
+
+                // Move uploaded file
+                $image->move($uploadPath, $imageName);
+                
+                // Store just the filename
+                $imageUrl = $imageName;
+            } elseif ($request->filled('image')) {
+                // Use provided URL, but extract filename if it's a local file URL
+                $image = $request->image;
+                $centralDomain = env('CENTRAL_DOMAIN', 'usetillmate.com');
+                // Check if it's a local file URL from our domain
+                if (strpos($image, $centralDomain . '/images/category/') !== false) {
+                    // Extract just the filename
+                    $imageUrl = basename(parse_url($image, PHP_URL_PATH));
+                } else {
+                    // It's an external URL or already a filename, use as-is
+                    $imageUrl = $image;
+                }
+            }
+
             $category = MarketplaceCategory::create([
                 'name' => $request->name,
-                'image' => $request->image,
+                'image' => $imageUrl,
             ]);
 
             return response()->json([
@@ -94,14 +128,76 @@ class MarketplaceCategoryController extends Controller
         $request->validate([
             'name' => 'required|string|max:255|unique:marketplace_categories,name,' . $id,
             'image' => 'nullable|url',
+            'image_file' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120', // 5MB max
         ]);
 
         try {
             $category = MarketplaceCategory::findOrFail($id);
             
+            $imageUrl = $category->image; // Keep existing image by default
+
+            // Handle image deletion
+            if ($request->has('delete_image') && $request->delete_image) {
+                // Delete old image if it's a local file (not a URL)
+                if ($category->image && !filter_var($category->image, FILTER_VALIDATE_URL) && strpos($category->image, 'http://') !== 0 && strpos($category->image, 'https://') !== 0 && strpos($category->image, '//') !== 0) {
+                    $oldImagePath = public_path('images/category/' . $category->image);
+                    if (file_exists($oldImagePath)) {
+                        @unlink($oldImagePath);
+                    }
+                }
+                $imageUrl = null;
+            }
+            // Handle file upload
+            elseif ($request->hasFile('image_file')) {
+                // Delete old image if it's a local file (not a URL)
+                if ($category->image && !filter_var($category->image, FILTER_VALIDATE_URL) && strpos($category->image, 'http://') !== 0 && strpos($category->image, 'https://') !== 0 && strpos($category->image, '//') !== 0) {
+                    $oldImagePath = public_path('images/category/' . $category->image);
+                    if (file_exists($oldImagePath)) {
+                        @unlink($oldImagePath);
+                    }
+                }
+
+                $image = $request->file('image_file');
+                $ext = $image->getClientOriginalExtension();
+                $imageName = date("Ymdhis") . '_' . uniqid() . '.' . $ext;
+
+                // Ensure directory exists
+                $uploadPath = public_path('images/category');
+                if (!file_exists($uploadPath)) {
+                    mkdir($uploadPath, 0755, true);
+                }
+
+                // Move uploaded file
+                $image->move($uploadPath, $imageName);
+                
+                // Store just the filename
+                $imageUrl = $imageName;
+            } elseif ($request->filled('image')) {
+                // Use provided URL, but extract filename if it's a local file URL
+                $image = $request->image;
+                $centralDomain = env('CENTRAL_DOMAIN', 'usetillmate.com');
+                // Check if it's a local file URL from our domain
+                if (strpos($image, $centralDomain . '/images/category/') !== false) {
+                    // Extract just the filename
+                    $imageUrl = basename(parse_url($image, PHP_URL_PATH));
+                } else {
+                    // It's an external URL or already a filename, use as-is
+                    $imageUrl = $image;
+                }
+            } elseif ($request->has('image') && $request->image === '') {
+                // Empty string means remove image
+                if ($category->image && !filter_var($category->image, FILTER_VALIDATE_URL) && strpos($category->image, 'http://') !== 0 && strpos($category->image, 'https://') !== 0 && strpos($category->image, '//') !== 0) {
+                    $oldImagePath = public_path('images/category/' . $category->image);
+                    if (file_exists($oldImagePath)) {
+                        @unlink($oldImagePath);
+                    }
+                }
+                $imageUrl = null;
+            }
+            
             $category->update([
                 'name' => $request->name,
-                'image' => $request->image,
+                'image' => $imageUrl,
             ]);
 
             return response()->json([
