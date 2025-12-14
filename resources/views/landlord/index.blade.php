@@ -42,9 +42,159 @@
     @endif
 
     <style>
+    /* CSS Variables for Pricing Column Alignment */
+    :root {
+        --pricing-label-width: 240px;
+        --pricing-card-width: 270px;
+        --pricing-gap: 40px;
+        --pricing-padding: 24px;
+    }
+    
     /* Smooth scrolling for anchor links */
     html {
         scroll-behavior: smooth;
+    }
+    
+    /* ===== PRICING ALIGNMENT FIX ===== */
+    /* Ensure cards and table share the same scroll container and column widths */
+    .pricing-unified-scroll {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .pricing-unified-scroll::-webkit-scrollbar {
+        height: 8px;
+    }
+    
+    .pricing-unified-scroll::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 10px;
+    }
+    
+    .pricing-unified-scroll::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.15);
+        border-radius: 10px;
+    }
+    
+    .pricing-unified-content {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        min-width: max-content;
+    }
+    
+    /* Grid-based alignment for cards and table rows */
+    .pricing-grid-row {
+        display: grid;
+        grid-template-columns: var(--pricing-label-width) repeat(3, var(--pricing-card-width));
+        gap: var(--pricing-gap);
+        padding-left: var(--pricing-padding);
+        padding-right: var(--pricing-padding);
+        align-items: start;
+    }
+    
+    .pricing-grid-row.align-center {
+        align-items: center;
+    }
+    
+    /* Responsive adjustments for pricing grid */
+    @media (min-width: 1281px) {
+        :root {
+            --pricing-label-width: 240px;
+            --pricing-card-width: 270px;
+            --pricing-gap: 40px;
+        }
+    }
+    
+    @media (min-width: 1024px) and (max-width: 1280px) {
+        :root {
+            --pricing-label-width: 200px;
+            --pricing-card-width: 220px;
+            --pricing-gap: 20px;
+        }
+    }
+    
+    @media (min-width: 900px) and (max-width: 1023px) {
+        :root {
+            --pricing-label-width: 180px;
+            --pricing-card-width: 200px;
+            --pricing-gap: 16px;
+        }
+    }
+    
+    /* Override inline styles for table rows to use grid alignment */
+    .pricing-features-table > div > div[style*="gap: 40px"][style*="display: flex"] {
+        display: grid !important;
+        grid-template-columns: var(--pricing-label-width) repeat(3, var(--pricing-card-width)) !important;
+        gap: var(--pricing-gap) !important;
+        padding-left: var(--pricing-padding) !important;
+        padding-right: var(--pricing-padding) !important;
+    }
+    
+    /* Remove fixed widths from table cells - grid handles sizing */
+    .pricing-features-table > div > div[style*="gap: 40px"] > div[style*="width: 240px"] {
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+    }
+    
+    .pricing-features-table > div > div[style*="gap: 40px"] > div[style*="width: 270px"] {
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+    }
+    
+    /* Ensure dividers span full width */
+    .pricing-features-table > div > div[style*="outline: 1px #DCDCDC"] {
+        margin-left: var(--pricing-padding) !important;
+        margin-right: var(--pricing-padding) !important;
+    }
+    
+    /* Make pricing cards also use grid for alignment with table */
+    .pricing-cards-row.pricing-grid-row {
+        display: grid !important;
+        grid-template-columns: var(--pricing-label-width) repeat(3, var(--pricing-card-width)) !important;
+        gap: var(--pricing-gap) !important;
+        padding-left: var(--pricing-padding) !important;
+        padding-right: var(--pricing-padding) !important;
+        align-items: start !important;
+    }
+    
+    /* Ensure pricing plan containers fill their grid cell */
+    .pricing-cards-row .pricing-plan-container {
+        /* width: 100% !important; */
+    }
+    
+    /* Ensure pricing card wrapper fills grid cell and has equal height */
+    .pricing-cards-row .pricing-card-wrapper {
+        width: 100% !important;
+        height: 197px !important;
+        min-height: 197px !important;
+        max-height: 197px !important;
+    }
+    
+    /* Ensure all pricing cards have equal height using flexbox alignment */
+    .pricing-cards-row {
+        align-items: stretch !important;
+    }
+    
+    /* Ensure card inner content matches width and fills height */
+    .pricing-cards-row .pricing-card-wrapper > div[style*="width: 270px"] {
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+    }
+    
+    /* Ensure inner content divs respect the card height */
+    .pricing-card-wrapper > div[style*="position: absolute"] {
+        height: 100% !important;
+        min-height: 100% !important;
+    }
+    
+    /* Ensure label column doesn't shrink */
+    .pricing-cards-row .pricing-label-col {
+        width: 100% !important;
     }
     
     /* ===== HERO SECTION RESPONSIVE (768px - 1300px) ===== */
@@ -637,7 +787,7 @@
             gap: 40px !important;
         }
         
-        /* Mobile Pricing Section - Horizontal Scrollable */
+        /* Mobile Pricing Section - Uses CSS Grid with Variables */
         .pricing-section {
             padding-left: 20px !important;
             padding-right: 20px !important;
@@ -647,12 +797,24 @@
             overflow-x: hidden !important;
         }
         
+        /* Mobile CSS variables for pricing grid */
+        :root {
+            --pricing-label-width: 200px;
+            --pricing-card-width: 220px;
+            --pricing-gap: 16px;
+            --pricing-padding: 20px;
+        }
+        
         /* Pricing container - single scroll container for both cards and table */
         .pricing-container {
             width: 100% !important;
             max-width: 100% !important;
-            overflow-x: auto !important;
+            overflow-x: visible !important;
             overflow-y: hidden !important;
+        }
+        
+        /* Unified scroll container for cards and table */
+        .pricing-unified-scroll {
             margin-left: -20px !important;
             margin-right: -20px !important;
             padding-left: 20px !important;
@@ -662,63 +824,18 @@
             scrollbar-width: thin !important;
         }
         
-        .pricing-container::-webkit-scrollbar {
+        .pricing-unified-scroll::-webkit-scrollbar {
             height: 6px !important;
         }
         
-        .pricing-container::-webkit-scrollbar-track {
+        .pricing-unified-scroll::-webkit-scrollbar-track {
             background: rgba(0, 0, 0, 0.05) !important;
             border-radius: 10px !important;
         }
         
-        .pricing-container::-webkit-scrollbar-thumb {
+        .pricing-unified-scroll::-webkit-scrollbar-thumb {
             background: rgba(0, 0, 0, 0.2) !important;
             border-radius: 10px !important;
-        }
-        
-        /* Pricing cards wrapper - no individual scroll */
-        .pricing-cards-wrapper {
-            width: fit-content !important;
-            min-width: 100% !important;
-            overflow-x: visible !important;
-        }
-        
-        /* Pricing cards row - no individual scroll, part of container scroll */
-        .pricing-cards-row {
-            display: flex !important;
-            flex-wrap: nowrap !important;
-            overflow-x: visible !important;
-            overflow-y: visible !important;
-            gap: 16px !important;
-            padding-left: 0 !important;
-            padding-right: 0 !important;
-            padding-bottom: 0 !important;
-            width: fit-content !important;
-            min-width: 100% !important;
-        }
-        
-        /* "What You Get" column - fixed width, no wrap */
-        .pricing-cards-row > div:first-child {
-            width: 200px !important;
-            min-width: 200px !important;
-            max-width: 200px !important;
-            flex-shrink: 0 !important;
-            margin-bottom: 0 !important;
-        }
-        
-        /* Pricing cards - fixed width, no wrap */
-        .pricing-card-wrapper {
-            width: 220px !important;
-            min-width: 220px !important;
-            max-width: 220px !important;
-            flex-shrink: 0 !important;
-            height: auto !important;
-            /* min-height: 180px !important; */
-            scroll-snap-align: start !important;
-        }
-        
-        .pricing-card-wrapper > div[style*="width: 270px"] {
-            /* width: 220px !important; */
         }
         
         /* Reduce font sizes for mobile */
@@ -740,40 +857,12 @@
             padding: 20px !important;
         }
         
-        /* Feature comparison table - no individual scroll, part of container scroll */
+        /* Feature comparison table - uses grid from unified scroll */
         .pricing-features-table {
             overflow-x: visible !important;
             overflow-y: visible !important;
-            padding-left: 0 !important;
-            padding-right: 0 !important;
             width: fit-content !important;
             min-width: 100% !important;
-        }
-        
-        /* Feature table rows - no wrap, part of unified scroll */
-        .pricing-features-table > div[style*="gap: 40px"] {
-            display: flex !important;
-            flex-wrap: nowrap !important;
-            gap: 12px !important;
-            width: fit-content !important;
-            min-width: 100% !important;
-        }
-        
-        /* Feature name column - fixed width */
-        .pricing-features-table > div > div[style*="width: 240px"] {
-            width: 200px !important;
-            min-width: 200px !important;
-            max-width: 200px !important;
-            flex-shrink: 0 !important;
-        }
-        
-        /* Feature value columns - fixed width */
-        .pricing-features-table > div > div[style*="width: 270px"] {
-            width: 220px !important;
-            min-width: 220px !important;
-            max-width: 220px !important;
-            flex-shrink: 0 !important;
-            scroll-snap-align: start !important;
         }
         
         /* Reduce font sizes in feature table for mobile */
@@ -782,6 +871,7 @@
             line-height: 20px !important;
         }
         
+        /* Feature name column - fixed width */
         /* Header section adjustments */
         .pricing-section > div:first-of-type > div[style*="flex-direction: column"] {
             gap: 12px !important;
@@ -1261,26 +1351,46 @@
             padding-bottom: 20px !important;
         }
         
+        /* Unified scroll container - mobile adjustments */
+        .pricing-unified-scroll {
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+            padding-bottom: 20px !important;
+        }
+        
+        /* Unified content - proper gap for mobile */
+        .pricing-unified-content {
+            gap: 0 !important;
+        }
+        
         /* Hide "What You Get" column on mobile */
-        .pricing-cards-row > div:first-child {
+        .pricing-cards-row > div:first-child,
+        .pricing-cards-row > .pricing-label-col {
             display: none !important;
         }
         
-        /* Pricing cards row - horizontal layout */
+        /* Pricing cards row - horizontal layout on mobile with equal heights */
         .pricing-cards-row {
             display: flex !important;
             flex-direction: row !important;
             flex-wrap: nowrap !important;
             gap: 16px !important;
+            padding: 20px !important;
             width: max-content !important;
+            align-items: stretch !important;
         }
         
-        /* Individual pricing card - mobile layout */
+        /* Individual pricing card - mobile layout - match details card width (270px) with equal height */
         .pricing-card-wrapper {
             width: 270px !important;
             min-width: 270px !important;
-            height: auto !important;
+            max-width: 270px !important;
+            height: 100% !important;
+            min-height: 197px !important;
             flex-shrink: 0 !important;
+            transition: none !important;
+            display: flex !important;
+            flex-direction: column !important;
         }
         
         /* Disable hover effects on mobile */
@@ -1289,20 +1399,23 @@
             box-shadow: none !important;
         }
         
-        /* Remove transition on mobile */
-        .pricing-card-wrapper {
-            transition: none !important;
-        }
-        
-        /* Card inner content - full width and height */
-        .pricing-card-wrapper > div[style*="padding: 32px"] {
-            width: 100% !important;
+        /* Card inner content - 270px width to match wrapper and details card, fill height */
+        .pricing-card-wrapper > div,
+        .pricing-card-wrapper > div[style*="padding: 32px"],
+        .pricing-card-wrapper > div[style*="width: 270px"] {
+            width: 270px !important;
+            min-width: 270px !important;
+            max-width: 270px !important;
             height: 100% !important;
-            padding: 16px !important;
-            gap: 16px !important;
+            min-height: 100% !important;
+            padding: 20px !important;
+            gap: 12px !important;
             position: relative !important;
             left: 0 !important;
             top: 0 !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important;
         }
         
         /* Plan name pill */
@@ -1344,19 +1457,36 @@
             display: flex !important;
             width: 270px !important;
             min-width: 270px !important;
+            margin-top: 0 !important;
+            padding: 16px !important;
+            gap: 16px !important;
         }
         
-        /* Mobile plan details spacing */
+        /* Mobile plan details spacing - reduce margins */
         .mobile-plan-details > div:nth-child(odd):not([style*="background: #DCDCDC"]) {
-            margin-top: 24px !important;
-            margin-bottom: 24px !important;
+            margin-top: 8px !important;
+            margin-bottom: 8px !important;
         }
         
-        /* Plan container for mobile */
+        /* Plan container for mobile - 20px gap between card and details */
         .pricing-plan-container {
             width: 270px !important;
             min-width: 270px !important;
             flex-shrink: 0 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 20px !important;
+        }
+        
+        /* Override grid layout on mobile - use flex instead */
+        .pricing-cards-row.pricing-grid-row {
+            display: flex !important;
+            grid-template-columns: unset !important;
+        }
+        
+        /* Card inner content positioning fix - ensure relative positioning on mobile */
+        .pricing-card-wrapper > div[style*="position: absolute"] {
+            position: relative !important;
         }
     }
     
@@ -1573,41 +1703,16 @@
     @media (min-width: 768px) and (max-width: 1440px) {
         /* Reduce section padding on smaller desktops */
         .pricing-section {
-            padding-left: 60px !important;
-            padding-right: 60px !important;
+            padding-left: 40px !important;
+            padding-right: 40px !important;
             padding-top: 60px !important;
             padding-bottom: 60px !important;
             gap: 60px !important;
         }
         
-        /* Scale down pricing cards container */
-        .pricing-cards-row {
-            gap: 20px !important;
-        }
-        
-        /* Scale down pricing cards */
-        .pricing-card-wrapper {
-            width: calc(33.333% - 14px) !important;
-            min-width: 200px !important;
-            max-width: 240px !important;
-            height: auto !important;
-            min-height: 170px !important;
-            flex-shrink: 1 !important;
-        }
-        
-        /* Scale down card inner content */
-        .pricing-card-wrapper > div {
-            width: 100% !important;
-        }
-        
+        /* Scale down card padding */
         .pricing-card-wrapper > div[style*="padding: 32px"] {
-            padding: 20px !important;
-        }
-        
-        /* Scale down decorative gradient circles */
-        .pricing-card-wrapper > div[style*="position: absolute"][style*="background: linear-gradient"] {
-            width: 140px !important;
-            height: 140px !important;
+            padding: 24px !important;
         }
         
         /* Reduce font sizes in cards - price */
@@ -1619,21 +1724,8 @@
         
         /* Reduce font sizes in cards - description */
         .pricing-card-wrapper div[style*="font-size: 14px"] {
-            font-size: 12px !important;
+            font-size: 13px !important;
             line-height: 18px !important;
-        }
-        
-        /* Reduce font sizes in cards - badge */
-        .pricing-card-wrapper div[style*="font-size: 12px"] {
-            font-size: 11px !important;
-        }
-        
-        /* Scale down "What You Get" column */
-        .pricing-cards-row > div:first-child {
-            width: calc(33.333% - 14px) !important;
-            min-width: 200px !important;
-            max-width: 240px !important;
-            flex-shrink: 1 !important;
         }
         
         .pricing-cards-row > div:first-child div[style*="font-size: 28px"] {
@@ -1641,38 +1733,10 @@
             line-height: 26px !important;
         }
         
-        /* Scale down feature comparison table */
-        .pricing-features-table {
-            padding-left: 16px !important;
-            padding-right: 16px !important;
-            gap: 24px !important;
-        }
-        
-        /* Feature table rows */
-        .pricing-features-table > div[style*="gap: 40px"] {
-            gap: 12px !important;
-            flex-wrap: wrap !important;
-        }
-        
-        /* Feature name column */
-        .pricing-features-table > div > div[style*="width: 240px"] {
-            width: 160px !important;
-            min-width: 140px !important;
-            flex-shrink: 0 !important;
-        }
-        
-        /* Feature value columns */
-        .pricing-features-table > div > div[style*="width: 270px"] {
-            width: calc(33.333% - 8px) !important;
-            min-width: 150px !important;
-            max-width: 200px !important;
-            flex-shrink: 1 !important;
-        }
-        
         /* Reduce font sizes in feature table */
         .pricing-features-table div[style*="font-size: 20px"] {
             font-size: 16px !important;
-            line-height: 20px !important;
+            line-height: 22px !important;
         }
         
         /* Scale down header section */
@@ -1691,34 +1755,21 @@
         }
     }
     
-    /* Extra small desktop screens (1024px - 1280px) */
+    /* Responsive CSS Variables for Pricing Grid */
+    /* Large Desktop (1281px+) - use default variables from :root */
+    
+    /* Medium Desktop (1024px - 1280px) */
     @media (min-width: 1024px) and (max-width: 1280px) {
+        :root {
+            --pricing-label-width: 200px;
+            --pricing-card-width: 220px;
+            --pricing-gap: 24px;
+            --pricing-padding: 24px;
+        }
+        
         .pricing-section {
             padding-left: 40px !important;
             padding-right: 40px !important;
-        }
-        
-        .pricing-card-wrapper {
-            width: calc(33.333% - 12px) !important;
-            min-width: 180px !important;
-            max-width: 210px !important;
-        }
-        
-        .pricing-cards-row > div:first-child {
-            width: calc(33.333% - 12px) !important;
-            min-width: 180px !important;
-            max-width: 210px !important;
-        }
-        
-        .pricing-features-table > div > div[style*="width: 240px"] {
-            width: 140px !important;
-            min-width: 120px !important;
-        }
-        
-        .pricing-features-table > div > div[style*="width: 270px"] {
-            width: calc(33.333% - 7px) !important;
-            min-width: 140px !important;
-            max-width: 180px !important;
         }
         
         .pricing-card-wrapper .package-price,
@@ -1728,93 +1779,59 @@
         }
     }
     
-    /* Very small desktop screens (768px - 1024px) */
-    @media (min-width: 768px) and (max-width: 1024px) {
+    /* Small Desktop / Tablet Landscape (900px - 1024px) */
+    @media (min-width: 900px) and (max-width: 1024px) {
+        :root {
+            --pricing-label-width: 180px;
+            --pricing-card-width: 200px;
+            --pricing-gap: 16px;
+            --pricing-padding: 20px;
+        }
+        
         .pricing-section {
             padding-left: 30px !important;
             padding-right: 30px !important;
         }
         
-        .pricing-cards-row {
-            gap: 16px !important;
+        .pricing-card-wrapper .package-price,
+        .pricing-card-wrapper div[style*="font-size: 28px"] {
+            font-size: 18px !important;
+            line-height: 22px !important;
         }
         
-        .pricing-card-wrapper {
-            width: calc(50% - 8px) !important;
-            min-width: 160px !important;
-            max-width: 200px !important;
-        }
-        
-        .pricing-cards-row > div:first-child {
-            width: 100% !important;
-            max-width: 100% !important;
-            margin-bottom: 16px !important;
+        .pricing-features-table div[style*="font-size: 20px"] {
+            font-size: 14px !important;
+            line-height: 18px !important;
         }
     }
     
-    /* Specific fix for 979px width - wrap cards to next line with right alignment */
-    @media (min-width: 900px) and (max-width: 1050px) {
+    /* Tablet (768px - 900px) */
+    @media (min-width: 768px) and (max-width: 899px) {
+        :root {
+            --pricing-label-width: 160px;
+            --pricing-card-width: 180px;
+            --pricing-gap: 12px;
+            --pricing-padding: 16px;
+        }
+        
         .pricing-section {
             padding-left: 24px !important;
             padding-right: 24px !important;
         }
         
-        .pricing-cards-row {
-            gap: 10px !important;
-            padding-left: 24px !important;
-            padding-right: 24px !important;
-            box-sizing: border-box !important;
-            justify-content: flex-end !important;
+        .pricing-card-wrapper .package-price,
+        .pricing-card-wrapper div[style*="font-size: 28px"] {
+            font-size: 16px !important;
+            line-height: 20px !important;
         }
         
-        /* "What You Get" column - full width on first line, left aligned */
-        .pricing-cards-row > div:first-child {
-            width: 100% !important;
-            max-width: 100% !important;
-            margin-bottom: 16px !important;
-            flex-shrink: 0 !important;
-            align-self: flex-start !important;
-            margin-right: auto !important;
+        .pricing-features-table div[style*="font-size: 20px"] {
+            font-size: 13px !important;
+            line-height: 16px !important;
         }
         
-        /* Make all pricing cards wrap to next line and right-align them */
-        .pricing-card-wrapper {
-            width: 220px !important;
-            min-width: 220px !important;
-            max-width: 220px !important;
-            flex-shrink: 0 !important;
-        }
-        
-        .pricing-card-wrapper > div[style*="width: 270px"] {
-            width: 220px !important;
-        }
-        
-        /* Ensure feature table has same padding as cards row */
-        .pricing-features-table {
-            padding-left: 24px !important;
-            padding-right: 24px !important;
-            box-sizing: border-box !important;
-        }
-        
-        /* Feature name column - match "What You Get" width concept */
-        .pricing-features-table > div > div[style*="width: 240px"] {
-            width: 200px !important;
-            min-width: 200px !important;
-            max-width: 200px !important;
-            flex-shrink: 0 !important;
-        }
-        
-        /* Feature value columns - match pricing cards width */
-        .pricing-features-table > div > div[style*="width: 270px"] {
-            width: 220px !important;
-            /* min-width: 220px !important;
-            max-width: 220px !important; */
-            flex-shrink: 0 !important;
-        }
-        
-        /* Match gaps in feature table with cards row */
-        .pricing-features-table > div[style*="gap: 40px"] {
-            gap: 10px !important;
+        .pricing-card-wrapper > div[style*="padding: 32px"] {
+            padding: 16px !important;
         }
     }
     
@@ -2433,10 +2450,23 @@
             .pricing-card-wrapper {
                 transition: all 0.3s ease;
             }
-            
+
             .pricing-card-wrapper.selected-package {
                 border: 1px solid rgba(255, 255, 255, 0.25) !important;
                 box-shadow: 0px 4px 16px rgba(0, 100, 235, 0.2) !important;
+            }
+            
+            /* Ensure all pricing cards have equal height */
+            .pricing-card-wrapper[style*="height"] {
+                height: 197px !important;
+                min-height: 197px !important;
+                max-height: 197px !important;
+            }
+            
+            /* Ensure plan containers align properly for equal heights */
+            .pricing-plan-container {
+                display: flex !important;
+                flex-direction: column !important;
             }
             
             .pricing-card-wrapper:hover {
@@ -2444,25 +2474,13 @@
                 box-shadow: 0px 8px 24px rgba(0, 100, 235, 0.15);
             }
             
-            /* Synchronized scrolling containers */
-            .pricing-scroll-container {
-                scrollbar-width: none; /* Firefox */
-                -ms-overflow-style: none; /* IE and Edge */
+            /* Unified scroll container - uses visible scrollbar defined in main CSS */
+            .pricing-unified-scroll {
                 box-sizing: border-box;
             }
             
-            .pricing-scroll-container::-webkit-scrollbar {
-                display: none; /* Chrome, Safari, Opera */
-            }
-            
-            /* Ensure both containers have same width calculation */
-            .pricing-scroll-container,
-            .pricing-features-table {
-                width: 100%;
-                box-sizing: border-box;
-            }
-            
-            /* Ensure cards row and table inner container have matching padding */
+            /* Ensure all pricing elements have consistent box sizing */
+            .pricing-features-table,
             .pricing-cards-row,
             .pricing-features-table > div {
                 box-sizing: border-box;
@@ -5106,16 +5124,16 @@
                             </div>
         
         <div class="pricing-container" style="width: 100%; max-width: 1440px; position: relative; z-index: 1;">
-            <!-- Pricing Cards Row -->
-            <div class="pricing-cards-wrapper" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex;">
-                <!-- Horizontal scroll container for cards -->
-                <div class="pricing-scroll-container" style="width: 100%; overflow-x: auto;">
-                    <div class="pricing-cards-row" style="padding-left: 24px; padding-right: 24px; min-width: max-content; justify-content: flex-start; align-items: flex-start; gap: 40px; display: flex;">
+            <!-- Unified Scroll Container for Cards and Table -->
+            <div class="pricing-unified-scroll">
+                <div class="pricing-unified-content">
+                    <!-- Pricing Cards Row using Grid -->
+                    <div class="pricing-cards-row pricing-grid-row" style="align-items: flex-start;">
                         <!-- "What You Get" Column -->
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; flex-shrink: 0;">
+                        <div class="pricing-label-col" style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex;">
                             <div style="align-self: stretch; color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">What You Get</div>
                             <div style="align-self: stretch; color: #7C7C7C; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Choose the perfect plan to suit your needs.</div>
-                                </div>
+                        </div>
                     
                     <!-- Package Cards -->
                     @php
@@ -5222,47 +5240,46 @@
                         </div>
                     </div>
                     @endforeach
-                </div>
-                </div>
-                
-                <!-- Feature Comparison Table -->
-                <div class="pricing-features-table" style="width: 100%; align-self: stretch; background: white; box-shadow: 0px 4.147058963775635px 9.33088207244873px rgba(39, 44, 48, 0.07); border-radius: 16px; outline: 10px rgba(255, 255, 255, 0.14) solid; overflow-x: auto;">
-                    <div style="padding-left: 24px; padding-right: 24px; min-width: max-content; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 40px; display: flex; padding-bottom: 30px;">
-                    <div style="align-self: stretch; height: 0px; opacity: 0; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
-                    
-                    @php
-                        // Use the same packages as the cards above, in the same order
-                        $packages_list = $display_packages;
-                        $feature_mapping = [
-                            'POS' => ['pos', 'point of sale'],
-                            'Inventory' => ['inventory', 'warehouse'],
-                            'Staff' => ['employee', 'user'],
-                            'Report' => ['report'],
-                            'Digital Product' => ['digital', 'product delivery'],
-                            'Support' => ['support', 'ticketing'],
-                            'AI Insight' => ['ai', 'insight', 'tilly'],
-                            'QuickBooks' => ['quickbooks', 'accounting']
-                        ];
-                                        @endphp
-                    
-                    <!-- Free Trial Row - First Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
-                        <div style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
-                            <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">{{ trans('file.Free Trial') }}</div>
-                        </div>
-                        @foreach($packages_list as $pkg)
-                        <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word; flex-shrink: 0;">
-                            @if($pkg->is_free_trial && $pkg->trial_days)
-                                {{ $pkg->trial_days }} days
-                            @elseif($pkg->is_free_trial)
-                                7 days
-                            @else
-                                7 days
-                            @endif
-                        </div>
-                        @endforeach
                     </div>
-                    <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
+                    
+                    <!-- Feature Comparison Table -->
+                    <div class="pricing-features-table" style="width: 100%; align-self: stretch; background: white; box-shadow: 0px 4.147058963775635px 9.33088207244873px rgba(39, 44, 48, 0.07); border-radius: 16px; outline: 10px rgba(255, 255, 255, 0.14) solid; overflow: visible;">
+                        <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 40px; display: flex; padding-top: 30px; padding-bottom: 30px;">
+                        <div style="align-self: stretch; height: 0px; opacity: 0; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
+                        
+                        @php
+                            // Use the same packages as the cards above, in the same order
+                            $packages_list = $display_packages;
+                            $feature_mapping = [
+                                'POS' => ['pos', 'point of sale'],
+                                'Inventory' => ['inventory', 'warehouse'],
+                                'Staff' => ['employee', 'user'],
+                                'Report' => ['report'],
+                                'Digital Product' => ['digital', 'product delivery'],
+                                'Support' => ['support', 'ticketing'],
+                                'AI Insight' => ['ai', 'insight', 'tilly'],
+                                'QuickBooks' => ['quickbooks', 'accounting']
+                            ];
+                        @endphp
+                        
+                        <!-- Free Trial Row - First Row -->
+                        <div class="pricing-grid-row align-center">
+                            <div class="pricing-label-col" style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                                <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">{{ trans('file.Free Trial') }}</div>
+                            </div>
+                            @foreach($packages_list as $pkg)
+                            <div class="pricing-value-col" style="text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word;">
+                                @if($pkg->is_free_trial && $pkg->trial_days)
+                                    {{ $pkg->trial_days }} days
+                                @elseif($pkg->is_free_trial)
+                                    7 days
+                                @else
+                                    7 days
+                                @endif
+                            </div>
+                            @endforeach
+                        </div>
+                        <div style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px; margin: 0 var(--pricing-padding);"></div>
                     
                     <!-- POS & Sales Row -->
                     <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
@@ -5545,11 +5562,11 @@
                         </div>
                         @endforeach
                     </div>
-                    </div>
                     <div style="align-self: stretch; height: 0px; opacity: 0; outline: 1px #DCDCDC solid; outline-offset: -0.50px"></div>
                     </div>
                 </div>
-            </div>
+            </div><!-- End pricing-unified-content -->
+            </div><!-- End pricing-unified-scroll -->
             
             <!-- Gradient Overlay at Bottom -->
             <div style="width: 100%; height: 322px; left: 0px; bottom: 0px; position: absolute; background: linear-gradient(180deg, rgba(249, 251, 252, 0) 0%, #F9FBFC 100%); pointer-events: none;"></div>
@@ -6561,93 +6578,8 @@
                 }
             });
             
-            // Set first package as selected by default
-            if($('.pricing-card-wrapper').length > 0) {
-                $('.pricing-card-wrapper').first().trigger('click');
-            }
-
-            // Synchronize scroll between pricing cards and table
-            var $cardsScrollContainer = $('.pricing-scroll-container');
-            var $tableScrollContainer = $('.pricing-features-table');
-            var isScrolling = false;
-            
-            // Function to sync scroll positions
-            function syncScrollPositions(sourceElement, targetElement) {
-                if (!isScrolling && sourceElement.length && targetElement.length) {
-                    isScrolling = true;
-                    var scrollLeft = sourceElement.scrollLeft();
-                    targetElement.scrollLeft(scrollLeft);
-                    setTimeout(function() { isScrolling = false; }, 50);
-                }
-            }
-            
-            // Initialize alignment on page load
-            function initializeAlignment() {
-                if ($cardsScrollContainer.length && $tableScrollContainer.length) {
-                    // Get the current scroll position from table (or default to 0)
-                    var currentScroll = $tableScrollContainer.scrollLeft() || 0;
-                    // Sync both to the same position
-                    $cardsScrollContainer.scrollLeft(currentScroll);
-                    $tableScrollContainer.scrollLeft(currentScroll);
-                }
-            }
-            
-            // Function to maintain alignment (call this whenever content might change)
-            function maintainAlignment() {
-                if ($cardsScrollContainer.length && $tableScrollContainer.length) {
-                    // Use the table as the source of truth for scroll position
-                    var tableScroll = $tableScrollContainer.scrollLeft();
-                    if (Math.abs($cardsScrollContainer.scrollLeft() - tableScroll) > 1) {
-                        $cardsScrollContainer.scrollLeft(tableScroll);
-                    }
-                }
-            }
-            
-            // Initialize alignment when DOM is ready
-            initializeAlignment();
-            
-            // Maintain alignment after images load
-            $(window).on('load', function() {
-                setTimeout(initializeAlignment, 50);
-            });
-            
-            // Sync on scroll events
-            $cardsScrollContainer.on('scroll', function() {
-                syncScrollPositions($(this), $tableScrollContainer);
-            });
-            
-            $tableScrollContainer.on('scroll', function() {
-                syncScrollPositions($(this), $cardsScrollContainer);
-            });
-            
-            // Maintain alignment on window resize
-            $(window).on('resize', function() {
-                // Sync based on table scroll position (as it's the primary scrollable)
-                if ($tableScrollContainer.length) {
-                    syncScrollPositions($tableScrollContainer, $cardsScrollContainer);
-                }
-                // Re-initialize alignment after resize
-                setTimeout(initializeAlignment, 100);
-            });
-            
-            // Maintain alignment when page becomes visible (tab switching)
-            document.addEventListener('visibilitychange', function() {
-                if (!document.hidden) {
-                    setTimeout(initializeAlignment, 50);
-                }
-            });
-            
-            // Also sync after a short delay to handle any dynamic content loading
-            setTimeout(function() {
-                initializeAlignment();
-            }, 100);
-            
-            // Periodic check to ensure alignment is maintained (runs every 500ms)
-            setInterval(function() {
-                if (!isScrolling) {
-                    maintainAlignment();
-                }
-            }, 500);
+            // Note: Cards and table now share a unified scroll container (.pricing-unified-scroll)
+            // No synchronization needed - they scroll together automatically
 
             $("#yearly-tab").on('click', function(){
                 $('input[name=subscription_type]').val('yearly');
