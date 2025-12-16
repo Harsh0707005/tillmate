@@ -482,7 +482,7 @@
     .pos-header-modern {
         /* background: #FFFFFF; */
         /* border-bottom: 1px solid #E5E7EB; */
-        padding: 16px;
+        padding-top: 16px;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -1673,16 +1673,18 @@
         color: #6A7282;
     }
     .pos-form-add-btn {
-        background: #FFFFFF;
-        border: 1px solid #E5E7EB;
-        border-radius: 12px;
+        display: flex;
         width: 48px;
         height: 48px;
-        display: flex;
-        align-items: center;
         justify-content: center;
-        box-shadow: inset 0px 1.5px 0.5px 0px rgba(255, 255, 255, 0.3);
+        align-items: center;
+        gap: 8px;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
         cursor: pointer;
+        flex-shrink: 0;
     }
     .pos-payment-methods {
         display: flex;
@@ -1803,7 +1805,7 @@
         color: #2D71F8;
     }
     .pos-grand-total {
-        border-top: 1px solid #E5E7EB;
+        /* border-top: 1px solid #E5E7EB; */
         padding: 24px;
         display: flex;
         flex-direction: column;
@@ -1827,7 +1829,7 @@
         line-height: 1.2;
     }
     .pos-process-payment-btn {
-        border-top: 1px solid rgba(255, 255, 255, 0.3);
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
         padding: 24px;
         flex-shrink: 0;
     }
@@ -2133,6 +2135,229 @@
         }
         .pos-hold-btn span,
         .pos-cancel-btn span {
+            font-size: 12px;
+        }
+    }
+    
+    /* Responsive sizing for pos-order-container based on viewport height */
+    @media (max-height: 900px) {
+        .pos-order-header {
+            padding: 18px 20px;
+        }
+        .pos-order-title {
+            font-size: 16px;
+        }
+        .pos-order-form {
+            padding: 10px 20px 18px 20px;
+            gap: 12px;
+        }
+        .pos-form-group {
+            gap: 5px;
+        }
+        .pos-form-label {
+            font-size: 13px;
+        }
+        .pos-form-input {
+            height: 42px;
+            padding: 6px 10px;
+            gap: 10px;
+        }
+        .pos-form-input input {
+            font-size: 14px;
+        }
+        .pos-form-input svg {
+            width: 18px !important;
+            height: 18px !important;
+        }
+        .pos-form-add-btn {
+            width: 42px;
+            height: 42px;
+        }
+        .pos-form-add-btn svg {
+            width: 18px !important;
+            height: 18px !important;
+        }
+        .pos-payment-methods {
+            gap: 10px;
+        }
+        .pos-payment-row {
+            gap: 10px;
+        }
+        .pos-payment-card-btn {
+            aspect-ratio: 130/75;
+        }
+        .pos-payment-card-btn svg,
+        .pos-payment-card-btn i {
+            font-size: 36px;
+            width: 36px;
+            height: 36px;
+        }
+        .pos-payment-card-label {
+            font-size: 13px;
+        }
+        .pos-grand-total {
+            padding: 18px 20px;
+            gap: 6px;
+        }
+        .pos-grand-total-label {
+            font-size: 14px;
+        }
+        .pos-grand-total-value {
+            font-size: 32px;
+        }
+        .pos-process-payment-btn {
+            padding: 18px 20px;
+        }
+        .pos-process-payment-btn button {
+            height: 42px;
+            font-size: 14px;
+        }
+    }
+    
+    @media (max-height: 800px) {
+        .pos-order-header {
+            padding: 14px 16px;
+        }
+        .pos-order-title {
+            font-size: 15px;
+        }
+        .pos-order-form {
+            padding: 8px 16px 14px 16px;
+            gap: 10px;
+        }
+        .pos-form-group {
+            gap: 4px;
+        }
+        .pos-form-label {
+            font-size: 12px;
+        }
+        .pos-form-input {
+            height: 38px;
+            padding: 5px 8px;
+            gap: 8px;
+        }
+        .pos-form-input input {
+            font-size: 13px;
+        }
+        .pos-form-input svg {
+            width: 16px !important;
+            height: 16px !important;
+        }
+        .pos-form-add-btn {
+            width: 38px;
+            height: 38px;
+        }
+        .pos-form-add-btn svg {
+            width: 16px !important;
+            height: 16px !important;
+        }
+        .pos-payment-methods {
+            gap: 8px;
+        }
+        .pos-payment-row {
+            gap: 8px;
+        }
+        .pos-payment-card-btn {
+            aspect-ratio: 130/70;
+        }
+        .pos-payment-card-btn svg,
+        .pos-payment-card-btn i {
+            font-size: 32px;
+            width: 32px;
+            height: 32px;
+        }
+        .pos-payment-card-label {
+            font-size: 12px;
+        }
+        .pos-grand-total {
+            padding: 14px 16px;
+            gap: 5px;
+        }
+        .pos-grand-total-label {
+            font-size: 13px;
+        }
+        .pos-grand-total-value {
+            font-size: 28px;
+        }
+        .pos-process-payment-btn {
+            padding: 14px 16px;
+        }
+        .pos-process-payment-btn button {
+            height: 38px;
+            font-size: 13px;
+        }
+    }
+    
+    @media (max-height: 700px) {
+        .pos-order-header {
+            padding: 10px 12px;
+        }
+        .pos-order-title {
+            font-size: 14px;
+        }
+        .pos-order-form {
+            padding: 6px 12px 10px 12px;
+            gap: 8px;
+        }
+        .pos-form-group {
+            gap: 3px;
+        }
+        .pos-form-label {
+            font-size: 11px;
+        }
+        .pos-form-input {
+            height: 34px;
+            padding: 4px 6px;
+            gap: 6px;
+        }
+        .pos-form-input input {
+            font-size: 12px;
+        }
+        .pos-form-input svg {
+            width: 14px !important;
+            height: 14px !important;
+        }
+        .pos-form-add-btn {
+            width: 34px;
+            height: 34px;
+        }
+        .pos-form-add-btn svg {
+            width: 14px !important;
+            height: 14px !important;
+        }
+        .pos-payment-methods {
+            gap: 6px;
+        }
+        .pos-payment-row {
+            gap: 6px;
+        }
+        .pos-payment-card-btn {
+            aspect-ratio: 130/65;
+        }
+        .pos-payment-card-btn svg,
+        .pos-payment-card-btn i {
+            font-size: 28px;
+            width: 28px;
+            height: 28px;
+        }
+        .pos-payment-card-label {
+            font-size: 11px;
+        }
+        .pos-grand-total {
+            padding: 10px 12px;
+            gap: 4px;
+        }
+        .pos-grand-total-label {
+            font-size: 12px;
+        }
+        .pos-grand-total-value {
+            font-size: 24px;
+        }
+        .pos-process-payment-btn {
+            padding: 10px 12px;
+        }
+        .pos-process-payment-btn button {
+            height: 34px;
             font-size: 12px;
         }
     }
