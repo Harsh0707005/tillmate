@@ -5361,8 +5361,12 @@ $(document).ready(function(){
                                 // Optionally auto-close QR modal and submit sale
                                 setTimeout(function() {
                                     $('#qr-payment-modal').modal('hide');
-                                    // Trigger existing submit flow
-                                    $('.payment-form').submit();
+                                    // Trigger existing submit flow (only if not already submitting)
+                                    if (!isPaymentFormSubmitting) {
+                                        $('.payment-form').submit();
+                                    } else {
+                                        console.log('QR payment: Form already submitting, skipping duplicate');
+                                    }
                                 }, 1200);
                             } else if (statusResponse.transaction.status === 'failed' || statusResponse.transaction.status === 'declined' || statusResponse.transaction.status === 'error') {
                                 $status.html('<span class="text-danger"><i class="fa fa-times-circle mr-1"></i> ' + translations['Payment Failed'] + '</span>');
@@ -8094,6 +8098,12 @@ $(document).ready(function(){
 
     // Confirm Hold Transaction
     $(document).on('click', '#confirm-hold-transaction', function() {
+        // Prevent double submission
+        if (isPaymentFormSubmitting) {
+            console.log('Hold transaction: Already submitting, ignoring');
+            return false;
+        }
+        
         // Set draft status and submit
         $('input[name="sale_status"]').val(3);
         $('input[name="paying_amount"]').prop('required', false);
@@ -8104,7 +8114,14 @@ $(document).ready(function(){
         $('.payment-form').submit();
     });
 
-    $("#submit-btn").on("click", function() {
+    $("#submit-btn").on("click", function(e) {
+        // Prevent click if button is disabled or already submitting
+        if ($(this).prop('disabled') || isPaymentFormSubmitting) {
+            e.preventDefault();
+            e.stopPropagation();
+            console.log('Submit button click prevented - already processing');
+            return false;
+        }
         $('.payment-form').submit();
     });
 
@@ -8425,7 +8442,7 @@ $(document).ready(function(){
 
     $(document).on("keyup", '.cash_paying_amount', function() {
         let paying_amount = parseFloat($(this).val()) || 0;
-        let grandTotal = parseFloat($("#grand-total").text().replace('$', '')) || 0;
+        let grandTotal = parseFloat($("#grand-total").text().replace(/[^0-9.-]+/g, '')) || 0;
         let paid_amount = 0;
         if(paying_amount < grandTotal){
             // console.log(1);
@@ -8972,123 +8989,266 @@ $(document).ready(function(){
         cancel($('table.order-list tbody tr:last').index());
     });
 
+    // ========== Payment Form Submission with Failsafes ==========
+    // Track submission state to prevent double submissions
+    var isPaymentFormSubmitting = false;
+    var paymentFormFailsafeTimeout = null;
+    var submitBtnOriginalText = 'Complete Order';
+    
+    // Function to reset submit button to normal state
+    function resetSubmitButton() {
+        isPaymentFormSubmitting = false;
+        if (paymentFormFailsafeTimeout) {
+            clearTimeout(paymentFormFailsafeTimeout);
+            paymentFormFailsafeTimeout = null;
+        }
+        $("#submit-btn").prop('disabled', false).html(submitBtnOriginalText);
+    }
+    
+    // Function to show submit button loading state
+    function showSubmitButtonLoading() {
+        submitBtnOriginalText = $("#submit-btn").html() || 'Complete Order';
+        $("#submit-btn").prop('disabled', true).html('<span class="spinner-border spinner-border-sm text-light mr-2" role="status"></span> Processing...');
+    }
+    
+    // Function to display error message to user
+    function showPaymentError(message) {
+        // Try to show error in a user-friendly way
+        var errorHtml = '<div class="alert alert-danger alert-dismissible fade show" style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 99999; min-width: 300px; max-width: 500px;">' +
+            '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>' +
+            '<strong>Error!</strong> ' + message +
+            '</div>';
+        $('body').append(errorHtml);
+        
+        // Auto-dismiss after 5 seconds
+        setTimeout(function() {
+            $('.alert-danger').alert('close');
+        }, 5000);
+    }
+
     $(document).on('submit', '.payment-form', function(e) {
+        // Prevent double submission
+        if (isPaymentFormSubmitting) {
+            console.log('Payment form already submitting, ignoring duplicate submission');
+            e.preventDefault();
+            return false;
+        }
+        
+        // Validate form before submission
+        var hasValidationError = false;
+        
         $("table.order-list tbody .qty").each(function(index) {
             if ($(this).val() == '') {
                 alert('One of products has no quantity!');
-                e.preventDefault();
+                hasValidationError = true;
             }
         });
+        
+        if (hasValidationError) {
+            e.preventDefault();
+            return false;
+        }
+        
         var rownumber = $('table.order-list tbody tr:last').index();
         if (rownumber < 0) {
-            alert("Please insert product to order table!")
+            alert("Please insert product to order table!");
             e.preventDefault();
+            return false;
         }
         else if(parseFloat($('input[name="total_qty"]').val()) <= 0) {
             alert('Product quantity is 0');
             e.preventDefault();
+            return false;
         }
         else if( parseFloat( $('input[name="paying_amount[]"]').val() ) < parseFloat( $('input[name="paid_amount[]"]').val() ) ){
             alert('Paying amount cannot be bigger than recieved amount');
             e.preventDefault();
+            return false;
         }
-        else {
-            if ($('input[name="sale_status"]').val() == 1) {
-                $("#submit-btn").prop('disabled', true).html('<span class="spinner-border text-light" role="status"></span>');
-            }
-            $('input[name="paid_by_id"]').val($('select[name="paid_by_id_select"]').val());
-            $('select[name="paid_by_id_select[]"]').each(function(index) {
-                $('input[name="paid_by_id[]"]').eq(index).val($(this).val());
-            });
-            $('input[name="order_tax_rate"]').val($('select[name="order_tax_rate_select"]').val());
+        
+        // Mark as submitting
+        isPaymentFormSubmitting = true;
+        
+        // Show loading state
+        if ($('input[name="sale_status"]').val() == 1) {
+            showSubmitButtonLoading();
+        }
+        
+        // Set a failsafe timeout to reset button after 35 seconds (in case everything fails)
+        paymentFormFailsafeTimeout = setTimeout(function() {
+            console.log('Payment form failsafe timeout triggered - resetting button');
+            resetSubmitButton();
+            showPaymentError('Request timed out. Please check your connection and try again.');
+        }, 35000);
+        
+        $('input[name="paid_by_id"]').val($('select[name="paid_by_id_select"]').val());
+        $('select[name="paid_by_id_select[]"]').each(function(index) {
+            $('input[name="paid_by_id[]"]').eq(index).val($(this).val());
+        });
+        $('input[name="order_tax_rate"]').val($('select[name="order_tax_rate_select"]').val());
 
-            e.preventDefault(); // Prevents the default form submission behavior
+        e.preventDefault(); // Prevents the default form submission behavior
 
-            $.ajax({
-                url: $('.payment-form').attr('action'), // The form's action URL
-                type: $('.payment-form').attr('method'), // The form's method (GET or POST)
-                data: $('.payment-form').serialize(), // Serialize the form data
-                success: function(response) {
-                    console.log(response);
-
-                    @if(in_array('restaurant',explode(',',$general_setting->modules)))
-                    if ($('input[name="sale_status"]').val() == 1 || $('input[name="sale_status"]').val() == 5) {
-                    @else
-                    if ($('input[name="sale_status"]').val() == 1) {
-                    @endif
-                        // Store sale ID for printing
-                        var saleId = response;
-                        window.lastSaleId = saleId;
-
-                        // Get order details
-                        var referenceNo = $('#reference-no').val() || $('#reference-no-modern').val() || 'AUTO-' + Date.now();
-                        var paymentMethod = 'Cash';
-                        var paidBySelect = $('select[name="paid_by_id_select[]"]').first().val();
-                        if (paidBySelect == '1') paymentMethod = 'Cash';
-                        else if (paidBySelect == '2') paymentMethod = 'Gift Card';
-                        else if (paidBySelect == '3') paymentMethod = 'Credit Card';
-                        else if (paidBySelect == '4') paymentMethod = 'Cheque';
-                        else if (paidBySelect == '6') paymentMethod = 'Deposit';
-                        else if (paidBySelect == '7') paymentMethod = 'Points';
-                        
-                        // Check if card/QR was used
-                        if ($('.pos-payment-card-btn[data-payment="card"]').hasClass('active')) {
-                            paymentMethod = 'Card/QR';
-                        } else if ($('.pos-payment-card-btn[data-payment="credit"]').hasClass('active')) {
-                            paymentMethod = 'Credit Sale';
-                        } else if ($('.pos-payment-card-btn[data-payment="wallet"]').hasClass('active')) {
-                            paymentMethod = 'Wallet';
-                        }
-
-                        var paymentTime = new Date().toLocaleString();
-                        // Calculate change: paying_amount - paid_amount
-                        var payingAmount = parseFloat($('input[name="paying_amount[]"]').first().val()) || 0;
-                        var paidAmount = parseFloat($('input[name="paid_amount[]"]').first().val()) || parseFloat($('#grand-total').text().replace(/[^0-9.-]+/g, '')) || 0;
-                        var changeAmount = payingAmount - paidAmount;
-
-                        // Populate success modal
-                        $('#success-order-id').text(referenceNo);
-                        $('#success-payment-method').text(paymentMethod);
-                        $('#success-payment-time').text(paymentTime);
-                        
-                        // Show change row only if there's change
-                        if (changeAmount > 0) {
-                            $('#success-change').text('$' + changeAmount.toFixed(2));
-                            $('#success-change-row').show();
-                        } else {
-                            $('#success-change-row').hide();
-                        }
-
-                        // Hide payment modal and show success modal
-                        $("#submit-btn").prop('disabled', false).html("{{__('db.submit')}}");
-                        $('#add-payment').modal('hide');
-                        $('#card-qr-modal').modal('hide');
-                        $('#qr-payment-modal').modal('hide');
-                        
-                        // Show success modal
-                        setTimeout(function() {
-                            $('#order-success-modal').modal('show');
-                        }, 300);
-
-
-                        $.get('{{url("sales/recent-sale")}}', function(data) {
-                            populateRecentSale(data);
-                        });
-                    }
-                    else if ($('input[name="sale_status"]').val() == 3) {
-                        $('#pos-layout').prepend('<div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{__("db.Sale successfully added to draft")}}</div>');
-                        $('input[name="sale_status"]').val(1);
-                        cancel($('table.order-list tbody tr:last').index());
-                        $.get('{{url("sales/recent-draft")}}', function(data) {
-                            populateRecentDraft(data);
-                        });
-                    }
-
-                },
-                error: function(xhr) {
-                    console.log('Form submission failed.');
+        $.ajax({
+            url: $('.payment-form').attr('action'), // The form's action URL
+            type: $('.payment-form').attr('method'), // The form's method (GET or POST)
+            data: $('.payment-form').serialize(), // Serialize the form data
+            timeout: 30000, // 30 second timeout
+            success: function(response) {
+                console.log('Payment form submission successful:', response);
+                
+                // Clear the failsafe timeout
+                if (paymentFormFailsafeTimeout) {
+                    clearTimeout(paymentFormFailsafeTimeout);
+                    paymentFormFailsafeTimeout = null;
                 }
-            });
+
+                @if(in_array('restaurant',explode(',',$general_setting->modules)))
+                if ($('input[name="sale_status"]').val() == 1 || $('input[name="sale_status"]').val() == 5) {
+                @else
+                if ($('input[name="sale_status"]').val() == 1) {
+                @endif
+                    // Store sale ID for printing
+                    var saleId = response;
+                    window.lastSaleId = saleId;
+
+                    // Get order details
+                    var referenceNo = $('#reference-no').val() || $('#reference-no-modern').val() || 'AUTO-' + Date.now();
+                    var paymentMethod = 'Cash';
+                    var paidBySelect = $('select[name="paid_by_id_select[]"]').first().val();
+                    if (paidBySelect == '1') paymentMethod = 'Cash';
+                    else if (paidBySelect == '2') paymentMethod = 'Gift Card';
+                    else if (paidBySelect == '3') paymentMethod = 'Credit Card';
+                    else if (paidBySelect == '4') paymentMethod = 'Cheque';
+                    else if (paidBySelect == '6') paymentMethod = 'Deposit';
+                    else if (paidBySelect == '7') paymentMethod = 'Points';
+                    
+                    // Check if card/QR was used
+                    if ($('.pos-payment-card-btn[data-payment="card"]').hasClass('active')) {
+                        paymentMethod = 'Card/QR';
+                    } else if ($('.pos-payment-card-btn[data-payment="credit"]').hasClass('active')) {
+                        paymentMethod = 'Credit Sale';
+                    } else if ($('.pos-payment-card-btn[data-payment="wallet"]').hasClass('active')) {
+                        paymentMethod = 'Wallet';
+                    }
+
+                    var paymentTime = new Date().toLocaleString();
+                    // Calculate change: paying_amount - paid_amount
+                    // Get paying amount (amount given by customer)
+                    var payingAmount = parseFloat($('input[name="paying_amount[]"]').first().val()) || 0;
+                    // Get paid amount (actual amount to be paid - should equal grand total for cash)
+                    var paidAmount = parseFloat($('input[name="paid_amount[]"]').first().val()) || 0;
+                    // If paid_amount is not set or invalid, use grand total as fallback
+                    if (!paidAmount || isNaN(paidAmount)) {
+                        paidAmount = parseFloat($('#grand-total').text().replace(/[^0-9.-]+/g, '')) || 0;
+                    }
+                    // Change = amount given - amount to be paid
+                    var changeAmount = payingAmount - paidAmount;
+
+                    // Populate success modal
+                    $('#success-order-id').text(referenceNo);
+                    $('#success-payment-method').text(paymentMethod);
+                    $('#success-payment-time').text(paymentTime);
+                    
+                    // Show change row only if there's change
+                    if (changeAmount > 0) {
+                        $('#success-change').text('$' + changeAmount.toFixed(2));
+                        $('#success-change-row').show();
+                    } else {
+                        $('#success-change-row').hide();
+                    }
+
+                    // Hide payment modal and show success modal
+                    resetSubmitButton();
+                    $('#add-payment').modal('hide');
+                    $('#card-qr-modal').modal('hide');
+                    $('#qr-payment-modal').modal('hide');
+                    
+                    // Show success modal
+                    setTimeout(function() {
+                        $('#order-success-modal').modal('show');
+                    }, 300);
+
+
+                    $.get('{{url("sales/recent-sale")}}', function(data) {
+                        populateRecentSale(data);
+                    });
+                }
+                else if ($('input[name="sale_status"]').val() == 3) {
+                    $('#pos-layout').prepend('<div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{__("db.Sale successfully added to draft")}}</div>');
+                    $('input[name="sale_status"]').val(1);
+                    resetSubmitButton();
+                    cancel($('table.order-list tbody tr:last').index());
+                    $.get('{{url("sales/recent-draft")}}', function(data) {
+                        populateRecentDraft(data);
+                    });
+                }
+                else {
+                    // Unknown status - still reset button
+                    resetSubmitButton();
+                }
+
+            },
+            error: function(xhr, status, error) {
+                console.log('Payment form submission failed:', status, error);
+                console.log('XHR response:', xhr.responseText);
+                
+                // Always reset button state on error
+                resetSubmitButton();
+                
+                // Handle different error types
+                var errorMessage = 'An error occurred while processing your payment. Please try again.';
+                
+                if (status === 'timeout') {
+                    errorMessage = 'The request timed out. Please check your connection and try again.';
+                } else if (xhr.status === 422) {
+                    // Validation error from server
+                    try {
+                        var response = JSON.parse(xhr.responseText);
+                        if (response.errors) {
+                            var errors = [];
+                            for (var field in response.errors) {
+                                if (response.errors.hasOwnProperty(field)) {
+                                    errors.push(response.errors[field].join(', '));
+                                }
+                            }
+                            errorMessage = errors.join('<br>');
+                        } else if (response.message) {
+                            errorMessage = response.message;
+                        }
+                    } catch (e) {
+                        errorMessage = 'Validation failed. Please check your inputs and try again.';
+                    }
+                } else if (xhr.status === 419) {
+                    errorMessage = 'Session expired. Please refresh the page and try again.';
+                } else if (xhr.status === 500) {
+                    errorMessage = 'Server error occurred. Please contact support if this persists.';
+                } else if (xhr.status === 0) {
+                    errorMessage = 'Network error. Please check your internet connection.';
+                }
+                
+                showPaymentError(errorMessage);
+            },
+            complete: function() {
+                // This fires after success or error - extra safety net
+                // Only reset if still marked as submitting after a short delay
+                // (in case success handler hasn't finished yet)
+                setTimeout(function() {
+                    if (isPaymentFormSubmitting) {
+                        console.log('Complete callback - still submitting, resetting as safety');
+                        resetSubmitButton();
+                    }
+                }, 1000);
+            }
+        });
+    });
+
+    // Reset button state when payment modal is closed (in case user closes it manually)
+    $('#add-payment').on('hidden.bs.modal', function() {
+        // Only reset if not successfully completed (check if success modal is showing)
+        if (!$('#order-success-modal').hasClass('show') && isPaymentFormSubmitting) {
+            console.log('Payment modal closed while processing - resetting button');
+            resetSubmitButton();
         }
     });
 
