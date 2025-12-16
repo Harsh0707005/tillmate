@@ -474,8 +474,8 @@
     .pos-calculator .pos-calculator-header .close-calc{border:none;background:transparent;font-size:18px;line-height:1;padding:0 6px;color:#6c757d}
 
     /* Figma Design System Styles */
-    body { font-family: 'Geist', 'Inter', sans-serif; background: #F3F4F6; margin: 0; padding: 0; height: 100vh; overflow: hidden; }
-    html { height: 100%; overflow: hidden; }
+    body { font-family: 'Geist', 'Inter', sans-serif; background: #F3F4F6 !important; margin: 0; padding: 0; height: 100vh; overflow: hidden; }
+    html { height: 100%; overflow: hidden; background: #F3F4F6 !important; }
     #pos-layout { height: 100vh; margin: 0; padding: 0; }
     
     /* Header Section - Modern Design */
@@ -1347,6 +1347,51 @@
         overflow-y: auto;
         overflow-x: hidden;
         min-height: 0;
+        position: relative;
+    }
+    
+    /* Empty cart state */
+    .pos-cart-empty {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+    }
+    .pos-cart-empty.show {
+        display: flex;
+    }
+    .pos-cart-empty-icon {
+        width: 24px;
+        height: 24px;
+        aspect-ratio: 1/1;
+        flex-shrink: 0;
+    }
+    .pos-cart-empty-title {
+        margin-top: 16px;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+    .pos-cart-empty-subtitle {
+        margin-top: 8px;
+        color: var(--Greyscale-400, #6A7282);
+        font-family: "Geist", sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: -0.12px;
     }
     .pos-cart-item {
         display: flex;
@@ -2414,12 +2459,79 @@
 @endpush
 @section('content')
 
+<style>
+/* Critical loader styles - must load immediately */
+#pos-page-loader {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: #F3F4F6 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 999999 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+#pos-page-loader .pos-page-loader-spinner {
+    width: 50px !important;
+    height: 50px !important;
+    border: 4px solid #E5E7EB !important;
+    border-top-color: #2D71F8 !important;
+    border-radius: 50% !important;
+    animation: pos-loader-spin 0.8s linear infinite !important;
+    box-sizing: border-box !important;
+}
+@keyframes pos-loader-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+body, html {
+    background: #F3F4F6 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+</style>
+
+<!-- Page Loader -->
+<div id="pos-page-loader" style="position: fixed !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; background: #F3F4F6 !important; display: flex !important; align-items: center !important; justify-content: center !important; z-index: 999999 !important; margin: 0 !important; padding: 0 !important;">
+    <div style="width: 50px !important; height: 50px !important; border: 4px solid #E5E7EB !important; border-top-color: #2D71F8 !important; border-radius: 50% !important; animation: pos-loader-spin 0.8s linear infinite !important; box-sizing: border-box !important;"></div>
+</div>
+
+<script>
+// Set background immediately to prevent white flash
+(function() {
+    if (document.body) {
+        document.body.style.backgroundColor = '#F3F4F6';
+    }
+    if (document.documentElement) {
+        document.documentElement.style.backgroundColor = '#F3F4F6';
+    }
+    
+    // Hide layout immediately
+    function hideLayout() {
+        var layout = document.getElementById('pos-layout');
+        if (layout) {
+            layout.style.display = 'none';
+        }
+    }
+    
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', hideLayout);
+    } else {
+        hideLayout();
+    }
+})();
+</script>
+
 <x-success-message key="message" />
 <x-error-message key="phone_number" />
 <x-error-message key="not_permitted" />
 <x-error-message key="error" />
 
-<section id="pos-layout" class="forms pos-section hidden-print" style="width: 100%; height: 100vh; display: flex; flex-direction: column; overflow: hidden;">
+<section id="pos-layout" class="forms pos-section hidden-print" style="width: 100%; height: 100vh; display: none !important; flex-direction: column; overflow: hidden;">
     <div class="container-fluid" style="padding-left: 16px; padding-right: 16px; max-width: 100%; width: 100%; height: 100%; display: flex; flex-direction: column; overflow: hidden;">
         <!-- Modern Header Section -->
         <div class="pos-header-modern" style="flex-shrink: 0;">
@@ -3118,6 +3230,14 @@
                             <div class="pos-cart-table-header-col subtotal">Subtotal</div>
                         </div>
                         <div class="pos-cart-items" id="pos-cart-items">
+                            <!-- Empty cart message -->
+                            <div class="pos-cart-empty" id="pos-cart-empty">
+                                <svg class="pos-cart-empty-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M3 6C3 5.80109 3.07902 5.61032 3.21967 5.46967C3.36032 5.32902 3.55109 5.25 3.75 5.25H20.25C20.4489 5.25 20.6397 5.32902 20.7803 5.46967C20.921 5.61032 21 5.80109 21 6C21 6.19891 20.921 6.38968 20.7803 6.53033C20.6397 6.67098 20.4489 6.75 20.25 6.75H3.75C3.55109 6.75 3.36032 6.67098 3.21967 6.53033C3.07902 6.38968 3 6.19891 3 6ZM3.75 12.75H10.5C10.6989 12.75 10.8897 12.671 11.0303 12.5303C11.171 12.3897 11.25 12.1989 11.25 12C11.25 11.8011 11.171 11.6103 11.0303 11.4697C10.8897 11.329 10.6989 11.25 10.5 11.25H3.75C3.55109 11.25 3.36032 11.329 3.21967 11.4697C3.07902 11.6103 3 11.8011 3 12C3 12.1989 3.07902 12.3897 3.21967 12.5303C3.36032 12.671 3.55109 12.75 3.75 12.75ZM12 17.25H3.75C3.55109 17.25 3.36032 17.329 3.21967 17.4697C3.07902 17.6103 3 17.8011 3 18C3 18.1989 3.07902 18.3897 3.21967 18.5303C3.36032 18.671 3.55109 18.75 3.75 18.75H12C12.1989 18.75 12.3897 18.671 12.5303 18.5303C12.671 18.3897 12.75 18.1989 12.75 18C12.75 17.8011 12.671 17.6103 12.5303 17.4697C12.3897 17.329 12.1989 17.25 12 17.25ZM22.2806 17.4694L20.3775 15.5625C20.8891 14.787 21.0947 13.8493 20.9543 12.9309C20.814 12.0125 20.3377 11.1789 19.6179 10.5916C18.898 10.0044 17.9857 9.70522 17.0579 9.75216C16.13 9.7991 15.2526 10.1888 14.5957 10.8457C13.9388 11.5026 13.5491 12.38 13.5022 13.3079C13.4552 14.2357 13.7544 15.148 14.3416 15.8679C14.9289 16.5877 15.7625 17.064 16.6809 17.2043C17.5993 17.3447 18.537 17.1391 19.3125 16.6275L21.2156 18.5306C21.3564 18.6714 21.5472 18.7504 21.7463 18.7504C21.9453 18.7504 22.1361 18.6714 22.2769 18.5306C22.4176 18.3899 22.4967 18.199 22.4967 18C22.4967 17.801 22.4176 17.6101 22.2769 17.4694H22.2806Z" fill="#049228"/>
+                                </svg>
+                                <div class="pos-cart-empty-title">Start adding items to the cart</div>
+                                <div class="pos-cart-empty-subtitle">Purchased items will appear here</div>
+                            </div>
                             <!-- Legacy table for functionality (hidden) -->
                             <div class="table-responsive transaction-list" style="display: none;">
                         <table id="myTable" class="table table-hover table-striped order-list table-fixed">
@@ -3149,8 +3269,8 @@
                             </div>
                             <div class="pos-add-coupon-btn" id="add-coupon-btn">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px; flex-shrink: 0;">
-                                    <path d="M4.16675 10H15.8334" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M10 4.1665V15.8332" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M4.16675 10H15.8334" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M10 4.1665V15.8332" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                                 <span>Add Coupon</span>
                             </div>
@@ -10033,13 +10153,24 @@ $(document).ready(function() {
     function updateModernCartDisplay() {
         var $cartItems = $('#tbody-id tr');
         var $modernCart = $('#pos-cart-items');
+        var $emptyCart = $('#pos-cart-empty');
+        var $cartSummary = $('.pos-cart-summary');
         
         // Clear existing modern cart items (except the hidden legacy table)
         $modernCart.find('.pos-cart-item-modern').remove();
         
         if ($cartItems.length === 0) {
+            // Show empty cart message
+            $emptyCart.addClass('show');
+            // Hide cart summary
+            $cartSummary.hide();
             return;
         }
+        
+        // Hide empty cart message
+        $emptyCart.removeClass('show');
+        // Show cart summary
+        $cartSummary.show();
         
         $cartItems.each(function(index) {
             var $row = $(this);
@@ -10352,6 +10483,57 @@ $(document).ready(function() {
         } else {
             document.exitFullscreen();
         }
+    });
+    
+    // ========== Page Loader ==========
+    var pageLoaderHidden = false;
+    
+    function hidePageLoader() {
+        if (pageLoaderHidden) return;
+        pageLoaderHidden = true;
+        
+        var $loader = $('#pos-page-loader');
+        var $layout = $('#pos-layout');
+        
+        // Ensure layout is still hidden
+        $layout.css('display', 'none');
+        
+        // Wait for all scripts and initializations to complete
+        setTimeout(function() {
+            // Add loaded class to layout and show it
+            $layout.addClass('loaded').css('display', 'flex');
+            
+            // Hide loader after a short delay to ensure smooth transition
+            setTimeout(function() {
+                $loader.addClass('hidden');
+                // Remove loader from DOM after animation
+                setTimeout(function() {
+                    $loader.remove();
+                }, 300);
+            }, 100);
+        }, 1200);
+    }
+    
+    // Wait for all resources to load
+    function initPageLoader() {
+        // Always wait for window load event to ensure everything is loaded
+        if (document.readyState === 'complete') {
+            // Page already loaded, but wait for all scripts and async operations
+            setTimeout(hidePageLoader, 1500);
+        } else {
+            // Wait for window load event (includes images, stylesheets, etc.)
+            $(window).on('load', function() {
+                setTimeout(hidePageLoader, 1500);
+            });
+        }
+    }
+    
+    // Initialize loader hide logic - wait for document ready
+    $(document).ready(function() {
+        // Ensure layout is hidden
+        $('#pos-layout').css('display', 'none');
+        // Initialize loader
+        initPageLoader();
     });
     
 });
