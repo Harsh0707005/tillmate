@@ -1451,6 +1451,7 @@
         width: 16px;
         height: 16px;
         flex-shrink: 0;
+        pointer-events: none;
     }
     .pos-qty-value {
         display: flex;
@@ -9856,6 +9857,8 @@ $(document).ready(function() {
         
         $cartItems.each(function(index) {
             var $row = $(this);
+            // Get the actual DOM index of the row within tbody
+            var rowIndex = $row.index();
             var productName = $row.find('.product-title strong').first().text().trim() || $row.find('.product-title').text().trim() || $row.find('td:first').text().trim();
             var price = $row.find('td.product-price').text().trim() || $row.find('td').eq(1).text().trim();
             var qty = $row.find('.qty').val() || '1';
@@ -9880,7 +9883,7 @@ $(document).ready(function() {
                 '<div class="pos-cart-item-info">' +
                     '<div class="pos-cart-item-name">' + escapeHtml(productName) + '</div>' +
                     (stock ? '<div class="pos-cart-item-stock">Stock: ' + escapeHtml(stock) + '</div>' : '') +
-                    '<div class="pos-cart-item-note" data-row="' + index + '">' +
+                    '<div class="pos-cart-item-note" data-row="' + rowIndex + '">' +
                         '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">' +
                             '<path d="M3.33337 8H12.6667" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
                             '<path d="M8.00012 3.3335V12.6668" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
@@ -9892,20 +9895,20 @@ $(document).ready(function() {
                     '<div class="pos-cart-item-price">' + escapeHtml(price) + '</div>' +
                     '<div class="pos-cart-item-qty">' +
                         '<div class="pos-qty-controls">' +
-                            '<div class="pos-qty-btn minus-btn" data-row="' + index + '">' +
+                            '<div class="pos-qty-btn minus-btn" data-row="' + rowIndex + '">' +
                                 '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="1" viewBox="0 0 12 1" fill="none">' +
                                     '<path d="M12 0.5C12 0.632609 11.9473 0.759786 11.8536 0.853554C11.7598 0.947323 11.6326 1 11.5 1H0.5C0.367392 1 0.240215 0.947323 0.146447 0.853554C0.0526785 0.759786 0 0.632609 0 0.5C0 0.367392 0.0526785 0.240215 0.146447 0.146447C0.240215 0.0526786 0.367392 0 0.5 0H11.5C11.6326 0 11.7598 0.0526786 11.8536 0.146447C11.9473 0.240215 12 0.367392 12 0.5Z" fill="#030712"/>' +
                                 '</svg>' +
                             '</div>' +
                             '<div class="pos-qty-value">' + escapeHtml(qty) + '</div>' +
-                            '<div class="pos-qty-btn plus-btn" data-row="' + index + '">' +
+                            '<div class="pos-qty-btn plus-btn" data-row="' + rowIndex + '">' +
                                 '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">' +
                                     '<path d="M3.33325 8H12.6666" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
                                     '<path d="M8 3.3335V12.6668" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
                                 '</svg>' +
                             '</div>' +
                         '</div>' +
-                        '<div class="pos-cart-item-remove remove-btn" data-row="' + index + '">Remove</div>' +
+                        '<div class="pos-cart-item-remove remove-btn" data-row="' + rowIndex + '">Remove</div>' +
                     '</div>' +
                     '<div class="pos-cart-item-subtotal">' + escapeHtml(subtotal) + '</div>' +
                 '</div>' +
@@ -9936,53 +9939,151 @@ $(document).ready(function() {
     setInterval(updateModernCartDisplay, 3000);
     
     // ========== Quantity Controls ==========
-    $(document).on('click', '.pos-qty-btn.minus-btn', function(e) {
+    $(document).on('click mousedown', '.pos-qty-btn.minus-btn', function(e) {
         e.preventDefault();
         e.stopPropagation();
-        var rowIndex = $(this).data('row');
-        var $row = $('#tbody-id tr').eq(rowIndex);
-        if ($row.length === 0) return;
+        e.stopImmediatePropagation();
         
-        var $qtyInput = $row.find('.qty');
-        var currentQty = parseFloat($qtyInput.val()) || 1;
-        if (currentQty > 1) {
-            $qtyInput.val(currentQty - 1).trigger('change');
-            // Also trigger keyup to ensure calculation
-            $qtyInput.trigger('keyup');
+        var $btn = $(this);
+        var rowIndex = parseInt($btn.data('row'), 10);
+        if (isNaN(rowIndex)) {
+            rowIndex = parseInt($btn.closest('.pos-cart-item-modern').find('[data-row]').first().data('row'), 10);
         }
+        
+        var $row = $('#tbody-id tr').eq(rowIndex);
+        if ($row.length === 0) {
+            // Fallback: try with table.order-list selector
+            $row = $('table.order-list tbody tr').eq(rowIndex);
+        }
+        if ($row.length === 0) return false;
+        
+        // Check current quantity
+        var $qtyInput = $row.find('.qty');
+        if ($qtyInput.length === 0) return false;
+        var currentQty = parseFloat($qtyInput.val()) || 1;
+        
+        // If quantity is 1, remove the item from cart
+        if (currentQty <= 1) {
+            var $deleteBtn = $row.find('.ibtnDel');
+            if ($deleteBtn.length) {
+                $deleteBtn.trigger('click');
+            } else {
+                // Fallback: remove the row directly
+                $row.remove();
+                if (typeof calculateTotal === 'function') {
+                    calculateTotal();
+                }
+            }
+            setTimeout(updateModernCartDisplay, 200);
+            return false;
+        }
+        
+        // If quantity > 1, directly manipulate and trigger existing logic
+        var newQty = currentQty - 1;
+        $qtyInput.val(newQty);
+        
+        // Trigger the existing minus button logic by setting rowindex and calling checkQuantity/checkDiscount
+        var actualRowIndex = $row.index();
+        if (typeof rowindex !== 'undefined') {
+            window.rowindex = actualRowIndex;
+        }
+        
+        // Check if variant and call appropriate function
+        if (typeof is_variant !== 'undefined' && is_variant[actualRowIndex]) {
+            if (typeof checkQuantity === 'function') {
+                checkQuantity(String(newQty), true);
+            } else {
+                $qtyInput.trigger('change').trigger('keyup');
+            }
+        } else {
+            if (typeof checkDiscount === 'function') {
+                checkDiscount(newQty, '3');
+            } else {
+                $qtyInput.trigger('change').trigger('keyup');
+            }
+        }
+        
+        // Update the modern cart display
+        setTimeout(updateModernCartDisplay, 100);
+        return false;
     });
     
-    $(document).on('click', '.pos-qty-btn.plus-btn', function(e) {
+    $(document).on('click mousedown', '.pos-qty-btn.plus-btn', function(e) {
         e.preventDefault();
         e.stopPropagation();
-        var rowIndex = $(this).data('row');
+        e.stopImmediatePropagation();
+        
+        var $btn = $(this);
+        var rowIndex = parseInt($btn.data('row'), 10);
+        if (isNaN(rowIndex)) {
+            rowIndex = parseInt($btn.closest('.pos-cart-item-modern').find('[data-row]').first().data('row'), 10);
+        }
+        
         var $row = $('#tbody-id tr').eq(rowIndex);
-        if ($row.length === 0) return;
+        if ($row.length === 0) {
+            // Fallback: try with table.order-list selector
+            $row = $('table.order-list tbody tr').eq(rowIndex);
+        }
+        if ($row.length === 0) return false;
         
         var $qtyInput = $row.find('.qty');
+        if ($qtyInput.length === 0) return false;
         var currentQty = parseFloat($qtyInput.val()) || 1;
-        $qtyInput.val(currentQty + 1).trigger('change');
-        // Also trigger keyup to ensure calculation
-        $qtyInput.trigger('keyup');
+        var newQty = currentQty + 1;
+        
+        // Directly manipulate and trigger existing logic
+        $qtyInput.val(newQty);
+        
+        // Trigger the existing plus button logic by setting rowindex and calling checkQuantity/checkDiscount
+        var actualRowIndex = $row.index();
+        if (typeof rowindex !== 'undefined') {
+            window.rowindex = actualRowIndex;
+        }
+        
+        // Check if variant and call appropriate function
+        if (typeof is_variant !== 'undefined' && is_variant[actualRowIndex]) {
+            if (typeof checkQuantity === 'function') {
+                checkQuantity(String(newQty), true);
+            } else {
+                $qtyInput.trigger('change').trigger('keyup');
+            }
+        } else {
+            if (typeof checkDiscount === 'function') {
+                checkDiscount(newQty, true);
+            } else {
+                $qtyInput.trigger('change').trigger('keyup');
+            }
+        }
+        
+        // Update the modern cart display
+        setTimeout(updateModernCartDisplay, 100);
+        return false;
     });
     
     // ========== Remove Item ==========
     $(document).on('click', '.pos-cart-item-remove.remove-btn', function(e) {
         e.preventDefault();
         e.stopPropagation();
-        var rowIndex = $(this).data('row');
+        var rowIndex = parseInt($(this).data('row'), 10);
         var $row = $('#tbody-id tr').eq(rowIndex);
+        if ($row.length === 0) {
+            // Fallback: try with table.order-list selector
+            $row = $('table.order-list tbody tr').eq(rowIndex);
+        }
         if ($row.length === 0) return;
         
         var $deleteBtn = $row.find('.ibtnDel');
         if ($deleteBtn.length) {
             $deleteBtn.trigger('click');
+            // Update the modern cart display after removal
+            setTimeout(updateModernCartDisplay, 200);
         } else {
             // Fallback: remove the row directly
             $row.remove();
             if (typeof calculateTotal === 'function') {
                 calculateTotal();
             }
+            setTimeout(updateModernCartDisplay, 100);
         }
     });
     
