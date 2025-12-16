@@ -3558,7 +3558,7 @@
     .product-page-title {
         align-self: stretch;
         color: var(--text-black-900, #000);
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-family: "Public Sans";
         font-size: 28px;
         font-style: normal;
         font-weight: 500;
@@ -6423,15 +6423,230 @@
 
     /* Mobile View Styles */
     @media (max-width: 768px) {
+        /* Main Navbar - Mobile Fixes - Single Row */
+        header.container-fluid {
+            height: 56px;
+            min-height: 56px;
+            padding: 8px 12px;
+            flex-wrap: nowrap;
+            overflow: hidden;
+        }
+        
+        nav.navbar {
+            width: 100%;
+            flex-wrap: nowrap;
+            gap: 6px;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        nav.navbar > .d-flex {
+            flex: 0 0 auto;
+            min-width: 0;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        
+        nav.navbar > .d-flex .menu-btn {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            padding: 0;
+        }
+        
+        nav.navbar > .d-flex .menu-btn i {
+            font-size: 14px;
+        }
+        
+        /* Mobile Logo - appears beside hamburger */
+        nav.navbar > .d-flex .navbar-logo-mobile {
+            display: block !important;
+            flex-shrink: 0;
+            height: 32px;
+            width: auto;
+            max-width: 100px;
+            margin-left: 0;
+            text-decoration: none;
+        }
+        
+        nav.navbar > .d-flex .navbar-logo-mobile img {
+            height: 100%;
+            width: auto;
+            max-height: 32px;
+            object-fit: contain;
+            display: block;
+        }
+        
+        nav.navbar > .d-flex .navbar-logo-mobile span {
+            display: block;
+            line-height: 32px;
+        }
+        
+        nav.navbar > .d-flex .ml-3 {
+            display: none !important;
+        }
+        
+        nav.navbar .nav-menu {
+            flex: 0 0 auto;
+            width: auto;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 0;
+            flex-wrap: nowrap;
+            margin-left: auto;
+            overflow: visible;
+        }
+        
+        /* nav.navbar .nav-menu .nav-item {
+            margin: 0;
+            flex-shrink: 0;
+        } */
+        
+        nav.navbar .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item) {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            padding: 0;
+        }
+        
+        nav.navbar .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item) i {
+            font-size: 13px;
+        }
+        
+        nav.navbar .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item) svg {
+            width: 14px;
+            height: 14px;
+        }
+        
+        nav.navbar .nav-menu .btn-pos {
+            height: 28px;
+            padding: 0 8px;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+        
+        nav.navbar .nav-menu .btn-pos span {
+            display: none;
+        }
+        
+        nav.navbar .nav-menu .btn-pos svg {
+            width: 14px;
+            height: 14px;
+        }
+        
+        nav.navbar .nav-menu .dropdown > a {
+            height: 28px;
+            padding: 0 8px;
+            font-size: 11px;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+        
+        nav.navbar .nav-menu .dropdown > a svg {
+            width: 12px;
+            height: 12px;
+            margin-left: 2px;
+        }
+        
+        nav.navbar .nav-menu .nav-item.dropdown > a {
+            padding: 0 6px;
+            font-size: 11px;
+            height: 28px;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+        
+        nav.navbar .nav-menu .nav-item.dropdown > a i {
+            font-size: 12px;
+            margin-right: 4px;
+        }
+        
+        nav.navbar .nav-menu .nav-item.dropdown > a span {
+            display: none;
+        }
+        
+        nav.navbar .nav-menu .nav-item.dropdown > a .fa-angle-down {
+            font-size: 10px;
+            margin-left: 2px;
+        }
+        
+        /* Hide "Add New" dropdown on mobile - it's a div.dropdown, not nav-item */
+        nav.navbar .nav-menu > .dropdown {
+            display: none !important;
+        }
+        
+        /* Hide user profile dropdown on mobile - it's the last nav-item.dropdown */
+        nav.navbar .nav-menu .nav-item.dropdown:last-child {
+            display: none !important;
+        }
+        
+        nav.navbar .dropdown-menu {
+            position: absolute;
+            right: 0;
+            left: auto;
+            margin-top: 8px;
+            min-width: 180px;
+            z-index: 1000;
+        }
+        
+        /* Breadcrumb Section - Mobile */
+        .breadcrumb-section {
+            padding: 8px 16px !important;
+            font-size: 11px !important;
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+        }
+        
+        /* Ensure navbar doesn't overlap with breadcrumb */
+        .page {
+            padding-top: 0;
+        }
+        
+        header.container-fluid {
+            position: relative;
+            z-index: 100;
+        }
+        
+        /* Prevent any overflow issues */
+        nav.navbar * {
+            box-sizing: border-box;
+        }
+        
+        /* Ensure all navbar content fits in one row */
+        @media (max-width: 480px) {
+            nav.navbar > .d-flex .ml-3 {
+                max-width: 60px;
+                font-size: 11px;
+            }
+            
+            nav.navbar .nav-menu {
+                gap: 3px;
+            }
+            
+            nav.navbar .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item) {
+                width: 26px;
+                height: 26px;
+            }
+            
+            nav.navbar .nav-menu .dropdown > a,
+            nav.navbar .nav-menu .btn-pos,
+            nav.navbar .nav-menu .nav-item.dropdown > a {
+                height: 26px;
+                padding: 0 6px;
+                font-size: 10px;
+            }
+        }
+        
         /* Product Page Header - Mobile */
         .product-page-header {
             display: flex;
-            padding: 20px;
+            padding: 16px;
             flex-direction: row;
             flex-wrap: wrap;
             justify-content: flex-start;
-            align-items: flex-start;
-            gap: 20px;
+            align-items: center;
+            gap: 12px;
             align-self: stretch;
         }
 
@@ -6439,49 +6654,54 @@
         .product-page-header-content {
             width: 100%;
             flex: 0 0 100%;
+            order: 1;
         }
 
         /* Product Page Title - Mobile */
         .product-page-title {
             align-self: stretch;
             color: var(--text-black-900, #000);
-            font-family: Geist;
+            font-family: "Public Sans";
             font-size: 28px;
             font-style: normal;
             font-weight: 500;
             line-height: 120%; /* 33.6px */
             letter-spacing: -0.56px;
+            margin: 0;
         }
 
         /* Import CSV Button - Mobile */
         .product-import-btn {
             display: flex;
-            height: 40px;
-            padding: 0 20px;
+            height: 36px;
+            padding: 0 16px;
             justify-content: center;
             align-items: center;
-            gap: 8px;
-            flex: 1 0 0;
-            border-radius: 10px;
+            gap: 6px;
+            flex: 1 1 calc(50% - 6px);
+            min-width: 0;
+            border-radius: 8px;
             border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
             background: var(--text-black-900, #000);
             box-shadow: 0 0 0 1px #000, 0 0 0 2px #000, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
             color: var(--Greyscale-0, #FFF);
             text-align: center;
             font-family: "Public Sans";
-            font-size: 14px;
+            font-size: 13px;
             font-style: normal;
             font-weight: 500;
             line-height: normal;
-            letter-spacing: -0.14px;
+            letter-spacing: -0.13px;
             border: none;
             border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+            order: 2;
+            white-space: nowrap;
         }
 
         .product-import-btn svg {
             display: flex;
-            width: 20px;
-            height: 20px;
+            width: 16px;
+            height: 16px;
             justify-content: center;
             align-items: center;
             flex-shrink: 0;
@@ -6490,25 +6710,32 @@
         /* Add Product Button - Mobile */
         .product-add-btn {
             display: flex;
-            height: 40px;
-            padding: 0 20px;
+            height: 36px;
+            padding: 0 16px;
             justify-content: center;
             align-items: center;
-            gap: 8px;
-            flex: 1 0 0;
-            border-radius: 10px;
+            gap: 6px;
+            flex: 1 1 calc(50% - 6px);
+            min-width: 0;
+            border-radius: 8px;
             border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
             background: var(--Primary-500---Base, #2D71F8);
             box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+            order: 3;
+            white-space: nowrap;
         }
 
         .product-add-btn svg {
             display: flex;
-            width: 20px;
-            height: 20px;
+            width: 16px;
+            height: 16px;
             justify-content: center;
             align-items: center;
             flex-shrink: 0;
+        }
+        
+        .product-add-btn span {
+            font-size: 13px;
         }
 
         /* Product Navigation Container - Mobile */
@@ -6526,7 +6753,7 @@
             content: "Product List";
             display: block;
             color: var(--Greyscale-900, #030712);
-            font-family: Geist;
+            font-family: "Public Sans";
             font-size: 16px;
             font-style: normal;
             font-weight: 500;
@@ -7584,6 +7811,11 @@
     /* Hide bottom sheets on desktop */
     @media (min-width: 769px) {
         .mobile-bottom-sheet {
+            display: none !important;
+        }
+        
+        /* Hide mobile logo on desktop */
+        nav.navbar > .d-flex .navbar-logo-mobile {
             display: none !important;
         }
     }

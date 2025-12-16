@@ -310,6 +310,13 @@
       font-size: 16px;
     }
     
+    nav.navbar a.menu-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: #030712;
+    }
+    
     .nav-menu {
       display: flex;
       align-items: center;
@@ -318,7 +325,7 @@
     }
     
     .nav-menu .nav-item {
-      margin: 0;
+      margin: 8px;
     }
     
     .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item) {
@@ -484,6 +491,10 @@
     
     .dark-mode nav.navbar a.menu-btn i,
     .dark-mode .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item) i {
+      color: #d0d2d6;
+    }
+    
+    .dark-mode nav.navbar a.menu-btn svg {
       color: #d0d2d6;
     }
     
@@ -674,7 +685,18 @@
     <header class="container-fluid">
       <nav class="navbar">
         <div class="d-flex align-items-center">
-        <a id="toggle-btn" href="#" class="menu-btn"><i class="fa fa-bars"> </i></a>
+        <a id="toggle-btn" href="#" class="menu-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M13.3337 4H2.66699M11.3337 8H2.66699M9.33366 12H2.66699" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+          <a href="{{url('/dashboard') }}" class="navbar-logo-mobile d-md-none" style="display: none;">
+            @if($general_setting->site_logo)
+            <img src="{{url('logo', $general_setting->site_logo)}}" alt="{{$general_setting->site_title}}">
+            @else
+            <span style="font-size: 14px; font-weight: 600; color: #030712;">{{$general_setting->site_title}}</span>
+            @endif
+          </a>
           <span class="ml-3" style="font-size: 16px; font-weight: 500; color: #030712;">Overview</span>
         </div>
 
