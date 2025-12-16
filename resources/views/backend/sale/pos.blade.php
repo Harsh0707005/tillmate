@@ -1451,7 +1451,6 @@
         width: 16px;
         height: 16px;
         flex-shrink: 0;
-        pointer-events: none;
     }
     .pos-qty-value {
         display: flex;
@@ -1860,7 +1859,8 @@
         display: flex;
         gap: 12px;
         margin-top: 12px;
-        flex-shrink: 0;
+        flex-shrink: 1;
+        min-height: 0;
     }
     .pos-hold-btn {
         flex: 1;
@@ -1909,6 +1909,187 @@
         font-weight: 500;
         color: #B22E23;
         letter-spacing: -0.16px;
+    }
+    
+    /* Toggle button for action buttons */
+    .pos-action-toggle-btn {
+        display: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #2D71F8;
+        border: 2px solid #1F75F6;
+        box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        margin: 8px auto 8px;
+        transition: all 0.2s;
+        flex-shrink: 0;
+    }
+    .pos-action-toggle-btn:hover {
+        background: #1F75F6;
+        transform: translateY(-1px);
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15);
+    }
+    .pos-action-toggle-btn svg {
+        width: 20px;
+        height: 20px;
+        transition: transform 0.3s;
+    }
+    .pos-action-toggle-btn.expanded svg {
+        transform: rotate(180deg);
+    }
+    
+    /* Hide action buttons when height < 750px */
+    @media (max-height: 750px) {
+        .pos-action-buttons {
+            display: none !important;
+        }
+        .pos-action-buttons.show {
+            display: flex !important;
+        }
+        .pos-action-toggle-btn {
+            display: flex !important;
+        }
+    }
+    
+    /* Ensure toggle button is hidden on larger screens */
+    @media (min-height: 751px) {
+        .pos-action-toggle-btn {
+            display: none !important;
+        }
+        .pos-action-buttons {
+            display: flex !important;
+        }
+    }
+    
+    /* Responsive sizing for action buttons based on viewport height */
+    @media (max-height: 900px) {
+        .pos-action-buttons {
+            gap: 8px;
+            margin-top: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .pos-action-card {
+            aspect-ratio: 157/140;
+            min-width: 100px;
+            padding: 16px 12px;
+            gap: 6px;
+        }
+        .pos-action-card svg {
+            width: 18px !important;
+            height: 18px !important;
+        }
+        .pos-action-card-title {
+            font-size: 14px;
+        }
+        .pos-action-card-subtitle {
+            font-size: 11px;
+        }
+        .pos-action-buttons-row {
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .pos-hold-btn,
+        .pos-cancel-btn {
+            height: 42px;
+            gap: 6px;
+        }
+        .pos-hold-btn svg,
+        .pos-cancel-btn svg {
+            width: 18px !important;
+            height: 18px !important;
+        }
+        .pos-hold-btn span,
+        .pos-cancel-btn span {
+            font-size: 14px;
+        }
+    }
+    
+    @media (max-height: 800px) {
+        .pos-action-buttons {
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .pos-action-card {
+            aspect-ratio: 157/130;
+            min-width: 90px;
+            padding: 12px 10px;
+            gap: 4px;
+        }
+        .pos-action-card svg {
+            width: 16px !important;
+            height: 16px !important;
+        }
+        .pos-action-card-title {
+            font-size: 12px;
+        }
+        .pos-action-card-subtitle {
+            font-size: 10px;
+        }
+        .pos-action-buttons-row {
+            gap: 6px;
+            margin-top: 6px;
+        }
+        .pos-hold-btn,
+        .pos-cancel-btn {
+            height: 38px;
+            gap: 5px;
+        }
+        .pos-hold-btn svg,
+        .pos-cancel-btn svg {
+            width: 16px !important;
+            height: 16px !important;
+        }
+        .pos-hold-btn span,
+        .pos-cancel-btn span {
+            font-size: 13px;
+        }
+    }
+    
+    @media (max-height: 700px) {
+        .pos-action-buttons {
+            gap: 4px;
+            margin-top: 8px;
+            max-height: 160px;
+            overflow-y: auto;
+        }
+        .pos-action-card {
+            aspect-ratio: 157/120;
+            min-width: 80px;
+            padding: 10px 8px;
+            gap: 3px;
+        }
+        .pos-action-card svg {
+            width: 14px !important;
+            height: 14px !important;
+        }
+        .pos-action-card-title {
+            font-size: 11px;
+        }
+        .pos-action-card-subtitle {
+            font-size: 9px;
+        }
+        .pos-action-buttons-row {
+            gap: 4px;
+            margin-top: 4px;
+        }
+        .pos-hold-btn,
+        .pos-cancel-btn {
+            height: 34px;
+            gap: 4px;
+        }
+        .pos-hold-btn svg,
+        .pos-cancel-btn svg {
+            width: 14px !important;
+            height: 14px !important;
+        }
+        .pos-hold-btn span,
+        .pos-cancel-btn span {
+            font-size: 12px;
+        }
     }
     
     /* Customer Modal Modern UI - Matching Category Modal */
@@ -3031,6 +3212,11 @@
                             <div class="pos-action-card-title">See Today's Sale & Profit</div>
                         </div>
                     </div>
+                    <button type="button" class="pos-action-toggle-btn" id="pos-action-toggle-btn" aria-label="Toggle action buttons">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 12.5L10 7.5L15 12.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
                     <div class="pos-action-buttons-row">
                         <div class="pos-hold-btn" id="draft-btn-modern">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px;">
@@ -9938,28 +10124,68 @@ $(document).ready(function() {
     // Periodic update to catch any missed changes
     setInterval(updateModernCartDisplay, 3000);
     
-    // ========== Quantity Controls ==========
-    $(document).on('click mousedown', '.pos-qty-btn.minus-btn', function(e) {
+    // ========== Action Buttons Toggle ==========
+    function checkActionButtonsVisibility() {
+        var windowHeight = window.innerHeight;
+        var $toggleBtn = $('#pos-action-toggle-btn');
+        var $actionButtons = $('.pos-action-buttons');
+        
+        if (windowHeight < 750) {
+            // On small screens, toggle button should be visible
+            // Action buttons hidden by default via CSS
+            $toggleBtn.css('display', 'flex');
+        } else {
+            // On larger screens, hide toggle button and show action buttons
+            $toggleBtn.css('display', 'none');
+            $actionButtons.css('display', 'flex').addClass('show');
+        }
+    }
+    
+    // Toggle action buttons visibility
+    $(document).on('click', '#pos-action-toggle-btn', function(e) {
         e.preventDefault();
         e.stopPropagation();
-        e.stopImmediatePropagation();
+        var $actionButtons = $('.pos-action-buttons');
+        var $toggleBtn = $(this);
         
-        var $btn = $(this);
-        var rowIndex = parseInt($btn.data('row'), 10);
-        if (isNaN(rowIndex)) {
-            rowIndex = parseInt($btn.closest('.pos-cart-item-modern').find('[data-row]').first().data('row'), 10);
+        if ($actionButtons.hasClass('show')) {
+            $actionButtons.removeClass('show').slideUp(200);
+            $toggleBtn.removeClass('expanded');
+        } else {
+            $actionButtons.addClass('show').slideDown(200);
+            $toggleBtn.addClass('expanded');
         }
-        
+    });
+    
+    // Check on window resize with debounce
+    var resizeTimer;
+    $(window).on('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function() {
+            checkActionButtonsVisibility();
+        }, 100);
+    });
+    
+    // Initial check
+    $(document).ready(function() {
+        checkActionButtonsVisibility();
+    });
+    
+    // ========== Quantity Controls ==========
+    $(document).on('click', '.pos-qty-btn.minus-btn', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var rowIndex = parseInt($(this).data('row'), 10);
         var $row = $('#tbody-id tr').eq(rowIndex);
         if ($row.length === 0) {
             // Fallback: try with table.order-list selector
             $row = $('table.order-list tbody tr').eq(rowIndex);
         }
-        if ($row.length === 0) return false;
+        if ($row.length === 0) return;
         
         // Check current quantity
         var $qtyInput = $row.find('.qty');
-        if ($qtyInput.length === 0) return false;
+        if ($qtyInput.length === 0) return;
         var currentQty = parseFloat($qtyInput.val()) || 1;
         
         // If quantity is 1, remove the item from cart
@@ -9975,89 +10201,45 @@ $(document).ready(function() {
                 }
             }
             setTimeout(updateModernCartDisplay, 200);
-            return false;
+            return;
         }
         
-        // If quantity > 1, directly manipulate and trigger existing logic
-        var newQty = currentQty - 1;
-        $qtyInput.val(newQty);
-        
-        // Trigger the existing minus button logic by setting rowindex and calling checkQuantity/checkDiscount
-        var actualRowIndex = $row.index();
-        if (typeof rowindex !== 'undefined') {
-            window.rowindex = actualRowIndex;
-        }
-        
-        // Check if variant and call appropriate function
-        if (typeof is_variant !== 'undefined' && is_variant[actualRowIndex]) {
-            if (typeof checkQuantity === 'function') {
-                checkQuantity(String(newQty), true);
-            } else {
-                $qtyInput.trigger('change').trigger('keyup');
-            }
+        // If quantity > 1, trigger the existing minus button to ensure all logic runs (variants, discounts, etc.)
+        var $minusBtn = $row.find('.minus');
+        if ($minusBtn.length) {
+            $minusBtn.trigger('click');
         } else {
-            if (typeof checkDiscount === 'function') {
-                checkDiscount(newQty, '3');
-            } else {
-                $qtyInput.trigger('change').trigger('keyup');
-            }
+            // Fallback: directly manipulate if button doesn't exist
+            $qtyInput.val(currentQty - 1).trigger('change').trigger('keyup');
         }
-        
         // Update the modern cart display
         setTimeout(updateModernCartDisplay, 100);
-        return false;
     });
     
-    $(document).on('click mousedown', '.pos-qty-btn.plus-btn', function(e) {
+    $(document).on('click', '.pos-qty-btn.plus-btn', function(e) {
         e.preventDefault();
         e.stopPropagation();
-        e.stopImmediatePropagation();
-        
-        var $btn = $(this);
-        var rowIndex = parseInt($btn.data('row'), 10);
-        if (isNaN(rowIndex)) {
-            rowIndex = parseInt($btn.closest('.pos-cart-item-modern').find('[data-row]').first().data('row'), 10);
-        }
-        
+        var rowIndex = parseInt($(this).data('row'), 10);
         var $row = $('#tbody-id tr').eq(rowIndex);
         if ($row.length === 0) {
             // Fallback: try with table.order-list selector
             $row = $('table.order-list tbody tr').eq(rowIndex);
         }
-        if ($row.length === 0) return false;
+        if ($row.length === 0) return;
         
-        var $qtyInput = $row.find('.qty');
-        if ($qtyInput.length === 0) return false;
-        var currentQty = parseFloat($qtyInput.val()) || 1;
-        var newQty = currentQty + 1;
-        
-        // Directly manipulate and trigger existing logic
-        $qtyInput.val(newQty);
-        
-        // Trigger the existing plus button logic by setting rowindex and calling checkQuantity/checkDiscount
-        var actualRowIndex = $row.index();
-        if (typeof rowindex !== 'undefined') {
-            window.rowindex = actualRowIndex;
-        }
-        
-        // Check if variant and call appropriate function
-        if (typeof is_variant !== 'undefined' && is_variant[actualRowIndex]) {
-            if (typeof checkQuantity === 'function') {
-                checkQuantity(String(newQty), true);
-            } else {
-                $qtyInput.trigger('change').trigger('keyup');
-            }
+        // Trigger the existing plus button to ensure all logic runs (variants, discounts, etc.)
+        var $plusBtn = $row.find('.plus');
+        if ($plusBtn.length) {
+            $plusBtn.trigger('click');
         } else {
-            if (typeof checkDiscount === 'function') {
-                checkDiscount(newQty, true);
-            } else {
-                $qtyInput.trigger('change').trigger('keyup');
-            }
+            // Fallback: directly manipulate if button doesn't exist
+            var $qtyInput = $row.find('.qty');
+            if ($qtyInput.length === 0) return;
+            var currentQty = parseFloat($qtyInput.val()) || 1;
+            $qtyInput.val(currentQty + 1).trigger('change').trigger('keyup');
         }
-        
         // Update the modern cart display
         setTimeout(updateModernCartDisplay, 100);
-        return false;
     });
     
     // ========== Remove Item ==========
