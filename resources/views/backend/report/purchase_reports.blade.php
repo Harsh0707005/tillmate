@@ -8,7 +8,7 @@
         <!-- Purchase Reports Header -->
         <div class="purchase-reports-header">
             <h1 class="purchase-reports-title">{{__('db.Purchase Report')}}</h1>
-            <p class="purchase-reports-subtitle">{{__('db.Manage your store purchases and inventory')}}</p>
+            <p class="purchase-reports-subtitle">Manage your store purchases and inventory</p>
         </div>
 
         <!-- Tab Navigation -->
@@ -39,14 +39,14 @@
                                 <div class="purchase-reports-filter-item">
                                     <label class="purchase-reports-filter-label">{{__('db.Warehouse')}}</label>
                                     <select class="selectpicker form-control" id="daily-purchase-warehouse-id" name="warehouse_id" data-live-search="true">
-                                        <option value="0">{{__('db.All Locations')}}</option>
+                                        <option value="0">All Locations</option>
                                         @foreach($lims_warehouse_list as $warehouse)
                                         <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
                                         @endforeach
                                     </select>
                                 </div>
                                 <div class="purchase-reports-filter-item">
-                                    <label class="purchase-reports-filter-label">{{__('db.Year')}}</label>
+                                    <label class="purchase-reports-filter-label">Year</label>
                                     <select class="form-control" id="daily-purchase-year">
                                         @for($i = date('Y'); $i >= date('Y') - 5; $i--)
                                         <option value="{{$i}}" {{ $i == $year ? 'selected' : '' }}>{{$i}}</option>
@@ -108,7 +108,7 @@
                                 <div class="purchase-reports-filter-item">
                                     <label class="purchase-reports-filter-label">{{__('db.Warehouse')}}</label>
                                     <select class="selectpicker form-control" id="monthly-purchase-warehouse-id" name="warehouse_id" data-live-search="true">
-                                        <option value="0">{{__('db.All Locations')}}</option>
+                                        <option value="0">All Locations</option>
                                         @foreach($lims_warehouse_list as $warehouse)
                                         <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
                                         @endforeach
@@ -186,7 +186,7 @@
                                     </select>
                                 </div>
                                 <div class="purchase-reports-filter-item purchase-reports-filter-btn-container">
-                                    <button class="btn btn-primary purchase-reports-submit-btn" type="button" id="purchase-report-submit-btn">{{__('db.submit')}}</button>
+                                    <button class="btn btn-primary purchase-reports-submit-btn" type="button" id="purchase-report-submit-btn">Submit</button>
                                 </div>
                             </div>
                         </div>
@@ -332,6 +332,22 @@
     border-radius: 8px;
     font-size: 14px;
     font-weight: 500;
+    background: #2D71F8;
+    border: none;
+    color: #FFFFFF;
+    box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.purchase-reports-submit-btn:hover {
+    background: #1e5fd8;
+    box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.1);
+}
+
+.purchase-reports-submit-btn:active {
+    background: #1a56c4;
+    box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 2px 1px 0 rgba(16, 24, 40, 0.1);
 }
 
 /* Calendar Navigation */
