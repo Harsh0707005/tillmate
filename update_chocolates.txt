@@ -1,0 +1,33 @@
+UPDATE products SET name = 'Chocolate, Milk, White, Dark, 38%-56%' WHERE id = 25;
+UPDATE products SET name = 'Cherry Surprise (Maraschino cherries in Jamaican “whites”, white chocolate) – per doz' WHERE id = 35;
+UPDATE products SET name = 'Pineapple Paradise (Pineapple chunks in coconut rum, white chocolate & coconut flakes)' WHERE id = 38;
+UPDATE products SET name = 'Chocolate Covered Strawberries – per doz' WHERE id = 39;
+UPDATE products SET name = 'Chocolate Covered Tamarind Balls' WHERE id = 42;
+UPDATE products SET name = 'Chocolate Covered Coffee Beans' WHERE id = 49;
+UPDATE products SET name = 'Sea Salt Caramels' WHERE id = 50;
+UPDATE products SET name = 'Candy Apples – Candy / Caramel / Chocolate / Chocolate with nuts' WHERE id = 51;
+UPDATE products SET name = 'Chocolate Butter Crunch (Almond / Pecan / Scotch Bonnet / Spicy Ginger / Coffee)' WHERE id = 52;
+UPDATE products SET name = 'Bourbon Pecans' WHERE id = 86;
+UPDATE products SET name = 'Chocolate Turtles (Pecans, caramel, chocolate)' WHERE id = 87;
+UPDATE products SET name = 'Chocolate Covered Marshmallows' WHERE id = 88;
+UPDATE products SET name = 'Chocolate Covered Oreos' WHERE id = 90;
+UPDATE products SET name = 'Original Sin Truffle (with white rum)' WHERE id = 93;
+UPDATE products SET name = 'Coffee Lovers Delite Truffle (with coffee)' WHERE id = 96;
+
+INSERT INTO products (name, code, type, barcode_symbology, brand_id, category_id, unit_id, purchase_unit_id, sale_unit_id, cost, price, qty, is_active)
+SELECT 'Sangster’s Rum Cream Truffle', 'CHOCO-NEW-1', type, barcode_symbology, brand_id, category_id, unit_id, purchase_unit_id, sale_unit_id, cost, price, qty, is_active FROM products WHERE id = 25;
+
+INSERT INTO products (name, code, type, barcode_symbology, brand_id, category_id, unit_id, purchase_unit_id, sale_unit_id, cost, price, qty, is_active)
+SELECT 'Baileys Irish Cream Truffle', 'CHOCO-NEW-2', type, barcode_symbology, brand_id, category_id, unit_id, purchase_unit_id, sale_unit_id, cost, price, qty, is_active FROM products WHERE id = 25;
+
+INSERT INTO products (name, code, type, barcode_symbology, brand_id, category_id, unit_id, purchase_unit_id, sale_unit_id, cost, price, qty, is_active)
+SELECT 'Plain Chocolate Truffle', 'CHOCO-NEW-3', type, barcode_symbology, brand_id, category_id, unit_id, purchase_unit_id, sale_unit_id, cost, price, qty, is_active FROM products WHERE id = 25;
+
+INSERT INTO products (name, code, type, barcode_symbology, brand_id, category_id, unit_id, purchase_unit_id, sale_unit_id, cost, price, qty, is_active)
+SELECT 'Red Velvet Truffle', 'CHOCO-NEW-4', type, barcode_symbology, brand_id, category_id, unit_id, purchase_unit_id, sale_unit_id, cost, price, qty, is_active FROM products WHERE id = 25;
+
+INSERT INTO products (name, code, type, barcode_symbology, brand_id, category_id, unit_id, purchase_unit_id, sale_unit_id, cost, price, qty, is_active)
+SELECT 'Rum and Raisin Truffle', 'CHOCO-NEW-5', type, barcode_symbology, brand_id, category_id, unit_id, purchase_unit_id, sale_unit_id, cost, price, qty, is_active FROM products WHERE id = 25;
+
+INSERT INTO products (name, code, type, barcode_symbology, brand_id, category_id, unit_id, purchase_unit_id, sale_unit_id, cost, price, qty, is_active)
+SELECT 'St. Paddy’s Truffle (Guinness, Baileys, Black Label)', 'CHOCO-NEW-6', type, barcode_symbology, brand_id, category_id, unit_id, purchase_unit_id, sale_unit_id, cost, price, qty, is_active FROM products WHERE id = 25;

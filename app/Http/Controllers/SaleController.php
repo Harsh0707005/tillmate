@@ -1663,9 +1663,28 @@ class SaleController extends Controller
             $lims_brand_list = Cache::remember('brand_list', 60*60*24*30, function () {
                 return Brand::where('is_active',true)->get();
             });
-            $lims_category_list = Cache::remember('category_list_with_count', 60*60*24*30, function () {
-                return Category::where('is_active',true)->withCount('product')->get();
-            });
+            
+            // Get the default warehouse_id for product count calculation
+            // Check POS settings first, then fall back to first warehouse
+            $default_warehouse_id = null;
+            if($lims_pos_setting_data && $lims_pos_setting_data->warehouse_id) {
+                $default_warehouse_id = $lims_pos_setting_data->warehouse_id;
+            } elseif($lims_warehouse_list->isNotEmpty()) {
+                $default_warehouse_id = $lims_warehouse_list->first()->id;
+            }
+            
+            // Don't cache category list - fetch fresh with accurate product counts
+            // This ensures product counts match what will actually be displayed
+            $lims_category_list = Category::where('is_active', true)
+                ->withCount(['product' => function($query) use ($default_warehouse_id) {
+                    $query->where('products.is_active', true)
+                          ->join('product_warehouse', 'products.id', '=', 'product_warehouse.product_id')
+                          ->where('product_warehouse.warehouse_id', $default_warehouse_id);
+                    if(config('without_stock') == 'no') {
+                        $query->where('product_warehouse.qty', '>', 0);
+                    }
+                }])
+                ->get();
             $general_setting = DB::table('general_settings')->select('modules')->first();
             if(in_array('restaurant',explode(',',$general_setting->modules))){
                 $lims_table_list = Table::join('floors','tables.floor_id','=','floors.id')
@@ -1821,6 +1840,30 @@ class SaleController extends Controller
 
     public function getProducts($warehouse_id, $key, $cat_or_brand_id)
     {
+        \Log::info('getProducts called', [
+            'warehouse_id' => $warehouse_id,
+            'key' => $key,
+            'cat_or_brand_id' => $cat_or_brand_id,
+            'without_stock_setting' => config('without_stock')
+        ]);
+        
+        // For debugging: count total products in category before filtering
+        if ($key == 'category') {
+            $totalInCategory = Product::where('category_id', $cat_or_brand_id)
+                ->where('is_active', true)
+                ->count();
+            $inWarehouse = Product::join('product_warehouse', 'products.id', '=', 'product_warehouse.product_id')
+                ->where('products.category_id', $cat_or_brand_id)
+                ->where('products.is_active', true)
+                ->where('product_warehouse.warehouse_id', $warehouse_id)
+                ->count();
+            \Log::info('Category product counts', [
+                'category_id' => $cat_or_brand_id,
+                'total_active_in_category' => $totalInCategory,
+                'available_in_warehouse' => $inWarehouse
+            ]);
+        }
+        
         $query = Product::join('product_warehouse', 'products.id', '=', 'product_warehouse.product_id');
 
         if ($key == 'category') {
@@ -1860,7 +1903,13 @@ class SaleController extends Controller
             ->groupBy('products.id')
             ->paginate(15); // Paginate results
 
-        $data = [];
+        // Initialize data structure with empty arrays to ensure consistent response format
+        $data = [
+            'name' => [],
+            'code' => [],
+            'image' => [],
+            'category' => []
+        ];
         $index = 0;
         foreach ($lims_product_list as $product) {
             if($product->is_variant) {
@@ -1882,6 +1931,23 @@ class SaleController extends Controller
                 $index++;
             }
         }
+        
+        // Ensure data structure is always consistent, even when empty
+        if (empty($data) || !isset($data['name'])) {
+            $data = [
+                'name' => [],
+                'code' => [],
+                'image' => [],
+                'category' => []
+            ];
+        }
+        
+        \Log::info('getProducts response', [
+            'warehouse_id' => $warehouse_id,
+            'product_count' => count($data['name'] ?? []),
+            'has_products' => !empty($data['name'])
+        ]);
+        
         return response()->json([
             'data' => $data,
             'next_page_url' => $lims_product_list->nextPageUrl(), // Return the next page URL for frontend to track

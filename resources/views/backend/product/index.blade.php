@@ -2478,18 +2478,61 @@
             // Calculate position for fixed positioning
             var btnOffset = $btn.offset();
             var btnHeight = $btn.outerHeight();
+            var btnWidth = $btn.outerWidth();
+            var menuWidth = 202; // Fixed width from CSS
+            var windowWidth = $(window).width();
+            var windowHeight = $(window).height();
+            var scrollTop = $(window).scrollTop();
+            var scrollLeft = $(window).scrollLeft();
             
-            // Position dropdown absolutely relative to viewport
+            // Calculate left position - align to right edge of button
+            var leftPosition = btnOffset.left + btnWidth - menuWidth - scrollLeft;
+            
+            // Adjust if dropdown would go off-screen to the left
+            if (leftPosition < 10) {
+                leftPosition = btnOffset.left - scrollLeft + 10; // 10px margin from edge
+            }
+            
+            // Adjust if dropdown would go off-screen to the right
+            if (leftPosition + menuWidth > windowWidth - 10) {
+                leftPosition = windowWidth - menuWidth - 10; // 10px margin from edge
+            }
+            
+            // Position dropdown first (temporarily) to get its height
             $menu.css({
                 'position': 'fixed',
-                'top': (btnOffset.top + btnHeight + 4) + 'px',
-                'right': ($(window).width() - btnOffset.left - $btn.outerWidth()) + 'px',
-                'left': 'auto',
-                'bottom': 'auto'
-            });
+                'top': '0',
+                'left': leftPosition + 'px',
+                'right': 'auto',
+                'bottom': 'auto',
+                'visibility': 'hidden'
+            }).addClass('show');
             
-            // Toggle current menu
-            $menu.toggleClass('show');
+            // Get actual menu height after it's rendered
+            var menuHeight = $menu.outerHeight();
+            
+            // Calculate top position (below button with 4px gap)
+            var topPosition = btnOffset.top + btnHeight + 4 - scrollTop;
+            
+            // Adjust if dropdown would go off-screen at the bottom
+            if (topPosition + menuHeight > windowHeight - scrollTop - 10) {
+                // Position above button instead
+                topPosition = btnOffset.top - menuHeight - 4 - scrollTop;
+                // Make sure it doesn't go off-screen at the top
+                if (topPosition < 10) {
+                    topPosition = 10;
+                }
+            }
+            
+            // Apply final position
+            $menu.css({
+                'position': 'fixed',
+                'top': topPosition + 'px',
+                'left': leftPosition + 'px',
+                'right': 'auto',
+                'bottom': 'auto',
+                'visibility': 'visible'
+            });
         });
 
         // Close action menu when clicking outside
@@ -2691,18 +2734,42 @@
     });
 
     function productDetails(product, imagedata) {
-        product[11] = product[11].replace(/@/g, '"');
-        var htmltext = '';
-        var mainImageHtml = '';
-        var thumbnailsHtml = '';
+        // Parse product data if it's a string
+        if (typeof product === 'string') {
+            // Try to parse as JSON first
+            try {
+                var parsed = JSON.parse(product);
+                if (Array.isArray(parsed)) {
+                    product = parsed;
+                } else {
+                    // If not JSON array, try comma-separated string
+                    product = product.split(',');
+                }
+            } catch (e) {
+                // Not JSON, treat as comma-separated string
+                product = product.split(',');
+            }
+        }
+        // Ensure product is an array
+        if (!Array.isArray(product)) {
+            console.error('Product data is not in expected format:', product);
+            return;
+        }
         
-        // Try to get image filename from the table row if product[18] is invalid
-        var imageFilename = product[18] || '';
-        // If product[18] is just a number (like "7"), try to extract from table row
-        if(imageFilename && /^\d+$/.test(imageFilename.trim())) {
+        // Use imagedata if available, otherwise fall back to product[18]
+        var imageFilename = '';
+        if (imagedata && imagedata !== '' && imagedata !== 'null' && imagedata !== 'undefined') {
+            imageFilename = imagedata;
+        } else if (product[18] && product[18] !== '' && product[18] !== 'null' && product[18] !== 'undefined') {
+            imageFilename = product[18];
+        }
+        
+        // If imageFilename is just a number, try to extract from table row
+        if(imageFilename && /^\d+$/.test(imageFilename.toString().trim())) {
             // product[18] is just a number, not a filename
             // Try to get the image from the clicked row
-            var $clickedRow = $('tr[data-product-id="' + product[12] + '"]');
+            var productId = product[12] || '';
+            var $clickedRow = $('tr[data-product-id="' + productId + '"]');
             if($clickedRow.length) {
                 var $rowImage = $clickedRow.find('img').first();
                 if($rowImage.length) {
@@ -2718,60 +2785,131 @@
                 }
             }
         }
+        
+        // Clean up product details field
+        if (product[11]) {
+            product[11] = product[11].toString().replace(/@/g, '"');
+        }
+        
+        var htmltext = '';
+        var mainImageHtml = '';
+        var thumbnailsHtml = '';
 
+        // Helper function to check if value is available (not empty, null, undefined, 'N/A', or 'null')
+        function hasValue(index) {
+            var value = product[index];
+            if (value === undefined || value === null || value === '') {
+                return false;
+            }
+            var strValue = value.toString().trim().toUpperCase();
+            return strValue !== 'N/A' && strValue !== 'NULL' && strValue !== 'UNDEFINED';
+        }
+        
+        // Helper function to safely get array value
+        function getValue(index, defaultValue) {
+            if (!hasValue(index)) {
+                return defaultValue || '';
+            }
+            return product[index].toString();
+        }
+        
+        // Helper function to build info item HTML only if value exists
+        function buildInfoItem(label, value, isFullWidth) {
+            if (!value || value === '') {
+                return '';
+            }
+            var itemClass = isFullWidth ? 'product-details-info-item product-details-full-width' : 'product-details-info-item';
+            return '<div class="' + itemClass + '">' +
+                '<div class="product-details-info-label">' + label + '</div>' +
+                '<div class="product-details-info-value">' + value + '</div>' +
+            '</div>';
+        }
+        
         // Build product details HTML in new format
-        htmltext = '<div class="product-details-info-row">' +
-            '<div class="product-details-info-item">' +
-                '<div class="product-details-info-label">{{__("db.Type")}}</div>' +
-                '<div class="product-details-info-value">' + product[0] + '</div>' +
-            '</div>' +
-            '<div class="product-details-info-item">' +
-                '<div class="product-details-info-label">{{__("db.Code")}}</div>' +
-                '<div class="product-details-info-value">' + product[2] + '</div>' +
-            '</div>' +
-        '</div>' +
-        '<div class="product-details-info-row">' +
-            '<div class="product-details-info-item">' +
-                '<div class="product-details-info-label">{{__("db.Brand")}}</div>' +
-                '<div class="product-details-info-value">' + product[3] + '</div>' +
-            '</div>' +
-            '<div class="product-details-info-item">' +
-                '<div class="product-details-info-label">{{__("db.category")}}</div>' +
-                '<div class="product-details-info-value">' + product[4] + '</div>' +
-            '</div>' +
-        '</div>' +
-        '<div class="product-details-info-row">' +
-            '<div class="product-details-info-item">' +
-                '<div class="product-details-info-label">{{__("db.Quantity")}}</div>' +
-                '<div class="product-details-info-value">' + product[17] + '</div>' +
-            '</div>' +
-            '<div class="product-details-info-item">' +
-                '<div class="product-details-info-label">{{__("db.Price")}}</div>' +
-                '<div class="product-details-info-value">' + product[7] + '</div>' +
-            '</div>' +
-        '</div>' +
-        '<div class="product-details-info-row">' +
-            '<div class="product-details-info-item">' +
-                '<div class="product-details-info-label">{{__("db.Alert Quantity")}}</div>' +
-                '<div class="product-details-info-value">' + product[10] + '</div>' +
-            '</div>' +
-        '</div>' +
-        '<div class="product-details-info-row">' +
-            '<div class="product-details-info-item">' +
-                '<div class="product-details-info-label">{{__("db.Tax")}}</div>' +
-                '<div class="product-details-info-value">' + product[8] + '</div>' +
-            '</div>' +
-            '<div class="product-details-info-item">' +
-                '<div class="product-details-info-label">{{__("db.Tax Method")}}</div>' +
-                '<div class="product-details-info-value">' + product[9] + '</div>' +
-            '</div>' +
-        '</div>' +
-        '<div class="product-details-info-row">' +
-            '<div class="product-details-info-item product-details-full-width">' +
-                '<div class="product-details-info-label">{{__("db.Product Details")}}</div>' +
-                '<div class="product-details-info-value">' + product[11] + '</div>' +
-            '</div>' +
-        '</div>';
+        htmltext = '';
+        
+        // Product Name (always show if available)
+        var productName = getValue(1, '');
+        if (productName) {
+            htmltext += '<div class="product-details-info-row">' +
+                '<div class="product-details-info-item product-details-full-width">' +
+                    '<div class="product-details-info-label">Name</div>' +
+                    '<div class="product-details-info-value">' + productName + '</div>' +
+                '</div>' +
+            '</div>';
+        }
+        
+        // Type and Code row
+        var typeValue = getValue(0, '');
+        var codeValue = getValue(2, '');
+        if (typeValue || codeValue) {
+            htmltext += '<div class="product-details-info-row">';
+            if (typeValue) {
+                htmltext += buildInfoItem('{{__("db.Type")}}', typeValue, false);
+            }
+            if (codeValue) {
+                htmltext += buildInfoItem('{{__("db.Code")}}', codeValue, false);
+            }
+            htmltext += '</div>';
+        }
+        
+        // Brand and Category row
+        var brandValue = getValue(3, '');
+        var categoryValue = getValue(4, '');
+        if (brandValue || categoryValue) {
+            htmltext += '<div class="product-details-info-row">';
+            if (brandValue) {
+                htmltext += buildInfoItem('{{__("db.Brand")}}', brandValue, false);
+            }
+            if (categoryValue) {
+                htmltext += buildInfoItem('{{__("db.category")}}', categoryValue, false);
+            }
+            htmltext += '</div>';
+        }
+        
+        // Quantity and Price row
+        var quantityValue = getValue(17, '');
+        var priceValue = getValue(7, '');
+        if (quantityValue || priceValue) {
+            htmltext += '<div class="product-details-info-row">';
+            if (quantityValue) {
+                htmltext += buildInfoItem('{{__("db.Quantity")}}', quantityValue, false);
+            }
+            if (priceValue) {
+                htmltext += buildInfoItem('{{__("db.Price")}}', priceValue, false);
+            }
+            htmltext += '</div>';
+        }
+        
+        // Alert Quantity row (only if value exists)
+        var alertQuantityValue = getValue(10, '');
+        if (alertQuantityValue && alertQuantityValue !== '0') {
+            htmltext += '<div class="product-details-info-row">' +
+                buildInfoItem('{{__("db.Alert Quantity")}}', alertQuantityValue, false) +
+            '</div>';
+        }
+        
+        // Tax and Tax Method row
+        var taxValue = getValue(8, '');
+        var taxMethodValue = getValue(9, '');
+        if (taxValue || taxMethodValue) {
+            htmltext += '<div class="product-details-info-row">';
+            if (taxValue) {
+                htmltext += buildInfoItem('{{__("db.Tax")}}', taxValue, false);
+            }
+            if (taxMethodValue) {
+                htmltext += buildInfoItem('{{__("db.Tax Method")}}', taxMethodValue, false);
+            }
+            htmltext += '</div>';
+        }
+        
+        // Product Details row (only if value exists)
+        var productDetailsValue = getValue(11, '');
+        if (productDetailsValue) {
+            htmltext += '<div class="product-details-info-row">' +
+                buildInfoItem('{{__("db.Product Details")}}', productDetailsValue, true) +
+            '</div>';
+        }
 
         // Build image gallery
         // Use imageFilename which may have been corrected from table row
@@ -2796,22 +2934,31 @@
                         var mainImagePath = 'images/product/small/' + firstImage;
                         mainImageHtml = '<img src="' + mainImagePath + '" alt="Product image" class="product-details-main-img" onerror="this.onerror=null; this.src=\'images/product/zummXD2dvAtI.png\'">';
                         
-                        // Thumbnails - use small directory
-                        thumbnailsHtml = '<div class="product-details-thumbnails-row">';
-                        for (var i = 0; i < product_image.length; i++) {
-                            var imgName = product_image[i].trim();
-                            // Skip if no extension
-                            if(imgName.indexOf('.') === -1) continue;
-                            
-                            if(i > 0 && i % 2 === 0) {
-                                thumbnailsHtml += '</div><div class="product-details-thumbnails-row">';
+                        // Thumbnails - only show if there's more than one image
+                        // Start from index 1 (second image) since first image is already shown as main image
+                        if (product_image.length > 1) {
+                            thumbnailsHtml = '<div class="product-details-thumbnails-row">';
+                            var thumbnailIndex = 0;
+                            for (var i = 1; i < product_image.length; i++) {
+                                var imgName = product_image[i].trim();
+                                // Skip if no extension
+                                if(imgName.indexOf('.') === -1) continue;
+                                
+                                // Create new row every 2 thumbnails (but not for the first thumbnail)
+                                if(thumbnailIndex > 0 && thumbnailIndex % 2 === 0) {
+                                    thumbnailsHtml += '</div><div class="product-details-thumbnails-row">';
+                                }
+                                var thumbnailPath = 'images/product/small/' + imgName;
+                                thumbnailsHtml += '<div class="product-details-thumbnail" data-image-index="' + i + '">' +
+                                    '<img src="' + thumbnailPath + '" alt="Product thumbnail" class="product-details-thumbnail-img" onerror="this.onerror=null; this.src=\'images/product/zummXD2dvAtI.png\'">' +
+                                '</div>';
+                                thumbnailIndex++;
                             }
-                            var thumbnailPath = 'images/product/small/' + imgName;
-                            thumbnailsHtml += '<div class="product-details-thumbnail" data-image-index="' + i + '">' +
-                                '<img src="' + thumbnailPath + '" alt="Product thumbnail" class="product-details-thumbnail-img" onerror="this.onerror=null; this.src=\'images/product/zummXD2dvAtI.png\'">' +
-                            '</div>';
+                            thumbnailsHtml += '</div>';
+                        } else {
+                            // Only one image, no thumbnails needed
+                            thumbnailsHtml = '';
                         }
-                        thumbnailsHtml += '</div>';
                     }
                 } else {
                     mainImageHtml = '<img src="images/product/zummXD2dvAtI.png" alt="No image" class="product-details-main-img">';
@@ -2837,12 +2984,12 @@
         $("#product-warehouse-section").addClass('d-none');
         $("#product-variant-section").addClass('d-none');
         $("#product-variant-warehouse-section").addClass('d-none');
-        if(product[0] == 'combo') {
+        if(getValue(0) == 'combo') {
             $("#combo-header").text('{{__("db.Combo Products")}}');
-            product_list = product[13].split(",");
-            variant_list = product[14].split(",");
-            qty_list = product[15].split(",");
-            price_list = product[16].split(",");
+            product_list = (product[13] || '').toString().split(",");
+            variant_list = (product[14] || '').toString().split(",");
+            qty_list = (product[15] || '').toString().split(",");
+            price_list = (product[16] || '').toString().split(",");
             $(".item-list thead").remove();
             $(".item-list tbody").remove();
             var newHead = $("<thead>");
@@ -2901,7 +3048,7 @@
                 $("#product-variant-section").removeClass('d-none');
             }
             if(role_id <= 2) {
-                $.get('products/product_warehouse/' + product[12], function(data) {
+                $.get('products/product_warehouse/' + getValue(12), function(data) {
                     // console.log(data);
                     if(data.product_warehouse[0].length != 0) {
                         warehouse = data.product_warehouse[0];
@@ -2971,7 +3118,7 @@
         $('#product-details-thumbnails').html(thumbnailsHtml);
         
         // Set product ID and URLs for action buttons
-        var productId = product[12] || '';
+        var productId = getValue(12, '');
         var editUrl = 'products/' + productId + '/edit';
         var deleteUrl = 'products/' + productId;
         var historyUrl = 'products/history/' + productId;
@@ -2990,8 +3137,8 @@
             $(this).addClass('active');
         });
         
-        // Set first thumbnail as active
-        $('.product-details-thumbnail').first().addClass('active');
+        // Don't set any thumbnail as active initially since the main image (first image) is displayed
+        // Thumbnails are only for additional images (2nd, 3rd, etc.)
         
         $('#product-details').modal('show');
     }
@@ -3017,8 +3164,18 @@
             },
             "createdRow": function( row, data, dataIndex ) {
                 $(row).addClass('product-link');
-                $(row).attr('data-product', data['product']);
-                $(row).attr('data-imagedata', data['imagedata']);
+                // Store product data as JSON string for proper parsing
+                if (data['product']) {
+                    if (Array.isArray(data['product'])) {
+                        $(row).attr('data-product', JSON.stringify(data['product']));
+                    } else {
+                        $(row).attr('data-product', data['product']);
+                    }
+                }
+                // Store imagedata
+                if (data['imagedata']) {
+                    $(row).attr('data-imagedata', data['imagedata']);
+                }
                 // store numeric product id explicitly to avoid parsing issues
                 $(row).data('productId', data['id']);
             },
@@ -6225,6 +6382,8 @@
         align-items: flex-start;
         gap: 24px;
         align-self: stretch;
+        min-width: 0;
+        width: 100%;
     }
 
     .product-details-images-section {
@@ -6302,6 +6461,7 @@
         align-items: flex-start;
         gap: 16px;
         flex: 1 0 0;
+        min-width: 0;
     }
 
     .product-details-info-content {
@@ -6309,6 +6469,7 @@
         flex-direction: column;
         gap: 16px;
         width: 100%;
+        min-width: 0;
     }
 
     .product-details-info-row {
@@ -6316,6 +6477,7 @@
         align-items: flex-start;
         gap: 24px;
         align-self: stretch;
+        min-width: 0;
     }
 
     .product-details-info-item {
@@ -6325,6 +6487,7 @@
         align-items: flex-start;
         gap: 4px;
         flex: 1 0 0;
+        min-width: 0;
     }
 
     .product-details-info-item.product-details-full-width {
@@ -6352,6 +6515,11 @@
         font-weight: 500;
         line-height: 150%;
         letter-spacing: -0.16px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        white-space: normal;
+        overflow: visible;
+        min-width: 0;
     }
 
     .product-details-modal-footer {

@@ -1,0 +1,47 @@
+-- 1. Cleanup existing products and their inventory for Category 5 (Cakes & Specialty Desserts)
+DELETE FROM product_warehouse WHERE product_id IN (SELECT id FROM products WHERE category_id = 5);
+DELETE FROM products WHERE category_id = 5;
+
+-- 2. Insert Products into Category 5
+INSERT INTO products (
+    name, code, type, barcode_symbology, brand_id, category_id, 
+    unit_id, purchase_unit_id, sale_unit_id, 
+    cost, price, wholesale_price, qty, alert_quantity, 
+    daily_sale_objective, promotion, promotion_price, starting_date, last_date, 
+    tax_id, tax_method, image, file, is_embeded, is_variant, is_batch, is_diffPrice, is_imei, 
+    featured, product_list, variant_list, qty_list, price_list, product_details, 
+    variant_option, variant_value, is_active, guarantee, warranty, guarantee_type, warranty_type, 
+    created_at, updated_at
+)
+VALUES 
+('Signature Flourless Chocolate Cake (9")', 'CAKE-001', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 19000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('White Chocolate Strawberry Surprise Cake with almonds (10")', 'CAKE-002', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 24000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('White Chocolate Strawberry Surprise Cake with almonds (9")', 'CAKE-003', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 22000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Triple Pleasure Chocolate Cake (10", 3-layer)', 'CAKE-004', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 22000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Triple Pleasure Chocolate Cake (9")', 'CAKE-005', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 20000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Triple Pleasure Chocolate Cake (8")', 'CAKE-006', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 18500.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Ice Box Cake (Original) and Strawberries (log)', 'CAKE-007', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 18500.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Jamrock Cake – Chocolate Walnut Rum Cake (6")', 'CAKE-008', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 17500.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Jamrock Cake – Chocolate Walnut Rum Cake (8")', 'CAKE-009', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 19500.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('White Chocolate Bread Pudding', 'CAKE-010', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 18500.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Strawberries and Cream (10")', 'CAKE-011', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 24000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Strawberries and Cream (9")', 'CAKE-012', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 22000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('White Chocolate Cake (9")', 'CAKE-013', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 18500.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('White Chocolate Cake (10")', 'CAKE-014', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 20000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Black Satin Raspberry Chocolate Cake (9", 3-layer)', 'CAKE-015', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 18500.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Red Velvet Cake (3-layer, 10")', 'CAKE-016', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 24000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Red Velvet Cake (3-layer, 9")', 'CAKE-017', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 22000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Black Forest Cake (9")', 'CAKE-018', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 22000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Black Forest Cake (10")', 'CAKE-019', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 24000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Lychee Cake (9")', 'CAKE-020', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 22000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Lychee Cake (10")', 'CAKE-021', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 24000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Chocolate Cake (Plain, no ganache) (10")', 'CAKE-022', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 19500.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Chocolate Cake (Plain, no ganache) (9")', 'CAKE-023', 'standard', 'C128', NULL, 5, 1, 0, 0, 0, 17500.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW());
+
+-- 3. Populate Warehouse Inventory
+SET @warehouse_id = 1;
+
+INSERT INTO product_warehouse (product_id, warehouse_id, qty, created_at, updated_at)
+SELECT id, @warehouse_id, 100, NOW(), NOW()
+FROM products 
+WHERE category_id = 5;

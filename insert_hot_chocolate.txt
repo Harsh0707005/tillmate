@@ -1,0 +1,41 @@
+-- 1. Insert Products into Category 2 (Hot Chocolate Drinks)
+INSERT INTO products (
+    name, code, type, barcode_symbology, brand_id, category_id, 
+    unit_id, purchase_unit_id, sale_unit_id, 
+    cost, price, wholesale_price, qty, alert_quantity, 
+    daily_sale_objective, promotion, promotion_price, starting_date, last_date, 
+    tax_id, tax_method, image, file, is_embeded, is_variant, is_batch, is_diffPrice, is_imei, 
+    featured, product_list, variant_list, qty_list, price_list, product_details, 
+    variant_option, variant_value, is_active, guarantee, warranty, guarantee_type, warranty_type, 
+    created_at, updated_at
+)
+VALUES 
+(
+    'Hot Chocolate Bombs (Large)', 'HCB-LARGE-001', 'standard', 'C128', NULL, 2, 
+    1, 0, 0, 
+    0, 1500.00, NULL, 100, NULL, 
+    NULL, NULL, NULL, NULL, NULL, 
+    NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 
+    1, NULL, NULL, NULL, NULL, NULL, 
+    NULL, NULL, 1, NULL, NULL, NULL, NULL, 
+    NOW(), NOW()
+),
+(
+    'Hot Chocolate Bombs (Small)', 'HCB-SMALL-002', 'standard', 'C128', NULL, 2, 
+    1, 0, 0, 
+    0, 1200.00, NULL, 100, NULL, 
+    NULL, NULL, NULL, NULL, NULL, 
+    NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 
+    1, NULL, NULL, NULL, NULL, NULL, 
+    NULL, NULL, 1, NULL, NULL, NULL, NULL, 
+    NOW(), NOW()
+);
+
+-- 2. Populate Warehouse Inventory
+-- Get warehouse ID (assuming 1 for Main Warehouse, but safer to lookup or use variable if possible, using 1 for now as per user query context)
+SET @warehouse_id = 1;
+
+INSERT INTO product_warehouse (product_id, warehouse_id, qty, created_at, updated_at)
+SELECT id, @warehouse_id, 100, NOW(), NOW()
+FROM products 
+WHERE category_id = 2;

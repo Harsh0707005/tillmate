@@ -569,7 +569,7 @@ class ProductController extends Controller
         if(!isset($data['is_batch']))
             $data['is_batch'] = null;
         $variant_ids = [];
-        if(isset($data['is_variant'])) {
+        if(isset($data['is_variant']) && isset($data['variant_name']) && is_array($data['variant_name'])) {
             foreach ($data['variant_name'] as $key => $variant_name) {
                 $lims_variant_data = Variant::firstOrCreate(['name' => $data['variant_name'][$key]]);
                 $variant_ids[] = $lims_variant_data->id;
@@ -585,7 +585,7 @@ class ProductController extends Controller
                 $product_variant->save();
             }
         }
-        if(isset($data['is_diffPrice'])) {
+        if(isset($data['is_diffPrice']) && isset($data['diff_price']) && is_array($data['diff_price'])) {
             foreach ($data['diff_price'] as $key => $diff_price) {
                 if($diff_price) {
                     Product_Warehouse::firstOrCreate([
@@ -1136,6 +1136,11 @@ class ProductController extends Controller
             $lims_unit_list = Unit::where('is_active', true)->get();
             $lims_tax_list = Tax::where('is_active', true)->get();
             $lims_product_data = Product::where('id', $id)->first();
+            
+            if (!$lims_product_data) {
+                return redirect()->back()->with('not_permitted', 'Product not found');
+            }
+            
             if($lims_product_data->variant_option) {
                 $lims_product_data->variant_option = json_decode($lims_product_data->variant_option);
                 $lims_product_data->variant_value = json_decode($lims_product_data->variant_value);
@@ -1148,8 +1153,8 @@ class ProductController extends Controller
 
             $general_setting = DB::table('general_settings')->select('modules')->first();
             if(in_array('ecommerce', explode(',',$general_setting->modules))) {
-                $product_arr = explode(',',$lims_product_data->related_products);
-                $related_products = DB::table('products')->whereIn('id',$product_arr)->get();
+                $product_arr = $lims_product_data->related_products ? explode(',',$lims_product_data->related_products) : [];
+                $related_products = !empty($product_arr) ? DB::table('products')->whereIn('id',$product_arr)->get() : collect();
                 return view('backend.product.edit',compact('related_products','lims_product_list_without_variant', 'lims_product_list_with_variant', 'lims_brand_list', 'lims_category_list', 'lims_unit_list', 'lims_tax_list', 'lims_product_data', 'lims_product_variant_data', 'lims_warehouse_list', 'noOfVariantValue', 'custom_fields'));
             }
 

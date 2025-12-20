@@ -1,0 +1,81 @@
+-- 1. Cleanup existing products and their inventory for affected categories
+DELETE FROM product_warehouse WHERE product_id IN (SELECT id FROM products WHERE category_id IN (7, 8, 9, 42));
+DELETE FROM products WHERE category_id IN (7, 8, 9, 42);
+
+-- 2. Insert Products for Ice Cream Cakes (Category 8)
+INSERT INTO products (
+    name, code, type, barcode_symbology, brand_id, category_id, 
+    unit_id, purchase_unit_id, sale_unit_id, 
+    cost, price, wholesale_price, qty, alert_quantity, 
+    daily_sale_objective, promotion, promotion_price, starting_date, last_date, 
+    tax_id, tax_method, image, file, is_embeded, is_variant, is_batch, is_diffPrice, is_imei, 
+    featured, product_list, variant_list, qty_list, price_list, product_details, 
+    variant_option, variant_value, is_active, guarantee, warranty, guarantee_type, warranty_type, 
+    created_at, updated_at
+)
+VALUES 
+('Ice Cream Cake (6", 1 quart)', 'ICE-001', 'standard', 'C128', NULL, 8, 1, 0, 0, 0, 16000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Ice Cream Cake (8", 1 quart)', 'ICE-002', 'standard', 'C128', NULL, 8, 1, 0, 0, 0, 19500.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Ice Cream Cake (9", 2 quarts)', 'ICE-003', 'standard', 'C128', NULL, 8, 1, 0, 0, 0, 22500.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Ice Cream Cake (10", 2 quarts)', 'ICE-004', 'standard', 'C128', NULL, 8, 1, 0, 0, 0, 25000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW());
+
+-- 3. Insert Products for Cupcakes & Pops (Category 7)
+INSERT INTO products (
+    name, code, type, barcode_symbology, brand_id, category_id, 
+    unit_id, purchase_unit_id, sale_unit_id, 
+    cost, price, wholesale_price, qty, alert_quantity, 
+    daily_sale_objective, promotion, promotion_price, starting_date, last_date, 
+    tax_id, tax_method, image, file, is_embeded, is_variant, is_batch, is_diffPrice, is_imei, 
+    featured, product_list, variant_list, qty_list, price_list, product_details, 
+    variant_option, variant_value, is_active, guarantee, warranty, guarantee_type, warranty_type, 
+    created_at, updated_at
+)
+VALUES 
+('Regular Cupcakes (red velvet/chocolate/vanilla/black forest) – per dozen', 'CUP-001', 'standard', 'C128', NULL, 7, 1, 0, 0, 0, 9900.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Cake Pops (red velvet/chocolate/vanilla/black forest)', 'CUP-002', 'standard', 'C128', NULL, 7, 1, 0, 0, 0, 800.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW());
+
+-- 4. Insert Products for Cookies, Bars & Brownies (Category 9)
+INSERT INTO products (
+    name, code, type, barcode_symbology, brand_id, category_id, 
+    unit_id, purchase_unit_id, sale_unit_id, 
+    cost, price, wholesale_price, qty, alert_quantity, 
+    daily_sale_objective, promotion, promotion_price, starting_date, last_date, 
+    tax_id, tax_method, image, file, is_embeded, is_variant, is_batch, is_diffPrice, is_imei, 
+    featured, product_list, variant_list, qty_list, price_list, product_details, 
+    variant_option, variant_value, is_active, guarantee, warranty, guarantee_type, warranty_type, 
+    created_at, updated_at
+)
+VALUES 
+('Chocolate Nut Bar (shortbread, walnuts, pecans, chocolate chips)', 'COOKIE-001', 'standard', 'C128', NULL, 9, 1, 0, 0, 0, 850.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Chocolate Chip Cookies (2)', 'COOKIE-002', 'standard', 'C128', NULL, 9, 1, 0, 0, 0, 450.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Brownies, Chunky', 'COOKIE-003', 'standard', 'C128', NULL, 9, 1, 0, 0, 0, 750.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Brownies, Walnut', 'COOKIE-004', 'standard', 'C128', NULL, 9, 1, 0, 0, 0, 750.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Brownies, Oreo', 'COOKIE-005', 'standard', 'C128', NULL, 9, 1, 0, 0, 0, 750.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Brownies, Pecan Caramel', 'COOKIE-006', 'standard', 'C128', NULL, 9, 1, 0, 0, 0, 850.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Brownies, Walnut Caramel Marshmallow', 'COOKIE-007', 'standard', 'C128', NULL, 9, 1, 0, 0, 0, 850.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Brownies, Blondie', 'COOKIE-008', 'standard', 'C128', NULL, 9, 1, 0, 0, 0, 750.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Brownies, Kitchen Sink', 'COOKIE-009', 'standard', 'C128', NULL, 9, 1, 0, 0, 0, 900.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW());
+
+-- 5. Insert Products for Pavlovas & Meringues (Category 42)
+INSERT INTO products (
+    name, code, type, barcode_symbology, brand_id, category_id, 
+    unit_id, purchase_unit_id, sale_unit_id, 
+    cost, price, wholesale_price, qty, alert_quantity, 
+    daily_sale_objective, promotion, promotion_price, starting_date, last_date, 
+    tax_id, tax_method, image, file, is_embeded, is_variant, is_batch, is_diffPrice, is_imei, 
+    featured, product_list, variant_list, qty_list, price_list, product_details, 
+    variant_option, variant_value, is_active, guarantee, warranty, guarantee_type, warranty_type, 
+    created_at, updated_at
+)
+VALUES 
+('Pavlovas, mini', 'PAVLOVA-001', 'standard', 'C128', NULL, 42, 1, 0, 0, 0, 1400.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Pavlova (9")', 'PAVLOVA-002', 'standard', 'C128', NULL, 42, 1, 0, 0, 0, 23000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Pavlova (10")', 'PAVLOVA-003', 'standard', 'C128', NULL, 42, 1, 0, 0, 0, 26000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW());
+
+-- 6. Populate Warehouse Inventory for all new products
+SET @warehouse_id = 1;
+
+INSERT INTO product_warehouse (product_id, warehouse_id, qty, created_at, updated_at)
+SELECT id, @warehouse_id, 100, NOW(), NOW()
+FROM products 
+WHERE category_id IN (7, 8, 9, 42);

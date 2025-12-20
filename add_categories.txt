@@ -1,0 +1,9 @@
+INSERT INTO categories (name, parent_id, is_active, created_at, updated_at) VALUES 
+('Chocolates & Confections', NULL, 1, NOW(), NOW()),
+('Hot Chocolate Drinks', NULL, 1, NOW(), NOW()),
+('Cheesecakes', NULL, 1, NOW(), NOW()),
+('Cakes & Specialty Desserts', NULL, 1, NOW(), NOW()),
+('Ice Cream Cakes', NULL, 1, NOW(), NOW()),
+('Cookies, Bars & Brownies', NULL, 1, NOW(), NOW()),
+('Cupcakes & Pops', NULL, 1, NOW(), NOW()),
+('Pavlovas & Meringues', NULL, 1, NOW(), NOW());

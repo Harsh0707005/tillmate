@@ -2762,7 +2762,7 @@ body, html {
         <div class="pos-header-modern" style="flex-shrink: 0;">
             <div class="pos-header-logo">
                 @if(isset($general_setting) && $general_setting->site_logo)
-                    <img src="{{url('logo', $general_setting->site_logo)}}" alt="Logo" style="height: 40px;">
+                    <img src="{{url('logo', $general_setting->site_logo)}}" alt="Logo" style="height: 100px;">
                 @else
                     <span style="font-family: 'Geist', sans-serif; font-size: 18px; font-weight: 600; color: #030712;">Tillmate</span>
                 @endif
@@ -5676,6 +5676,8 @@ $(document).ready(function(){
     var next_page_url;
 
     $(window).on('load', async function () {
+        console.log('POS page loaded', {initial_warehouse_id: warehouse_id});
+        
         await getProduct(warehouse_id);
 
         var customer_id = $('#customer_id').val();
@@ -5689,6 +5691,7 @@ $(document).ready(function(){
         $('#pos-loading-spinner').show();
         
         $.get('{{ url("sales/getproducts") }}/' + warehouse_id + '/featured/1', function(response) {
+            console.log('initial featured products loaded', {product_count: response.data && response.data.name ? response.data.name.length : 0});
             populateProduct(response);
         }).fail(function() {
             // Hide spinner on error
@@ -5745,14 +5748,22 @@ $(document).ready(function(){
     // });
 
     //click on category image on the filter window shown after clicking the category button
-    $(document).on('click','.category-img', function(){
-        let category_id = $(this).data('category');
+    $(document).on('click','.category-img', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        
+        // Get fresh warehouse_id from DOM
+        var current_warehouse_id = $('#warehouse_id').val();
+        var category_id = $(this).data('category');
+        
+        console.log('category-img clicked', {category_id: category_id, warehouse_id: current_warehouse_id});
+        
         $('.filter-window').hide('slide', {direction: 'right'}, 'fast');
         $(".table-container").children().remove();
         // Show loading spinner
         $('#pos-loading-spinner').show();
         
-        $.get('{{ url("sales/getproducts") }}/' + warehouse_id + '/category/'+ category_id, function(response) {
+        $.get('{{ url("sales/getproducts") }}/' + current_warehouse_id + '/category/'+ category_id, function(response) {
             populateProduct(response);
         }).fail(function() {
             // Hide spinner on error
@@ -5779,14 +5790,22 @@ $(document).ready(function(){
     });
 
     //click on brand image on the filter window shown after clicking the brand button
-    $(document).on('click','.brand-img', function(){
+    $(document).on('click','.brand-img', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        
+        // Get fresh warehouse_id from DOM
+        var current_warehouse_id = $('#warehouse_id').val();
         var brand_id = $(this).data('brand');
+        
+        console.log('brand-img clicked', {brand_id: brand_id, warehouse_id: current_warehouse_id});
+        
         $('.filter-window').hide('slide', {direction: 'right'}, 'fast');
         $(".table-container").children().remove();
         // Show loading spinner
         $('#pos-loading-spinner').show();
         
-        $.get('{{ url("sales/getproducts") }}/' + warehouse_id + '/brand/'+ brand_id, function(response) {
+        $.get('{{ url("sales/getproducts") }}/' + current_warehouse_id + '/brand/'+ brand_id, function(response) {
             populateProduct(response);
         }).fail(function() {
             // Hide spinner on error
@@ -5800,19 +5819,29 @@ $(document).ready(function(){
 
     ///featured button
     $('#featured-filter').on('click', function(e){
+        // Get fresh warehouse_id from DOM
+        var current_warehouse_id = $('#warehouse_id').val();
+        
+        console.log('featured-filter clicked', {warehouse_id: current_warehouse_id});
+        
         // Ensure PPN section is hidden and product grid container and table container are shown
         $('#product-grid-container').show();
         $('.ppn-section').addClass('d-none');
         $('.table-container').removeClass('d-none');
+        
+        // Hide breadcrumb when viewing featured products
+        $('#breadcrumb-container').hide();
         
         $(".table-container").removeClass('category').removeClass('brand').addClass('featured');
 
         // Show loading spinner
         $('#pos-loading-spinner').show();
         
-        $.get('{{ url("sales/getproducts") }}/' + warehouse_id + '/featured/1', function(response) {
+        $.get('{{ url("sales/getproducts") }}/' + current_warehouse_id + '/featured/1', function(response) {
+            console.log('featured products response', {product_count: response.data && response.data.name ? response.data.name.length : 0});
             populateProduct(response);
-        }).fail(function() {
+        }).fail(function(xhr, status, error) {
+            console.error('featured products fetch failed', {error: error});
             // Hide spinner on error
             $('#pos-loading-spinner').hide();
         });
@@ -6226,6 +6255,7 @@ $(document).ready(function(){
 
     $('#warehouse_id').on('change', function() {
         warehouse_id = $(this).val();
+        console.log('warehouse changed', {new_warehouse_id: warehouse_id});
         getProduct(warehouse_id);
         isCashRegisterAvailable(warehouse_id);
         $('#featured-filter').trigger('click');
@@ -6272,12 +6302,14 @@ $(document).ready(function(){
         var tableData = '<div class="product-grid">';
         $.each(response.data['name'], function(index) {
             var product_info = response.data['code'][index]+'|' + response.data['name'][index] + '|null|0';
-            if(response.data['image'][index])
-                image = response.data['image'][index];
-            else
-                image = 'zummXD2dvAtI.png';
+            var imageUrl;
+            if(response.data['image'][index]) {
+                imageUrl = '{{url("/images/product")}}/' + response.data['image'][index];
+            } else {
+                imageUrl = '{{url("/images/zummXD2dvAtI.png")}}';
+            }
             var category = response.data['category'] && response.data['category'][index] ? response.data['category'][index] : '';
-            tableData += '<div class="product-img sound-btn" title="'+response.data['name'][index]+'" data-product = "'+product_info+'"><img src="{{url("/images/product")}}/'+image+'" /><div class="product-content"><div class="product-category">'+(category || '')+'</div><p>'+response.data['name'][index]+'</p><span>'+response.data['code'][index]+'</span></div></div>';
+            tableData += '<div class="product-img sound-btn" title="'+response.data['name'][index]+'" data-product = "'+product_info+'"><img src="'+imageUrl+'" onerror="this.src=\'{{url("/images/zummXD2dvAtI.png")}}\'" /><div class="product-content"><div class="product-category">'+(category || '')+'</div><p>'+response.data['name'][index]+'</p><span>'+response.data['code'][index]+'</span></div></div>';
         });
 
         tableData += '</div>';
@@ -6302,12 +6334,14 @@ $(document).ready(function(){
         var tableData = '';
         $.each(response.data['name'], function(index) {
             var product_info = response.data['code'][index]+'|' + response.data['name'][index] + '|null|0';
-            if(response.data['image'][index])
-                image = response.data['image'][index];
-            else
-                image = 'zummXD2dvAtI.png';
+            var imageUrl;
+            if(response.data['image'][index]) {
+                imageUrl = '{{url("/images/product")}}/' + response.data['image'][index];
+            } else {
+                imageUrl = '{{url("/images/zummXD2dvAtI.png")}}';
+            }
             var category = response.data['category'] && response.data['category'][index] ? response.data['category'][index] : '';
-            tableData += '<div class="product-img sound-btn" title="'+response.data['name'][index]+'" data-product = "'+product_info+'"><img src="{{url("/images/product")}}/'+image+'" /><div class="product-content"><div class="product-category">'+(category || '')+'</div><p>'+response.data['name'][index]+'</p><span>'+response.data['code'][index]+'</span></div></div>';
+            tableData += '<div class="product-img sound-btn" title="'+response.data['name'][index]+'" data-product = "'+product_info+'"><img src="'+imageUrl+'" onerror="this.src=\'{{url("/images/zummXD2dvAtI.png")}}\'" /><div class="product-content"><div class="product-category">'+(category || '')+'</div><p>'+response.data['name'][index]+'</p><span>'+response.data['code'][index]+'</span></div></div>';
         });
         $(".table-container .product-grid").append(tableData);
 
@@ -9483,16 +9517,24 @@ $(document).ready(function() {
     function loadCategories() {
         // Show loading spinner
         $('#pos-loading-spinner').show();
-        
+
         // Use setTimeout to allow spinner to render before processing
         setTimeout(function() {
             var categories = @json($lims_category_list);
-            var categoryHtml = '<div class="product-grid" style="display: flex; flex-wrap: wrap; gap: 12px; width: 100%;">';
             
+            console.log('loadCategories called', {
+                total_categories: categories.length,
+                categories: categories.map(function(c) { return {id: c.id, name: c.name, product_count: c.product_count}; })
+            });
+            
+            var categoryHtml = '<div class="product-grid" style="display: flex; flex-wrap: wrap; gap: 12px; width: 100%;">';
+
             $.each(categories, function(index, category) {
                 var categoryImage = category.image ? '{{url("images/category")}}/' + category.image : '{{url("/images/product/zummXD2dvAtI.png")}}';
                 // Use same class structure as product cards for identical dimensions and layout
-                categoryHtml += '<div class="product-img category-card sound-btn" data-category="' + category.id + '" title="' + category.name + '">';
+                // Ensure category.id is an integer for consistent data handling
+                var categoryId = parseInt(category.id, 10);
+                categoryHtml += '<div class="product-img category-card sound-btn" data-category="' + categoryId + '" title="' + category.name + '">';
                 categoryHtml += '<img src="' + categoryImage + '" />';
                 categoryHtml += '<div class="product-content">';
                 categoryHtml += '<div class="product-category"></div>';
@@ -9500,10 +9542,10 @@ $(document).ready(function() {
                 categoryHtml += '<span>' + (category.product_count || 0) + ' items</span>';
                 categoryHtml += '</div></div>';
             });
-            
+
             categoryHtml += '</div>';
             $('.table-container').html(categoryHtml);
-            
+
             // Hide loading spinner
             $('#pos-loading-spinner').hide();
         }, 50);
@@ -9513,8 +9555,18 @@ $(document).ready(function() {
     $(document).on('click', '.category-card', function(e) {
         e.preventDefault();
         e.stopPropagation();
+        
+        // Get fresh warehouse_id from DOM
+        var current_warehouse_id = $('#warehouse_id').val();
         var category_id = $(this).data('category');
-        var category_name = $(this).find('p').text(); // Get category name from the card
+        var category_name = $(this).find('p').text().trim(); // Get category name from the card
+        
+        console.log('category-card clicked', {
+            category_id: category_id, 
+            category_name: category_name,
+            warehouse_id: current_warehouse_id,
+            element_data: $(this).data()
+        });
         
         // Clear the table container to remove category cards
         $(".table-container").html('');
@@ -9527,9 +9579,14 @@ $(document).ready(function() {
         $('#pos-loading-spinner').show();
         
         // Fetch and display products for this category
-        $.get('{{ url("sales/getproducts") }}/' + warehouse_id + '/category/'+ category_id, function(response) {
+        $.get('{{ url("sales/getproducts") }}/' + current_warehouse_id + '/category/'+ category_id, function(response) {
+            console.log('category products response', {
+                category_id: category_id,
+                product_count: response.data && response.data.name ? response.data.name.length : 0
+            });
             populateProduct(response);
-        }).fail(function() {
+        }).fail(function(xhr, status, error) {
+            console.error('category products fetch failed', {category_id: category_id, error: error});
             // Hide spinner on error
             $('#pos-loading-spinner').hide();
         });
@@ -9554,6 +9611,9 @@ $(document).ready(function() {
     $('#category-filter').on('click', function(e) {
         e.preventDefault();
         e.stopPropagation();
+        
+        console.log('category-filter button clicked');
+        
         $('.pos-tab-btn').removeClass('active');
         $(this).addClass('active');
         

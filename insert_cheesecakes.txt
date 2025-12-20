@@ -1,0 +1,42 @@
+-- 1. Cleaup existing Cheesecakes products and their inventory
+DELETE FROM product_warehouse WHERE product_id IN (SELECT id FROM products WHERE category_id = 6);
+DELETE FROM products WHERE category_id = 6;
+
+-- 2. Insert Products into Category 6 (Cheesecakes)
+INSERT INTO products (
+    name, code, type, barcode_symbology, brand_id, category_id, 
+    unit_id, purchase_unit_id, sale_unit_id, 
+    cost, price, wholesale_price, qty, alert_quantity, 
+    daily_sale_objective, promotion, promotion_price, starting_date, last_date, 
+    tax_id, tax_method, image, file, is_embeded, is_variant, is_batch, is_diffPrice, is_imei, 
+    featured, product_list, variant_list, qty_list, price_list, product_details, 
+    variant_option, variant_value, is_active, guarantee, warranty, guarantee_type, warranty_type, 
+    created_at, updated_at
+)
+VALUES 
+('Cheesecake Bites (White Chocolate Cheesecake or Oreo)', 'CHEESE-001', 'standard', 'C128', NULL, 6, 1, 0, 0, 0, 800.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('White Chocolate Cheesecake (10")', 'CHEESE-002', 'standard', 'C128', NULL, 6, 1, 0, 0, 0, 21000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('White Chocolate Cheesecake (10") with fresh strawberries or filling', 'CHEESE-003', 'standard', 'C128', NULL, 6, 1, 0, 0, 0, 0.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('White Chocolate Cheesecake (9" x 13")', 'CHEESE-004', 'standard', 'C128', NULL, 6, 1, 0, 0, 0, 26000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('White Chocolate Cheesecake (9")', 'CHEESE-005', 'standard', 'C128', NULL, 6, 1, 0, 0, 0, 20000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('White Chocolate Cheesecake (8")', 'CHEESE-006', 'standard', 'C128', NULL, 6, 1, 0, 0, 0, 18500.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('White Chocolate Cheesecake (4") (may be written on)', 'CHEESE-007', 'standard', 'C128', NULL, 6, 1, 0, 0, 0, 8500.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('White Chocolate Cheesecake (2.5") – per doz (peach/guava/strawberry toppings)', 'CHEESE-008', 'standard', 'C128', NULL, 6, 1, 0, 0, 0, 14650.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Chocolate Chocolate Cheesecake (10")', 'CHEESE-009', 'standard', 'C128', NULL, 6, 1, 0, 0, 0, 22000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Strawberry Cheesecake (10")', 'CHEESE-010', 'standard', 'C128', NULL, 6, 1, 0, 0, 0, 22000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Oreo Cheesecake (10")', 'CHEESE-011', 'standard', 'C128', NULL, 6, 1, 0, 0, 0, 22000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Lychee Cheesecake (10")', 'CHEESE-012', 'standard', 'C128', NULL, 6, 1, 0, 0, 0, 22000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Rum and Raisin Cheesecake (10")', 'CHEESE-013', 'standard', 'C128', NULL, 6, 1, 0, 0, 0, 22000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Baileys Cheesecake (10")', 'CHEESE-014', 'standard', 'C128', NULL, 6, 1, 0, 0, 0, 22000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('New York Style Cheesecake (10")', 'CHEESE-015', 'standard', 'C128', NULL, 6, 1, 0, 0, 0, 22000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Cheesecake Cupcakes with fruit toppings – per dozen', 'CHEESE-016', 'standard', 'C128', NULL, 6, 1, 0, 0, 0, 18850.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Rocky Road Cheesecake (9")', 'CHEESE-017', 'standard', 'C128', NULL, 6, 1, 0, 0, 0, 21000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW()),
+('Red Velvet Cheesecake (9")', 'CHEESE-018', 'standard', 'C128', NULL, 6, 1, 0, 0, 0, 21000.00, NULL, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2, 'zummXD2dvAtI.png', NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NOW(), NOW());
+
+-- 3. Populate Warehouse Inventory
+SET @warehouse_id = 1;
+
+INSERT INTO product_warehouse (product_id, warehouse_id, qty, created_at, updated_at)
+SELECT id, @warehouse_id, 100, NOW(), NOW()
+FROM products 
+WHERE category_id = 6;

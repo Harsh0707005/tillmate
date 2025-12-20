@@ -1,0 +1,102 @@
+-- 1. Ensure 'Piece' unit exists and capture its ID
+INSERT IGNORE INTO units (unit_code, unit_name, is_active) 
+VALUES ('pc', 'Piece', 1);
+
+SET @unit_id = (SELECT id FROM units WHERE unit_code = 'pc' LIMIT 1);
+
+-- (Categories already inserted in previous step, so we just capture IDs)
+
+-- Capture Category IDs into variables
+SET @cat_choc  = (SELECT id FROM categories WHERE name = 'Chocolates & Confections' LIMIT 1);
+SET @cat_hot   = (SELECT id FROM categories WHERE name = 'Hot Chocolate Drinks' LIMIT 1);
+SET @cat_cheese= (SELECT id FROM categories WHERE name = 'Cheesecakes' LIMIT 1);
+SET @cat_cake  = (SELECT id FROM categories WHERE name = 'Cakes & Specialty Desserts' LIMIT 1);
+SET @cat_ice   = (SELECT id FROM categories WHERE name = 'Ice Cream Cakes' LIMIT 1);
+SET @cat_cup   = (SELECT id FROM categories WHERE name = 'Cupcakes & Pops' LIMIT 1);
+SET @cat_cook  = (SELECT id FROM categories WHERE name = 'Cookies, Bars & Brownies' LIMIT 1);
+SET @cat_pav   = (SELECT id FROM categories WHERE name = 'Pavlovas & Meringues' LIMIT 1);
+
+-- 3. Insert Products
+INSERT INTO products (name, code, type, barcode_symbology, category_id, unit_id, purchase_unit_id, sale_unit_id, cost, price, qty, is_active) VALUES
+('Chocolate, Milk, White, Dark, 38%-56%', 'ITM-001', 'standard', 'C128', @cat_choc, @unit_id, @unit_id, @unit_id, 0, 500.00, 100, 1),
+('Cherry Surprise (Maraschino cherries in Jamaican “whites”, white chocolate) – per doz', 'ITM-002', 'standard', 'C128', @cat_choc, @unit_id, @unit_id, @unit_id, 0, 6600.00, 100, 1),
+('Pineapple Paradise (Pineapple chunks in coconut rum, white chocolate & coconut flakes)', 'ITM-003', 'standard', 'C128', @cat_choc, @unit_id, @unit_id, @unit_id, 0, 0.00, 100, 1),
+('Chocolate Covered Strawberries – per doz', 'ITM-004', 'standard', 'C128', @cat_choc, @unit_id, @unit_id, @unit_id, 0, 15000.00, 100, 1),
+('Chocolate Covered Tamarind Balls', 'ITM-005', 'standard', 'C128', @cat_choc, @unit_id, @unit_id, @unit_id, 0, 0.00, 100, 1),
+('Chocolate Covered Coffee Beans', 'ITM-006', 'standard', 'C128', @cat_choc, @unit_id, @unit_id, @unit_id, 0, 0.00, 100, 1),
+('Sea Salt Caramels', 'ITM-007', 'standard', 'C128', @cat_choc, @unit_id, @unit_id, @unit_id, 0, 0.00, 100, 1),
+('Candy Apples – Candy / Caramel / Chocolate / Chocolate with nuts', 'ITM-008', 'standard', 'C128', @cat_choc, @unit_id, @unit_id, @unit_id, 0, 900.00, 100, 1),
+('Hot Chocolate Bombs (Large)', 'ITM-009', 'standard', 'C128', @cat_hot, @unit_id, @unit_id, @unit_id, 0, 1500.00, 100, 1),
+('Hot Chocolate Bombs (Small)', 'ITM-010', 'standard', 'C128', @cat_hot, @unit_id, @unit_id, @unit_id, 0, 1200.00, 100, 1),
+('Chocolate Butter Crunch (Almond / Pecan / Scotch Bonnet / Spicy Ginger / Coffee)', 'ITM-011', 'standard', 'C128', @cat_choc, @unit_id, @unit_id, @unit_id, 0, 1500.00, 100, 1),
+('Bourbon Pecans', 'ITM-012', 'standard', 'C128', @cat_choc, @unit_id, @unit_id, @unit_id, 0, 1500.00, 100, 1),
+('Cheesecake Bites (White Chocolate Cheesecake or Oreo)', 'ITM-013', 'standard', 'C128', @cat_cheese, @unit_id, @unit_id, @unit_id, 0, 800.00, 100, 1),
+('Chocolate Turtles (Pecans, caramel, chocolate)', 'ITM-014', 'standard', 'C128', @cat_choc, @unit_id, @unit_id, @unit_id, 0, 750.00, 100, 1),
+('Chocolate Covered Marshmallows', 'ITM-015', 'standard', 'C128', @cat_choc, @unit_id, @unit_id, @unit_id, 0, 600.00, 100, 1),
+('Chocolate Covered Oreos', 'ITM-016', 'standard', 'C128', @cat_choc, @unit_id, @unit_id, @unit_id, 0, 800.00, 100, 1),
+('Original Sin Truffle (with white rum)', 'ITM-017', 'standard', 'C128', @cat_choc, @unit_id, @unit_id, @unit_id, 0, 550.00, 100, 1),
+('Coffee Lovers Delite Truffle (with coffee)', 'ITM-018', 'standard', 'C128', @cat_choc, @unit_id, @unit_id, @unit_id, 0, 550.00, 100, 1),
+('Sangster’s Rum Cream Truffle', 'ITM-019', 'standard', 'C128', @cat_choc, @unit_id, @unit_id, @unit_id, 0, 550.00, 100, 1),
+('Baileys Irish Cream Truffle', 'ITM-020', 'standard', 'C128', @cat_choc, @unit_id, @unit_id, @unit_id, 0, 550.00, 100, 1),
+('Plain Chocolate Truffle', 'ITM-021', 'standard', 'C128', @cat_choc, @unit_id, @unit_id, @unit_id, 0, 550.00, 100, 1),
+('Red Velvet Truffle', 'ITM-022', 'standard', 'C128', @cat_choc, @unit_id, @unit_id, @unit_id, 0, 550.00, 100, 1),
+('Rum and Raisin Truffle', 'ITM-023', 'standard', 'C128', @cat_choc, @unit_id, @unit_id, @unit_id, 0, 550.00, 100, 1),
+('St. Paddy’s Truffle (Guinness, Baileys, Black Label)', 'ITM-024', 'standard', 'C128', @cat_choc, @unit_id, @unit_id, @unit_id, 0, 550.00, 100, 1),
+('White Chocolate Cheesecake (10")', 'ITM-025', 'standard', 'C128', @cat_cheese, @unit_id, @unit_id, @unit_id, 0, 21000.00, 100, 1),
+('White Chocolate Cheesecake (10") with fresh strawberries or filling', 'ITM-026', 'standard', 'C128', @cat_cheese, @unit_id, @unit_id, @unit_id, 0, 0.00, 100, 1),
+('White Chocolate Cheesecake (9" x 13")', 'ITM-027', 'standard', 'C128', @cat_cheese, @unit_id, @unit_id, @unit_id, 0, 26000.00, 100, 1),
+('White Chocolate Cheesecake (9")', 'ITM-028', 'standard', 'C128', @cat_cheese, @unit_id, @unit_id, @unit_id, 0, 20000.00, 100, 1),
+('White Chocolate Cheesecake (8")', 'ITM-029', 'standard', 'C128', @cat_cheese, @unit_id, @unit_id, @unit_id, 0, 18500.00, 100, 1),
+('White Chocolate Cheesecake (4") (may be written on)', 'ITM-030', 'standard', 'C128', @cat_cheese, @unit_id, @unit_id, @unit_id, 0, 8500.00, 100, 1),
+('White Chocolate Cheesecake (2.5") – per doz (peach/guava/strawberry toppings)', 'ITM-031', 'standard', 'C128', @cat_cheese, @unit_id, @unit_id, @unit_id, 0, 14650.00, 100, 1),
+('Chocolate Chocolate Cheesecake (10")', 'ITM-032', 'standard', 'C128', @cat_cheese, @unit_id, @unit_id, @unit_id, 0, 22000.00, 100, 1),
+('Strawberry Cheesecake (10")', 'ITM-033', 'standard', 'C128', @cat_cheese, @unit_id, @unit_id, @unit_id, 0, 22000.00, 100, 1),
+('Oreo Cheesecake (10")', 'ITM-034', 'standard', 'C128', @cat_cheese, @unit_id, @unit_id, @unit_id, 0, 22000.00, 100, 1),
+('Lychee Cheesecake (10")', 'ITM-035', 'standard', 'C128', @cat_cheese, @unit_id, @unit_id, @unit_id, 0, 22000.00, 100, 1),
+('Rum and Raisin Cheesecake (10")', 'ITM-036', 'standard', 'C128', @cat_cheese, @unit_id, @unit_id, @unit_id, 0, 22000.00, 100, 1),
+('Baileys Cheesecake (10")', 'ITM-037', 'standard', 'C128', @cat_cheese, @unit_id, @unit_id, @unit_id, 0, 22000.00, 100, 1),
+('New York Style Cheesecake (10")', 'ITM-038', 'standard', 'C128', @cat_cheese, @unit_id, @unit_id, @unit_id, 0, 22000.00, 100, 1),
+('Cheesecake Cupcakes with fruit toppings – per dozen', 'ITM-039', 'standard', 'C128', @cat_cheese, @unit_id, @unit_id, @unit_id, 0, 18850.00, 100, 1),
+('Rocky Road Cheesecake (9")', 'ITM-040', 'standard', 'C128', @cat_cheese, @unit_id, @unit_id, @unit_id, 0, 21000.00, 100, 1),
+('Red Velvet Cheesecake (9")', 'ITM-041', 'standard', 'C128', @cat_cheese, @unit_id, @unit_id, @unit_id, 0, 21000.00, 100, 1),
+('Signature Flourless Chocolate Cake (9")', 'ITM-042', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 19000.00, 100, 1),
+('White Chocolate Strawberry Surprise Cake with almonds (10")', 'ITM-043', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 24000.00, 100, 1),
+('White Chocolate Strawberry Surprise Cake with almonds (9")', 'ITM-044', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 22000.00, 100, 1),
+('Triple Pleasure Chocolate Cake (10", 3-layer)', 'ITM-045', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 22000.00, 100, 1),
+('Triple Pleasure Chocolate Cake (9")', 'ITM-046', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 20000.00, 100, 1),
+('Triple Pleasure Chocolate Cake (8")', 'ITM-047', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 18500.00, 100, 1),
+('Ice Box Cake (Original) and Strawberries (log)', 'ITM-048', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 18500.00, 100, 1),
+('Jamrock Cake – Chocolate Walnut Rum Cake (6")', 'ITM-049', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 17500.00, 100, 1),
+('Jamrock Cake – Chocolate Walnut Rum Cake (8")', 'ITM-050', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 19500.00, 100, 1),
+('White Chocolate Bread Pudding', 'ITM-051', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 18500.00, 100, 1),
+('Strawberries and Cream (10")', 'ITM-052', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 24000.00, 100, 1),
+('Strawberries and Cream (9")', 'ITM-053', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 22000.00, 100, 1),
+('White Chocolate Cake (9")', 'ITM-054', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 18500.00, 100, 1),
+('White Chocolate Cake (10")', 'ITM-055', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 20000.00, 100, 1),
+('Black Satin Raspberry Chocolate Cake (9", 3-layer)', 'ITM-056', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 18500.00, 100, 1),
+('Red Velvet Cake (3-layer, 10")', 'ITM-057', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 24000.00, 100, 1),
+('Red Velvet Cake (3-layer, 9")', 'ITM-058', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 22000.00, 100, 1),
+('Black Forest Cake (9")', 'ITM-059', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 22000.00, 100, 1),
+('Black Forest Cake (10")', 'ITM-060', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 24000.00, 100, 1),
+('Lychee Cake (9")', 'ITM-061', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 22000.00, 100, 1),
+('Lychee Cake (10")', 'ITM-062', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 24000.00, 100, 1),
+('Chocolate Cake (Plain, no ganache) (10")', 'ITM-063', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 19500.00, 100, 1),
+('Chocolate Cake (Plain, no ganache) (9")', 'ITM-064', 'standard', 'C128', @cat_cake, @unit_id, @unit_id, @unit_id, 0, 17500.00, 100, 1),
+('Ice Cream Cake (6", 1 quart)', 'ITM-065', 'standard', 'C128', @cat_ice, @unit_id, @unit_id, @unit_id, 0, 16000.00, 100, 1),
+('Ice Cream Cake (8", 1 quart)', 'ITM-066', 'standard', 'C128', @cat_ice, @unit_id, @unit_id, @unit_id, 0, 19500.00, 100, 1),
+('Ice Cream Cake (9", 2 quarts)', 'ITM-067', 'standard', 'C128', @cat_ice, @unit_id, @unit_id, @unit_id, 0, 22500.00, 100, 1),
+('Ice Cream Cake (10", 2 quarts)', 'ITM-068', 'standard', 'C128', @cat_ice, @unit_id, @unit_id, @unit_id, 0, 25000.00, 100, 1),
+('Regular Cupcakes (red velvet/chocolate/vanilla/black forest) – per dozen', 'ITM-069', 'standard', 'C128', @cat_cup, @unit_id, @unit_id, @unit_id, 0, 9900.00, 100, 1),
+('Cake Pops (red velvet/chocolate/vanilla/black forest)', 'ITM-070', 'standard', 'C128', @cat_cup, @unit_id, @unit_id, @unit_id, 0, 800.00, 100, 1),
+('Chocolate Nut Bar (shortbread, walnuts, pecans, chocolate chips)', 'ITM-071', 'standard', 'C128', @cat_cook, @unit_id, @unit_id, @unit_id, 0, 850.00, 100, 1),
+('Chocolate Chip Cookies (2)', 'ITM-072', 'standard', 'C128', @cat_cook, @unit_id, @unit_id, @unit_id, 0, 450.00, 100, 1),
+('Brownies, Chunky', 'ITM-073', 'standard', 'C128', @cat_cook, @unit_id, @unit_id, @unit_id, 0, 750.00, 100, 1),
+('Brownies, Walnut', 'ITM-074', 'standard', 'C128', @cat_cook, @unit_id, @unit_id, @unit_id, 0, 750.00, 100, 1),
+('Brownies, Oreo', 'ITM-075', 'standard', 'C128', @cat_cook, @unit_id, @unit_id, @unit_id, 0, 750.00, 100, 1),
+('Brownies, Pecan Caramel', 'ITM-076', 'standard', 'C128', @cat_cook, @unit_id, @unit_id, @unit_id, 0, 850.00, 100, 1),
+('Brownies, Walnut Caramel Marshmallow', 'ITM-077', 'standard', 'C128', @cat_cook, @unit_id, @unit_id, @unit_id, 0, 850.00, 100, 1),
+('Brownies, Blondie', 'ITM-078', 'standard', 'C128', @cat_cook, @unit_id, @unit_id, @unit_id, 0, 750.00, 100, 1),
+('Brownies, Kitchen Sink', 'ITM-079', 'standard', 'C128', @cat_cook, @unit_id, @unit_id, @unit_id, 0, 900.00, 100, 1),
+('Pavlovas, mini', 'ITM-080', 'standard', 'C128', @cat_pav, @unit_id, @unit_id, @unit_id, 0, 1400.00, 100, 1),
+('Pavlova (9")', 'ITM-081', 'standard', 'C128', @cat_pav, @unit_id, @unit_id, @unit_id, 0, 23000.00, 100, 1),
+('Pavlova (10")', 'ITM-082', 'standard', 'C128', @cat_pav, @unit_id, @unit_id, @unit_id, 0, 26000.00, 100, 1);
