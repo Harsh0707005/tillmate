@@ -189,7 +189,7 @@
                                     </select>
                                 </div>
                                 <div class="sales-reports-filter-item sales-reports-filter-btn-container">
-                                    <button class="btn btn-primary sales-reports-submit-btn" type="button" id="sale-report-submit-btn">{{__('db.submit')}}</button>
+                                    <button class="btn btn-primary sales-reports-submit-btn" type="button" id="sale-report-submit-btn">Submit</button>
                                 </div>
                             </div>
                         </div>
@@ -249,8 +249,8 @@
                                 <div class="sales-reports-filter-item">
                                     <label class="sales-reports-filter-label">{{__('db.Time Period')}}</label>
                                     <select class="form-control" name="time_period" id="chart-time-period">
-                                        <option value="weekly" {{ isset($time_period) && $time_period == 'weekly' ? 'selected' : '' }}>{{__('db.Weekly')}}</option>
-                                        <option value="monthly" {{ isset($time_period) && $time_period == 'monthly' ? 'selected' : '' }}>{{__('db.Monthly')}}</option>
+                                        <option value="weekly" {{ isset($time_period) && $time_period == 'weekly' ? 'selected' : '' }}>Weekly</option>
+                                        <option value="monthly" {{ isset($time_period) && $time_period == 'monthly' ? 'selected' : '' }}>Monthly</option>
                                     </select>
                                 </div>
                                 <div class="sales-reports-filter-item">
@@ -260,7 +260,7 @@
                             </div>
                             <div class="sales-reports-filter-row mt-3">
                                 <div class="sales-reports-filter-item sales-reports-filter-btn-container">
-                                    <button class="btn btn-primary sales-reports-submit-btn" type="submit">{{__('db.submit')}}</button>
+                                    <button class="btn btn-primary sales-reports-submit-btn" type="submit">Submit</button>
                                 </div>
                             </div>
                         </div>
@@ -269,7 +269,7 @@
                         <!-- Chart Summary Card -->
                         <div class="sales-reports-chart-summary">
                             <div class="sales-reports-chart-summary-content">
-                                <span class="sales-reports-chart-summary-label">{{__('db.Sales')}} {{$year}}</span>
+                                <span class="sales-reports-chart-summary-label">Sales {{$year}}</span>
                                 <span class="sales-reports-chart-summary-value" id="chart-total-value">
                                     ${{ number_format(array_sum($sold_qty ?? [0]), 2) }}
                                 </span>
@@ -410,6 +410,22 @@
     border-radius: 8px;
     font-size: 14px;
     font-weight: 500;
+    background: #2D71F8;
+    border: none;
+    color: #FFFFFF;
+    box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.sales-reports-submit-btn:hover {
+    background: #1e5fd8;
+    box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.1);
+}
+
+.sales-reports-submit-btn:active {
+    background: #1a56c4;
+    box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 2px 1px 0 rgba(16, 24, 40, 0.1);
 }
 
 /* Calendar Navigation */
@@ -1025,3 +1041,4 @@
     }
 </script>
 @endpush
+
