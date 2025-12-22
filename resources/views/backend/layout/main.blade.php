@@ -2280,7 +2280,7 @@
           // Remove any existing close buttons first to avoid duplicates
           $('nav.side-navbar .close').remove();
           // Add our close button at the top of the sidebar
-          $('nav.side-navbar').prepend('<span class="close mobile-sidebar-close" style="position: absolute; top: 16px; right: 16px; z-index: 10; cursor: pointer; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid #e8e8e9; border-radius: 8px; color: #030712; transition: all 0.2s ease;"><i class="dripicons-cross"></i></span>');
+          $('nav.side-navbar').prepend('<span class="close mobile-sidebar-close" style="position: absolute; top: 16px; right: 16px; z-index: 10; cursor: pointer; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid #e8e8e9; border-radius: 8px; color: #030712; transition: all 0.2s ease;"><i class="dripicons-cross" style="margin: auto"></i></span>');
         }
       }
 
