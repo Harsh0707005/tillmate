@@ -3121,7 +3121,7 @@
         var productId = getValue(12, '');
         var editUrl = 'products/' + productId + '/edit';
         var deleteUrl = 'products/' + productId;
-        var historyUrl = 'products/history/' + productId;
+        var historyUrl = 'products/history?product_id=' + productId;
         
         $('#product-details-delete-btn').data('product-id', productId).data('href', deleteUrl);
         $('#product-details-edit-btn').data('product-id', productId).data('edit-url', editUrl);
