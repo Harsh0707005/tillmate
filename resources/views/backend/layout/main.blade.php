@@ -254,19 +254,53 @@
       .side-navbar {
         position: fixed;
         top: 0;
-        bottom: 0;
         left: -270px;
         width: 270px;
         max-width: 85vw;
+        height: 100vh;
+        min-height: 100vh;
+        max-height: 100vh;
         z-index: 1100;
         transition: left 0.25s ease, box-shadow 0.25s ease;
         background: #fff;
         box-shadow: none;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
       }
 
       .side-navbar.mobile-open {
         left: 0;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Ensure sidebar content can scroll */
+      .side-navbar #side-main-menu {
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 20px;
+      }
+
+      /* Make sure brand area doesn't interfere with scrolling */
+      .side-navbar .brand-big {
+        flex-shrink: 0;
+      }
+      
+      /* Ensure close button stays at top right of sidebar - always visible */
+      .side-navbar .close.mobile-sidebar-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        z-index: 1101;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      }
+      
+      /* Adjust sidebar content padding to account for close button */
+      .side-navbar.mobile-open #side-main-menu {
+        padding-top: 60px;
       }
 
       .sidebar-backdrop {
@@ -641,6 +675,227 @@
     
     .dark-mode #notification-icon .right-sidebar li a:hover {
       background: #1f2937;
+    }
+
+    /* Mobile View Styles - Navbar (Applied to all pages) */
+    @media (max-width: 768px) {
+        /* Main Navbar - Mobile Fixes - Single Row */
+        header.container-fluid {
+            height: 56px;
+            min-height: 56px;
+            padding: 8px 12px;
+            flex-wrap: nowrap;
+            overflow: hidden;
+        }
+        
+        nav.navbar {
+            width: 100%;
+            flex-wrap: nowrap;
+            gap: 6px;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        nav.navbar > .d-flex {
+            flex: 0 0 auto;
+            min-width: 0;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        
+        nav.navbar > .d-flex .menu-btn {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            padding: 0;
+        }
+        
+        nav.navbar > .d-flex .menu-btn i {
+            font-size: 14px;
+        }
+        
+        /* Mobile Logo - appears beside hamburger */
+        nav.navbar > .d-flex .navbar-logo-mobile {
+            display: block !important;
+            flex-shrink: 0;
+            height: 32px;
+            width: auto;
+            max-width: 100px;
+            margin-left: 0;
+            text-decoration: none;
+        }
+        
+        nav.navbar > .d-flex .navbar-logo-mobile img {
+            height: 100%;
+            width: auto;
+            max-height: 32px;
+            object-fit: contain;
+            display: block;
+        }
+        
+        nav.navbar > .d-flex .navbar-logo-mobile span {
+            display: block;
+            line-height: 32px;
+        }
+        
+        nav.navbar > .d-flex .ml-3 {
+            display: none !important;
+        }
+        
+        nav.navbar .nav-menu {
+            flex: 0 0 auto;
+            width: auto;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 0;
+            flex-wrap: nowrap;
+            margin-left: auto;
+            overflow: visible;
+        }
+        
+        nav.navbar .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item) {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            padding: 0;
+        }
+        
+        nav.navbar .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item) i {
+            font-size: 13px;
+        }
+        
+        nav.navbar .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item) svg {
+            width: 14px;
+            height: 14px;
+        }
+        
+        nav.navbar .nav-menu .btn-pos {
+            height: 28px;
+            padding: 0 8px;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+        
+        nav.navbar .nav-menu .btn-pos span {
+            display: none;
+        }
+        
+        nav.navbar .nav-menu .btn-pos svg {
+            width: 14px;
+            height: 14px;
+        }
+        
+        nav.navbar .nav-menu .dropdown > a {
+            height: 28px;
+            padding: 0 8px;
+            font-size: 11px;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+        
+        nav.navbar .nav-menu .dropdown > a svg {
+            width: 12px;
+            height: 12px;
+            margin-left: 2px;
+        }
+        
+        nav.navbar .nav-menu .nav-item.dropdown > a {
+            padding: 0 6px;
+            font-size: 11px;
+            height: 28px;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+        
+        nav.navbar .nav-menu .nav-item.dropdown > a i {
+            font-size: 12px;
+            margin-right: 4px;
+        }
+        
+        nav.navbar .nav-menu .nav-item.dropdown > a span {
+            display: none;
+        }
+        
+        nav.navbar .nav-menu .nav-item.dropdown > a .fa-angle-down {
+            font-size: 10px;
+            margin-left: 2px;
+        }
+        
+        /* Hide "Add New" dropdown on mobile - it's a div.dropdown, not nav-item */
+        nav.navbar .nav-menu > .dropdown {
+            display: none !important;
+        }
+        
+        /* Hide user profile dropdown on mobile - it's the last nav-item.dropdown */
+        nav.navbar .nav-menu .nav-item.dropdown:last-child {
+            display: none !important;
+        }
+        
+        nav.navbar .dropdown-menu {
+            position: absolute;
+            right: 0;
+            left: auto;
+            margin-top: 8px;
+            min-width: 180px;
+            z-index: 1000;
+        }
+        
+        /* Breadcrumb Section - Mobile */
+        .breadcrumb-section {
+            padding: 8px 16px !important;
+            font-size: 11px !important;
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+            position: relative !important;
+            z-index: 1 !important;
+            width: 100% !important;
+        }
+        
+        /* Ensure navbar doesn't overlap with breadcrumb */
+        .page {
+            padding-top: 0;
+        }
+        
+        section {
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+        }
+        
+        header.container-fluid {
+            position: relative;
+            z-index: 100;
+        }
+        
+        /* Prevent any overflow issues */
+        nav.navbar * {
+            box-sizing: border-box;
+        }
+        
+        /* Ensure all navbar content fits in one row */
+        @media (max-width: 480px) {
+            nav.navbar > .d-flex .ml-3 {
+                max-width: 60px;
+                font-size: 11px;
+            }
+            
+            nav.navbar .nav-menu {
+                gap: 3px;
+            }
+            
+            nav.navbar .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item) {
+                width: 26px;
+                height: 26px;
+            }
+            
+            nav.navbar .nav-menu .dropdown > a,
+            nav.navbar .nav-menu .btn-pos,
+            nav.navbar .nav-menu .nav-item.dropdown > a {
+                height: 26px;
+                padding: 0 6px;
+                font-size: 10px;
+            }
+        }
     }
   </style>
 </head>
@@ -1999,17 +2254,77 @@
 
     // Mobile sidebar toggle
     $(function() {
-      function closeMobileSidebar() {
+      // Initialize: ensure sidebar is closed on page load
+      if ($(window).width() <= 992) {
         $('nav.side-navbar').removeClass('mobile-open');
         $('body').removeClass('sidebar-open');
       }
+
+      function closeMobileSidebar() {
+        $('nav.side-navbar').removeClass('mobile-open');
+        $('body').removeClass('sidebar-open');
+        // Also remove shrink class if it exists (from front.js)
+        $('nav.side-navbar').removeClass('shrink');
+      }
+
+      function openMobileSidebar() {
+        $('nav.side-navbar').addClass('mobile-open');
+        $('body').addClass('sidebar-open');
+        // Remove shrink class to ensure sidebar is visible
+        $('nav.side-navbar').removeClass('shrink');
+      }
+
+      // Add close button to sidebar on mobile if it doesn't exist
+      function ensureCloseButton() {
+        if ($(window).width() <= 992) {
+          // Remove any existing close buttons first to avoid duplicates
+          $('nav.side-navbar .close').remove();
+          // Add our close button at the top of the sidebar
+          $('nav.side-navbar').prepend('<span class="close mobile-sidebar-close" style="position: absolute; top: 16px; right: 16px; z-index: 10; cursor: pointer; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid #e8e8e9; border-radius: 8px; color: #030712; transition: all 0.2s ease;"><i class="dripicons-cross"></i></span>');
+        }
+      }
+
+      // Initial check after a short delay to ensure DOM is ready
+      setTimeout(function() {
+        ensureCloseButton();
+      }, 100);
 
       $('#toggle-btn').on('click.mobileSidebar', function(e) {
         if ($(window).width() <= 992) {
           e.preventDefault();
           e.stopImmediatePropagation();
-          $('nav.side-navbar').toggleClass('mobile-open');
-          $('body').toggleClass('sidebar-open');
+          
+          // Toggle sidebar
+          if ($('nav.side-navbar').hasClass('mobile-open')) {
+            closeMobileSidebar();
+          } else {
+            openMobileSidebar();
+            // Ensure close button exists when opening
+            setTimeout(function() {
+              ensureCloseButton();
+            }, 50);
+          }
+        }
+      });
+
+      // Handle close button click - use higher priority with namespace
+      $(document).off('click', 'nav.side-navbar .close.mobile-sidebar-close');
+      $(document).on('click.mobileSidebarClose', 'nav.side-navbar .close.mobile-sidebar-close', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        closeMobileSidebar();
+        return false;
+      });
+
+      // Also handle any close button (for compatibility)
+      $(document).on('click.mobileSidebarClose', 'nav.side-navbar .close', function(e) {
+        if ($(window).width() <= 992) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          closeMobileSidebar();
+          return false;
         }
       });
 
@@ -2017,9 +2332,12 @@
         closeMobileSidebar();
       });
 
-      $(window).on('resize', function() {
+      $(window).on('resize.mobileSidebar', function() {
         if ($(window).width() > 992) {
           closeMobileSidebar();
+          $('nav.side-navbar .close.mobile-sidebar-close').remove();
+        } else {
+          ensureCloseButton();
         }
       });
     });

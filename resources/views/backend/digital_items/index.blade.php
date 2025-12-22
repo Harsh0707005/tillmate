@@ -1169,10 +1169,238 @@ body {
         border-radius: 16px 16px 0 0;
     }
 }
+
+/* Mobile View Styles - Navbar */
+@media (max-width: 768px) {
+    /* Main Navbar - Mobile Fixes - Single Row */
+    header.container-fluid {
+        height: 56px;
+        min-height: 56px;
+        padding: 8px 12px;
+        flex-wrap: nowrap;
+        overflow: hidden;
+    }
+    
+    nav.navbar {
+        width: 100%;
+        flex-wrap: nowrap;
+        gap: 6px;
+        align-items: center;
+        overflow: hidden;
+    }
+    
+    nav.navbar > .d-flex {
+        flex: 0 0 auto;
+        min-width: 0;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+    
+    nav.navbar > .d-flex .menu-btn {
+        flex-shrink: 0;
+        width: 28px;
+        height: 28px;
+        padding: 0;
+    }
+    
+    nav.navbar > .d-flex .menu-btn i {
+        font-size: 14px;
+    }
+    
+    /* Mobile Logo - appears beside hamburger */
+    nav.navbar > .d-flex .navbar-logo-mobile {
+        display: block !important;
+        flex-shrink: 0;
+        height: 32px;
+        width: auto;
+        max-width: 100px;
+        margin-left: 0;
+        text-decoration: none;
+    }
+    
+    nav.navbar > .d-flex .navbar-logo-mobile img {
+        height: 100%;
+        width: auto;
+        max-height: 32px;
+        object-fit: contain;
+        display: block;
+    }
+    
+    nav.navbar > .d-flex .navbar-logo-mobile span {
+        display: block;
+        line-height: 32px;
+    }
+    
+    nav.navbar > .d-flex .ml-3 {
+        display: none !important;
+    }
+    
+    nav.navbar .nav-menu {
+        flex: 0 0 auto;
+        width: auto;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 0;
+        flex-wrap: nowrap;
+        margin-left: auto;
+        overflow: visible;
+    }
+    
+    nav.navbar .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item) {
+        width: 28px;
+        height: 28px;
+        flex-shrink: 0;
+        padding: 0;
+    }
+    
+    nav.navbar .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item) i {
+        font-size: 13px;
+    }
+    
+    nav.navbar .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item) svg {
+        width: 14px;
+        height: 14px;
+    }
+    
+    nav.navbar .nav-menu .btn-pos {
+        height: 28px;
+        padding: 0 8px;
+        font-size: 11px;
+        flex-shrink: 0;
+    }
+    
+    nav.navbar .nav-menu .btn-pos span {
+        display: none;
+    }
+    
+    nav.navbar .nav-menu .btn-pos svg {
+        width: 14px;
+        height: 14px;
+    }
+    
+    nav.navbar .nav-menu .dropdown > a {
+        height: 28px;
+        padding: 0 8px;
+        font-size: 11px;
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+    
+    nav.navbar .nav-menu .dropdown > a svg {
+        width: 12px;
+        height: 12px;
+        margin-left: 2px;
+    }
+    
+    nav.navbar .nav-menu .nav-item.dropdown > a {
+        padding: 0 6px;
+        font-size: 11px;
+        height: 28px;
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+    
+    nav.navbar .nav-menu .nav-item.dropdown > a i {
+        font-size: 12px;
+        margin-right: 4px;
+    }
+    
+    nav.navbar .nav-menu .nav-item.dropdown > a span {
+        display: none;
+    }
+    
+    nav.navbar .nav-menu .nav-item.dropdown > a .fa-angle-down {
+        font-size: 10px;
+        margin-left: 2px;
+    }
+    
+    /* Hide "Add New" dropdown on mobile - it's a div.dropdown, not nav-item */
+    nav.navbar .nav-menu > .dropdown {
+        display: none !important;
+    }
+    
+    /* Hide user profile dropdown on mobile - it's the last nav-item.dropdown */
+    nav.navbar .nav-menu .nav-item.dropdown:last-child {
+        display: none !important;
+    }
+    
+    nav.navbar .dropdown-menu {
+        position: absolute;
+        right: 0;
+        left: auto;
+        margin-top: 8px;
+        min-width: 180px;
+        z-index: 1000;
+    }
+    
+    /* Breadcrumb Section - Mobile */
+    .breadcrumb-section {
+        padding: 8px 16px !important;
+        font-size: 11px !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        position: relative !important;
+        z-index: 1 !important;
+        width: 100% !important;
+    }
+    
+    /* Ensure navbar doesn't overlap with breadcrumb */
+    .page {
+        padding-top: 0;
+    }
+    
+    section {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+    
+    header.container-fluid {
+        position: relative;
+        z-index: 100;
+    }
+    
+    /* Prevent any overflow issues */
+    nav.navbar * {
+        box-sizing: border-box;
+    }
+    
+    /* Ensure all navbar content fits in one row */
+    @media (max-width: 480px) {
+        nav.navbar > .d-flex .ml-3 {
+            max-width: 60px;
+            font-size: 11px;
+        }
+        
+        nav.navbar .nav-menu {
+            gap: 3px;
+        }
+        
+        nav.navbar .nav-menu .nav-item > a:not(.btn-pos):not(.dropdown-item) {
+            width: 26px;
+            height: 26px;
+        }
+        
+        nav.navbar .nav-menu .dropdown > a,
+        nav.navbar .nav-menu .btn-pos,
+        nav.navbar .nav-menu .nav-item.dropdown > a {
+            height: 26px;
+            padding: 0 6px;
+            font-size: 10px;
+        }
+    }
+}
 </style>
 @endpush
 
 @section('content')
+<section style="padding:0;">
+    <!-- Breadcrumbs - Full Width -->
+    <div class="breadcrumb-section" style="background: #f3f4f6; padding: 6px 20px; border-bottom: 1px solid #e5e7eb; font-size: 12px; display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; margin-top: 0;">
+        <a href="{{ url('/dashboard') }}" style="color: #6a7282; text-decoration: none; font-weight: 500;">MENU</a>
+        <span style="color: #6a7282;">›</span>
+        <span class="active" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 6px 8px; color: #000000; font-weight: 500;">DIGITAL PRODUCTS</span>
+    </div>
 @php
     // Helper function to get local image path based on gift card name
     function getGiftCardImagePath($productName) {
@@ -1500,6 +1728,7 @@ body {
         </div>
     </div>
 </div>
+</section>
 
 <!-- Send Gift Card Modal -->
 <div class="modal fade" id="sendGiftCardModal" tabindex="-1" role="dialog">
