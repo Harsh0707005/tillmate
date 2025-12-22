@@ -904,10 +904,10 @@
   <div id="loader"></div>
   <!-- Side Navbar -->
   <nav class="side-navbar shrink d-print-none">
-    <span class="brand-big" style="padding-top: 20px; text-align: center; display: block;">
+    <span class="brand-big" style="padding-top: 20px; padding-left: 16px; text-align: left; display: block; width: 110px">
       <a href="{{url('/dashboard') }}">
       @if($general_setting->site_logo)
-      <img src="{{url('logo', $general_setting->site_logo)}}" width="90" style="display: block; margin: 0 auto;">
+      <img src="{{url('logo', $general_setting->site_logo)}}" width="90" style="display: block; margin: 0;">
       @else
         <h1 class="d-inline">{{$general_setting->site_title}}</h1>      
       @endif
