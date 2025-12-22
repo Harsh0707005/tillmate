@@ -450,6 +450,8 @@ body {
     align-items: flex-start;
     padding: 12px 24px 24px 24px;
     border-bottom: 1px solid #efefef;
+    box-sizing: border-box;
+    min-width: 0;
 }
 
 .figma-giftcard-image-wrapper {
@@ -483,6 +485,8 @@ body {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
 .figma-giftcard-info-bullets {
@@ -862,6 +866,7 @@ body {
     transition: transform 0.3s ease;
     overflow: hidden;
     box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+    box-sizing: border-box;
 }
 
 .figma-topup-modal-overlay.show .figma-topup-modal {
@@ -907,10 +912,13 @@ body {
 .figma-topup-modal-body {
     flex: 1;
     overflow-y: auto;
+    overflow-x: hidden;
     padding: 12px 24px 24px 24px;
     display: flex;
     flex-direction: column;
     gap: 24px;
+    box-sizing: border-box;
+    min-width: 0;
 }
 
 .figma-topup-info-card {
@@ -982,6 +990,8 @@ body {
     border-radius: 10px;
     height: 48px;
     padding: 8px 12px;
+    box-sizing: border-box;
+    min-width: 0;
 }
 
 .figma-topup-input-icon {
@@ -1000,6 +1010,9 @@ body {
     color: #030712;
     background: transparent;
     padding: 0;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .figma-topup-input::placeholder {
@@ -1167,6 +1180,250 @@ body {
     .figma-topup-modal {
         width: 100%;
         border-radius: 16px 16px 0 0;
+        max-width: 100vw;
+        overflow-x: hidden;
+    }
+    
+    .figma-topup-modal-overlay {
+        padding: 0;
+    }
+    
+    .figma-topup-modal-header {
+        padding: 16px;
+        flex-wrap: wrap;
+        min-width: 0;
+    }
+    
+    .figma-topup-modal-title {
+        font-size: 16px;
+        flex: 1;
+        min-width: 0;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    
+    .figma-topup-modal-body {
+        padding: 12px 16px 16px 16px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        min-width: 0;
+        max-width: 100%;
+    }
+    
+    .figma-topup-modal-footer {
+        padding: 16px;
+        min-width: 0;
+    }
+    
+    /* Gift Card Info Section - Mobile */
+    .figma-giftcard-info-section {
+        flex-direction: column;
+        gap: 16px;
+        padding: 12px 16px 16px 16px;
+        min-width: 0;
+        max-width: 100%;
+    }
+    
+    .figma-giftcard-image-wrapper {
+        width: 100%;
+        max-width: 200px;
+        height: auto;
+        aspect-ratio: 1/1;
+        margin: 0 auto;
+    }
+    
+    .figma-giftcard-form-fields {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+    
+    .figma-topup-input-wrapper {
+        min-width: 0;
+        max-width: 100%;
+        width: 100%;
+    }
+    
+    .figma-topup-input {
+        min-width: 0;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    
+    .figma-topup-input::placeholder {
+        font-size: 14px;
+    }
+    
+    /* Gift Card Info Bullets - Mobile */
+    .figma-giftcard-info-bullets {
+        padding: 16px;
+        min-width: 0;
+        max-width: 100%;
+    }
+    
+    .figma-giftcard-info-bullets ul {
+        font-size: 13px;
+        padding-left: 18px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    
+    .figma-giftcard-info-bullets li {
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        margin-bottom: 6px;
+    }
+    
+    .figma-giftcard-region-highlight {
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        display: inline-block;
+    }
+    
+    /* Gift Card Amount Section - Mobile */
+    .figma-giftcard-amount-section {
+        padding: 16px;
+        min-width: 0;
+        max-width: 100%;
+    }
+    
+    .figma-giftcard-section-title {
+        font-size: 16px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    
+    .figma-giftcard-denominations-row {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .figma-giftcard-denomination-item {
+        min-width: 0;
+        flex: 1 1 calc(50% - 4px);
+        padding: 12px;
+        box-sizing: border-box;
+    }
+    
+    .figma-giftcard-denomination-label {
+        font-size: 12px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        line-height: 1.4;
+    }
+    
+    .figma-giftcard-denomination-price {
+        font-size: 20px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    
+    /* Range Input - Mobile */
+    .figma-giftcard-range-section {
+        min-width: 0;
+        max-width: 100%;
+    }
+    
+    .figma-giftcard-range-input {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        font-size: 16px;
+    }
+    
+    .figma-giftcard-range-hint {
+        font-size: 11px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .figma-giftcard-range-slider {
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    /* Topup Info Card - Mobile */
+    .figma-topup-info-card {
+        flex-wrap: wrap;
+        padding: 12px;
+        min-width: 0;
+        max-width: 100%;
+    }
+    
+    .figma-topup-info-left {
+        min-width: 0;
+        flex: 1 1 100%;
+        margin-bottom: 8px;
+    }
+    
+    .figma-topup-info-operator {
+        font-size: 16px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    
+    .figma-topup-info-country {
+        font-size: 11px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    
+    .figma-topup-info-price {
+        font-size: 16px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        flex: 0 0 auto;
+    }
+    
+    /* Topup Input Group - Mobile */
+    .figma-topup-input-group {
+        min-width: 0;
+        max-width: 100%;
+    }
+    
+    .figma-topup-label {
+        font-size: 13px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    
+    .figma-topup-hint {
+        font-size: 12px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        flex-wrap: wrap;
+    }
+    
+    /* Wallet Balance - Mobile */
+    .figma-topup-wallet-balance {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .figma-topup-wallet-label {
+        font-size: 11px;
+    }
+    
+    .figma-topup-wallet-amount {
+        font-size: 14px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    
+    /* Submit Button - Mobile */
+    .figma-topup-submit-btn {
+        font-size: 15px;
+        padding: 0 16px;
+    }
+    
+    /* Alert - Mobile */
+    .alert {
+        font-size: 13px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        padding: 12px;
     }
 }
 
@@ -1997,8 +2254,8 @@ body {
                 <span class="figma-topup-wallet-label">Wallet Balance</span>
                 <span class="figma-topup-wallet-amount" id="topup-wallet-balance">USD 480.00</span>
             </div>
-            <button type="button" class="figma-topup-submit-btn" id="btn-confirm-topup">
-                Send Gift Card
+            <button type="button" class="figma-topup-submit-btn" id="btn-confirm-topup" disabled>
+                Send Top Up
             </button>
         </div>
     </div>
@@ -2996,6 +3253,13 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('topup-amount').value = '';
             document.getElementById('topup-error').style.display = 'none';
             document.getElementById('topup-success').style.display = 'none';
+            
+            // Reset button state
+            const btn = document.getElementById('btn-confirm-topup');
+            if (btn) {
+                btn.disabled = true;
+                btn.classList.remove('enabled');
+            }
 
             // Populate product info
             const operatorName = currentTopupProduct.operatorName || currentTopupProduct.productName || 'Topup Product';
@@ -3056,6 +3320,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     } else {
                         formatEl.textContent = 'Enter in international format without + prefix (digits only).';
                     }
+                    
+                    // Initialize button state after SKU is loaded
+                    updateTopupButtonState();
                 })
                 .catch(error => {
                     console.error('Topup SKU load error:', error);
@@ -3068,6 +3335,27 @@ document.addEventListener('DOMContentLoaded', function() {
             const modal = document.getElementById('sendTopupModal');
             modal.classList.add('show');
             document.body.style.overflow = 'hidden';
+            
+            // Add event listeners for form validation
+            const mobileInput = document.getElementById('topup-mobile');
+            const emailInput = document.getElementById('topup-email');
+            const amountInput = document.getElementById('topup-amount');
+            
+            if (mobileInput) {
+                mobileInput.addEventListener('input', updateTopupButtonState);
+                mobileInput.addEventListener('blur', updateTopupButtonState);
+            }
+            if (emailInput) {
+                emailInput.addEventListener('input', updateTopupButtonState);
+                emailInput.addEventListener('blur', updateTopupButtonState);
+            }
+            if (amountInput) {
+                amountInput.addEventListener('input', updateTopupButtonState);
+                amountInput.addEventListener('blur', updateTopupButtonState);
+            }
+            
+            // Initialize button state
+            updateTopupButtonState();
         });
     });
 
@@ -3086,6 +3374,59 @@ document.addEventListener('DOMContentLoaded', function() {
         const modal = document.getElementById('sendTopupModal');
         modal.classList.remove('show');
         document.body.style.overflow = '';
+        
+        // Reset button state
+        const btn = document.getElementById('btn-confirm-topup');
+        if (btn) {
+            btn.disabled = true;
+            btn.classList.remove('enabled');
+        }
+    }
+    
+    // Function to update button state based on form validation
+    function updateTopupButtonState() {
+        const mobileInput = document.getElementById('topup-mobile');
+        const emailInput = document.getElementById('topup-email');
+        const amountInput = document.getElementById('topup-amount');
+        const btn = document.getElementById('btn-confirm-topup');
+        
+        if (!mobileInput || !emailInput || !amountInput || !btn) {
+            return;
+        }
+        
+        const mobile = mobileInput.value.trim();
+        const email = emailInput.value.trim();
+        const amountStr = amountInput.value.trim();
+        
+        const hasMobile = mobile.length > 0;
+        const hasEmail = email.length > 0 && email.includes('@');
+        const hasAmount = amountStr.length > 0 && !isNaN(parseFloat(amountStr)) && parseFloat(amountStr) > 0;
+        
+        // Check if SKU is loaded
+        const hasSku = currentTopupSku !== null;
+        
+        // Validate amount range if min/max values exist
+        let amountValid = hasAmount;
+        if (hasAmount && hasSku) {
+            const amount = parseFloat(amountStr);
+            const minValue = parseFloat(document.getElementById('topup-min-value').value || '0');
+            const maxValue = parseFloat(document.getElementById('topup-max-value').value || '0');
+            
+            if (minValue && amount < minValue) {
+                amountValid = false;
+            }
+            if (maxValue && maxValue > 0 && amount > maxValue) {
+                amountValid = false;
+            }
+        }
+        
+        if (hasMobile && hasEmail && amountValid && hasSku) {
+            btn.disabled = false;
+            btn.classList.add('enabled');
+        } else {
+            btn.disabled = true;
+            btn.classList.remove('enabled');
+        }
     }
 
     function validateTopupForm() {
@@ -3231,8 +3572,8 @@ document.addEventListener('DOMContentLoaded', function() {
             errorDiv.style.display = 'block';
         })
         .finally(function() {
-            confirmBtn.disabled = false;
             confirmBtn.innerHTML = originalText;
+            updateTopupButtonState();
         });
     });
 });

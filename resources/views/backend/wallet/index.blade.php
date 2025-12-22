@@ -7,6 +7,8 @@
         border-radius: 12px;
         padding: 0;
         box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        overflow-x: hidden;
+        max-width: 100%;
     }
     
     .breadcrumb-section {
@@ -98,25 +100,36 @@
     }
     
     .info-banner {
-        background: #eff6ff;
+        background: #F5F5F5;
         border: 1px solid #bfdbfe;
         border-radius: 8px;
         padding: 12px 16px;
         margin: 20px;
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         gap: 12px;
     }
     
-    .info-banner i {
-        color: #2563eb;
-        font-size: 24px;
+    .info-banner-icon {
+        display: flex;
+        width: 24px;
+        height: 24px;
+        justify-content: center;
+        align-items: center;
+        aspect-ratio: 1/1;
+        flex-shrink: 0;
+    }
+    
+    .info-banner-icon svg {
+        width: 24px;
+        height: 24px;
     }
     
     .info-banner-text {
-        color: #1e40af;
+        color: #707070;
         font-size: 14px;
         margin: 0;
+        flex: 1;
     }
     
     .summary-cards {
@@ -140,6 +153,23 @@
     }
     
     .summary-card-amount {
+        font-size: 24px;
+        font-weight: 600;
+        color: #000;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+    
+    .summary-card-currency {
+        font-size: 14px;
+        font-weight: 500;
+        color: #6b7280;
+        margin: 0;
+    }
+    
+    .summary-card-value {
         font-size: 24px;
         font-weight: 600;
         color: #000;
@@ -794,6 +824,411 @@
         opacity: 0.6;
         cursor: not-allowed;
     }
+    
+    /* Mobile Responsive Styles */
+    @media (max-width: 768px) {
+        .container-fluid {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+        
+        .wallet-overview-page {
+            border-radius: 8px;
+            overflow-x: hidden;
+        }
+        
+        .breadcrumb-section {
+            padding: 6px 12px;
+            font-size: 11px;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        
+        .breadcrumb-section span {
+            font-size: 10px;
+        }
+        
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 16px;
+            gap: 16px;
+        }
+        
+        .page-title {
+            font-size: 22px;
+        }
+        
+        .action-buttons {
+            width: 100%;
+            flex-direction: row;
+            gap: 8px;
+        }
+        
+        .btn-fund-business,
+        .btn-add-balance {
+            flex: 1;
+            padding: 12px 16px;
+            font-size: 14px;
+        }
+        
+        .info-banner {
+            margin: 16px;
+            padding: 12px;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .info-banner-icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+        
+        .info-banner-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+        
+        .info-banner-text {
+            font-size: 13px;
+        }
+        
+        .summary-cards {
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding: 16px;
+        }
+        
+        .summary-card {
+            padding: 16px;
+        }
+        
+        .summary-card-title {
+            font-size: 13px;
+        }
+        
+        .summary-card-amount {
+            font-size: 20px;
+        }
+        
+        .summary-card-currency {
+            font-size: 12px;
+        }
+        
+        .summary-card-value {
+            font-size: 20px;
+        }
+        
+        .summary-sections {
+            grid-template-columns: 1fr;
+            gap: 16px;
+            padding: 0 16px 16px;
+        }
+        
+        .summary-section-card {
+            padding: 16px;
+        }
+        
+        .section-title {
+            font-size: 15px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        
+        .section-link {
+            font-size: 13px;
+        }
+        
+        .progress-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+        }
+        
+        .progress-amount {
+            font-size: 16px;
+        }
+        
+        .status-cards {
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .status-card {
+            width: 100%;
+        }
+        
+        .recent-transactions-table {
+            display: block;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .recent-transactions-table thead,
+        .recent-transactions-table tbody,
+        .recent-transactions-table tr {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+        }
+        
+        .recent-transactions-table th,
+        .recent-transactions-table td {
+            padding: 8px 12px;
+            font-size: 12px;
+            word-wrap: break-word;
+        }
+        
+        .table-section {
+            padding: 16px;
+            overflow-x: hidden;
+        }
+        
+        .table-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .table-title {
+            font-size: 15px;
+        }
+        
+        .search-filter-section {
+            width: 100%;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .search-filter-section form {
+            width: 100%;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .search-input {
+            width: 100%;
+            max-width: 100%;
+        }
+        
+        .filter-btn {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        #status-filter {
+            position: fixed;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%);
+            right: auto !important;
+            margin-top: 0 !important;
+            width: 90%;
+            max-width: 300px;
+            z-index: 10000;
+        }
+        
+        .funding-table {
+            display: block;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            width: 100%;
+        }
+        
+        .funding-table thead,
+        .funding-table tbody,
+        .funding-table tr {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+        }
+        
+        .funding-table th,
+        .funding-table td {
+            padding: 12px 8px;
+            font-size: 12px;
+            word-wrap: break-word;
+        }
+        
+        .funding-table th:first-child,
+        .funding-table td:first-child {
+            min-width: 120px;
+        }
+        
+        .funding-table th:nth-child(2),
+        .funding-table td:nth-child(2) {
+            min-width: 100px;
+        }
+        
+        .funding-table th:nth-child(3),
+        .funding-table td:nth-child(3) {
+            min-width: 80px;
+        }
+        
+        .funding-table th:nth-child(4),
+        .funding-table td:nth-child(4) {
+            min-width: 90px;
+        }
+        
+        .funding-table th:last-child,
+        .funding-table td:last-child {
+            min-width: 40px;
+            width: 40px;
+        }
+        
+        .pagination-section {
+            flex-direction: column;
+            gap: 16px;
+            padding: 16px;
+            align-items: flex-start;
+        }
+        
+        .pagination-info {
+            font-size: 12px;
+            width: 100%;
+        }
+        
+        .pagination-controls {
+            width: 100%;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .pagination-controls > div:first-child {
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .rows-per-page {
+            width: 100%;
+            justify-content: space-between;
+        }
+        
+        .rows-per-page span {
+            font-size: 12px;
+        }
+        
+        .rows-per-page select {
+            flex: 1;
+            max-width: 120px;
+        }
+        
+        /* Modal Mobile Styles */
+        .wallet-modal .modal-dialog,
+        .wallet-alert-modal .modal-dialog {
+            max-width: 95%;
+            margin: 10px auto;
+        }
+        
+        .wallet-modal .modal-header,
+        .wallet-alert-modal .modal-header {
+            padding: 16px;
+        }
+        
+        .wallet-modal .modal-title,
+        .wallet-alert-modal .modal-title {
+            font-size: 16px;
+        }
+        
+        .wallet-modal .modal-body,
+        .wallet-alert-modal .modal-body {
+            padding: 16px;
+        }
+        
+        .wallet-modal .modal-footer,
+        .wallet-alert-modal .modal-footer {
+            padding: 16px;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .modal-btn-cancel,
+        .modal-btn-submit,
+        .modal-btn-primary {
+            width: 100%;
+        }
+        
+        .modal-form-row {
+            flex-direction: column;
+            gap: 0;
+        }
+        
+        .modal-form-row .modal-form-group {
+            margin-bottom: 24px;
+        }
+        
+        .alert-icon-container {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 16px;
+        }
+        
+        .alert-icon-container i {
+            font-size: 30px;
+        }
+        
+        .alert-title {
+            font-size: 18px;
+        }
+        
+        .alert-message {
+            font-size: 14px;
+        }
+        
+        .alert-reference {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .breadcrumb-section {
+            font-size: 10px;
+        }
+        
+        .page-title {
+            font-size: 20px;
+        }
+        
+        .summary-card-amount {
+            font-size: 18px;
+        }
+        
+        .summary-card-currency {
+            font-size: 11px;
+        }
+        
+        .summary-card-value {
+            font-size: 18px;
+        }
+        
+        .funding-table th,
+        .funding-table td {
+            padding: 8px 4px;
+            font-size: 11px;
+        }
+        
+        .recent-transactions-table th,
+        .recent-transactions-table td {
+            padding: 8px 8px;
+            font-size: 11px;
+        }
+        
+        .status-badge {
+            font-size: 11px;
+            padding: 3px 8px;
+        }
+        
+        .pagination-btn {
+            width: 28px;
+            height: 28px;
+            font-size: 12px;
+        }
+    }
 </style>
 
 <!-- Breadcrumbs - Full Width -->
@@ -821,7 +1256,13 @@
         
         <!-- Info Banner -->
         <div class="info-banner">
-            <i class="dripicons-information"></i>
+            <div class="info-banner-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M11.999 8C11.861 8 11.749 8.112 11.75 8.25C11.75 8.388 11.862 8.5 12 8.5C12.138 8.5 12.25 8.388 12.25 8.25C12.25 8.112 12.138 8 11.999 8" stroke="#707070" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 21.0001V21.0001C7.029 21.0001 3 16.9711 3 12.0001V12.0001C3 7.02912 7.029 3.00012 12 3.00012V3.00012C16.971 3.00012 21 7.02912 21 12.0001V12.0001C21 16.9711 16.971 21.0001 12 21.0001Z" stroke="#707070" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 11.9999V16.9999" stroke="#707070" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
             <p class="info-banner-text">Top-ups clear in 24–48 hours for digital products. Store Credit is available immediately for other Tillmate purchases.</p>
         </div>
         
@@ -829,19 +1270,31 @@
         <div class="summary-cards">
             <div class="summary-card">
                 <p class="summary-card-title">Available Store Credits</p>
-                <h2 class="summary-card-amount">{{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($wallet->balance ?? 0), 2) }}</h2>
+                <div class="summary-card-amount">
+                    <span class="summary-card-currency">{{ $wallet->currency ?? 'USD' }}</span>
+                    <span class="summary-card-value">{{ number_format((float) ($wallet->balance ?? 0), 2) }}</span>
+                </div>
             </div>
             <div class="summary-card">
                 <p class="summary-card-title">Digital Product Spend Limit</p>
-                <h2 class="summary-card-amount">{{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($digitalProductSpendLimit ?? 20000), 2) }}</h2>
+                <div class="summary-card-amount">
+                    <span class="summary-card-currency">{{ $wallet->currency ?? 'USD' }}</span>
+                    <span class="summary-card-value">{{ number_format((float) ($digitalProductSpendLimit ?? 20000), 2) }}</span>
+                </div>
                     </div>
             <div class="summary-card">
                 <p class="summary-card-title">Clearing (24-48 hours)</p>
-                <h2 class="summary-card-amount">{{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($clearingAmount ?? 0), 2) }}</h2>
+                <div class="summary-card-amount">
+                    <span class="summary-card-currency">{{ $wallet->currency ?? 'USD' }}</span>
+                    <span class="summary-card-value">{{ number_format((float) ($clearingAmount ?? 0), 2) }}</span>
+                </div>
                 </div>
             <div class="summary-card">
                 <p class="summary-card-title">Reserved Balance</p>
-                <h2 class="summary-card-amount">{{ $wallet->currency ?? 'USD' }} {{ number_format((float) ($reservedBalance ?? 0), 2) }}</h2>
+                <div class="summary-card-amount">
+                    <span class="summary-card-currency">{{ $wallet->currency ?? 'USD' }}</span>
+                    <span class="summary-card-value">{{ number_format((float) ($reservedBalance ?? 0), 2) }}</span>
+                </div>
             </div>
         </div>
         
@@ -887,6 +1340,7 @@
                     Recent Transactions
                     <a href="{{ route('wallet.transactions') }}" class="section-link">See Wallet Transactions</a>
                 </h3>
+                <div style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
                 <table class="recent-transactions-table">
 						<thead>
 							<tr>
@@ -922,6 +1376,7 @@
                         @endforelse
                     </tbody>
                 </table>
+                </div>
             </div>
 												</div>
         
@@ -957,6 +1412,7 @@
 												</div>
 											</div>
             
+            <div style="overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%;">
             <table class="funding-table">
                 <thead>
                     <tr>
@@ -1010,6 +1466,7 @@
 							@endforelse
 						</tbody>
 					</table>
+            </div>
             
             <!-- Pagination -->
             <div class="pagination-section">
