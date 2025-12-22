@@ -613,7 +613,7 @@
     </div>
 </div>
 
-<div id="product-details" tabindex="-1" role="dialog" aria-labelledby="productDetailsModalLabel" aria-hidden="true" class="modal fade text-left">
+<div id="product-details" tabindex="-1" role="dialog" aria-labelledby="productDetailsModalLabel" aria-hidden="true" class="modal fade text-left" data-backdrop="false" data-keyboard="false">
     <div role="document" class="modal-dialog product-details-modal-dialog">
       <div class="modal-content product-details-modal-content">
         <div class="modal-header product-details-modal-header">
@@ -3140,8 +3140,77 @@
         // Don't set any thumbnail as active initially since the main image (first image) is displayed
         // Thumbnails are only for additional images (2nd, 3rd, etc.)
         
-        $('#product-details').modal('show');
+        // Handle mobile display
+        if (window.innerWidth <= 768) {
+            $('#product-details').addClass('show');
+            $('body').addClass('modal-open');
+            // Remove any existing backdrop
+            $('.modal-backdrop').remove();
+            // Create backdrop behind modal content
+            var backdrop = $('<div class="modal-backdrop fade show"></div>');
+            backdrop.css({
+                'z-index': '99998',
+                'position': 'fixed',
+                'top': '0',
+                'left': '0',
+                'width': '100%',
+                'height': '100%',
+                'background-color': 'rgba(0, 0, 0, 0.5)',
+                'pointer-events': 'none'
+            });
+            $('body').append(backdrop);
+        } else {
+            $('#product-details').modal('show');
+        }
     }
+
+    // Product Details Modal - Mobile handlers
+    $('#product-details').on('show.bs.modal', function() {
+        if (window.innerWidth <= 768) {
+            $(this).addClass('show');
+            $('body').addClass('modal-open');
+            // Remove any existing backdrop
+            $('.modal-backdrop').remove();
+            // Create backdrop behind modal content
+            var backdrop = $('<div class="modal-backdrop fade show"></div>');
+            backdrop.css({
+                'z-index': '99998',
+                'position': 'fixed',
+                'top': '0',
+                'left': '0',
+                'width': '100%',
+                'height': '100%',
+                'background-color': 'rgba(0, 0, 0, 0.5)',
+                'pointer-events': 'none'
+            });
+            $('body').append(backdrop);
+        }
+    });
+
+    $('#product-details').on('hide.bs.modal', function() {
+        if (window.innerWidth <= 768) {
+            $(this).removeClass('show');
+            $('body').removeClass('modal-open');
+            $('.modal-backdrop').remove();
+        }
+    });
+
+    // Close button handler for mobile
+    $(document).on('click', '#product-details-close-btn', function() {
+        if (window.innerWidth <= 768) {
+            $('#product-details').removeClass('show');
+            $('body').removeClass('modal-open');
+            $('.modal-backdrop').remove();
+        } else {
+            $('#product-details').modal('hide');
+        }
+    });
+
+    // Prevent backdrop clicks from closing modal on mobile - only close button should close
+    $(document).on('click', '.modal-backdrop', function(e) {
+        e.stopPropagation();
+        // Don't close modal on backdrop click - user must use close button
+    });
 
     $(document).ready(function() {
         var table = $('#product-data-table').DataTable( {
@@ -7297,6 +7366,250 @@
         #category-modal .btn {
             min-height: 48px;
             font-size: 16px;
+        }
+
+        /* Product Details Modal - Mobile Optimization */
+        #product-details {
+            padding: 0 !important;
+            margin: 0 !important;
+            z-index: 99999 !important;
+        }
+
+        #product-details.show {
+            display: flex !important;
+        }
+
+        #product-details .modal-dialog.product-details-modal-dialog {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            margin: 0 !important;
+            max-width: 100% !important;
+            width: 100% !important;
+            max-height: 90vh;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            z-index: 99999 !important;
+        }
+
+        #product-details.show .modal-dialog.product-details-modal-dialog {
+            transform: translateY(0);
+        }
+
+        #product-details .modal-content.product-details-modal-content {
+            width: 100% !important;
+            max-width: 100% !important;
+            border-radius: 20px 20px 0 0;
+            margin: 0;
+            max-height: 90vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 99999 !important;
+            background: #fff;
+        }
+
+        #product-details .modal-header.product-details-modal-header {
+            padding: 16px 20px;
+            border-radius: 20px 20px 0 0;
+            position: sticky;
+            top: 0;
+            background: #fff !important;
+            z-index: 10;
+            border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        }
+
+        #product-details .modal-title.product-details-modal-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        #product-details .modal-body.product-details-modal-body {
+            padding: 0;
+            gap: 0;
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            background: #fff !important;
+        }
+
+        /* Image section - centered on top */
+        #product-details .product-details-main-content {
+            flex-direction: column;
+            gap: 0;
+            width: 100%;
+            padding: 20px;
+            padding-bottom: 0;
+            display: flex !important;
+            visibility: visible !important;
+        }
+
+        #product-details .product-details-images-section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        #product-details .product-details-main-image {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            aspect-ratio: 1/1;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #product-details .product-details-main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        #product-details .product-details-thumbnails {
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        #product-details .product-details-thumbnails-row {
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        #product-details .product-details-thumbnail {
+            height: 60px;
+            width: 60px;
+            flex: 0 0 auto;
+        }
+
+        /* Details section - below image */
+        #product-details .product-details-info-section {
+            width: 100%;
+            gap: 16px;
+            padding: 0 20px 20px 20px;
+            display: flex !important;
+            flex-direction: column;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        #product-details .product-details-info-content {
+            width: 100%;
+            gap: 16px;
+            display: flex !important;
+            flex-direction: column;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        #product-details .product-details-info-row {
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+        #product-details .product-details-info-item {
+            width: 100%;
+            flex: 1 1 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        #product-details .product-details-info-label {
+            font-size: 13px;
+            color: var(--text-normal-600, #707070);
+        }
+
+        #product-details .product-details-info-value {
+            font-size: 15px;
+            word-break: break-word;
+            color: var(--text-black-900, #000);
+        }
+
+        #product-details .modal-footer.product-details-modal-footer {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            position: sticky;
+            bottom: 0;
+            background: #fff !important;
+            z-index: 10;
+            border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+        }
+
+        #product-details .product-details-action-btn {
+            height: 48px;
+            width: 48px;
+            min-height: 48px;
+            min-width: 48px;
+            padding: 0;
+            flex: 0 0 auto;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            border-radius: 8px;
+        }
+
+        #product-details .product-details-action-btn span {
+            display: none !important;
+        }
+
+        #product-details .product-details-action-btn svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        /* Ensure modal backdrop is behind modal content */
+        #product-details.show ~ .modal-backdrop,
+        body.modal-open .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 99998 !important;
+            pointer-events: none; /* Prevent backdrop from intercepting clicks */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Ensure backdrop doesn't appear on top of modal */
+        body.modal-open .modal-backdrop:not(:first-of-type) {
+            display: none;
+        }
+
+        /* Prevent body scroll when modal is open on mobile */
+        body.modal-open {
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
+        }
+
+        /* Smooth transitions for mobile modal */
+        #product-details .modal-dialog.product-details-modal-dialog {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Ensure modal content doesn't overflow */
+        #product-details .modal-content.product-details-modal-content {
+            -webkit-overflow-scrolling: touch;
         }
     }
 
