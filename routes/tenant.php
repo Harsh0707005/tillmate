@@ -164,6 +164,7 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
             Route::get('wallet', [WalletController::class, 'index'])->name('wallet.index');
             Route::get('wallet/transactions', [WalletController::class, 'transactions'])->name('wallet.transactions');
             Route::post('wallet/create-payment-intent', [WalletController::class, 'createPaymentIntent'])->name('wallet.createPaymentIntent');
+            Route::get('wallet/transaction/{id}/receipt', [WalletController::class, 'downloadReceipt'])->name('wallet.downloadReceipt');
 
             Route::get('/languages', [LanguageController::class, 'index'])->name('languages');
             Route::post('/languages/create', [LanguageController::class, 'store']);

@@ -359,13 +359,46 @@
         align-items: center;
     }
     
+    .search-filter-form {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        width: 100%;
+    }
+    
+    .search-input-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        flex: 1;
+        min-width: 0;
+    }
+    
+    .search-icon {
+        position: absolute;
+        left: 16px;
+        display: flex;
+        width: 16px;
+        height: 16px;
+        justify-content: center;
+        align-items: center;
+        aspect-ratio: 1/1;
+        width: 16.007px;
+        height: 16.007px;
+        flex-shrink: 0;
+        pointer-events: none;
+        z-index: 1;
+    }
+    
     .search-input {
-        width: 200px;
+        width: 100%;
         height: 40px;
         border: 1px solid #e5e7eb;
         border-radius: 8px;
-        padding: 0 16px;
+        padding: 0 16px 0 40px;
         font-size: 14px;
+        flex: 1;
+        min-width: 0;
     }
     
     .search-input:focus {
@@ -385,10 +418,24 @@
         display: flex;
         align-items: center;
         gap: 8px;
+        white-space: nowrap;
+        flex-shrink: 0;
     }
     
     .filter-btn:hover {
         background: #f9fafb;
+    }
+    
+    .filter-icon {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        justify-content: center;
+        align-items: center;
+        aspect-ratio: 1/1;
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
     }
     
     .funding-table {
@@ -419,6 +466,16 @@
     
     .funding-table tbody tr:hover {
         background: #f9fafb;
+    }
+    
+    /* Hide mobile cards on desktop */
+    .funding-cards-mobile {
+        display: none;
+    }
+    
+    /* Show desktop table on desktop */
+    .funding-table-desktop {
+        display: block;
     }
     
     .pagination-section {
@@ -589,6 +646,31 @@
     
     .modal-form-group input::placeholder {
         color: #6a7282;
+    }
+    
+    .modal-form-group input[readonly] {
+        background-color: #f9fafb !important;
+        cursor: not-allowed;
+        color: #6b7280;
+    }
+    
+    .modal-form-group input[readonly]:focus {
+        border-color: #e5e7eb;
+        outline: none;
+    }
+    
+    .stripe-card-element {
+        height: 48px;
+        padding: 8px 12px;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        background: #fff;
+        transition: border-color 0.2s;
+    }
+    
+    .stripe-card-element:focus-within {
+        border-color: #2563eb;
+        outline: none;
     }
     
     .modal-form-row {
@@ -825,6 +907,221 @@
         cursor: not-allowed;
     }
     
+    /* Mobile Bottom Sheet Styles */
+    .mobile-bottom-sheet {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 99999;
+    }
+    
+    .mobile-bottom-sheet.show {
+        display: block;
+    }
+    
+    .mobile-bottom-sheet-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .mobile-bottom-sheet.show .mobile-bottom-sheet-overlay {
+        opacity: 1;
+    }
+    
+    .mobile-bottom-sheet-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #FFF;
+        border-radius: 20px 20px 0 0;
+        max-height: 90vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        transform: translateY(100%);
+        transition: transform 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 -4px 24px rgba(0,0,0,0.15);
+    }
+    
+    .mobile-bottom-sheet.show .mobile-bottom-sheet-content {
+        transform: translateY(0);
+    }
+    
+    .mobile-bottom-sheet-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px;
+        border-bottom: 1px solid #e5e7eb;
+        flex-shrink: 0;
+    }
+    
+    .mobile-bottom-sheet-title {
+        font-size: 18px;
+        font-weight: 500;
+        color: #030712;
+        margin: 0;
+        letter-spacing: -0.36px;
+    }
+    
+    .mobile-bottom-sheet-close {
+        width: 24px;
+        height: 24px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #030712;
+    }
+    
+    .mobile-bottom-sheet-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px;
+        min-height: 0;
+    }
+    
+    .mobile-bottom-sheet-footer {
+        display: flex;
+        gap: 12px;
+        padding: 20px;
+        border-top: 1px solid #e5e7eb;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 1;
+        background: #fff;
+    }
+    
+    .mobile-bottom-sheet-btn-secondary {
+        flex: 1;
+        height: 48px;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        color: #030712;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    
+    .mobile-bottom-sheet-btn-secondary:hover {
+        background: #f9fafb;
+    }
+    
+    .mobile-bottom-sheet-btn-primary {
+        flex: 1;
+        height: 48px;
+        background: #2d71f8;
+        border: none;
+        border-radius: 12px;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05), 0px 0px 0px 2px #105AC9, 0px 0px 0px 1px #1F75F6;
+        position: relative;
+        z-index: 2;
+        pointer-events: auto;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+    
+    .mobile-bottom-sheet-btn-primary:active {
+        background: #1e5ae6;
+        transform: scale(0.98);
+    }
+    
+    .mobile-bottom-sheet-btn-primary:hover:not(:disabled) {
+        background: #2563eb;
+    }
+    
+    .mobile-bottom-sheet-btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+    
+    /* Hide mobile bottom sheets on desktop */
+    @media (min-width: 769px) {
+        .mobile-bottom-sheet {
+            display: none !important;
+        }
+    }
+    
+    /* Hide desktop modals on mobile */
+    @media (max-width: 768px) {
+        .funding-details-modal-desktop {
+            display: none !important;
+        }
+        
+        .wallet-modal {
+            display: none !important;
+        }
+    }
+    
+    /* Hide mobile bottom sheets on desktop */
+    @media (min-width: 769px) {
+        #wallet-alert-mobile {
+            display: none !important;
+        }
+    }
+    
+    /* Funding Request Details Modal Styles */
+    .funding-details-section {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .funding-details-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+    
+    .funding-details-row:last-child {
+        border-bottom: none;
+    }
+    
+    .funding-details-label {
+        font-size: 14px;
+        font-weight: 500;
+        color: #6b7280;
+        flex-shrink: 0;
+    }
+    
+    .funding-details-value {
+        font-size: 14px;
+        font-weight: 400;
+        color: #030712;
+        text-align: right;
+        flex: 1;
+        margin-left: 16px;
+    }
+    
+    .funding-details-value .status-badge {
+        margin: 0;
+    }
+    
     /* Mobile Responsive Styles */
     @media (max-width: 768px) {
         .container-fluid {
@@ -999,14 +1296,17 @@
         
         .search-filter-section {
             width: 100%;
-            flex-direction: column;
-            gap: 8px;
         }
         
-        .search-filter-section form {
+        .search-filter-form {
             width: 100%;
-            flex-direction: column;
-            gap: 8px;
+            flex-direction: row;
+            gap: 12px;
+        }
+        
+        .search-input-wrapper {
+            flex: 1;
+            min-width: 0;
         }
         
         .search-input {
@@ -1015,8 +1315,8 @@
         }
         
         .filter-btn {
-            width: 100%;
-            justify-content: center;
+            flex-shrink: 0;
+            white-space: nowrap;
         }
         
         #status-filter {
@@ -1031,52 +1331,203 @@
             z-index: 10000;
         }
         
-        .funding-table {
+        /* Hide desktop table on mobile */
+        .funding-table-desktop {
+            display: none;
+        }
+        
+        /* Show mobile cards on mobile */
+        .funding-cards-mobile {
             display: block;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
             width: 100%;
         }
         
-        .funding-table thead,
-        .funding-table tbody,
-        .funding-table tr {
-            display: table;
-            width: 100%;
-            table-layout: fixed;
+        .funding-card-mobile {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
         }
         
-        .funding-table th,
-        .funding-table td {
-            padding: 12px 8px;
+        .funding-card-header {
+            display: flex;
+            height: 48px;
+            min-width: 228px;
+            padding: 16px;
+            align-items: center;
+            gap: 12px;
+            align-self: stretch;
+            border-bottom: 1px solid #E5E7EB;
+            cursor: pointer;
+            user-select: none;
+            background: #fff;
+            transition: background 0.2s;
+        }
+        
+        .funding-card-header:hover {
+            background: #f9fafb;
+        }
+        
+        .funding-card-id {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 1;
+            flex: 1 0 0;
+            overflow: hidden;
+            color: #030712;
+            text-overflow: ellipsis;
+            font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            letter-spacing: -0.14px;
+            margin: 0;
+        }
+        
+        .funding-card-arrow-icon {
+            display: flex;
+            width: 24px;
+            height: 24px;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+        
+        .funding-card-header.expanded .funding-card-arrow-icon {
+            transform: rotate(180deg);
+        }
+        
+        .funding-card-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: #FFF;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            align-self: stretch;
+        }
+        
+        .funding-card-mobile.expanded .funding-card-content {
+            max-height: 500px;
+        }
+        
+        .funding-card-data-row {
+            display: flex;
+            min-width: 152px;
+            padding: 16px;
+            justify-content: space-between;
+            align-items: center;
+            align-self: stretch;
+            border-bottom: 1px solid #E5E7EB;
+        }
+        
+        .funding-card-label {
+            color: #6A7282;
+            font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             font-size: 12px;
-            word-wrap: break-word;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+            letter-spacing: -0.12px;
+            flex-shrink: 0;
         }
         
-        .funding-table th:first-child,
-        .funding-table td:first-child {
-            min-width: 120px;
+        .funding-card-data {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 1;
+            overflow: hidden;
+            color: #030712;
+            text-overflow: ellipsis;
+            font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            letter-spacing: -0.14px;
+            text-align: right;
+            flex: 1;
+            margin-left: 16px;
         }
         
-        .funding-table th:nth-child(2),
-        .funding-table td:nth-child(2) {
-            min-width: 100px;
+        .funding-card-data .status-badge {
+            margin: 0;
         }
         
-        .funding-table th:nth-child(3),
-        .funding-table td:nth-child(3) {
-            min-width: 80px;
+        .funding-card-actions-row {
+            display: flex;
+            padding: 16px;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 16px;
+            align-self: stretch;
+            border-bottom: 1px solid #E5E7EB;
+            position: relative;
         }
         
-        .funding-table th:nth-child(4),
-        .funding-table td:nth-child(4) {
-            min-width: 90px;
+        .funding-card-mobile:last-child .funding-card-actions-row {
+            border-bottom: none;
         }
         
-        .funding-table th:last-child,
-        .funding-table td:last-child {
-            min-width: 40px;
-            width: 40px;
+        .funding-card-action-btn {
+            display: flex;
+            width: 16px;
+            height: 16px;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+        
+        .funding-card-action-btn:hover {
+            opacity: 0.7;
+        }
+        
+        .funding-card-actions-menu {
+            position: absolute;
+            bottom: 100%;
+            right: 16px;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 1000;
+            min-width: 150px;
+            margin-bottom: 8px;
+        }
+        
+        .funding-card-action-item {
+            display: block;
+            padding: 12px 16px;
+            color: #030712;
+            text-decoration: none;
+            font-size: 14px;
+            border-bottom: 1px solid #e5e7eb;
+            transition: background 0.2s;
+        }
+        
+        .funding-card-action-item:last-child {
+            border-bottom: none;
+        }
+        
+        .funding-card-action-item:hover {
+            background: #f9fafb;
+        }
+        
+        .funding-card-empty {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
         }
         
         .pagination-section {
@@ -1115,6 +1566,25 @@
         .rows-per-page select {
             flex: 1;
             max-width: 120px;
+        }
+        
+        /* Funding Details Modal Mobile Styles */
+        .funding-details-row {
+            padding: 12px 16px;
+            flex-wrap: wrap;
+        }
+        
+        .funding-details-label {
+            font-size: 13px;
+            width: 100%;
+            margin-bottom: 4px;
+        }
+        
+        .funding-details-value {
+            font-size: 13px;
+            width: 100%;
+            text-align: left;
+            margin-left: 0;
         }
         
         /* Modal Mobile Styles */
@@ -1338,7 +1808,7 @@
             <div class="summary-section-card">
                 <h3 class="section-title">
                     Recent Transactions
-                    <a href="{{ route('wallet.transactions') }}" class="section-link">See Wallet Transactions</a>
+                    <!-- <a href="{{ route('wallet.transactions') }}" class="section-link">See Wallet Transactions</a> -->
                 </h3>
                 <div style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
                 <table class="recent-transactions-table">
@@ -1385,14 +1855,31 @@
             <div class="table-header">
                 <h3 class="table-title">Funding Request</h3>
                 <div class="search-filter-section" style="position: relative;">
-                    <form method="GET" action="{{ route('wallet.index') }}" style="display: flex; gap: 12px; align-items: center;">
-                        <input type="text" name="search" class="search-input" placeholder="Search data" value="{{ $search }}" onkeypress="if(event.key === 'Enter') this.form.submit();">
+                    <form method="GET" action="{{ route('wallet.index') }}" class="search-filter-form">
+                        <div class="search-input-wrapper">
+                            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <circle cx="7.37495" cy="7.37569" r="4.70796" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M13.3385 13.339L10.7041 10.7046" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <input type="text" name="search" class="search-input" placeholder="Search data" value="{{ $search }}" onkeypress="if(event.key === 'Enter') this.form.submit();">
+                        </div>
                         @if($status)
                             <input type="hidden" name="status" value="{{ $status }}">
                         @endif
                         <div style="position: relative;">
                             <button type="button" class="filter-btn" onclick="toggleFilter()">
-                                <i class="dripicons-filter"></i> Filter
+                                <svg class="filter-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M12 3.33333H14" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2 3.33333H9.33333" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M6.66699 8.00008H14.0003" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2 8.00008H4" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12 12.6668H14" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2 12.6668H9.33333" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11.6101 2.39052C12.1308 2.91122 12.1308 3.75544 11.6101 4.27614C11.0894 4.79684 10.2452 4.79684 9.72451 4.27614C9.20381 3.75545 9.20381 2.91122 9.72451 2.39052C10.2452 1.86983 11.0894 1.86983 11.6101 2.39052" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M6.27614 7.05727C6.79684 7.57797 6.79684 8.42219 6.27614 8.94289C5.75545 9.46359 4.91122 9.46359 4.39052 8.94289C3.86983 8.42219 3.86983 7.57797 4.39052 7.05727C4.91122 6.53657 5.75544 6.53657 6.27614 7.05727" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11.6101 11.724C12.1308 12.2447 12.1308 13.0889 11.6101 13.6096C11.0894 14.1303 10.2452 14.1303 9.72451 13.6096C9.20381 13.0889 9.20381 12.2447 9.72451 11.724C10.2452 11.2033 11.0894 11.2033 11.6101 11.724" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Filter
                             </button>
                             <div id="status-filter" style="display: none; position: absolute; top: 100%; right: 0; margin-top: 8px; background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; z-index: 1000; box-shadow: 0 4px 6px rgba(0,0,0,0.1); min-width: 180px;">
                                 <label style="display: block; margin-bottom: 8px; font-size: 12px; font-weight: 600; color: #6b7280;">Status</label>
@@ -1412,7 +1899,8 @@
 												</div>
 											</div>
             
-            <div style="overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%;">
+            <!-- Desktop Table View -->
+            <div style="overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%;" class="funding-table-desktop">
             <table class="funding-table">
                 <thead>
                     <tr>
@@ -1466,6 +1954,70 @@
 							@endforelse
 						</tbody>
 					</table>
+            </div>
+            
+            <!-- Mobile Card View -->
+            <div class="funding-cards-mobile">
+                @forelse($fundingRequests as $request)
+                <div class="funding-card-mobile" 
+                     data-request-id="{{ $request->id }}"
+                     data-request-reference="{{ $request->reference ?? '#ORD-' . $request->id }}"
+                     data-request-date="{{ $request->created_at->format('d M Y H:i') }}"
+                     data-request-amount="{{ number_format((float) abs($request->amount), 2) }}"
+                     data-request-currency="{{ $request->currency }}"
+                     data-request-status="{{ $request->status }}">
+                    <div class="funding-card-header" onclick="toggleFundingCard(this)">
+                        <span class="funding-card-id">{{ $request->reference ?? '#ORD-' . $request->id }}</span>
+                        <svg class="funding-card-arrow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M8 10L12 14L16 10" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="funding-card-content">
+                        <div class="funding-card-data-row">
+                            <span class="funding-card-label">Date</span>
+                            <span class="funding-card-data">{{ $request->created_at->format('d M Y H:i') }}</span>
+                        </div>
+                        <div class="funding-card-data-row">
+                            <span class="funding-card-label">Amount</span>
+                            <span class="funding-card-data">{{ $request->currency }} {{ number_format((float) abs($request->amount), 2) }}</span>
+                        </div>
+                        <div class="funding-card-data-row">
+                            <span class="funding-card-label">Status</span>
+                            <span class="funding-card-data">
+                                <span class="status-badge {{ strtolower($request->status) }}">
+                                    @if($request->status == 'completed')
+                                        <i class="dripicons-checkmark"></i>
+                                    @elseif($request->status == 'pending')
+                                        <i class="dripicons-clock"></i>
+                                    @elseif($request->status == 'processing')
+                                        <i class="dripicons-media-play"></i>
+                                    @endif
+                                    {{ ucfirst($request->status) }}
+                                </span>
+                            </span>
+                        </div>
+                        <div class="funding-card-actions-row">
+                            <button type="button" class="funding-card-action-btn" onclick="event.stopPropagation(); toggleFundingCardActions(this)">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M12.3378 8.00339C12.3378 8.18757 12.1885 8.33687 12.0044 8.33687C11.8202 8.33687 11.6709 8.18757 11.6709 8.00339C11.6709 7.81922 11.8202 7.66992 12.0044 7.66992C12.1885 7.66992 12.3378 7.81922 12.3378 8.00339" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8.33687 8.00339C8.33687 8.18757 8.18757 8.33687 8.00339 8.33687C7.81922 8.33687 7.66992 8.18757 7.66992 8.00339C7.66992 7.81922 7.81922 7.66992 8.00339 7.66992C8.18757 7.66992 8.33687 7.81922 8.33687 8.00339" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M4.33491 8.00339C4.33491 8.18757 4.18561 8.33687 4.00144 8.33687C3.81727 8.33687 3.66797 8.18757 3.66797 8.00339C3.66797 7.81922 3.81727 7.66992 4.00144 7.66992C4.18561 7.66992 4.33491 7.81922 4.33491 8.00339" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <div class="funding-card-actions-menu" style="display: none;">
+                                <a href="#" class="funding-card-action-item" onclick="event.stopPropagation(); viewFundingRequestDetails(this); return false;">View Details</a>
+                                {{-- <a href="#" class="funding-card-action-item" onclick="event.stopPropagation(); downloadFundingRequestReceipt(this); return false;">Download Receipt</a> --}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @empty
+                <div class="funding-card-empty">
+                    <p style="text-align: center; padding: 40px; color: #6b7280; margin: 0;">
+                        No funding requests found
+                    </p>
+                </div>
+                @endforelse
             </div>
             
             <!-- Pagination -->
@@ -1526,7 +2078,7 @@
 		</div>
 </div>
 
-<!-- Add to Wallet Modal -->
+<!-- Add to Wallet Modal - Desktop -->
 <div id="wallet-topup-modal" tabindex="-1" role="dialog" aria-labelledby="walletTopupLabel" aria-hidden="true" class="modal fade wallet-modal text-left">
     <div role="document" class="modal-dialog">
         <div class="modal-content">
@@ -1558,43 +2110,10 @@
                 
                 <!-- Card Details (Hidden until amount is entered) -->
                 <div id="stripe-card-container" class="d-none">
-                    <!-- Card Number -->
                     <div class="modal-form-group">
-                        <label for="card-number-element">Card Number</label>
-                        <div class="stripe-input-wrapper" id="card-number-wrapper">
-                            <div id="card-number-element" style="flex: 1;"></div>
-                            <div id="card-brand-icon" class="card-brand-icon" style="display: none;"></div>
-                        </div>
-                        <small id="card-number-error" class="modal-error"></small>
-                    </div>
-                    
-                    <!-- Card Owner Name -->
-                    <div class="modal-form-group">
-                        <label for="cardholder-name">Card Owner Name</label>
-                        <input 
-                            type="text" 
-                            id="cardholder-name" 
-                            placeholder="Card Owner Name"
-                            autocomplete="cc-name"
-                        >
-                    </div>
-                    
-                    <!-- Expiry Date and CVV -->
-                    <div class="modal-form-row">
-                        <div class="modal-form-group">
-                            <label for="card-expiry-element">Expiry Date</label>
-                            <div class="stripe-input-wrapper">
-                                <div id="card-expiry-element" style="flex: 1;"></div>
-                            </div>
-                            <small id="card-expiry-error" class="modal-error"></small>
-                        </div>
-                        <div class="modal-form-group">
-                            <label for="card-cvc-element">CVV</label>
-                            <div class="stripe-input-wrapper">
-                                <div id="card-cvc-element" style="flex: 1;"></div>
-                            </div>
-                            <small id="card-cvc-error" class="modal-error"></small>
-                        </div>
+                        <label>Card Details</label>
+                        <div id="card-element" class="stripe-card-element"></div>
+                        <small id="card-errors" class="modal-error"></small>
                     </div>
                 </div>
             </div>
@@ -1606,7 +2125,55 @@
     </div>
 </div>
 
-<!-- Wallet Result Modal -->
+<!-- Add to Wallet Modal - Mobile Bottom Sheet -->
+<div class="mobile-bottom-sheet" id="wallet-topup-mobile">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">Add Balance</h3>
+            <button type="button" class="mobile-bottom-sheet-close" aria-label="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body">
+            <!-- Info Banner -->
+            <div class="modal-info-banner">
+                <p>Top-ups clear in 24–48 hours for digital products. Store Credit is available immediately for other Tillmate purchases.</p>
+            </div>
+            
+            <!-- Amount Field -->
+            <div class="modal-form-group">
+                <label for="wallet-topup-amount-mobile">Amount</label>
+                <input 
+                    type="number" 
+                    min="0.5" 
+                    step="0.01" 
+                    id="wallet-topup-amount-mobile" 
+                    placeholder="Specify the amount you would like to add to your store credits"
+                    autocomplete="off"
+                >
+                <small id="wallet-topup-error-mobile" class="modal-error d-none"></small>
+            </div>
+            
+            <!-- Card Details (Hidden until amount is entered) -->
+            <div id="stripe-card-container-mobile" class="d-none">
+                <div class="modal-form-group">
+                    <label>Card Details</label>
+                    <div id="card-element-mobile" class="stripe-card-element"></div>
+                    <small id="card-errors-mobile" class="modal-error"></small>
+                </div>
+            </div>
+        </div>
+        <div class="mobile-bottom-sheet-footer">
+            <button type="button" class="mobile-bottom-sheet-btn-secondary" id="btn-topup-cancel-mobile">Cancel</button>
+            <button type="button" class="mobile-bottom-sheet-btn-primary" id="btn-topup-start-mobile">Add Balance</button>
+        </div>
+    </div>
+</div>
+
+<!-- Wallet Result Modal - Desktop -->
 <div id="wallet-alert-modal" tabindex="-1" role="dialog" aria-labelledby="walletAlertLabel" aria-hidden="true" class="modal fade wallet-alert-modal text-left">
     <div role="document" class="modal-dialog">
         <div class="modal-content">
@@ -1622,6 +2189,104 @@
             <div class="modal-footer">
                 <button type="button" class="modal-btn-primary" data-dismiss="modal">Continue</button>
             </div>
+        </div>
+    </div>
+</div>
+
+<!-- Wallet Result Modal - Mobile Bottom Sheet -->
+<div class="mobile-bottom-sheet" id="wallet-alert-mobile">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title" id="wallet-alert-title-mobile">Payment Status</h3>
+            <button type="button" class="mobile-bottom-sheet-close" aria-label="Close" id="wallet-alert-close-mobile">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body" id="wallet-alert-body-mobile">
+            <!-- Content will be dynamically inserted here -->
+        </div>
+        <div class="mobile-bottom-sheet-footer">
+            <button type="button" class="mobile-bottom-sheet-btn-primary" id="wallet-alert-continue-mobile" style="width: 100%;">Continue</button>
+        </div>
+    </div>
+</div>
+
+<!-- Funding Request Details Modal - Desktop -->
+<div id="funding-request-details-modal" tabindex="-1" role="dialog" aria-labelledby="fundingRequestDetailsLabel" aria-hidden="true" class="modal fade wallet-modal text-left funding-details-modal-desktop">
+    <div role="document" class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="fundingRequestDetailsLabel" class="modal-title">Funding Request Details</h5>
+                <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                    <i class="dripicons-cross"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="funding-details-section">
+                    <div class="funding-details-row">
+                        <span class="funding-details-label">Request ID</span>
+                        <span class="funding-details-value" id="detail-request-id">-</span>
+                    </div>
+                    <div class="funding-details-row">
+                        <span class="funding-details-label">Date</span>
+                        <span class="funding-details-value" id="detail-date">-</span>
+                    </div>
+                    <div class="funding-details-row">
+                        <span class="funding-details-label">Amount</span>
+                        <span class="funding-details-value" id="detail-amount">-</span>
+                    </div>
+                    <div class="funding-details-row">
+                        <span class="funding-details-label">Status</span>
+                        <span class="funding-details-value" id="detail-status">-</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="modal-btn-cancel" data-dismiss="modal">Close</button>
+                {{-- <button type="button" class="modal-btn-submit" id="btn-download-receipt-modal">Download Receipt</button> --}}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Funding Request Details Modal - Mobile Bottom Sheet -->
+<div class="mobile-bottom-sheet" id="funding-request-details-mobile">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">Funding Request Details</h3>
+            <button type="button" class="mobile-bottom-sheet-close" aria-label="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body">
+            <div class="funding-details-section">
+                <div class="funding-details-row">
+                    <span class="funding-details-label">Request ID</span>
+                    <span class="funding-details-value" id="detail-request-id-mobile">-</span>
+                </div>
+                <div class="funding-details-row">
+                    <span class="funding-details-label">Date</span>
+                    <span class="funding-details-value" id="detail-date-mobile">-</span>
+                </div>
+                <div class="funding-details-row">
+                    <span class="funding-details-label">Amount</span>
+                    <span class="funding-details-value" id="detail-amount-mobile">-</span>
+                </div>
+                <div class="funding-details-row">
+                    <span class="funding-details-label">Status</span>
+                    <span class="funding-details-value" id="detail-status-mobile">-</span>
+                </div>
+            </div>
+        </div>
+        <div class="mobile-bottom-sheet-footer">
+            <button type="button" class="mobile-bottom-sheet-btn-secondary" id="btn-close-details-mobile">Close</button>
+            {{-- <button type="button" class="mobile-bottom-sheet-btn-primary" id="btn-download-receipt-mobile">Download Receipt</button> --}}
         </div>
     </div>
 </div>
@@ -1648,6 +2313,270 @@ document.addEventListener('click', function(event) {
         filter.style.display = 'none';
     }
 });
+
+// Toggle funding card expand/collapse on mobile
+function toggleFundingCard(headerElement) {
+    const card = headerElement.closest('.funding-card-mobile');
+    const isExpanded = card.classList.contains('expanded');
+    
+    // Close any open action menus
+    document.querySelectorAll('.funding-card-actions-menu').forEach(menu => {
+        menu.style.display = 'none';
+    });
+    
+    if (isExpanded) {
+        card.classList.remove('expanded');
+        headerElement.classList.remove('expanded');
+    } else {
+        // Optional: Close other expanded cards
+        // document.querySelectorAll('.funding-card-mobile.expanded').forEach(c => {
+        //     c.classList.remove('expanded');
+        //     c.querySelector('.funding-card-header').classList.remove('expanded');
+        // });
+        
+        card.classList.add('expanded');
+        headerElement.classList.add('expanded');
+    }
+}
+
+// Toggle funding card actions menu
+function toggleFundingCardActions(buttonElement) {
+    const actionsRow = buttonElement.closest('.funding-card-actions-row');
+    const menu = actionsRow.querySelector('.funding-card-actions-menu');
+    const isVisible = menu.style.display === 'block';
+    
+    // Close all other menus
+    document.querySelectorAll('.funding-card-actions-menu').forEach(m => {
+        if (m !== menu) {
+            m.style.display = 'none';
+        }
+    });
+    
+    // Toggle current menu
+    menu.style.display = isVisible ? 'none' : 'block';
+}
+
+// Close action menus when clicking outside
+document.addEventListener('click', function(event) {
+    if (!event.target.closest('.funding-card-actions-row')) {
+        document.querySelectorAll('.funding-card-actions-menu').forEach(menu => {
+            menu.style.display = 'none';
+        });
+    }
+});
+
+// Helper function to check if mobile
+function isMobile() {
+    return window.innerWidth <= 768;
+}
+
+// Helper functions for mobile bottom sheet
+function openMobileBottomSheet(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+        modal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+function closeMobileBottomSheet(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+        modal.classList.remove('show');
+        document.body.style.overflow = '';
+    }
+}
+
+// View funding request details
+function viewFundingRequestDetails(linkElement) {
+    // Close the action menu
+    const menu = linkElement.closest('.funding-card-actions-menu');
+    if (menu) {
+        menu.style.display = 'none';
+    }
+    
+    // Get the card data
+    const card = linkElement.closest('.funding-card-mobile');
+    const requestId = card.getAttribute('data-request-id');
+    const reference = card.getAttribute('data-request-reference');
+    const date = card.getAttribute('data-request-date');
+    const amount = card.getAttribute('data-request-amount');
+    const currency = card.getAttribute('data-request-currency');
+    const status = card.getAttribute('data-request-status');
+    
+    // Get status badge HTML
+    let statusBadgeHtml = '';
+    if (status === 'completed') {
+        statusBadgeHtml = '<span class="status-badge completed"><i class="dripicons-checkmark"></i> Completed</span>';
+    } else if (status === 'pending') {
+        statusBadgeHtml = '<span class="status-badge pending"><i class="dripicons-clock"></i> Pending</span>';
+    } else if (status === 'processing') {
+        statusBadgeHtml = '<span class="status-badge processing"><i class="dripicons-media-play"></i> Processing</span>';
+    } else {
+        statusBadgeHtml = '<span class="status-badge">' + status.charAt(0).toUpperCase() + status.slice(1) + '</span>';
+    }
+    
+    // Check if mobile or desktop
+    if (isMobile()) {
+        // Populate mobile modal
+        document.getElementById('detail-request-id-mobile').textContent = reference;
+        document.getElementById('detail-date-mobile').textContent = date;
+        document.getElementById('detail-amount-mobile').textContent = currency + ' ' + amount;
+        document.getElementById('detail-status-mobile').innerHTML = statusBadgeHtml;
+        
+        // Store request ID for download
+        // document.getElementById('btn-download-receipt-mobile').setAttribute('data-request-id', requestId);
+        
+        // Show mobile modal
+        openMobileBottomSheet('funding-request-details-mobile');
+    } else {
+        // Populate desktop modal
+        document.getElementById('detail-request-id').textContent = reference;
+        document.getElementById('detail-date').textContent = date;
+        document.getElementById('detail-amount').textContent = currency + ' ' + amount;
+        document.getElementById('detail-status').innerHTML = statusBadgeHtml;
+        
+        // Store request ID for download
+        // document.getElementById('btn-download-receipt-modal').setAttribute('data-request-id', requestId);
+        
+        // Show desktop modal
+        $('#funding-request-details-modal').modal('show');
+    }
+}
+
+// Download funding request receipt
+function downloadFundingRequestReceipt(linkElement) {
+    // Close the action menu
+    const menu = linkElement.closest('.funding-card-actions-menu');
+    if (menu) {
+        menu.style.display = 'none';
+    }
+    
+    // Get the card data
+    const card = linkElement.closest('.funding-card-mobile');
+    const requestId = card.getAttribute('data-request-id');
+    
+    // Trigger download
+    downloadReceipt(requestId);
+}
+
+// Download receipt function (can be called from modal button too)
+function downloadReceipt(requestId) {
+    if (!requestId) {
+        console.error('Request ID is required for download');
+        alert('Unable to download receipt: Request ID not found');
+        return;
+    }
+    
+    // Use the wallet receipt download route
+    const downloadUrl = '{{ url("/wallet/transaction") }}/' + requestId + '/receipt';
+    
+    // Try fetch approach first to handle errors properly
+    fetch(downloadUrl, {
+        method: 'GET',
+        headers: {
+            'Accept': 'application/json, application/pdf, */*',
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(response => {
+        if (!response.ok) {
+            if (response.status === 404) {
+                throw new Error('Transaction not found');
+            }
+            throw new Error('Failed to download receipt: ' + response.status);
+        }
+        
+        // Check if response is JSON (error message) or PDF
+        const contentType = response.headers.get('content-type');
+        if (contentType && contentType.includes('application/json')) {
+            return response.json().then(data => {
+                throw new Error(data.message || 'Receipt download is not yet implemented');
+            });
+        }
+        
+        // If it's a PDF, return blob
+        return response.blob();
+    })
+    .then(blob => {
+        // Create download link
+        const url = window.URL.createObjectURL(blob);
+        const downloadLink = document.createElement('a');
+        downloadLink.href = url;
+        downloadLink.download = 'receipt-' + requestId + '.pdf';
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        document.body.removeChild(downloadLink);
+        window.URL.revokeObjectURL(url);
+    })
+    .catch(error => {
+        console.error('Download error:', error);
+        alert(error.message || 'Failed to download receipt. Please try again or contact support.');
+    });
+}
+
+// Handle download button click in desktop modal
+document.addEventListener('DOMContentLoaded', function() {
+    // const downloadBtn = document.getElementById('btn-download-receipt-modal');
+    // if (downloadBtn) {
+    //     downloadBtn.addEventListener('click', function() {
+    //         const requestId = this.getAttribute('data-request-id');
+    //         if (requestId) {
+    //             downloadReceipt(requestId);
+    //             $('#funding-request-details-modal').modal('hide');
+    //         }
+    //     });
+    // }
+    
+    // Handle download button click in mobile modal
+    // const downloadBtnMobile = document.getElementById('btn-download-receipt-mobile');
+    // if (downloadBtnMobile) {
+    //     downloadBtnMobile.addEventListener('click', function() {
+    //         const requestId = this.getAttribute('data-request-id');
+    //         if (requestId) {
+    //             downloadReceipt(requestId);
+    //             closeMobileBottomSheet('funding-request-details-mobile');
+    //         }
+    //     });
+    // }
+    
+    // Handle close button in mobile details modal
+    const closeDetailsMobile = document.getElementById('btn-close-details-mobile');
+    if (closeDetailsMobile) {
+        closeDetailsMobile.addEventListener('click', function() {
+            closeMobileBottomSheet('funding-request-details-mobile');
+        });
+    }
+    
+    // Close mobile bottom sheets when clicking overlay or close button
+    document.querySelectorAll('.mobile-bottom-sheet-overlay, .mobile-bottom-sheet-close').forEach(function(element) {
+        element.addEventListener('click', function() {
+            const modal = this.closest('.mobile-bottom-sheet');
+            if (modal) {
+                // For wallet alert modal, check if it's a success message and reload
+                if (modal.id === 'wallet-alert-mobile') {
+                    const title = document.getElementById('wallet-alert-title-mobile');
+                    if (title && title.textContent === 'Payment Successful') {
+                        closeMobileBottomSheet(modal.id);
+                        window.location.reload();
+                        return;
+                    }
+                }
+                closeMobileBottomSheet(modal.id);
+            }
+        });
+    });
+    
+    // Prevent closing when clicking on content (but allow button clicks)
+    document.querySelectorAll('.mobile-bottom-sheet-content').forEach(function(element) {
+        element.addEventListener('click', function(e) {
+            // Don't stop propagation for buttons - let them handle their own clicks
+            if (!e.target.closest('button')) {
+                e.stopPropagation();
+            }
+        });
+    });
+});
 </script>
 @endsection
 
@@ -1655,135 +2584,117 @@ document.addEventListener('click', function(event) {
 <script src="https://js.stripe.com/v3/"></script>
 <script>
 (function(){
-    let stripe, elements, cardNumber, cardExpiry, cardCvc, clientSecret = null, currentTxRef;
+    let stripe, elements, card, cardMobile;
+    let clientSecret = null, currentTxRef;
     const publicKey = '{{ $stripePublicKey ?? env("STRIPE_PUBLIC_KEY") }}';
     
-    // Stripe Element styling to match design
-    const stripeElementStyle = {
-        base: {
-            fontSize: '16px',
-            color: '#030712',
-            fontFamily: 'system-ui, -apple-system, sans-serif',
-            '::placeholder': {
-                color: '#6a7282',
-            },
-        },
-        invalid: {
-            color: '#dc2626',
-        },
-    };
-    
-    function initStripe(){
+    function initStripe(isMobile = false){
         if(!stripe){
             stripe = Stripe(publicKey);
             elements = stripe.elements();
-            
-            // Create separate elements for card number, expiry, and CVC
-            cardNumber = elements.create('cardNumber', {
-                style: stripeElementStyle,
-                placeholder: '5105 1051 0510 5100'
-            });
-            cardNumber.mount('#card-number-element');
-            
-            cardExpiry = elements.create('cardExpiry', {
-                style: stripeElementStyle,
-                placeholder: 'MM/YY'
-            });
-            cardExpiry.mount('#card-expiry-element');
-            
-            cardCvc = elements.create('cardCvc', {
-                style: stripeElementStyle,
-                placeholder: '***'
-            });
-            cardCvc.mount('#card-cvc-element');
-            
-            // Handle card number changes to show card brand icon
-            cardNumber.on('change', function(event) {
-                const errorElement = document.getElementById('card-number-error');
-                if (event.error) {
-                    errorElement.textContent = event.error.message;
-                    errorElement.style.display = 'block';
-                } else {
-                    errorElement.textContent = '';
-                    errorElement.style.display = 'none';
-                }
-                
-                // Show card brand icon if available
-                if (event.brand) {
-                    const iconElement = document.getElementById('card-brand-icon');
-                    if (event.brand === 'visa' || event.brand === 'mastercard' || event.brand === 'amex') {
-                        // You can add card brand icons here if needed
-                        iconElement.style.display = 'block';
+        }
+        
+        if(isMobile) {
+            // Initialize mobile Stripe card element
+            if(!cardMobile && document.getElementById('card-element-mobile')) {
+                cardMobile = elements.create('card');
+                cardMobile.mount('#card-element-mobile');
+                cardMobile.on('change', function(event) {
+                    const displayError = document.getElementById('card-errors-mobile');
+                    if (event.error) {
+                        displayError.textContent = event.error.message;
+                    } else {
+                        displayError.textContent = '';
                     }
-                }
-            });
-            
-            cardExpiry.on('change', function(event) {
-                const errorElement = document.getElementById('card-expiry-error');
-                if (event.error) {
-                    errorElement.textContent = event.error.message;
-                    errorElement.style.display = 'block';
-                } else {
-                    errorElement.textContent = '';
-                    errorElement.style.display = 'none';
-                }
-            });
-            
-            cardCvc.on('change', function(event) {
-                const errorElement = document.getElementById('card-cvc-error');
-                if (event.error) {
-                    errorElement.textContent = event.error.message;
-                    errorElement.style.display = 'block';
-                } else {
-                    errorElement.textContent = '';
-                    errorElement.style.display = 'none';
-                }
-            });
+                });
+            }
+        } else {
+            // Initialize desktop Stripe card element
+            if(!card && document.getElementById('card-element')) {
+                card = elements.create('card');
+                card.mount('#card-element');
+                card.on('change', function(event) {
+                    const displayError = document.getElementById('card-errors');
+                    if (event.error) {
+                        displayError.textContent = event.error.message;
+                    } else {
+                        displayError.textContent = '';
+                    }
+                });
+            }
         }
     }
 
-    $(document).on('click', '#btn-add-to-wallet', function(e){
-        e.preventDefault();
-        // Reset form
+    // Helper function to reset form (used by both desktop and mobile)
+    function resetWalletTopupForm() {
+        // Reset desktop form
         $('#wallet-topup-error').addClass('d-none').text('');
-        $('#card-number-error').text('').hide();
-        $('#card-expiry-error').text('').hide();
-        $('#card-cvc-error').text('').hide();
+        $('#card-errors').text('');
         $('#stripe-card-container').addClass('d-none');
-        $('#wallet-topup-amount').val('');
-        $('#cardholder-name').val('');
+        $('#wallet-topup-amount').val('').prop('readonly', false).css('background-color', '');
+        
+        // Reset mobile form
+        $('#wallet-topup-error-mobile').addClass('d-none').text('');
+        $('#card-errors-mobile').text('');
+        $('#stripe-card-container-mobile').addClass('d-none');
+        $('#wallet-topup-amount-mobile').val('').prop('readonly', false).css('background-color', '');
+        
         clientSecret = null;
         currentTxRef = null;
         
+        // Reset button text
+        $('#btn-topup-start').text('Add Balance');
+        $('#btn-topup-start-mobile').text('Add Balance');
+        
         // Unmount Stripe elements if they exist
-        if (cardNumber) {
-            try { cardNumber.unmount(); } catch(e) {}
-            cardNumber = null;
+        if (card) {
+            try { card.unmount(); } catch(e) {}
+            card = null;
         }
-        if (cardExpiry) {
-            try { cardExpiry.unmount(); } catch(e) {}
-            cardExpiry = null;
-        }
-        if (cardCvc) {
-            try { cardCvc.unmount(); } catch(e) {}
-            cardCvc = null;
+        if (cardMobile) {
+            try { cardMobile.unmount(); } catch(e) {}
+            cardMobile = null;
         }
         stripe = null;
         elements = null;
+    }
+    
+    $(document).on('click', '#btn-add-to-wallet', function(e){
+        e.preventDefault();
+        resetWalletTopupForm();
         
-        $('#btn-topup-start').text('Add Balance').prop('disabled', false);
-        $('#wallet-topup-modal').modal('show');
+        // Check if mobile
+        if (window.innerWidth <= 768) {
+            $('#btn-topup-start-mobile').text('Add Balance').prop('disabled', false);
+            openMobileBottomSheet('wallet-topup-mobile');
+        } else {
+            $('#btn-topup-start').text('Add Balance').prop('disabled', false);
+            $('#wallet-topup-modal').modal('show');
+        }
+    });
+    
+    // Handle cancel button in mobile modal
+    $(document).on('click', '#btn-topup-cancel-mobile', function(e){
+        e.preventDefault();
+        resetWalletTopupForm();
+        closeMobileBottomSheet('wallet-topup-mobile');
     });
 
-    $(document).on('click', '#btn-topup-start', async function(){
+    // Unified payment handler for both desktop and mobile
+    async function handleTopupPayment(isMobile = false) {
+        const amountInput = isMobile ? $('#wallet-topup-amount-mobile') : $('#wallet-topup-amount');
+        const errorElement = isMobile ? $('#wallet-topup-error-mobile') : $('#wallet-topup-error');
+        const cardContainer = isMobile ? $('#stripe-card-container-mobile') : $('#stripe-card-container');
+        const submitBtn = isMobile ? $('#btn-topup-start-mobile') : $('#btn-topup-start');
+        
         if(!clientSecret){
             // Step 1: Validate and create payment intent
-            const amt = parseFloat($('#wallet-topup-amount').val());
+            const amt = parseFloat(amountInput.val());
             if(isNaN(amt) || amt < 0.5){
-                $('#wallet-topup-error').removeClass('d-none').text('Please enter a valid amount (minimum 0.50).');
+                errorElement.removeClass('d-none').text('Please enter a valid amount (minimum 0.50).');
                 return;
             }
-            $(this).prop('disabled', true).text('Initializing...');
+            submitBtn.prop('disabled', true).text('Initializing...');
             try{
                 const resp = await fetch(@json(route('wallet.createPaymentIntent')), {
                     method: 'POST',
@@ -1798,58 +2709,98 @@ document.addEventListener('click', function(event) {
                 clientSecret = data.client_secret;
                 currentTxRef = data.reference;
                 
+                // Make amount field readonly
+                amountInput.prop('readonly', true).css('background-color', '#f9fafb');
+                
                 // Initialize Stripe and show card fields
-                initStripe();
-                $('#stripe-card-container').removeClass('d-none');
-                $('#btn-topup-start').text('Add Balance');
+                initStripe(isMobile);
+                cardContainer.removeClass('d-none');
+                submitBtn.text('Confirm Payment');
                 
                 // Scroll to card fields
-                $('#stripe-card-container')[0].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                cardContainer[0].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }catch(err){
-                $('#wallet-topup-error').removeClass('d-none').text('Error: ' + err.message);
+                errorElement.removeClass('d-none').text('Error: ' + err.message);
+                // Reset clientSecret on error so user can edit amount
+                clientSecret = null;
+                currentTxRef = null;
+                // Keep amount field editable on error
+                amountInput.prop('readonly', false).css('background-color', '');
             } finally {
-                $(this).prop('disabled', false);
+                submitBtn.prop('disabled', false);
             }
             return;
         }
         
         // Step 2: Confirm payment with card details
-        $(this).prop('disabled', true).text('Processing...');
-        await confirmCardPayment();
-        $(this).prop('disabled', false).text('Add Balance');
+        submitBtn.prop('disabled', true).text('Confirming...');
+        await confirmCardPayment(isMobile);
+        submitBtn.prop('disabled', false).text('Confirm Payment');
+    }
+    
+    $(document).on('click', '#btn-topup-start', async function(){
+        await handleTopupPayment(false);
     });
+    
+    // Mobile Pay button handler - handle both click and touchstart for better mobile support
+    let mobilePayButtonClicked = false;
+    
+    function handleMobilePayButton(e) {
+        if (mobilePayButtonClicked) {
+            return; // Prevent double-firing
+        }
+        
+        e.preventDefault();
+        e.stopPropagation();
+        
+        const btn = $('#btn-topup-start-mobile');
+        // Don't proceed if button is disabled
+        if (btn.prop('disabled')) {
+            return;
+        }
+        
+        mobilePayButtonClicked = true;
+        setTimeout(() => { mobilePayButtonClicked = false; }, 500);
+        
+        handleTopupPayment(true).catch(function(err) {
+            console.error('Error in mobile pay button:', err);
+            const errorElement = $('#wallet-topup-error-mobile');
+            errorElement.removeClass('d-none').text('An error occurred. Please try again.');
+            btn.prop('disabled', false);
+        });
+    }
+    
+    $(document).on('click touchstart', '#btn-topup-start-mobile', handleMobilePayButton);
 
-    async function confirmCardPayment(){
-        // Get cardholder name (optional but good for records)
-        const cardholderName = $('#cardholder-name').val() || 'Cardholder';
+    async function confirmCardPayment(isMobile = false){
+        // Get the appropriate card element
+        const cardElement = isMobile ? cardMobile : card;
         
         // Clear previous errors
-        $('#card-number-error').text('').hide();
-        $('#card-expiry-error').text('').hide();
-        $('#card-cvc-error').text('').hide();
+        const errorElement = isMobile ? $('#card-errors-mobile') : $('#card-errors');
+        errorElement.text('');
         
         try {
-        const {paymentIntent, error} = await stripe.confirmCardPayment(clientSecret, {
+            const {paymentIntent, error} = await stripe.confirmCardPayment(clientSecret, {
                 payment_method: {
-                    card: cardNumber,
-                    billing_details: {
-                        name: cardholderName,
-                    }
+                    card: cardElement
                 }
             });
             
-        if(error){
-                // Show error in appropriate field
-                if (error.type === 'card_error') {
-                    $('#card-number-error').text(error.message).show();
-                } else {
-                    $('#wallet-topup-error').removeClass('d-none').text(error.message);
-                }
-            return;
-        }
+            if(error){
+                // Show error in card errors field
+                errorElement.text(error.message);
+                return;
+            }
             
             if(paymentIntent && paymentIntent.status === 'succeeded'){
-                $('#wallet-topup-modal').modal('hide');
+                // Close the appropriate modal
+                if(isMobile) {
+                    closeMobileBottomSheet('wallet-topup-mobile');
+                } else {
+                    $('#wallet-topup-modal').modal('hide');
+                }
+                
                 const successHtml = `
                     <div class="alert-icon-container success">
                         <i class="dripicons-checkmark"></i>
@@ -1865,12 +2816,33 @@ document.addEventListener('click', function(event) {
                         Your balance will be updated once the transaction is verified. This usually takes 24-48 hours for digital products.
                     </p>
                 `;
-                $('#walletAlertLabel').text('Payment Successful');
-                $('#wallet-alert-body').html(successHtml);
-                $('#wallet-alert-modal').modal('show');
-                $('#wallet-alert-modal').on('hidden.bs.modal', function(){ 
-                    window.location.reload(); 
-                });
+                
+                if(isMobile) {
+                    // Show mobile bottom sheet
+                    $('#wallet-alert-title-mobile').text('Payment Successful');
+                    $('#wallet-alert-body-mobile').html(successHtml);
+                    openMobileBottomSheet('wallet-alert-mobile');
+                    
+                    // Handle continue button click
+                    $('#wallet-alert-continue-mobile').off('click').on('click', function() {
+                        closeMobileBottomSheet('wallet-alert-mobile');
+                        window.location.reload();
+                    });
+                    
+                    // Handle close button click
+                    $('#wallet-alert-close-mobile').off('click').on('click', function() {
+                        closeMobileBottomSheet('wallet-alert-mobile');
+                        window.location.reload();
+                    });
+                } else {
+                    // Show desktop modal
+                    $('#walletAlertLabel').text('Payment Successful');
+                    $('#wallet-alert-body').html(successHtml);
+                    $('#wallet-alert-modal').modal('show');
+                    $('#wallet-alert-modal').on('hidden.bs.modal', function(){ 
+                        window.location.reload(); 
+                    });
+                }
             }else{
                 const errorHtml = `
                     <div class="alert-icon-container error">
@@ -1886,33 +2858,54 @@ document.addEventListener('click', function(event) {
                         Please try again or contact support if the problem persists.
                     </p>
                 `;
-                $('#walletAlertLabel').text('Payment Failed');
-                $('#wallet-alert-body').html(errorHtml);
-                $('#wallet-alert-modal').modal('show');
+                
+                if(isMobile) {
+                    // Show mobile bottom sheet for error
+                    $('#wallet-alert-title-mobile').text('Payment Failed');
+                    $('#wallet-alert-body-mobile').html(errorHtml);
+                    openMobileBottomSheet('wallet-alert-mobile');
+                    
+                    // Handle continue button click
+                    $('#wallet-alert-continue-mobile').off('click').on('click', function() {
+                        closeMobileBottomSheet('wallet-alert-mobile');
+                    });
+                    
+                    // Handle close button click
+                    $('#wallet-alert-close-mobile').off('click').on('click', function() {
+                        closeMobileBottomSheet('wallet-alert-mobile');
+                    });
+                } else {
+                    // Show desktop modal
+                    $('#walletAlertLabel').text('Payment Failed');
+                    $('#wallet-alert-body').html(errorHtml);
+                    $('#wallet-alert-modal').modal('show');
+                }
             }
         } catch(err) {
-            $('#wallet-topup-error').removeClass('d-none').text('Error processing payment: ' + err.message);
+            const errorElement = isMobile ? $('#wallet-topup-error-mobile') : $('#wallet-topup-error');
+            errorElement.removeClass('d-none').text('Error processing payment: ' + err.message);
         }
     }
     
-    // Close modal on backdrop click
+    // Close modal on backdrop click - Desktop
     $('#wallet-topup-modal').on('hidden.bs.modal', function() {
-        // Clean up Stripe elements
-        if (cardNumber) {
-            try { cardNumber.unmount(); } catch(e) {}
-            cardNumber = null;
+        resetWalletTopupForm();
+    });
+    
+    // Close mobile modal handler
+    document.addEventListener('DOMContentLoaded', function() {
+        const mobileModal = document.getElementById('wallet-topup-mobile');
+        if (mobileModal) {
+            // Clean up when mobile modal closes
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (!mobileModal.classList.contains('show')) {
+                        resetWalletTopupForm();
+                    }
+                });
+            });
+            observer.observe(mobileModal, { attributes: true, attributeFilter: ['class'] });
         }
-        if (cardExpiry) {
-            try { cardExpiry.unmount(); } catch(e) {}
-            cardExpiry = null;
-        }
-        if (cardCvc) {
-            try { cardCvc.unmount(); } catch(e) {}
-            cardCvc = null;
-        }
-        stripe = null;
-        elements = null;
-        clientSecret = null;
     });
 })();
 </script>

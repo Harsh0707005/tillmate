@@ -341,4 +341,37 @@ class WalletController extends Controller
 			'status' => $status,
 		]);
 	}
+
+	public function downloadReceipt($id)
+	{
+		$tenantId = tenant()->id;
+		$transaction = WalletTransaction::where('id', $id)
+			->where('tenant_id', $tenantId)
+			->first();
+
+		if (!$transaction) {
+			abort(404, 'Transaction not found');
+		}
+
+		// For now, return a simple text response or redirect
+		// You can implement PDF generation here using a library like dompdf or snappy
+		// For now, we'll return a JSON response with transaction details
+		// In production, you would generate a PDF receipt
+		
+		return response()->json([
+			'message' => 'Receipt download is not yet implemented',
+			'transaction' => [
+				'reference' => $transaction->reference,
+				'amount' => $transaction->amount,
+				'currency' => $transaction->currency,
+				'status' => $transaction->status,
+				'date' => $transaction->created_at->format('Y-m-d H:i:s'),
+			]
+		], 200);
+		
+		// TODO: Implement PDF generation
+		// Example:
+		// $pdf = PDF::loadView('backend.wallet.receipt', ['transaction' => $transaction]);
+		// return $pdf->download('receipt-' . $transaction->reference . '.pdf');
+	}
 }
