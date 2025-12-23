@@ -255,28 +255,63 @@
     
     .status-cards {
         display: flex;
-        gap: 12px;
+        align-items: flex-start;
+        gap: 16px;
+        align-self: stretch;
         margin-top: 12px;
     }
     
     .status-card {
-        flex: 1;
-        border: 1px solid #e5e7eb;
-        border-radius: 8px;
-        padding: 12px;
-        text-align: center;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+    }
+    
+    .status-card-bar {
+        width: 2px;
+        align-self: stretch;
+        border-radius: 4px;
+    }
+    
+    .status-card-bar.completed-bar {
+        background: #049228;
+    }
+    
+    .status-card-bar.pending-bar {
+        background: #f97316;
+    }
+    
+    .status-card-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: flex-start;
+        flex: 1 0 0;
+        align-self: stretch;
     }
     
     .status-card-amount {
+        align-self: stretch;
+        color: #030712;
+        font-family: Geist, sans-serif;
         font-size: 18px;
-        font-weight: 600;
-        color: #000;
-        margin: 0 0 4px 0;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.18px;
+        margin: 0;
     }
     
     .status-card-label {
+        align-self: stretch;
+        color: #6A7282;
+        font-family: Geist, sans-serif;
         font-size: 12px;
-        color: #6b7280;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.12px;
         margin: 0;
     }
     
@@ -1250,7 +1285,7 @@
         }
         
         .status-cards {
-            flex-direction: column;
+            flex-direction: row;
             gap: 8px;
         }
         
@@ -1794,12 +1829,18 @@
                 </div>
                 <div class="status-cards">
                     <div class="status-card">
-                        <p class="status-card-amount">{{ $fundingRequestCompleted }}</p>
-                        <p class="status-card-label">Completed</p>
+                        <div class="status-card-bar completed-bar"></div>
+                        <div class="status-card-content">
+                            <p class="status-card-amount">{{ $fundingRequestCompleted }}</p>
+                            <p class="status-card-label">Completed</p>
+                        </div>
                     </div>
                     <div class="status-card">
-                        <p class="status-card-amount">{{ $fundingRequestPending }}</p>
-                        <p class="status-card-label">Pending</p>
+                        <div class="status-card-bar pending-bar"></div>
+                        <div class="status-card-content">
+                            <p class="status-card-amount">{{ $fundingRequestPending }}</p>
+                            <p class="status-card-label">Pending</p>
+                        </div>
                     </div>
 			</div>
 		</div>
