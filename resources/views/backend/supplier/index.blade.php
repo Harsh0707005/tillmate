@@ -32,7 +32,7 @@
                         <span class="supplier-import-btn-text">Import CSV</span>
                     </a>
                     <!-- Desktop Add Supplier Button -->
-                    <button class="btn supplier-add-btn" id="supplier-add-btn">
+                    <button class="btn supplier-add-btn supplier-desktop-btn" id="supplier-add-btn">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                             <path d="M4.16663 10H15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             <path d="M10 4.16666V15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2717,8 +2717,9 @@
         }
 
         /* Hide desktop buttons on mobile */
+        /* Hide desktop buttons on mobile */
         .supplier-page-header .supplier-import-btn,
-        .supplier-page-header .supplier-add-btn {
+        .supplier-page-header .supplier-desktop-btn {
             display: none;
         }
 
