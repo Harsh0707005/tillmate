@@ -312,6 +312,12 @@
     
     <!-- Income List Content -->
     <div class="income-content-section" id="income-list-content">
+    
+    <!-- Mobile Cards View -->
+    <div class="income-cards-mobile">
+        <!-- Cards will be dynamically populated by DataTables drawCallback -->
+    </div>
+    
     <div class="table-responsive">
         <table id="income-table" class="table income-list modern-table" style="width: 100%">
             <thead>
@@ -636,6 +642,12 @@
 
 @push('scripts')
 <script type="text/javascript">
+
+    // Mobile Card Toggle Function
+    function toggleIncomeCard(headerElement) {
+        const card = headerElement.closest('.income-card-mobile');
+        card.classList.toggle('expanded');
+    }
 
     $("ul#income").siblings('a').attr('aria-expanded','true');
     $("ul#income").addClass("show");
@@ -1655,6 +1667,74 @@
             var api = this.api();
             datatable_sum(api, false);
             updateCustomPagination(api);
+            
+            // Populate mobile cards
+            var mobileCardsHtml = '';
+            api.rows({ page: 'current' }).every(function(rowIdx, tableLoop, rowLoop) {
+                var data = this.data();
+                var incomeId = data['id'] || '';
+                var date = data['date'] || '';
+                var referenceNo = data['reference_no'] || '';
+                var warehouse = data['warehouse'] || '';
+                var category = data['incomeCategory'] || '';
+                var amount = data['amount'] || '';
+                var note = data['note'] || '';
+                
+                mobileCardsHtml += `
+                    <div class="income-card-mobile" data-income-id="${incomeId}">
+                        <div class="income-card-header" onclick="toggleIncomeCard(this)">
+                            <div class="income-card-title">
+                                <span class="income-card-ref">${referenceNo}</span>
+                                <span class="income-card-date">${date}</span>
+                            </div>
+                            <div class="income-card-toggle-icon">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M6 9L10 13L14 9" stroke="#4B5563" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="income-card-body">
+                            <div class="income-card-detail-row">
+                                <span class="income-card-detail-label">Warehouse:</span>
+                                <span class="income-card-detail-value">${warehouse}</span>
+                            </div>
+                            <div class="income-card-detail-row">
+                                <span class="income-card-detail-label">Category:</span>
+                                <span class="income-card-detail-value">${category}</span>
+                            </div>
+                            <div class="income-card-detail-row">
+                                <span class="income-card-detail-label">Amount:</span>
+                                <span class="income-card-detail-value income-amount-value">${amount}</span>
+                            </div>
+                            <div class="income-card-detail-row">
+                                <span class="income-card-detail-label">Note:</span>
+                                <span class="income-card-detail-value">${note || '-'}</span>
+                            </div>
+                            <div class="income-card-actions">
+                                <button class="income-card-action-btn income-action-edit" data-income-id="${incomeId}">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M14.0057 8.0025V10.6703C14.0057 12.512 12.5127 14.005 10.671 14.005H5.33545C3.49374 14.005 2.00073 12.512 2.00073 10.6703V5.33472C2.00073 3.49301 3.49374 2 5.33545 2H8.00323" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M11.5911 2.41368C11.8565 2.14849 12.2164 1.99967 12.5916 2C12.9668 2.00034 13.3264 2.1498 13.5913 2.41547V2.41547C13.8567 2.68077 14.0057 3.04064 14.0057 3.41588C14.0057 3.79111 13.8565 4.15095 13.5911 4.41618C13.5907 4.41575 10.8059 7.20042 9.84285 8.16338C9.63305 8.37317 9.35904 8.50667 9.06453 8.54261L8.07892 8.66433C7.87451 8.68958 7.67 8.61815 7.52575 8.47114C7.38149 8.32412 7.31396 8.1183 7.34307 7.9144L7.48889 6.89331C7.5286 6.60885 7.65992 6.34507 7.86294 6.14191C8.5369 5.46766 10.1839 3.82062 11.5911 2.41368Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    Edit
+                                </button>
+                                <button class="income-card-action-btn income-card-action-delete income-action-delete" data-income-id="${incomeId}" data-href="incomes/${incomeId}">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M10.7585 13.9993H5.23855C4.54055 13.9993 3.96055 13.4607 3.90855 12.764L3.31055 4.66602H12.6665L12.0885 12.7607C12.0385 13.4587 11.4579 13.9993 10.7585 13.9993V13.9993Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M8.00008 7.33398V11.334" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M2.66675 4.66732H13.3334" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M11.3334 4.66667L10.6581 2.86533C10.4627 2.34467 9.96541 2 9.40941 2H6.59075C6.03475 2 5.53741 2.34467 5.34208 2.86533L4.66675 4.66667" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M10.2867 7.33398L10.0001 11.334" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M5.71344 7.33398L6.0001 11.334" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            $('.income-cards-mobile').html(mobileCardsHtml);
         },
         initComplete: function() {
             var api = this.api();
@@ -4728,6 +4808,259 @@
     .income-pagination-rows-option.active {
         background: var(--Primary-50, #EFF6FF);
         color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    /* ==================== MOBILE CARDS STYLES ==================== */
+    
+    /* Mobile Cards Container */
+    .income-cards-mobile {
+        display: none;
+        width: 100%;
+        padding: 0;
+        margin-top: 16px;
+    }
+
+    /* Mobile Card Item */
+    .income-card-mobile {
+        background: #fff;
+        border-bottom: 1px solid #e5e7eb;
+        border-left: none;
+        border-right: none;
+        border-radius: 0;
+        margin-bottom: 0;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .income-card-mobile:first-child {
+        border-top: 1px solid #e5e7eb;
+    }
+
+    /* Mobile Card Header */
+    .income-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 20px;
+        cursor: pointer;
+        background: #fff;
+        transition: background 0.2s ease;
+    }
+
+    .income-card-header:hover {
+        background: #f9fafb;
+    }
+
+    .income-card-title {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .income-card-ref {
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    .income-card-date {
+        color: var(--Greyscale-500, #6B7280);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    .income-card-toggle-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        transition: transform 0.3s ease;
+    }
+
+    .income-card-mobile.expanded .income-card-toggle-icon {
+        transform: rotate(180deg);
+    }
+
+    /* Mobile Card Body */
+    .income-card-body {
+        display: none;
+        padding: 0 20px 16px 20px;
+        background: #fff;
+        border-top: 1px solid #f3f4f6;
+    }
+
+    .income-card-mobile.expanded .income-card-body {
+        display: block;
+    }
+
+    .income-card-detail-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+    .income-card-detail-row:last-of-type {
+        border-bottom: none;
+    }
+
+    .income-card-detail-label {
+        color: var(--Greyscale-500, #6B7280);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .income-card-detail-value {
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        text-align: right;
+    }
+
+    .income-amount-value {
+        color: #10B981;
+        font-weight: 600;
+    }
+
+    /* Mobile Card Actions */
+    .income-card-actions {
+        display: flex;
+        gap: 12px;
+        padding-top: 16px;
+        margin-top: 8px;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .income-card-action-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        flex: 1;
+        height: 40px;
+        padding: 0 16px;
+        border-radius: 8px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-700, #374151);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .income-card-action-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .income-card-action-btn svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .income-card-action-delete {
+        color: #D54033;
+        border-color: #FECACA;
+    }
+
+    .income-card-action-delete:hover {
+        background: #FEF2F2;
+        border-color: #D54033;
+    }
+
+    /* ==================== MOBILE RESPONSIVE STYLES ==================== */
+    @media (max-width: 767px) {
+        /* Show mobile cards, hide table */
+        .income-cards-mobile {
+            display: block;
+        }
+        
+        #income-list-content .table-responsive {
+            display: none;
+        }
+        
+        /* Full width buttons and stacked layout for header and nav */
+        .income-page-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+        
+        .income-add-btn {
+            width: 100%;
+        }
+        
+        .income-nav-container {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+        
+        .income-nav-tabs {
+            width: 100%;
+            overflow-x: auto;
+        }
+        
+        .income-nav-right {
+            width: 100%;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .income-nav-search {
+            width: 100%;
+            order: 1;
+        }
+        
+        .income-nav-dropdown {
+            flex: 1;
+            min-width: calc(50% - 4px);
+        }
+        
+        .income-nav-dropdown-btn {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .income-filter-dropdown,
+        .income-show-row-dropdown,
+        .income-export-dropdown {
+            width: calc(100vw - 40px);
+            left: 50%;
+            transform: translateX(-50%);
+            right: auto;
+        }
+        
+        .income-pagination-container {
+            flex-direction: column;
+            gap: 12px;
+            padding: 16px 20px;
+        }
+        
+        .income-pagination-left,
+        .income-pagination-middle,
+        .income-pagination-right {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .income-pagination-rows-dropdown {
+            left: 50%;
+            transform: translateX(-50%);
+        }
     }
 </style>
 @endpush

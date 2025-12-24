@@ -336,6 +336,12 @@
     
     <!-- Purchase List Content -->
     <div class="purchase-content-section" id="purchase-list-content">
+    
+    <!-- Mobile Cards View -->
+    <div class="purchase-cards-mobile" id="purchase-cards-mobile">
+        <!-- Cards will be populated dynamically from DataTable -->
+    </div>
+    
     <div class="table-responsive">
         <table id="purchase-table" class="table purchase-list modern-table" style="width: 100%">
             <thead>
@@ -618,6 +624,101 @@
 
 @push('scripts')
 <script type="text/javascript">
+
+    // Mobile Card Toggle Function
+    function togglePurchaseCard(headerElement) {
+        const card = headerElement.closest('.purchase-card-mobile');
+        const isExpanded = card.classList.contains('expanded');
+
+        if (isExpanded) {
+            card.classList.remove('expanded');
+            headerElement.classList.remove('expanded');
+        } else {
+            card.classList.add('expanded');
+            headerElement.classList.add('expanded');
+        }
+    }
+
+    // Function to populate mobile cards from DataTable data
+    function populatePurchaseMobileCards(api) {
+        var container = $('#purchase-cards-mobile');
+        container.empty();
+        
+        api.rows({ page: 'current' }).every(function() {
+            var data = this.data();
+            var purchaseData = data['purchase'];
+            
+            if (!purchaseData) return;
+            
+            // Extract status class from purchase_status HTML
+            var statusHtml = data.purchase_status || '';
+            var paymentStatusHtml = data.payment_status || '';
+            
+            var card = `
+                <div class="purchase-card-mobile" data-purchase='${JSON.stringify(purchaseData)}'>
+                    <div class="purchase-card-header" onclick="togglePurchaseCard(this)">
+                        <div class="purchase-card-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16.6667 5.83333H3.33333C2.8731 5.83333 2.5 6.20643 2.5 6.66667V15.8333C2.5 16.2936 2.8731 16.6667 3.33333 16.6667H16.6667C17.1269 16.6667 17.5 16.2936 17.5 15.8333V6.66667C17.5 6.20643 17.1269 5.83333 16.6667 5.83333Z" stroke="#2D71F8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M6.66667 5.83333V4.16667C6.66667 3.70643 7.03976 3.33333 7.5 3.33333H12.5C12.9602 3.33333 13.3333 3.70643 13.3333 4.16667V5.83333" stroke="#2D71F8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="purchase-card-title">
+                            <span class="purchase-card-ref">${data.reference_no || 'N/A'}</span>
+                            <span class="purchase-card-date">${data.date || ''}</span>
+                        </div>
+                        <div class="purchase-card-expand-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="purchase-card-body">
+                        <div class="purchase-card-details">
+                            <div class="purchase-card-detail-row">
+                                <span class="purchase-card-label">Supplier</span>
+                                <span class="purchase-card-value">${data.supplier || 'N/A'}</span>
+                            </div>
+                            <div class="purchase-card-detail-row">
+                                <span class="purchase-card-label">Purchase Status</span>
+                                <span class="purchase-card-value">${statusHtml}</span>
+                            </div>
+                            <div class="purchase-card-detail-row">
+                                <span class="purchase-card-label">Grand Total</span>
+                                <span class="purchase-card-value purchase-card-total">${data.grand_total || '0.00'}</span>
+                            </div>
+                            <div class="purchase-card-detail-row">
+                                <span class="purchase-card-label">Returned Amount</span>
+                                <span class="purchase-card-value">${data.returned_amount || '0.00'}</span>
+                            </div>
+                            <div class="purchase-card-detail-row">
+                                <span class="purchase-card-label">Paid</span>
+                                <span class="purchase-card-value">${data.paid_amount || '0.00'}</span>
+                            </div>
+                            <div class="purchase-card-detail-row">
+                                <span class="purchase-card-label">Due</span>
+                                <span class="purchase-card-value purchase-card-due">${data.due || '0.00'}</span>
+                            </div>
+                            <div class="purchase-card-detail-row">
+                                <span class="purchase-card-label">Payment Status</span>
+                                <span class="purchase-card-value">${paymentStatusHtml}</span>
+                            </div>
+                        </div>
+                        <div class="purchase-card-actions">
+                            <button type="button" class="purchase-card-action-btn purchase-card-action-view" onclick="event.stopPropagation(); purchaseDetails(${JSON.stringify(purchaseData).replace(/"/g, '&quot;')});">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9.41421 6.58579C10.1953 7.36684 10.1953 8.63317 9.41421 9.41421C8.63317 10.1953 7.36684 10.1953 6.58579 9.41421C5.80474 8.63317 5.80474 7.36684 6.58579 6.58579C7.36684 5.80474 8.63317 5.80474 9.41421 6.58579" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2 8C2 7.56 2.10133 7.12533 2.29733 6.72467C3.30733 4.66 5.53933 3.33333 8 3.33333C10.4607 3.33333 12.6927 4.66 13.7027 6.72467C13.8987 7.12533 14 7.56 14 8C14 8.44 13.8987 8.87467 13.7027 9.27533C12.6927 11.34 10.4607 12.6667 8 12.6667C5.53933 12.6667 3.30733 11.34 2.29733 9.27533C2.10133 8.87467 2 8.44 2 8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.append(card);
+        });
+    }
 
     // Initialize date range picker in filter dropdown
     $(".purchase-filter-daterangepicker").daterangepicker({
@@ -1262,10 +1363,12 @@
             var api = this.api();
             datatable_sum(api, false);
             updateCustomPagination(api);
+            populatePurchaseMobileCards(api);
         },
         initComplete: function() {
             var api = this.api();
             updateCustomPagination(api);
+            populatePurchaseMobileCards(api);
         }
     });
 
@@ -2576,6 +2679,316 @@
     .purchase-pagination-rows-option.active {
         background: var(--Primary-50, #EFF6FF);
         color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    /* ==================== MOBILE CARDS STYLES ==================== */
+    
+    /* Mobile Cards Container */
+    .purchase-cards-mobile {
+        display: none;
+        width: 100%;
+        padding: 0;
+        margin-top: 16px;
+    }
+
+    /* Mobile Card Item */
+    .purchase-card-mobile {
+        background: #fff;
+        border-bottom: 1px solid #e5e7eb;
+        border-left: none;
+        border-right: none;
+        border-radius: 0;
+        margin-bottom: 0px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .purchase-card-mobile:first-child {
+        border-top: 1px solid #e5e7eb;
+    }
+
+    /* Card Header */
+    .purchase-card-header {
+        display: flex;
+        align-items: center;
+        padding: 16px;
+        cursor: pointer;
+        background: #fff;
+        transition: background 0.2s ease;
+        gap: 12px;
+    }
+
+    .purchase-card-header:hover {
+        background: #f9fafb;
+    }
+
+    .purchase-card-header.expanded {
+        background: #f3f4f6;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    /* Card Icon */
+    .purchase-card-icon {
+        display: flex;
+        width: 40px;
+        height: 40px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+        background: #EFF6FF;
+        flex-shrink: 0;
+    }
+
+    .purchase-card-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Card Title */
+    .purchase-card-title {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+    }
+
+    .purchase-card-ref {
+        color: #030712;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.4;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .purchase-card-date {
+        color: #6B7280;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.4;
+    }
+
+    /* Card Expand Icon */
+    .purchase-card-expand-icon {
+        display: flex;
+        width: 24px;
+        height: 24px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+    }
+
+    .purchase-card-header.expanded .purchase-card-expand-icon {
+        transform: rotate(180deg);
+    }
+
+    /* Card Body */
+    .purchase-card-body {
+        display: none;
+        padding: 16px;
+        background: #fafafa;
+        border-top: none;
+    }
+
+    .purchase-card-mobile.expanded .purchase-card-body {
+        display: block;
+    }
+
+    /* Card Details */
+    .purchase-card-details {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .purchase-card-detail-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .purchase-card-label {
+        color: #6B7280;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+    }
+
+    .purchase-card-value {
+        color: #030712;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        text-align: right;
+    }
+
+    .purchase-card-total {
+        color: #059669;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .purchase-card-due {
+        color: #DC2626;
+        font-weight: 600;
+    }
+
+    /* Card Actions */
+    .purchase-card-actions {
+        display: flex;
+        gap: 8px;
+        padding-top: 12px;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .purchase-card-action-btn {
+        flex: 1;
+        display: flex;
+        height: 36px;
+        padding: 0 12px;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        border-radius: 8px;
+        border: 1px solid #e5e7eb;
+        background: #fff;
+        color: #374151;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .purchase-card-action-btn:hover {
+        background: #f3f4f6;
+        border-color: #d1d5db;
+    }
+
+    .purchase-card-action-view {
+        background: #2D71F8;
+        border-color: #2D71F8;
+        color: #fff;
+    }
+
+    .purchase-card-action-view:hover {
+        background: #1e5fd8;
+        border-color: #1e5fd8;
+        color: #fff;
+    }
+
+    /* Mobile Responsive Styles */
+    @media (max-width: 767px) {
+        /* Show mobile cards, hide table */
+        .purchase-cards-mobile {
+            display: block;
+        }
+
+        .table-responsive {
+            display: none !important;
+        }
+
+        /* Full width navigation elements */
+        .purchase-page-header {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 16px;
+            gap: 12px;
+        }
+
+        .purchase-page-title {
+            font-size: 22px;
+            text-align: left;
+        }
+
+        .purchase-header-buttons {
+            width: 100%;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .purchase-add-btn,
+        .purchase-import-btn {
+            width: 100%;
+        }
+
+        .purchase-nav-container {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+            padding: 0 16px 16px 16px;
+        }
+
+        .purchase-nav-right {
+            flex-direction: column;
+            width: 100%;
+            gap: 8px;
+        }
+
+        .purchase-nav-search {
+            width: 100%;
+            order: 1;
+        }
+
+        .purchase-nav-dropdown {
+            width: 100%;
+        }
+
+        .purchase-nav-dropdown-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .purchase-filter-container {
+            order: 2;
+        }
+
+        .purchase-show-row-container {
+            order: 3;
+        }
+
+        .purchase-export-container {
+            order: 4;
+        }
+
+        .purchase-filter-dropdown {
+            width: calc(100vw - 32px);
+            left: 0;
+            right: 0;
+        }
+
+        /* Pagination mobile styles */
+        .purchase-pagination-container {
+            flex-direction: column;
+            gap: 12px;
+            padding: 16px 0;
+        }
+
+        .purchase-pagination-left {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .purchase-pagination-middle {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .purchase-pagination-right {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Content section padding */
+        .purchase-content-section {
+            padding: 0 16px;
+        }
     }
 </style>
 @endpush

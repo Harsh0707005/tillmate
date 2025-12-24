@@ -211,6 +211,113 @@
     
     <!-- Coupon List Content -->
     <div class="coupon-content-section" id="coupon-list-content">
+    
+    <!-- Mobile Cards View -->
+    <div class="coupon-cards-mobile">
+        @foreach($lims_coupon_all as $key=>$coupon)
+        <?php
+            $created_by_mobile = DB::table('users')->find($coupon->user_id);
+        ?>
+        <div class="coupon-card-mobile" data-coupon-id="{{ $coupon->id }}">
+            <div class="coupon-card-header" onclick="toggleCouponCard(this)">
+                <div class="coupon-card-icon">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.5 8.33333V5C17.5 4.07953 16.7538 3.33333 15.8333 3.33333H4.16667C3.24619 3.33333 2.5 4.07953 2.5 5V8.33333C3.42047 8.33333 4.16667 9.07953 4.16667 10C4.16667 10.9205 3.42047 11.6667 2.5 11.6667V15C2.5 15.9205 3.24619 16.6667 4.16667 16.6667H15.8333C16.7538 16.6667 17.5 15.9205 17.5 15V11.6667C16.5795 11.6667 15.8333 10.9205 15.8333 10C15.8333 9.07953 16.5795 8.33333 17.5 8.33333Z" stroke="#2D71F8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8.33333 7.5L11.6667 12.5" stroke="#2D71F8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="8.33333" cy="12.5" r="0.833333" fill="#2D71F8"/>
+                        <circle cx="11.6667" cy="7.5" r="0.833333" fill="#2D71F8"/>
+                    </svg>
+                </div>
+                <span class="coupon-card-code">{{ $coupon->code }}</span>
+                <div class="coupon-card-arrow">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 9L12 15L18 9" stroke="#6A7282" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="coupon-card-content">
+                <div class="coupon-card-data-row">
+                    <span class="coupon-card-label">{{__('db.Type')}}</span>
+                    <span class="coupon-card-data">
+                        @if($coupon->type == 'percentage')
+                        <span class="coupon-card-badge badge-primary">{{ $coupon->type }}</span>
+                        @else
+                        <span class="coupon-card-badge badge-info">{{ $coupon->type }}</span>
+                        @endif
+                    </span>
+                </div>
+                <div class="coupon-card-data-row">
+                    <span class="coupon-card-label">{{__('db.Amount')}}</span>
+                    <span class="coupon-card-data">{{ $coupon->amount }}{{ $coupon->type == 'percentage' ? '%' : '' }}</span>
+                </div>
+                @if($coupon->minimum_amount)
+                <div class="coupon-card-data-row">
+                    <span class="coupon-card-label">{{__('db.Minimum Amount')}}</span>
+                    <span class="coupon-card-data">{{ $coupon->minimum_amount }}</span>
+                </div>
+                @endif
+                <div class="coupon-card-data-row">
+                    <span class="coupon-card-label">Qty</span>
+                    <span class="coupon-card-data">{{ $coupon->quantity }}</span>
+                </div>
+                <div class="coupon-card-data-row">
+                    <span class="coupon-card-label">{{__('db.Available')}}</span>
+                    <span class="coupon-card-data">
+                        @if($coupon->quantity - $coupon->used)
+                        <span class="coupon-card-badge badge-success">{{ $coupon->quantity - $coupon->used }}</span>
+                        @else
+                        <span class="coupon-card-badge badge-danger">{{ $coupon->quantity - $coupon->used }}</span>
+                        @endif
+                    </span>
+                </div>
+                <div class="coupon-card-data-row">
+                    <span class="coupon-card-label">{{__('db.Expired Date')}}</span>
+                    <span class="coupon-card-data">
+                        @if($coupon->expired_date >= date("Y-m-d"))
+                        <span class="coupon-card-badge badge-success">{{ date('d-m-Y', strtotime($coupon->expired_date)) }}</span>
+                        @else
+                        <span class="coupon-card-badge badge-danger">{{ date('d-m-Y', strtotime($coupon->expired_date)) }}</span>
+                        @endif
+                    </span>
+                </div>
+                <div class="coupon-card-data-row">
+                    <span class="coupon-card-label">{{__('db.Created By')}}</span>
+                    <span class="coupon-card-data">{{ $created_by_mobile->name }}</span>
+                </div>
+                <div class="coupon-card-actions-row">
+                    <button type="button" class="coupon-card-action-btn coupon-card-action-edit" 
+                        data-coupon-id="{{$coupon->id}}" 
+                        data-code="{{$coupon->code}}" 
+                        data-type="{{$coupon->type}}" 
+                        data-amount="{{$coupon->amount}}" 
+                        data-minimum_amount="{{$coupon->minimum_amount}}" 
+                        data-quantity="{{$coupon->quantity}}" 
+                        data-expired_date="{{$coupon->expired_date}}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M14.0057 8.0025V10.6703C14.0057 12.512 12.5127 14.005 10.671 14.005H5.33545C3.49374 14.005 2.00073 12.512 2.00073 10.6703V5.33472C2.00073 3.49301 3.49374 2 5.33545 2H8.00323" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M11.5911 2.41368C11.8565 2.14849 12.2164 1.99967 12.5916 2C12.9668 2.00034 13.3264 2.1498 13.5913 2.41547V2.41547C13.8567 2.68077 14.0057 3.04064 14.0057 3.41588C14.0057 3.79111 13.8565 4.15095 13.5911 4.41618C13.5907 4.41575 10.8059 7.20042 9.84285 8.16338C9.63305 8.37317 9.35904 8.50667 9.06453 8.54261L8.07892 8.66433C7.87451 8.68958 7.67 8.61815 7.52575 8.47114C7.38149 8.32412 7.31396 8.1183 7.34307 7.9144L7.48889 6.89331C7.5286 6.60885 7.65992 6.34507 7.86294 6.14191C8.5369 5.46766 10.1839 3.82062 11.5911 2.41368Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Edit</span>
+                    </button>
+                    <button type="button" class="coupon-card-action-btn coupon-card-action-delete" 
+                        data-coupon-id="{{$coupon->id}}" 
+                        data-href="{{route('coupons.destroy', $coupon->id)}}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M10.7585 13.9993H5.23855C4.54055 13.9993 3.96055 13.4607 3.90855 12.764L3.31055 4.66602H12.6665L12.0885 12.7607C12.0385 13.4587 11.4579 13.9993 10.7585 13.9993V13.9993Z" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M8.00008 7.33398V11.334" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2.66675 4.66732H13.3334" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M11.3334 4.66667L10.6581 2.86533C10.4627 2.34467 9.96541 2 9.40941 2H6.59075C6.03475 2 5.53741 2.34467 5.34208 2.86533L4.66675 4.66667" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M10.2867 7.33398L10.0001 11.334" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M5.71344 7.33398L6.0001 11.334" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Delete</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        @endforeach
+    </div>
+    
     <div class="table-responsive">
         <table id="coupon-table" class="table coupon-list modern-table" style="width: 100%">
             <thead>
@@ -499,6 +606,20 @@
 @push('scripts')
 <script type="text/javascript">
 
+    // Mobile Card Toggle Function
+    function toggleCouponCard(headerElement) {
+        const card = headerElement.closest('.coupon-card-mobile');
+        const isExpanded = card.classList.contains('expanded');
+
+        if (isExpanded) {
+            card.classList.remove('expanded');
+            headerElement.classList.remove('expanded');
+        } else {
+            card.classList.add('expanded');
+            headerElement.classList.add('expanded');
+        }
+    }
+
     $("ul#sale").siblings('a').attr('aria-expanded','true');
     $("ul#sale").addClass("show");
     $("ul#sale #coupon-menu").addClass("active");
@@ -773,6 +894,67 @@
             var couponId = $(this).data('coupon-id');
             
             $(this).closest('.coupon-action-menu-dropdown').removeClass('show');
+            
+            if (confirmDelete()) {
+                if (!href && couponId) {
+                    href = 'coupons/' + couponId;
+                }
+                
+                var form = $('<form>', {
+                    'method': 'POST',
+                    'action': href
+                });
+                form.append($('<input>', {
+                    'type': 'hidden',
+                    'name': '_method',
+                    'value': 'DELETE'
+                }));
+                form.append($('<input>', {
+                    'type': 'hidden',
+                    'name': '_token',
+                    'value': $('meta[name="csrf-token"]').attr('content')
+                }));
+                $('body').append(form);
+                form.submit();
+            }
+        });
+
+        // Mobile Card Edit Action
+        $(document).on('click', '.coupon-card-action-edit', function(e) {
+            e.stopPropagation();
+            var couponId = $(this).data('coupon-id');
+            
+            $("#editModal input[name='code']").val($(this).data('code'));
+            $("#editModal select[name='type']").val($(this).data('type'));
+            $("#editModal input[name='amount']").val($(this).data('amount'));
+            $("#editModal input[name='minimum_amount']").val($(this).data('minimum_amount'));
+            $("#editModal input[name='quantity']").val($(this).data('quantity'));
+            $("#editModal input[name='expired_date']").val($(this).data('expired_date'));
+            $("#editModal input[name='coupon_id']").val(couponId);
+            
+            // Update form action
+            var form = $('#editModal form');
+            var actionUrl = form.attr('action').replace(/\/\d+$/, '') + '/' + couponId;
+            form.attr('action', actionUrl);
+            
+            if($(this).data('type') == 'fixed'){
+                $("#editModal .minimum-amount").show();
+                $("#editModal .minimum-amount").prop('required',true);
+                $("#editModal .coupon-amount-icon").text('$');
+            } else {
+                $("#editModal .minimum-amount").hide();
+                $("#editModal .minimum-amount").prop('required',false);
+                $("#editModal .coupon-amount-icon").text('%');
+            }
+            
+            $('#editModal').modal('show');
+        });
+
+        // Mobile Card Delete Action
+        $(document).on('click', '.coupon-card-action-delete', function(e) {
+            e.stopPropagation();
+            var href = $(this).data('href');
+            var couponId = $(this).data('coupon-id');
             
             if (confirmDelete()) {
                 if (!href && couponId) {
@@ -2341,6 +2523,381 @@ function confirmDelete() {
     .coupon-pagination-rows-option.active {
         background: var(--Primary-50, #EFF6FF);
         color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    /* ==================== MOBILE CARDS STYLES ==================== */
+    
+    /* Mobile Cards Container */
+    .coupon-cards-mobile {
+        display: none;
+        width: 100%;
+        padding: 0;
+        margin-top: 16px;
+    }
+
+    /* Mobile Card Item */
+    .coupon-card-mobile {
+        background: #fff;
+        border-bottom: 1px solid #e5e7eb;
+        border-left: none;
+        border-right: none;
+        border-radius: 0;
+        margin-bottom: 0px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .coupon-card-mobile:first-child {
+        border-top: 1px solid #e5e7eb;
+    }
+
+    /* Card Header */
+    .coupon-card-header {
+        display: flex;
+        height: 56px;
+        min-width: 228px;
+        padding: 16px;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-bottom: 1px solid #E5E7EB;
+        cursor: pointer;
+        user-select: none;
+        background: #fff;
+        transition: background 0.2s;
+    }
+
+    .coupon-card-header:hover {
+        background: #f9fafb;
+    }
+
+    /* Coupon Icon */
+    .coupon-card-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: #EFF6FF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .coupon-card-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Coupon Code in Header */
+    .coupon-card-code {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        flex: 1 0 0;
+        overflow: hidden;
+        color: #030712;
+        text-overflow: ellipsis;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        margin: 0;
+    }
+
+    /* Arrow Icon */
+    .coupon-card-arrow {
+        display: flex;
+        width: 24px;
+        height: 24px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+    }
+
+    .coupon-card-header.expanded .coupon-card-arrow {
+        transform: rotate(180deg);
+    }
+
+    /* Card Expandable Content */
+    .coupon-card-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        background: #FFF;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        align-self: stretch;
+    }
+
+    .coupon-card-mobile.expanded .coupon-card-content {
+        max-height: 1000px;
+    }
+
+    /* Data Row */
+    .coupon-card-data-row {
+        display: flex;
+        min-width: 152px;
+        padding: 16px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid #E5E7EB;
+    }
+
+    /* Label */
+    .coupon-card-label {
+        color: #6A7282;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+        flex-shrink: 0;
+    }
+
+    /* Data */
+    .coupon-card-data {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        color: #030712;
+        text-overflow: ellipsis;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        text-align: right;
+        flex: 1;
+        margin-left: 16px;
+    }
+
+    /* Badge Styles for Mobile Cards */
+    .coupon-card-badge {
+        display: inline-flex;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .coupon-card-badge.badge-primary {
+        background: #EFF6FF;
+        color: #2D71F8;
+    }
+
+    .coupon-card-badge.badge-info {
+        background: #E0F7FA;
+        color: #00ACC1;
+    }
+
+    .coupon-card-badge.badge-success {
+        background: #DCFCE7;
+        color: #16A34A;
+    }
+
+    .coupon-card-badge.badge-danger {
+        background: #FEE2E2;
+        color: #DC2626;
+    }
+
+    /* Actions Row */
+    .coupon-card-actions-row {
+        display: flex;
+        padding: 16px;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-bottom: 1px solid #E5E7EB;
+        background: #FAFAFA;
+    }
+
+    .coupon-card-mobile:last-child .coupon-card-actions-row {
+        border-bottom: none;
+    }
+
+    /* Action Button */
+    .coupon-card-action-btn {
+        display: flex;
+        height: 36px;
+        padding: 0 16px;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        border-radius: 8px;
+        border: 1px solid #E5E7EB;
+        background: #FFF;
+        color: #030712;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .coupon-card-action-btn:hover {
+        background: #F3F4F6;
+    }
+
+    .coupon-card-action-btn svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+
+    .coupon-card-action-edit {
+        color: #030712;
+    }
+
+    .coupon-card-action-delete {
+        color: #D54033;
+        border-color: #FEE2E2;
+    }
+
+    .coupon-card-action-delete:hover {
+        background: #FEF2F2;
+    }
+
+    /* ==================== MOBILE RESPONSIVE STYLES ==================== */
+    
+    @media screen and (max-width: 767px) {
+        /* Show mobile cards, hide table */
+        .coupon-cards-mobile { 
+            display: block !important; 
+            margin-left: -15px;
+            margin-right: -15px;
+            width: calc(100% + 30px);
+            max-width: none;
+            margin-top: 16px;
+        }
+        
+        #coupon-table_wrapper { display: none !important; }
+        .coupon-content-section .table-responsive { display: none !important; }
+        .coupon-pagination-container { display: none !important; }
+        
+        .container-fluid {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+        /* Page Header Mobile */
+        .coupon-page-header {
+            display: flex;
+            padding: 16px 20px;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+        }
+
+        .coupon-page-title {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .coupon-add-btn {
+            width: 100%;
+            height: 44px;
+            border-radius: 10px;
+        }
+
+        /* Navigation Container Mobile */
+        .coupon-nav-container {
+            display: flex;
+            padding: 0 20px 16px 20px;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+        }
+
+        .coupon-nav-right {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+        /* Search - Full Width */
+        .coupon-nav-search {
+            width: 100%;
+            order: 1;
+        }
+
+        /* Show Row - Full Width */
+        .coupon-show-row-container {
+            width: 100%;
+            order: 2;
+        }
+
+        .coupon-show-row-container .coupon-nav-dropdown-btn {
+            width: 100%;
+            justify-content: flex-start;
+        }
+
+        .coupon-show-row-container .coupon-nav-dropdown-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        /* Export - Full Width */
+        .coupon-export-container {
+            width: 100%;
+            order: 3;
+        }
+
+        .coupon-export-container .coupon-nav-dropdown-btn {
+            width: 100%;
+            justify-content: flex-start;
+        }
+
+        .coupon-export-container .coupon-nav-dropdown-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        /* Dropdown menus on mobile - position relative to container */
+        .coupon-show-row-dropdown,
+        .coupon-export-dropdown {
+            position: fixed;
+            left: 20px;
+            right: 20px;
+            width: auto;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        /* Modal adjustments for mobile */
+        #create-modal .modal-dialog,
+        #editModal .modal-dialog {
+            margin: 10px;
+            max-width: calc(100% - 20px);
+        }
+
+        #create-modal .modal-content,
+        #editModal .modal-content {
+            width: 100%;
+        }
+
+        .edit-modal-form-row {
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .edit-modal-form-row .form-group {
+            height: auto;
+        }
+    }
+
+    @media screen and (min-width: 768px) {
+        .coupon-cards-mobile { display: none !important; }
     }
 </style>
 @endpush

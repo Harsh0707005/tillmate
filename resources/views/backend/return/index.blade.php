@@ -285,6 +285,12 @@
     
     <!-- Return List Content -->
     <div class="return-content-section" id="return-list-content">
+    
+    <!-- Mobile Cards View -->
+    <div class="return-cards-mobile" id="return-cards-mobile">
+        <!-- Cards will be populated dynamically from DataTable -->
+    </div>
+    
     <div class="table-responsive">
         <table id="return-table" class="table return-list modern-table" style="width: 100%">
             <thead>
@@ -1505,11 +1511,401 @@
     section[style*="padding:0"] {
         padding: 0 !important;
     }
+
+    /* ==================== MOBILE CARDS STYLES ==================== */
+    
+    /* Mobile Cards Container */
+    .return-cards-mobile {
+        display: none;
+        width: 100%;
+        padding: 0;
+        margin-top: 16px;
+    }
+
+    /* Mobile Card Item */
+    .return-card-mobile {
+        background: #fff;
+        border-bottom: 1px solid #e5e7eb;
+        border-left: none;
+        border-right: none;
+        border-radius: 0;
+        margin-bottom: 0px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .return-card-mobile:first-child {
+        border-top: 1px solid #e5e7eb;
+    }
+
+    /* Card Header */
+    .return-card-header {
+        display: flex;
+        align-items: center;
+        padding: 16px;
+        cursor: pointer;
+        background: #fff;
+        transition: background 0.2s ease;
+        gap: 12px;
+    }
+
+    .return-card-header:hover {
+        background: #f9fafb;
+    }
+
+    .return-card-header.expanded {
+        background: #f3f4f6;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    /* Card Icon */
+    .return-card-icon {
+        display: flex;
+        width: 40px;
+        height: 40px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+        background: #EFF6FF;
+        flex-shrink: 0;
+    }
+
+    .return-card-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Card Title */
+    .return-card-title {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+    }
+
+    .return-card-ref {
+        color: #030712;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.4;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .return-card-date {
+        color: #6B7280;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.4;
+    }
+
+    /* Card Expand Icon */
+    .return-card-expand-icon {
+        display: flex;
+        width: 24px;
+        height: 24px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+    }
+
+    .return-card-header.expanded .return-card-expand-icon {
+        transform: rotate(180deg);
+    }
+
+    /* Card Body */
+    .return-card-body {
+        display: none;
+        padding: 16px;
+        background: #fafafa;
+        border-top: none;
+    }
+
+    .return-card-mobile.expanded .return-card-body {
+        display: block;
+    }
+
+    /* Card Details */
+    .return-card-details {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .return-card-detail-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .return-card-label {
+        color: #6B7280;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+    }
+
+    .return-card-value {
+        color: #030712;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        text-align: right;
+    }
+
+    .return-card-total {
+        color: #059669;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    /* Card Actions */
+    .return-card-actions {
+        display: flex;
+        gap: 8px;
+        padding-top: 12px;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .return-card-action-btn {
+        flex: 1;
+        display: flex;
+        height: 36px;
+        padding: 0 12px;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        border-radius: 8px;
+        border: 1px solid #e5e7eb;
+        background: #fff;
+        color: #374151;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .return-card-action-btn:hover {
+        background: #f3f4f6;
+        border-color: #d1d5db;
+    }
+
+    .return-card-action-view {
+        background: #2D71F8;
+        border-color: #2D71F8;
+        color: #fff;
+    }
+
+    .return-card-action-view:hover {
+        background: #1e5fd8;
+        border-color: #1e5fd8;
+        color: #fff;
+    }
+
+    /* Mobile Responsive Styles */
+    @media (max-width: 767px) {
+        /* Show mobile cards, hide table */
+        .return-cards-mobile {
+            display: block;
+        }
+
+        .table-responsive {
+            display: none !important;
+        }
+
+        /* Full width navigation elements */
+        .return-page-header {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 16px;
+            gap: 12px;
+        }
+
+        .return-page-title {
+            font-size: 22px;
+            text-align: left;
+        }
+
+        .return-header-buttons {
+            width: 100%;
+        }
+
+        .return-add-btn {
+            width: 100%;
+        }
+
+        .return-nav-container {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+            padding: 0 16px 16px 16px;
+        }
+
+        .return-nav-left {
+            display: none;
+        }
+
+        .return-nav-right {
+            flex-direction: column;
+            width: 100%;
+            gap: 8px;
+        }
+
+        .return-nav-search {
+            width: 100%;
+            order: 1;
+        }
+
+        .return-nav-dropdown {
+            width: 100%;
+        }
+
+        .return-nav-dropdown-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .return-filter-container {
+            order: 2;
+        }
+
+        .return-show-row-container {
+            order: 3;
+        }
+
+        .return-export-container {
+            order: 4;
+        }
+
+        .return-filter-dropdown {
+            width: calc(100vw - 32px);
+            left: 0;
+            right: 0;
+        }
+
+        /* Pagination mobile styles */
+        .return-pagination-container {
+            flex-direction: column;
+            gap: 12px;
+            padding: 16px 0;
+        }
+
+        .return-pagination-left {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .return-pagination-middle {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .return-pagination-right {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Content section padding */
+        .return-content-section {
+            padding: 0 16px;
+        }
+    }
 </style>
 @endpush
 
 @push('scripts')
 <script type="text/javascript">
+    
+    // Mobile Card Toggle Function
+    function toggleReturnCard(headerElement) {
+        const card = headerElement.closest('.return-card-mobile');
+        const isExpanded = card.classList.contains('expanded');
+
+        if (isExpanded) {
+            card.classList.remove('expanded');
+            headerElement.classList.remove('expanded');
+        } else {
+            card.classList.add('expanded');
+            headerElement.classList.add('expanded');
+        }
+    }
+
+    // Function to populate mobile cards from DataTable data
+    function populateReturnMobileCards(api) {
+        var container = $('#return-cards-mobile');
+        container.empty();
+        
+        api.rows({ page: 'current' }).every(function() {
+            var data = this.data();
+            var returnData = data['return'];
+            
+            if (!returnData) return;
+            
+            var card = `
+                <div class="return-card-mobile" data-return='${JSON.stringify(returnData)}'>
+                    <div class="return-card-header" onclick="toggleReturnCard(this)">
+                        <div class="return-card-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5.83333 14.1667L2.5 10.8333L5.83333 7.5" stroke="#2D71F8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2.5 10.8333H12.5C15.2614 10.8333 17.5 8.59476 17.5 5.83333V5" stroke="#2D71F8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="return-card-title">
+                            <span class="return-card-ref">${data.reference_no || 'N/A'}</span>
+                            <span class="return-card-date">${data.date || ''}</span>
+                        </div>
+                        <div class="return-card-expand-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="return-card-body">
+                        <div class="return-card-details">
+                            <div class="return-card-detail-row">
+                                <span class="return-card-label">Sale Reference</span>
+                                <span class="return-card-value">${data.sale_reference || 'N/A'}</span>
+                            </div>
+                            <div class="return-card-detail-row">
+                                <span class="return-card-label">Warehouse</span>
+                                <span class="return-card-value">${data.warehouse || 'N/A'}</span>
+                            </div>
+                            <div class="return-card-detail-row">
+                                <span class="return-card-label">Biller</span>
+                                <span class="return-card-value">${data.biller || 'N/A'}</span>
+                            </div>
+                            <div class="return-card-detail-row">
+                                <span class="return-card-label">Customer</span>
+                                <span class="return-card-value">${data.customer || 'N/A'}</span>
+                            </div>
+                            <div class="return-card-detail-row">
+                                <span class="return-card-label">Grand Total</span>
+                                <span class="return-card-value return-card-total">${data.grand_total || '0.00'}</span>
+                            </div>
+                        </div>
+                        <div class="return-card-actions">
+                            <button type="button" class="return-card-action-btn return-card-action-view" onclick="event.stopPropagation(); returnDetails(${JSON.stringify(returnData).replace(/"/g, '&quot;')});">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9.41421 6.58579C10.1953 7.36684 10.1953 8.63317 9.41421 9.41421C8.63317 10.1953 7.36684 10.1953 6.58579 9.41421C5.80474 8.63317 5.80474 7.36684 6.58579 6.58579C7.36684 5.80474 8.63317 5.80474 9.41421 6.58579" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2 8C2 7.56 2.10133 7.12533 2.29733 6.72467C3.30733 4.66 5.53933 3.33333 8 3.33333C10.4607 3.33333 12.6927 4.66 13.7027 6.72467C13.8987 7.12533 14 7.56 14 8C14 8.44 13.8987 8.87467 13.7027 9.27533C12.6927 11.34 10.4607 12.6667 8 12.6667C5.53933 12.6667 3.30733 11.34 2.29733 9.27533C2.10133 8.87467 2 8.44 2 8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.append(card);
+        });
+    }
+
     $("ul#return").siblings('a').attr('aria-expanded','true');
     $("ul#return").addClass("show");
     $("ul#return #sale-return-menu").addClass("active");
@@ -1883,6 +2279,7 @@
             var api = this.api();
             datatable_sum(api, false);
             updatePaginationUI(api);
+            populateReturnMobileCards(api);
         }
     } );
 

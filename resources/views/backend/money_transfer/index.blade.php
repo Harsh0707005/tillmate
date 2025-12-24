@@ -3,6 +3,561 @@
 <x-success-message key="message" />
 <x-error-message key="not_permitted" />
 
+<style>
+/* ==================== PAGE HEADER STYLES ==================== */
+.money-transfer-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    margin-bottom: 16px;
+}
+
+.money-transfer-page-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #030712;
+    margin: 0;
+}
+
+.money-transfer-add-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    background: #030712;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.money-transfer-add-btn:hover {
+    background: #1f2937;
+    color: #fff;
+}
+
+/* ==================== NAVIGATION CONTAINER STYLES ==================== */
+.money-transfer-nav-container {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 12px 0;
+    margin-bottom: 16px;
+    gap: 12px;
+}
+
+.money-transfer-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Search Input */
+.money-transfer-nav-search {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 8px 12px;
+    min-width: 280px;
+}
+
+.money-transfer-nav-search-icon {
+    display: flex;
+    align-items: center;
+    margin-right: 8px;
+    color: #6b7280;
+}
+
+.money-transfer-nav-search-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: #030712;
+    width: 100%;
+}
+
+.money-transfer-nav-search-input::placeholder {
+    color: #9ca3af;
+}
+
+/* Dropdown Buttons */
+.money-transfer-nav-dropdown {
+    position: relative;
+}
+
+.money-transfer-nav-dropdown-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #030712;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.money-transfer-nav-dropdown-btn:hover {
+    background: #f9fafb;
+    border-color: #d1d5db;
+}
+
+.money-transfer-nav-dropdown-icon,
+.money-transfer-nav-dropdown-arrow {
+    display: flex;
+    align-items: center;
+}
+
+.money-transfer-nav-dropdown-text {
+    white-space: nowrap;
+}
+
+/* Show Row Dropdown */
+.money-transfer-show-row-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 4px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    min-width: 200px;
+    z-index: 100;
+    padding: 8px 0;
+}
+
+.money-transfer-show-row-dropdown.show {
+    display: block;
+}
+
+.money-transfer-show-row-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.money-transfer-show-row-option:hover {
+    background: #f3f4f6;
+}
+
+.money-transfer-show-row-checkmark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    background: #030712;
+}
+
+.money-transfer-show-row-option:not(.active) .money-transfer-show-row-checkmark {
+    background: #e5e7eb;
+}
+
+.money-transfer-show-row-option:not(.active) .money-transfer-show-row-checkmark svg path {
+    stroke: transparent;
+}
+
+.money-transfer-show-row-text {
+    font-size: 14px;
+    color: #030712;
+}
+
+/* Export Dropdown */
+.money-transfer-export-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 4px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    min-width: 200px;
+    z-index: 100;
+    padding: 8px 0;
+}
+
+.money-transfer-export-dropdown.show {
+    display: block;
+}
+
+.money-transfer-export-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.money-transfer-export-option:hover {
+    background: #f3f4f6;
+}
+
+.money-transfer-export-icon {
+    display: flex;
+    align-items: center;
+}
+
+.money-transfer-export-text {
+    font-size: 14px;
+    color: #030712;
+}
+
+/* ==================== ACTION MENU STYLES ==================== */
+.money-transfer-action-menu-container {
+    position: relative;
+}
+
+.money-transfer-action-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #6b7280;
+}
+
+.money-transfer-action-menu-btn:hover {
+    background: #f3f4f6;
+    color: #030712;
+}
+
+.money-transfer-action-menu-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 4px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    min-width: 180px;
+    z-index: 100;
+    padding: 8px 0;
+}
+
+.money-transfer-action-menu-container:hover .money-transfer-action-menu-dropdown,
+.money-transfer-action-menu-dropdown.show {
+    display: block;
+}
+
+.money-transfer-action-menu-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    font-size: 14px;
+    color: #030712;
+}
+
+.money-transfer-action-menu-option:hover {
+    background: #f3f4f6;
+}
+
+.money-transfer-action-delete {
+    color: #dc2626;
+}
+
+.money-transfer-action-delete:hover {
+    background: #fef2f2;
+}
+
+.money-transfer-delete-form {
+    margin: 0;
+}
+
+/* ==================== PAGINATION STYLES ==================== */
+.money-transfer-pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-top: 1px solid #e5e7eb;
+    margin-top: 16px;
+}
+
+.money-transfer-pagination-left,
+.money-transfer-pagination-middle,
+.money-transfer-pagination-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.money-transfer-pagination-info {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.money-transfer-pagination-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #6b7280;
+}
+
+.money-transfer-pagination-btn:hover:not(:disabled) {
+    background: #f3f4f6;
+    color: #030712;
+}
+
+.money-transfer-pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.money-transfer-pagination-rows {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.money-transfer-pagination-rows:hover {
+    background: #f9fafb;
+}
+
+.money-transfer-pagination-rows-text {
+    font-size: 14px;
+    color: #030712;
+}
+
+.money-transfer-pagination-rows-arrow {
+    display: flex;
+    align-items: center;
+}
+
+/* ==================== MOBILE CARDS STYLES ==================== */
+.money-transfer-cards-mobile {
+    display: none;
+    width: 100%;
+    padding: 0;
+    margin-top: 16px;
+}
+
+.money-transfer-card-mobile {
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+    margin-bottom: 0px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.money-transfer-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    cursor: pointer;
+    background-color: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.money-transfer-card-header.expanded {
+    background-color: #f3f4f6;
+}
+
+.money-transfer-card-title {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.money-transfer-card-ref {
+    font-weight: 600;
+    color: #030712;
+    font-size: 14px;
+}
+
+.money-transfer-card-date {
+    font-size: 12px;
+    color: #6a7282;
+}
+
+.money-transfer-card-toggle-icon {
+    transition: transform 0.3s ease;
+}
+
+.money-transfer-card-mobile.expanded .money-transfer-card-toggle-icon {
+    transform: rotate(180deg);
+}
+
+.money-transfer-card-body {
+    display: none;
+    padding: 12px 16px;
+    border-top: 1px solid #f3f4f6;
+    background-color: #fff;
+}
+
+.money-transfer-card-mobile.expanded .money-transfer-card-body {
+    display: block;
+}
+
+.money-transfer-card-detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px dashed #e5e7eb;
+}
+
+.money-transfer-card-detail-row:last-of-type {
+    border-bottom: none;
+}
+
+.money-transfer-card-detail-label {
+    font-weight: 500;
+    color: #4b5563;
+    font-size: 13px;
+}
+
+.money-transfer-card-detail-value {
+    color: #030712;
+    font-size: 13px;
+    text-align: right;
+}
+
+.money-transfer-amount-value {
+    font-weight: 600;
+    color: #059669;
+}
+
+.money-transfer-card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.money-transfer-card-action-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.money-transfer-card-action-btn:hover {
+    background: #f3f4f6;
+}
+
+.money-transfer-card-action-delete {
+    border-color: #fecaca;
+    color: #dc2626;
+}
+
+.money-transfer-card-action-delete:hover {
+    background: #fef2f2;
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+    .money-transfer-cards-mobile {
+        display: block;
+    }
+    .table-responsive {
+        display: none;
+    }
+    
+    .money-transfer-page-header,
+    .money-transfer-nav-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    
+    .money-transfer-add-btn {
+        width: 100%;
+    }
+    
+    .money-transfer-nav-right {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .money-transfer-nav-search,
+    .money-transfer-nav-dropdown {
+        width: 100%;
+    }
+    
+    .money-transfer-nav-dropdown-btn {
+        width: 100%;
+    }
+    
+    .money-transfer-show-row-dropdown,
+    .money-transfer-export-dropdown {
+        width: calc(100% - 32px);
+        left: 16px;
+        right: 16px;
+    }
+    
+    .money-transfer-pagination-container {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+    }
+    
+    .money-transfer-pagination-left,
+    .money-transfer-pagination-middle,
+    .money-transfer-pagination-right {
+        width: 100%;
+        justify-content: center;
+    }
+}
+</style>
+
 <section>
     <div class="container-fluid">
         <!-- Money Transfer Page Header Container -->
@@ -179,6 +734,62 @@
     
     <!-- Money Transfer List Content -->
     <div class="money-transfer-content-section" id="money-transfer-list-content">
+    
+    <!-- Mobile Cards View -->
+    <div class="money-transfer-cards-mobile">
+        @foreach($lims_money_transfer_all as $key=>$money_transfer)
+        <div class="money-transfer-card-mobile" data-transfer-id="{{$money_transfer->id}}">
+            <div class="money-transfer-card-header" onclick="toggleMoneyTransferCard(this)">
+                <div class="money-transfer-card-title">
+                    <span class="money-transfer-card-ref">{{ $money_transfer->reference_no }}</span>
+                    <span class="money-transfer-card-date">{{date($general_setting->date_format, strtotime($money_transfer->created_at->toDateString()))}}</span>
+                </div>
+                <div class="money-transfer-card-toggle-icon">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 9L10 13L14 9" stroke="#4B5563" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="money-transfer-card-body">
+                <div class="money-transfer-card-detail-row">
+                    <span class="money-transfer-card-detail-label">From Account:</span>
+                    <span class="money-transfer-card-detail-value">{{ $money_transfer->fromAccount->name }}</span>
+                </div>
+                <div class="money-transfer-card-detail-row">
+                    <span class="money-transfer-card-detail-label">To Account:</span>
+                    <span class="money-transfer-card-detail-value">{{ $money_transfer->toAccount->name }}</span>
+                </div>
+                <div class="money-transfer-card-detail-row">
+                    <span class="money-transfer-card-detail-label">Amount:</span>
+                    <span class="money-transfer-card-detail-value money-transfer-amount-value">{{ number_format((float)$money_transfer->amount, $general_setting->decimal, '.', '')}}</span>
+                </div>
+                <div class="money-transfer-card-actions">
+                    <button class="money-transfer-card-action-btn" id="edit-btn" data-id="{{$money_transfer->id}}" data-created_at="{{date(config('date_format'), strtotime($money_transfer->created_at->toDateString()))}}" data-from_id="{{$money_transfer->from_account_id}}" data-to_id="{{$money_transfer->to_account_id}}" data-amount="{{$money_transfer->amount}}" data-toggle="modal" data-target="#edit-money-transfer-modal">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M14.0057 8.0025V10.6703C14.0057 12.512 12.5127 14.005 10.671 14.005H5.33545C3.49374 14.005 2.00073 12.512 2.00073 10.6703V5.33472C2.00073 3.49301 3.49374 2 5.33545 2H8.00323" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M11.5911 2.41368C11.8565 2.14849 12.2164 1.99967 12.5916 2C12.9668 2.00034 13.3264 2.1498 13.5913 2.41547V2.41547C13.8567 2.68077 14.0057 3.04064 14.0057 3.41588C14.0057 3.79111 13.8565 4.15095 13.5911 4.41618C13.5907 4.41575 10.8059 7.20042 9.84285 8.16338C9.63305 8.37317 9.35904 8.50667 9.06453 8.54261L8.07892 8.66433C7.87451 8.68958 7.67 8.61815 7.52575 8.47114C7.38149 8.32412 7.31396 8.1183 7.34307 7.9144L7.48889 6.89331C7.5286 6.60885 7.65992 6.34507 7.86294 6.14191C8.5369 5.46766 10.1839 3.82062 11.5911 2.41368Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Edit
+                    </button>
+                    {{ Form::open(['route' => ['money-transfers.destroy', $money_transfer->id], 'method' => 'DELETE', 'class' => 'money-transfer-delete-form-mobile', 'style' => 'flex: 1;'] ) }}
+                    <button type="submit" class="money-transfer-card-action-btn money-transfer-card-action-delete" onclick="return confirmDelete()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M10.7585 13.9993H5.23855C4.54055 13.9993 3.96055 13.4607 3.90855 12.764L3.31055 4.66602H12.6665L12.0885 12.7607C12.0385 13.4587 11.4579 13.9993 10.7585 13.9993V13.9993Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M8.00008 7.33398V11.334" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2.66675 4.66732H13.3334" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M11.3334 4.66667L10.6581 2.86533C10.4627 2.34467 9.96541 2 9.40941 2H6.59075C6.03475 2 5.53741 2.34467 5.34208 2.86533L4.66675 4.66667" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M10.2867 7.33398L10.0001 11.334" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M5.71344 7.33398L6.0001 11.334" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Delete
+                    </button>
+                    {{ Form::close() }}
+                </div>
+            </div>
+        </div>
+        @endforeach
+    </div>
+    
     <div class="table-responsive">
         <table id="money-transfer-table" class="table money-transfer-list modern-table" style="width: 100%">
             <thead>
@@ -384,6 +995,71 @@
 
 @push('scripts')
 <script type="text/javascript">
+
+    // Mobile Card Toggle Function
+    function toggleMoneyTransferCard(headerElement) {
+        const card = headerElement.closest('.money-transfer-card-mobile');
+        card.classList.toggle('expanded');
+    }
+
+    // Dropdown Toggle Functions
+    $(document).ready(function() {
+        // Show Row Dropdown
+        $('#money-transfer-show-row-btn').on('click', function(e) {
+            e.stopPropagation();
+            $('#money-transfer-show-row-dropdown').toggleClass('show');
+            $('#money-transfer-export-dropdown').removeClass('show');
+        });
+
+        // Export Dropdown
+        $('#money-transfer-export-btn').on('click', function(e) {
+            e.stopPropagation();
+            $('#money-transfer-export-dropdown').toggleClass('show');
+            $('#money-transfer-show-row-dropdown').removeClass('show');
+        });
+
+        // Close dropdowns when clicking outside
+        $(document).on('click', function() {
+            $('#money-transfer-show-row-dropdown').removeClass('show');
+            $('#money-transfer-export-dropdown').removeClass('show');
+        });
+
+        // Prevent dropdown from closing when clicking inside
+        $('.money-transfer-show-row-dropdown, .money-transfer-export-dropdown').on('click', function(e) {
+            e.stopPropagation();
+        });
+
+        // Show Row Options Toggle
+        $('.money-transfer-show-row-option').on('click', function() {
+            var column = $(this).data('column');
+            $(this).toggleClass('active');
+            // Add your column visibility logic here
+        });
+
+        // Export Options
+        $('.money-transfer-export-option').on('click', function() {
+            var exportType = $(this).data('export');
+            var table = $('#money-transfer-table').DataTable();
+            
+            if (exportType === 'pdf') {
+                table.button('.buttons-pdf').trigger();
+            } else if (exportType === 'xlsx') {
+                table.button('.buttons-excel').trigger();
+            } else if (exportType === 'csv') {
+                table.button('.buttons-csv').trigger();
+            } else if (exportType === 'print') {
+                table.button('.buttons-print').trigger();
+            }
+            
+            $('#money-transfer-export-dropdown').removeClass('show');
+        });
+
+        // Search functionality
+        $('.money-transfer-nav-search-input').on('keyup', function() {
+            var table = $('#money-transfer-table').DataTable();
+            table.search($(this).val()).draw();
+        });
+    });
 
     $("ul#account").siblings('a').attr('aria-expanded','true');
     $("ul#account").addClass("show");
