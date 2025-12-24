@@ -19,7 +19,7 @@
                 <div class="payroll-page-header-content">
                     <h1 class="payroll-page-title">Payroll</h1>
                 </div>
-                <button class="btn payroll-add-btn" id="payroll-add-btn" data-toggle="modal" data-target="#payroll-modal">
+                <button class="btn payroll-add-btn" id="payroll-add-btn">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                         <path d="M4.16663 10H15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                         <path d="M10 4.16666V15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -334,6 +334,102 @@
             </div>
         </div>
     </div>
+    
+    <!-- Mobile Sort/Filter Section -->
+    <div class="payroll-mobile-sort-section">
+        <span class="payroll-mobile-sort-label">Reference</span>
+        <div class="payroll-mobile-sort-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M5.60059 9.59998L8.26725 12.2666L10.9339 9.59998" stroke="#6A7282" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5.60059 6.66718L8.26725 4.00051L10.9339 6.66718" stroke="#6A7282" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </div>
+    
+    <!-- Mobile Card View -->
+    <div class="payroll-cards-mobile">
+        @foreach($lims_payroll_all as $key=>$payroll)
+        @php
+            $employee = \App\Models\Employee::find($payroll->employee_id);
+            $account = \App\Models\Account::find($payroll->account_id);
+            $payingMethod = $payroll->paying_method == 0 ? 'Cash' : ($payroll->paying_method == 1 ? 'Cheque' : 'Credit Card');
+        @endphp
+        <div class="payroll-card-mobile" 
+             data-payroll-id="{{$payroll->id}}"
+             data-date="{{date($general_setting->date_format, strtotime($payroll->created_at->toDateString()))}}"
+             data-reference="{{$payroll->reference_no}}"
+             data-employee="{{$employee->name}}"
+             data-account="{{$account->name}}"
+             data-amount="{{number_format((float)$payroll->amount, $general_setting->decimal, '.', '')}}"
+             data-method="{{$payingMethod}}"
+             data-note="{{$payroll->note}}"
+             data-employee-id="{{$payroll->employee_id}}"
+             data-account-id="{{$payroll->account_id}}"
+             data-paying-method="{{$payroll->paying_method}}">
+            <div class="payroll-card-header" onclick="togglePayrollCard(this)">
+                <span class="payroll-card-reference">{{ $payroll->reference_no }}</span>
+                <svg class="payroll-card-arrow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M8 10L12 14L16 10" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="payroll-card-content">
+                <div class="payroll-card-data-row">
+                    <span class="payroll-card-label">{{__('db.date')}}</span>
+                    <span class="payroll-card-data">{{date($general_setting->date_format, strtotime($payroll->created_at->toDateString()))}}</span>
+                </div>
+                <div class="payroll-card-data-row">
+                    <span class="payroll-card-label">{{__('db.Employee')}}</span>
+                    <span class="payroll-card-data">{{ $employee->name }}</span>
+                </div>
+                <div class="payroll-card-data-row">
+                    <span class="payroll-card-label">{{__('db.Account')}}</span>
+                    <span class="payroll-card-data">{{ $account->name }}</span>
+                </div>
+                <div class="payroll-card-data-row">
+                    <span class="payroll-card-label">{{__('db.Amount')}}</span>
+                    <span class="payroll-card-data">{{ number_format((float)$payroll->amount, $general_setting->decimal, '.', '') }}</span>
+                </div>
+                <div class="payroll-card-data-row">
+                    <span class="payroll-card-label">{{__('db.Method')}}</span>
+                    <span class="payroll-card-data">{{ $payingMethod }}</span>
+                </div>
+                @if($payroll->note)
+                <div class="payroll-card-data-row">
+                    <span class="payroll-card-label">{{__('db.Note')}}</span>
+                    <span class="payroll-card-data">{{ $payroll->note }}</span>
+                </div>
+                @endif
+                <div class="payroll-card-actions-row">
+                    <button type="button" class="payroll-card-action-btn" onclick="event.stopPropagation(); togglePayrollCardActions(this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M12.3378 8.00339C12.3378 8.18757 12.1885 8.33687 12.0044 8.33687C11.8202 8.33687 11.6709 8.18757 11.6709 8.00339C11.6709 7.81922 11.8202 7.66992 12.0044 7.66992C12.1885 7.66992 12.3378 7.81922 12.3378 8.00339" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M8.33687 8.00339C8.33687 8.18757 8.18757 8.33687 8.00339 8.33687C7.81922 8.33687 7.66992 8.18757 7.66992 8.00339C7.66992 7.81922 7.81922 7.66992 8.00339 7.66992C8.18757 7.66992 8.33687 7.81922 8.33687 8.00339" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M4.33491 8.00339C4.33491 8.18757 4.18561 8.33687 4.00144 8.33687C3.81727 8.33687 3.66797 8.18757 3.66797 8.00339C3.66797 7.81922 3.81727 7.66992 4.00144 7.66992C4.18561 7.66992 4.33491 7.81922 4.33491 8.00339" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="payroll-card-actions-menu" style="display: none;">
+                        <a href="#" class="payroll-card-action-item payroll-action-edit" 
+                           data-payroll-id="{{$payroll->id}}" 
+                           data-date="{{date('d-m-Y', strtotime($payroll->created_at->toDateString()))}}" 
+                           data-reference="{{$payroll->reference_no}}" 
+                           data-employee="{{$payroll->employee_id}}" 
+                           data-account="{{$payroll->account_id}}" 
+                           data-amount="{{$payroll->amount}}" 
+                           data-note="{{$payroll->note}}" 
+                           data-paying-method="{{$payroll->paying_method}}">Edit Payroll</a>
+                        <a href="#" class="payroll-card-action-item payroll-action-delete" 
+                           data-payroll-id="{{$payroll->id}}" 
+                           data-href="{{route('payroll.destroy', $payroll->id)}}"
+                           data-reference="{{$payroll->reference_no}}"
+                           data-employee-name="{{$employee->name}}"
+                           data-amount="{{number_format((float)$payroll->amount, $general_setting->decimal, '.', '')}}"
+                           data-method="{{$payingMethod}}">Delete Payroll</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @endforeach
+    </div>
     </div>
 </section>
 
@@ -622,6 +718,212 @@
                     <button type="button" class="delete-payroll-delete-btn" id="delete-payroll-confirm-btn">Delete</button>
                 </div>
             </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Payroll Mobile Bottom Sheet -->
+<div class="mobile-bottom-sheet" id="payroll-modal-mobile">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">{{__('db.Add Payroll')}}</h3>
+            <button type="button" class="mobile-bottom-sheet-close" aria-label="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body">
+            {!! Form::open(['route' => 'payroll.store', 'method' => 'post', 'files' => true, 'id' => 'payroll-mobile-form']) !!}
+            {{ csrf_field() }}
+
+            <!-- Form Fields Section -->
+            <div class="payroll-form-section-mobile">
+                <div class="payroll-form-group-mobile">
+                    <label for="payroll-date-mobile">{{__('db.date')}}</label>
+                    <input type="text" name="created_at" class="form-control date payroll-date-input-mobile" id="payroll-date-mobile" placeholder="{{__('db.Choose date')}}" value="{{date('d-m-Y')}}" />
+                </div>
+
+                <div class="payroll-form-group-mobile">
+                    <label for="payroll-employee-mobile">{{__('db.Employee')}} <span class="text-danger">*</span></label>
+                    <select class="form-control selectpicker payroll-employee-select-mobile" name="employee_id" id="payroll-employee-mobile" required data-live-search="true" data-live-search-style="begins" title="Select Employee...">
+                        @foreach($lims_employee_list as $employee)
+                        <option value="{{$employee->id}}">{{$employee->name}}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="payroll-form-group-mobile">
+                    <label for="payroll-account-mobile">{{__('db.Account')}} <span class="text-danger">*</span></label>
+                    <select class="form-control selectpicker payroll-account-select-mobile" name="account_id" id="payroll-account-mobile" title="Select account ...">
+                        @foreach($lims_account_list as $account)
+                            @if($account->is_default)
+                            <option selected value="{{$account->id}}">{{$account->name}} [{{$account->account_no}}]</option>
+                            @else
+                            <option value="{{$account->id}}">{{$account->name}} [{{$account->account_no}}]</option>
+                            @endif
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="payroll-form-group-mobile">
+                    <label for="payroll-amount-mobile">{{__('db.Amount')}} <span class="text-danger">*</span></label>
+                    <input type="number" step="any" name="amount" required class="form-control payroll-amount-input-mobile" id="payroll-amount-mobile" inputmode="decimal">
+                </div>
+
+                <div class="payroll-form-group-mobile">
+                    <label for="payroll-method-mobile">{{__('db.Method')}} <span class="text-danger">*</span></label>
+                    <select class="form-control selectpicker payroll-method-select-mobile" name="paying_method" id="payroll-method-mobile" required title="Select method...">
+                        <option value="0">Cash</option>
+                        <option value="1">Cheque</option>
+                        <option value="2">Credit Card</option>
+                    </select>
+                </div>
+
+                <div class="payroll-form-group-mobile">
+                    <label for="payroll-note-mobile">{{__('db.Note')}}</label>
+                    <textarea name="note" rows="3" class="form-control payroll-note-input-mobile" id="payroll-note-mobile"></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="mobile-bottom-sheet-footer">
+            <button type="button" class="mobile-bottom-sheet-btn-secondary" id="btn-payroll-cancel-mobile">Cancel</button>
+            <button type="submit" class="mobile-bottom-sheet-btn-primary" id="btn-payroll-submit-mobile" style="flex: 3;">{{__('Add New Payroll')}}</button>
+        </div>
+        {{ Form::close() }}
+    </div>
+</div>
+
+<!-- Edit Payroll Mobile Bottom Sheet -->
+<div class="mobile-bottom-sheet" id="edit-payroll-modal-mobile">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">{{__('db.Update Payroll')}}</h3>
+            <button type="button" class="mobile-bottom-sheet-close" aria-label="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body">
+            {!! Form::open(['route' => ['payroll.update', 1], 'method' => 'put', 'files' => true, 'id' => 'edit-payroll-mobile-form']) !!}
+            <input type="hidden" name="payroll_id" id="edit-payroll-id-mobile">
+
+            <!-- Form Fields Section -->
+            <div class="payroll-form-section-mobile">
+                <div class="payroll-form-group-mobile">
+                    <label for="edit-payroll-date-mobile">{{__('db.date')}}</label>
+                    <input type="text" name="created_at" class="form-control date payroll-date-input-mobile" id="edit-payroll-date-mobile" placeholder="{{__('db.Choose date')}}" />
+                </div>
+
+                <div class="payroll-form-group-mobile">
+                    <label for="edit-payroll-employee-mobile">{{__('db.Employee')}} <span class="text-danger">*</span></label>
+                    <select class="form-control selectpicker payroll-employee-select-mobile" name="employee_id" id="edit-payroll-employee-mobile" required data-live-search="true" data-live-search-style="begins" title="Select Employee...">
+                        @foreach($lims_employee_list as $employee)
+                        <option value="{{$employee->id}}">{{$employee->name}}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="payroll-form-group-mobile">
+                    <label for="edit-payroll-account-mobile">{{__('db.Account')}} <span class="text-danger">*</span></label>
+                    <select class="form-control selectpicker payroll-account-select-mobile" name="account_id" id="edit-payroll-account-mobile" title="Select account ...">
+                        @foreach($lims_account_list as $account)
+                            @if($account->is_default)
+                            <option selected value="{{$account->id}}">{{$account->name}} [{{$account->account_no}}]</option>
+                            @else
+                            <option value="{{$account->id}}">{{$account->name}} [{{$account->account_no}}]</option>
+                            @endif
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="payroll-form-group-mobile">
+                    <label for="edit-payroll-amount-mobile">{{__('db.Amount')}} <span class="text-danger">*</span></label>
+                    <input type="number" step="any" name="amount" required class="form-control payroll-amount-input-mobile" id="edit-payroll-amount-mobile" inputmode="decimal">
+                </div>
+
+                <div class="payroll-form-group-mobile">
+                    <label for="edit-payroll-method-mobile">{{__('db.Method')}} <span class="text-danger">*</span></label>
+                    <select class="form-control selectpicker payroll-method-select-mobile" name="paying_method" id="edit-payroll-method-mobile" required title="Select method...">
+                        <option value="0">Cash</option>
+                        <option value="1">Cheque</option>
+                        <option value="2">Credit Card</option>
+                    </select>
+                </div>
+
+                <div class="payroll-form-group-mobile">
+                    <label for="edit-payroll-note-mobile">{{__('db.Note')}}</label>
+                    <textarea name="note" rows="3" class="form-control payroll-note-input-mobile" id="edit-payroll-note-mobile"></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="mobile-bottom-sheet-footer">
+            <button type="button" class="mobile-bottom-sheet-btn-secondary" id="btn-edit-payroll-cancel-mobile">Cancel</button>
+            <button type="submit" class="mobile-bottom-sheet-btn-primary" id="btn-edit-payroll-submit-mobile" style="flex: 3;">{{__('Save Changes')}}</button>
+        </div>
+        {{ Form::close() }}
+    </div>
+</div>
+
+<!-- Delete Payroll Mobile Bottom Sheet -->
+<div class="mobile-bottom-sheet" id="delete-payroll-modal-mobile">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">Delete Payroll</h3>
+            <button type="button" class="mobile-bottom-sheet-close" aria-label="Close" id="delete-payroll-close-mobile">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body">
+            <!-- Delete Icon -->
+            <div style="display: flex; justify-content: center; margin-bottom: 20px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                    <path d="M47.5 4.42578C49.6415 4.42578 51.6957 5.27576 53.21 6.79004C54.7242 8.30431 55.5742 10.3585 55.5742 12.5V14.4258L67.5 14.4258C68.3154 14.4258 69.0972 14.7496 69.6738 15.3262C70.2504 15.9028 70.5742 16.6846 70.5742 17.5C70.5742 18.3154 70.2504 19.0972 69.6738 19.6738C69.0972 20.2504 68.3154 20.5742 67.5 20.5742H65.5742V65C65.5742 66.4785 64.9868 67.896 63.9414 68.9414C62.896 69.9868 61.4785 70.5742 60 70.5742H20C18.5215 70.5742 17.104 69.9868 16.0586 68.9414C15.0132 67.896 14.4258 66.4785 14.4258 65L14.4258 20.5742H12.5C11.6846 20.5742 10.9028 20.2504 10.3262 19.6738C9.74958 19.0972 9.42578 18.3154 9.42578 17.5L9.42969 17.3477C9.46737 16.5877 9.78559 15.8668 10.3262 15.3262C10.9028 14.7496 11.6846 14.4258 12.5 14.4258H24.4258V12.5C24.4258 10.3585 25.2758 8.30432 26.79 6.79004C28.3043 5.27576 30.3585 4.42578 32.5 4.42578L47.5 4.42578ZM32.5 30.5742C31.9893 30.5742 31.4998 30.7776 31.1387 31.1387C30.7776 31.4998 30.5742 31.9893 30.5742 32.5L30.5742 52.5C30.5742 53.0107 30.7776 53.5002 31.1387 53.8613C31.4998 54.2224 31.9893 54.4258 32.5 54.4258C33.0107 54.4258 33.5002 54.2224 33.8613 53.8613C34.2224 53.5002 34.4258 53.0107 34.4258 52.5V32.5C34.4258 31.9893 34.2224 31.4998 33.8613 31.1387C33.5002 30.7776 33.0107 30.5742 32.5 30.5742ZM47.5 30.5742C46.9893 30.5742 46.4998 30.7776 46.1387 31.1387C45.7776 31.4998 45.5742 31.9893 45.5742 32.5V52.5C45.5742 53.0107 45.7776 53.5002 46.1387 53.8613C46.4998 54.2224 46.9893 54.4258 47.5 54.4258C48.0107 54.4258 48.5002 54.2224 48.8613 53.8613C49.2224 53.5002 49.4258 53.0107 49.4258 52.5V32.5C49.4258 31.9893 49.2224 31.4998 48.8613 31.1387C48.5002 30.7776 48.0107 30.5742 47.5 30.5742ZM32.5 10.5742C31.9893 10.5742 31.4998 10.7776 31.1387 11.1387C30.7776 11.4998 30.5742 11.9893 30.5742 12.5V14.4258H49.4258V12.5C49.4258 11.9893 49.2224 11.4998 48.8613 11.1387C48.5002 10.7776 48.0107 10.5742 47.5 10.5742L32.5 10.5742Z" fill="#D54033" stroke="white" stroke-width="1.14914"/>
+                </svg>
+            </div>
+            
+            <!-- Title -->
+            <h3 style="text-align: center; font-size: 18px; font-weight: 500; color: #030712; margin-bottom: 12px; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">Delete Payroll</h3>
+            
+            <!-- Description -->
+            <p style="text-align: center; font-size: 14px; color: #6b7280; margin-bottom: 24px; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.5;">This action is irreversible.<br>Are you sure you want to delete this payroll?</p>
+            
+            <!-- Payroll Info Container -->
+            <div style="background: #f9fafb; border-radius: 12px; padding: 16px; margin-bottom: 24px;">
+                <!-- Reference Row -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb;">
+                    <span style="font-size: 14px; color: #6b7280; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">Reference</span>
+                    <span id="delete-payroll-reference-mobile" style="font-size: 14px; font-weight: 500; color: #030712; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;"></span>
+                </div>
+                
+                <!-- Employee Row -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb;">
+                    <span style="font-size: 14px; color: #6b7280; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">Employee</span>
+                    <span id="delete-payroll-employee-mobile" style="font-size: 14px; font-weight: 500; color: #030712; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;"></span>
+                </div>
+                
+                <!-- Amount Row -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb;">
+                    <span style="font-size: 14px; color: #6b7280; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">Amount</span>
+                    <span id="delete-payroll-amount-mobile" style="font-size: 14px; font-weight: 500; color: #030712; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;"></span>
+                </div>
+                
+                <!-- Method Row -->
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 14px; color: #6b7280; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">Method</span>
+                    <span id="delete-payroll-method-mobile" style="font-size: 14px; font-weight: 500; color: #030712; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;"></span>
+                </div>
+            </div>
+        </div>
+        <div class="mobile-bottom-sheet-footer">
+            <button type="button" class="mobile-bottom-sheet-btn-secondary" id="delete-payroll-cancel-mobile">Cancel</button>
+            <button type="button" class="mobile-bottom-sheet-btn-primary" id="delete-payroll-confirm-mobile" style="background: #D54033; flex: 3;">Delete</button>
         </div>
     </div>
 </div>
@@ -1997,6 +2299,523 @@
         visibility: visible !important;
         display: flex !important;
     }
+
+    /* Hide mobile cards on desktop */
+    .payroll-cards-mobile {
+        display: none;
+    }
+
+    /* Hide mobile sort section on desktop */
+    .payroll-mobile-sort-section {
+        display: none;
+    }
+
+    /* Show desktop table on desktop */
+    .payroll-table-wrapper {
+        display: block;
+    }
+
+    /* Mobile Responsive Styles */
+    @media (max-width: 768px) {
+        .container-fluid {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        .payroll-content-section {
+            height: auto;
+            min-height: auto;
+        }
+
+        .payroll-nav-container {
+            flex-direction: column;
+            gap: 12px;
+            padding: 16px;
+        }
+
+        .payroll-nav-right {
+            flex-direction: column;
+            width: 100%;
+            gap: 12px;
+        }
+
+        .payroll-nav-search {
+            width: 100%;
+        }
+
+        .payroll-show-row-container,
+        .payroll-export-container {
+            width: 100%;
+        }
+
+        .payroll-nav-dropdown-btn {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        /* Hide desktop table on mobile */
+        .payroll-table-wrapper {
+            display: none;
+        }
+
+        /* Mobile Sort/Filter Section */
+        .payroll-mobile-sort-section {
+            display: flex;
+            min-width: 228px;
+            padding: 12px 16px;
+            justify-content: space-between;
+            align-items: center;
+            align-self: stretch;
+            border-bottom: 1px solid #E5E7EB;
+            background: #F9FAFB;
+            flex: 1 0 0;
+        }
+
+        .payroll-mobile-sort-label {
+            color: #6A7282;
+            font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+            letter-spacing: -0.12px;
+        }
+
+        .payroll-mobile-sort-icon {
+            display: flex;
+            width: 16px;
+            height: 16px;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .payroll-mobile-sort-icon svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Show mobile cards on mobile */
+        .payroll-cards-mobile {
+            display: block;
+            width: 100%;
+            padding: 0 16px 16px;
+        }
+
+        .payroll-card-mobile {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .payroll-card-header {
+            display: flex;
+            height: 48px;
+            min-width: 228px;
+            padding: 16px;
+            align-items: center;
+            gap: 12px;
+            align-self: stretch;
+            border-bottom: 1px solid #E5E7EB;
+            cursor: pointer;
+            user-select: none;
+            background: #fff;
+            transition: background 0.2s;
+        }
+
+        .payroll-card-header:hover {
+            background: #f9fafb;
+        }
+
+        .payroll-card-reference {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 1;
+            flex: 1 0 0;
+            overflow: hidden;
+            color: #030712;
+            text-overflow: ellipsis;
+            font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+            letter-spacing: -0.14px;
+            margin: 0;
+        }
+
+        .payroll-card-arrow {
+            display: flex;
+            width: 24px;
+            height: 24px;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .payroll-card-header.expanded .payroll-card-arrow {
+            transform: rotate(180deg);
+        }
+
+        .payroll-card-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: #FFF;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            align-self: stretch;
+        }
+
+        .payroll-card-mobile.expanded .payroll-card-content {
+            max-height: 1000px;
+        }
+
+        .payroll-card-data-row {
+            display: flex;
+            min-width: 152px;
+            padding: 16px;
+            justify-content: space-between;
+            align-items: center;
+            align-self: stretch;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .payroll-card-label {
+            color: #6A7282;
+            font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+            letter-spacing: -0.12px;
+            flex-shrink: 0;
+        }
+
+        .payroll-card-data {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            color: #030712;
+            text-overflow: ellipsis;
+            font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            letter-spacing: -0.14px;
+            text-align: right;
+            flex: 1;
+            margin-left: 16px;
+        }
+
+        .payroll-card-actions-row {
+            display: flex;
+            padding: 16px;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 16px;
+            align-self: stretch;
+            border-bottom: 1px solid #E5E7EB;
+            position: relative;
+        }
+
+        .payroll-card-mobile:last-child .payroll-card-actions-row {
+            border-bottom: none;
+        }
+
+        .payroll-card-action-btn {
+            display: flex;
+            width: 16px;
+            height: 16px;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .payroll-card-action-btn:hover {
+            opacity: 0.7;
+        }
+
+        .payroll-card-actions-menu {
+            position: absolute;
+            bottom: 100%;
+            right: 16px;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 1000;
+            min-width: 150px;
+            margin-bottom: 8px;
+        }
+
+        .payroll-card-action-item {
+            display: block;
+            padding: 12px 16px;
+            color: #030712;
+            text-decoration: none;
+            font-size: 14px;
+            border-bottom: 1px solid #e5e7eb;
+            transition: background 0.2s;
+        }
+
+        .payroll-card-action-item:last-child {
+            border-bottom: none;
+        }
+
+        .payroll-card-action-item:hover {
+            background: #f9fafb;
+        }
+
+        .payroll-pagination-container {
+            flex-direction: column;
+            gap: 16px;
+            padding: 16px;
+            align-items: flex-start;
+        }
+
+        .payroll-pagination-left {
+            width: 100%;
+        }
+
+        .payroll-pagination-middle {
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .payroll-pagination-right {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        /* Hide desktop modals on mobile */
+        #payroll-modal,
+        #editModal,
+        #deletePayrollModal {
+            display: none !important;
+        }
+    }
+
+    /* Mobile Bottom Sheet Styles */
+    .mobile-bottom-sheet {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 99999;
+    }
+
+    .mobile-bottom-sheet.show {
+        display: block;
+    }
+
+    .mobile-bottom-sheet-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .mobile-bottom-sheet.show .mobile-bottom-sheet-overlay {
+        opacity: 1;
+    }
+
+    .mobile-bottom-sheet-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #FFF;
+        border-radius: 20px 20px 0 0;
+        max-height: 90vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        transform: translateY(100%);
+        transition: transform 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .mobile-bottom-sheet.show .mobile-bottom-sheet-content {
+        transform: translateY(0);
+    }
+
+    .mobile-bottom-sheet-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px;
+        border-bottom: 1px solid #e5e7eb;
+        flex-shrink: 0;
+    }
+
+    .mobile-bottom-sheet-title {
+        font-size: 18px;
+        font-weight: 500;
+        color: #030712;
+        margin: 0;
+        letter-spacing: -0.36px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .mobile-bottom-sheet-close {
+        width: 24px;
+        height: 24px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #030712;
+    }
+
+    .mobile-bottom-sheet-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px;
+        min-height: 0;
+    }
+
+    .mobile-bottom-sheet-footer {
+        display: flex;
+        gap: 12px;
+        padding: 20px;
+        border-top: 1px solid #e5e7eb;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 1;
+        background: #fff;
+    }
+
+    .mobile-bottom-sheet-btn-secondary {
+        flex: 1;
+        height: 48px;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        color: #030712;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .mobile-bottom-sheet-btn-secondary:hover {
+        background: #f9fafb;
+    }
+
+    .mobile-bottom-sheet-btn-primary {
+        flex: 1;
+        height: 48px;
+        background: #2d71f8;
+        border: none;
+        border-radius: 12px;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .mobile-bottom-sheet-btn-primary:hover:not(:disabled) {
+        background: #2563eb;
+    }
+
+    .mobile-bottom-sheet-btn-primary:active {
+        background: #1e5ae6;
+        transform: scale(0.98);
+    }
+
+    .mobile-bottom-sheet-btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    /* Spinner styles */
+    .spinner-border-sm {
+        width: 1rem;
+        height: 1rem;
+    }
+
+    .mr-2 {
+        margin-right: 0.5rem;
+    }
+
+    /* Mobile form styles */
+    .payroll-form-section-mobile {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .payroll-form-group-mobile {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .payroll-form-group-mobile label {
+        font-size: 14px;
+        font-weight: 500;
+        color: #374151;
+        margin-bottom: 8px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .payroll-form-group-mobile input,
+    .payroll-form-group-mobile select,
+    .payroll-form-group-mobile textarea {
+        height: 44px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        padding: 0 12px;
+        font-size: 16px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        transition: border-color 0.2s;
+    }
+
+    .payroll-form-group-mobile textarea {
+        height: auto;
+        padding: 12px;
+        resize: vertical;
+    }
+
+    .payroll-form-group-mobile input:focus,
+    .payroll-form-group-mobile select:focus,
+    .payroll-form-group-mobile textarea:focus {
+        outline: none;
+        border-color: #2d71f8;
+    }
+
+    /* Mobile drawer open body styles */
+    body.mobile-drawer-open {
+        overflow: hidden;
+        position: fixed;
+        width: 100%;
+        height: 100%;
+    }
 </style>
 @endpush
 
@@ -2010,6 +2829,223 @@
     var payroll_id = [];
     var user_verified = <?php echo json_encode(env('USER_VERIFIED')) ?>;
     var payrollTable;
+
+    $(document).ready(function() {
+        // Handle Add Payroll button click - show appropriate modal based on screen size
+        $('#payroll-add-btn').on('click', function(e) {
+            e.preventDefault();
+            if ($(window).width() <= 768) {
+                // Mobile: Show bottom sheet drawer
+                $('#payroll-modal-mobile').addClass('show');
+                $('body').addClass('mobile-drawer-open');
+
+                // Initialize selectpickers and date picker for mobile drawer
+                setTimeout(function() {
+                    $('#payroll-modal-mobile .payroll-employee-select-mobile, #payroll-modal-mobile .payroll-account-select-mobile, #payroll-modal-mobile .payroll-method-select-mobile').each(function() {
+                        if (!$(this).data('selectpicker')) {
+                            $(this).selectpicker({
+                                liveSearch: true,
+                                liveSearchStyle: 'begins'
+                            });
+                        }
+                    });
+                    // Initialize date picker
+                    if ($('#payroll-date-mobile').length && !$('#payroll-date-mobile').data('datepicker')) {
+                        $('#payroll-date-mobile').datepicker({
+                            format: 'dd-mm-yyyy',
+                            autoclose: true
+                        });
+                    }
+                }, 100);
+            } else {
+                // Desktop: Show Bootstrap modal
+                $('#payroll-modal').modal('show');
+            }
+        });
+
+        // Mobile drawer close handlers - Add Payroll
+        $('#payroll-modal-mobile .mobile-bottom-sheet-close, #btn-payroll-cancel-mobile').on('click', function() {
+            $('#payroll-modal-mobile').removeClass('show');
+            $('body').removeClass('mobile-drawer-open');
+            // Reset form
+            $('#payroll-mobile-form')[0].reset();
+            // Reset selectpickers
+            $('#payroll-modal-mobile .payroll-employee-select-mobile, #payroll-modal-mobile .payroll-account-select-mobile, #payroll-modal-mobile .payroll-method-select-mobile').selectpicker('val', '');
+        });
+
+        // Close drawer when clicking overlay - Add Payroll
+        $('#payroll-modal-mobile .mobile-bottom-sheet-overlay').on('click', function() {
+            $('#payroll-modal-mobile').removeClass('show');
+            $('body').removeClass('mobile-drawer-open');
+            // Reset form
+            $('#payroll-mobile-form')[0].reset();
+            // Reset selectpickers
+            $('#payroll-modal-mobile .payroll-employee-select-mobile, #payroll-modal-mobile .payroll-account-select-mobile, #payroll-modal-mobile .payroll-method-select-mobile').selectpicker('val', '');
+        });
+
+        // Mobile drawer form submission - Add Payroll
+        $('#payroll-mobile-form').on('submit', function(e) {
+            e.preventDefault();
+
+            var $submitBtn = $('#btn-payroll-submit-mobile');
+
+            // Disable button and show loading state
+            $submitBtn.prop('disabled', true)
+                      .css('opacity', '0.6')
+                      .html('<span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>Saving...');
+
+            var formData = new FormData(this);
+
+            $.ajax({
+                url: '{{ route("payroll.store") }}',
+                method: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    // Close drawer
+                    $('#payroll-modal-mobile').removeClass('show');
+                    $('body').removeClass('mobile-drawer-open');
+                    // Reset form
+                    $('#payroll-mobile-form')[0].reset();
+                    // Reset selectpickers
+                    $('#payroll-modal-mobile .payroll-employee-select-mobile, #payroll-modal-mobile .payroll-account-select-mobile, #payroll-modal-mobile .payroll-method-select-mobile').selectpicker('val', '');
+                    // Refresh page to show new payroll
+                    location.reload();
+                },
+                error: function(xhr) {
+                    // Re-enable button
+                    $submitBtn.prop('disabled', false)
+                              .css('opacity', '1')
+                              .html('{{__('Add New Payroll')}}');
+
+                    // Handle validation errors
+                    if (xhr.status === 422) {
+                        var errors = xhr.responseJSON.errors;
+                        var errorMessages = [];
+                        for (var field in errors) {
+                            errorMessages.push(errors[field][0]);
+                        }
+                        alert('Validation Error:\n' + errorMessages.join('\n'));
+                    } else {
+                        alert('An error occurred while saving the payroll.');
+                    }
+                }
+            });
+        });
+
+        // Edit Payroll Mobile Drawer Close Handlers
+        $('#edit-payroll-modal-mobile .mobile-bottom-sheet-close, #btn-edit-payroll-cancel-mobile').on('click', function() {
+            $('#edit-payroll-modal-mobile').removeClass('show');
+            $('body').removeClass('mobile-drawer-open');
+            // Reset selectpickers
+            $('#edit-payroll-modal-mobile .payroll-employee-select-mobile, #edit-payroll-modal-mobile .payroll-account-select-mobile, #edit-payroll-modal-mobile .payroll-method-select-mobile').selectpicker('val', '');
+        });
+
+        // Close edit drawer when clicking overlay
+        $('#edit-payroll-modal-mobile .mobile-bottom-sheet-overlay').on('click', function() {
+            $('#edit-payroll-modal-mobile').removeClass('show');
+            $('body').removeClass('mobile-drawer-open');
+        });
+
+        // Edit Payroll Mobile Form Submission
+        $('#edit-payroll-mobile-form').on('submit', function(e) {
+            e.preventDefault();
+
+            var $submitBtn = $('#btn-edit-payroll-submit-mobile');
+
+            // Disable button and show loading state
+            $submitBtn.prop('disabled', true)
+                      .css('opacity', '0.6')
+                      .html('<span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>Saving...');
+
+            var formData = new FormData(this);
+
+            $.ajax({
+                url: $(this).attr('action'),
+                method: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    // Close drawer
+                    $('#edit-payroll-modal-mobile').removeClass('show');
+                    $('body').removeClass('mobile-drawer-open');
+                    // Refresh page to show updated payroll
+                    location.reload();
+                },
+                error: function(xhr) {
+                    // Re-enable button
+                    $submitBtn.prop('disabled', false)
+                              .css('opacity', '1')
+                              .html('{{__('Save Changes')}}');
+
+                    // Handle validation errors
+                    if (xhr.status === 422) {
+                        var errors = xhr.responseJSON.errors;
+                        var errorMessages = [];
+                        for (var field in errors) {
+                            errorMessages.push(errors[field][0]);
+                        }
+                        alert('Validation Error:\n' + errorMessages.join('\n'));
+                    } else {
+                        alert('An error occurred while updating the payroll.');
+                    }
+                }
+            });
+        });
+
+        // Delete Payroll Mobile Drawer Close Handlers
+        $('#delete-payroll-modal-mobile .mobile-bottom-sheet-close, #delete-payroll-cancel-mobile').on('click', function() {
+            $('#delete-payroll-modal-mobile').removeClass('show');
+            $('body').removeClass('mobile-drawer-open');
+        });
+
+        // Close delete drawer when clicking overlay
+        $('#delete-payroll-modal-mobile .mobile-bottom-sheet-overlay').on('click', function() {
+            $('#delete-payroll-modal-mobile').removeClass('show');
+            $('body').removeClass('mobile-drawer-open');
+        });
+
+        // Delete Payroll Confirmation on Mobile
+        $('#delete-payroll-confirm-mobile').on('click', function() {
+            var href = $(this).data('href');
+            if (href) {
+                // Close drawer
+                $('#delete-payroll-modal-mobile').removeClass('show');
+                $('body').removeClass('mobile-drawer-open');
+
+                // Create and submit form for DELETE request
+                var form = $('<form>', {
+                    'method': 'POST',
+                    'action': href
+                });
+                form.append($('<input>', {
+                    'type': 'hidden',
+                    'name': '_method',
+                    'value': 'DELETE'
+                }));
+                form.append($('<input>', {
+                    'type': 'hidden',
+                    'name': '_token',
+                    'value': $('meta[name="csrf-token"]').attr('content')
+                }));
+                $('body').append(form);
+                form.submit();
+            }
+        });
+
+        // Auto-close selectpicker dropdowns when option is selected
+        $(document).on('changed.bs.select', '.payroll-employee-select-mobile, .payroll-account-select-mobile, .payroll-method-select-mobile', function() {
+            $(this).selectpicker('toggle');
+        });
+    });
 
     $.ajaxSetup({
         headers: {
@@ -2289,19 +3325,55 @@
         // Close menu
         $(this).closest('.payroll-action-menu-dropdown').removeClass('show');
         
-        // Populate edit modal
-        $("#editModal input[name='payroll_id']").val(payrollId);
-        $("#editModal input[name='created_at']").val(date);
-        $("#editModal select[name='employee_id']").val(employee);
-        $("#editModal select[name='account_id']").val(account);
-        $("#editModal input[name='amount']").val(amount);
-        $("#editModal select[name='paying_method']").val(payingMethod);
-        $("#editModal textarea[name='note']").val(note);
-        
-        $('.selectpicker').selectpicker('refresh');
-        
-        // Show edit modal
-        $('#editModal').modal('show');
+        if ($(window).width() <= 768) {
+            // Mobile: Show bottom sheet drawer
+            // Update form action with correct payroll ID
+            var mobileForm = $("#edit-payroll-mobile-form");
+            mobileForm.attr('action', mobileForm.attr('action').replace(/\/\d+$/, '') + '/' + payrollId);
+            
+            // Populate edit mobile form
+            $("#edit-payroll-id-mobile").val(payrollId);
+            $("#edit-payroll-date-mobile").val(date);
+            $("#edit-payroll-employee-mobile").val(employee);
+            $("#edit-payroll-account-mobile").val(account);
+            $("#edit-payroll-amount-mobile").val(amount);
+            $("#edit-payroll-method-mobile").val(payingMethod);
+            $("#edit-payroll-note-mobile").val(note);
+            
+            $('#edit-payroll-modal-mobile .payroll-employee-select-mobile, #edit-payroll-modal-mobile .payroll-account-select-mobile, #edit-payroll-modal-mobile .payroll-method-select-mobile').selectpicker('refresh');
+            
+            // Initialize date picker if not already initialized
+            setTimeout(function() {
+                if ($('#edit-payroll-date-mobile').length && !$('#edit-payroll-date-mobile').data('datepicker')) {
+                    $('#edit-payroll-date-mobile').datepicker({
+                        format: 'dd-mm-yyyy',
+                        autoclose: true
+                    });
+                }
+            }, 100);
+            
+            $('#edit-payroll-modal-mobile').addClass('show');
+            $('body').addClass('mobile-drawer-open');
+        } else {
+            // Desktop: Show Bootstrap modal
+            // Update form action with correct payroll ID
+            var form = $("#editModal form");
+            form.attr('action', form.attr('action').replace(/\/\d+$/, '') + '/' + payrollId);
+            
+            // Populate edit modal
+            $("#editModal input[name='payroll_id']").val(payrollId);
+            $("#editModal input[name='created_at']").val(date);
+            $("#editModal select[name='employee_id']").val(employee);
+            $("#editModal select[name='account_id']").val(account);
+            $("#editModal input[name='amount']").val(amount);
+            $("#editModal select[name='paying_method']").val(payingMethod);
+            $("#editModal textarea[name='note']").val(note);
+            
+            $('.selectpicker').selectpicker('refresh');
+            
+            // Show edit modal
+            $('#editModal').modal('show');
+        }
     });
 
     // Delete Payroll Action
@@ -2317,17 +3389,33 @@
         // Close menu
         $(this).closest('.payroll-action-menu-dropdown').removeClass('show');
         
-        // Populate delete modal
-        $('#delete-payroll-reference').text(reference || 'N/A');
-        $('#delete-payroll-employee').text(employeeName || 'N/A');
-        $('#delete-payroll-amount').text(amount || 'N/A');
-        $('#delete-payroll-method').text(method || 'N/A');
-        
-        // Store delete URL and payroll ID for confirmation
-        $('#delete-payroll-confirm-btn').data('href', href).data('payroll-id', payrollId);
-        
-        // Show delete modal
-        $('#deletePayrollModal').modal('show');
+        if ($(window).width() <= 768) {
+            // Mobile: Show bottom sheet drawer
+            // Populate delete mobile drawer
+            $('#delete-payroll-reference-mobile').text(reference || 'N/A');
+            $('#delete-payroll-employee-mobile').text(employeeName || 'N/A');
+            $('#delete-payroll-amount-mobile').text(amount || 'N/A');
+            $('#delete-payroll-method-mobile').text(method || 'N/A');
+            
+            // Store delete URL for confirmation
+            $('#delete-payroll-confirm-mobile').data('href', href);
+            
+            $('#delete-payroll-modal-mobile').addClass('show');
+            $('body').addClass('mobile-drawer-open');
+        } else {
+            // Desktop: Show Bootstrap modal
+            // Populate delete modal
+            $('#delete-payroll-reference').text(reference || 'N/A');
+            $('#delete-payroll-employee').text(employeeName || 'N/A');
+            $('#delete-payroll-amount').text(amount || 'N/A');
+            $('#delete-payroll-method').text(method || 'N/A');
+            
+            // Store delete URL and payroll ID for confirmation
+            $('#delete-payroll-confirm-btn').data('href', href).data('payroll-id', payrollId);
+            
+            // Show delete modal
+            $('#deletePayrollModal').modal('show');
+        }
     });
 
     // Delete Payroll Confirmation
@@ -2494,6 +3582,125 @@
         if (!$(this).prop('disabled')) {
             payrollTable.page('next').draw('page');
         }
+    });
+
+    // Toggle payroll card expand/collapse on mobile
+    function togglePayrollCard(headerElement) {
+        const card = headerElement.closest('.payroll-card-mobile');
+        const isExpanded = card.classList.contains('expanded');
+        
+        // Close any open action menus
+        document.querySelectorAll('.payroll-card-actions-menu').forEach(menu => {
+            menu.style.display = 'none';
+        });
+        
+        if (isExpanded) {
+            card.classList.remove('expanded');
+            headerElement.classList.remove('expanded');
+        } else {
+            card.classList.add('expanded');
+            headerElement.classList.add('expanded');
+        }
+    }
+
+    // Toggle payroll card actions menu
+    function togglePayrollCardActions(buttonElement) {
+        const menu = buttonElement.nextElementSibling;
+        const isVisible = menu.style.display === 'block';
+        
+        // Close all other menus
+        document.querySelectorAll('.payroll-card-actions-menu').forEach(m => {
+            m.style.display = 'none';
+        });
+        
+        if (!isVisible) {
+            menu.style.display = 'block';
+            
+            // Close menu when clicking outside
+            setTimeout(() => {
+                const closeMenu = (e) => {
+                    if (!menu.contains(e.target) && !buttonElement.contains(e.target)) {
+                        menu.style.display = 'none';
+                        document.removeEventListener('click', closeMenu);
+                    }
+                };
+                document.addEventListener('click', closeMenu);
+            }, 0);
+        }
+    }
+
+    // Handle edit action from mobile card
+    $(document).on('click', '.payroll-cards-mobile .payroll-card-action-item.payroll-action-edit', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        var payrollId = $(this).data('payroll-id');
+        var date = $(this).data('date');
+        var reference = $(this).data('reference');
+        var employee = $(this).data('employee');
+        var account = $(this).data('account');
+        var amount = $(this).data('amount');
+        var note = $(this).data('note');
+        var payingMethod = $(this).data('paying-method');
+        
+        // Close menu
+        $(this).closest('.payroll-card-actions-menu').hide();
+        
+        // Update form action with correct payroll ID
+        var mobileForm = $("#edit-payroll-mobile-form");
+        mobileForm.attr('action', mobileForm.attr('action').replace(/\/\d+$/, '') + '/' + payrollId);
+        
+        // Populate edit mobile form
+        $("#edit-payroll-id-mobile").val(payrollId);
+        $("#edit-payroll-date-mobile").val(date);
+        $("#edit-payroll-employee-mobile").val(employee);
+        $("#edit-payroll-account-mobile").val(account);
+        $("#edit-payroll-amount-mobile").val(amount);
+        $("#edit-payroll-method-mobile").val(payingMethod);
+        $("#edit-payroll-note-mobile").val(note);
+        
+        $('#edit-payroll-modal-mobile .payroll-employee-select-mobile, #edit-payroll-modal-mobile .payroll-account-select-mobile, #edit-payroll-modal-mobile .payroll-method-select-mobile').selectpicker('refresh');
+        
+        // Initialize date picker if not already initialized
+        setTimeout(function() {
+            if ($('#edit-payroll-date-mobile').length && !$('#edit-payroll-date-mobile').data('datepicker')) {
+                $('#edit-payroll-date-mobile').datepicker({
+                    format: 'dd-mm-yyyy',
+                    autoclose: true
+                });
+            }
+        }, 100);
+        
+        $('#edit-payroll-modal-mobile').addClass('show');
+        $('body').addClass('mobile-drawer-open');
+    });
+
+    // Handle delete action from mobile card
+    $(document).on('click', '.payroll-cards-mobile .payroll-card-action-item.payroll-action-delete', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        var href = $(this).data('href');
+        var payrollId = $(this).data('payroll-id');
+        var reference = $(this).data('reference');
+        var employeeName = $(this).data('employee-name');
+        var amount = $(this).data('amount');
+        var method = $(this).data('method');
+        
+        // Close menu
+        $(this).closest('.payroll-card-actions-menu').hide();
+        
+        // Populate delete mobile drawer
+        $('#delete-payroll-reference-mobile').text(reference || 'N/A');
+        $('#delete-payroll-employee-mobile').text(employeeName || 'N/A');
+        $('#delete-payroll-amount-mobile').text(amount || 'N/A');
+        $('#delete-payroll-method-mobile').text(method || 'N/A');
+        
+        // Store delete URL for confirmation
+        $('#delete-payroll-confirm-mobile').data('href', href);
+        
+        $('#delete-payroll-modal-mobile').addClass('show');
+        $('body').addClass('mobile-drawer-open');
     });
 </script>
 @endpush
