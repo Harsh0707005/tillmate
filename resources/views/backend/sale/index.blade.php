@@ -17,7 +17,9 @@
     <div class="container-fluid">
         <!-- Sale Page Header Container -->
         <div class="sale-page-header">
-            <h1 class="sale-page-title">Sale List</h1>
+            <div class="sale-page-header-content">
+                <h1 class="sale-page-title">Sale List</h1>
+            </div>
             <div class="sale-header-buttons">
         @if(in_array("sales-add", $all_permission))
                 <a href="{{url('sales/sale_by_csv')}}" class="btn sale-import-btn add-sale-btn">+ Import Sale</a>
@@ -395,6 +397,27 @@
     </div>
     <!-- Sale List Content -->
     <div class="sale-content-section" id="sale-list-content">
+    
+    <!-- Mobile Cards View -->
+    <div class="sale-cards-mobile" id="sale-cards-mobile">
+        <!-- Cards will be dynamically populated from DataTable data -->
+    </div>
+    
+    <!-- Mobile Pagination -->
+    <div class="sale-mobile-pagination" id="sale-mobile-pagination">
+        <div class="sale-mobile-pagination-info"></div>
+        <div class="sale-mobile-pagination-buttons">
+            <button type="button" class="sale-mobile-pagination-btn sale-mobile-prev" disabled>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Previous
+            </button>
+            <button type="button" class="sale-mobile-pagination-btn sale-mobile-next">
+                Next
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+        </div>
+    </div>
+    
     <div class="table-responsive">
         <table id="sale-table" class="table sale-list modern-table" style="width: 100%">
             <thead>
@@ -2001,6 +2024,457 @@
     .sale-action-delete span {
         color: var(--Alert-Error-100, #D54033);
     }
+
+    /* Sale Page Header Content */
+    .sale-page-header-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Mobile Cards Styles */
+    .sale-cards-mobile {
+        display: none;
+        width: 100%;
+        padding: 0;
+        margin-top: 16px;
+    }
+
+    .sale-card-mobile {
+        background: #fff;
+        border-bottom: 1px solid #e5e7eb;
+        border-left: none;
+        border-right: none;
+        border-radius: 0;
+        margin-bottom: 0px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .sale-card-mobile:first-child {
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .sale-card-header {
+        display: flex;
+        height: 48px;
+        min-width: 228px;
+        padding: 16px;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-bottom: 1px solid #E5E7EB;
+        cursor: pointer;
+        user-select: none;
+        background: #fff;
+        transition: background 0.2s;
+    }
+
+    .sale-card-header:hover {
+        background: #f9fafb;
+    }
+
+    .sale-card-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        border: 1px solid #EFEFEF;
+        background: #f3f4f6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        flex-shrink: 0;
+    }
+
+    .sale-card-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .sale-card-reference {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        flex: 1 0 0;
+        overflow: hidden;
+        color: #030712;
+        text-overflow: ellipsis;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        margin: 0;
+    }
+
+    .sale-card-arrow {
+        display: flex;
+        width: 24px;
+        height: 24px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+    }
+
+    .sale-card-header.expanded .sale-card-arrow {
+        transform: rotate(180deg);
+    }
+
+    .sale-card-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        background: #FFF;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        align-self: stretch;
+    }
+
+    .sale-card-mobile.expanded .sale-card-content {
+        max-height: 1000px;
+    }
+
+    .sale-card-data-row {
+        display: flex;
+        min-width: 152px;
+        padding: 16px;
+        justify-content: space-between;
+        align-items: flex-start;
+        align-self: stretch;
+        border-bottom: 1px solid #E5E7EB;
+    }
+
+    .sale-card-label {
+        color: #6A7282;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+        flex-shrink: 0;
+    }
+
+    .sale-card-data {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+        color: #030712;
+        text-overflow: ellipsis;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 1.4;
+        letter-spacing: -0.14px;
+        text-align: right;
+        flex: 1;
+        margin-left: 16px;
+    }
+
+    .sale-card-actions-row {
+        display: flex;
+        padding: 16px;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-bottom: 1px solid #E5E7EB;
+        flex-wrap: wrap;
+    }
+
+    .sale-card-mobile:last-child .sale-card-actions-row {
+        border-bottom: none;
+    }
+
+    .sale-card-action-btn {
+        display: flex;
+        height: 36px;
+        padding: 0 16px;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        border-radius: 8px;
+        border: 1px solid #E5E7EB;
+        background: #fff;
+        color: #030712;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    .sale-card-action-btn:hover {
+        background: #f3f4f6;
+        text-decoration: none;
+        color: #030712;
+    }
+
+    .sale-card-action-btn svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+
+    .sale-card-status-badge {
+        display: inline-flex;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 500;
+    }
+
+    .sale-card-status-completed {
+        background: #DEF7EC;
+        color: #03543F;
+    }
+
+    .sale-card-status-pending {
+        background: #FEF3C7;
+        color: #92400E;
+    }
+
+    .sale-card-status-paid {
+        background: #DEF7EC;
+        color: #03543F;
+    }
+
+    .sale-card-status-due {
+        background: #FEE2E2;
+        color: #B91C1C;
+    }
+
+    .sale-card-status-partial {
+        background: #DBEAFE;
+        color: #1D4ED8;
+    }
+
+    /* Mobile Responsive Styles */
+    @media screen and (max-width: 767px) {
+        .sale-cards-mobile { 
+            display: block !important; 
+            margin-left: -15px;
+            margin-right: -15px;
+            width: calc(100% + 30px);
+            max-width: none;
+            margin-top: 16px;
+        }
+        
+        #sale-table_wrapper { display: none !important; }
+        .sale-content-section .table-responsive { display: none !important; }
+        .sale-pagination-container { display: none !important; }
+        
+        .container-fluid {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+        /* Sale Page Header - Mobile */
+        .sale-page-header {
+            display: flex;
+            padding: 16px;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 12px;
+            align-self: stretch;
+            margin-bottom: 0;
+        }
+
+        /* Sale Page Header Content - Mobile */
+        .sale-page-header-content {
+            width: 100%;
+            flex: 0 0 100%;
+            order: 1;
+        }
+
+        /* Sale Page Title - Mobile */
+        .sale-page-title {
+            font-size: 24px;
+        }
+
+        /* Sale Header Buttons - Mobile */
+        .sale-header-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            order: 2;
+        }
+
+        /* Import Sale Button - Mobile */
+        .sale-import-btn {
+            display: flex;
+            height: 40px;
+            padding: 0 16px;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            flex: 0 0 100%;
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        /* Add Sale Button - Mobile */
+        .sale-add-btn {
+            display: flex;
+            height: 40px;
+            padding: 0 16px;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            flex: 0 0 100%;
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        /* Sale Navigation Container - Mobile */
+        .sale-nav-container {
+            display: flex;
+            padding: 16px 20px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+            align-self: stretch;
+        }
+
+        /* Sale Navigation Title - Mobile */
+        .sale-nav-container::before {
+            content: "Sale List";
+            display: block;
+            color: var(--Greyscale-900, #030712);
+            font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 120%;
+            letter-spacing: -0.32px;
+            margin-bottom: 0;
+        }
+
+        /* Sale Nav Right - Mobile */
+        .sale-nav-right {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            width: 100%;
+        }
+
+        /* Search and Filter Row - Mobile (same row, 75% and 25% width) */
+        .sale-nav-search {
+            flex: 0 0 calc(75% - 6px);
+            width: calc(75% - 6px);
+        }
+
+        .sale-filter-container {
+            flex: 0 0 calc(25% - 6px);
+            width: calc(25% - 6px);
+        }
+
+        .sale-nav-filter-btn {
+            width: 100%;
+            padding: 0 12px;
+        }
+
+        .sale-nav-filter-btn .sale-nav-dropdown-text {
+            display: none;
+        }
+
+        /* Show Row Button - Mobile (full width) */
+        .sale-show-row-container {
+            flex: 0 0 100%;
+            width: 100%;
+        }
+
+        .sale-show-row-container .sale-nav-dropdown-btn {
+            width: 100%;
+        }
+
+        /* Export/Print List Button - Mobile (full width) */
+        .sale-export-container {
+            flex: 0 0 100%;
+            width: 100%;
+        }
+
+        .sale-export-container .sale-nav-dropdown-btn {
+            width: 100%;
+        }
+    }
+
+    /* Mobile Pagination Styles */
+    .sale-mobile-pagination {
+        display: none;
+        padding: 16px;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .sale-mobile-pagination-info {
+        color: #6A7282;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .sale-mobile-pagination-buttons {
+        display: flex;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .sale-mobile-pagination-btn {
+        flex: 1;
+        display: flex;
+        height: 40px;
+        padding: 0 16px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 8px;
+        border: 1px solid #E5E7EB;
+        background: #fff;
+        color: #030712;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .sale-mobile-pagination-btn:hover:not(:disabled) {
+        background: #f3f4f6;
+    }
+
+    .sale-mobile-pagination-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .sale-mobile-pagination-btn svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+
+    @media screen and (max-width: 767px) {
+        .sale-mobile-pagination {
+            display: flex !important;
+        }
+    }
+
+    @media screen and (min-width: 768px) {
+        .sale-cards-mobile { display: none !important; }
+        .sale-mobile-pagination { display: none !important; }
+    }
 </style>
 @endpush
 
@@ -2008,6 +2482,82 @@
 
 @push('scripts')
 <script type="text/javascript">
+
+    // Toggle Sale Card Expand/Collapse
+    function toggleSaleCard(headerElement) {
+        const card = headerElement.closest('.sale-card-mobile');
+        const isExpanded = card.classList.contains('expanded');
+
+        if (isExpanded) {
+            card.classList.remove('expanded');
+            headerElement.classList.remove('expanded');
+        } else {
+            card.classList.add('expanded');
+            headerElement.classList.add('expanded');
+        }
+    }
+
+    // Populate Mobile Cards from DataTable data
+    function populateSaleMobileCards(data) {
+        var container = $('#sale-cards-mobile');
+        container.empty();
+        
+        if (!data || data.length === 0) {
+            container.html('<div style="padding: 20px; text-align: center; color: #6A7282;">No sales found</div>');
+            return;
+        }
+        
+        $.each(data, function(index, row) {
+            var sale = row.sale || [];
+            var saleId = sale[13] || '';
+            var reference = row.reference_no || '';
+            var date = row.date || '';
+            var customer = row.customer || '';
+            var warehouse = row.warehouse_name || '';
+            var saleStatus = row.sale_status || '';
+            var paymentStatus = row.payment_status || '';
+            var paymentMethod = row.payment_method || '';
+            var grandTotal = row.grand_total || '';
+            var paidAmount = row.paid_amount || '';
+            var due = row.due || '';
+            
+            var cardHtml = '<div class="sale-card-mobile" data-sale-id="' + saleId + '">';
+            cardHtml += '<div class="sale-card-header" onclick="toggleSaleCard(this)">';
+            cardHtml += '<div class="sale-card-icon">';
+            cardHtml += '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">';
+            cardHtml += '<path d="M16.6667 5.83333H3.33333C2.8731 5.83333 2.5 6.20643 2.5 6.66667V15C2.5 15.4602 2.8731 15.8333 3.33333 15.8333H16.6667C17.1269 15.8333 17.5 15.4602 17.5 15V6.66667C17.5 6.20643 17.1269 5.83333 16.6667 5.83333Z" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+            cardHtml += '<path d="M13.3333 5.83333V4.16667C13.3333 3.24619 12.5871 2.5 11.6667 2.5H8.33333C7.41286 2.5 6.66667 3.24619 6.66667 4.16667V5.83333" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+            cardHtml += '</svg>';
+            cardHtml += '</div>';
+            cardHtml += '<span class="sale-card-reference">' + reference + '</span>';
+            cardHtml += '<div class="sale-card-arrow">';
+            cardHtml += '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">';
+            cardHtml += '<path d="M6 9L12 15L18 9" stroke="#6A7282" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+            cardHtml += '</svg>';
+            cardHtml += '</div>';
+            cardHtml += '</div>';
+            cardHtml += '<div class="sale-card-content">';
+            cardHtml += '<div class="sale-card-data-row"><span class="sale-card-label">{{__("db.date")}}</span><span class="sale-card-data">' + date + '</span></div>';
+            cardHtml += '<div class="sale-card-data-row"><span class="sale-card-label">{{__("db.customer")}}</span><span class="sale-card-data">' + customer + '</span></div>';
+            cardHtml += '<div class="sale-card-data-row"><span class="sale-card-label">{{__("db.Warehouse")}}</span><span class="sale-card-data">' + warehouse + '</span></div>';
+            cardHtml += '<div class="sale-card-data-row"><span class="sale-card-label">{{__("db.Sale Status")}}</span><span class="sale-card-data">' + saleStatus + '</span></div>';
+            cardHtml += '<div class="sale-card-data-row"><span class="sale-card-label">{{__("db.Payment Status")}}</span><span class="sale-card-data">' + paymentStatus + '</span></div>';
+            cardHtml += '<div class="sale-card-data-row"><span class="sale-card-label">{{__("db.Payment Method")}}</span><span class="sale-card-data">' + paymentMethod + '</span></div>';
+            cardHtml += '<div class="sale-card-data-row"><span class="sale-card-label">{{__("db.grand total")}}</span><span class="sale-card-data">' + grandTotal + '</span></div>';
+            cardHtml += '<div class="sale-card-data-row"><span class="sale-card-label">{{__("db.Paid")}}</span><span class="sale-card-data">' + paidAmount + '</span></div>';
+            cardHtml += '<div class="sale-card-data-row"><span class="sale-card-label">{{__("db.Due")}}</span><span class="sale-card-data">' + due + '</span></div>';
+            cardHtml += '<div class="sale-card-actions-row">';
+            cardHtml += '<button type="button" class="sale-card-action-btn sale-card-view-btn" onclick="saleDetails([' + (sale.map(s => typeof s === 'string' ? JSON.stringify(s) : s).join(',')) + '])">';
+            cardHtml += '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 3.33334C4.66667 3.33334 2 8 2 8C2 8 4.66667 12.6667 8 12.6667C11.3333 12.6667 14 8 14 8C14 8 11.3333 3.33334 8 3.33334Z" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10C9.10457 10 10 9.10457 10 8C10 6.89543 9.10457 6 8 6C6.89543 6 6 6.89543 6 8C6 9.10457 6.89543 10 8 10Z" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+            cardHtml += '{{__("db.View")}}';
+            cardHtml += '</button>';
+            cardHtml += '</div>';
+            cardHtml += '</div>';
+            cardHtml += '</div>';
+            
+            container.append(cardHtml);
+        });
+    }
 
     // Sale Navigation Dropdown Functionality
     $(document).on('click', '#sale-filter-btn', function(e) {
@@ -2349,6 +2899,44 @@
     $('.sale-nav-search-input').on('keydown', function(e) {
         if (e.keyCode === 13) {
             e.preventDefault();
+        }
+    });
+
+    // Handle window resize to repopulate mobile cards
+    var resizeTimeout;
+    $(window).on('resize', function() {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(function() {
+            var table = $('#sale-table').DataTable();
+            if (window.innerWidth <= 767) {
+                var data = table.rows({ page: 'current' }).data().toArray();
+                populateSaleMobileCards(data);
+                updateMobilePagination(table);
+            }
+        }, 250);
+    });
+
+    // Update Mobile Pagination
+    function updateMobilePagination(table) {
+        var info = table.page.info();
+        var currentPage = info.page + 1;
+        var totalPages = info.pages;
+        
+        $('.sale-mobile-pagination-info').text('Page ' + currentPage + ' of ' + totalPages);
+        $('.sale-mobile-prev').prop('disabled', currentPage <= 1);
+        $('.sale-mobile-next').prop('disabled', currentPage >= totalPages);
+    }
+
+    // Mobile Pagination Handlers
+    $(document).on('click', '.sale-mobile-prev', function() {
+        if (!$(this).prop('disabled')) {
+            $('#sale-table').DataTable().page('previous').draw(false);
+        }
+    });
+
+    $(document).on('click', '.sale-mobile-next', function() {
+        if (!$(this).prop('disabled')) {
+            $('#sale-table').DataTable().page('next').draw(false);
         }
     });
 
@@ -3031,6 +3619,13 @@
             // Update custom pagination
             var info = api.page.info();
             updateSalePagination(info.page + 1, info.pages, info.recordsTotal);
+            
+            // Populate mobile cards and update mobile pagination
+            if (window.innerWidth <= 767) {
+                var data = api.rows({ page: 'current' }).data().toArray();
+                populateSaleMobileCards(data);
+                updateMobilePagination(api);
+            }
         },
         initComplete: function() {
             // Initialize select pickers for filter dropdown
