@@ -29,8 +29,9 @@ class EmployeeController extends Controller
                 $all_permission[] = 'dummy text';
             $lims_employee_all = Employee::where('is_active', true)->get();
             $lims_department_list = Department::where('is_active', true)->get();
+            $lims_role_list = Role::where('is_active', true)->get();
             $numberOfEmployee = Employee::where('is_active', true)->count();
-            return view('backend.employee.index', compact('lims_employee_all', 'lims_department_list', 'all_permission', 'numberOfEmployee'));
+            return view('backend.employee.index', compact('lims_employee_all', 'lims_department_list', 'lims_role_list', 'all_permission', 'numberOfEmployee'));
         }
         else
             return redirect()->back()->with('not_permitted', __('db.Sorry! You are not allowed to access this module'));
@@ -107,16 +108,23 @@ class EmployeeController extends Controller
             }
             $data['image'] = $imageName;
         }
-        $data['name'] = $data['employee_name'];
+        $data['name'] = $data['name'] ?? $data['employee_name'];
         $data['is_active'] = true;
         Employee::create($data);
+
+        if ($request->ajax() || $request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => $message
+            ]);
+        }
 
         return redirect('employees')->with('message', $message);
     }
 
     public function update(Request $request, $id)
     {
-        $lims_employee_data = Employee::find($request['employee_id']);
+        $lims_employee_data = Employee::findOrFail($id);
         if($lims_employee_data->user_id){
             $this->validate($request, [
                 'name' => [

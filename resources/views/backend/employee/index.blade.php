@@ -26,7 +26,7 @@
                     <h1 class="employee-page-title">Employees</h1>
                 </div>
                 @if(in_array("employees-add", $all_permission))
-                    <button class="btn employee-add-btn" id="employee-add-btn" data-toggle="modal" data-target="#employee-modal">
+                    <button class="btn employee-add-btn" id="employee-add-btn">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                             <path d="M4.16663 10H15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             <path d="M10 4.16666V15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -426,10 +426,10 @@
                                 </button>
                                 <div class="employee-card-actions-menu" style="display: none;">
                                     @if(in_array("employees-edit", $all_permission))
-                                    <a href="#" class="employee-card-action-item employee-action-edit" onclick="event.stopPropagation(); return false;" data-employee-id="{{$employee->id}}" data-name="{{$employee->name}}" data-email="{{$employee->email}}" data-phone_number="{{$employee->phone_number}}" data-department_id="{{$employee->department_id}}" data-address="{{$employee->address}}" data-city="{{$employee->city}}" data-state="{{$employee->state}}" data-postal_code="{{$employee->postal_code}}" data-country="{{$employee->country}}" data-staff_id="{{$employee->staff_id}}">Edit Employee</a>
+                                    <a href="#" class="employee-card-action-item employee-action-edit" data-employee-id="{{$employee->id}}" data-name="{{$employee->name}}" data-email="{{$employee->email}}" data-phone_number="{{$employee->phone_number}}" data-department_id="{{$employee->department_id}}" data-address="{{$employee->address}}" data-city="{{$employee->city}}" data-state="{{$employee->state}}" data-postal_code="{{$employee->postal_code}}" data-country="{{$employee->country}}" data-staff_id="{{$employee->staff_id}}">Edit Employee</a>
                                     @endif
                                     @if(in_array("employees-delete", $all_permission))
-                                    <a href="#" class="employee-card-action-item employee-action-delete" onclick="event.stopPropagation(); return false;" data-employee-id="{{$employee->id}}" data-href="{{route('employees.destroy', $employee->id)}}" data-employee-name="{{$employee->name}}" data-employee-staff-id="{{$employee->staff_id}}" data-employee-image="{{$employee->image ? url('images/employee',$employee->image) : ''}}" data-employee-department="{{$department->name}}">Delete Employee</a>
+                                    <a href="#" class="employee-card-action-item employee-action-delete" data-employee-id="{{$employee->id}}" data-href="{{route('employees.destroy', $employee->id)}}" data-employee-name="{{$employee->name}}" data-employee-staff-id="{{$employee->staff_id}}" data-employee-image="{{$employee->image ? url('images/employee',$employee->image) : ''}}" data-employee-department="{{$department->name}}">Delete Employee</a>
                                     @endif
                                 </div>
                             </div>
@@ -657,6 +657,159 @@
                 {{ Form::close() }}
             </div>
         </div>
+    </div>
+</div>
+
+<!-- Add Employee Mobile Bottom Sheet -->
+<div class="mobile-bottom-sheet" id="employee-modal-mobile">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">{{__('db.Add Employee')}}</h3>
+            <button type="button" class="mobile-bottom-sheet-close" aria-label="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body">
+            {!! Form::open(['route' => 'employees.store', 'method' => 'post', 'id' => 'employee-mobile-form']) !!}
+            {{ csrf_field() }}
+
+            <!-- Employee Information Section -->
+            <div class="employee-form-section">
+                <div class="employee-form-section-title">Employee Information</div>
+                <div class="employee-form-section-content">
+                    <!-- Name Field -->
+                    <div class="employee-form-group">
+                        <label for="employee-name-mobile">Name <span class="text-danger">*</span></label>
+                        <input type="text" name="name" class="form-control employee-name-input" id="employee-name-mobile" placeholder="Enter full name" required>
+                    </div>
+
+                    <!-- Email Field -->
+                    <div class="employee-form-group">
+                        <label for="employee-email-mobile">Email <span class="text-danger">*</span></label>
+                        <input type="email" name="email" class="form-control employee-email-input" id="employee-email-mobile" placeholder="Enter email address" required>
+                    </div>
+
+                    <!-- Phone Number Field -->
+                    <div class="employee-form-group employee-phone-group-mobile">
+                        <label for="employee-phone-mobile">Phone Number</label>
+                        <div class="employee-phone-input-container-mobile">
+                            <div class="employee-phone-code-container-mobile">
+                                <div class="employee-phone-code-inner-mobile">
+                                    <div class="employee-phone-flag-mobile">
+                                        <img src="https://flagcdn.com/w20/jm.png" alt="Jamaica" style="width: 20px; height: 20px; border-radius: 999px; object-fit: cover;">
+                                    </div>
+                                    <span class="employee-phone-code-text-mobile">+1-876</span>
+                                </div>
+                            </div>
+                            <input type="text" name="phone_number" class="form-control employee-phone-input-mobile" id="employee-phone-mobile" placeholder="89999999999">
+                        </div>
+                    </div>
+
+                    <!-- Department Field -->
+                    <div class="employee-form-group">
+                        <label for="employee-department-mobile">Department <span class="text-danger">*</span></label>
+                        <select name="department_id" class="form-control employee-department-select" id="employee-department-mobile" required>
+                            <option value="">Select Department</option>
+                            @foreach($lims_department_list as $department)
+                                <option value="{{$department->id}}">{{$department->name}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <!-- Role Field -->
+                    <div class="employee-form-group">
+                        <label for="employee-role-mobile">Role <span class="text-danger">*</span></label>
+                        <select name="role_id" class="form-control employee-role-select" id="employee-role-mobile" required>
+                            <option value="">Select Role</option>
+                            @foreach($lims_role_list as $role)
+                                <option value="{{$role->id}}">{{$role->name}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <!-- Staff ID Field -->
+                    <div class="employee-form-group">
+                        <label for="employee-staff-id-mobile">Staff ID</label>
+                        <input type="text" name="staff_id" class="form-control employee-staff-id-input" id="employee-staff-id-mobile" placeholder="Enter staff ID">
+                    </div>
+
+                    <!-- Address Fields -->
+                    <div class="employee-form-group">
+                        <label for="employee-address-mobile">Detailed Address</label>
+                        <input type="text" name="address" class="form-control employee-address-input" id="employee-address-mobile" placeholder="Enter detailed address">
+                    </div>
+
+                    <!-- Country Field -->
+                    <div class="employee-form-group">
+                        <label for="employee-country-mobile">Country</label>
+                        <select name="country" class="form-control employee-country-select" id="employee-country-mobile">
+                            <option value="">Select Country</option>
+                            <option value="Jamaica">Jamaica</option>
+                            <option value="United States">United States</option>
+                            <option value="Canada">Canada</option>
+                            <option value="United Kingdom">United Kingdom</option>
+                        </select>
+                    </div>
+
+                    <!-- State Field -->
+                    <div class="employee-form-group">
+                        <label for="employee-state-mobile">State</label>
+                        <select name="state" class="form-control employee-state-select" id="employee-state-mobile">
+                            <option value="">Select State</option>
+                        </select>
+                    </div>
+
+                    <!-- City Field -->
+                    <div class="employee-form-group">
+                        <label for="employee-city-mobile">City</label>
+                        <select name="city" class="form-control employee-city-select" id="employee-city-mobile">
+                            <option value="">Select City</option>
+                        </select>
+                    </div>
+
+                    <!-- Postal Code Field -->
+                    <div class="employee-form-group">
+                        <label for="employee-postal-code-mobile">Postal Code</label>
+                        <input type="text" name="postal_code" class="form-control employee-postal-code-input" id="employee-postal-code-mobile" placeholder="Enter postal code">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Create Account Toggle Section -->
+            <div class="employee-form-section employee-create-account-section-mobile">
+                <div class="employee-create-account-toggle-mobile">
+                    <label class="employee-create-account-switch-mobile">
+                        <input type="checkbox" name="create_account" id="employee-create-account-checkbox-mobile" class="employee-create-account-checkbox">
+                        <span class="employee-create-account-slider-mobile"></span>
+                    </label>
+                    <div class="employee-create-account-text-mobile">
+                        <span class="employee-create-account-label-mobile">Create Account</span>
+                        <span class="employee-create-account-desc-mobile">Allow employee to access the system</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Fields (Hidden by default) -->
+            <div id="employee-account-fields-mobile" class="employee-account-fields-mobile" style="display: none;">
+                <div class="employee-form-group">
+                    <label for="employee-username-mobile">Username <span class="text-danger">*</span></label>
+                    <input type="text" name="username" class="form-control employee-username-input" id="employee-username-mobile" placeholder="Enter username">
+                </div>
+
+                <div class="employee-form-group">
+                    <label for="employee-password-mobile">Password <span class="text-danger">*</span></label>
+                    <input type="password" name="password" class="form-control employee-password-input" id="employee-password-mobile" placeholder="Enter password">
+                </div>
+            </div>
+        </div>
+        <div class="mobile-bottom-sheet-footer">
+            <button type="button" class="mobile-bottom-sheet-btn-secondary" id="btn-employee-cancel-mobile">Cancel</button>
+            <button type="submit" class="mobile-bottom-sheet-btn-primary" id="btn-employee-submit-mobile" style="flex: 3;">{{__('Add New Employee')}}</button>
+        </div>
+        {{ Form::close() }}
     </div>
 </div>
 
@@ -944,6 +1097,184 @@
                     <button type="button" class="delete-employee-delete-btn" id="delete-employee-confirm-btn">Delete</button>
                 </div>
             </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Employee Mobile Bottom Sheet -->
+<div class="mobile-bottom-sheet" id="edit-employee-modal-mobile">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">{{__('db.Update Employee')}}</h3>
+            <button type="button" class="mobile-bottom-sheet-close" aria-label="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body">
+            {!! Form::open(['route' => ['employees.update', 1], 'method' => 'put', 'files' => true, 'id' => 'edit-employee-mobile-form']) !!}
+            <input type="hidden" name="employee_id" id="edit-employee-id-mobile">
+
+            <!-- Employee Information Section -->
+            <div class="employee-form-section">
+                <div class="employee-form-section-title">Employee Information</div>
+                <div class="employee-form-section-content">
+                    <!-- Name Field -->
+                    <div class="employee-form-group">
+                        <label for="edit-employee-name-mobile">Name <span class="text-danger">*</span></label>
+                        <input type="text" name="name" class="form-control employee-name-input" id="edit-employee-name-mobile" placeholder="Enter full name" required>
+                    </div>
+
+                    <!-- Email Field -->
+                    <div class="employee-form-group">
+                        <label for="edit-employee-email-mobile">Email <span class="text-danger">*</span></label>
+                        <input type="email" name="email" class="form-control employee-email-input" id="edit-employee-email-mobile" placeholder="Enter email address" required>
+                    </div>
+
+                    <!-- Phone Number Field -->
+                    <div class="employee-form-group employee-phone-group-mobile">
+                        <label for="edit-employee-phone-mobile">Phone Number</label>
+                        <div class="employee-phone-input-container-mobile">
+                            <div class="employee-phone-code-container-mobile">
+                                <div class="employee-phone-code-inner-mobile">
+                                    <div class="employee-phone-flag-mobile">
+                                        <img src="https://flagcdn.com/w20/jm.png" alt="Jamaica" style="width: 20px; height: 20px; border-radius: 999px; object-fit: cover;">
+                                    </div>
+                                    <span class="employee-phone-code-text-mobile">+1-876</span>
+                                </div>
+                            </div>
+                            <input type="text" name="phone_number" class="form-control employee-phone-input-mobile" id="edit-employee-phone-mobile" placeholder="89999999999">
+                        </div>
+                    </div>
+
+                    <!-- Department Field -->
+                    <div class="employee-form-group">
+                        <label for="edit-employee-department-mobile">Department <span class="text-danger">*</span></label>
+                        <select name="department_id" class="form-control employee-department-select" id="edit-employee-department-mobile" required>
+                            <option value="">Select Department</option>
+                            @foreach($lims_department_list as $department)
+                                <option value="{{$department->id}}">{{$department->name}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <!-- Staff ID Field -->
+                    <div class="employee-form-group">
+                        <label for="edit-employee-staff-id-mobile">Staff ID</label>
+                        <input type="text" name="staff_id" class="form-control employee-staff-id-input" id="edit-employee-staff-id-mobile" placeholder="Enter staff ID">
+                    </div>
+
+                    <!-- Address Fields -->
+                    <div class="employee-form-group">
+                        <label for="edit-employee-address-mobile">Detailed Address</label>
+                        <input type="text" name="address" class="form-control employee-address-input" id="edit-employee-address-mobile" placeholder="Enter detailed address">
+                    </div>
+
+                    <!-- Country Field -->
+                    <div class="employee-form-group">
+                        <label for="edit-employee-country-mobile">Country</label>
+                        <select name="country" class="form-control employee-country-select" id="edit-employee-country-mobile">
+                            <option value="">Select Country</option>
+                            <option value="Jamaica">Jamaica</option>
+                            <option value="United States">United States</option>
+                            <option value="Canada">Canada</option>
+                            <option value="United Kingdom">United Kingdom</option>
+                        </select>
+                    </div>
+
+                    <!-- State Field -->
+                    <div class="employee-form-group">
+                        <label for="edit-employee-state-mobile">State</label>
+                        <select name="state" class="form-control employee-state-select" id="edit-employee-state-mobile">
+                            <option value="">Select State</option>
+                        </select>
+                    </div>
+
+                    <!-- City Field -->
+                    <div class="employee-form-group">
+                        <label for="edit-employee-city-mobile">City</label>
+                        <select name="city" class="form-control employee-city-select" id="edit-employee-city-mobile">
+                            <option value="">Select City</option>
+                        </select>
+                    </div>
+
+                    <!-- Postal Code Field -->
+                    <div class="employee-form-group">
+                        <label for="edit-employee-postal-code-mobile">Postal Code</label>
+                        <input type="text" name="postal_code" class="form-control employee-postal-code-input" id="edit-employee-postal-code-mobile" placeholder="Enter postal code">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mobile-bottom-sheet-footer">
+            <button type="button" class="mobile-bottom-sheet-btn-secondary" id="btn-edit-employee-cancel-mobile">Cancel</button>
+            <button type="submit" class="mobile-bottom-sheet-btn-primary" id="btn-edit-employee-submit-mobile" style="flex: 3;">{{__('Save Changes')}}</button>
+        </div>
+        {{ Form::close() }}
+    </div>
+</div>
+
+<!-- Delete Employee Mobile Bottom Sheet -->
+<div class="mobile-bottom-sheet" id="delete-employee-modal-mobile">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">Delete Employee</h3>
+            <button type="button" class="mobile-bottom-sheet-close" aria-label="Close" id="delete-employee-close-mobile">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body">
+            <!-- Delete Icon -->
+            <div style="display: flex; justify-content: center; margin-bottom: 20px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                    <path d="M47.5 4.42578C49.6415 4.42578 51.6957 5.27576 53.21 6.79004C54.7242 8.30431 55.5742 10.3585 55.5742 12.5V14.4258L67.5 14.4258C68.3154 14.4258 69.0972 14.7496 69.6738 15.3262C70.2504 15.9028 70.5742 16.6846 70.5742 17.5C70.5742 18.3154 70.2504 19.0972 69.6738 19.6738C69.0972 20.2504 68.3154 20.5742 67.5 20.5742H65.5742V65C65.5742 66.4785 64.9868 67.896 63.9414 68.9414C62.896 69.9868 61.4785 70.5742 60 70.5742H20C18.5215 70.5742 17.104 69.9868 16.0586 68.9414C15.0132 67.896 14.4258 66.4785 14.4258 65L14.4258 20.5742H12.5C11.6846 20.5742 10.9028 20.2504 10.3262 19.6738C9.74958 19.0972 9.42578 18.3154 9.42578 17.5L9.42969 17.3477C9.46737 16.5877 9.78559 15.8668 10.3262 15.3262C10.9028 14.7496 11.6846 14.4258 12.5 14.4258H24.4258V12.5C24.4258 10.3585 25.2758 8.30432 26.79 6.79004C28.3043 5.27576 30.3585 4.42578 32.5 4.42578L47.5 4.42578ZM32.5 30.5742C31.9893 30.5742 31.4998 30.7776 31.1387 31.1387C30.7776 31.4998 30.5742 31.9893 30.5742 32.5L30.5742 52.5C30.5742 53.0107 30.7776 53.5002 31.1387 53.8613C31.4998 54.2224 31.9893 54.4258 32.5 54.4258C33.0107 54.4258 33.5002 54.2224 33.8613 53.8613C34.2224 53.5002 34.4258 53.0107 34.4258 52.5V32.5C34.4258 31.9893 34.2224 31.4998 33.8613 31.1387C33.5002 30.7776 33.0107 30.5742 32.5 30.5742ZM47.5 30.5742C46.9893 30.5742 46.4998 30.7776 46.1387 31.1387C45.7776 31.4998 45.5742 31.9893 45.5742 32.5V52.5C45.5742 53.0107 45.7776 53.5002 46.1387 53.8613C46.4998 54.2224 46.9893 54.4258 47.5 54.4258C48.0107 54.4258 48.5002 54.2224 48.8613 53.8613C49.2224 53.5002 49.4258 53.0107 49.4258 52.5V32.5C49.4258 31.9893 49.2224 31.4998 48.8613 31.1387C48.5002 30.7776 48.0107 30.5742 47.5 30.5742ZM32.5 10.5742C31.9893 10.5742 31.4998 10.7776 31.1387 11.1387C30.7776 11.4998 30.5742 11.9893 30.5742 12.5V14.4258H49.4258V12.5C49.4258 11.9893 49.2224 11.4998 48.8613 11.1387C48.5002 10.7776 48.0107 10.5742 47.5 10.5742L32.5 10.5742Z" fill="#D54033" stroke="white" stroke-width="1.14914"/>
+                </svg>
+            </div>
+            
+            <!-- Title -->
+            <h3 style="text-align: center; font-size: 18px; font-weight: 500; color: #030712; margin-bottom: 12px; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">Delete Employee</h3>
+            
+            <!-- Description -->
+            <p style="text-align: center; font-size: 14px; color: #6b7280; margin-bottom: 24px; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.5;">This action is irreversible.<br>Are you sure you want to delete this employee?</p>
+            
+            <!-- Employee Info Container -->
+            <div style="background: #f9fafb; border-radius: 12px; padding: 16px; margin-bottom: 24px;">
+                <!-- Employee Name Row -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb;">
+                    <span style="font-size: 14px; color: #6b7280; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">Employee Name</span>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <div style="width: 28px; height: 28px; border-radius: 999px; overflow: hidden; background: #e5e7eb; display: flex; align-items: center; justify-content: center;">
+                            <img id="delete-employee-photo-img-mobile" src="" alt="" style="width: 100%; height: 100%; object-fit: cover; border-radius: 999px; display: none;">
+                            <svg id="delete-employee-photo-placeholder-mobile" width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 12C18.2091 12 20 10.2091 20 8C20 5.79086 18.2091 4 16 4C13.7909 4 12 5.79086 12 8C12 10.2091 13.7909 12 16 12Z" fill="#6A7282"/>
+                                <path d="M16 14C11.5817 14 8 17.5817 8 22V24C8 25.1046 8.89543 26 10 26H22C23.1046 26 24 25.1046 24 24V22C24 17.5817 20.4183 14 16 14Z" fill="#6A7282"/>
+                            </svg>
+                        </div>
+                        <span id="delete-employee-name-mobile" style="font-size: 14px; font-weight: 500; color: #030712; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;"></span>
+                    </div>
+                </div>
+                
+                <!-- Staff ID Row -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb;">
+                    <span style="font-size: 14px; color: #6b7280; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">Staff ID</span>
+                    <span id="delete-employee-staff-id-mobile" style="font-size: 14px; font-weight: 500; color: #030712; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;"></span>
+                </div>
+                
+                <!-- Department Row -->
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 14px; color: #6b7280; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">Department</span>
+                    <span id="delete-employee-department-mobile" style="font-size: 14px; font-weight: 500; color: #030712; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;"></span>
+                </div>
+            </div>
+        </div>
+        <div class="mobile-bottom-sheet-footer">
+            <button type="button" class="mobile-bottom-sheet-btn-secondary" id="delete-employee-cancel-mobile">Cancel</button>
+            <button type="button" class="mobile-bottom-sheet-btn-primary" id="delete-employee-confirm-mobile" style="background: #D54033; flex: 3;">Delete</button>
         </div>
     </div>
 </div>
@@ -1575,10 +1906,19 @@
         border-radius: 8px;
         cursor: pointer;
         transition: background 0.2s ease;
+        user-select: none;
+        -webkit-user-select: none;
+        pointer-events: auto;
+        position: relative;
+        z-index: 1;
     }
 
     .employee-action-menu-option:hover {
         background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .employee-action-menu-option:active {
+        background: var(--Greyscale-100, #E5E7EB);
     }
 
     .employee-action-menu-option svg {
@@ -2996,6 +3336,529 @@
         display: block;
     }
 
+    /* Mobile Bottom Sheet Styles */
+    .mobile-bottom-sheet {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 99999;
+    }
+
+    .mobile-bottom-sheet.show {
+        display: block;
+    }
+
+    .mobile-bottom-sheet-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .mobile-bottom-sheet.show .mobile-bottom-sheet-overlay {
+        opacity: 1;
+    }
+
+    .mobile-bottom-sheet-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #FFF;
+        border-radius: 20px 20px 0 0;
+        max-height: 90vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        transform: translateY(100%);
+        transition: transform 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .mobile-bottom-sheet.show .mobile-bottom-sheet-content {
+        transform: translateY(0);
+    }
+
+    .mobile-bottom-sheet-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px;
+        border-bottom: 1px solid #e5e7eb;
+        flex-shrink: 0;
+    }
+
+    .mobile-bottom-sheet-title {
+        font-size: 18px;
+        font-weight: 500;
+        color: #030712;
+        margin: 0;
+        letter-spacing: -0.36px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .mobile-bottom-sheet-close {
+        width: 24px;
+        height: 24px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #030712;
+    }
+
+    .mobile-bottom-sheet-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px;
+        min-height: 0;
+    }
+
+    .mobile-bottom-sheet-footer {
+        display: flex;
+        gap: 12px;
+        padding: 20px;
+        border-top: 1px solid #e5e7eb;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 1;
+        background: #fff;
+    }
+
+    .mobile-bottom-sheet-btn-secondary {
+        flex: 1;
+        height: 48px;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        color: #030712;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .mobile-bottom-sheet-btn-secondary:hover {
+        background: #f9fafb;
+    }
+
+    .mobile-bottom-sheet-btn-primary {
+        flex: 1;
+        height: 48px;
+        background: #2d71f8;
+        border: none;
+        border-radius: 12px;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .mobile-bottom-sheet-btn-primary:hover:not(:disabled) {
+        background: #2563eb;
+    }
+
+    .mobile-bottom-sheet-btn-primary:active {
+        background: #1e5ae6;
+        transform: scale(0.98);
+    }
+
+    .mobile-bottom-sheet-btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    /* Mobile form styles */
+    .employee-form-section {
+        margin-bottom: 24px;
+    }
+
+    .employee-form-section:last-child {
+        margin-bottom: 0;
+    }
+
+    .employee-create-account-section-mobile {
+        margin-bottom: 0 !important;
+    }
+
+    .employee-form-section-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #030712;
+        margin-bottom: 16px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .employee-form-section-content {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .employee-form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .employee-form-group label {
+        font-size: 14px;
+        font-weight: 500;
+        color: #374151;
+        margin-bottom: 8px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .employee-form-group input,
+    .employee-form-group select {
+        height: 44px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        padding: 0 12px;
+        font-size: 16px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        transition: border-color 0.2s;
+    }
+
+    .employee-form-group input:focus,
+    .employee-form-group select:focus {
+        outline: none;
+        border-color: #2d71f8;
+        box-shadow: 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    .employee-create-account-toggle {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px;
+        background: #f9fafb;
+        border-radius: 12px;
+        margin-bottom: 16px;
+    }
+
+    .employee-create-account-switch {
+        position: relative;
+        display: inline-block;
+        width: 44px;
+        height: 24px;
+        flex-shrink: 0;
+    }
+
+    .employee-create-account-checkbox {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .employee-create-account-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: .4s;
+        border-radius: 24px;
+    }
+
+    .employee-create-account-slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: .4s;
+        border-radius: 50%;
+    }
+
+    .employee-create-account-checkbox:checked + .employee-create-account-slider {
+        background-color: #2d71f8;
+    }
+
+    .employee-create-account-checkbox:checked + .employee-create-account-slider:before {
+        transform: translateX(20px);
+    }
+
+    .employee-create-account-text {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .employee-create-account-label {
+        font-size: 14px;
+        font-weight: 500;
+        color: #030712;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .employee-create-account-desc {
+        font-size: 12px;
+        color: #6b7280;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .employee-account-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    /* Mobile Phone Number Field Styles */
+    .employee-phone-group-mobile {
+        display: flex;
+        height: 75px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        align-self: stretch;
+    }
+
+    .employee-phone-group-mobile label {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        flex: 1 0 0;
+        align-self: stretch;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        margin-bottom: 0;
+    }
+
+    .employee-phone-input-container-mobile {
+        display: flex;
+        height: 48px;
+        padding: 4px;
+        align-items: center;
+        flex-shrink: 0;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .employee-phone-input-container-mobile:focus-within {
+        border-color: #2d71f8;
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    .employee-phone-code-container-mobile {
+        display: flex;
+        padding: 8px 14px 8px 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 6px;
+        background: var(--Greyscale-25, #F9FAFB);
+    }
+
+    .employee-phone-code-inner-mobile {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .employee-phone-flag-mobile {
+        width: 20px;
+        height: 20px;
+        border-radius: 999px;
+        overflow: hidden;
+        flex-shrink: 0;
+    }
+
+    .employee-phone-code-text-mobile {
+        color: var(--Greyscale-900, #030712);
+        font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+    }
+
+    .employee-phone-input-mobile {
+        display: flex;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 12px;
+        flex: 1 0 0;
+        align-self: stretch;
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        border: none;
+        border-radius: 0;
+        height: auto;
+        flex: 1 0 0;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+    }
+
+    .employee-phone-input-mobile:focus {
+        outline: none;
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    /* Mobile Create Account Toggle Styles */
+    .employee-create-account-section-mobile {
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .employee-create-account-toggle-mobile {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px;
+        background: #f9fafb;
+        border-radius: 12px;
+        margin-bottom: 0;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .employee-create-account-switch-mobile {
+        position: relative;
+        display: inline-block;
+        width: 44px;
+        height: 24px;
+        flex-shrink: 0;
+    }
+
+    .employee-create-account-switch-mobile .employee-create-account-checkbox {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .employee-create-account-slider-mobile {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: .4s;
+        border-radius: 24px;
+    }
+
+    .employee-create-account-slider-mobile:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: .4s;
+        border-radius: 50%;
+    }
+
+    .employee-create-account-checkbox:checked + .employee-create-account-slider-mobile {
+        background-color: #2d71f8;
+    }
+
+    .employee-create-account-checkbox:checked + .employee-create-account-slider-mobile:before {
+        transform: translateX(20px);
+    }
+
+    .employee-create-account-text-mobile {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .employee-create-account-label-mobile {
+        font-size: 14px;
+        font-weight: 500;
+        color: #030712;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .employee-create-account-desc-mobile {
+        font-size: 12px;
+        color: #6b7280;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        line-height: 1.4;
+    }
+
+    /* Mobile Account Fields Styles */
+    .employee-account-fields-mobile {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 0;
+        margin-bottom: 0;
+        padding: 0 20px 20px 20px;
+        padding-top: 16px;
+        border-top: 1px solid #e5e7eb;
+        background: #fff;
+        clear: both;
+        overflow: hidden;
+    }
+
+    .employee-account-fields-mobile .employee-form-group {
+        margin-bottom: 0;
+    }
+
+    /* Ensure proper spacing when account fields are shown */
+    .employee-create-account-section-mobile + .employee-account-fields-mobile {
+        margin-top: 0;
+    }
+
+    /* Hide mobile bottom sheets on desktop */
+    @media (min-width: 769px) {
+        .mobile-bottom-sheet {
+            display: none !important;
+        }
+    }
+
+    /* Hide desktop modals on mobile */
+    @media (max-width: 768px) {
+        #employee-modal,
+        #editModal,
+        #deleteEmployeeModal {
+            display: none !important;
+        }
+    }
+
+    /* Mobile drawer open body styles */
+    body.mobile-drawer-open {
+        overflow: hidden;
+        position: fixed;
+        width: 100%;
+        height: 100%;
+    }
+
     /* Mobile Responsive Styles */
     @media (max-width: 768px) {
         .container-fluid {
@@ -3364,6 +4227,249 @@
     }
 
     $(document).ready(function() {
+        // Handle Add Employee button click - show appropriate modal based on screen size
+        $('#employee-add-btn').on('click', function(e) {
+            e.preventDefault();
+            if ($(window).width() <= 768) {
+                // Mobile: Show bottom sheet drawer
+                $('#employee-modal-mobile').addClass('show');
+                $('body').addClass('mobile-drawer-open');
+
+                // Initialize selectpickers for mobile drawer
+                setTimeout(function() {
+                    $('#employee-modal-mobile .employee-department-select, #employee-modal-mobile .employee-country-select, #employee-modal-mobile .employee-state-select, #employee-modal-mobile .employee-city-select, #employee-modal-mobile .employee-role-select').each(function() {
+                        if (!$(this).data('selectpicker')) {
+                            $(this).selectpicker({
+                                liveSearch: true,
+                                liveSearchStyle: 'begins'
+                            });
+                        }
+                    });
+                }, 100);
+            } else {
+                // Desktop: Show Bootstrap modal
+                $('#employee-modal').modal('show');
+            }
+        });
+
+        // Mobile drawer close handlers
+        $('#employee-modal-mobile .mobile-bottom-sheet-close, #btn-employee-cancel-mobile').on('click', function() {
+            $('#employee-modal-mobile').removeClass('show');
+            $('body').removeClass('mobile-drawer-open');
+            // Reset form
+            $('#employee-mobile-form')[0].reset();
+            $('#employee-create-account-checkbox-mobile').prop('checked', false);
+            $('#employee-account-fields-mobile').hide();
+            $('#employee-username-mobile').prop('required', false).val('');
+            $('#employee-password-mobile').prop('required', false).val('');
+            // Reset selectpickers
+            $('#employee-modal-mobile .employee-department-select, #employee-modal-mobile .employee-country-select, #employee-modal-mobile .employee-state-select, #employee-modal-mobile .employee-city-select, #employee-modal-mobile .employee-role-select').selectpicker('val', '');
+        });
+
+        // Close drawer when clicking overlay
+        $('#employee-modal-mobile .mobile-bottom-sheet-overlay').on('click', function() {
+            $('#employee-modal-mobile').removeClass('show');
+            $('body').removeClass('mobile-drawer-open');
+            // Reset form
+            $('#employee-mobile-form')[0].reset();
+            $('#employee-create-account-checkbox-mobile').prop('checked', false);
+            $('#employee-account-fields-mobile').hide();
+            $('#employee-username-mobile').prop('required', false).val('');
+            $('#employee-password-mobile').prop('required', false).val('');
+            // Reset selectpickers
+            $('#employee-modal-mobile .employee-department-select, #employee-modal-mobile .employee-country-select, #employee-modal-mobile .employee-state-select, #employee-modal-mobile .employee-city-select, #employee-modal-mobile .employee-role-select').selectpicker('val', '');
+        });
+
+        // Create Account Toggle functionality for Mobile Drawer
+        $('#employee-create-account-checkbox-mobile').on('change', function() {
+            var isChecked = $(this).is(':checked');
+            var $accountFields = $('#employee-account-fields-mobile');
+            var $username = $('#employee-username-mobile');
+            var $password = $('#employee-password-mobile');
+
+            if (isChecked) {
+                $accountFields.slideDown(300);
+                $username.prop('required', true);
+                $password.prop('required', true);
+            } else {
+                $accountFields.slideUp(300);
+                $username.prop('required', false).val('');
+                $password.prop('required', false).val('');
+            }
+        });
+
+        // Mobile drawer form submission
+        $('#employee-mobile-form').on('submit', function(e) {
+            e.preventDefault();
+            var formData = new FormData(this);
+
+            $.ajax({
+                url: '{{ route("employees.store") }}',
+                method: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    if (response.success) {
+                        // Close drawer
+                        $('#employee-modal-mobile').removeClass('show');
+                        $('body').removeClass('mobile-drawer-open');
+                        // Reset form
+                        $('#employee-mobile-form')[0].reset();
+                        $('#employee-create-account-checkbox-mobile').prop('checked', false);
+                        $('#employee-account-fields-mobile').hide();
+                        $('#employee-username-mobile').prop('required', false).val('');
+                        $('#employee-password-mobile').prop('required', false).val('');
+                        // Reset selectpickers
+                        $('#employee-modal-mobile .employee-department-select, #employee-modal-mobile .employee-country-select, #employee-modal-mobile .employee-state-select, #employee-modal-mobile .employee-city-select, #employee-modal-mobile .employee-role-select').selectpicker('val', '');
+                        // Refresh page to show new employee
+                        location.reload();
+                    }
+                },
+                error: function(xhr) {
+                    // Handle validation errors
+                    if (xhr.status === 422) {
+                        var errors = xhr.responseJSON.errors;
+                        var errorMessages = [];
+                        for (var field in errors) {
+                            errorMessages.push(errors[field][0]);
+                        }
+                        alert('Validation Error:\n' + errorMessages.join('\n'));
+                    } else {
+                        alert('An error occurred while saving the employee.');
+                    }
+                }
+            });
+        });
+
+        // Edit Employee Mobile Drawer Close Handlers
+        $('#edit-employee-modal-mobile .mobile-bottom-sheet-close, #btn-edit-employee-cancel-mobile').on('click', function() {
+            $('#edit-employee-modal-mobile').removeClass('show');
+            $('body').removeClass('mobile-drawer-open');
+            // Reset selectpickers
+            $('#edit-employee-modal-mobile .employee-department-select, #edit-employee-modal-mobile .employee-country-select, #edit-employee-modal-mobile .employee-state-select, #edit-employee-modal-mobile .employee-city-select').selectpicker('val', '');
+        });
+
+        // Close edit drawer when clicking overlay
+        $('#edit-employee-modal-mobile .mobile-bottom-sheet-overlay').on('click', function() {
+            $('#edit-employee-modal-mobile').removeClass('show');
+            $('body').removeClass('mobile-drawer-open');
+        });
+
+        // Edit Employee Mobile Form Submission
+        $('#edit-employee-mobile-form').on('submit', function(e) {
+            e.preventDefault();
+            var formData = new FormData(this);
+
+            $.ajax({
+                url: $(this).attr('action'),
+                method: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    // Close drawer
+                    $('#edit-employee-modal-mobile').removeClass('show');
+                    $('body').removeClass('mobile-drawer-open');
+                    // Refresh page to show updated employee
+                    location.reload();
+                },
+                error: function(xhr) {
+                    // Handle validation errors
+                    if (xhr.status === 422) {
+                        var errors = xhr.responseJSON.errors;
+                        var errorMessages = [];
+                        for (var field in errors) {
+                            errorMessages.push(errors[field][0]);
+                        }
+                        alert('Validation Error:\n' + errorMessages.join('\n'));
+                    } else {
+                        alert('An error occurred while updating the employee.');
+                    }
+                }
+            });
+        });
+
+        // Edit Employee Modal Save Changes Button Feedback
+        $('#editModal form').on('submit', function(e) {
+            var $submitBtn = $(this).find('.employee-submit-btn');
+
+            // Disable button and show loading state
+            $submitBtn.prop('disabled', true)
+                      .css('opacity', '0.6')
+                      .html('<span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>Saving...');
+
+            // Re-enable button after 5 seconds (fallback in case form doesn't submit)
+            setTimeout(function() {
+                $submitBtn.prop('disabled', false)
+                          .css('opacity', '1')
+                          .html('{{__('Save Changes')}}');
+            }, 5000);
+        });
+
+        // Edit Employee Mobile Save Changes Button Feedback
+        $('#edit-employee-mobile-form').on('submit', function(e) {
+            var $submitBtn = $(this).find('.mobile-bottom-sheet-btn-primary');
+
+            // Disable button and show loading state
+            $submitBtn.prop('disabled', true)
+                      .css('opacity', '0.6')
+                      .html('<span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>Saving...');
+
+            // Re-enable button after 5 seconds (fallback in case form doesn't submit)
+            setTimeout(function() {
+                $submitBtn.prop('disabled', false)
+                          .css('opacity', '1')
+                          .html('{{__('Save Changes')}}');
+            }, 5000);
+        });
+
+        // Delete Employee Mobile Drawer Close Handlers
+        $('#delete-employee-modal-mobile .mobile-bottom-sheet-close, #delete-employee-cancel-mobile').on('click', function() {
+            $('#delete-employee-modal-mobile').removeClass('show');
+            $('body').removeClass('mobile-drawer-open');
+        });
+
+        // Close delete drawer when clicking overlay
+        $('#delete-employee-modal-mobile .mobile-bottom-sheet-overlay').on('click', function() {
+            $('#delete-employee-modal-mobile').removeClass('show');
+            $('body').removeClass('mobile-drawer-open');
+        });
+
+        // Delete Employee Confirmation on Mobile
+        $('#delete-employee-confirm-mobile').on('click', function() {
+            var href = $(this).data('href');
+            if (href) {
+                // Close drawer
+                $('#delete-employee-modal-mobile').removeClass('show');
+                $('body').removeClass('mobile-drawer-open');
+                
+                // Create and submit form for DELETE request
+                var form = $('<form>', {
+                    'method': 'POST',
+                    'action': href
+                });
+                form.append($('<input>', {
+                    'type': 'hidden',
+                    'name': '_method',
+                    'value': 'DELETE'
+                }));
+                form.append($('<input>', {
+                    'type': 'hidden',
+                    'name': '_token',
+                    'value': $('meta[name="csrf-token"]').attr('content')
+                }));
+                $('body').append(form);
+                form.submit();
+            }
+        });
+
         // Add blur backdrop class when employee modal is shown
         $('#employee-modal').on('shown.bs.modal', function() {
             $('.modal-backdrop').addClass('employee-modal-backdrop');
@@ -3651,13 +4757,22 @@
             // Calculate position for fixed positioning
             var btnOffset = $btn.offset();
             var btnHeight = $btn.outerHeight();
+            var btnWidth = $btn.outerWidth();
+            var menuWidth = 202; // Fixed width from CSS
+            
+            // Position dropdown below the button, aligned to the right edge
+            var leftPos = btnOffset.left + btnWidth - menuWidth;
+            // Ensure dropdown doesn't go off-screen
+            if (leftPos < 10) {
+                leftPos = 10;
+            }
             
             // Position dropdown absolutely relative to viewport
             $menu.css({
                 'position': 'fixed',
                 'top': (btnOffset.top + btnHeight + 4) + 'px',
-                'right': ($(window).width() - btnOffset.left - $btn.outerWidth()) + 'px',
-                'left': 'auto',
+                'left': leftPos + 'px',
+                'right': 'auto',
                 'bottom': 'auto'
             });
             
@@ -3667,6 +4782,15 @@
 
         // Close action menu when clicking outside
         $(document).on('click', function(e) {
+            // Don't close if clicking on an option (handled by option's own click handler)
+            if ($(e.target).closest('.employee-action-menu-option').length) {
+                return;
+            }
+            // Don't close if clicking on the button (handled by button's own click handler)
+            if ($(e.target).closest('.employee-action-menu-btn').length) {
+                return;
+            }
+            // Close if clicking outside the container
             if (!$(e.target).closest('.employee-action-menu-container').length) {
                 $('.employee-action-menu-dropdown').removeClass('show');
             }
@@ -3674,37 +4798,78 @@
 
         // Edit Employee Action
         $(document).on('click', '.employee-action-edit', function(e) {
+            e.preventDefault();
             e.stopPropagation();
             var employeeId = $(this).data('employee-id');
             
             // Close menu
             $(this).closest('.employee-action-menu-dropdown').removeClass('show');
             
-            // Populate edit modal with data
-            $("#editModal input[name='employee_id']").val(employeeId);
-            $("#editModal input[name='name']").val($(this).data('name'));
-            $("#editModal select[name='department_id']").val($(this).data('department_id'));
-            $("#editModal input[name='email']").val($(this).data('email'));
-            $("#editModal input[name='phone_number']").val($(this).data('phone_number'));
-            $("#editModal input[name='address']").val($(this).data('address'));
-            $("#editModal select[name='city']").val($(this).data('city'));
-            $("#editModal select[name='state']").val($(this).data('state'));
-            $("#editModal select[name='country']").val($(this).data('country'));
-            $("#editModal input[name='staff_id']").val($(this).data('staff_id'));
-            
-            // Update form action with correct employee ID
-            var form = $('#editModal form');
-            var actionUrl = form.attr('action').replace(/\/\d+$/, '') + '/' + employeeId;
-            form.attr('action', actionUrl);
-            
-            // Initialize and refresh selectpickers for edit modal
-            $('#editModal .selectpicker').selectpicker('refresh');
-            
-            $('#editModal').modal('show');
+            // Check if mobile view
+            if ($(window).width() <= 768) {
+                // Mobile: Show bottom sheet drawer
+                // Populate mobile edit modal with data
+                $("#edit-employee-id-mobile").val(employeeId);
+                $("#edit-employee-name-mobile").val($(this).data('name'));
+                $("#edit-employee-department-mobile").val($(this).data('department_id'));
+                $("#edit-employee-email-mobile").val($(this).data('email'));
+                $("#edit-employee-phone-mobile").val($(this).data('phone_number'));
+                $("#edit-employee-address-mobile").val($(this).data('address'));
+                $("#edit-employee-city-mobile").val($(this).data('city'));
+                $("#edit-employee-state-mobile").val($(this).data('state'));
+                $("#edit-employee-country-mobile").val($(this).data('country'));
+                $("#edit-employee-postal-code-mobile").val($(this).data('postal_code'));
+                $("#edit-employee-staff-id-mobile").val($(this).data('staff_id'));
+                
+                // Update form action with correct employee ID
+                var form = $('#edit-employee-mobile-form');
+                var actionUrl = form.attr('action').replace(/\/\d+$/, '') + '/' + employeeId;
+                form.attr('action', actionUrl);
+                
+                // Initialize selectpickers
+                setTimeout(function() {
+                    $('#edit-employee-modal-mobile .employee-department-select, #edit-employee-modal-mobile .employee-country-select, #edit-employee-modal-mobile .employee-state-select, #edit-employee-modal-mobile .employee-city-select').each(function() {
+                        if (!$(this).data('selectpicker')) {
+                            $(this).selectpicker({
+                                liveSearch: true,
+                                liveSearchStyle: 'begins'
+                            });
+                        }
+                    });
+                    $('#edit-employee-modal-mobile .employee-department-select, #edit-employee-modal-mobile .employee-country-select, #edit-employee-modal-mobile .employee-state-select, #edit-employee-modal-mobile .employee-city-select').selectpicker('refresh');
+                }, 100);
+                
+                $('#edit-employee-modal-mobile').addClass('show');
+                $('body').addClass('mobile-drawer-open');
+            } else {
+                // Desktop: Show Bootstrap modal
+                // Populate edit modal with data
+                $("#editModal input[name='employee_id']").val(employeeId);
+                $("#editModal input[name='name']").val($(this).data('name'));
+                $("#editModal select[name='department_id']").val($(this).data('department_id'));
+                $("#editModal input[name='email']").val($(this).data('email'));
+                $("#editModal input[name='phone_number']").val($(this).data('phone_number'));
+                $("#editModal input[name='address']").val($(this).data('address'));
+                $("#editModal select[name='city']").val($(this).data('city'));
+                $("#editModal select[name='state']").val($(this).data('state'));
+                $("#editModal select[name='country']").val($(this).data('country'));
+                $("#editModal input[name='staff_id']").val($(this).data('staff_id'));
+                
+                // Update form action with correct employee ID
+                var form = $('#editModal form');
+                var actionUrl = form.attr('action').replace(/\/\d+$/, '') + '/' + employeeId;
+                form.attr('action', actionUrl);
+                
+                // Initialize and refresh selectpickers for edit modal
+                $('#editModal .selectpicker').selectpicker('refresh');
+                
+                $('#editModal').modal('show');
+            }
         });
 
         // Delete Employee Action
         $(document).on('click', '.employee-action-delete', function(e) {
+            e.preventDefault();
             e.stopPropagation();
             var href = $(this).data('href');
             var employeeId = $(this).data('employee-id');
@@ -3716,25 +4881,50 @@
             // Close menu
             $(this).closest('.employee-action-menu-dropdown').removeClass('show');
             
-            // Populate delete modal
-            $('#delete-employee-name').text(employeeName || '');
-            $('#delete-employee-staff-id').text(employeeStaffId || 'N/A');
-            $('#delete-employee-department').text(employeeDepartment || 'N/A');
-            
-            // Set employee photo
-            if (employeeImage) {
-                $('#delete-employee-photo-img').attr('src', employeeImage).show();
-                $('#delete-employee-photo-placeholder').hide();
+            // Check if mobile view
+            if ($(window).width() <= 768) {
+                // Mobile: Show bottom sheet drawer
+                // Populate mobile delete modal
+                $('#delete-employee-name-mobile').text(employeeName || '');
+                $('#delete-employee-staff-id-mobile').text(employeeStaffId || 'N/A');
+                $('#delete-employee-department-mobile').text(employeeDepartment || 'N/A');
+                
+                // Set employee photo
+                if (employeeImage) {
+                    $('#delete-employee-photo-img-mobile').attr('src', employeeImage).show();
+                    $('#delete-employee-photo-placeholder-mobile').hide();
+                } else {
+                    $('#delete-employee-photo-img-mobile').hide();
+                    $('#delete-employee-photo-placeholder-mobile').show();
+                }
+                
+                // Store delete URL and employee ID for confirmation
+                $('#delete-employee-confirm-mobile').data('href', href).data('employee-id', employeeId);
+                
+                $('#delete-employee-modal-mobile').addClass('show');
+                $('body').addClass('mobile-drawer-open');
             } else {
-                $('#delete-employee-photo-img').hide();
-                $('#delete-employee-photo-placeholder').show();
+                // Desktop: Show Bootstrap modal
+                // Populate delete modal
+                $('#delete-employee-name').text(employeeName || '');
+                $('#delete-employee-staff-id').text(employeeStaffId || 'N/A');
+                $('#delete-employee-department').text(employeeDepartment || 'N/A');
+                
+                // Set employee photo
+                if (employeeImage) {
+                    $('#delete-employee-photo-img').attr('src', employeeImage).show();
+                    $('#delete-employee-photo-placeholder').hide();
+                } else {
+                    $('#delete-employee-photo-img').hide();
+                    $('#delete-employee-photo-placeholder').show();
+                }
+                
+                // Store delete URL and employee ID for confirmation
+                $('#delete-employee-confirm-btn').data('href', href).data('employee-id', employeeId);
+                
+                // Show delete modal
+                $('#deleteEmployeeModal').modal('show');
             }
-            
-            // Store delete URL and employee ID for confirmation
-            $('#delete-employee-confirm-btn').data('href', href).data('employee-id', employeeId);
-            
-            // Show delete modal
-            $('#deleteEmployeeModal').modal('show');
         });
 
         // Delete Employee Confirmation
@@ -4203,26 +5393,39 @@
         const card = $(this).closest('.employee-card-mobile');
         const employeeId = card.data('employee-id');
         
-        // Populate edit modal with data attributes
-        $("#editModal input[name='name']").val($(this).data('name'));
-        $("#editModal select[name='department_id']").val($(this).data('department_id'));
-        $("#editModal input[name='email']").val($(this).data('email'));
-        $("#editModal input[name='phone_number']").val($(this).data('phone_number'));
-        $("#editModal input[name='address']").val($(this).data('address'));
-        $("#editModal select[name='city']").val($(this).data('city'));
-        $("#editModal select[name='state']").val($(this).data('state'));
-        $("#editModal select[name='country']").val($(this).data('country'));
-        $("#editModal input[name='staff_id']").val($(this).data('staff_id'));
+        // Populate mobile edit modal with data attributes
+        $("#edit-employee-id-mobile").val(employeeId);
+        $("#edit-employee-name-mobile").val($(this).data('name'));
+        $("#edit-employee-department-mobile").val($(this).data('department_id'));
+        $("#edit-employee-email-mobile").val($(this).data('email'));
+        $("#edit-employee-phone-mobile").val($(this).data('phone_number'));
+        $("#edit-employee-address-mobile").val($(this).data('address'));
+        $("#edit-employee-city-mobile").val($(this).data('city'));
+        $("#edit-employee-state-mobile").val($(this).data('state'));
+        $("#edit-employee-country-mobile").val($(this).data('country'));
+        $("#edit-employee-postal-code-mobile").val($(this).data('postal_code'));
+        $("#edit-employee-staff-id-mobile").val($(this).data('staff_id'));
         
         // Update form action with correct employee ID
-        var form = $('#editModal form');
+        var form = $('#edit-employee-mobile-form');
         var actionUrl = form.attr('action').replace(/\/\d+$/, '') + '/' + employeeId;
         form.attr('action', actionUrl);
         
-        // Initialize and refresh selectpickers for edit modal
-        $('#editModal .selectpicker').selectpicker('refresh');
+        // Initialize selectpickers
+        setTimeout(function() {
+            $('#edit-employee-modal-mobile .employee-department-select, #edit-employee-modal-mobile .employee-country-select, #edit-employee-modal-mobile .employee-state-select, #edit-employee-modal-mobile .employee-city-select').each(function() {
+                if (!$(this).data('selectpicker')) {
+                    $(this).selectpicker({
+                        liveSearch: true,
+                        liveSearchStyle: 'begins'
+                    });
+                }
+            });
+            $('#edit-employee-modal-mobile .employee-department-select, #edit-employee-modal-mobile .employee-country-select, #edit-employee-modal-mobile .employee-state-select, #edit-employee-modal-mobile .employee-city-select').selectpicker('refresh');
+        }, 100);
         
-        $('#editModal').modal('show');
+        $('#edit-employee-modal-mobile').addClass('show');
+        $('body').addClass('mobile-drawer-open');
     });
 
     // Handle mobile card delete action
@@ -4242,26 +5445,25 @@
         var employeeImage = $(this).data('employee-image');
         var employeeDepartment = $(this).data('employee-department');
         
-        // Populate delete modal
-        $('#delete-employee-name').text(employeeName || '');
-        $('#delete-employee-staff-id').text(employeeStaffId || 'N/A');
-        $('#delete-employee-department').text(employeeDepartment || 'N/A');
+        // Populate mobile delete modal
+        $('#delete-employee-name-mobile').text(employeeName || '');
+        $('#delete-employee-staff-id-mobile').text(employeeStaffId || 'N/A');
+        $('#delete-employee-department-mobile').text(employeeDepartment || 'N/A');
         
         // Set employee photo
         if (employeeImage) {
-            $('#delete-employee-photo-img').attr('src', employeeImage).show();
-            $('#delete-employee-photo-placeholder').hide();
+            $('#delete-employee-photo-img-mobile').attr('src', employeeImage).show();
+            $('#delete-employee-photo-placeholder-mobile').hide();
         } else {
-            $('#delete-employee-photo-img').hide();
-            $('#delete-employee-photo-placeholder').show();
+            $('#delete-employee-photo-img-mobile').hide();
+            $('#delete-employee-photo-placeholder-mobile').show();
         }
         
-        // Set delete button action
-        $('#delete-employee-confirm-btn').off('click').on('click', function() {
-            window.location.href = href;
-        });
+        // Store delete URL and employee ID for confirmation
+        $('#delete-employee-confirm-mobile').data('href', href).data('employee-id', employeeId);
         
-        $('#deleteEmployeeModal').modal('show');
+        $('#delete-employee-modal-mobile').addClass('show');
+        $('body').addClass('mobile-drawer-open');
     });
 </script>
 @endpush
