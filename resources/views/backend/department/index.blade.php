@@ -15,8 +15,8 @@
     <div class="container-fluid">
         <!-- Department Page Header Container -->
         <div class="department-page-header">
-            <h1 class="department-page-title">Departments</h1>
-            <button class="btn department-add-btn" id="department-add-btn" data-toggle="modal" data-target="#createModal">+ Add Department</button>
+            <h1 class="department-page-title" style="text-align: left;">Departments</h1>
+            <button class="btn department-add-btn" id="department-add-btn">+ Add Department</button>
         </div>
         
         <!-- Department Navigation Container -->
@@ -106,7 +106,7 @@
         @php
             $employee_count = \App\Models\Employee::where('department_id', $department->id)->count();
         @endphp
-        <div class="department-card" data-id="{{$department->id}}" style="display: flex; padding: 16px; align-items: center; gap: 8px; border-radius: 8px; border: 1px solid #E5E7EB; background: #FFF;">
+        <div class="department-card" data-id="{{$department->id}}">
             <div class="department-card-left" style="display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; flex: 1 0 0;">
                 <div class="department-name" style="display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: #030712; text-overflow: ellipsis; font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.36px;">
                     {{ $department->name }}
@@ -280,6 +280,113 @@
     </div>
 </div>
 
+<!-- Mobile Add Department Drawer -->
+<div class="mobile-bottom-sheet" id="department-modal-mobile">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">{{__('db.Add Department')}}</h3>
+            <button type="button" class="mobile-bottom-sheet-close" aria-label="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body">
+            {!! Form::open(['route' => 'departments.store', 'method' => 'post']) !!}
+                <div class="department-form-section">
+                    <div class="department-form-group">
+                        <label class="department-name-label">{{__('db.name')}} *</label>
+                        <input type="text" name="name" required class="form-control department-name-input" placeholder="Enter department name, e.g: Cashier">
+                    </div>
+                </div>
+        </div>
+        <div class="mobile-bottom-sheet-footer">
+            <button type="button" class="mobile-bottom-sheet-btn-secondary" id="btn-department-cancel-mobile">Cancel</button>
+            <button type="submit" class="mobile-bottom-sheet-btn-primary" style="flex:3;" id="btn-department-submit-mobile">{{__('Add New Department')}}</button>
+            {{ Form::close() }}
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Edit Department Drawer -->
+<div class="mobile-bottom-sheet" id="edit-department-modal-mobile">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">{{__('db.Update Department')}}</h3>
+            <button type="button" class="mobile-bottom-sheet-close" aria-label="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body">
+            {!! Form::open(['route' => ['departments.update', 1], 'method' => 'PUT']) !!}
+            <input type="hidden" name="department_id">
+                <div class="department-form-section">
+                    <div class="department-form-group">
+                        <label class="department-name-label">{{__('db.name')}} *</label>
+                        <input type="text" name="name" required class="form-control department-name-input" placeholder="Enter department name, e.g: Cashier">
+                    </div>
+                </div>
+        </div>
+        <div class="mobile-bottom-sheet-footer">
+            <button type="button" class="mobile-bottom-sheet-btn-secondary" id="btn-edit-department-cancel-mobile">Cancel</button>
+            <button type="submit" class="mobile-bottom-sheet-btn-primary" id="btn-edit-department-submit-mobile">{{__('Save Changes')}}</button>
+            {{ Form::close() }}
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Delete Department Drawer -->
+<div class="mobile-bottom-sheet" id="delete-department-modal-mobile">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">Delete Department</h3>
+            <button type="button" class="mobile-bottom-sheet-close" aria-label="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body">
+            <!-- Delete Icon -->
+            <div class="delete-department-icon" style="margin: auto;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                    <path d="M47.5 4.42578C49.6415 4.42578 51.6957 5.27576 53.21 6.79004C54.7242 8.30431 55.5742 10.3585 55.5742 12.5V14.4258L67.5 14.4258C68.3154 14.4258 69.0972 14.7496 69.6738 15.3262C70.2504 15.9028 70.5742 16.6846 70.5742 17.5C70.5742 18.3154 70.2504 19.0972 69.6738 19.6738C69.0972 20.2504 68.3154 20.5742 67.5 20.5742H65.5742V65C65.5742 66.4785 64.9868 67.896 63.9414 68.9414C62.896 69.9868 61.4785 70.5742 60 70.5742H20C18.5215 70.5742 17.104 69.9868 16.0586 68.9414C15.0132 67.896 14.4258 66.4785 14.4258 65L14.4258 20.5742H12.5C11.6846 20.5742 10.9028 20.2504 10.3262 19.6738C9.74958 19.0972 9.42578 18.3154 9.42578 17.5L9.42969 17.3477C9.46737 16.5877 9.78559 15.8668 10.3262 15.3262C10.9028 14.7496 11.6846 14.4258 12.5 14.4258H24.4258V12.5C24.4258 10.3585 25.2758 8.30432 26.79 6.79004C28.3043 5.27576 30.3585 4.42578 32.5 4.42578L47.5 4.42578ZM32.5 30.5742C31.9893 30.5742 31.4998 30.7776 31.1387 31.1387C30.7776 31.4998 30.5742 31.9893 30.5742 32.5L30.5742 52.5C30.5742 53.0107 30.7776 53.5002 31.1387 53.8613C31.4998 54.2224 31.9893 54.4258 32.5 54.4258C33.0107 54.4258 33.5002 54.2224 33.8613 53.8613C34.2224 53.5002 34.4258 53.0107 34.4258 52.5V32.5C34.4258 31.9893 34.2224 31.4998 33.8613 31.1387C33.5002 30.7776 33.0107 30.5742 32.5 30.5742ZM47.5 30.5742C46.9893 30.5742 46.4998 30.7776 46.1387 31.1387C45.7776 31.4998 45.5742 31.9893 45.5742 32.5V52.5C45.5742 53.0107 45.7776 53.5002 46.1387 53.8613C46.4998 54.2224 46.9893 54.4258 47.5 54.4258C48.0107 54.4258 48.5002 54.2224 48.8613 53.8613C49.2224 53.5002 49.4258 53.0107 49.4258 52.5V32.5C49.4258 31.9893 49.2224 31.4998 48.8613 31.1387C48.5002 30.7776 48.0107 30.5742 47.5 30.5742ZM32.5 10.5742C31.9893 10.5742 31.4998 10.7776 31.1387 11.1387C30.7776 11.4998 30.5742 11.9893 30.5742 12.5V14.4258H49.4258V12.5C49.4258 11.9893 49.2224 11.4998 48.8613 11.1387C48.5002 10.7776 48.0107 10.5742 47.5 10.5742L32.5 10.5742Z" fill="#D54033" stroke="white" stroke-width="1.14914"/>
+                </svg>
+            </div>
+
+            <!-- Title -->
+            <h3 class="delete-department-title">Delete Department</h3>
+
+            <!-- Description -->
+            <p class="delete-department-description">This action is irreversible.<br>Are you sure you want to delete this department?</p>
+
+            <!-- Department Info Container -->
+            <div class="delete-department-info-container">
+                <!-- Department Name Row -->
+                <div class="delete-department-info-row">
+                    <span class="delete-department-info-label">Department Name</span>
+                    <span class="delete-department-info-value-text" id="delete-department-name-mobile"></span>
+                </div>
+
+                <!-- Employee Count Row -->
+                <div class="delete-department-info-row">
+                    <span class="delete-department-info-label">Number of Employees</span>
+                    <span class="delete-department-info-value-text" id="delete-department-employee-count-mobile"></span>
+                </div>
+            </div>
+        </div>
+        <div class="mobile-bottom-sheet-footer">
+            <button type="button" class="mobile-bottom-sheet-btn-secondary" id="delete-department-cancel-mobile">Cancel</button>
+            <button type="button" class="mobile-bottom-sheet-btn-primary" style="flex:3;" id="delete-department-confirm-mobile">Delete</button>
+        </div>
+    </div>
+</div>
+
 @push('css')
 <style>
     /* Page Background */
@@ -290,6 +397,15 @@
     
     .container-fluid {
         background: white;
+        padding: 0;
+        overflow-x: hidden;
+    }
+
+    /* Mobile Container Adjustments */
+    @media (max-width: 768px) {
+        .container-fluid {
+            padding: 0 8px;
+        }
     }
     
     /* Department Page Header Container */
@@ -300,6 +416,26 @@
         gap: 20px;
         align-self: stretch;
         /* margin-bottom: 20px; */
+    }
+
+    /* Mobile Page Header */
+    @media (max-width: 768px) {
+        .department-page-header {
+            flex-direction: column;
+            gap: 16px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .department-page-title {
+            font-size: 24px;
+        }
+
+        .department-add-btn {
+            width: 100%;
+            max-width: 300px;
+            align-self: center;
+        }
     }
 
     /* Department Page Title */
@@ -373,6 +509,41 @@
         align-items: center;
         gap: 12px;
         margin-left: auto;
+    }
+
+    /* Mobile Navigation Layout */
+    @media (max-width: 768px) {
+        .department-nav-container {
+            flex-direction: column;
+            gap: 16px;
+            padding: 0 16px 16px 16px;
+        }
+
+        .department-nav-right {
+            width: 100%;
+            flex-direction: column;
+            gap: 12px;
+            margin-left: 0;
+        }
+
+        /* Stack search and export in separate rows on mobile */
+        .department-nav-search {
+            width: 100%;
+            margin-bottom: 0;
+        }
+
+        .department-nav-search-input {
+            width: 100%;
+        }
+
+        .department-export-container {
+            width: 100%;
+        }
+
+        .department-nav-dropdown-btn {
+            width: 100%;
+            justify-content: center;
+        }
     }
 
     /* Department Navigation Dropdown Container */
@@ -454,7 +625,7 @@
     /* Department Navigation Search Container */
     .department-nav-search {
         display: flex;
-        width: 200px;
+        /* width: 200px; */
         height: 40px;
         padding: 0 12px 0 16px;
         align-items: center;
@@ -615,16 +786,117 @@
 
     /* Department Cards Container */
     .department-cards-container {
-        display: grid;
-        height: 237px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
         padding: 24px;
-        row-gap: 24px;
-        column-gap: 24px;
-        align-self: stretch;
-        grid-template-rows: repeat(2, minmax(0, 1fr));
-        grid-template-columns: repeat(4, minmax(0, 1fr));
         border-top: 1px solid var(--Greyscale-100, #E5E7EB);
         background: white;
+        min-height: 300px;
+    }
+
+    /* Department Card */
+    .department-card {
+        flex: 0 0 auto; /* Fit content width */
+        width: auto;
+        min-width: 280px;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Mobile Card Layout */
+    @media (max-width: 768px) {
+        .department-cards-container {
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 16px;
+            min-height: auto;
+        }
+
+        .department-card {
+            flex: 0 0 100%; /* Full width on mobile for better mobile experience */
+            width: 100%;
+            min-width: 0;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .department-cards-container {
+            gap: 12px;
+            padding: 12px;
+        }
+
+        .department-card {
+            width: 100%;
+        }
+    }
+
+    /* Department Card Styling */
+    .department-card {
+        display: flex;
+        padding: 16px;
+        align-items: center;
+        gap: 8px;
+        border-radius: 8px;
+        border: 1px solid #E5E7EB;
+        background: #FFF;
+        transition: all 0.2s ease;
+        box-sizing: border-box;
+    }
+
+    .department-card:hover {
+        border-color: #D1D5DB;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .department-card.active-menu {
+        z-index: 50;
+        position: relative;
+    }
+
+    .department-card-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 4px;
+        flex: 1 0 0;
+        min-width: 0;
+    }
+
+    .department-card-right {
+        position: relative;
+        flex-shrink: 0;
+    }
+
+    /* Responsive text handling */
+    @media (max-width: 768px) {
+        .department-name {
+            font-size: 16px;
+            line-height: 120%;
+        }
+
+        .employee-count {
+            font-size: 12px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .department-card {
+            padding: 12px;
+            gap: 12px;
+        }
+
+        .department-name {
+            font-size: 14px;
+            -webkit-line-clamp: 1;
+        }
+
+        .employee-count {
+            font-size: 11px;
+            -webkit-line-clamp: 1;
+        }
     }
 
     /* Department Action Menu Container */
@@ -662,7 +934,10 @@
     /* Department Action Menu Dropdown */
     .department-action-menu-dropdown {
         display: none;
-        position: fixed;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        margin-top: 8px;
         width: 202px;
         padding: 8px;
         flex-direction: column;
@@ -672,7 +947,7 @@
         border: 1px solid var(--Greyscale-100, #E5E7EB);
         background: var(--Greyscale-0, #FFF);
         box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
-        z-index: 99999;
+        z-index: 100;
     }
 
     .department-action-menu-dropdown.show {
@@ -1018,12 +1293,13 @@
     /* Delete Modal Body */
     .delete-department-modal-body {
         display: flex;
-        padding: 0 48px 40px 48px;
+        padding: 24px 32px 40px 32px;
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        gap: 32px;
+        gap: 24px;
         align-self: stretch;
+        text-align: center;
     }
 
     /* Delete Icon */
@@ -1034,6 +1310,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        margin-bottom: 8px;
     }
 
     .delete-department-icon svg {
@@ -1043,21 +1320,23 @@
 
     /* Delete Title */
     .delete-department-title {
-        width: 342px;
+        max-width: 100%;
         color: var(--Greyscale-900, #030712);
         text-align: center;
         font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 28px;
+        font-size: 24px;
         font-style: normal;
         font-weight: 600;
         line-height: 120%;
-        letter-spacing: -0.56px;
-        margin: 0;
+        letter-spacing: -0.48px;
+        margin: 0 0 12px 0;
+        padding: 0 16px;
+        box-sizing: border-box;
     }
 
     /* Delete Description */
     .delete-department-description {
-        align-self: stretch;
+        max-width: 100%;
         color: var(--Greyscale-600, #364153);
         text-align: center;
         font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -1066,18 +1345,21 @@
         font-weight: 400;
         line-height: 150%;
         letter-spacing: -0.16px;
-        margin: 0;
+        margin: 0 0 16px 0;
+        padding: 0 16px;
+        box-sizing: border-box;
     }
 
     /* Department Info Container */
     .delete-department-info-container {
         display: flex;
-        padding: 24px 0;
+        padding: 20px 0;
         flex-direction: column;
         align-items: flex-start;
-        gap: 20px;
+        gap: 16px;
         align-self: stretch;
         border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+        margin-top: 8px;
     }
 
     /* Department Info Row */
@@ -1201,6 +1483,210 @@
         outline: none;
         box-shadow: 0 0 0 1px #D54033, 0 0 0 2px #B22E23, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(213, 64, 51, 0.2);
     }
+
+    /* Mobile Bottom Sheet Styles */
+    .mobile-bottom-sheet {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 99999;
+    }
+
+    .mobile-bottom-sheet.show {
+        display: block;
+    }
+
+    .mobile-bottom-sheet-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .mobile-bottom-sheet.show .mobile-bottom-sheet-overlay {
+        opacity: 1;
+    }
+
+    .mobile-bottom-sheet-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #FFF;
+        border-radius: 20px 20px 0 0;
+        min-height: 400px;
+        max-height: 85vh;
+        overflow: hidden;
+        transform: translateY(100%);
+        transition: transform 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+    }
+
+    .mobile-bottom-sheet.show .mobile-bottom-sheet-content {
+        transform: translateY(0);
+    }
+
+    .mobile-bottom-sheet-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px;
+        border-bottom: 1px solid #e5e7eb;
+        flex-shrink: 0;
+    }
+
+    .mobile-bottom-sheet-title {
+        font-size: 18px;
+        font-weight: 500;
+        color: #030712;
+        margin: 0;
+        letter-spacing: -0.36px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .mobile-bottom-sheet-close {
+        width: 24px;
+        height: 24px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #030712;
+    }
+
+    .mobile-bottom-sheet-body {
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 20px;
+        min-height: 0;
+        word-wrap: break-word;
+        word-break: break-word;
+        hyphens: auto;
+    }
+
+    .mobile-bottom-sheet-footer {
+        display: flex;
+        gap: 12px;
+        padding: 20px;
+        border-top: 1px solid #e5e7eb;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 1;
+        background: #fff;
+    }
+
+    .mobile-bottom-sheet-btn-secondary {
+        flex: 1;
+        height: 48px;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        color: #030712;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .mobile-bottom-sheet-btn-secondary:hover {
+        background: #f9fafb;
+    }
+
+    .mobile-bottom-sheet-btn-primary {
+        flex: 1;
+        height: 48px;
+        background: #2d71f8;
+        border: none;
+        border-radius: 12px;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .mobile-bottom-sheet-btn-primary:hover:not(:disabled) {
+        background: #2563eb;
+    }
+
+    .mobile-bottom-sheet-btn-primary:active {
+        background: #1e5ae6;
+        transform: scale(0.98);
+    }
+
+    .mobile-bottom-sheet-btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    /* Mobile Form Styles */
+    .department-form-section {
+        margin-bottom: 24px;
+        padding: 0 4px;
+    }
+
+    .department-form-group {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .department-form-group:last-child {
+        margin-bottom: 0;
+    }
+
+    /* Mobile form inputs */
+    .department-form-group .department-name-input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Mobile responsive adjustments */
+    @media (max-width: 480px) {
+        .mobile-bottom-sheet-content {
+            min-height: 350px;
+            max-height: 80vh;
+        }
+
+        .mobile-bottom-sheet-body {
+            padding: 16px;
+        }
+
+        .delete-department-modal-body {
+            padding: 20px 24px 32px 24px;
+            gap: 20px;
+        }
+
+        .delete-department-title {
+            font-size: 22px;
+            line-height: 120%;
+            letter-spacing: -0.44px;
+            margin-bottom: 8px;
+        }
+
+        .delete-department-description {
+            font-size: 15px;
+            line-height: 150%;
+            margin-bottom: 12px;
+        }
+    }
 </style>
 @endpush
 
@@ -1222,6 +1708,179 @@
     });
 
 $(document).ready(function() {
+    // Handle Add Department button click - show appropriate modal based on screen size
+    $('#department-add-btn').on('click', function(e) {
+        e.preventDefault();
+        var isMobile = $(window).width() <= 768;
+
+        if (isMobile) {
+            // Mobile: Show bottom sheet drawer
+            $('#department-modal-mobile').addClass('show');
+            $('body').addClass('mobile-drawer-open');
+        } else {
+            // Desktop: Show Bootstrap modal
+            $('#createModal').modal('show');
+        }
+    });
+
+    // Mobile drawer close handlers
+    $('#department-modal-mobile .mobile-bottom-sheet-close, #btn-department-cancel-mobile').on('click', function() {
+        $('#department-modal-mobile').removeClass('show');
+        $('body').removeClass('mobile-drawer-open');
+        // Reset form
+        $('#department-modal-mobile form')[0].reset();
+    });
+
+    // Close drawer when clicking overlay
+    $('#department-modal-mobile .mobile-bottom-sheet-overlay').on('click', function() {
+        $('#department-modal-mobile').removeClass('show');
+        $('body').removeClass('mobile-drawer-open');
+        // Reset form
+        $('#department-modal-mobile form')[0].reset();
+    });
+
+    // Mobile drawer form submission
+    $('#department-modal-mobile form').on('submit', function(e) {
+        e.preventDefault();
+        var formData = new FormData(this);
+
+        $.ajax({
+            url: '{{ route("departments.store") }}',
+            method: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(response) {
+                // Close drawer
+                $('#department-modal-mobile').removeClass('show');
+                $('body').removeClass('mobile-drawer-open');
+                // Reset form
+                $('#department-modal-mobile form')[0].reset();
+                // Refresh page to show new department
+                location.reload();
+            },
+            error: function(xhr) {
+                // Handle validation errors
+                if (xhr.status === 422) {
+                    var errors = xhr.responseJSON.errors;
+                    var errorMessages = [];
+                    for (var field in errors) {
+                        errorMessages.push(errors[field][0]);
+                    }
+                    alert('Validation Error:\n' + errorMessages.join('\n'));
+                } else {
+                    alert('An error occurred while saving the department.');
+                }
+
+                // Reset button on error
+                var $submitBtn = $('#btn-department-submit-mobile');
+                $submitBtn.prop('disabled', false)
+                          .css('opacity', '1')
+                          .css('cursor', 'pointer')
+                          .html('{{__('Add New Department')}}');
+            }
+        });
+    });
+
+    // Edit Department Mobile Drawer Close Handlers
+    $('#edit-department-modal-mobile .mobile-bottom-sheet-close, #btn-edit-department-cancel-mobile').on('click', function() {
+        $('#edit-department-modal-mobile').removeClass('show');
+        $('body').removeClass('mobile-drawer-open');
+    });
+
+    // Close edit drawer when clicking overlay
+    $('#edit-department-modal-mobile .mobile-bottom-sheet-overlay').on('click', function() {
+        $('#edit-department-modal-mobile').removeClass('show');
+        $('body').removeClass('mobile-drawer-open');
+    });
+
+    // Edit Department Mobile Form Submission
+    $('#edit-department-modal-mobile form').on('submit', function(e) {
+        e.preventDefault();
+        var formData = new FormData(this);
+
+        $.ajax({
+            url: $(this).attr('action'),
+            method: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(response) {
+                // Close drawer
+                $('#edit-department-modal-mobile').removeClass('show');
+                $('body').removeClass('mobile-drawer-open');
+                // Refresh page to show updated department
+                location.reload();
+            },
+            error: function(xhr) {
+                // Handle validation errors
+                if (xhr.status === 422) {
+                    var errors = xhr.responseJSON.errors;
+                    var errorMessages = [];
+                    for (var field in errors) {
+                        errorMessages.push(errors[field][0]);
+                    }
+                    alert('Validation Error:\n' + errorMessages.join('\n'));
+                } else {
+                    alert('An error occurred while updating the department.');
+                }
+
+                // Reset button on error
+                var $submitBtn = $('#btn-edit-department-submit-mobile');
+                $submitBtn.prop('disabled', false)
+                          .css('opacity', '1')
+                          .css('cursor', 'pointer')
+                          .html('{{__('Save Changes')}}');
+            }
+        });
+    });
+
+    // Delete Department Mobile Drawer Close Handlers
+    $('#delete-department-modal-mobile .mobile-bottom-sheet-close, #delete-department-cancel-mobile').on('click', function() {
+        $('#delete-department-modal-mobile').removeClass('show');
+        $('body').removeClass('mobile-drawer-open');
+    });
+
+    // Close delete drawer when clicking overlay
+    $('#delete-department-modal-mobile .mobile-bottom-sheet-overlay').on('click', function() {
+        $('#delete-department-modal-mobile').removeClass('show');
+        $('body').removeClass('mobile-drawer-open');
+    });
+
+    // Delete Department Confirmation on Mobile
+    $('#delete-department-confirm-mobile').on('click', function() {
+        var departmentId = $(this).data('department-id');
+        if (departmentId) {
+            // Close drawer
+            $('#delete-department-modal-mobile').removeClass('show');
+            $('body').removeClass('mobile-drawer-open');
+
+            // Create and submit form for DELETE request
+            var form = $('<form>', {
+                'method': 'POST',
+                'action': 'departments/' + departmentId
+            });
+            form.append($('<input>', {
+                'type': 'hidden',
+                'name': '_method',
+                'value': 'DELETE'
+            }));
+            form.append($('<input>', {
+                'type': 'hidden',
+                'name': '_token',
+                'value': $('meta[name="csrf-token"]').attr('content')
+            }));
+            $('body').append(form);
+            form.submit();
+        }
+    });
+
     // Add blur backdrop class when create modal is shown
     $('#createModal').on('shown.bs.modal', function() {
         $('.modal-backdrop').addClass('department-modal-backdrop');
@@ -1247,55 +1906,72 @@ $(document).ready(function() {
         var $btn = $(this);
         var $menu = $btn.siblings('.department-action-menu-dropdown');
         var $card = $btn.closest('.department-card');
-        
+
         // Close all other menus
         $('.department-action-menu-dropdown').not($menu).removeClass('show');
-        
-        // Calculate position for fixed positioning
-        var btnOffset = $btn.offset();
-        var btnHeight = $btn.outerHeight();
-        
-        // Position dropdown absolutely relative to viewport
-        $menu.css({
-            'position': 'fixed',
-            'top': (btnOffset.top + btnHeight + 4) + 'px',
-            'right': ($(window).width() - btnOffset.left - $btn.outerWidth()) + 'px',
-            'left': 'auto',
-            'bottom': 'auto'
-        });
-        
+        $('.department-card').not($card).removeClass('active-menu');
+
         // Toggle current menu
         $menu.toggleClass('show');
+        
+        if ($menu.hasClass('show')) {
+            $card.addClass('active-menu');
+        } else {
+            $card.removeClass('active-menu');
+        }
     });
     
     // Close action menu when clicking outside
     $(document).on('click', function(e) {
-        if (!$(e.target).closest('.department-card-right').length) {
+        if (!$(e.target).closest('.department-action-menu-container').length) {
             $('.department-action-menu-dropdown').removeClass('show');
+            $('.department-card').removeClass('active-menu');
         }
     });
+    
+
     
     // Edit Department Action
     $(document).on('click', '.department-action-edit', function(e) {
         e.stopPropagation();
         var departmentId = $(this).data('department-id');
         var departmentName = $(this).data('department-name');
-        
+
         // Close menu
         $(this).closest('.department-action-menu-dropdown').removeClass('show');
-        
-        // Populate edit modal
-        $("#editModal input[name='department_id']").val(departmentId);
-        $("#editModal input[name='name']").val(departmentName);
-        
-        // Update form action with correct department ID
-        var form = $('#editModal form');
-        var currentAction = form.attr('action');
-        // Replace the ID in the route (handles both /departments/1 and /departments/123)
-        var newAction = currentAction.replace(/\/departments\/\d+/, '/departments/' + departmentId);
-        form.attr('action', newAction);
-        
-        $('#editModal').modal('show');
+        $('.department-card').removeClass('active-menu');
+
+        // Check if mobile view
+        if ($(window).width() <= 768) {
+            // Mobile: Show bottom sheet drawer
+            // Populate mobile edit drawer
+            $("#edit-department-modal-mobile input[name='department_id']").val(departmentId);
+            $("#edit-department-modal-mobile input[name='name']").val(departmentName);
+
+            // Update form action with correct department ID
+            var form = $('#edit-department-modal-mobile form');
+            var currentAction = form.attr('action');
+            // Replace the ID in the route (handles both /departments/1 and /departments/123)
+            var newAction = currentAction.replace(/\/departments\/\d+/, '/departments/' + departmentId);
+            form.attr('action', newAction);
+
+            $('#edit-department-modal-mobile').addClass('show');
+            $('body').addClass('mobile-drawer-open');
+        } else {
+            // Desktop: Show Bootstrap modal
+            // Populate edit modal
+            $("#editModal input[name='department_id']").val(departmentId);
+            $("#editModal input[name='name']").val(departmentName);
+
+            // Update form action with correct department ID
+            var form = $('#editModal form');
+            var currentAction = form.attr('action');
+            // Replace the ID in the route (handles both /departments/1 and /departments/123)
+            var newAction = currentAction.replace(/\/departments\/\d+/, '/departments/' + departmentId);
+            form.attr('action', newAction);
+
+            $('#editModal').modal('show');
+        }
     });
     
     // Delete Department Action
@@ -1304,19 +1980,35 @@ $(document).ready(function() {
         var departmentId = $(this).data('department-id');
         var departmentName = $(this).data('department-name');
         var employeeCount = $(this).data('employee-count') || 0;
-        
+
         // Close menu
         $(this).closest('.department-action-menu-dropdown').removeClass('show');
-        
-        // Populate delete modal
-        $('#delete-department-name').text(departmentName || '');
-        $('#delete-department-employee-count').text(employeeCount + ' employee' + (employeeCount !== 1 ? 's' : ''));
-        
-        // Store delete URL and department ID for confirmation
-        $('#delete-department-confirm-btn').data('department-id', departmentId);
-        
-        // Show delete modal
-        $('#deleteDepartmentModal').modal('show');
+        $('.department-card').removeClass('active-menu');
+
+        // Check if mobile view
+        if ($(window).width() <= 768) {
+            // Mobile: Show bottom sheet drawer
+            // Populate mobile delete drawer
+            $('#delete-department-name-mobile').text(departmentName || '');
+            $('#delete-department-employee-count-mobile').text(employeeCount + ' employee' + (employeeCount !== 1 ? 's' : ''));
+
+            // Store delete URL and department ID for confirmation
+            $('#delete-department-confirm-mobile').data('department-id', departmentId);
+
+            $('#delete-department-modal-mobile').addClass('show');
+            $('body').addClass('mobile-drawer-open');
+        } else {
+            // Desktop: Show Bootstrap modal
+            // Populate delete modal
+            $('#delete-department-name').text(departmentName || '');
+            $('#delete-department-employee-count').text(employeeCount + ' employee' + (employeeCount !== 1 ? 's' : ''));
+
+            // Store delete URL and department ID for confirmation
+            $('#delete-department-confirm-btn').data('department-id', departmentId);
+
+            // Show delete modal
+            $('#deleteDepartmentModal').modal('show');
+        }
     });
     
     // Delete Department Confirmation
@@ -1342,7 +2034,81 @@ $(document).ready(function() {
         $('body').append(form);
         form.submit();
     });
-    
+
+    // Add Department Modal Save Button Feedback
+    $('#createModal form').on('submit', function(e) {
+        var $submitBtn = $(this).find('.department-submit-btn');
+
+        // Disable button and show loading state
+        $submitBtn.prop('disabled', true)
+                  .css('opacity', '0.6')
+                  .html('<span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>Saving...');
+
+        // Re-enable button after 5 seconds (fallback in case form doesn't submit)
+        setTimeout(function() {
+            $submitBtn.prop('disabled', false)
+                      .css('opacity', '1')
+                      .html('{{__('Add New Department')}}');
+        }, 5000);
+    });
+
+    // Edit Department Modal Save Changes Button Feedback
+    $('#editModal form').on('submit', function(e) {
+        var $submitBtn = $(this).find('.department-submit-btn');
+
+        // Disable button and show loading state
+        $submitBtn.prop('disabled', true)
+                  .css('opacity', '0.6')
+                  .css('cursor', 'not-allowed')
+                  .html('<span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>Saving...');
+
+        // Re-enable button after 5 seconds (fallback in case form doesn't submit)
+        setTimeout(function() {
+            $submitBtn.prop('disabled', false)
+                      .css('opacity', '1')
+                      .css('cursor', 'pointer')
+                      .html('{{__('Save Changes')}}');
+        }, 5000);
+    });
+
+    // Mobile Add Department Save Button Feedback
+    $('#department-modal-mobile form').on('submit', function(e) {
+        var $submitBtn = $('#btn-department-submit-mobile');
+
+        // Disable button and show loading state
+        $submitBtn.prop('disabled', true)
+                  .css('opacity', '0.6')
+                  .css('cursor', 'not-allowed')
+                  .html('<span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>Saving...');
+
+        // Re-enable button after 5 seconds (fallback in case form doesn't submit)
+        setTimeout(function() {
+            $submitBtn.prop('disabled', false)
+                      .css('opacity', '1')
+                      .css('cursor', 'pointer')
+                      .html('{{__('Add New Department')}}');
+        }, 5000);
+    });
+
+    // Mobile Edit Department Save Changes Button Feedback
+    $('#edit-department-modal-mobile form').on('submit', function(e) {
+        var $submitBtn = $('#btn-edit-department-submit-mobile');
+
+        // Disable button and show loading state
+        $submitBtn.prop('disabled', true)
+                  .css('opacity', '0.6')
+                  .css('cursor', 'not-allowed')
+                  .html('<span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>Saving...');
+
+        // Re-enable button after 5 seconds (fallback in case form doesn't submit)
+        setTimeout(function() {
+            $submitBtn.prop('disabled', false)
+                      .css('opacity', '1')
+                      .css('cursor', 'pointer')
+                      .html('{{__('Save Changes')}}');
+        }, 5000);
+    });
+
     // Delete Modal backdrop blur
     $('#deleteDepartmentModal').on('shown.bs.modal', function() {
         $('.modal-backdrop').addClass('department-modal-backdrop');
