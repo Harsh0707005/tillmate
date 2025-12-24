@@ -696,7 +696,7 @@
     /* Export Dropdown */
     .department-export-dropdown {
         display: none;
-        position: absolute;
+        position: fixed;
         width: 202px;
         padding: 8px;
         flex-direction: column;
@@ -706,8 +706,6 @@
         border: 1px solid var(--Greyscale-100, #E5E7EB);
         background: var(--Greyscale-0, #FFF);
         box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
-        top: calc(100% + 8px);
-        right: 0;
         z-index: 1000;
     }
 
@@ -797,11 +795,32 @@
 
     /* Department Card */
     .department-card {
+        height: fit-content;
         flex: 0 0 auto; /* Fit content width */
         width: auto;
         min-width: 280px;
         max-width: 100%;
         box-sizing: border-box;
+        /* Ensure consistent dimensions regardless of visibility */
+        visibility: visible;
+        opacity: 1;
+        transform: scale(1);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    /* Hidden state for filtered cards */
+    .department-card.hidden-by-search {
+        opacity: 0;
+        transform: scale(0.95);
+        pointer-events: none;
+        position: absolute;
+        visibility: hidden;
+        width: 0;
+        height: 0;
+        margin: 0;
+        padding: 0;
+        border: none;
+        overflow: hidden;
     }
 
     /* Mobile Card Layout */
@@ -812,12 +831,28 @@
             gap: 16px;
             padding: 16px;
             min-height: auto;
+            position: relative;
         }
 
         .department-card {
             flex: 0 0 100%; /* Full width on mobile for better mobile experience */
             width: 100%;
             min-width: 0;
+            /* Maintain consistent height on mobile */
+            min-height: 80px;
+        }
+
+        .department-card.hidden-by-search {
+            /* On mobile, completely hide filtered cards to prevent layout shifts */
+            display: none !important;
+            position: absolute;
+            visibility: hidden;
+            width: 0 !important;
+            height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+            overflow: hidden !important;
         }
     }
 
@@ -2121,7 +2156,23 @@ $(document).ready(function() {
     // Export Dropdown Toggle
     $('#department-export-btn').on('click', function(e) {
         e.stopPropagation();
-        $('#department-export-dropdown').toggleClass('show');
+        var $dropdown = $('#department-export-dropdown');
+        var $btn = $(this);
+
+        if ($dropdown.hasClass('show')) {
+            $dropdown.removeClass('show');
+        } else {
+            // Calculate position for fixed positioning
+            var btnOffset = $btn.offset();
+            var btnHeight = $btn.outerHeight();
+
+            $dropdown.css({
+                'top': (btnOffset.top + btnHeight + 8) + 'px',
+                'left': (btnOffset.left + $btn.outerWidth() - $dropdown.outerWidth()) + 'px'
+            });
+
+            $dropdown.addClass('show');
+        }
     });
     
     // Close export dropdown when clicking outside
@@ -2131,11 +2182,148 @@ $(document).ready(function() {
         }
     });
     
-    // Handle export option clicks
-    $('.department-export-option').on('click', function() {
-        var exportType = $(this).data('export');
-        // Add export functionality here if needed
+    // Export Option Click Handler
+    $(document).on('click', '.department-export-option', function(e) {
+        e.stopPropagation();
+        var option = $(this);
+        var exportType = option.data('export');
+        var table = $('#department-table').DataTable();
+
         $('#department-export-dropdown').removeClass('show');
+
+        // Get current page data for export
+        var exportData = [];
+        var headers = [];
+
+        // Get visible columns
+        table.columns(':visible').every(function(index) {
+            if (!$(table.column(index).header()).hasClass('not-exported')) {
+                var headerText = $(table.column(index).header()).text().trim();
+                if (headerText) {
+                    headers.push(headerText);
+                }
+            }
+        });
+
+        exportData.push(headers);
+
+        // Get visible rows data
+        table.rows({ search: 'applied' }).every(function(rowIdx, tableLoop, rowLoop) {
+            var rowData = [];
+            var row = this.data();
+
+            table.columns(':visible').every(function(colIdx) {
+                if (!$(table.column(colIdx).header()).hasClass('not-exported')) {
+                    var cellData = row[colIdx];
+                    // Clean HTML from cell data
+                    if (typeof cellData === 'string') {
+                        // Strip HTML tags
+                        cellData = cellData.replace(/<[^>]*>/g, '').trim();
+                    }
+                    rowData.push(cellData || '');
+                }
+            });
+
+            if (rowData.length > 0) {
+                exportData.push(rowData);
+            }
+        });
+
+        // Generate filename
+        var filename = 'departments_' + new Date().toISOString().split('T')[0];
+
+        switch(exportType) {
+            case 'pdf':
+                // For PDF export, we'll use a simple approach
+                var printWindow = window.open('', '_blank');
+                printWindow.document.write('<html><head><title>' + filename + '</title></head><body>');
+                printWindow.document.write('<h1>Departments List</h1>');
+                printWindow.document.write('<table border="1" style="border-collapse: collapse;">');
+
+                exportData.forEach(function(row, index) {
+                    printWindow.document.write('<tr>');
+                    row.forEach(function(cell) {
+                        var tag = index === 0 ? 'th' : 'td';
+                        printWindow.document.write('<' + tag + ' style="padding: 5px;">' + cell + '</' + tag + '>');
+                    });
+                    printWindow.document.write('</tr>');
+                });
+
+                printWindow.document.write('</table>');
+                printWindow.document.write('</body></html>');
+                printWindow.document.close();
+                printWindow.print();
+                break;
+
+            case 'xlsx':
+                // For Excel export, create CSV format that Excel can open
+                var csvContent = exportData.map(function(row) {
+                    return row.map(function(cell) {
+                        // Escape quotes and wrap in quotes if contains comma or quote
+                        if (typeof cell === 'string' && (cell.indexOf(',') !== -1 || cell.indexOf('"') !== -1)) {
+                            return '"' + cell.replace(/"/g, '""') + '"';
+                        }
+                        return cell;
+                    }).join(',');
+                }).join('\n');
+
+                var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                var link = document.createElement('a');
+                var url = URL.createObjectURL(blob);
+                link.setAttribute('href', url);
+                link.setAttribute('download', filename + '.csv');
+                link.style.visibility = 'hidden';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                break;
+
+            case 'csv':
+                // Standard CSV export
+                var csvContent = exportData.map(function(row) {
+                    return row.map(function(cell) {
+                        if (typeof cell === 'string' && (cell.indexOf(',') !== -1 || cell.indexOf('"') !== -1)) {
+                            return '"' + cell.replace(/"/g, '""') + '"';
+                        }
+                        return cell;
+                    }).join(',');
+                }).join('\n');
+
+                var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                var link = document.createElement('a');
+                var url = URL.createObjectURL(blob);
+                link.setAttribute('href', url);
+                link.setAttribute('download', filename + '.csv');
+                link.style.visibility = 'hidden';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                break;
+
+            case 'print':
+                // Print functionality
+                var printWindow = window.open('', '_blank');
+                printWindow.document.write('<html><head><title>' + filename + '</title>');
+                printWindow.document.write('<style>table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid #ddd; padding: 8px; text-align: left; } th { background-color: #f2f2f2; }</style>');
+                printWindow.document.write('</head><body>');
+                printWindow.document.write('<h1>Departments List</h1>');
+                printWindow.document.write('<table>');
+
+                exportData.forEach(function(row, index) {
+                    printWindow.document.write('<tr>');
+                    row.forEach(function(cell) {
+                        var tag = index === 0 ? 'th' : 'td';
+                        printWindow.document.write('<' + tag + '>' + cell + '</' + tag + '>');
+                    });
+                    printWindow.document.write('</tr>');
+                });
+
+                printWindow.document.write('</table>');
+                printWindow.document.write('</body></html>');
+                printWindow.document.close();
+                printWindow.print();
+                break;
+        }
     });
 
     // Live search departments by name or ID
@@ -2148,7 +2336,12 @@ $(document).ready(function() {
             var deptId = ($card.data('id') || '').toString().toLowerCase();
 
             var matches = !query || deptName.includes(query) || deptId.includes(query);
-            $card.toggle(matches);
+
+            if (matches) {
+                $card.removeClass('hidden-by-search');
+            } else {
+                $card.addClass('hidden-by-search');
+            }
         });
     });
 });

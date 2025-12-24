@@ -20,6 +20,25 @@
                     <h1 class="supplier-page-title">Suppliers</h1>
                 </div>
                 @if(in_array("suppliers-add", $all_permission))
+                    <!-- Desktop Import Supplier Button -->
+                    <a href="#" data-toggle="modal" data-target="#importSupplier" class="btn supplier-import-btn">
+                        <div class="supplier-import-btn-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M9.99967 16.667V11.667" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M11.6663 13.3337L9.99967 11.667L8.33301 13.3337" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M13.3333 16.6663H15.8333C16.2754 16.6665 16.6994 16.4909 17.012 16.1783C17.3246 15.8657 17.5001 15.4417 17.5 14.9997V7.44967C17.5 6.52922 16.7538 5.78305 15.8333 5.78301H10.4408C10.1648 5.783 9.90675 5.64631 9.75167 5.41801L8.58083 3.69717C8.42574 3.46941 8.16805 3.33308 7.8925 3.33301H4.16667C3.7246 3.33289 3.30061 3.50844 2.98802 3.82103C2.67543 4.13362 2.49988 4.55761 2.5 4.99967V14.9997C2.49988 15.4417 2.67543 15.8657 2.98802 16.1783C3.30061 16.4909 3.7246 16.6665 4.16667 16.6663H6.66667" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="supplier-import-btn-text">Import CSV</span>
+                    </a>
+                    <!-- Desktop Add Supplier Button -->
+                    <button class="btn supplier-add-btn" id="supplier-add-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M4.16663 10H15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M10 4.16666V15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Add Supplier</span>
+                    </button>
                     <!-- Import Supplier Button -->
                     <div class="supplier-import-container">
                         <a href="#" data-toggle="modal" data-target="#importSupplier" class="btn supplier-import-btn-mobile">
@@ -35,7 +54,7 @@
                     </div>
                     <!-- Add Supplier Button -->
                     <div class="supplier-add-container">
-                        <button class="btn supplier-add-btn" id="supplier-add-btn">
+                        <button class="btn supplier-add-btn" id="supplier-add-btn-mobile">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                 <path d="M4.16663 10H15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                 <path d="M10 4.16666V15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1251,13 +1270,14 @@
         justify-content: center;
         align-items: center;
         gap: 8px;
+        align-self: stretch;
         border-radius: 10px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--bg-white-0, #FFF);
-        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
-        color: var(--Greyscale-900, #030712);
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--text-black-900, #000);
+        box-shadow: 0 0 0 1px #000, 0 0 0 2px #000, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
         text-align: center;
-        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-family: "Public Sans";
         font-size: 14px;
         font-style: normal;
         font-weight: 500;
@@ -1270,10 +1290,9 @@
     }
 
     .supplier-import-btn:hover {
-        background: var(--Greyscale-50, #F3F4F6);
-        border-color: var(--Greyscale-200, #D1D5DB);
+        background: var(--text-black-900, #111);
         text-decoration: none;
-        color: var(--Greyscale-900, #030712);
+        color: var(--Greyscale-0, #FFF);
     }
 
     /* Mobile Import Button */
@@ -2697,8 +2716,9 @@
             width: 100%;
         }
 
-        /* Hide desktop import button on mobile */
-        .supplier-import-btn {
+        /* Hide desktop buttons on mobile */
+        .supplier-page-header .supplier-import-btn,
+        .supplier-page-header .supplier-add-btn {
             display: none;
         }
 
@@ -3071,7 +3091,7 @@
 
     $(document).ready(function() {
         // Handle Add Supplier button click - show appropriate modal based on screen size
-        $('#supplier-add-btn').on('click', function(e) {
+        $('#supplier-add-btn, #supplier-add-btn-mobile').on('click', function(e) {
             e.preventDefault();
             if ($(window).width() <= 768) {
                 // Mobile: Show bottom sheet drawer
@@ -3445,30 +3465,145 @@
             var option = $(this);
             var exportType = option.data('export');
             var table = $('#supplier-table').DataTable();
-            
+
             $('#supplier-export-dropdown').removeClass('show');
-            
-            var buttonIndex = -1;
+
+            // Get current page data for export
+            var exportData = [];
+            var headers = [];
+
+            // Get visible columns
+            table.columns(':visible').every(function(index) {
+                if (!$(table.column(index).header()).hasClass('not-exported')) {
+                    var headerText = $(table.column(index).header()).text().trim();
+                    if (headerText) {
+                        headers.push(headerText);
+                    }
+                }
+            });
+
+            exportData.push(headers);
+
+            // Get visible rows data
+            table.rows({ search: 'applied' }).every(function(rowIdx, tableLoop, rowLoop) {
+                var rowData = [];
+                var row = this.data();
+
+                table.columns(':visible').every(function(colIdx) {
+                    if (!$(table.column(colIdx).header()).hasClass('not-exported')) {
+                        var cellData = row[colIdx];
+                        // Clean HTML from cell data
+                        if (typeof cellData === 'string' && cellData.indexOf('<img src=') !== -1) {
+                            var regex = /<img.*?src=['"](.*?)['"]/;
+                            var match = regex.exec(cellData);
+                            cellData = match ? match[1] : '';
+                        } else if (typeof cellData === 'string') {
+                            // Strip HTML tags
+                            cellData = cellData.replace(/<[^>]*>/g, '').trim();
+                        }
+                        rowData.push(cellData || '');
+                    }
+                });
+
+                if (rowData.length > 0) {
+                    exportData.push(rowData);
+                }
+            });
+
+            // Generate filename
+            var filename = 'suppliers_' + new Date().toISOString().split('T')[0];
+
             switch(exportType) {
                 case 'pdf':
-                    buttonIndex = 0;
+                    // For PDF export, we'll use a simple approach
+                    var printWindow = window.open('', '_blank');
+                    printWindow.document.write('<html><head><title>' + filename + '</title></head><body>');
+                    printWindow.document.write('<h1>Suppliers List</h1>');
+                    printWindow.document.write('<table border="1" style="border-collapse: collapse;">');
+
+                    exportData.forEach(function(row, index) {
+                        printWindow.document.write('<tr>');
+                        row.forEach(function(cell) {
+                            var tag = index === 0 ? 'th' : 'td';
+                            printWindow.document.write('<' + tag + ' style="padding: 5px;">' + cell + '</' + tag + '>');
+                        });
+                        printWindow.document.write('</tr>');
+                    });
+
+                    printWindow.document.write('</table>');
+                    printWindow.document.write('</body></html>');
+                    printWindow.document.close();
+                    printWindow.print();
                     break;
+
                 case 'xlsx':
-                    buttonIndex = 1;
+                    // For Excel export, create CSV format that Excel can open
+                    var csvContent = exportData.map(function(row) {
+                        return row.map(function(cell) {
+                            // Escape quotes and wrap in quotes if contains comma or quote
+                            if (typeof cell === 'string' && (cell.indexOf(',') !== -1 || cell.indexOf('"') !== -1)) {
+                                return '"' + cell.replace(/"/g, '""') + '"';
+                            }
+                            return cell;
+                        }).join(',');
+                    }).join('\n');
+
+                    var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                    var link = document.createElement('a');
+                    var url = URL.createObjectURL(blob);
+                    link.setAttribute('href', url);
+                    link.setAttribute('download', filename + '.csv');
+                    link.style.visibility = 'hidden';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
                     break;
+
                 case 'csv':
-                    buttonIndex = 2;
+                    // Standard CSV export
+                    var csvContent = exportData.map(function(row) {
+                        return row.map(function(cell) {
+                            if (typeof cell === 'string' && (cell.indexOf(',') !== -1 || cell.indexOf('"') !== -1)) {
+                                return '"' + cell.replace(/"/g, '""') + '"';
+                            }
+                            return cell;
+                        }).join(',');
+                    }).join('\n');
+
+                    var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                    var link = document.createElement('a');
+                    var url = URL.createObjectURL(blob);
+                    link.setAttribute('href', url);
+                    link.setAttribute('download', filename + '.csv');
+                    link.style.visibility = 'hidden';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
                     break;
+
                 case 'print':
-                    buttonIndex = 3;
+                    // Print functionality
+                    var printWindow = window.open('', '_blank');
+                    printWindow.document.write('<html><head><title>' + filename + '</title>');
+                    printWindow.document.write('<style>table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid #ddd; padding: 8px; text-align: left; } th { background-color: #f2f2f2; }</style>');
+                    printWindow.document.write('</head><body>');
+                    printWindow.document.write('<h1>Suppliers List</h1>');
+                    printWindow.document.write('<table>');
+
+                    exportData.forEach(function(row, index) {
+                        printWindow.document.write('<tr>');
+                        row.forEach(function(cell) {
+                            var tag = index === 0 ? 'th' : 'td';
+                            printWindow.document.write('<' + tag + '>' + cell + '</' + tag + '>');
+                        });
+                        printWindow.document.write('</tr>');
+                    });
+
+                    printWindow.document.write('</table>');
+                    printWindow.document.write('</body></html>');
+                    printWindow.document.close();
+                    printWindow.print();
                     break;
-            }
-            
-            if (buttonIndex >= 0) {
-                var button = table.button(buttonIndex);
-                if (button && button[0] && button[0].action) {
-                    button[0].action.call(button[0], e, table, button[0].node, button[0].conf);
-                }
             }
         });
         
@@ -3741,121 +3876,6 @@
             var api = this.api();
             updateCustomPagination(api);
         },
-        buttons: [
-            {
-                extend: 'pdf',
-                text: '<i title="export to pdf" class="fa fa-file-pdf-o"></i>',
-                exportOptions: {
-                    columns: ':visible:Not(.not-exported)',
-                    rows: ':visible',
-                    stripHtml: false
-                },
-                customize: function(doc) {
-                    for (var i = 1; i < doc.content[1].table.body.length; i++) {
-                        if (doc.content[1].table.body[i][0].text.indexOf('<img src=') !== -1) {
-                            var imagehtml = doc.content[1].table.body[i][0].text;
-                            var regex = /<img.*?src=['"](.*?)['"]/;
-                            var src = regex.exec(imagehtml)[1];
-                            var tempImage = new Image();
-                            tempImage.src = src;
-                            var canvas = document.createElement("canvas");
-                            canvas.width = tempImage.width;
-                            canvas.height = tempImage.height;
-                            var ctx = canvas.getContext("2d");
-                            ctx.drawImage(tempImage, 0, 0);
-                            var imagedata = canvas.toDataURL("image/png");
-                            delete doc.content[1].table.body[i][0].text;
-                            doc.content[1].table.body[i][0].image = imagedata;
-                            doc.content[1].table.body[i][0].fit = [30, 30];
-                        }
-                    }
-                },
-            },
-            {
-                extend: 'excel',
-                text: '<i title="export to excel" class="dripicons-document-new"></i>',
-                exportOptions: {
-                    columns: ':visible:Not(.not-exported)',
-                    rows: ':visible',
-                    format: {
-                        body: function ( data, row, column, node ) {
-                            if (column === 0 && (data.indexOf('<img src=') !== -1)) {
-                                var regex = /<img.*?src=['"](.*?)['"]/;
-                                data = regex.exec(data)[1];
-                            }
-                            return data;
-                        }
-                    }
-                },
-            },
-            {
-                extend: 'csv',
-                text: '<i title="export to csv" class="fa fa-file-text-o"></i>',
-                exportOptions: {
-                    columns: ':visible:Not(.not-exported)',
-                    rows: ':visible',
-                    format: {
-                        body: function ( data, row, column, node ) {
-                            if (column === 0 && (data.indexOf('<img src=') !== -1)) {
-                                var regex = /<img.*?src=['"](.*?)['"]/;
-                                data = regex.exec(data)[1];
-                            }
-                            return data;
-                        }
-                    }
-                },
-            },
-            {
-                extend: 'print',
-                text: '<i title="print" class="fa fa-print"></i>',
-                exportOptions: {
-                    columns: ':visible:Not(.not-exported)',
-                    rows: ':visible',
-                    stripHtml: false
-                },
-            },
-            {
-                text: '<i title="delete" class="dripicons-cross"></i>',
-                className: 'buttons-delete',
-                action: function ( e, dt, node, config ) {
-                    if(user_verified == '1') {
-                        supplier_id.length = 0;
-                        $(':checkbox:checked').each(function(i){
-                            if(i){
-                                supplier_id[i-1] = $(this).closest('tr').data('id');
-                            }
-                        });
-                        if(supplier_id.length && confirm("Are you sure want to delete?")) {
-                            $.ajax({
-                                type:'POST',
-                                url:'supplier/deletebyselection',
-                                data:{
-                                    supplierIdArray: supplier_id
-                                },
-                                success:function(data){
-                                    $(':checkbox:checked').each(function(i) {
-                                            if (i) {
-                                                 dt.row($(this).closest('tr')).remove().draw(false);
-                                            }
-                                        });
-                                        alert(data);
-                                }
-                            });
-                            // dt.rows({ page: 'current', selected: true }).remove().draw(false);
-                        }
-                        else if(!supplier_id.length)
-                            alert('No supplier is selected!');
-                    }
-                    else
-                        alert('This feature is disable for demo!');
-                }
-            },
-            {
-                extend: 'colvis',
-                text: '<i title="column visibility" class="fa fa-eye"></i>',
-                columns: ':gt(0)'
-            },
-        ],
     } );
 
     // Custom Pagination Functions
