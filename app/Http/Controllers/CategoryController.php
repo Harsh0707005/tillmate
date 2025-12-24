@@ -27,7 +27,9 @@ class CategoryController extends Controller
     {
         $role = Role::find(Auth::user()->role_id);
         if($role->hasPermissionTo('category')) {
-            return view('backend.category.create');
+            $lims_category_all = Category::with('parent')->where('is_active', true)->get();
+            $categories_list = Category::where('is_active', true)->get();
+            return view('backend.category.create', compact('lims_category_all', 'categories_list'));
         }
         else
             return redirect()->back()->with('not_permitted', __('db.Sorry! You are not allowed to access this module'));

@@ -207,6 +207,55 @@
     <!-- Category List Content -->
     <div class="category-content-section" id="category-list-content">
         <div class="category-table-wrapper">
+             <div class="category-cards-mobile">
+                @foreach($lims_category_all as $category)
+                <div class="category-card-mobile" data-id="{{ $category->id }}">
+                    <div class="category-card-image">
+                        @if($category->image)
+                            <img src="{{url('images/category', $category->image)}}" alt="{{$category->name}}">
+                        @else
+                            <img src="{{url('images/zummXD2dvAtI.png')}}" alt="Default">
+                        @endif
+                    </div>
+                    <div class="category-card-info">
+                        <h4 class="category-card-name">{{$category->name}}</h4>
+                        <p class="category-card-parent">
+                            @if($category->parent)
+                                {{ $category->parent->name }}
+                            @else
+                                {{ __('db.No Parent') }}
+                            @endif
+                        </p>
+                    </div>
+                    <button class="category-card-action-btn" onclick="openCategoryActions({{ $category->id }}, this)">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="4" cy="10" r="1.5" fill="#6A7282"/>
+                            <circle cx="10" cy="10" r="1.5" fill="#6A7282"/>
+                            <circle cx="16" cy="10" r="1.5" fill="#6A7282"/>
+                        </svg>
+                    </button>
+                    <!-- Hidden actions for cloning into drawer -->
+                    <div class="category-actions-hidden" style="display: none;">
+                        <div class="mobile-bottom-sheet-option category-action-edit" data-category-id="{{ $category->id }}">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M17.5072 10.0041V13.3388C17.5072 15.641 15.641 17.5072 13.3388 17.5072H6.66938C4.36723 17.5072 2.50098 15.641 2.50098 13.3388V6.66938C2.50098 4.36723 4.36723 2.50098 6.66938 2.50098H10.0041" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.4888 3.01808C14.8205 2.68658 15.2704 2.50056 15.7394 2.50098C16.2084 2.5014 16.6579 2.68823 16.9891 3.02031V3.02031C17.3208 3.35193 17.507 3.80178 17.507 4.27082C17.507 4.73987 17.3205 5.18966 16.9887 5.5212C16.9882 5.52066 13.5072 9.0015 12.3034 10.2052C12.0412 10.4674 11.6987 10.6343 11.3305 10.6792L11.3305 10.6792C10.0985 10.8314 9.84301 10.8629 9.40706 10.5899C9.22674 10.4061 9.14233 10.1488 9.17872 9.89398L9.36099 8.61761C9.41063 8.26204 9.57477 7.93232 9.82856 7.67837C10.671 6.83555 12.7297 4.77675 14.4888 3.01808Z" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span class="mobile-bottom-sheet-option-text">{{ __('db.edit') }}</span>
+                        </div>
+                        <div class="mobile-bottom-sheet-option category-action-delete" data-category-id="{{ $category->id }}" data-delete-url="{{ route('category.destroy', $category->id) }}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M13.4482 17.4997H6.54818C5.67568 17.4997 4.95068 16.8263 4.88568 15.9555L4.13818 5.83301H15.8332L15.1107 15.9513C15.0482 16.8238 14.3224 17.4997 13.4482 17.4997V17.4997Z" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M10.0002 9.16699V14.167" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M3.3335 5.83366H16.6668" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M14.1668 5.83333L13.3227 3.58167C13.0785 2.93083 12.4568 2.5 11.7618 2.5H8.2385C7.5435 2.5 6.92183 2.93083 6.67766 3.58167L5.8335 5.83333" stroke="#D54033" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span class="mobile-bottom-sheet-option-text" style="color: #D54033;">{{ __('db.delete') }}</span>
+                        </div>
+                    </div>
+                </div>
+                @endforeach
+            </div>
             <div class="table-responsive">
                 <table id="category-table" class="table category-list modern-table" style="width: 100%">
                     <thead>
@@ -420,9 +469,197 @@
     </div>
 </div>
 
+<!-- Mobile Bottom Sheet Modal - Actions -->
+<div class="mobile-bottom-sheet" id="mobile-category-actions-drawer">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">Category Actions</h3>
+            <button type="button" class="mobile-bottom-sheet-close" onclick="closeMobileBottomSheet('mobile-category-actions-drawer')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body">
+            <div id="mobile-category-actions-container">
+                <!-- Actions will be dynamically injected here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Category Edit Drawer -->
+<div class="mobile-bottom-sheet" id="mobile-category-edit-drawer">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">{{__('db.Update Category')}}</h3>
+            <button type="button" class="mobile-bottom-sheet-close" onclick="closeMobileBottomSheet('mobile-category-edit-drawer')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body">
+            {{ Form::open(['url' => '', 'method' => 'PUT', 'files' => true, 'id' => 'mobile-editCategoryForm']) }}
+                <input type="hidden" name="category_id">
+                <div class="mobile-form-group">
+                    <label class="mobile-form-label">{{__('db.name')}} *</label>
+                    {{Form::text('name',null, array('required' => 'required', 'class' => 'mobile-form-input'))}}
+                </div>
+                <div class="mobile-form-group">
+                    <label class="mobile-form-label">{{__('db.Image')}}</label>
+                    <input type="file" name="image" class="mobile-form-input">
+                </div>
+                <div class="mobile-form-group">
+                    <label class="mobile-form-label">{{__('db.Parent Category')}}</label>
+                    <select name="parent_id" class="mobile-form-select">
+                        <option value="">No {{__('db.parent')}}</option>
+                        @foreach($categories_list as $category)
+                        <option value="{{$category->id}}">{{$category->name}}</option>
+                        @endforeach
+                    </select>
+                </div>
+                
+                @if (\Schema::hasColumn('categories', 'woocommerce_category_id'))
+                <div class="mobile-form-group">
+                    <label class="mobile-checkbox-label">
+                        <input name="is_sync_disable" type="checkbox" value="1">
+                        <span>{{__('db.Disable Woocommerce Sync')}}</span>
+                    </label>
+                </div>
+                @endif
+                
+                @if(in_array('ecommerce',explode(',',$general_setting->modules)))
+                <div class="mobile-form-section">
+                    <h6 class="mobile-form-section-title">{{ __('For Website') }}</h6>
+                    <div class="mobile-form-group">
+                        <label class="mobile-form-label">{{ __('Icon') }}</label>
+                        <input type="file" name="icon" class="mobile-form-input">
+                    </div>
+                    <div class="mobile-form-group">
+                        <label class="mobile-checkbox-label">
+                            <input type="checkbox" name="featured" value="1">
+                            <span>{{ __('List on category dropdown') }}</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="mobile-form-section">
+                    <h6 class="mobile-form-section-title">{{ __('For SEO') }}</h6>
+                    <div class="mobile-form-group">
+                        <label class="mobile-form-label">{{ __('Meta Title') }}</label>
+                        {{Form::text('page_title',null,array('class' => 'mobile-form-input', 'placeholder' => __('db.Meta Title')))}}
+                    </div>
+                    <div class="mobile-form-group">
+                        <label class="mobile-form-label">{{ __('Meta Description') }}</label>
+                        {{Form::text('short_description',null,array('class' => 'mobile-form-input', 'placeholder' => __('db.Meta Description')))}}
+                    </div>
+                </div>
+                @endif
+
+                <div class="mobile-form-submit-container">
+                    <button type="submit" class="mobile-form-submit-btn">{{__('db.submit')}}</button>
+                </div>
+            {{ Form::close() }}
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Delete Confirmation Drawer -->
+<div class="mobile-bottom-sheet" id="mobile-category-delete-confirm-drawer">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">Confirm Delete</h3>
+            <button type="button" class="mobile-bottom-sheet-close" onclick="closeMobileBottomSheet('mobile-category-delete-confirm-drawer')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body" style="text-align: center; padding: 32px 24px;">
+            <div style="margin-bottom: 24px;">
+                <div style="width: 80px; height: 80px; background: #FEE2E2; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 8V12M12 16H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="#D54033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+            <h4 style="font-size: 20px; font-weight: 600; color: #030712; margin-bottom: 12px;">Are you sure?</h4>
+            <p style="color: #6A7282; font-size: 14px; line-height: 1.5; margin-bottom: 32px;">If you delete category all products under this category will also be deleted. This action cannot be undone.</p>
+            <div style="display: flex; gap: 12px;">
+                <button type="button" class="mobile-action-btn-secondary" onclick="closeMobileBottomSheet('mobile-category-delete-confirm-drawer')" style="flex: 1;">Cancel</button>
+                <button type="button" class="mobile-action-btn-danger" id="confirm-category-delete-mobile-btn" style="flex: 1;">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 @endsection
 @push('scripts')
 <script type="text/javascript">
+    function openMobileBottomSheet(id) {
+        $(`#${id}`).addClass('show');
+        $('body').css('overflow', 'hidden');
+    }
+
+    function closeMobileBottomSheet(id) {
+        $(`#${id}`).removeClass('show');
+        if ($('.mobile-bottom-sheet.show').length === 0) {
+            $('body').css('overflow', '');
+        }
+    }
+
+    $('.mobile-bottom-sheet-overlay, .mobile-bottom-sheet-close').on('click', function() {
+        closeMobileBottomSheet($(this).closest('.mobile-bottom-sheet').attr('id'));
+    });
+
+    window.openCategoryActions = function(categoryId, buttonElement) {
+        event.stopPropagation();
+        const card = $(buttonElement).closest('.category-card-mobile');
+        const actionsHtml = card.find('.category-actions-hidden').html();
+        $('#mobile-category-actions-container').html(actionsHtml);
+        openMobileBottomSheet('mobile-category-actions-drawer');
+    };
+
+    // Mobile Edit Action
+    window.openMobileCategoryEdit = function(catId) {
+        // Populate mobile edit form
+        var url = "category/" + catId + "/edit";
+        $.get(url, function(data){
+            $("#mobile-editCategoryForm input[name='name']").val(data['name']);
+            $("#mobile-editCategoryForm select[name='parent_id']").val(data['parent_id']);
+            $("#mobile-editCategoryForm input[name='category_id']").val(data['id']);
+            
+            $("#mobile-editCategoryForm input[name='is_sync_disable']").prop("checked", !!data['is_sync_disable']);
+            $("#mobile-editCategoryForm input[name='featured']").prop("checked", !!data['featured']);
+            
+            $("#mobile-editCategoryForm input[name='page_title']").val(data['page_title']);
+            $("#mobile-editCategoryForm input[name='short_description']").val(data['short_description']);
+            
+            var updateUrl = "category/" + data['id'];
+            $("#mobile-editCategoryForm").attr('action', updateUrl);
+            
+            openMobileBottomSheet('mobile-category-edit-drawer');
+        });
+    };
+
+    $(document).on('click', '#mobile-category-actions-container .category-action-edit', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var catId = $(this).data('category-id');
+        closeMobileBottomSheet('mobile-category-actions-drawer');
+        openMobileCategoryEdit(catId);
+    });
+
+    $(document).on('click', '#mobile-category-actions-container .category-action-delete', function() {
+        var catId = $(this).data('category-id');
+        var deleteUrl = $(this).data('delete-url');
+        closeMobileBottomSheet('mobile-category-actions-drawer');
+        openMobileCategoryConfirmDelete(catId, deleteUrl);
+    });
+
     $("ul#product").siblings('a').attr('aria-expanded','true');
     $("ul#product").addClass("show");
     $("ul#product #category-menu").addClass("active");
@@ -680,12 +917,14 @@
         $menu.toggleClass('show');
     });
 
-    // Edit Category Action
     $(document).on('click', '.category-action-edit', function(e) {
+        // If it's a click inside the mobile actions container, we already handle it separately
+        if ($(this).closest('#mobile-category-actions-container').length) return;
+        
         e.stopPropagation();
         var categoryId = $(this).data('category-id');
         
-        // Close menu
+        // Close menus
         $(this).closest('.category-action-menu-dropdown').removeClass('show');
         
         // Trigger the existing edit dialog
@@ -716,17 +955,45 @@
         $("#editModal").modal('show');
     });
 
-    // Delete Category Action
     $(document).on('click', '.category-action-delete', function(e) {
         e.stopPropagation();
         var deleteUrl = $(this).data('delete-url');
         var categoryId = $(this).data('category-id');
         
-        // Close menu
+        // Close menu/drawer
         $(this).closest('.category-action-menu-dropdown').removeClass('show');
+        if (typeof closeMobileBottomSheet === 'function') {
+            closeMobileBottomSheet('mobile-category-actions-drawer');
+        }
         
-        if (confirmDelete()) {
-            // Create and submit form
+        if (window.innerWidth <= 767) {
+            openMobileCategoryConfirmDelete(categoryId, deleteUrl);
+        } else {
+            if (confirmDelete()) {
+                // Desktop delete logic
+                var form = $('<form>', {
+                    'method': 'POST',
+                    'action': deleteUrl
+                });
+                form.append($('<input>', {
+                    'type': 'hidden',
+                    'name': '_method',
+                    'value': 'DELETE'
+                }));
+                form.append($('<input>', {
+                    'type': 'hidden',
+                    'name': '_token',
+                    'value': $('meta[name="csrf-token"]').attr('content')
+                }));
+                $('body').append(form);
+                form.submit();
+            }
+        }
+    });
+
+    function openMobileCategoryConfirmDelete(categoryId, deleteUrl) {
+        openMobileBottomSheet('mobile-category-delete-confirm-drawer');
+        $('#confirm-category-delete-mobile-btn').off('click').on('click', function() {
             var form = $('<form>', {
                 'method': 'POST',
                 'action': deleteUrl
@@ -743,8 +1010,8 @@
             }));
             $('body').append(form);
             form.submit();
-        }
-    });
+        });
+    }
 
     // Show Row Option Click
     $(document).on('click', '#category-show-row-dropdown .category-show-row-option', function(e) {
@@ -2042,6 +2309,338 @@
 
     .category-action-delete span {
         color: var(--Alert-Error-100, #D54033);
+    }
+
+    /* Mobile Category Grid Cards */
+    .category-cards-mobile {
+        display: none;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px 16px;
+        padding: 0;
+        margin-top: 24px;
+        width: 100%;
+        margin-bottom: 32px;
+    }
+
+    .category-card-mobile {
+        background: transparent;
+        border: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        position: relative;
+        transition: opacity 0.2s ease;
+    }
+
+    .category-card-mobile:active {
+        opacity: 0.7;
+    }
+
+    .category-card-image {
+        width: 100%;
+        aspect-ratio: 1/1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 12px;
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #F3F4F6;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .category-card-image img {
+        max-width: 80%;
+        max-height: 80%;
+        object-fit: contain;
+    }
+
+    .category-card-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        width: 100%;
+    }
+
+    .category-card-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #030712;
+        margin: 0;
+        line-height: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .category-card-parent {
+        font-size: 11px;
+        color: #6a7282;
+        margin: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .category-card-action-btn {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #fff;
+        border: 1px solid #E5E7EB;
+        width: 28px;
+        height: 28px;
+        cursor: pointer;
+        color: #6a7282;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        z-index: 10;
+    }
+
+    @media screen and (max-width: 767px) {
+        .category-cards-mobile {
+            display: grid !important;
+        }
+    }
+    /* Mobile Bottom Sheet Styles */
+    .mobile-bottom-sheet {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 9999;
+        visibility: hidden;
+        transition: visibility 0.3s;
+    }
+
+    .mobile-bottom-sheet.show {
+        visibility: visible;
+    }
+
+    .mobile-bottom-sheet-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .mobile-bottom-sheet.show .mobile-bottom-sheet-overlay {
+        opacity: 1;
+    }
+
+    .mobile-bottom-sheet-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border-radius: 24px 24px 0 0;
+        max-height: 90vh;
+        overflow-y: auto;
+        transform: translateY(100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .mobile-bottom-sheet.show .mobile-bottom-sheet-content {
+        transform: translateY(0);
+    }
+
+    .mobile-bottom-sheet-header {
+        display: flex;
+        padding: 20px 24px;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #F3F4F6;
+        position: sticky;
+        top: 0;
+        background: #fff;
+        z-index: 10;
+        border-top-left-radius: 24px;
+        border-top-right-radius: 24px;
+    }
+
+    .mobile-bottom-sheet-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #030712;
+        margin: 0;
+    }
+
+    .mobile-bottom-sheet-close {
+        background: none;
+        border: none;
+        padding: 8px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6A7282;
+        transition: background 0.2s;
+    }
+
+    .mobile-bottom-sheet-close:active {
+        background: #F3F4F6;
+    }
+
+    .mobile-bottom-sheet-body {
+        padding: 16px 20px 32px;
+    }
+
+    /* Improved Option Styling */
+    .mobile-bottom-sheet-option {
+        display: flex;
+        padding: 18px 16px;
+        align-items: center;
+        gap: 16px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-bottom: 4px;
+    }
+
+    .mobile-bottom-sheet-option:active {
+        background: #F3F4F6;
+    }
+
+    .mobile-bottom-sheet-option svg {
+        width: 24px;
+        height: 24px;
+        color: #030712;
+    }
+
+    .mobile-bottom-sheet-option-text {
+        font-size: 16px;
+        font-weight: 500;
+        color: #030712;
+    }
+
+    /* Mobile Form Styles */
+    .mobile-form-group {
+        margin-bottom: 24px;
+    }
+
+    .mobile-form-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        color: #374151;
+        margin-bottom: 8px;
+    }
+
+    .mobile-form-input, .mobile-form-select {
+        width: 100%;
+        height: 52px;
+        padding: 0 16px;
+        border-radius: 12px;
+        border: 1px solid #E5E7EB;
+        background: #F9FAFB;
+        font-size: 16px;
+        color: #030712;
+        transition: all 0.2s;
+    }
+
+    .mobile-form-input:focus, .mobile-form-select:focus {
+        outline: none;
+        border-color: #2D71F8;
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(45, 113, 248, 0.1);
+    }
+
+    .mobile-checkbox-label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 15px;
+        color: #374151;
+        cursor: pointer;
+    }
+
+    .mobile-checkbox-label input[type="checkbox"] {
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        accent-color: #2D71F8;
+    }
+
+    .mobile-form-section {
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid #F3F4F6;
+    }
+
+    .mobile-form-section-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #6A7282;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 20px;
+    }
+
+    .mobile-form-submit-container {
+        margin-top: 40px;
+    }
+
+    .mobile-form-submit-btn {
+        width: 100%;
+        height: 56px;
+        background: #2D71F8;
+        color: #fff;
+        border-radius: 14px;
+        border: none;
+        font-size: 16px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(45, 113, 248, 0.2);
+        transition: all 0.2s;
+    }
+
+    .mobile-form-submit-btn:active {
+        transform: scale(0.98);
+        background: #1e5fd8;
+    }
+
+    /* Action Buttons (Delete Confirm) */
+    .mobile-action-btn-secondary {
+        height: 52px;
+        background: #F3F4F6;
+        color: #4B5563;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .mobile-action-btn-danger {
+        height: 52px;
+        background: #D54033;
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(213, 64, 51, 0.2);
+    }
+
+    .mobile-action-btn-secondary:active, .mobile-action-btn-danger:active {
+        transform: scale(0.98);
     }
 </style>
 @endpush
