@@ -20,19 +20,29 @@
                     <h1 class="supplier-page-title">Suppliers</h1>
                 </div>
                 @if(in_array("suppliers-add", $all_permission))
-                    <button class="btn supplier-add-btn" id="supplier-add-btn" data-toggle="modal" data-target="#supplier-modal">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                            <path d="M4.16663 10H15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M10 4.16666V15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                        <span>Add Supplier</span>
-                    </button>
-                    <a href="#" data-toggle="modal" data-target="#importSupplier" class="btn supplier-import-btn">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                            <path d="M8 2V14M2 8H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                        Import Supplier
-                    </a>
+                    <!-- Import Supplier Button -->
+                    <div class="supplier-import-container">
+                        <a href="#" data-toggle="modal" data-target="#importSupplier" class="btn supplier-import-btn-mobile">
+                            <div class="supplier-import-btn-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M9.99967 16.667V11.667" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11.6663 13.3337L9.99967 11.667L8.33301 13.3337" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M13.3333 16.6663H15.8333C16.2754 16.6665 16.6994 16.4909 17.012 16.1783C17.3246 15.8657 17.5001 15.4417 17.5 14.9997V7.44967C17.5 6.52922 16.7538 5.78305 15.8333 5.78301H10.4408C10.1648 5.783 9.90675 5.64631 9.75167 5.41801L8.58083 3.69717C8.42574 3.46941 8.16805 3.33308 7.8925 3.33301H4.16667C3.7246 3.33289 3.30061 3.50844 2.98802 3.82103C2.67543 4.13362 2.49988 4.55761 2.5 4.99967V14.9997C2.49988 15.4417 2.67543 15.8657 2.98802 16.1783C3.30061 16.4909 3.7246 16.6665 4.16667 16.6663H6.66667" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span class="supplier-import-btn-text">Import CSV</span>
+                        </a>
+                    </div>
+                    <!-- Add Supplier Button -->
+                    <div class="supplier-add-container">
+                        <button class="btn supplier-add-btn" id="supplier-add-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4.16663 10H15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M10 4.16666V15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Add Supplier</span>
+                        </button>
+                    </div>
                 @endif
             </div>
         
@@ -353,6 +363,154 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Mobile Sort/Filter Section -->
+            <div class="supplier-mobile-sort-section">
+                <span class="supplier-mobile-sort-label">Supplier Name</span>
+                <div class="supplier-mobile-sort-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M5.60059 9.59998L8.26725 12.2666L10.9339 9.59998" stroke="#6A7282" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5.60059 6.66718L8.26725 4.00051L10.9339 6.66718" stroke="#6A7282" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Mobile Card View -->
+            <div class="supplier-cards-mobile">
+                @foreach($lims_supplier_all as $key => $supplier)
+                @php
+                    $returned_amount = DB::table('purchases')
+                                    ->join('return_purchases', 'purchases.id', '=', 'return_purchases.purchase_id')
+                                    ->where([
+                                        ['purchases.supplier_id', $supplier->id],
+                                        ['purchases.payment_status', 1]
+                                    ])
+                                    ->sum('return_purchases.grand_total');
+                    $purchaseData = App\Models\Purchase::where([
+                                    ['supplier_id', $supplier->id],
+                                    ['payment_status', 1]
+                                ])
+                                ->selectRaw('SUM(grand_total) as grand_total,SUM(paid_amount) as paid_amount')
+                                ->first();
+                    $totalDue = number_format($purchaseData->grand_total - $returned_amount - $purchaseData->paid_amount, 2);
+                @endphp
+                <div class="supplier-card-mobile"
+                     data-supplier-id="{{$supplier->id}}"
+                     data-name="{{$supplier->name}}"
+                     data-company-name="{{$supplier->company_name}}"
+                     data-vat-number="{{$supplier->vat_number}}"
+                     data-email="{{$supplier->email}}"
+                     data-phone-number="{{$supplier->phone_number}}"
+                     data-address="{{$supplier->address}}"
+                     data-city="{{$supplier->city}}"
+                     data-state="{{$supplier->state}}"
+                     data-postal-code="{{$supplier->postal_code}}"
+                     data-country="{{$supplier->country}}"
+                     data-image="{{$supplier->image ? url('images/supplier',$supplier->image) : ''}}">
+                    <div class="supplier-card-header" onclick="toggleSupplierCard(this)">
+                        <div class="supplier-card-photo">
+                            @if($supplier->image)
+                                <img src="{{url('images/supplier',$supplier->image)}}" alt="{{ $supplier->name }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 999px; display: block;">
+                            @else
+                                <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="4" y="6" width="24" height="20" rx="2" fill="#6A7282"/>
+                                    <path d="M4 12L16 18L28 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            @endif
+                        </div>
+                        <span class="supplier-card-name">{{ $supplier->name }}</span>
+                        <svg class="supplier-card-arrow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M8 10L12 14L16 10" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="supplier-card-content">
+                        @if($supplier->image)
+                        <div class="supplier-card-data-row">
+                            <span class="supplier-card-label">Image</span>
+                            <span class="supplier-card-data">
+                                <img src="{{url('images/supplier',$supplier->image)}}" height="60" width="60" style="border-radius: 8px; object-fit: cover;">
+                            </span>
+                        </div>
+                        @endif
+                        <div class="supplier-card-data-row">
+                            <span class="supplier-card-label">Company Name</span>
+                            <span class="supplier-card-data">{{ $supplier->company_name ?: 'N/A' }}</span>
+                        </div>
+                        @if($supplier->vat_number)
+                        <div class="supplier-card-data-row">
+                            <span class="supplier-card-label">VAT Number</span>
+                            <span class="supplier-card-data">{{ $supplier->vat_number }}</span>
+                        </div>
+                        @endif
+                        <div class="supplier-card-data-row">
+                            <span class="supplier-card-label">Email</span>
+                            <span class="supplier-card-data">{{ $supplier->email ?: 'N/A' }}</span>
+                        </div>
+                        <div class="supplier-card-data-row">
+                            <span class="supplier-card-label">Phone Number</span>
+                            <span class="supplier-card-data">{{ $supplier->phone_number ?: 'N/A' }}</span>
+                        </div>
+                        <div class="supplier-card-data-row">
+                            <span class="supplier-card-label">Address</span>
+                            <span class="supplier-card-data">
+                                {{ $supplier->address ?: 'N/A' }}
+                                @if($supplier->city), {{ $supplier->city }}@endif
+                                @if($supplier->state), {{ $supplier->state }}@endif
+                                @if($supplier->postal_code), {{ $supplier->postal_code }}@endif
+                                @if($supplier->country), {{ $supplier->country }}@endif
+                            </span>
+                        </div>
+                        <div class="supplier-card-data-row">
+                            <span class="supplier-card-label">Total Due</span>
+                            <span class="supplier-card-data">{{ $totalDue }}</span>
+                        </div>
+                        <div class="supplier-card-actions-row">
+                            <button type="button" class="supplier-card-action-btn" onclick="event.stopPropagation(); toggleSupplierCardActions(this)">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M12.3378 8.00339C12.3378 8.18757 12.1885 8.33687 12.0044 8.33687C11.8202 8.33687 11.6709 8.18757 11.6709 8.00339C11.6709 7.81922 11.8202 7.66992 12.0044 7.66992C12.1885 7.66992 12.3378 7.81922 12.3378 8.00339" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8.33687 8.00339C8.33687 8.18757 8.18757 8.33687 8.00339 8.33687C7.81922 8.33687 7.66992 8.18757 7.66992 8.00339C7.66992 7.81922 7.81922 7.66992 8.00339 7.66992C8.18757 7.66992 8.33687 7.81922 8.33687 8.00339" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M4.33491 8.00339C4.33491 8.18757 4.18561 8.33687 4.00144 8.33687C3.81727 8.33687 3.66797 8.18757 3.66797 8.00339C3.66797 7.81922 3.81727 7.66992 4.00144 7.66992C4.18561 7.66992 4.33491 7.81922 4.33491 8.00339" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <div class="supplier-card-actions-menu" style="display: none;">
+                                @if(in_array("suppliers-edit", $all_permission))
+                                <a href="#" class="supplier-card-action-item supplier-action-edit"
+                                   data-supplier-id="{{$supplier->id}}"
+                                   data-name="{{$supplier->name}}"
+                                   data-company-name="{{$supplier->company_name}}"
+                                   data-vat-number="{{$supplier->vat_number}}"
+                                   data-email="{{$supplier->email}}"
+                                   data-phone-number="{{$supplier->phone_number}}"
+                                   data-address="{{$supplier->address}}"
+                                   data-city="{{$supplier->city}}"
+                                   data-state="{{$supplier->state}}"
+                                   data-postal-code="{{$supplier->postal_code}}"
+                                   data-country="{{$supplier->country}}"
+                                   data-image="{{$supplier->image ? url('images/supplier',$supplier->image) : ''}}">Edit Supplier</a>
+                                @endif
+                                @if(in_array("supplier-due-report", $all_permission))
+                                <a href="#" class="supplier-card-action-item supplier-action-report"
+                                   data-supplier-id="{{$supplier->id}}">Supplier Due Report</a>
+                                @endif
+                                <a href="#" class="supplier-card-action-item supplier-action-clear-due"
+                                   data-supplier-id="{{$supplier->id}}"
+                                   data-toggle="modal"
+                                   data-target="#clearDueModal">Clear Due</a>
+                                @if(in_array("suppliers-delete", $all_permission))
+                                <a href="#" class="supplier-card-action-item supplier-action-delete"
+                                   data-supplier-id="{{$supplier->id}}"
+                                   data-href="{{route('supplier.destroy', $supplier->id)}}"
+                                   data-supplier-name="{{$supplier->name}}"
+                                   data-supplier-company="{{$supplier->company_name}}"
+                                   data-supplier-email="{{$supplier->email}}"
+                                   data-supplier-phone="{{$supplier->phone_number}}">Delete Supplier</a>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @endforeach
+            </div>
         </div>
     </div>
 </section>
@@ -646,6 +804,273 @@
                     <button type="button" class="delete-supplier-delete-btn" id="delete-supplier-confirm-btn">Delete</button>
                 </div>
             </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Supplier Mobile Bottom Sheet -->
+<div class="mobile-bottom-sheet" id="supplier-modal-mobile">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">{{__('db.Add Supplier')}}</h3>
+            <button type="button" class="mobile-bottom-sheet-close" aria-label="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body">
+            {!! Form::open(['route' => 'supplier.store', 'method' => 'post', 'files' => true, 'id' => 'supplier-mobile-form']) !!}
+            {{ csrf_field() }}
+
+            <!-- Image Upload Section -->
+            <div class="supplier-image-upload-section-mobile">
+                <div class="supplier-image-upload-container">
+                    <div class="supplier-image-upload-content">
+                        <div class="supplier-image-avatar" id="supplier-mobile-image-preview">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="6" width="24" height="20" rx="2" fill="#6A7282"/>
+                                <path d="M4 12L16 18L28 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="supplier-image-upload-text">
+                            <p class="supplier-image-upload-title">Upload Supplier's Photo</p>
+                            <p class="supplier-image-upload-subtitle">Formats allowed are .png, .jpg, .jpeg, .gif</p>
+                        </div>
+                    </div>
+                    <label for="supplier-mobile-image-upload" class="supplier-image-upload-btn">
+                        Upload
+                        <input type="file" name="image" id="supplier-mobile-image-upload" accept=".png,.jpg,.jpeg,.gif" style="display: none;">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Form Fields Section -->
+            <div class="supplier-form-section-mobile">
+                <div class="supplier-form-group-mobile">
+                    <label for="supplier-name-mobile">{{__('db.name')}} <span class="text-danger">*</span></label>
+                    <input type="text" name="name" required class="form-control supplier-name-input-mobile" id="supplier-name-mobile" placeholder="Enter supplier name">
+                </div>
+
+                <div class="supplier-form-group-mobile">
+                    <label for="supplier-company-mobile">{{__('db.Company Name')}} <span class="text-danger">*</span></label>
+                    <input type="text" name="company_name" required class="form-control supplier-company-input-mobile" id="supplier-company-mobile" placeholder="Enter company name">
+                </div>
+
+                <div class="supplier-form-group-mobile">
+                    <label for="supplier-vat-mobile">{{__('db.VAT Number')}}</label>
+                    <input type="text" name="vat_number" class="form-control supplier-vat-input-mobile" id="supplier-vat-mobile" placeholder="Enter VAT number">
+                </div>
+
+                <div class="supplier-form-group-mobile">
+                    <label for="supplier-email-mobile">{{__('db.Email')}} <span class="text-danger">*</span></label>
+                    <input type="email" name="email" required class="form-control supplier-email-input-mobile" id="supplier-email-mobile" placeholder="example@example.com">
+                </div>
+
+                <div class="supplier-form-group-mobile">
+                    <label for="supplier-phone-mobile">{{__('db.Phone Number')}} <span class="text-danger">*</span></label>
+                    <input type="text" name="phone_number" required class="form-control supplier-phone-input-mobile" id="supplier-phone-mobile" placeholder="Enter phone number">
+                </div>
+
+                <div class="supplier-form-group-mobile">
+                    <label for="supplier-address-mobile">{{__('db.Address')}} <span class="text-danger">*</span></label>
+                    <input type="text" name="address" required class="form-control supplier-address-input-mobile" id="supplier-address-mobile" placeholder="Enter address">
+                </div>
+
+                <div class="supplier-form-group-mobile">
+                    <label for="supplier-city-mobile">{{__('db.City')}} <span class="text-danger">*</span></label>
+                    <input type="text" name="city" required class="form-control supplier-city-input-mobile" id="supplier-city-mobile" placeholder="Enter city">
+                </div>
+
+                <div class="supplier-form-group-mobile">
+                    <label for="supplier-state-mobile">{{__('db.State')}}</label>
+                    <input type="text" name="state" class="form-control supplier-state-input-mobile" id="supplier-state-mobile" placeholder="Enter state">
+                </div>
+
+                <div class="supplier-form-group-mobile">
+                    <label for="supplier-postal-mobile">{{__('db.Postal Code')}}</label>
+                    <input type="text" name="postal_code" class="form-control supplier-postal-input-mobile" id="supplier-postal-mobile" placeholder="Enter postal code">
+                </div>
+
+                <div class="supplier-form-group-mobile">
+                    <label for="supplier-country-mobile">{{__('db.Country')}}</label>
+                    <input type="text" name="country" class="form-control supplier-country-input-mobile" id="supplier-country-mobile" placeholder="Enter country">
+                </div>
+            </div>
+        </div>
+        <div class="mobile-bottom-sheet-footer">
+            <button type="button" class="mobile-bottom-sheet-btn-secondary" id="btn-supplier-cancel-mobile">Cancel</button>
+            <button type="submit" class="mobile-bottom-sheet-btn-primary" id="btn-supplier-submit-mobile" style="flex: 3;">{{__('Add New Supplier')}}</button>
+        </div>
+        {{ Form::close() }}
+    </div>
+</div>
+
+<!-- Edit Supplier Mobile Bottom Sheet -->
+<div class="mobile-bottom-sheet" id="edit-supplier-modal-mobile">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">{{__('db.Update Supplier')}}</h3>
+            <button type="button" class="mobile-bottom-sheet-close" aria-label="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body">
+            {!! Form::open(['route' => ['supplier.update', 1], 'method' => 'put', 'files' => true, 'id' => 'edit-supplier-mobile-form']) !!}
+            <input type="hidden" name="supplier_id" id="edit-supplier-id-mobile">
+
+            <!-- Image Upload Section -->
+            <div class="supplier-image-upload-section-mobile">
+                <div class="supplier-image-upload-container">
+                    <div class="supplier-image-upload-content">
+                        <div class="supplier-image-avatar" id="edit-supplier-mobile-image-preview">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="6" width="24" height="20" rx="2" fill="#6A7282"/>
+                                <path d="M4 12L16 18L28 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="supplier-image-upload-text">
+                            <p class="supplier-image-upload-title">Upload Supplier's Photo</p>
+                            <p class="supplier-image-upload-subtitle">Formats allowed are .png, .jpg, .jpeg, .gif</p>
+                        </div>
+                    </div>
+                    <label for="edit-supplier-mobile-image-upload" class="supplier-image-upload-btn">
+                        Upload
+                        <input type="file" name="image" id="edit-supplier-mobile-image-upload" accept=".png,.jpg,.jpeg,.gif" style="display: none;">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Form Fields Section -->
+            <div class="supplier-form-section-mobile">
+                <div class="supplier-form-group-mobile">
+                    <label for="edit-supplier-name-mobile">{{__('db.name')}} <span class="text-danger">*</span></label>
+                    <input type="text" name="name" required class="form-control supplier-name-input-mobile" id="edit-supplier-name-mobile" placeholder="Enter supplier name">
+                </div>
+
+                <div class="supplier-form-group-mobile">
+                    <label for="edit-supplier-company-mobile">{{__('db.Company Name')}} <span class="text-danger">*</span></label>
+                    <input type="text" name="company_name" required class="form-control supplier-company-input-mobile" id="edit-supplier-company-mobile" placeholder="Enter company name">
+                </div>
+
+                <div class="supplier-form-group-mobile">
+                    <label for="edit-supplier-vat-mobile">{{__('db.VAT Number')}}</label>
+                    <input type="text" name="vat_number" class="form-control supplier-vat-input-mobile" id="edit-supplier-vat-mobile" placeholder="Enter VAT number">
+                </div>
+
+                <div class="supplier-form-group-mobile">
+                    <label for="edit-supplier-email-mobile">{{__('db.Email')}} <span class="text-danger">*</span></label>
+                    <input type="email" name="email" required class="form-control supplier-email-input-mobile" id="edit-supplier-email-mobile" placeholder="example@example.com">
+                </div>
+
+                <div class="supplier-form-group-mobile">
+                    <label for="edit-supplier-phone-mobile">{{__('db.Phone Number')}} <span class="text-danger">*</span></label>
+                    <input type="text" name="phone_number" required class="form-control supplier-phone-input-mobile" id="edit-supplier-phone-mobile" placeholder="Enter phone number">
+                </div>
+
+                <div class="supplier-form-group-mobile">
+                    <label for="edit-supplier-address-mobile">{{__('db.Address')}} <span class="text-danger">*</span></label>
+                    <input type="text" name="address" required class="form-control supplier-address-input-mobile" id="edit-supplier-address-mobile" placeholder="Enter address">
+                </div>
+
+                <div class="supplier-form-group-mobile">
+                    <label for="edit-supplier-city-mobile">{{__('db.City')}} <span class="text-danger">*</span></label>
+                    <input type="text" name="city" required class="form-control supplier-city-input-mobile" id="edit-supplier-city-mobile" placeholder="Enter city">
+                </div>
+
+                <div class="supplier-form-group-mobile">
+                    <label for="edit-supplier-state-mobile">{{__('db.State')}}</label>
+                    <input type="text" name="state" class="form-control supplier-state-input-mobile" id="edit-supplier-state-mobile" placeholder="Enter state">
+                </div>
+
+                <div class="supplier-form-group-mobile">
+                    <label for="edit-supplier-postal-mobile">{{__('db.Postal Code')}}</label>
+                    <input type="text" name="postal_code" class="form-control supplier-postal-input-mobile" id="edit-supplier-postal-mobile" placeholder="Enter postal code">
+                </div>
+
+                <div class="supplier-form-group-mobile">
+                    <label for="edit-supplier-country-mobile">{{__('db.Country')}}</label>
+                    <input type="text" name="country" class="form-control supplier-country-input-mobile" id="edit-supplier-country-mobile" placeholder="Enter country">
+                </div>
+            </div>
+        </div>
+        <div class="mobile-bottom-sheet-footer">
+            <button type="button" class="mobile-bottom-sheet-btn-secondary" id="btn-edit-supplier-cancel-mobile">Cancel</button>
+            <button type="submit" class="mobile-bottom-sheet-btn-primary" id="btn-edit-supplier-submit-mobile" style="flex: 3;">{{__('Save Changes')}}</button>
+        </div>
+        {{ Form::close() }}
+    </div>
+</div>
+
+<!-- Delete Supplier Mobile Bottom Sheet -->
+<div class="mobile-bottom-sheet" id="delete-supplier-modal-mobile">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">Delete Supplier</h3>
+            <button type="button" class="mobile-bottom-sheet-close" aria-label="Close" id="delete-supplier-close-mobile">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body">
+            <!-- Delete Icon -->
+            <div style="display: flex; justify-content: center; margin-bottom: 20px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                    <path d="M47.5 4.42578C49.6415 4.42578 51.6957 5.27576 53.21 6.79004C54.7242 8.30431 55.5742 10.3585 55.5742 12.5V14.4258L67.5 14.4258C68.3154 14.4258 69.0972 14.7496 69.6738 15.3262C70.2504 15.9028 70.5742 16.6846 70.5742 17.5C70.5742 18.3154 70.2504 19.0972 69.6738 19.6738C69.0972 20.2504 68.3154 20.5742 67.5 20.5742H65.5742V65C65.5742 66.4785 64.9868 67.896 63.9414 68.9414C62.896 69.9868 61.4785 70.5742 60 70.5742H20C18.5215 70.5742 17.104 69.9868 16.0586 68.9414C15.0132 67.896 14.4258 66.4785 14.4258 65L14.4258 20.5742H12.5C11.6846 20.5742 10.9028 20.2504 10.3262 19.6738C9.74958 19.0972 9.42578 18.3154 9.42578 17.5L9.42969 17.3477C9.46737 16.5877 9.78559 15.8668 10.3262 15.3262C10.9028 14.7496 11.6846 14.4258 12.5 14.4258H24.4258V12.5C24.4258 10.3585 25.2758 8.30432 26.79 6.79004C28.3043 5.27576 30.3585 4.42578 32.5 4.42578L47.5 4.42578ZM32.5 30.5742C31.9893 30.5742 31.4998 30.7776 31.1387 31.1387C30.7776 31.4998 30.5742 31.9893 30.5742 32.5L30.5742 52.5C30.5742 53.0107 30.7776 53.5002 31.1387 53.8613C31.4998 54.2224 31.9893 54.4258 32.5 54.4258C33.0107 54.4258 33.5002 54.2224 33.8613 53.8613C34.2224 53.5002 34.4258 53.0107 34.4258 52.5V32.5C34.4258 31.9893 34.2224 31.4998 33.8613 31.1387C33.5002 30.7776 33.0107 30.5742 32.5 30.5742ZM47.5 30.5742C46.9893 30.5742 46.4998 30.7776 46.1387 31.1387C45.7776 31.4998 45.5742 31.9893 45.5742 32.5V52.5C45.5742 53.0107 45.7776 53.5002 46.1387 53.8613C46.4998 54.2224 46.9893 54.4258 47.5 54.4258C48.0107 54.4258 48.5002 54.2224 48.8613 53.8613C49.2224 53.5002 49.4258 53.0107 49.4258 52.5V32.5C49.4258 31.9893 49.2224 31.4998 48.8613 31.1387C48.5002 30.7776 48.0107 30.5742 47.5 30.5742ZM32.5 10.5742C31.9893 10.5742 31.4998 10.7776 31.1387 11.1387C30.7776 11.4998 30.5742 11.9893 30.5742 12.5V14.4258H49.4258V12.5C49.4258 11.9893 49.2224 11.4998 48.8613 11.1387C48.5002 10.7776 48.0107 10.5742 47.5 10.5742L32.5 10.5742Z" fill="#D54033" stroke="white" stroke-width="1.14914"/>
+                </svg>
+            </div>
+
+            <!-- Title -->
+            <h3 style="text-align: center; font-size: 18px; font-weight: 500; color: #030712; margin-bottom: 12px; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">Delete Supplier</h3>
+
+            <!-- Description -->
+            <p style="text-align: center; font-size: 14px; color: #6b7280; margin-bottom: 24px; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.5;">This action is irreversible.<br>Are you sure you want to delete this supplier?</p>
+
+            <!-- Supplier Info Container -->
+            <div style="background: #f9fafb; border-radius: 12px; padding: 16px; margin-bottom: 24px;">
+                <!-- Supplier Name Row -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb;">
+                    <span style="font-size: 14px; color: #6b7280; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">Supplier Name</span>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <div style="width: 28px; height: 28px; border-radius: 999px; overflow: hidden; background: #e5e7eb; display: flex; align-items: center; justify-content: center;">
+                            <img id="delete-supplier-photo-img-mobile" src="" alt="" style="width: 100%; height: 100%; object-fit: cover; border-radius: 999px; display: none;">
+                            <svg id="delete-supplier-photo-placeholder-mobile" width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="6" width="24" height="20" rx="2" fill="#6A7282"/>
+                                <path d="M4 12L16 18L28 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span id="delete-supplier-name-mobile" style="font-size: 14px; font-weight: 500; color: #030712; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;"></span>
+                    </div>
+                </div>
+
+                <!-- Company Name Row -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb;">
+                    <span style="font-size: 14px; color: #6b7280; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">Company Name</span>
+                    <span id="delete-supplier-company-mobile" style="font-size: 14px; font-weight: 500; color: #030712; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;"></span>
+                </div>
+
+                <!-- Email Row -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb;">
+                    <span style="font-size: 14px; color: #6b7280; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">Email</span>
+                    <span id="delete-supplier-email-mobile" style="font-size: 14px; font-weight: 500; color: #030712; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;"></span>
+                </div>
+
+                <!-- Phone Number Row -->
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 14px; color: #6b7280; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">Phone Number</span>
+                    <span id="delete-supplier-phone-mobile" style="font-size: 14px; font-weight: 500; color: #030712; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;"></span>
+                </div>
+            </div>
+        </div>
+        <div class="mobile-bottom-sheet-footer">
+            <button type="button" class="mobile-bottom-sheet-btn-secondary" id="delete-supplier-cancel-mobile">Cancel</button>
+            <button type="button" class="mobile-bottom-sheet-btn-primary" id="delete-supplier-confirm-mobile" style="background: #D54033; flex: 3;">Delete</button>
         </div>
     </div>
 </div>
@@ -849,6 +1274,74 @@
         border-color: var(--Greyscale-200, #D1D5DB);
         text-decoration: none;
         color: var(--Greyscale-900, #030712);
+    }
+
+    /* Mobile Import Button */
+    .supplier-import-btn-mobile {
+        display: flex;
+        height: 40px;
+        padding: 0 20px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 10px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--text-black-900, #000);
+        box-shadow: 0 0 0 1px #000, 0 0 0 2px #000, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: "Public Sans";
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+    .supplier-import-btn-mobile:hover {
+        background: var(--text-black-900, #111);
+        text-decoration: none;
+        color: var(--Greyscale-0, #FFF);
+    }
+
+    .supplier-import-btn-icon {
+        display: flex;
+        width: 20px;
+        height: 20px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .supplier-import-btn-icon svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+
+    .supplier-import-btn-text {
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: "Public Sans";
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    /* Mobile Import Container */
+    .supplier-import-container {
+        display: none;
+    }
+
+    /* Mobile Add Container */
+    .supplier-add-container {
+        display: none;
     }
 
     /* Supplier Navigation Container */
@@ -1958,6 +2451,602 @@
     .dataTables_wrapper .dt-button-collection {
         display: none !important;
     }
+
+    /* Hide mobile cards on desktop */
+    .supplier-cards-mobile {
+        display: none;
+    }
+
+    /* Hide mobile sort section on desktop */
+    .supplier-mobile-sort-section {
+        display: none;
+    }
+
+    /* Show desktop table on desktop */
+    .supplier-table-wrapper {
+        display: block;
+    }
+
+    /* Mobile Bottom Sheet Styles */
+    .mobile-bottom-sheet {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 99999;
+    }
+
+    .mobile-bottom-sheet.show {
+        display: block;
+    }
+
+    .mobile-bottom-sheet-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .mobile-bottom-sheet.show .mobile-bottom-sheet-overlay {
+        opacity: 1;
+    }
+
+    .mobile-bottom-sheet-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #FFF;
+        border-radius: 20px 20px 0 0;
+        max-height: 90vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        transform: translateY(100%);
+        transition: transform 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .mobile-bottom-sheet.show .mobile-bottom-sheet-content {
+        transform: translateY(0);
+    }
+
+    .mobile-bottom-sheet-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px;
+        border-bottom: 1px solid #e5e7eb;
+        flex-shrink: 0;
+    }
+
+    .mobile-bottom-sheet-title {
+        font-size: 18px;
+        font-weight: 500;
+        color: #030712;
+        margin: 0;
+        letter-spacing: -0.36px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .mobile-bottom-sheet-close {
+        width: 24px;
+        height: 24px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #030712;
+    }
+
+    .mobile-bottom-sheet-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px;
+        min-height: 0;
+    }
+
+    .mobile-bottom-sheet-footer {
+        display: flex;
+        gap: 12px;
+        padding: 20px;
+        border-top: 1px solid #e5e7eb;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 1;
+        background: #fff;
+    }
+
+    .mobile-bottom-sheet-btn-secondary {
+        flex: 1;
+        height: 48px;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        color: #030712;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .mobile-bottom-sheet-btn-secondary:hover {
+        background: #f9fafb;
+    }
+
+    .mobile-bottom-sheet-btn-primary {
+        flex: 1;
+        height: 48px;
+        background: #2d71f8;
+        border: none;
+        border-radius: 12px;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .mobile-bottom-sheet-btn-primary:hover:not(:disabled) {
+        background: #2563eb;
+    }
+
+    .mobile-bottom-sheet-btn-primary:active {
+        background: #1e5ae6;
+        transform: scale(0.98);
+    }
+
+    .mobile-bottom-sheet-btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    /* Mobile form styles */
+    .supplier-image-upload-section-mobile {
+        padding: 20px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .supplier-form-section-mobile {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .supplier-form-group-mobile {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .supplier-form-group-mobile label {
+        font-size: 14px;
+        font-weight: 500;
+        color: #374151;
+        margin-bottom: 8px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .supplier-form-group-mobile input,
+    .supplier-form-group-mobile select {
+        height: 44px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        padding: 0 12px;
+        font-size: 16px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        transition: border-color 0.2s;
+    }
+
+    .supplier-form-group-mobile input:focus,
+    .supplier-form-group-mobile select:focus {
+        outline: none;
+        border-color: #2d71f8;
+    }
+
+    /* Spinner styles */
+    .spinner-border-sm {
+        width: 1rem;
+        height: 1rem;
+    }
+
+    .mr-2 {
+        margin-right: 0.5rem;
+    }
+
+    /* Mobile drawer open body styles */
+    body.mobile-drawer-open {
+        overflow: hidden;
+        position: fixed;
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Mobile Responsive Styles */
+    @media (max-width: 768px) {
+        .container-fluid {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        /* Mobile Header Layout */
+        .supplier-page-header {
+            flex-direction: column;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .supplier-page-header-content {
+            width: 100%;
+        }
+
+        /* Show import and add containers on mobile */
+        .supplier-import-container,
+        .supplier-add-container {
+            display: flex;
+            width: 100%;
+        }
+
+        /* Hide desktop import button on mobile */
+        .supplier-import-btn {
+            display: none;
+        }
+
+        /* Mobile button full width */
+        .supplier-import-btn-mobile,
+        .supplier-add-btn {
+            width: 100%;
+        }
+
+        .supplier-content-section {
+            height: auto;
+            min-height: auto;
+        }
+
+        .supplier-nav-container {
+            flex-direction: column;
+            gap: 12px;
+            padding: 16px;
+            /* Reorder elements: import, add, search, show/hide, export */
+            order: 2;
+        }
+
+        .supplier-nav-right {
+            flex-direction: column;
+            width: 100%;
+            gap: 12px;
+        }
+
+        /* Ensure proper ordering on mobile */
+        .supplier-import-container {
+            order: 1;
+        }
+
+        .supplier-add-container {
+            order: 2;
+        }
+
+        .supplier-nav-search {
+            order: 3;
+        }
+
+        .supplier-show-row-container {
+            order: 4;
+        }
+
+        .supplier-export-container {
+            order: 5;
+        }
+
+        .supplier-nav-search {
+            width: 100%;
+        }
+
+        .supplier-show-row-container,
+        .supplier-export-container {
+            width: 100%;
+        }
+
+        .supplier-nav-dropdown-btn {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        /* Hide desktop table on mobile */
+        .supplier-table-wrapper {
+            display: none;
+        }
+
+        /* Mobile Sort/Filter Section */
+        .supplier-mobile-sort-section {
+            display: flex;
+            min-width: 228px;
+            padding: 12px 16px;
+            justify-content: space-between;
+            align-items: center;
+            align-self: stretch;
+            border-bottom: 1px solid #E5E7EB;
+            background: #F9FAFB;
+            flex: 1 0 0;
+        }
+
+        .supplier-mobile-sort-label {
+            color: #6A7282;
+            font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+            letter-spacing: -0.12px;
+        }
+
+        .supplier-mobile-sort-icon {
+            display: flex;
+            width: 16px;
+            height: 16px;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .supplier-mobile-sort-icon svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Show mobile cards on mobile */
+        .supplier-cards-mobile {
+            display: block;
+            width: 100%;
+            padding: 0 16px 16px;
+            margin-top: 16px;
+        }
+
+        .supplier-card-mobile {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .supplier-card-header {
+            display: flex;
+            height: 48px;
+            min-width: 228px;
+            padding: 16px;
+            align-items: center;
+            gap: 12px;
+            align-self: stretch;
+            border-bottom: 1px solid #E5E7EB;
+            cursor: pointer;
+            user-select: none;
+            background: #fff;
+            transition: background 0.2s;
+        }
+
+        .supplier-card-header:hover {
+            background: #f9fafb;
+        }
+
+        .supplier-card-photo {
+            width: 28px;
+            height: 28px;
+            aspect-ratio: 1/1;
+            border-radius: 999px;
+            border: 1px solid #EFEFEF;
+            background: lightgray 50% / cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .supplier-card-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 999px;
+            display: block;
+        }
+
+        .supplier-card-photo svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .supplier-card-name {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 1;
+            flex: 1 0 0;
+            overflow: hidden;
+            color: #030712;
+            text-overflow: ellipsis;
+            font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            letter-spacing: -0.14px;
+            margin: 0;
+        }
+
+        .supplier-card-arrow {
+            display: flex;
+            width: 24px;
+            height: 24px;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .supplier-card-header.expanded .supplier-card-arrow {
+            transform: rotate(180deg);
+        }
+
+        .supplier-card-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: #FFF;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            align-self: stretch;
+        }
+
+        .supplier-card-mobile.expanded .supplier-card-content {
+            max-height: 1000px;
+        }
+
+        .supplier-card-data-row {
+            display: flex;
+            min-width: 152px;
+            padding: 16px;
+            justify-content: space-between;
+            align-items: center;
+            align-self: stretch;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .supplier-card-label {
+            color: #6A7282;
+            font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+            letter-spacing: -0.12px;
+            flex-shrink: 0;
+        }
+
+        .supplier-card-data {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            color: #030712;
+            text-overflow: ellipsis;
+            font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            letter-spacing: -0.14px;
+            text-align: right;
+            flex: 1;
+            margin-left: 16px;
+        }
+
+        .supplier-card-actions-row {
+            display: flex;
+            padding: 16px;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 16px;
+            align-self: stretch;
+            border-bottom: 1px solid #E5E7EB;
+            position: relative;
+        }
+
+        .supplier-card-mobile:last-child .supplier-card-actions-row {
+            border-bottom: none;
+        }
+
+        .supplier-card-action-btn {
+            display: flex;
+            width: 16px;
+            height: 16px;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .supplier-card-action-btn:hover {
+            opacity: 0.7;
+        }
+
+        .supplier-card-actions-menu {
+            position: absolute;
+            bottom: 100%;
+            right: 16px;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 1000;
+            min-width: 150px;
+            margin-bottom: 8px;
+        }
+
+        .supplier-card-action-item {
+            display: block;
+            padding: 12px 16px;
+            color: #030712;
+            text-decoration: none;
+            font-size: 14px;
+            border-bottom: 1px solid #e5e7eb;
+            transition: background 0.2s;
+        }
+
+        .supplier-card-action-item:last-child {
+            border-bottom: none;
+        }
+
+        .supplier-card-action-item:hover {
+            background: #f9fafb;
+        }
+
+        .supplier-pagination-container {
+            flex-direction: column;
+            gap: 16px;
+            padding: 16px;
+            align-items: flex-start;
+        }
+
+        .supplier-pagination-left {
+            width: 100%;
+        }
+
+        .supplier-pagination-middle {
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .supplier-pagination-right {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        /* Hide desktop modals on mobile */
+        #supplier-modal,
+        #editModal,
+        #deleteSupplierModal,
+        #clearDueModal,
+        #importSupplier {
+            display: none !important;
+        }
+    }
 </style>
 @endpush
 
@@ -1981,31 +3070,224 @@
     });
 
     $(document).ready(function() {
+        // Handle Add Supplier button click - show appropriate modal based on screen size
+        $('#supplier-add-btn').on('click', function(e) {
+            e.preventDefault();
+            if ($(window).width() <= 768) {
+                // Mobile: Show bottom sheet drawer
+                $('#supplier-modal-mobile').addClass('show');
+                $('body').addClass('mobile-drawer-open');
+
+                // Initialize selectpickers for mobile drawer
+                setTimeout(function() {
+                    $('#supplier-modal-mobile .supplier-name-input-mobile, #supplier-modal-mobile .supplier-company-input-mobile, #supplier-modal-mobile .supplier-vat-input-mobile, #supplier-modal-mobile .supplier-email-input-mobile, #supplier-modal-mobile .supplier-phone-input-mobile, #supplier-modal-mobile .supplier-address-input-mobile, #supplier-modal-mobile .supplier-city-input-mobile, #supplier-modal-mobile .supplier-state-input-mobile, #supplier-modal-mobile .supplier-postal-input-mobile, #supplier-modal-mobile .supplier-country-input-mobile').each(function() {
+                        // Initialize any selectpickers if needed
+                    });
+                }, 100);
+            } else {
+                // Desktop: Show Bootstrap modal
+                $('#supplier-modal').modal('show');
+            }
+        });
+
+        // Mobile drawer close handlers - Add Supplier
+        $('#supplier-modal-mobile .mobile-bottom-sheet-close, #btn-supplier-cancel-mobile').on('click', function() {
+            $('#supplier-modal-mobile').removeClass('show');
+            $('body').removeClass('mobile-drawer-open');
+            // Reset form
+            $('#supplier-mobile-form')[0].reset();
+            $('#supplier-mobile-image-preview').html('<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="6" width="24" height="20" rx="2" fill="#6A7282"/><path d="M4 12L16 18L28 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        });
+
+        // Close drawer when clicking overlay - Add Supplier
+        $('#supplier-modal-mobile .mobile-bottom-sheet-overlay').on('click', function() {
+            $('#supplier-modal-mobile').removeClass('show');
+            $('body').removeClass('mobile-drawer-open');
+            // Reset form
+            $('#supplier-mobile-form')[0].reset();
+            $('#supplier-mobile-image-preview').html('<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="6" width="24" height="20" rx="2" fill="#6A7282"/><path d="M4 12L16 18L28 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        });
+
+        // Mobile drawer form submission - Add Supplier
+        $('#supplier-mobile-form').on('submit', function(e) {
+            e.preventDefault();
+
+            var $submitBtn = $('#btn-supplier-submit-mobile');
+
+            // Disable button and show loading state
+            $submitBtn.prop('disabled', true)
+                      .css('opacity', '0.6')
+                      .html('<span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>Saving...');
+
+            var formData = new FormData(this);
+
+            $.ajax({
+                url: '{{ route("supplier.store") }}',
+                method: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    // Close drawer
+                    $('#supplier-modal-mobile').removeClass('show');
+                    $('body').removeClass('mobile-drawer-open');
+                    // Reset form
+                    $('#supplier-mobile-form')[0].reset();
+                    $('#supplier-mobile-image-preview').html('<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="6" width="24" height="20" rx="2" fill="#6A7282"/><path d="M4 12L16 18L28 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+                    // Refresh page to show new supplier
+                    location.reload();
+                },
+                error: function(xhr) {
+                    // Re-enable button
+                    $submitBtn.prop('disabled', false)
+                              .css('opacity', '1')
+                              .html('{{__('Add New Supplier')}}');
+
+                    // Handle validation errors
+                    if (xhr.status === 422) {
+                        var errors = xhr.responseJSON.errors;
+                        var errorMessages = [];
+                        for (var field in errors) {
+                            errorMessages.push(errors[field][0]);
+                        }
+                        alert('Validation Error:\n' + errorMessages.join('\n'));
+                    } else {
+                        alert('An error occurred while saving the supplier.');
+                    }
+                }
+            });
+        });
+
+        // Edit Supplier Mobile Drawer Close Handlers
+        $('#edit-supplier-modal-mobile .mobile-bottom-sheet-close, #btn-edit-supplier-cancel-mobile').on('click', function() {
+            $('#edit-supplier-modal-mobile').removeClass('show');
+            $('body').removeClass('mobile-drawer-open');
+        });
+
+        // Close edit drawer when clicking overlay
+        $('#edit-supplier-modal-mobile .mobile-bottom-sheet-overlay').on('click', function() {
+            $('#edit-supplier-modal-mobile').removeClass('show');
+            $('body').removeClass('mobile-drawer-open');
+        });
+
+        // Edit Supplier Mobile Form Submission
+        $('#edit-supplier-mobile-form').on('submit', function(e) {
+            e.preventDefault();
+
+            var $submitBtn = $('#btn-edit-supplier-submit-mobile');
+
+            // Disable button and show loading state
+            $submitBtn.prop('disabled', true)
+                      .css('opacity', '0.6')
+                      .html('<span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>Saving...');
+
+            var formData = new FormData(this);
+
+            $.ajax({
+                url: $(this).attr('action'),
+                method: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    // Close drawer
+                    $('#edit-supplier-modal-mobile').removeClass('show');
+                    $('body').removeClass('mobile-drawer-open');
+                    // Refresh page to show updated supplier
+                    location.reload();
+                },
+                error: function(xhr) {
+                    // Re-enable button
+                    $submitBtn.prop('disabled', false)
+                              .css('opacity', '1')
+                              .html('{{__('Save Changes')}}');
+
+                    // Handle validation errors
+                    if (xhr.status === 422) {
+                        var errors = xhr.responseJSON.errors;
+                        var errorMessages = [];
+                        for (var field in errors) {
+                            errorMessages.push(errors[field][0]);
+                        }
+                        alert('Validation Error:\n' + errorMessages.join('\n'));
+                    } else {
+                        alert('An error occurred while updating the supplier.');
+                    }
+                }
+            });
+        });
+
+        // Delete Supplier Mobile Drawer Close Handlers
+        $('#delete-supplier-modal-mobile .mobile-bottom-sheet-close, #delete-supplier-cancel-mobile').on('click', function() {
+            $('#delete-supplier-modal-mobile').removeClass('show');
+            $('body').removeClass('mobile-drawer-open');
+        });
+
+        // Close delete drawer when clicking overlay
+        $('#delete-supplier-modal-mobile .mobile-bottom-sheet-overlay').on('click', function() {
+            $('#delete-supplier-modal-mobile').removeClass('show');
+            $('body').removeClass('mobile-drawer-open');
+        });
+
+        // Delete Supplier Confirmation on Mobile
+        $('#delete-supplier-confirm-mobile').on('click', function() {
+            var href = $(this).data('href');
+            if (href) {
+                // Close drawer
+                $('#delete-supplier-modal-mobile').removeClass('show');
+                $('body').removeClass('mobile-drawer-open');
+
+                // Create and submit form for DELETE request
+                var form = $('<form>', {
+                    'method': 'POST',
+                    'action': href
+                });
+                form.append($('<input>', {
+                    'type': 'hidden',
+                    'name': '_method',
+                    'value': 'DELETE'
+                }));
+                form.append($('<input>', {
+                    'type': 'hidden',
+                    'name': '_token',
+                    'value': $('meta[name="csrf-token"]').attr('content')
+                }));
+                $('body').append(form);
+                form.submit();
+            }
+        });
+
         // Add blur backdrop class when supplier modal is shown
         $('#supplier-modal').on('shown.bs.modal', function() {
             $('.modal-backdrop').addClass('supplier-modal-backdrop');
         });
-        
+
         $('#supplier-modal').on('hidden.bs.modal', function() {
             $('.modal-backdrop').removeClass('supplier-modal-backdrop');
             $('#supplier-modal form')[0].reset();
             $('.supplier-image-avatar').html('<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="6" width="24" height="20" rx="2" fill="#6A7282"/><path d="M4 12L16 18L28 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
         });
-        
+
         // Edit Modal backdrop blur
         $('#editModal').on('shown.bs.modal', function() {
             $('.modal-backdrop').addClass('supplier-modal-backdrop');
         });
-        
+
         $('#editModal').on('hidden.bs.modal', function() {
             $('.modal-backdrop').removeClass('supplier-modal-backdrop');
         });
-        
+
         // Delete Modal backdrop blur
         $('#deleteSupplierModal').on('shown.bs.modal', function() {
             $('.modal-backdrop').addClass('supplier-modal-backdrop');
         });
-        
+
         $('#deleteSupplierModal').on('hidden.bs.modal', function() {
             $('.modal-backdrop').removeClass('supplier-modal-backdrop');
         });
@@ -2030,6 +3312,32 @@
                 var reader = new FileReader();
                 reader.onload = function(e) {
                     var avatar = $('#edit-supplier-image-preview');
+                    avatar.html('<img src="' + e.target.result + '" style="width: 100%; height: 100%; object-fit: cover;">');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Image preview functionality for mobile add modal
+        $('#supplier-mobile-image-upload').on('change', function(e) {
+            var file = e.target.files[0];
+            if (file) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    var avatar = $('#supplier-mobile-image-preview');
+                    avatar.html('<img src="' + e.target.result + '" style="width: 100%; height: 100%; object-fit: cover;">');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Image preview functionality for mobile edit modal
+        $('#edit-supplier-mobile-image-upload').on('change', function(e) {
+            var file = e.target.files[0];
+            if (file) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    var avatar = $('#edit-supplier-mobile-image-preview');
                     avatar.html('<img src="' + e.target.result + '" style="width: 100%; height: 100%; object-fit: cover;">');
                 };
                 reader.readAsDataURL(file);
@@ -2197,36 +3505,69 @@
         $(document).on('click', '.supplier-action-edit', function(e) {
             e.stopPropagation();
             var supplierId = $(this).data('supplier-id');
-            
+
             $(this).closest('.supplier-action-menu-dropdown').removeClass('show');
-            
-            // Populate edit modal with data
-            $("#editModal input[name='supplier_id']").val(supplierId);
-            $("#editModal input[name='name']").val($(this).data('name'));
-            $("#editModal input[name='company_name']").val($(this).data('company-name'));
-            $("#editModal input[name='vat_number']").val($(this).data('vat-number') || '');
-            $("#editModal input[name='email']").val($(this).data('email'));
-            $("#editModal input[name='phone_number']").val($(this).data('phone-number'));
-            $("#editModal input[name='address']").val($(this).data('address') || '');
-            $("#editModal input[name='city']").val($(this).data('city') || '');
-            $("#editModal input[name='state']").val($(this).data('state') || '');
-            $("#editModal input[name='postal_code']").val($(this).data('postal-code') || '');
-            $("#editModal input[name='country']").val($(this).data('country') || '');
-            
-            // Set image preview
-            var imageUrl = $(this).data('image');
-            if (imageUrl) {
-                $('#edit-supplier-image-preview').html('<img src="' + imageUrl + '" style="width: 100%; height: 100%; object-fit: cover;">');
+
+            if ($(window).width() <= 768) {
+                // Mobile: Show bottom sheet drawer
+                // Populate edit mobile form
+                $("#edit-supplier-id-mobile").val(supplierId);
+                $("#edit-supplier-name-mobile").val($(this).data('name'));
+                $("#edit-supplier-company-mobile").val($(this).data('company-name'));
+                $("#edit-supplier-vat-mobile").val($(this).data('vat-number') || '');
+                $("#edit-supplier-email-mobile").val($(this).data('email'));
+                $("#edit-supplier-phone-mobile").val($(this).data('phone-number'));
+                $("#edit-supplier-address-mobile").val($(this).data('address') || '');
+                $("#edit-supplier-city-mobile").val($(this).data('city') || '');
+                $("#edit-supplier-state-mobile").val($(this).data('state') || '');
+                $("#edit-supplier-postal-mobile").val($(this).data('postal-code') || '');
+                $("#edit-supplier-country-mobile").val($(this).data('country') || '');
+
+                // Set image preview
+                var imageUrl = $(this).data('image');
+                if (imageUrl) {
+                    $('#edit-supplier-mobile-image-preview').html('<img src="' + imageUrl + '" style="width: 100%; height: 100%; object-fit: cover;">');
+                } else {
+                    $('#edit-supplier-mobile-image-preview').html('<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="6" width="24" height="20" rx="2" fill="#6A7282"/><path d="M4 12L16 18L28 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+                }
+
+                // Update form action with correct supplier ID
+                var mobileForm = $('#edit-supplier-mobile-form');
+                var actionUrl = mobileForm.attr('action').replace(/\/\d+$/, '') + '/' + supplierId;
+                mobileForm.attr('action', actionUrl);
+
+                $('#edit-supplier-modal-mobile').addClass('show');
+                $('body').addClass('mobile-drawer-open');
             } else {
-                $('#edit-supplier-image-preview').html('<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="6" width="24" height="20" rx="2" fill="#6A7282"/><path d="M4 12L16 18L28 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+                // Desktop: Show Bootstrap modal
+                // Populate edit modal with data
+                $("#editModal input[name='supplier_id']").val(supplierId);
+                $("#editModal input[name='name']").val($(this).data('name'));
+                $("#editModal input[name='company_name']").val($(this).data('company-name'));
+                $("#editModal input[name='vat_number']").val($(this).data('vat-number') || '');
+                $("#editModal input[name='email']").val($(this).data('email'));
+                $("#editModal input[name='phone_number']").val($(this).data('phone-number'));
+                $("#editModal input[name='address']").val($(this).data('address') || '');
+                $("#editModal input[name='city']").val($(this).data('city') || '');
+                $("#editModal input[name='state']").val($(this).data('state') || '');
+                $("#editModal input[name='postal_code']").val($(this).data('postal-code') || '');
+                $("#editModal input[name='country']").val($(this).data('country') || '');
+
+                // Set image preview
+                var imageUrl = $(this).data('image');
+                if (imageUrl) {
+                    $('#edit-supplier-image-preview').html('<img src="' + imageUrl + '" style="width: 100%; height: 100%; object-fit: cover;">');
+                } else {
+                    $('#edit-supplier-image-preview').html('<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="6" width="24" height="20" rx="2" fill="#6A7282"/><path d="M4 12L16 18L28 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+                }
+
+                // Update form action with correct supplier ID
+                var form = $('#editModal form');
+                var actionUrl = form.attr('action').replace(/\/\d+$/, '') + '/' + supplierId;
+                form.attr('action', actionUrl);
+
+                $('#editModal').modal('show');
             }
-            
-            // Update form action with correct supplier ID
-            var form = $('#editModal form');
-            var actionUrl = form.attr('action').replace(/\/\d+$/, '') + '/' + supplierId;
-            form.attr('action', actionUrl);
-            
-            $('#editModal').modal('show');
         });
         
         // Supplier Due Report Action
@@ -2284,17 +3625,43 @@
             var supplierCompany = $(this).data('supplier-company');
             var supplierEmail = $(this).data('supplier-email');
             var supplierPhone = $(this).data('supplier-phone');
-            
+
             $(this).closest('.supplier-action-menu-dropdown').removeClass('show');
-            
-            $('#delete-supplier-name').text(supplierName || '');
-            $('#delete-supplier-company').text(supplierCompany || 'N/A');
-            $('#delete-supplier-email').text(supplierEmail || 'N/A');
-            $('#delete-supplier-phone').text(supplierPhone || 'N/A');
-            
-            $('#delete-supplier-confirm-btn').data('href', href).data('supplier-id', supplierId);
-            
-            $('#deleteSupplierModal').modal('show');
+
+            if ($(window).width() <= 768) {
+                // Mobile: Show bottom sheet drawer
+                // Populate delete mobile drawer
+                $('#delete-supplier-name-mobile').text(supplierName || '');
+                $('#delete-supplier-company-mobile').text(supplierCompany || 'N/A');
+                $('#delete-supplier-email-mobile').text(supplierEmail || 'N/A');
+                $('#delete-supplier-phone-mobile').text(supplierPhone || 'N/A');
+
+                // Set image preview
+                var imageUrl = $(this).data('image');
+                if (imageUrl) {
+                    $('#delete-supplier-photo-img-mobile').attr('src', imageUrl).show();
+                    $('#delete-supplier-photo-placeholder-mobile').hide();
+                } else {
+                    $('#delete-supplier-photo-img-mobile').hide();
+                    $('#delete-supplier-photo-placeholder-mobile').show();
+                }
+
+                // Store delete URL for confirmation
+                $('#delete-supplier-confirm-mobile').data('href', href);
+
+                $('#delete-supplier-modal-mobile').addClass('show');
+                $('body').addClass('mobile-drawer-open');
+            } else {
+                // Desktop: Show Bootstrap modal
+                $('#delete-supplier-name').text(supplierName || '');
+                $('#delete-supplier-company').text(supplierCompany || 'N/A');
+                $('#delete-supplier-email').text(supplierEmail || 'N/A');
+                $('#delete-supplier-phone').text(supplierPhone || 'N/A');
+
+                $('#delete-supplier-confirm-btn').data('href', href).data('supplier-id', supplierId);
+
+                $('#deleteSupplierModal').modal('show');
+            }
         });
         
         // Delete Supplier Confirmation
@@ -2661,6 +4028,192 @@
 
     if(all_permission.indexOf("suppliers-delete") == -1)
         $('.buttons-delete').addClass('d-none');
+
+    // Toggle supplier card expand/collapse on mobile
+    function toggleSupplierCard(headerElement) {
+        const card = headerElement.closest('.supplier-card-mobile');
+        const isExpanded = card.classList.contains('expanded');
+
+        // Close any open action menus
+        document.querySelectorAll('.supplier-card-actions-menu').forEach(menu => {
+            menu.style.display = 'none';
+        });
+
+        if (isExpanded) {
+            card.classList.remove('expanded');
+            headerElement.classList.remove('expanded');
+        } else {
+            card.classList.add('expanded');
+            headerElement.classList.add('expanded');
+        }
+    }
+
+    // Toggle supplier card actions menu
+    function toggleSupplierCardActions(buttonElement) {
+        const menu = buttonElement.nextElementSibling;
+        const isVisible = menu.style.display === 'block';
+
+        // Close all other menus
+        document.querySelectorAll('.supplier-card-actions-menu').forEach(m => {
+            m.style.display = 'none';
+        });
+
+        if (!isVisible) {
+            menu.style.display = 'block';
+
+            // Close menu when clicking outside
+            setTimeout(() => {
+                const closeMenu = (e) => {
+                    if (!menu.contains(e.target) && !buttonElement.contains(e.target)) {
+                        menu.style.display = 'none';
+                        document.removeEventListener('click', closeMenu);
+                    }
+                };
+                document.addEventListener('click', closeMenu);
+            }, 0);
+        }
+    }
+
+    // Handle edit action from mobile card
+    $(document).on('click', '.supplier-cards-mobile .supplier-card-action-item.supplier-action-edit', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        var supplierId = $(this).data('supplier-id');
+        var name = $(this).data('name');
+        var companyName = $(this).data('company-name');
+        var vatNumber = $(this).data('vat-number');
+        var email = $(this).data('email');
+        var phoneNumber = $(this).data('phone-number');
+        var address = $(this).data('address');
+        var city = $(this).data('city');
+        var state = $(this).data('state');
+        var postalCode = $(this).data('postal-code');
+        var country = $(this).data('country');
+        var image = $(this).data('image');
+
+        // Close menu
+        $(this).closest('.supplier-card-actions-menu').hide();
+
+        // Populate edit mobile form
+        $("#edit-supplier-id-mobile").val(supplierId);
+        $("#edit-supplier-name-mobile").val(name);
+        $("#edit-supplier-company-mobile").val(companyName);
+        $("#edit-supplier-vat-mobile").val(vatNumber || '');
+        $("#edit-supplier-email-mobile").val(email);
+        $("#edit-supplier-phone-mobile").val(phoneNumber);
+        $("#edit-supplier-address-mobile").val(address || '');
+        $("#edit-supplier-city-mobile").val(city || '');
+        $("#edit-supplier-state-mobile").val(state || '');
+        $("#edit-supplier-postal-mobile").val(postalCode || '');
+        $("#edit-supplier-country-mobile").val(country || '');
+
+        // Set image preview
+        if (image) {
+            $('#edit-supplier-mobile-image-preview').html('<img src="' + image + '" style="width: 100%; height: 100%; object-fit: cover;">');
+        } else {
+            $('#edit-supplier-mobile-image-preview').html('<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="6" width="24" height="20" rx="2" fill="#6A7282"/><path d="M4 12L16 18L28 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+
+        // Update form action with correct supplier ID
+        var mobileForm = $('#edit-supplier-mobile-form');
+        var actionUrl = mobileForm.attr('action').replace(/\/\d+$/, '') + '/' + supplierId;
+        mobileForm.attr('action', actionUrl);
+
+        $('#edit-supplier-modal-mobile').addClass('show');
+        $('body').addClass('mobile-drawer-open');
+    });
+
+    // Handle delete action from mobile card
+    $(document).on('click', '.supplier-cards-mobile .supplier-card-action-item.supplier-action-delete', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        var href = $(this).data('href');
+        var supplierId = $(this).data('supplier-id');
+        var supplierName = $(this).data('supplier-name');
+        var supplierCompany = $(this).data('supplier-company');
+        var supplierEmail = $(this).data('supplier-email');
+        var supplierPhone = $(this).data('supplier-phone');
+        var image = $(this).data('image');
+
+        // Close menu
+        $(this).closest('.supplier-card-actions-menu').hide();
+
+        // Populate delete mobile drawer
+        $('#delete-supplier-name-mobile').text(supplierName || '');
+        $('#delete-supplier-company-mobile').text(supplierCompany || 'N/A');
+        $('#delete-supplier-email-mobile').text(supplierEmail || 'N/A');
+        $('#delete-supplier-phone-mobile').text(supplierPhone || 'N/A');
+
+        // Set image preview
+        if (image) {
+            $('#delete-supplier-photo-img-mobile').attr('src', image).show();
+            $('#delete-supplier-photo-placeholder-mobile').hide();
+        } else {
+            $('#delete-supplier-photo-img-mobile').hide();
+            $('#delete-supplier-photo-placeholder-mobile').show();
+        }
+
+        // Store delete URL for confirmation
+        $('#delete-supplier-confirm-mobile').data('href', href);
+
+        $('#delete-supplier-modal-mobile').addClass('show');
+        $('body').addClass('mobile-drawer-open');
+    });
+
+    // Handle supplier due report action from mobile card
+    $(document).on('click', '.supplier-cards-mobile .supplier-card-action-item.supplier-action-report', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        var supplierId = $(this).data('supplier-id');
+
+        // Close menu
+        $(this).closest('.supplier-card-actions-menu').hide();
+
+        // Create and submit form for supplier due report
+        var form = $('<form>', {
+            'method': 'POST',
+            'action': '{{route("report.supplierDueByDate")}}'
+        });
+        form.append($('<input>', {
+            'type': 'hidden',
+            'name': '_token',
+            'value': $('meta[name="csrf-token"]').attr('content')
+        }));
+        form.append($('<input>', {
+            'type': 'hidden',
+            'name': 'start_date',
+            'value': '{{date("Y-m-d", strtotime("-30 year"))}}'
+        }));
+        form.append($('<input>', {
+            'type': 'hidden',
+            'name': 'end_date',
+            'value': '{{date("Y-m-d")}}'
+        }));
+        form.append($('<input>', {
+            'type': 'hidden',
+            'name': 'supplier_id',
+            'value': supplierId
+        }));
+        $('body').append(form);
+        form.submit();
+    });
+
+    // Handle clear due action from mobile card
+    $(document).on('click', '.supplier-cards-mobile .supplier-card-action-item.supplier-action-clear-due', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        var supplierId = $(this).data('supplier-id');
+
+        // Close menu
+        $(this).closest('.supplier-card-actions-menu').hide();
+
+        $("#clearDueModal input[name='supplier_id']").val(supplierId);
+        $('#clearDueModal').modal('show');
+    });
 
 </script>
 @endpush
