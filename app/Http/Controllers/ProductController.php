@@ -72,7 +72,8 @@ class ProductController extends Controller
             foreach($custom_fields as $fieldName) {
                 $field_name[] = str_replace(" ", "_", strtolower($fieldName));
             }
-            return view('backend.product.index', compact('warehouse_id','all_permission', 'role_id', 'numberOfProduct', 'custom_fields', 'field_name','lims_warehouse_list', 'lims_category_list', 'lims_brand_list', 'lims_unit_list', 'lims_tax_list'));
+            $lims_product_all = Product::with('category', 'brand', 'unit', 'tax')->where('is_active', true)->get();
+            return view('backend.product.index', compact('lims_product_all', 'warehouse_id','all_permission', 'role_id', 'numberOfProduct', 'custom_fields', 'field_name','lims_warehouse_list', 'lims_category_list', 'lims_brand_list', 'lims_unit_list', 'lims_tax_list'));
         }
         else
             return redirect()->back()->with('not_permitted', __('db.Sorry! You are not allowed to access this module'));

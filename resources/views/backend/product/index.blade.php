@@ -303,6 +303,123 @@
             <!-- Product List Content -->
             <div class="product-content-section" id="product-list-content">
                 <div class="product-table-wrapper">
+                <div class="product-cards-mobile">
+                    @foreach($lims_product_all as $product)
+                    <div class="product-card-mobile" data-product-id="{{ $product->id }}">
+                        <div class="product-card-header" onclick="toggleProductCard(this)">
+                            <div class="product-card-photo">
+                                @php
+                                    $images = explode(",", $product->image);
+                                    $product_image = $images[0];
+                                @endphp
+                                @if($product_image && $product_image != 'zummXD2dvAtI.png')
+                                    <img src="{{ url('images/product/small', $product_image) }}" alt="{{ $product->name }}">
+                                @else
+                                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="6" width="24" height="20" rx="2" fill="#6A7282"/><path d="M4 12L16 18L28 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                @endif
+                            </div>
+                            <span class="product-card-name">{{ $product->name }}</span>
+                            <div class="product-card-arrow">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M6 9L12 15L18 9" stroke="#6A7282" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="product-card-content">
+                            <div class="product-card-data-row">
+                                <span class="product-card-label">{{ __('db.Code') }}</span>
+                                <span class="product-card-data">{{ $product->code }}</span>
+                            </div>
+                            <div class="product-card-data-row">
+                                <span class="product-card-label">{{ __('db.Brand') }}</span>
+                                <span class="product-card-data">{{ optional($product->brand)->title ?? 'N/A' }}</span>
+                            </div>
+                            <div class="product-card-data-row">
+                                <span class="product-card-label">{{ __('db.category') }}</span>
+                                <span class="product-card-data">{{ optional($product->category)->name ?? 'N/A' }}</span>
+                            </div>
+                             <div class="product-card-data-row">
+                                <span class="product-card-label">{{ __('db.Quantity') }}</span>
+                                <span class="product-card-data">{{ $product->qty }}</span>
+                            </div>
+                            @if($product->unit)
+                            <div class="product-card-data-row">
+                                <span class="product-card-label">{{ __('db.Unit') }}</span>
+                                <span class="product-card-data">{{ $product->unit->unit_name }}</span>
+                            </div>
+                            @endif
+                            <div class="product-card-data-row">
+                                <span class="product-card-label">{{ __('db.Price') }}</span>
+                                <span class="product-card-data">{{ $product->price }}</span>
+                            </div>
+                            <div class="product-card-data-row">
+                                <span class="product-card-label">{{ __('db.Cost') }}</span>
+                                <span class="product-card-data">{{ $product->cost }}</span>
+                            </div>
+                            <div class="product-card-actions-row">
+                                <div class="product-action-menu-container" style="position: relative;">
+                                   <button class="product-card-action-btn product-card-action-menu-btn" onclick="toggleProductCardActions(this)">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M8 8.66667C8.36819 8.66667 8.66667 8.36819 8.66667 8C8.66667 7.63181 8.36819 7.33333 8 7.33333C7.63181 7.33333 7.33333 7.63181 7.33333 8C7.33333 8.36819 7.63181 8.66667 8 8.66667Z" stroke="#030712" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M13.3333 8.66667C13.7015 8.66667 14 8.36819 14 8C14 7.63181 13.7015 7.33333 13.3333 7.33333C12.9651 7.33333 12.6667 7.63181 12.6667 8C12.6667 8.36819 12.9651 8.66667 13.3333 8.66667Z" stroke="#030712" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M2.66667 8.66667C3.03486 8.66667 3.33333 8.36819 3.33333 8C3.33333 7.63181 3.03486 7.33333 2.66667 7.33333C2.29848 7.33333 2 7.63181 2 8C2 8.36819 2.29848 8.66667 2.66667 8.66667Z" stroke="#030712" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                   </button>
+                                   <div class="product-card-actions-menu" style="display: none;">
+                                        @if(in_array("products-edit", $all_permission))
+                                            <a href="{{ route('products.edit', $product->id) }}" class="product-card-action-item">{{ __('db.edit') }}</a>
+                                        @endif
+                                        @php
+                                            $jsproduct = [
+                                                $product->type,
+                                                $product->name,
+                                                $product->code,
+                                                optional($product->brand)->title ?? 'N/A',
+                                                optional($product->category)->name ?? 'N/A',
+                                                optional($product->unit)->unit_name ?? 'N/A',
+                                                $product->cost,
+                                                $product->price,
+                                                optional($product->tax)->name ?? 'N/A',
+                                                $product->tax_method == 1 ? __('db.Exclusive') : __('db.Inclusive'),
+                                                $product->alert_quantity,
+                                                $product->product_details,
+                                                $product->id,
+                                                $product->product_list,
+                                                $product->variant_list,
+                                                $product->qty_list,
+                                                $product->price_list,
+                                                $product->qty,
+                                                $product_image ?? '',
+                                                $product->is_variant ?? 0
+                                            ];
+                                        @endphp
+                                         <div class="product-card-action-item product-action-view-mobile" data-product='@json($jsproduct)' data-image="{{ $product_image ?? '' }}">{{ __('db.View') }}</div>
+                                        @if(in_array("product_history", $all_permission))
+                                            <form action="{{ route('products.history') }}" method="GET" style="margin:0;">
+                                                <input type="hidden" name="product_id" value="{{ $product->id }}" />
+                                                <button type="submit" class="product-card-action-item" style="width:100%; text-align:left; background:none; border:none; padding:12px 16px;">{{ __('db.Product History') }}</button>
+                                            </form>
+                                        @endif
+                                        @if(in_array("print_barcode", $all_permission))
+                                            <form action="{{ route('product.printBarcode') }}" method="GET" style="margin:0;">
+                                                <input type="hidden" name="data" value="{{ $product->code . ' (' . $product->name . ')' }}" />
+                                                <button type="submit" class="product-card-action-item" style="width:100%; text-align:left; background:none; border:none; padding:12px 16px;">{{ __('db.print_barcode') }}</button>
+                                            </form>
+                                        @endif
+                                        @if(in_array("products-delete", $all_permission))
+                                        <form action="{{ route('products.destroy', $product->id) }}" method="POST" style="margin:0;">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="product-card-action-item" style="width:100%; text-align:left; background:none; border:none; padding:12px 16px;" onclick="return confirmDelete()">{{ __('db.delete') }}</button>
+                                        </form>
+                                        @endif
+                                   </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
                     <div class="table-responsive">
         <table id="product-data-table" class="table product-list modern-table" style="width: 100%">
             <thead>
@@ -365,6 +482,56 @@
         </div>
     </div>
 </section>
+
+<!-- Mobile Bottom Sheet Modal - Actions -->
+<div class="mobile-bottom-sheet" id="mobile-product-actions-drawer">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">Product Actions</h3>
+            <button type="button" class="mobile-bottom-sheet-close" onclick="closeMobileBottomSheet('mobile-product-actions-drawer')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body">
+            <div id="mobile-actions-container">
+                <!-- Actions will be dynamically injected here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Delete Confirmation Drawer -->
+<div class="mobile-bottom-sheet" id="mobile-delete-confirm-drawer">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">Confirm Delete</h3>
+            <button type="button" class="mobile-bottom-sheet-close" onclick="closeMobileBottomSheet('mobile-delete-confirm-drawer')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body" style="text-align: center; padding: 24px;">
+            <div style="margin-bottom: 24px;">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="64" height="64" rx="32" fill="#FEE2E2"/>
+                    <path d="M32 20V32M32 44H32.01M54 32C54 44.1503 44.1503 54 32 54C19.8497 54 10 44.1503 10 32C10 19.8497 19.8497 10 32 10C44.1503 10 54 19.8497 54 32Z" stroke="#D54033" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h4 style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">Are you sure?</h4>
+            <p style="color: #6A7282; margin-bottom: 24px;">This action cannot be undone. This product will be permanently deleted.</p>
+            <div style="display: flex; gap: 12px;">
+                <button type="button" class="mobile-filter-reset-btn" onclick="closeMobileBottomSheet('mobile-delete-confirm-drawer')" style="flex: 1;">Cancel</button>
+                <button type="button" class="mobile-filter-apply-btn" id="confirm-delete-mobile-btn" style="flex: 1; background: #D54033; box-shadow: 0 0 0 1px #D54033, 0 0 0 2px #B22E23, 0 5px 2px 0 rgba(16, 24, 40, 0.05);">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 <!-- Mobile Bottom Sheet Modal - Show Row -->
 <div class="mobile-bottom-sheet" id="mobile-show-row-modal">
@@ -1218,6 +1385,105 @@
 @endsection
 @push('scripts')
 <script>
+    function toggleProductCard(headerElement) {
+        const card = headerElement.closest('.product-card-mobile');
+        const isExpanded = card.classList.contains('expanded');
+
+        // Close any open action menus
+        // document.querySelectorAll('.product-card-actions-menu').forEach(menu => {
+        //     menu.style.display = 'none';
+        // });
+
+        if (isExpanded) {
+            card.classList.remove('expanded');
+            headerElement.classList.remove('expanded');
+        } else {
+            card.classList.add('expanded');
+            headerElement.classList.add('expanded');
+        }
+    }
+
+    function openMobileBottomSheet(id) {
+        $(`#${id}`).addClass('show');
+        $('body').css('overflow', 'hidden');
+    }
+
+    function closeMobileBottomSheet(id) {
+        $(`#${id}`).removeClass('show');
+        if ($('.mobile-bottom-sheet.show').length === 0) {
+            $('body').css('overflow', '');
+        }
+    }
+
+    $('.mobile-bottom-sheet-overlay, .mobile-bottom-sheet-close').on('click', function() {
+        closeMobileBottomSheet($(this).closest('.mobile-bottom-sheet').attr('id'));
+    });
+
+    function toggleProductCardActions(buttonElement) {
+        event.stopPropagation();
+        
+        if (window.innerWidth <= 767) {
+            const actionsMenu = $(buttonElement).next('.product-card-actions-menu');
+            const actionsHtml = actionsMenu.html();
+            $('#mobile-actions-container').html(actionsHtml);
+            
+            // Re-bind click events for the items in the drawer
+            $('#mobile-actions-container .product-action-view-mobile').on('click', function() {
+                var product = $(this).data('product');
+                var image = $(this).data('image');
+                closeMobileBottomSheet('mobile-product-actions-drawer');
+                productDetails(product, image);
+            });
+
+            // Handle delete confirmation in drawer
+            $('#mobile-actions-container form button').filter(function() {
+                return $(this).text().trim().toLowerCase() === 'delete';
+            }).on('click', function(e) {
+                e.preventDefault();
+                const form = $(this).closest('form');
+                closeMobileBottomSheet('mobile-product-actions-drawer');
+                openMobileConfirmDelete(form);
+            });
+
+            openMobileBottomSheet('mobile-product-actions-drawer');
+        } else {
+            const menu = buttonElement.nextElementSibling;
+            const isVisible = menu.style.display === 'block';
+
+            document.querySelectorAll('.product-card-actions-menu').forEach(m => {
+                m.style.display = 'none';
+            });
+
+            if (!isVisible) {
+                menu.style.display = 'block';
+                setTimeout(() => {
+                    const closeMenu = (e) => {
+                        if (!menu.contains(e.target) && !buttonElement.contains(e.target)) {
+                            menu.style.display = 'none';
+                            document.removeEventListener('click', closeMenu);
+                        }
+                    };
+                    document.addEventListener('click', closeMenu);
+                }, 0);
+            }
+        }
+    }
+
+    function openMobileConfirmDelete(form) {
+        openMobileBottomSheet('mobile-delete-confirm-drawer');
+        $('#confirm-delete-mobile-btn').off('click').on('click', function() {
+            form.submit();
+        });
+    }
+
+    $(document).on('click', '.product-action-view-mobile', function(e) {
+        e.stopPropagation();
+        var product = $(this).data('product');
+        var image = $(this).data('image');
+        $(this).closest('.product-card-actions-menu').hide();
+        productDetails(product, image);
+    });
+
 
     $("ul#product").siblings('a').attr('aria-expanded','true');
     $("ul#product").addClass("show");
@@ -8300,5 +8566,243 @@
             display: none !important;
         }
     }
+        /* Mobile Cards Style */
+        .product-cards-mobile {
+            display: none;
+            width: 100%;
+            padding: 0;
+            margin-top: 16px;
+        }
+
+        .product-card-mobile {
+            background: #fff;
+            border-bottom: 1px solid #e5e7eb;
+            border-left: none;
+            border-right: none;
+            border-radius: 0;
+            margin-bottom: 0px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .product-card-mobile:first-child {
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .product-card-header {
+            display: flex;
+            height: 48px;
+            min-width: 228px;
+            padding: 16px;
+            align-items: center;
+            gap: 12px;
+            align-self: stretch;
+            border-bottom: 1px solid #E5E7EB;
+            cursor: pointer;
+            user-select: none;
+            background: #fff;
+            transition: background 0.2s;
+        }
+
+        .product-card-header:hover {
+            background: #f9fafb;
+        }
+
+        .product-card-photo {
+            width: 28px;
+            height: 28px;
+            aspect-ratio: 1/1;
+            border-radius: 999px;
+            border: 1px solid #EFEFEF;
+            background: lightgray 50% / cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .product-card-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 999px;
+            display: block;
+        }
+
+        .product-card-name {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 1;
+            flex: 1 0 0;
+            overflow: hidden;
+            color: #030712;
+            text-overflow: ellipsis;
+            font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            letter-spacing: -0.14px;
+            margin: 0;
+        }
+
+        .product-card-arrow {
+            display: flex;
+            width: 24px;
+            height: 24px;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card-header.expanded .product-card-arrow {
+            transform: rotate(180deg);
+        }
+
+        .product-card-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: #FFF;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            align-self: stretch;
+        }
+
+        .product-card-mobile.expanded .product-card-content {
+            max-height: 1000px;
+        }
+
+        .product-card-data-row {
+            display: flex;
+            min-width: 152px;
+            padding: 16px;
+            justify-content: space-between;
+            align-items: center;
+            align-self: stretch;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .product-card-label {
+            color: #6A7282;
+            font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+            letter-spacing: -0.12px;
+            flex-shrink: 0;
+        }
+
+        .product-card-data {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            color: #030712;
+            text-overflow: ellipsis;
+            font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            letter-spacing: -0.14px;
+            text-align: right;
+            flex: 1;
+            margin-left: 16px;
+        }
+
+        .product-card-actions-row {
+            display: flex;
+            padding: 16px;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 16px;
+            align-self: stretch;
+            border-bottom: 1px solid #E5E7EB;
+            position: relative;
+        }
+
+        .product-card-mobile:last-child .product-card-actions-row {
+            border-bottom: none;
+        }
+
+        .product-card-action-btn {
+            display: flex;
+            width: 16px;
+            height: 16px;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .product-card-action-btn:hover {
+            opacity: 0.7;
+        }
+
+        .product-card-actions-menu {
+            position: absolute;
+            bottom: 100%;
+            right: 0;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 1000;
+            min-width: 150px;
+            margin-bottom: 8px;
+        }
+
+        .product-card-action-item {
+            display: block;
+            padding: 12px 16px;
+            color: #030712;
+            text-decoration: none;
+            font-size: 14px;
+            border-bottom: 1px solid #e5e7eb;
+            transition: background 0.2s;
+        }
+
+        .product-card-action-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-card-action-item:hover {
+            background: #f9fafb;
+        }
+
+        @media screen and (max-width: 767px) {
+            .product-card-actions-menu { display: none !important; }
+            #product-data-table_wrapper { display: none !important; }
+            .product-table-wrapper .table-responsive { display: none !important; }
+            .product-pagination-container { display: none !important; }
+            .product-cards-mobile { 
+                 display: block !important; 
+                 margin-left: -15px;
+                 margin-right: -15px;
+                 width: calc(100% + 30px);
+                 max-width: none;
+                 margin-top: 16px;
+            }
+            .container-fluid {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+            .product-main-container {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+        }
+        @media screen and (min-width: 768px) {
+            .product-cards-mobile { display: none !important; }
+        }
 </style>
 @endpush

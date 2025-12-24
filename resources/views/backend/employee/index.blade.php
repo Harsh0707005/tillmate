@@ -3847,6 +3847,23 @@
         #deleteEmployeeModal {
             display: none !important;
         }
+
+        .employee-cards-mobile {
+            display: block !important;
+            margin-left: -15px;
+            margin-right: -15px;
+            width: calc(100% + 30px);
+            max-width: none;
+            padding: 0; /* Ensure padding is removed as per instruction */
+        }
+        .container-fluid {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        .employee-main-container {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
     }
 
     /* Mobile drawer open body styles */
@@ -3859,11 +3876,6 @@
 
     /* Mobile Responsive Styles */
     @media (max-width: 768px) {
-        .container-fluid {
-            padding-left: 10px;
-            padding-right: 10px;
-        }
-
         .employee-content-section {
             height: auto;
             min-height: auto;
@@ -3941,16 +3953,22 @@
         .employee-cards-mobile {
             display: block;
             width: 100%;
-            padding: 0 16px 16px;
+            padding: 0;
         }
 
         .employee-card-mobile {
             background: #fff;
-            border: 1px solid #e5e7eb;
-            border-radius: 8px;
-            margin-bottom: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            border-left: none;
+            border-right: none;
+            border-radius: 0;
+            margin-bottom: 0px;
             overflow: hidden;
             transition: all 0.3s ease;
+        }
+
+        .employee-card-mobile:first-child {
+            border-top: 1px solid #e5e7eb;
         }
 
         .employee-card-header {

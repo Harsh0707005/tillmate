@@ -826,20 +826,32 @@
     /* Mobile Card Layout */
     @media (max-width: 768px) {
         .department-cards-container {
-            flex-direction: row;
-            flex-wrap: wrap;
-            gap: 16px;
-            padding: 16px;
+            flex-direction: column;
+            gap: 0px;
+            padding: 0px;
             min-height: auto;
             position: relative;
+            margin-left: -15px;
+            margin-right: -15px;
+            width: calc(100% + 30px);
+            max-width: none;
         }
 
         .department-card {
-            flex: 0 0 100%; /* Full width on mobile for better mobile experience */
+            flex: 0 0 100%;
             width: 100%;
             min-width: 0;
-            /* Maintain consistent height on mobile */
             min-height: 80px;
+            border-top: none;
+            border-bottom: 1px solid #e5e7eb;
+            border-left: none;
+            border-right: none;
+            border-radius: 0;
+            margin-bottom: 0;
+        }
+
+        .department-card:first-child {
+            border-top: 1px solid #e5e7eb;
         }
 
         .department-card.hidden-by-search {
@@ -853,6 +865,11 @@
             padding: 0 !important;
             border: none !important;
             overflow: hidden !important;
+        }
+
+        .container-fluid {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
         }
     }
 

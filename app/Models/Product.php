@@ -25,6 +25,11 @@ class Product extends Model
         return $this->belongsTo('App\Models\Unit');
     }
 
+    public function tax()
+    {
+        return $this->belongsTo('App\Models\Tax');
+    }
+
     public function variant()
     {
         return $this->belongsToMany('App\Models\Variant', 'product_variants')->withPivot('id', 'item_code', 'additional_cost', 'additional_price', 'qty');

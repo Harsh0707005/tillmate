@@ -2315,9 +2315,21 @@
 
     /* Mobile Responsive Styles */
     @media (max-width: 768px) {
+        .payroll-cards-mobile { 
+            display: block !important; 
+            margin-left: -15px;
+            margin-right: -15px;
+            width: calc(100% + 30px);
+            max-width: none;
+            padding: 0;
+        }
         .container-fluid {
-            padding-left: 10px;
-            padding-right: 10px;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        .payroll-main-container {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
         }
 
         .payroll-content-section {
@@ -2397,16 +2409,22 @@
         .payroll-cards-mobile {
             display: block;
             width: 100%;
-            padding: 0 16px 16px;
+            padding: 0;
         }
 
         .payroll-card-mobile {
             background: #fff;
-            border: 1px solid #e5e7eb;
-            border-radius: 8px;
-            margin-bottom: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            border-left: none;
+            border-right: none;
+            border-radius: 0;
+            margin-bottom: 0px;
             overflow: hidden;
             transition: all 0.3s ease;
+        }
+
+        .payroll-card-mobile:first-child {
+            border-top: 1px solid #e5e7eb;
         }
 
         .payroll-card-header {
