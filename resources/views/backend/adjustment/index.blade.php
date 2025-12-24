@@ -8,7 +8,9 @@
     <div class="container-fluid">
         <!-- Adjustment Page Header Container -->
         <div class="adjustment-page-header">
-            <h1 class="adjustment-page-title">Stock Adjustment</h1>
+            <div class="adjustment-page-header-content">
+                <h1 class="adjustment-page-title">Stock Adjustment</h1>
+            </div>
             <a href="{{route('qty_adjustment.create')}}" class="btn adjustment-add-btn">+ Add Adjustment</a>
         </div>
         
@@ -180,6 +182,90 @@
     
     <!-- Adjustment List Content -->
     <div class="adjustment-content-section" id="adjustment-list-content">
+    
+    <!-- Mobile Cards View -->
+    <div class="adjustment-cards-mobile">
+        @foreach($lims_adjustment_all as $key=>$adjustment)
+        @php
+            $warehouse = DB::table('warehouses')->find($adjustment->warehouse_id);
+            $product_adjustment_data = DB::table('product_adjustments')->where('adjustment_id', $adjustment->id)->get();
+            $products_html = '';
+            foreach ($product_adjustment_data as $pa_key => $product_adjustment) {
+                if($product_adjustment->variant_id) {
+                    $product = DB::table('products')
+                            ->join('product_variants', 'products.id', '=', 'product_variants.product_id')
+                            ->select('products.name','product_variants.item_code as code')
+                            ->where([
+                                ['product_id', $product_adjustment->product_id],
+                                ['variant_id', $product_adjustment->variant_id]
+                            ])->first();
+                }
+                else {
+                    $product = DB::table('products')->select('name','code')->find($product_adjustment->product_id);
+                }
+                if($pa_key) $products_html .= '<br>';
+                $products_html .= $product->name.' - '.$product_adjustment->qty.' x '.$product_adjustment->unit_cost;
+            }
+        @endphp
+        <div class="adjustment-card-mobile" data-adjustment-id="{{$adjustment->id}}">
+            <div class="adjustment-card-header" onclick="toggleAdjustmentCard(this)">
+                <div class="adjustment-card-icon">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 2.5V17.5" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2.5 10H17.5" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span class="adjustment-card-reference">{{ $adjustment->reference_no }}</span>
+                <div class="adjustment-card-arrow">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 9L12 15L18 9" stroke="#6A7282" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="adjustment-card-content">
+                <div class="adjustment-card-data-row">
+                    <span class="adjustment-card-label">{{__('db.date')}}</span>
+                    <span class="adjustment-card-data">{{ date('d-m-Y', strtotime($adjustment->created_at->toDateString())) . ' '. $adjustment->created_at->toTimeString() }}</span>
+                </div>
+                <div class="adjustment-card-data-row">
+                    <span class="adjustment-card-label">{{__('db.Warehouse')}}</span>
+                    <span class="adjustment-card-data">{{ $warehouse->name }}</span>
+                </div>
+                <div class="adjustment-card-data-row">
+                    <span class="adjustment-card-label">{{__('db.product')}}s</span>
+                    <span class="adjustment-card-data">{!! $products_html !!}</span>
+                </div>
+                @if($adjustment->note)
+                <div class="adjustment-card-data-row">
+                    <span class="adjustment-card-label">{{__('db.Note')}}</span>
+                    <span class="adjustment-card-data">{{ $adjustment->note }}</span>
+                </div>
+                @endif
+                <div class="adjustment-card-actions-row">
+                    <a href="{{ route('qty_adjustment.edit', $adjustment->id) }}" class="adjustment-card-action-btn adjustment-card-edit-btn">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.16667 13.1667H14" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M8.5 2.5C8.94167 1.89333 9.78833 1.75667 10.395 2.19833C10.4283 2.22167 11.4 2.95167 11.4 2.95167C12.0683 3.30833 12.2683 4.16167 11.8517 4.83C11.8317 4.86167 5.5 12.8283 5.5 12.8283C5.31667 13.0617 5.04333 13.2 4.75 13.2033L2.66667 13.2317L2.195 11.2017C2.12833 10.9167 2.195 10.6167 2.37833 10.3833L8.5 2.5Z" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M7.5 3.75L10.7917 6.1" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        {{__('db.edit')}}
+                    </a>
+                    {{ Form::open(['route' => ['qty_adjustment.destroy', $adjustment->id], 'method' => 'DELETE', 'style' => 'display: inline;'] ) }}
+                    <button type="submit" class="adjustment-card-action-btn adjustment-card-delete-btn" onclick="return confirmDelete()">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12.8833 6.3125C12.8833 6.3125 12.5208 10.8025 12.3083 12.6942C12.2067 13.5975 11.6517 14.1267 10.7375 14.1433C8.99999 14.1742 7.26082 14.1759 5.52416 14.14C4.64082 14.1217 4.09582 13.5858 3.99582 12.6983C3.78249 10.79 3.42166 6.3125 3.42166 6.3125" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M13.8057 4.15918H2.5" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M11.6272 4.15918C11.1039 4.15918 10.6522 3.78918 10.5505 3.27752L10.3889 2.46668C10.2889 2.09252 9.95055 1.83334 9.56472 1.83334H6.74055C6.35472 1.83334 6.01639 2.09252 5.91639 2.46668L5.75472 3.27752C5.65305 3.78918 5.20139 4.15918 4.67805 4.15918" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        {{__('db.delete')}}
+                    </button>
+                    {{ Form::close() }}
+                </div>
+            </div>
+        </div>
+        @endforeach
+    </div>
+    
     <div class="table-responsive">
         <table id="adjustment-table" class="table adjustment-list modern-table">
             <thead>
@@ -297,6 +383,20 @@
             return true;
         }
         return false;
+    }
+
+    // Toggle Adjustment Card Expand/Collapse
+    function toggleAdjustmentCard(headerElement) {
+        const card = headerElement.closest('.adjustment-card-mobile');
+        const isExpanded = card.classList.contains('expanded');
+
+        if (isExpanded) {
+            card.classList.remove('expanded');
+            headerElement.classList.remove('expanded');
+        } else {
+            card.classList.add('expanded');
+            headerElement.classList.add('expanded');
+        }
     }
 
     var adjustment_id = [];
@@ -732,6 +832,13 @@
         margin-bottom: 20px;
     }
 
+    /* Adjustment Page Header Content */
+    .adjustment-page-header-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
     /* Adjustment Page Title */
     .adjustment-page-title {
         align-self: stretch;
@@ -743,7 +850,6 @@
         line-height: 120%;
         letter-spacing: -0.56px;
         margin: 0;
-        flex: 1;
     }
 
     /* Adjustment Add Button */
@@ -1421,6 +1527,334 @@
     .adjustment-pagination-rows-option.active {
         background: var(--Primary-50, #EFF6FF);
         color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    /* Mobile Cards Styles */
+    .adjustment-cards-mobile {
+        display: none;
+        width: 100%;
+        padding: 0;
+        margin-top: 16px;
+    }
+
+    .adjustment-card-mobile {
+        background: #fff;
+        border-bottom: 1px solid #e5e7eb;
+        border-left: none;
+        border-right: none;
+        border-radius: 0;
+        margin-bottom: 0px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .adjustment-card-mobile:first-child {
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .adjustment-card-header {
+        display: flex;
+        height: 48px;
+        min-width: 228px;
+        padding: 16px;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-bottom: 1px solid #E5E7EB;
+        cursor: pointer;
+        user-select: none;
+        background: #fff;
+        transition: background 0.2s;
+    }
+
+    .adjustment-card-header:hover {
+        background: #f9fafb;
+    }
+
+    .adjustment-card-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        border: 1px solid #EFEFEF;
+        background: #f3f4f6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        flex-shrink: 0;
+    }
+
+    .adjustment-card-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .adjustment-card-reference {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        flex: 1 0 0;
+        overflow: hidden;
+        color: #030712;
+        text-overflow: ellipsis;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        margin: 0;
+    }
+
+    .adjustment-card-arrow {
+        display: flex;
+        width: 24px;
+        height: 24px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+    }
+
+    .adjustment-card-header.expanded .adjustment-card-arrow {
+        transform: rotate(180deg);
+    }
+
+    .adjustment-card-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        background: #FFF;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        align-self: stretch;
+    }
+
+    .adjustment-card-mobile.expanded .adjustment-card-content {
+        max-height: 1000px;
+    }
+
+    .adjustment-card-data-row {
+        display: flex;
+        min-width: 152px;
+        padding: 16px;
+        justify-content: space-between;
+        align-items: flex-start;
+        align-self: stretch;
+        border-bottom: 1px solid #E5E7EB;
+    }
+
+    .adjustment-card-label {
+        color: #6A7282;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+        flex-shrink: 0;
+    }
+
+    .adjustment-card-data {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 5;
+        overflow: hidden;
+        color: #030712;
+        text-overflow: ellipsis;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 1.4;
+        letter-spacing: -0.14px;
+        text-align: right;
+        flex: 1;
+        margin-left: 16px;
+    }
+
+    .adjustment-card-actions-row {
+        display: flex;
+        padding: 16px;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-bottom: 1px solid #E5E7EB;
+    }
+
+    .adjustment-card-mobile:last-child .adjustment-card-actions-row {
+        border-bottom: none;
+    }
+
+    .adjustment-card-action-btn {
+        display: flex;
+        height: 36px;
+        padding: 0 16px;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        border-radius: 8px;
+        border: 1px solid #E5E7EB;
+        background: #fff;
+        color: #030712;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    .adjustment-card-action-btn:hover {
+        background: #f3f4f6;
+        text-decoration: none;
+        color: #030712;
+    }
+
+    .adjustment-card-action-btn svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+
+    .adjustment-card-delete-btn {
+        border-color: #FEE2E2;
+        background: #FEF2F2;
+        color: #B91C1C;
+    }
+
+    .adjustment-card-delete-btn:hover {
+        background: #FEE2E2;
+        color: #B91C1C;
+    }
+
+    .adjustment-card-delete-btn svg path {
+        stroke: #B91C1C;
+    }
+
+    /* Mobile Responsive Styles */
+    @media screen and (max-width: 767px) {
+        .adjustment-cards-mobile { 
+            display: block !important; 
+            margin-left: -15px;
+            margin-right: -15px;
+            width: calc(100% + 30px);
+            max-width: none;
+            margin-top: 16px;
+        }
+        
+        #adjustment-table_wrapper { display: none !important; }
+        .adjustment-content-section .table-responsive { display: none !important; }
+        .adjustment-pagination-container { display: none !important; }
+        
+        .container-fluid {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+        /* Adjustment Page Header - Mobile */
+        .adjustment-page-header {
+            display: flex;
+            padding: 16px;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 12px;
+            align-self: stretch;
+            margin-bottom: 0;
+        }
+
+        /* Adjustment Page Header Content - Mobile */
+        .adjustment-page-header-content {
+            width: 100%;
+            flex: 0 0 100%;
+            order: 1;
+        }
+
+        /* Adjustment Page Title - Mobile */
+        .adjustment-page-title {
+            font-size: 24px;
+        }
+
+        /* Add Adjustment Button - Mobile */
+        .adjustment-add-btn {
+            display: flex;
+            height: 40px;
+            padding: 0 16px;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            flex: 0 0 100%;
+            width: 100%;
+            border-radius: 8px;
+            order: 2;
+        }
+
+        /* Adjustment Navigation Container - Mobile */
+        .adjustment-nav-container {
+            display: flex;
+            padding: 16px 20px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+            align-self: stretch;
+        }
+
+        /* Adjustment Navigation Title - Mobile */
+        .adjustment-nav-container::before {
+            content: "Adjustment List";
+            display: block;
+            color: var(--Greyscale-900, #030712);
+            font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 120%;
+            letter-spacing: -0.32px;
+            margin-bottom: 0;
+        }
+
+        /* Adjustment Nav Right - Mobile */
+        .adjustment-nav-right {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            width: 100%;
+        }
+
+        /* Search Input - Mobile (full width) */
+        .adjustment-nav-search {
+            flex: 0 0 100%;
+            width: 100%;
+        }
+
+        /* Show Row Button - Mobile (full width) */
+        .adjustment-show-row-container {
+            flex: 0 0 100%;
+            width: 100%;
+        }
+
+        .adjustment-show-row-container .adjustment-nav-dropdown-btn {
+            width: 100%;
+        }
+
+        /* Export/Print List Button - Mobile (full width) */
+        .adjustment-export-container {
+            flex: 0 0 100%;
+            width: 100%;
+        }
+
+        .adjustment-export-container .adjustment-nav-dropdown-btn {
+            width: 100%;
+        }
+    }
+
+    @media screen and (min-width: 768px) {
+        .adjustment-cards-mobile { display: none !important; }
     }
 </style>
 @endpush
