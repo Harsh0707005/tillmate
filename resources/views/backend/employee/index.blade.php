@@ -339,6 +339,104 @@
                         </div>
                     </div>
                 </div>
+                
+                <!-- Mobile Sort/Filter Section -->
+                <div class="employee-mobile-sort-section">
+                    <span class="employee-mobile-sort-label">Employee Name</span>
+                    <div class="employee-mobile-sort-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M5.60059 9.59998L8.26725 12.2666L10.9339 9.59998" stroke="#6A7282" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M5.60059 6.66718L8.26725 4.00051L10.9339 6.66718" stroke="#6A7282" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Mobile Card View -->
+                <div class="employee-cards-mobile">
+                    @foreach($lims_employee_all as $key=>$employee)
+                    @php 
+                        $department = \App\Models\Department::find($employee->department_id);
+                        $fullAddress = $employee->address;
+                        if($employee->city) $fullAddress .= ', ' . $employee->city;
+                        if($employee->state) $fullAddress .= ', ' . $employee->state;
+                        if($employee->postal_code) $fullAddress .= ', ' . $employee->postal_code;
+                        if($employee->country) $fullAddress .= ', ' . $employee->country;
+                    @endphp
+                    <div class="employee-card-mobile" 
+                         data-employee-id="{{$employee->id}}"
+                         data-employee-name="{{$employee->name}}"
+                         data-employee-email="{{$employee->email}}"
+                         data-employee-phone="{{$employee->phone_number}}"
+                         data-employee-department="{{$department->name}}"
+                         data-employee-address="{{$fullAddress}}"
+                         data-employee-staff-id="{{$employee->staff_id}}"
+                         data-employee-image="{{$employee->image ? url('images/employee',$employee->image) : ''}}">
+                        <div class="employee-card-header" onclick="toggleEmployeeCard(this)">
+                            <div class="employee-card-photo">
+                                @if($employee->image)
+                                    <img src="{{url('images/employee',$employee->image)}}" alt="{{ $employee->name }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 999px; display: block;">
+                                @else
+                                    <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M16 12C18.2091 12 20 10.2091 20 8C20 5.79086 18.2091 4 16 4C13.7909 4 12 5.79086 12 8C12 10.2091 13.7909 12 16 12Z" fill="#6A7282"/>
+                                        <path d="M16 14C11.5817 14 8 17.5817 8 22V24C8 25.1046 8.89543 26 10 26H22C23.1046 26 24 25.1046 24 24V22C24 17.5817 20.4183 14 16 14Z" fill="#6A7282"/>
+                                    </svg>
+                                @endif
+                            </div>
+                            <span class="employee-card-name">{{ $employee->name }}</span>
+                            <svg class="employee-card-arrow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M8 10L12 14L16 10" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="employee-card-content">
+                            @if($employee->image)
+                            <div class="employee-card-data-row">
+                                <span class="employee-card-label">Image</span>
+                                <span class="employee-card-data">
+                                    <img src="{{url('images/employee',$employee->image)}}" height="60" width="60" style="border-radius: 8px; object-fit: cover;">
+                                </span>
+                            </div>
+                            @endif
+                            <div class="employee-card-data-row">
+                                <span class="employee-card-label">Email</span>
+                                <span class="employee-card-data">{{ $employee->email }}</span>
+                            </div>
+                            <div class="employee-card-data-row">
+                                <span class="employee-card-label">Phone Number</span>
+                                <span class="employee-card-data">{{ $employee->phone_number }}</span>
+                            </div>
+                            <div class="employee-card-data-row">
+                                <span class="employee-card-label">Department</span>
+                                <span class="employee-card-data">{{ $department->name }}</span>
+                            </div>
+                            <div class="employee-card-data-row">
+                                <span class="employee-card-label">Address</span>
+                                <span class="employee-card-data">{{ $fullAddress }}</span>
+                            </div>
+                            <div class="employee-card-data-row">
+                                <span class="employee-card-label">Staff ID</span>
+                                <span class="employee-card-data">{{ $employee->staff_id }}</span>
+                            </div>
+                            <div class="employee-card-actions-row">
+                                <button type="button" class="employee-card-action-btn" onclick="event.stopPropagation(); toggleEmployeeCardActions(this)">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M12.3378 8.00339C12.3378 8.18757 12.1885 8.33687 12.0044 8.33687C11.8202 8.33687 11.6709 8.18757 11.6709 8.00339C11.6709 7.81922 11.8202 7.66992 12.0044 7.66992C12.1885 7.66992 12.3378 7.81922 12.3378 8.00339" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M8.33687 8.00339C8.33687 8.18757 8.18757 8.33687 8.00339 8.33687C7.81922 8.33687 7.66992 8.18757 7.66992 8.00339C7.66992 7.81922 7.81922 7.66992 8.00339 7.66992C8.18757 7.66992 8.33687 7.81922 8.33687 8.00339" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M4.33491 8.00339C4.33491 8.18757 4.18561 8.33687 4.00144 8.33687C3.81727 8.33687 3.66797 8.18757 3.66797 8.00339C3.66797 7.81922 3.81727 7.66992 4.00144 7.66992C4.18561 7.66992 4.33491 7.81922 4.33491 8.00339" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                                <div class="employee-card-actions-menu" style="display: none;">
+                                    @if(in_array("employees-edit", $all_permission))
+                                    <a href="#" class="employee-card-action-item employee-action-edit" onclick="event.stopPropagation(); return false;" data-employee-id="{{$employee->id}}" data-name="{{$employee->name}}" data-email="{{$employee->email}}" data-phone_number="{{$employee->phone_number}}" data-department_id="{{$employee->department_id}}" data-address="{{$employee->address}}" data-city="{{$employee->city}}" data-state="{{$employee->state}}" data-postal_code="{{$employee->postal_code}}" data-country="{{$employee->country}}" data-staff_id="{{$employee->staff_id}}">Edit Employee</a>
+                                    @endif
+                                    @if(in_array("employees-delete", $all_permission))
+                                    <a href="#" class="employee-card-action-item employee-action-delete" onclick="event.stopPropagation(); return false;" data-employee-id="{{$employee->id}}" data-href="{{route('employees.destroy', $employee->id)}}" data-employee-name="{{$employee->name}}" data-employee-staff-id="{{$employee->staff_id}}" data-employee-image="{{$employee->image ? url('images/employee',$employee->image) : ''}}" data-employee-department="{{$department->name}}">Delete Employee</a>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
             </div>
         </div>
     </div>
@@ -858,6 +956,8 @@
         flex-direction: column;
         align-items: flex-start;
         align-self: stretch;
+        width: 100%;
+        min-height: 100vh;
         border-radius: 12px;
         background: var(--Greyscale-0, #FFF);
     }
@@ -2880,6 +2980,342 @@
         background: var(--Primary-50, #EFF6FF);
         color: var(--Primary-500---Base, #2D71F8);
     }
+
+    /* Hide mobile cards on desktop */
+    .employee-cards-mobile {
+        display: none;
+    }
+
+    /* Hide mobile sort section on desktop */
+    .employee-mobile-sort-section {
+        display: none;
+    }
+
+    /* Show desktop table on desktop */
+    .employee-table-wrapper {
+        display: block;
+    }
+
+    /* Mobile Responsive Styles */
+    @media (max-width: 768px) {
+        .container-fluid {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        .employee-content-section {
+            height: auto;
+            min-height: auto;
+        }
+
+        .employee-nav-container {
+            flex-direction: column;
+            gap: 12px;
+            padding: 16px;
+        }
+
+        .employee-nav-right {
+            flex-direction: column;
+            width: 100%;
+            gap: 12px;
+        }
+
+        .employee-nav-search {
+            width: 100%;
+        }
+
+        .employee-show-row-container,
+        .employee-export-container {
+            width: 100%;
+        }
+
+        .employee-nav-dropdown-btn {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        /* Hide desktop table on mobile */
+        .employee-table-wrapper {
+            display: none;
+        }
+
+        /* Mobile Sort/Filter Section */
+        .employee-mobile-sort-section {
+            display: flex;
+            min-width: 228px;
+            padding: 12px 16px;
+            justify-content: space-between;
+            align-items: center;
+            align-self: stretch;
+            border-bottom: 1px solid #E5E7EB;
+            background: #F9FAFB;
+            flex: 1 0 0;
+        }
+
+        .employee-mobile-sort-label {
+            color: #6A7282;
+            font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+            letter-spacing: -0.12px;
+        }
+
+        .employee-mobile-sort-icon {
+            display: flex;
+            width: 16px;
+            height: 16px;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .employee-mobile-sort-icon svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Show mobile cards on mobile */
+        .employee-cards-mobile {
+            display: block;
+            width: 100%;
+            padding: 0 16px 16px;
+        }
+
+        .employee-card-mobile {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .employee-card-header {
+            display: flex;
+            height: 48px;
+            min-width: 228px;
+            padding: 16px;
+            align-items: center;
+            gap: 12px;
+            align-self: stretch;
+            border-bottom: 1px solid #E5E7EB;
+            cursor: pointer;
+            user-select: none;
+            background: #fff;
+            transition: background 0.2s;
+        }
+
+        .employee-card-header:hover {
+            background: #f9fafb;
+        }
+
+        .employee-card-photo {
+            width: 28px;
+            height: 28px;
+            aspect-ratio: 1/1;
+            border-radius: 999px;
+            border: 1px solid #EFEFEF;
+            background: lightgray 50% / cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .employee-card-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 999px;
+            display: block;
+        }
+
+        .employee-card-photo svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .employee-card-name {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 1;
+            flex: 1 0 0;
+            overflow: hidden;
+            color: #030712;
+            text-overflow: ellipsis;
+            font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            letter-spacing: -0.14px;
+            margin: 0;
+        }
+
+        .employee-card-arrow {
+            display: flex;
+            width: 24px;
+            height: 24px;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .employee-card-header.expanded .employee-card-arrow {
+            transform: rotate(180deg);
+        }
+
+        .employee-card-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: #FFF;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            align-self: stretch;
+        }
+
+        .employee-card-mobile.expanded .employee-card-content {
+            max-height: 1000px;
+        }
+
+        .employee-card-data-row {
+            display: flex;
+            min-width: 152px;
+            padding: 16px;
+            justify-content: space-between;
+            align-items: center;
+            align-self: stretch;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .employee-card-label {
+            color: #6A7282;
+            font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+            letter-spacing: -0.12px;
+            flex-shrink: 0;
+        }
+
+        .employee-card-data {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            color: #030712;
+            text-overflow: ellipsis;
+            font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            letter-spacing: -0.14px;
+            text-align: right;
+            flex: 1;
+            margin-left: 16px;
+        }
+
+        .employee-card-actions-row {
+            display: flex;
+            padding: 16px;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 16px;
+            align-self: stretch;
+            border-bottom: 1px solid #E5E7EB;
+            position: relative;
+        }
+
+        .employee-card-mobile:last-child .employee-card-actions-row {
+            border-bottom: none;
+        }
+
+        .employee-card-action-btn {
+            display: flex;
+            width: 16px;
+            height: 16px;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .employee-card-action-btn:hover {
+            opacity: 0.7;
+        }
+
+        .employee-card-actions-menu {
+            position: absolute;
+            bottom: 100%;
+            right: 16px;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 1000;
+            min-width: 150px;
+            margin-bottom: 8px;
+        }
+
+        .employee-card-action-item {
+            display: block;
+            padding: 12px 16px;
+            color: #030712;
+            text-decoration: none;
+            font-size: 14px;
+            border-bottom: 1px solid #e5e7eb;
+            transition: background 0.2s;
+        }
+
+        .employee-card-action-item:last-child {
+            border-bottom: none;
+        }
+
+        .employee-card-action-item:hover {
+            background: #f9fafb;
+        }
+
+        .employee-card-empty {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .employee-pagination-container {
+            flex-direction: column;
+            gap: 16px;
+            padding: 16px;
+            align-items: flex-start;
+        }
+
+        .employee-pagination-left {
+            width: 100%;
+        }
+
+        .employee-pagination-middle {
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .employee-pagination-right {
+            width: 100%;
+            justify-content: space-between;
+        }
+    }
 </style>
 @endpush
 
@@ -3701,6 +4137,131 @@
                 $dropdown.remove();
             });
         }, 0);
+    });
+
+    // Toggle employee card expand/collapse on mobile
+    function toggleEmployeeCard(headerElement) {
+        const card = headerElement.closest('.employee-card-mobile');
+        const isExpanded = card.classList.contains('expanded');
+        
+        // Close any open action menus
+        document.querySelectorAll('.employee-card-actions-menu').forEach(menu => {
+            menu.style.display = 'none';
+        });
+        
+        if (isExpanded) {
+            card.classList.remove('expanded');
+            headerElement.classList.remove('expanded');
+        } else {
+            // Optional: Close other expanded cards
+            // document.querySelectorAll('.employee-card-mobile.expanded').forEach(c => {
+            //     c.classList.remove('expanded');
+            //     c.querySelector('.employee-card-header').classList.remove('expanded');
+            // });
+            
+            card.classList.add('expanded');
+            headerElement.classList.add('expanded');
+        }
+    }
+
+    // Toggle employee card actions menu
+    function toggleEmployeeCardActions(buttonElement) {
+        const actionsRow = buttonElement.closest('.employee-card-actions-row');
+        const menu = actionsRow.querySelector('.employee-card-actions-menu');
+        const isVisible = menu.style.display === 'block';
+        
+        // Close all other menus
+        document.querySelectorAll('.employee-card-actions-menu').forEach(m => {
+            if (m !== menu) {
+                m.style.display = 'none';
+            }
+        });
+        
+        // Toggle current menu
+        menu.style.display = isVisible ? 'none' : 'block';
+    }
+
+    // Close action menus when clicking outside
+    document.addEventListener('click', function(event) {
+        if (!event.target.closest('.employee-card-actions-row')) {
+            document.querySelectorAll('.employee-card-actions-menu').forEach(menu => {
+                menu.style.display = 'none';
+            });
+        }
+    });
+
+    // Handle mobile card edit action
+    $(document).on('click', '.employee-cards-mobile .employee-action-edit', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        // Close the action menu
+        const menu = $(this).closest('.employee-card-actions-menu');
+        menu.hide();
+        
+        // Get employee data from card
+        const card = $(this).closest('.employee-card-mobile');
+        const employeeId = card.data('employee-id');
+        
+        // Populate edit modal with data attributes
+        $("#editModal input[name='name']").val($(this).data('name'));
+        $("#editModal select[name='department_id']").val($(this).data('department_id'));
+        $("#editModal input[name='email']").val($(this).data('email'));
+        $("#editModal input[name='phone_number']").val($(this).data('phone_number'));
+        $("#editModal input[name='address']").val($(this).data('address'));
+        $("#editModal select[name='city']").val($(this).data('city'));
+        $("#editModal select[name='state']").val($(this).data('state'));
+        $("#editModal select[name='country']").val($(this).data('country'));
+        $("#editModal input[name='staff_id']").val($(this).data('staff_id'));
+        
+        // Update form action with correct employee ID
+        var form = $('#editModal form');
+        var actionUrl = form.attr('action').replace(/\/\d+$/, '') + '/' + employeeId;
+        form.attr('action', actionUrl);
+        
+        // Initialize and refresh selectpickers for edit modal
+        $('#editModal .selectpicker').selectpicker('refresh');
+        
+        $('#editModal').modal('show');
+    });
+
+    // Handle mobile card delete action
+    $(document).on('click', '.employee-cards-mobile .employee-action-delete', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        // Close the action menu
+        const menu = $(this).closest('.employee-card-actions-menu');
+        menu.hide();
+        
+        // Get employee data
+        var employeeId = $(this).data('employee-id');
+        var href = $(this).data('href');
+        var employeeName = $(this).data('employee-name');
+        var employeeStaffId = $(this).data('employee-staff-id');
+        var employeeImage = $(this).data('employee-image');
+        var employeeDepartment = $(this).data('employee-department');
+        
+        // Populate delete modal
+        $('#delete-employee-name').text(employeeName || '');
+        $('#delete-employee-staff-id').text(employeeStaffId || 'N/A');
+        $('#delete-employee-department').text(employeeDepartment || 'N/A');
+        
+        // Set employee photo
+        if (employeeImage) {
+            $('#delete-employee-photo-img').attr('src', employeeImage).show();
+            $('#delete-employee-photo-placeholder').hide();
+        } else {
+            $('#delete-employee-photo-img').hide();
+            $('#delete-employee-photo-placeholder').show();
+        }
+        
+        // Set delete button action
+        $('#delete-employee-confirm-btn').off('click').on('click', function() {
+            window.location.href = href;
+        });
+        
+        $('#deleteEmployeeModal').modal('show');
     });
 </script>
 @endpush
