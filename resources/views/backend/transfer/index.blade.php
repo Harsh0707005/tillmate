@@ -162,7 +162,7 @@
                 
                 <!-- Show Row Dropdown -->
                 <div class="transfer-nav-dropdown transfer-show-row-container">
-                    <button class="transfer-nav-dropdown-btn transfer-nav-dropdown-btn-show" type="button" id="transfer-show-row-btn">
+                    <button class="transfer-nav-dropdown-btn transfer-nav-dropdown-btn-show" type="button" id="transfer-show-row-btn" style="width:100%">
                         <span class="transfer-nav-dropdown-icon">
                             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M11.7683 8.23312C12.7441 9.20896 12.7441 10.7931 11.7683 11.7706C10.7924 12.7465 9.20828 12.7465 8.23078 11.7706C7.25494 10.7948 7.25494 9.21062 8.23078 8.23312C9.20828 7.25563 10.7916 7.25563 11.7683 8.23312" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -272,7 +272,7 @@
                 
                 <!-- Export/Print List Dropdown -->
                 <div class="transfer-nav-dropdown transfer-export-container">
-                    <button class="transfer-nav-dropdown-btn" type="button" id="transfer-export-btn">
+                    <button class="transfer-nav-dropdown-btn" type="button" id="transfer-export-btn" style="width:100%">
                         <span class="transfer-nav-dropdown-icon">
                             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M10 14.1667V2.5" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -346,8 +346,10 @@
             
             <!-- Transfer List Content -->
             <div class="transfer-content-section" id="transfer-list-content">
-                <div class="transfer-table-wrapper">
-                    <div class="table-responsive">
+                    <div class="transfer-cards-mobile">
+                        <!-- Dynamic cards will be injected here -->
+                    </div>
+                    <div class="table-responsive desktop-only">
                         <table id="transfer-table" class="table transfer-list modern-table" style="width: 100%">
             <thead>
                 <tr>
@@ -456,6 +458,26 @@
             </table>
             <div id="transfer-footer" class="modal-body"></div>
       </div>
+    </div>
+</div>
+
+<!-- Mobile Bottom Sheet Modal - Actions -->
+<div class="mobile-bottom-sheet" id="mobile-transfer-actions-drawer">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">Transfer Actions</h3>
+            <button type="button" class="mobile-bottom-sheet-close" onclick="closeMobileBottomSheet('mobile-transfer-actions-drawer')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body">
+            <div id="mobile-actions-container">
+                <!-- Actions will be dynamically injected here -->
+            </div>
+        </div>
     </div>
 </div>
 
@@ -951,12 +973,122 @@
             var api = this.api();
             datatable_sum(api, false);
             updateCustomPagination(api);
+            updateMobileCards(api);
         },
         initComplete: function() {
             var api = this.api();
             updateCustomPagination(api);
+            updateMobileCards(api);
         }
     } );
+
+    function updateMobileCards(api) {
+        if ($(window).width() > 768) return;
+        
+        var $container = $('.transfer-cards-mobile');
+        $container.empty();
+        
+        api.rows({page: 'current'}).every(function() {
+            var data = this.data();
+            var transfer = data['transfer'];
+            
+            var cardHtml = `
+                <div class="transfer-card-mobile" data-transfer-id="${data['ObjectID']}" data-transfer='${JSON.stringify(transfer)}'>
+                    <div class="transfer-card-header" onclick="toggleTransferCard(this)">
+                        <span class="transfer-card-reference">${data['reference_no']}</span>
+                        <svg class="transfer-card-arrow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M8 10L12 14L16 10" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="transfer-card-content">
+                        <div class="transfer-card-data-row">
+                            <span class="transfer-card-label">{{__('db.date')}}</span>
+                            <span class="transfer-card-data">${data['date']}</span>
+                        </div>
+                        <div class="transfer-card-data-row">
+                            <span class="transfer-card-label">{{__('db.Warehouse')}}({{__('db.From')}})</span>
+                            <span class="transfer-card-data">${data['from_warehouse']}</span>
+                        </div>
+                        <div class="transfer-card-data-row">
+                            <span class="transfer-card-label">{{__('db.Warehouse')}}({{__('db.To')}})</span>
+                            <span class="transfer-card-data">${data['to_warehouse']}</span>
+                        </div>
+                        <div class="transfer-card-data-row">
+                            <span class="transfer-card-label">{{__('db.grand total')}}</span>
+                            <span class="transfer-card-data">${data['grand_total']}</span>
+                        </div>
+                        <div class="transfer-card-data-row">
+                            <span class="transfer-card-label">{{__('db.Status')}}</span>
+                            <span class="transfer-card-data">${data['status']}</span>
+                        </div>
+                        <div class="transfer-card-actions-row">
+                            <button type="button" class="transfer-card-action-btn" onclick="openTransferActions(this, event)">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="2" cy="8" r="1.5" fill="#030712"/>
+                                    <circle cx="8" cy="8" r="1.5" fill="#030712"/>
+                                    <circle cx="14" cy="8" r="1.5" fill="#030712"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            $container.append(cardHtml);
+        });
+    }
+
+    window.toggleTransferCard = function(element) {
+        var card = $(element).closest('.transfer-card-mobile');
+        $('.transfer-card-mobile').not(card).removeClass('expanded');
+        card.toggleClass('expanded');
+    };
+
+    window.openTransferActions = function(element, event) {
+        event.stopPropagation();
+        var card = $(element).closest('.transfer-card-mobile');
+        var transferId = card.data('transfer-id');
+        var transfer = card.data('transfer');
+        
+        // Find the original options from the table and clone them
+        var tableRow = $('#transfer-table').DataTable().row('#' + transferId).node();
+        var optionsHtml = $(tableRow).find('td:last-child').html();
+        
+        var $options = $('<div>').html(optionsHtml);
+        
+        // Convert Bootstrap dropdown items to drawer items
+        var drawerHtml = '';
+        $options.find('a, button').each(function() {
+            var $item = $(this);
+            var text = $item.text().trim();
+            var onclick = $item.attr('onclick') || '';
+            var href = $item.attr('href') || '#';
+            var className = $item.attr('class') || '';
+            
+            // Handle specific view action
+            if (className.includes('view')) {
+                drawerHtml += `<div class="mobile-action-item" onclick="closeMobileBottomSheet('mobile-transfer-actions-drawer'); transferDetails(${JSON.stringify(transfer)})">
+                    <span>${text || 'View Details'}</span>
+                </div>`;
+            } else if (className.includes('buttons-delete')) {
+                // Skip batch delete from individual card actions if needed, or handle it
+            } else {
+                drawerHtml += `<a href="${href}" class="mobile-action-item" onclick="${onclick}">
+                    <span>${text}</span>
+                </a>`;
+            }
+        });
+
+        $('#mobile-actions-container').html(drawerHtml);
+        $('#mobile-transfer-actions-drawer').addClass('show');
+    };
+
+    window.closeMobileBottomSheet = function(id) {
+        $('#' + id).removeClass('show');
+    };
+
+    $(document).on('click', '.mobile-bottom-sheet-overlay', function() {
+        $(this).closest('.mobile-bottom-sheet').removeClass('show');
+    });
 
     // Custom Pagination Functions
     function updateCustomPagination(api) {
@@ -2244,6 +2376,238 @@
     .transfer-pagination-rows-option.active {
         background: var(--Primary-50, #EFF6FF);
         color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    /* Mobile Expandable Cards CSS */
+    .transfer-cards-mobile {
+        display: none;
+        width: 100%;
+        gap: 12px;
+        flex-direction: column;
+        padding: 0;
+    }
+
+    .transfer-card-mobile {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .transfer-card-header {
+        padding: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        background: #fff;
+    }
+
+    .transfer-card-reference {
+        font-weight: 600;
+        color: #030712;
+        font-size: 14px;
+    }
+
+    .transfer-card-arrow {
+        transition: transform 0.3s ease;
+    }
+
+    .transfer-card-mobile.expanded .transfer-card-arrow {
+        transform: rotate(180deg);
+    }
+
+    .transfer-card-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        background: #fcfcfd;
+    }
+
+    .transfer-card-mobile.expanded .transfer-card-content {
+        max-height: 500px;
+        padding-bottom: 16px;
+        border-top: 1px solid #f3f4f6;
+    }
+
+    .transfer-card-data-row {
+        padding: 8px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+    .transfer-card-data-row:last-of-type {
+        border-bottom: none;
+    }
+
+    .transfer-card-label {
+        font-size: 13px;
+        color: #6b7280;
+    }
+
+    .transfer-card-data {
+        font-size: 13px;
+        color: #030712;
+        font-weight: 500;
+        text-align: right;
+    }
+
+    .transfer-card-actions-row {
+        padding: 12px 16px 0;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .transfer-card-action-btn {
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    /* Mobile Bottom Sheet Drawer */
+    .mobile-bottom-sheet {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: none;
+        z-index: 10000;
+        align-items: flex-end;
+    }
+
+    .mobile-bottom-sheet.show {
+        display: flex;
+    }
+
+    .mobile-bottom-sheet-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(2px);
+    }
+
+    .mobile-bottom-sheet-content {
+        position: relative;
+        width: 100%;
+        background: #fff;
+        border-radius: 16px 16px 0 0;
+        padding-bottom: env(safe-area-inset-bottom);
+        transform: translateY(100%);
+        transition: transform 0.3s ease-out;
+    }
+
+    .mobile-bottom-sheet.show .mobile-bottom-sheet-content {
+        transform: translateY(0);
+    }
+
+    .mobile-bottom-sheet-header {
+        padding: 16px;
+        border-bottom: 1px solid #f3f4f6;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .mobile-bottom-sheet-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .mobile-bottom-sheet-close {
+        background: none;
+        border: none;
+        padding: 4px;
+        cursor: pointer;
+    }
+
+    .mobile-bottom-sheet-body {
+        padding: 8px;
+    }
+
+    .mobile-action-item {
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #030712;
+        text-decoration: none;
+        font-weight: 500;
+        border-radius: 12px;
+        margin-bottom: 4px;
+    }
+
+    .mobile-action-item:hover {
+        background: #f9fafb;
+        text-decoration: none;
+        color: #030712;
+    }
+
+    @media (max-width: 768px) {
+        .desktop-only {
+            display: none !important;
+        }
+        .transfer-cards-mobile {
+            display: flex;
+        }
+        .transfer-content-section {
+            padding: 0 16px 16px 16px;
+        }
+
+        .transfer-nav-container {
+            flex-direction: column;
+            gap: 12px;
+            padding: 16px;
+            align-items: stretch;
+            display: flex;
+        }
+
+        .transfer-nav-right {
+            flex-direction: row !important;
+            flex-wrap: wrap !important;
+            width: 100% !important;
+            gap: 8px !important;
+            display: flex !important;
+        }
+
+        .transfer-nav-search {
+            width: calc(75% - 4px) !important;
+            margin: 0 !important;
+        }
+
+        .transfer-filter-container {
+            width: calc(25% - 4px) !important;
+            margin: 0 !important;
+        }
+
+        .transfer-filter-container .transfer-nav-dropdown-btn {
+            width: 100% !important;
+            justify-content: center !important;
+            padding: 0 !important;
+        }
+        
+        .transfer-filter-container .transfer-nav-dropdown-text {
+            display: none !important;
+        }
+
+        .transfer-show-row-container,
+        .transfer-export-container {
+            width: 100% !important;
+            margin: 0 !important;
+        }
     }
 </style>
 @endpush
