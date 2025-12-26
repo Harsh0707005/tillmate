@@ -255,6 +255,764 @@
         .ppn-section .card-header {padding: 1rem 1.25rem;}
     }
 
+    /* ========================================
+       MOBILE OPTIMIZED POS STYLES
+       ======================================== */
+    
+    /* DESKTOP: Hide all mobile-only elements by default */
+    .mobile-pos-header,
+    .mobile-cart-bar,
+    .mobile-cart-drawer,
+    .mobile-checkout-drawer,
+    .mobile-sidebar-menu,
+    .mobile-drawer-backdrop,
+    .mobile-sidebar-backdrop {
+        display: none !important;
+    }
+    
+    @media (max-width: 768px) {
+        /* Reset mobile elements visibility - will be controlled by JS class */
+        .mobile-pos-header,
+        .mobile-cart-bar,
+        .mobile-cart-drawer,
+        .mobile-checkout-drawer,
+        .mobile-sidebar-menu,
+        .mobile-drawer-backdrop,
+        .mobile-sidebar-backdrop {
+            display: none; /* Remove !important, let body class control */
+        }
+        
+        /* Hide desktop elements on mobile */
+        body.mobile-pos-active .pos-header-modern { padding: 12px 16px; }
+        body.mobile-pos-active .pos-header-controls { display: none; }
+        body.mobile-pos-active .pos-header-logo img { height: 32px !important; }
+        
+        /* Main container mobile layout */
+        body.mobile-pos-active #pos-layout .row {
+            flex-direction: column !important;
+            flex-wrap: wrap !important;
+            padding-bottom: 180px !important;
+        }
+        
+        /* Hide cart column and order details column on mobile */
+        body.mobile-pos-active .pos-form.order-2,
+        body.mobile-pos-active .order-3 {
+            display: none !important;
+        }
+        
+        /* Make product list full width on mobile */
+        body.mobile-pos-active .order-first {
+            flex: 1 1 100% !important;
+            min-width: 100% !important;
+            max-width: 100% !important;
+            height: calc(100vh - 240px) !important;
+        }
+        
+        body.mobile-pos-active .pos-item-list-container {
+            border-radius: 0;
+            border: none;
+            height: 100% !important;
+        }
+        
+        /* Mobile header with hamburger and icons */
+        body.mobile-pos-active .mobile-pos-header {
+            display: flex !important;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E5E7EB;
+            z-index: 1000;
+            padding: 0 16px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        body.mobile-pos-active .pos-header-modern {
+            display: none !important;
+        }
+        
+        .mobile-pos-header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .mobile-hamburger-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #E5E7EB;
+            border-radius: 10px;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .mobile-pos-logo {
+            height: 28px;
+        }
+        
+        .mobile-pos-header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .mobile-header-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #E5E7EB;
+            border-radius: 10px;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        /* Mobile Bottom Cart Bar */
+        body.mobile-pos-active .mobile-cart-bar {
+            display: flex !important;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 140px;
+            background: #FFFFFF;
+            border-top: 1px solid #E5E7EB;
+            z-index: 1001;
+            flex-direction: column;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mobile-cart-bar-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: 1px solid #E5E7EB;
+            cursor: pointer;
+        }
+        
+        .mobile-cart-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        
+        .mobile-cart-label {
+            font-family: 'Geist', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            color: #6A7282;
+            letter-spacing: -0.12px;
+        }
+        
+        .mobile-cart-total {
+            font-family: 'Geist', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: #2D71F8;
+            letter-spacing: -0.48px;
+        }
+        
+        .mobile-cart-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+        }
+        
+        .mobile-action-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            border: 1px solid #E5E7EB;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+        
+        .mobile-action-btn.cancel {
+            background: #FEF2F2;
+            border-color: #FECACA;
+        }
+        
+        .mobile-action-btn.cancel svg path {
+            stroke: #DC2626;
+        }
+        
+        .mobile-action-btn.hold {
+            background: #FFFBEB;
+            border-color: #FDE68A;
+        }
+        
+        .mobile-action-btn.hold svg path {
+            stroke: #D97706;
+        }
+        
+        .mobile-checkout-btn {
+            flex: 1;
+            height: 56px;
+            border-radius: 12px;
+            background: #2D71F8;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        }
+        
+        .mobile-checkout-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+        
+        /* Mobile Cart Drawer */
+        body.mobile-pos-active .mobile-cart-drawer {
+            display: none !important;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 85vh;
+            background: #FFFFFF;
+            border-radius: 20px 20px 0 0;
+            z-index: 2000;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            flex-direction: column;
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        body.mobile-pos-active .mobile-cart-drawer.active {
+            display: flex !important;
+            transform: translateY(0);
+        }
+        
+        body.mobile-pos-active .mobile-drawer-backdrop {
+            display: none !important;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        body.mobile-pos-active .mobile-drawer-backdrop.active {
+            display: block !important;
+            opacity: 1;
+        }
+        
+        .mobile-drawer-handle {
+            width: 40px;
+            height: 4px;
+            background: #D1D5DB;
+            border-radius: 2px;
+            margin: 12px auto;
+            flex-shrink: 0;
+        }
+        
+        .mobile-drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px 16px 20px;
+            border-bottom: 1px solid #E5E7EB;
+            flex-shrink: 0;
+        }
+        
+        .mobile-drawer-title {
+            font-family: 'Geist', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: #030712;
+            letter-spacing: -0.36px;
+        }
+        
+        .mobile-drawer-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .mobile-drawer-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+        
+        .mobile-drawer-footer {
+            padding: 16px 20px;
+            border-top: 1px solid #E5E7EB;
+            background: #FFFFFF;
+            flex-shrink: 0;
+        }
+        
+        /* Mobile Cart Item */
+        .mobile-cart-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #E5E7EB;
+        }
+        
+        .mobile-cart-item-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: #F3F4F6;
+            flex-shrink: 0;
+        }
+        
+        .mobile-cart-item-details {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .mobile-cart-item-name {
+            font-family: 'Geist', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: #030712;
+            letter-spacing: -0.14px;
+            margin-bottom: 4px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .mobile-cart-item-price {
+            font-family: 'Geist', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2D71F8;
+            letter-spacing: -0.14px;
+            margin-bottom: 8px;
+        }
+        
+        .mobile-cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .mobile-qty-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid #E5E7EB;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 500;
+            color: #030712;
+        }
+        
+        .mobile-qty-value {
+            font-family: 'Geist', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            color: #030712;
+            min-width: 30px;
+            text-align: center;
+        }
+        
+        .mobile-cart-item-delete {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: none;
+            background: #FEF2F2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            align-self: center;
+        }
+        
+        /* Mobile Drawer Summary */
+        .mobile-drawer-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .mobile-summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .mobile-summary-label {
+            font-family: 'Geist', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            color: #6A7282;
+        }
+        
+        .mobile-summary-value {
+            font-family: 'Geist', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: #030712;
+        }
+        
+        .mobile-summary-row.total {
+            padding-top: 12px;
+            border-top: 1px solid #E5E7EB;
+        }
+        
+        .mobile-summary-row.total .mobile-summary-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: #030712;
+        }
+        
+        .mobile-summary-row.total .mobile-summary-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2D71F8;
+        }
+        
+        .mobile-proceed-btn {
+            width: 100%;
+            height: 52px;
+            border-radius: 12px;
+            background: #2D71F8;
+            border: none;
+            font-family: 'Geist', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            color: #FFFFFF;
+            letter-spacing: -0.16px;
+            cursor: pointer;
+            box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        }
+        
+        /* Mobile Checkout Drawer */
+        body.mobile-pos-active .mobile-checkout-drawer {
+            display: none !important;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 90vh;
+            background: #FFFFFF;
+            border-radius: 20px 20px 0 0;
+            z-index: 2001;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            flex-direction: column;
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        body.mobile-pos-active .mobile-checkout-drawer.active {
+            display: flex !important;
+            transform: translateY(0);
+        }
+        
+        /* Customer section in checkout drawer */
+        .mobile-checkout-section {
+            padding: 16px 0;
+            border-bottom: 1px solid #E5E7EB;
+        }
+        
+        .mobile-checkout-section:last-child {
+            border-bottom: none;
+        }
+        
+        .mobile-checkout-section-title {
+            font-family: 'Geist', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: #6A7282;
+            margin-bottom: 8px;
+        }
+        
+        .mobile-checkout-input {
+            width: 100%;
+            height: 48px;
+            border-radius: 10px;
+            border: 1px solid #E5E7EB;
+            padding: 0 16px;
+            font-family: 'Geist', sans-serif;
+            font-size: 16px;
+            color: #030712;
+            outline: none;
+        }
+        
+        .mobile-checkout-input:focus {
+            border-color: #2D71F8;
+            box-shadow: 0 0 0 2px rgba(45, 113, 248, 0.1);
+        }
+        
+        /* Payment method buttons in checkout */
+        .mobile-payment-methods {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .mobile-payment-method-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px;
+            border-radius: 12px;
+            border: 2px solid #E5E7EB;
+            background: #FFFFFF;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .mobile-payment-method-btn.active {
+            border-color: #2D71F8;
+            background: #EBF2FE;
+        }
+        
+        .mobile-payment-method-btn svg {
+            width: 32px;
+            height: 32px;
+        }
+        
+        .mobile-payment-method-label {
+            font-family: 'Geist', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: #030712;
+        }
+        
+        /* Mobile empty cart state */
+        .mobile-cart-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .mobile-cart-empty svg {
+            width: 64px;
+            height: 64px;
+            color: #D1D5DB;
+            margin-bottom: 16px;
+        }
+        
+        .mobile-cart-empty-title {
+            font-family: 'Geist', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            color: #6A7282;
+            margin-bottom: 4px;
+        }
+        
+        .mobile-cart-empty-subtitle {
+            font-family: 'Geist', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            color: #9CA3AF;
+        }
+        
+        /* Adjust main content when mobile view is active */
+        body.mobile-pos-active #pos-layout {
+            padding-top: 64px;
+        }
+        
+        body.mobile-pos-active .container-fluid {
+            padding: 0 !important;
+        }
+        
+        body.mobile-pos-active .pos-item-list-container {
+            background: #F3F4F6;
+        }
+        
+        body.mobile-pos-active .pos-search-container {
+            padding: 12px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E5E7EB;
+        }
+        
+        body.mobile-pos-active .pos-tabs-container {
+            padding: 8px 12px 12px;
+            background: #FFFFFF;
+        }
+        
+        body.mobile-pos-active .pos-product-grid {
+            background: #FFFFFF;
+            padding: 12px;
+        }
+        
+        /* Ensure product containers are visible on mobile */
+        body.mobile-pos-active #product-grid-container {
+            display: flex !important;
+            flex-direction: column;
+        }
+        
+        body.mobile-pos-active .table-container.main {
+            display: contents !important;
+        }
+        
+        body.mobile-pos-active .table-container.main .product-grid {
+            display: flex !important;
+            flex-wrap: wrap;
+            gap: 12px;
+            width: 100%;
+        }
+        
+        /* Mobile sidebar menu */
+        body.mobile-pos-active .mobile-sidebar-menu {
+            display: none !important;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: #FFFFFF;
+            z-index: 3000;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            flex-direction: column;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        body.mobile-pos-active .mobile-sidebar-menu.active {
+            display: flex !important;
+            transform: translateX(0);
+        }
+        
+        body.mobile-pos-active .mobile-sidebar-backdrop {
+            display: none !important;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 2999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        body.mobile-pos-active .mobile-sidebar-backdrop.active {
+            display: block !important;
+            opacity: 1;
+        }
+        
+        .mobile-sidebar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border-bottom: 1px solid #E5E7EB;
+        }
+        
+        .mobile-sidebar-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+        
+        .mobile-sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            font-family: 'Geist', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: #030712;
+            text-decoration: none;
+        }
+        
+        .mobile-sidebar-item:hover {
+            background: #F3F4F6;
+        }
+        
+        .mobile-sidebar-item svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+        
+        .mobile-sidebar-footer {
+            padding: 16px;
+            border-top: 1px solid #E5E7EB;
+        }
+        
+        .mobile-exit-btn {
+            width: 100%;
+            height: 48px;
+            border-radius: 10px;
+            background: #030712;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'Geist', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: #FFFFFF;
+            cursor: pointer;
+        }
+        
+        /* Cart badge on bottom bar */
+        .mobile-cart-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            min-width: 20px;
+            height: 20px;
+            border-radius: 10px;
+            background: #DC2626;
+            font-family: 'Geist', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 6px;
+        }
+        
+        .mobile-cart-icon-wrapper {
+            position: relative;
+        }
+    }
+
     @media print {
         .hidden-print {display: none !important;}
     }
@@ -2757,6 +3515,289 @@ body, html {
 <x-error-message key="error" />
 
 <section id="pos-layout" class="forms pos-section hidden-print" style="width: 100%; height: 100vh; display: none !important; flex-direction: column; overflow: hidden;">
+    
+    <!-- ========================================
+         MOBILE POS COMPONENTS
+         ======================================== -->
+    
+    <!-- Mobile Header -->
+    <div class="mobile-pos-header">
+        <div class="mobile-pos-header-left">
+            <button class="mobile-hamburger-btn" id="mobile-menu-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M3.33337 5H16.6667" stroke="#030712" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M3.33337 10H16.6667" stroke="#030712" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M3.33337 15H16.6667" stroke="#030712" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+            </button>
+            @if(isset($general_setting) && $general_setting->site_logo)
+                <img src="{{url('logo', $general_setting->site_logo)}}" alt="Logo" class="mobile-pos-logo" style="height: 28px;">
+            @else
+                <span style="font-family: 'Geist', sans-serif; font-size: 18px; font-weight: 600; color: #030712;">Tillmate</span>
+            @endif
+        </div>
+        <div class="mobile-pos-header-right">
+            <button class="mobile-header-btn" id="mobile-fullscreen-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M14.1667 2.5H17.5001V5.83333" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12.5 7.5L17.5 2.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5.83333 17.4998H2.5V14.1665" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M7.5 12.5L2.5 17.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <button class="mobile-header-btn" id="mobile-notifications-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M11.3334 16.6667H8.66675" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M14.1667 8.35984V8.33317V8.33317C14.1667 6.03234 12.3009 4.1665 10.0001 4.1665V4.1665C7.69925 4.1665 5.83341 6.03234 5.83341 8.33317V8.33317V8.35984V10.4198C5.83341 10.6898 5.68091 10.9357 5.44008 11.0565L5.02091 11.2657C4.49758 11.5282 4.16675 12.0632 4.16675 12.6482V12.6482C4.16675 13.5015 4.85841 14.1932 5.71175 14.1932H14.2884C15.1417 14.1932 15.8334 13.5015 15.8334 12.6482V12.6482C15.8334 12.0632 15.5026 11.5282 14.9792 11.2665L14.5601 11.0573C14.3192 10.9357 14.1667 10.6898 14.1667 10.4198V8.35984Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Cart Bar -->
+    <div class="mobile-cart-bar">
+        <div class="mobile-cart-bar-top" id="mobile-cart-bar-top">
+            <div class="mobile-cart-info">
+                <div class="mobile-cart-label">GRAND TOTAL</div>
+                <div class="mobile-cart-total" id="mobile-grand-total">$0.00</div>
+            </div>
+            <div class="mobile-cart-icon-wrapper">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12L12 5L19 12" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="mobile-cart-badge" id="mobile-cart-count" style="display: none;">0</div>
+            </div>
+        </div>
+        <div class="mobile-cart-actions">
+            <button class="mobile-action-btn cancel" id="mobile-cancel-btn" title="Cancel">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M6 6L18 18" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <button class="mobile-action-btn hold" id="mobile-hold-btn" title="Hold">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 4H10V20H6V4Z" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14 4H18V20H14V4Z" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <button class="mobile-checkout-btn" id="mobile-checkout-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12H19" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 5L19 12L12 19" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Mobile Cart Drawer Backdrop -->
+    <div class="mobile-drawer-backdrop" id="mobile-cart-backdrop"></div>
+    
+    <!-- Mobile Cart Drawer -->
+    <div class="mobile-cart-drawer" id="mobile-cart-drawer">
+        <div class="mobile-drawer-handle"></div>
+        <div class="mobile-drawer-header">
+            <div class="mobile-drawer-title">Purchased Items <span id="mobile-cart-item-count">(0)</span></div>
+            <button class="mobile-drawer-close" id="mobile-cart-close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-drawer-content" id="mobile-cart-items">
+            <!-- Cart items will be rendered here by JavaScript -->
+            <div class="mobile-cart-empty" id="mobile-cart-empty-state">
+                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="9" cy="21" r="1"/>
+                    <circle cx="20" cy="21" r="1"/>
+                    <path d="m1 1 4 4m0 0 3 13h13l3-11H7"/>
+                </svg>
+                <div class="mobile-cart-empty-title">Your cart is empty</div>
+                <div class="mobile-cart-empty-subtitle">Add items to get started</div>
+            </div>
+        </div>
+        <div class="mobile-drawer-footer">
+            <div class="mobile-drawer-summary">
+                <div class="mobile-summary-row">
+                    <span class="mobile-summary-label">Subtotal</span>
+                    <span class="mobile-summary-value" id="mobile-subtotal">$0.00</span>
+                </div>
+                <div class="mobile-summary-row">
+                    <span class="mobile-summary-label">Discount</span>
+                    <span class="mobile-summary-value" id="mobile-discount">-$0.00</span>
+                </div>
+                <div class="mobile-summary-row">
+                    <span class="mobile-summary-label">Tax</span>
+                    <span class="mobile-summary-value" id="mobile-tax">$0.00</span>
+                </div>
+                <div class="mobile-summary-row total">
+                    <span class="mobile-summary-label">Total</span>
+                    <span class="mobile-summary-value" id="mobile-total">$0.00</span>
+                </div>
+            </div>
+            <button class="mobile-proceed-btn" id="mobile-proceed-checkout">Proceed to Checkout</button>
+        </div>
+    </div>
+    
+    <!-- Mobile Checkout Drawer Backdrop -->
+    <div class="mobile-drawer-backdrop" id="mobile-checkout-backdrop"></div>
+    
+    <!-- Mobile Checkout Drawer -->
+    <div class="mobile-checkout-drawer" id="mobile-checkout-drawer">
+        <div class="mobile-drawer-handle"></div>
+        <div class="mobile-drawer-header">
+            <div class="mobile-drawer-title">Checkout</div>
+            <button class="mobile-drawer-close" id="mobile-checkout-close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-drawer-content">
+            <!-- Customer Section -->
+            <div class="mobile-checkout-section">
+                <div class="mobile-checkout-section-title">Customer Name</div>
+                <input type="text" class="mobile-checkout-input" id="mobile-customer-input" placeholder="Enter customer name" autocomplete="off">
+            </div>
+            
+            <!-- Reference Section -->
+            <div class="mobile-checkout-section">
+                <div class="mobile-checkout-section-title">Reference Number (Optional)</div>
+                <input type="text" class="mobile-checkout-input" id="mobile-reference-input" placeholder="Enter reference number">
+            </div>
+            
+            <!-- Payment Method Section -->
+            <div class="mobile-checkout-section">
+                <div class="mobile-checkout-section-title">Payment Method</div>
+                <div class="mobile-payment-methods">
+                    <button class="mobile-payment-method-btn active" data-payment="cash" id="mobile-pay-cash">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M23.3333 21.3335H25.3333C27.1742 21.3335 28.6666 19.8411 28.6666 18.0002V8.66683C28.6666 6.82588 27.1742 5.3335 25.3333 5.3335H10.6666C8.82571 5.3335 7.33329 6.82588 7.33329 8.66683V10.6668" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="3.33329" y="10.6665" width="20" height="16" rx="2.3" stroke="#030712" stroke-width="2"/>
+                            <circle cx="13.3333" cy="18.6665" r="2" stroke="#030712" stroke-width="2"/>
+                        </svg>
+                        <span class="mobile-payment-method-label">Cash</span>
+                    </button>
+                    <button class="mobile-payment-method-btn" data-payment="card" id="mobile-pay-card">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M4 10.6667L28 10.6667" stroke="#030712" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M17.3334 24.0002H8.00004C5.79088 24.0002 4 22.2094 4 20.0002V9.3335C4 7.12436 5.79088 5.3335 8.00004 5.3335H24C26.2091 5.3335 28 7.12436 28 9.3335V16.0002" stroke="#030712" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M25.3334 21.3335C25.3334 22.806 24.1393 24.0002 22.6667 24.0002" stroke="#030712" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M29.3334 21.3335C29.3334 25.0154 26.3486 28.0002 22.6667 28.0002" stroke="#030712" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span class="mobile-payment-method-label">Card/QR</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Order Summary -->
+            <div class="mobile-checkout-section">
+                <div class="mobile-checkout-section-title">Order Summary</div>
+                <div class="mobile-drawer-summary" style="margin-bottom: 0;">
+                    <div class="mobile-summary-row">
+                        <span class="mobile-summary-label">Subtotal</span>
+                        <span class="mobile-summary-value" id="mobile-checkout-subtotal">$0.00</span>
+                    </div>
+                    <div class="mobile-summary-row">
+                        <span class="mobile-summary-label">Discount</span>
+                        <span class="mobile-summary-value" id="mobile-checkout-discount">-$0.00</span>
+                    </div>
+                    <div class="mobile-summary-row">
+                        <span class="mobile-summary-label">Tax</span>
+                        <span class="mobile-summary-value" id="mobile-checkout-tax">$0.00</span>
+                    </div>
+                    <div class="mobile-summary-row total">
+                        <span class="mobile-summary-label">Grand Total</span>
+                        <span class="mobile-summary-value" id="mobile-checkout-total">$0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mobile-drawer-footer">
+            <button class="mobile-proceed-btn" id="mobile-process-payment">Process Payment</button>
+        </div>
+    </div>
+    
+    <!-- Mobile Sidebar Menu Backdrop -->
+    <div class="mobile-sidebar-backdrop" id="mobile-sidebar-backdrop"></div>
+    
+    <!-- Mobile Sidebar Menu -->
+    <div class="mobile-sidebar-menu" id="mobile-sidebar">
+        <div class="mobile-sidebar-header">
+            @if(isset($general_setting) && $general_setting->site_logo)
+                <img src="{{url('logo', $general_setting->site_logo)}}" alt="Logo" style="height: 28px;">
+            @else
+                <span style="font-family: 'Geist', sans-serif; font-size: 18px; font-weight: 600; color: #030712;">Tillmate</span>
+            @endif
+            <button class="mobile-drawer-close" id="mobile-sidebar-close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-sidebar-content">
+            <a href="#" class="mobile-sidebar-item" id="mobile-recent-transactions">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M13.3333 5.83317H6.66663" stroke="#030712" stroke-width="1.25" stroke-linecap="round"/>
+                    <path d="M13.4416 9.16667H6.66663" stroke="#030712" stroke-width="1.25" stroke-linecap="round"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M3.33337 15.9925V3.33333C3.33337 2.87333 3.70671 2.5 4.16671 2.5H15.8334C16.2934 2.5 16.6667 2.87333 16.6667 3.33333V15.9925C16.6667 16.3025 16.3409 16.5033 16.0634 16.365L14.4442 15.555L12.4084 16.5733C12.2909 16.6317 12.1534 16.6317 12.0359 16.5733L10 15.5558L7.96421 16.5742C7.84671 16.6325 7.70921 16.6325 7.59171 16.5742L5.55587 15.5558L3.93671 16.3658C3.65921 16.5033 3.33337 16.3025 3.33337 15.9925Z" stroke="#030712" stroke-width="1.25"/>
+                    <path d="M10.8333 12.5002H6.66663" stroke="#030712" stroke-width="1.25" stroke-linecap="round"/>
+                </svg>
+                <span>Recent Transactions</span>
+            </a>
+            <a href="{{route('sales.printLastReciept')}}" class="mobile-sidebar-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M5.83545 6.66938V3.33466C5.83545 2.87423 6.2087 2.50098 6.66913 2.50098H13.3386C13.799 2.50098 14.1723 2.87423 14.1723 3.33466V6.66938" stroke="#030712" stroke-width="1.25"/>
+                    <path d="M5.8357 14.1721H4.16834C3.24748 14.1721 2.50098 13.4256 2.50098 12.5047V8.33631C2.50098 7.41545 3.24748 6.66895 4.16834 6.66895H15.8399C16.7607 6.66895 17.5072 7.41545 17.5072 8.33631V12.5047C17.5072 13.4256 16.7607 14.1721 15.8399 14.1721H14.1725" stroke="#030712" stroke-width="1.25"/>
+                    <path d="M5.83545 11.6709H14.1723V16.673C14.1723 17.1334 13.799 17.5067 13.3386 17.5067H6.66913C6.2087 17.5067 5.83545 17.1334 5.83545 16.673V11.6709Z" stroke="#030712" stroke-width="1.25"/>
+                </svg>
+                <span>Print Last Receipt</span>
+            </a>
+            <a href="#" class="mobile-sidebar-item" id="mobile-register-details">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <rect x="2.5" y="10" width="8.33333" height="7.5" rx="2.08333" stroke="#030712" stroke-width="1.25"/>
+                    <path d="M5 12.5C5 13.4205 5.74619 14.1667 6.66667 14.1667C7.58714 14.1667 8.33333 13.4205 8.33333 12.5" stroke="#030712" stroke-width="1.25"/>
+                    <rect x="9.16675" y="2.5" width="8.33333" height="7.5" rx="2.08333" stroke="#030712" stroke-width="1.25"/>
+                    <path d="M11.6667 5C11.6667 5.92047 12.4129 6.66667 13.3334 6.66667C14.2539 6.66667 15.0001 5.92047 15.0001 5" stroke="#030712" stroke-width="1.25"/>
+                </svg>
+                <span>Cash Register Details</span>
+            </a>
+            <a href="#" class="mobile-sidebar-item" id="mobile-today-sales">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M5.83325 9.16667H9.16659" stroke="#030712" stroke-width="1.25" stroke-linecap="round"/>
+                    <path d="M6.24992 2.5V5" stroke="#030712" stroke-width="1.25" stroke-linecap="round"/>
+                    <path d="M13.7499 2.5V5" stroke="#030712" stroke-width="1.25" stroke-linecap="round"/>
+                    <path d="M7.5 17.5H5C3.61929 17.5 2.5 16.3807 2.5 15V6.25C2.5 4.86929 3.61929 3.75 5 3.75H15C16.3807 3.75 17.5 4.86929 17.5 6.25V9.16667" stroke="#030712" stroke-width="1.25"/>
+                    <rect x="10" y="14.1665" width="2.5" height="3.3333" stroke="#030712" stroke-width="1.25"/>
+                    <rect x="12.5" y="10.8335" width="2.5" height="6.6667" stroke="#030712" stroke-width="1.25"/>
+                    <rect x="15" y="12.5" width="2.5" height="5" stroke="#030712" stroke-width="1.25"/>
+                </svg>
+                <span>Today's Sale & Profit</span>
+            </a>
+            <a href="{{route('user.profile', ['id' => Auth::id()])}}" class="mobile-sidebar-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <circle cx="10" cy="6.66667" r="3.33333" stroke="#030712" stroke-width="1.25"/>
+                    <path d="M16.6667 17.5C16.6667 13.8181 13.6819 10.8333 10 10.8333C6.31814 10.8333 3.33337 13.8181 3.33337 17.5" stroke="#030712" stroke-width="1.25" stroke-linecap="round"/>
+                </svg>
+                <span>Profile</span>
+            </a>
+        </div>
+        <div class="mobile-sidebar-footer">
+            <button class="mobile-exit-btn" onclick="window.location.href='{{url('/dashboard')}}'">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M15 5L5 15" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5 5L15 15" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Exit POS Mode</span>
+            </button>
+        </div>
+    </div>
+    
+    <!-- END MOBILE POS COMPONENTS -->
+    
     <div class="container-fluid" style="padding-left: 16px; padding-right: 16px; max-width: 100%; width: 100%; height: 100%; display: flex; flex-direction: column; overflow: hidden;">
         <!-- Modern Header Section -->
         <div class="pos-header-modern" style="flex-shrink: 0;">
@@ -5252,7 +6293,365 @@ var translations = {
     'Default Tax': '{{__('db.Default Tax')}}'
 };
 
+// ========================================
+// MOBILE POS FUNCTIONALITY
+// ========================================
+
+// Detect mobile device
+function isMobileDevice() {
+    return window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+}
+
+// Initialize mobile POS
+function initMobilePOS() {
+    if (isMobileDevice()) {
+        document.body.classList.add('mobile-pos-active');
+    } else {
+        document.body.classList.remove('mobile-pos-active');
+    }
+}
+
+// Mobile drawer functions
+function openMobileCartDrawer() {
+    document.getElementById('mobile-cart-drawer').classList.add('active');
+    document.getElementById('mobile-cart-backdrop').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    updateMobileCartItems();
+}
+
+function closeMobileCartDrawer() {
+    document.getElementById('mobile-cart-drawer').classList.remove('active');
+    document.getElementById('mobile-cart-backdrop').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function openMobileCheckoutDrawer() {
+    closeMobileCartDrawer();
+    setTimeout(function() {
+        document.getElementById('mobile-checkout-drawer').classList.add('active');
+        document.getElementById('mobile-checkout-backdrop').classList.add('active');
+        document.body.style.overflow = 'hidden';
+        updateMobileCheckoutSummary();
+    }, 100);
+}
+
+function closeMobileCheckoutDrawer() {
+    document.getElementById('mobile-checkout-drawer').classList.remove('active');
+    document.getElementById('mobile-checkout-backdrop').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function openMobileSidebar() {
+    document.getElementById('mobile-sidebar').classList.add('active');
+    document.getElementById('mobile-sidebar-backdrop').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeMobileSidebar() {
+    document.getElementById('mobile-sidebar').classList.remove('active');
+    document.getElementById('mobile-sidebar-backdrop').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+// Update mobile cart display
+function updateMobileCartDisplay() {
+    var grandTotalText = $('#pos-grand-total-display').text() || '$0.00';
+    $('#mobile-grand-total').text(grandTotalText);
+    
+    var itemCount = $('#tbody-id tr').length;
+    var cartBadge = document.getElementById('mobile-cart-count');
+    var cartItemCountLabel = document.getElementById('mobile-cart-item-count');
+    
+    if (itemCount > 0) {
+        cartBadge.textContent = itemCount;
+        cartBadge.style.display = 'flex';
+    } else {
+        cartBadge.style.display = 'none';
+    }
+    
+    if (cartItemCountLabel) {
+        cartItemCountLabel.textContent = '(' + itemCount + ')';
+    }
+    
+    // Update summary values
+    var subtotal = $('#pos-total-value').text() || '$0.00';
+    var discount = $('#pos-discount-value').text() || '-$0.00';
+    var tax = $('#pos-tax-value').text() || '$0.00';
+    
+    $('#mobile-subtotal').text(subtotal);
+    $('#mobile-discount').text(discount);
+    $('#mobile-tax').text(tax);
+    $('#mobile-total').text(grandTotalText);
+    
+    // Update checkout drawer values too
+    $('#mobile-checkout-subtotal').text(subtotal);
+    $('#mobile-checkout-discount').text(discount);
+    $('#mobile-checkout-tax').text(tax);
+    $('#mobile-checkout-total').text(grandTotalText);
+}
+
+// Update mobile cart items in drawer
+function updateMobileCartItems() {
+    var cartContainer = document.getElementById('mobile-cart-items');
+    var emptyState = document.getElementById('mobile-cart-empty-state');
+    var rows = $('#tbody-id tr');
+    
+    // Clear existing items except empty state
+    $(cartContainer).find('.mobile-cart-item').remove();
+    
+    if (rows.length === 0) {
+        emptyState.style.display = 'flex';
+        return;
+    }
+    
+    emptyState.style.display = 'none';
+    
+    rows.each(function(index) {
+        var $row = $(this);
+        var productName = $row.find('.product-title').text().trim() || $row.find('td:first').text().trim();
+        var price = $row.find('.product-price').val() || $row.find('td:eq(1) input').val() || '0';
+        var qty = $row.find('.qty').val() || '1';
+        var productId = $row.data('product-id') || index;
+        var imgSrc = $row.data('image') || '{{url("/images/product/zummXD2dvAtI.png")}}';
+        
+        var itemHtml = '<div class="mobile-cart-item" data-row-index="' + index + '">' +
+            '<img src="' + imgSrc + '" alt="" class="mobile-cart-item-img">' +
+            '<div class="mobile-cart-item-details">' +
+                '<div class="mobile-cart-item-name">' + productName + '</div>' +
+                '<div class="mobile-cart-item-price">$' + parseFloat(price).toFixed(2) + '</div>' +
+                '<div class="mobile-cart-item-qty">' +
+                    '<button class="mobile-qty-btn mobile-qty-minus" data-index="' + index + '">−</button>' +
+                    '<span class="mobile-qty-value">' + qty + '</span>' +
+                    '<button class="mobile-qty-btn mobile-qty-plus" data-index="' + index + '">+</button>' +
+                '</div>' +
+            '</div>' +
+            '<button class="mobile-cart-item-delete" data-index="' + index + '">' +
+                '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">' +
+                    '<path d="M2 4H14" stroke="#DC2626" stroke-width="1.5" stroke-linecap="round"/>' +
+                    '<path d="M5.33337 4V2.66667C5.33337 2.29848 5.63185 2 6.00004 2H10C10.3682 2 10.6667 2.29848 10.6667 2.66667V4" stroke="#DC2626" stroke-width="1.5" stroke-linecap="round"/>' +
+                    '<path d="M12.6667 4V13.3333C12.6667 13.7015 12.3682 14 12 14H4.00004C3.63185 14 3.33337 13.7015 3.33337 13.3333V4" stroke="#DC2626" stroke-width="1.5" stroke-linecap="round"/>' +
+                '</svg>' +
+            '</button>' +
+        '</div>';
+        
+        $(cartContainer).append(itemHtml);
+    });
+}
+
+// Update mobile checkout summary
+function updateMobileCheckoutSummary() {
+    updateMobileCartDisplay();
+    
+    // Sync customer input
+    var customerName = $('#customer-name-input').val() || '';
+    $('#mobile-customer-input').val(customerName);
+    
+    // Sync reference input
+    var refNo = $('#reference-no-modern').val() || '';
+    $('#mobile-reference-input').val(refNo);
+}
+
 $(document).ready(function(){
+    // ========================================
+    // INITIALIZE MOBILE POS
+    // ========================================
+    initMobilePOS();
+    
+    // Listen for window resize to toggle mobile mode
+    $(window).on('resize', function() {
+        initMobilePOS();
+    });
+    
+    // Mobile cart bar click - open cart drawer
+    $('#mobile-cart-bar-top').on('click', function() {
+        openMobileCartDrawer();
+    });
+    
+    // Mobile cart drawer close
+    $('#mobile-cart-close, #mobile-cart-backdrop').on('click', function() {
+        closeMobileCartDrawer();
+    });
+    
+    // Mobile checkout drawer close
+    $('#mobile-checkout-close, #mobile-checkout-backdrop').on('click', function() {
+        closeMobileCheckoutDrawer();
+    });
+    
+    // Mobile sidebar toggle
+    $('#mobile-menu-btn').on('click', function() {
+        openMobileSidebar();
+    });
+    
+    $('#mobile-sidebar-close, #mobile-sidebar-backdrop').on('click', function() {
+        closeMobileSidebar();
+    });
+    
+    // Mobile proceed to checkout
+    $('#mobile-proceed-checkout').on('click', function() {
+        openMobileCheckoutDrawer();
+    });
+    
+    // Mobile checkout button (arrow button)
+    $('#mobile-checkout-btn').on('click', function() {
+        var itemCount = $('#tbody-id tr').length;
+        if (itemCount > 0) {
+            openMobileCheckoutDrawer();
+        } else {
+            openMobileCartDrawer();
+        }
+    });
+    
+    // Mobile cancel button
+    $('#mobile-cancel-btn').on('click', function() {
+        if (typeof confirmCancel === 'function') {
+            confirmCancel();
+        } else {
+            $('#cancel-btn').click();
+        }
+    });
+    
+    // Mobile hold button
+    $('#mobile-hold-btn').on('click', function() {
+        $('#draft-btn').click();
+    });
+    
+    // Mobile process payment
+    $('#mobile-process-payment').on('click', function() {
+        // Sync customer input
+        var mobileCustomer = $('#mobile-customer-input').val();
+        if (mobileCustomer) {
+            $('#customer-name-input').val(mobileCustomer).trigger('change');
+        }
+        
+        // Sync reference input
+        var mobileRef = $('#mobile-reference-input').val();
+        if (mobileRef) {
+            $('#reference-no-modern').val(mobileRef);
+            $('input[name="reference_no"]').val(mobileRef);
+        }
+        
+        // Get selected payment method
+        var paymentMethod = $('.mobile-payment-method-btn.active').data('payment');
+        
+        closeMobileCheckoutDrawer();
+        
+        setTimeout(function() {
+            if (paymentMethod === 'card') {
+                $('#card-qr-btn').click();
+            } else {
+                // Default to cash
+                $('#cash-btn').click();
+            }
+        }, 200);
+    });
+    
+    // Mobile payment method selection
+    $('.mobile-payment-method-btn').on('click', function() {
+        $('.mobile-payment-method-btn').removeClass('active');
+        $(this).addClass('active');
+    });
+    
+    // Mobile cart quantity buttons (delegated)
+    $(document).on('click', '.mobile-qty-plus', function() {
+        var index = $(this).data('index');
+        var $row = $('#tbody-id tr').eq(index);
+        $row.find('.plus').click();
+        setTimeout(function() {
+            updateMobileCartItems();
+            updateMobileCartDisplay();
+        }, 100);
+    });
+    
+    $(document).on('click', '.mobile-qty-minus', function() {
+        var index = $(this).data('index');
+        var $row = $('#tbody-id tr').eq(index);
+        $row.find('.minus').click();
+        setTimeout(function() {
+            updateMobileCartItems();
+            updateMobileCartDisplay();
+        }, 100);
+    });
+    
+    // Mobile cart delete button (delegated)
+    $(document).on('click', '.mobile-cart-item-delete', function() {
+        var index = $(this).data('index');
+        var $row = $('#tbody-id tr').eq(index);
+        $row.find('.ibtnDel').click();
+        setTimeout(function() {
+            updateMobileCartItems();
+            updateMobileCartDisplay();
+        }, 100);
+    });
+    
+    // Mobile sidebar links
+    $('#mobile-recent-transactions').on('click', function(e) {
+        e.preventDefault();
+        closeMobileSidebar();
+        setTimeout(function() {
+            $('#recentTransaction').modal('show');
+        }, 300);
+    });
+    
+    $('#mobile-register-details').on('click', function(e) {
+        e.preventDefault();
+        closeMobileSidebar();
+        setTimeout(function() {
+            $('#register-details-btn-modern').click();
+        }, 300);
+    });
+    
+    $('#mobile-today-sales').on('click', function(e) {
+        e.preventDefault();
+        closeMobileSidebar();
+        setTimeout(function() {
+            $('#today-sale-profit-btn-modern').click();
+        }, 300);
+    });
+    
+    // Mobile fullscreen button
+    $('#mobile-fullscreen-btn').on('click', function() {
+        $('#btnFullscreen').click();
+    });
+    
+    // Mobile customer input sync
+    $('#mobile-customer-input').on('input', function() {
+        var val = $(this).val();
+        $('#customer-name-input').val(val);
+    });
+    
+    // Keep mobile cart display in sync when cart changes
+    // Override or hook into the existing cart update function
+    var originalUpdateGrandTotal = window.updateGrandTotal;
+    if (typeof window.updateGrandTotal === 'undefined') {
+        // Create a MutationObserver to watch for cart changes
+        var cartObserver = new MutationObserver(function(mutations) {
+            updateMobileCartDisplay();
+        });
+        
+        var tbodyElement = document.getElementById('tbody-id');
+        if (tbodyElement) {
+            cartObserver.observe(tbodyElement, { childList: true, subtree: true });
+        }
+        
+        // Also observe the grand total display
+        var grandTotalElement = document.getElementById('pos-grand-total-display');
+        if (grandTotalElement) {
+            var grandTotalObserver = new MutationObserver(function(mutations) {
+                updateMobileCartDisplay();
+            });
+            grandTotalObserver.observe(grandTotalElement, { characterData: true, childList: true, subtree: true });
+        }
+    }
+    
+    // Initial update of mobile cart display
+    setTimeout(function() {
+        updateMobileCartDisplay();
+    }, 1000);
+    
+    // ========================================
+    // END MOBILE POS INITIALIZATION
+    // ========================================
+    
     // Log tenant name and database to console
     console.log('Tenant: {{ $subdomain }}.usetillmate.com');
     console.log('Database: {{ env("DB_PREFIX") }}{{ $subdomain }}');
@@ -5608,7 +7007,16 @@ $(document).ready(function(){
         isMobile = true;
     }
 
-    if(isMobile ==  true){
+    // Initialize new mobile POS class synchronously before legacy mobile check
+    // This ensures the new mobile view takes precedence over legacy mobile behavior
+    if (window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+        document.body.classList.add('mobile-pos-active');
+    }
+
+    // Check if new mobile POS view is active - don't use legacy mobile hiding
+    var isNewMobilePOS = document.body.classList.contains('mobile-pos-active');
+
+    if(isMobile ==  true && !isNewMobilePOS){
         $('.table-container').hide();
         $('.more-payment-options > div > div').addClass('dropdown-menu');
         $('#collapseProducts').addClass('collapse');
@@ -5846,7 +7254,8 @@ $(document).ready(function(){
             $('#pos-loading-spinner').hide();
         });
 
-        if(isMobile == true){
+        // Only use legacy mobile behavior if new mobile POS is not active
+        if(isMobile == true && !document.body.classList.contains('mobile-pos-active')){
             e.stopPropagation();
             $(".product_list_mobile.table-container").show();
             $('.product_list_mobile').html('');
@@ -6238,7 +7647,8 @@ $(document).ready(function(){
     $(document).on('click','.btn-close', function(e){
         $('.filter-window').hide('slide', {direction: 'right'}, 'fast');
         $(".table-container").removeClass('category').removeClass('brand').removeClass('featured');
-        if(isMobile == true){
+        // Only hide table-container for legacy mobile, not new mobile POS
+        if(isMobile == true && !document.body.classList.contains('mobile-pos-active')){
             $(".table-container").hide();
         }
     });
@@ -6320,12 +7730,17 @@ $(document).ready(function(){
         }
         $(".table-container").html(tableData);
 
-        if(isMobile){
+        // Check if new mobile POS view is active
+        var isNewMobilePOS = document.body.classList.contains('mobile-pos-active');
+
+        if(isMobile && !isNewMobilePOS){
+            // Legacy mobile view
             $('.brand').hide();
             $('.category').hide();
             $('.products-m').show();
             $(".product_list_mobile.table-container").show();
         }else{
+            // Desktop view OR new mobile POS view
             $(".table-container").show();
         }
     }
@@ -8971,6 +10386,11 @@ $(document).ready(function(){
         $('#grand-total-m').text('$' + formatPriceWithCommas(grand_total, {{$general_setting->decimal}}));
         $('input[name="grand_total"]').val(grand_total.toFixed({{$general_setting->decimal}}));
         currencyChange = false;
+        
+        // Update mobile cart display
+        if (typeof updateMobileCartDisplay === 'function') {
+            updateMobileCartDisplay();
+        }
     }
 
 
