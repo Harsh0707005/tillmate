@@ -265,6 +265,7 @@
     .mobile-cart-drawer,
     .mobile-checkout-drawer,
     .mobile-sidebar-menu,
+    .mobile-confirm-drawer,
     .mobile-drawer-backdrop,
     .mobile-sidebar-backdrop {
         display: none !important;
@@ -277,6 +278,7 @@
         .mobile-cart-drawer,
         .mobile-checkout-drawer,
         .mobile-sidebar-menu,
+        .mobile-confirm-drawer,
         .mobile-drawer-backdrop,
         .mobile-sidebar-backdrop {
             display: none; /* Remove !important, let body class control */
@@ -305,7 +307,9 @@
             flex: 1 1 100% !important;
             min-width: 100% !important;
             max-width: 100% !important;
-            height: calc(100vh - 240px) !important;
+            height: calc(100vh - 64px) !important;
+            padding-bottom: 160px !important;
+            /* margin-top: 64px !important; */
         }
         
         body.mobile-pos-active .pos-item-list-container {
@@ -381,12 +385,15 @@
             bottom: 0;
             left: 0;
             right: 0;
-            height: 140px;
+            height: 160px;
             background: #FFFFFF;
             border-top: 1px solid #E5E7EB;
             z-index: 1001;
             flex-direction: column;
+            justify-content: space-between;
             box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+            padding-bottom: env(safe-area-inset-bottom);
+            overflow: hidden;
         }
         
         .mobile-cart-bar-top {
@@ -737,6 +744,71 @@
             display: flex !important;
             transform: translateY(0);
         }
+
+        /* Mobile Card/QR Drawer */
+        body.mobile-pos-active .mobile-card-qr-drawer {
+            display: none !important;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: auto;
+            max-height: 90vh;
+            background: #FFFFFF;
+            border-radius: 20px 20px 0 0;
+            z-index: 2020;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            flex-direction: column;
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.15);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        body.mobile-pos-active .mobile-card-qr-drawer.active {
+            display: flex !important;
+            transform: translateY(0);
+        }
+
+        /* Mobile QR Payment Drawer */
+        body.mobile-pos-active .mobile-qr-payment-drawer {
+            display: none !important;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: auto;
+            max-height: 95vh;
+            background: #FFFFFF;
+            border-radius: 20px 20px 0 0;
+            z-index: 2030;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            flex-direction: column;
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.15);
+            padding-bottom: env(safe-area-inset-bottom);
+            overflow: hidden;
+        }
+
+        body.mobile-pos-active .mobile-qr-payment-drawer.active {
+            display: flex !important;
+            transform: translateY(0);
+        }
+
+        .mobile-payment-option-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            padding: 24px;
+        }
+
+        .mobile-qr-payment-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px;
+            text-align: center;
+            gap: 20px;
+        }
         
         /* Customer section in checkout drawer */
         .mobile-checkout-section {
@@ -992,11 +1064,11 @@
         /* Cart badge on bottom bar */
         .mobile-cart-badge {
             position: absolute;
-            top: -6px;
-            right: -6px;
-            min-width: 20px;
-            height: 20px;
-            border-radius: 10px;
+            top: -10px;
+            right: -12px;
+            min-width: 22px;
+            height: 22px;
+            border-radius: 11px;
             background: #DC2626;
             font-family: 'Geist', sans-serif;
             font-size: 11px;
@@ -1010,6 +1082,37 @@
         
         .mobile-cart-icon-wrapper {
             position: relative;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Mobile Confirmation Drawers */
+        body.mobile-pos-active .mobile-confirm-drawer {
+            display: none !important;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #FFFFFF;
+            border-radius: 20px 20px 0 0;
+            z-index: 4000;
+            max-height: 90vh;
+            flex-direction: column;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        body.mobile-pos-active .mobile-confirm-drawer.active {
+            display: flex !important;
+            transform: translateY(0);
+        }
+        
+        body.mobile-pos-active #mobile-confirm-backdrop.active {
+            z-index: 3999;
         }
     }
 
@@ -3514,7 +3617,7 @@ body, html {
 <x-error-message key="not_permitted" />
 <x-error-message key="error" />
 
-<section id="pos-layout" class="forms pos-section hidden-print" style="width: 100%; height: 100vh; display: none !important; flex-direction: column; overflow: hidden;">
+<section id="pos-layout" class="forms pos-section hidden-print" style="width: 100%; height: 100dvh; display: none !important; flex-direction: column; overflow: hidden;">
     
     <!-- ========================================
          MOBILE POS COMPONENTS
@@ -3719,6 +3822,96 @@ body, html {
             <button class="mobile-proceed-btn" id="mobile-process-payment">Process Payment</button>
         </div>
     </div>
+
+    <!-- Mobile Card/QR Drawer Backdrop -->
+    <div class="mobile-drawer-backdrop" id="mobile-card-qr-backdrop"></div>
+    
+    <!-- Mobile Card/QR Selection Drawer -->
+    <div class="mobile-card-qr-drawer" id="mobile-card-qr-drawer">
+        <div class="mobile-drawer-handle"></div>
+        <div class="mobile-drawer-header">
+            <div class="mobile-drawer-title">Select Payment Type</div>
+            <button class="mobile-drawer-close" id="mobile-card-qr-close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-drawer-content">
+            <div class="mobile-payment-option-grid">
+                <!-- QR Option -->
+                <button type="button" class="mobile-payment-method-btn" id="mobile-choose-qr">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 40 40" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M10 9.99805H16.6667V16.6647H10V9.99805Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M10 23.334H16.6667V30.0007H10V23.334Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M30 16.668H23.3333V10.0013H30V16.668Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M35.8336 13.296V7.49935C35.8336 5.65768 34.3419 4.16602 32.5003 4.16602H26.7036" stroke="black" stroke-width="1.72372" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M13.2967 4.16602L7.50008 4.16602C5.65841 4.16602 4.16675 5.65768 4.16675 7.49935L4.16675 13.296" stroke="black" stroke-width="1.72372" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M4.16675 26.7051V32.5017C4.16675 34.3434 5.65841 35.8351 7.50008 35.8351H13.2967" stroke="black" stroke-width="1.72372" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M26.7036 35.8351H32.5003C34.3419 35.8351 35.8336 34.3434 35.8336 32.5017V26.7051" stroke="black" stroke-width="1.72372" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="mobile-payment-method-label">QR</span>
+                </button>
+                
+                <!-- Card Option -->
+                <button type="button" class="mobile-payment-method-btn" id="mobile-choose-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 41 41" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M16.8589 18.3418H23.1582C24.9999 18.3418 26.4929 19.8348 26.4929 21.6765V33.348C26.4929 35.1898 24.9999 36.6828 23.1582 36.6828H16.8589C15.0172 36.6828 13.5242 35.1898 13.5242 33.348V21.6765C13.5242 19.8348 15.0172 18.3418 16.8589 18.3418Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M18.7576 32.9294H21.2586" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M13.5238 22.5103H11.6714C9.82968 22.5103 8.33667 21.0173 8.33667 19.1756L8.33667 5.83668C8.33667 3.99496 9.82968 2.50195 11.6714 2.50195L28.345 2.50195C30.1867 2.50195 31.6797 3.99496 31.6797 5.83668V19.1756C31.6797 21.0173 30.1867 22.5103 28.345 22.5103H26.4926" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="mobile-payment-method-label">Tap-to-Pay</span>
+                </button>
+            </div>
+            
+            <div class="mobile-drawer-summary" style="padding: 24px; border-top: 1px solid #E5E7EB; margin-bottom: 0;">
+                <div class="mobile-summary-row total">
+                    <span class="mobile-summary-label">Grand Total</span>
+                    <span class="mobile-summary-value" id="mobile-card-qr-total">$0.00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile QR Payment Drawer Backdrop -->
+    <div class="mobile-drawer-backdrop" id="mobile-qr-payment-backdrop"></div>
+    
+    <!-- Mobile QR Payment Drawer -->
+    <div class="mobile-qr-payment-drawer" id="mobile-qr-payment-drawer">
+        <div class="mobile-drawer-handle"></div>
+        <div class="mobile-drawer-header">
+            <div class="mobile-drawer-title">Scan QR Code</div>
+            <button class="mobile-drawer-close" id="mobile-qr-payment-close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-drawer-content" style="padding: 0;">
+            <!-- Mobile QR Confirm Section -->
+            <div id="mobile-qr-confirm-section" class="mobile-qr-payment-content">
+                <div class="mobile-cart-empty-subtitle">Proceed with QR payment for amount</div>
+                <div class="mobile-cart-total" id="mobile-qr-confirm-amount">$0.00</div>
+                <div style="display: flex; gap: 12px; width: 100%;">
+                    <button type="button" class="mobile-proceed-btn" id="mobile-qr-confirm-yes" style="flex: 1; background: #22C55E;">Yes, Generate</button>
+                    <button type="button" class="mobile-action-btn" id="mobile-qr-confirm-no" style="flex: 1; height: 56px; border-radius: 12px; border: 1px solid #E5E7EB;">Cancel</button>
+                </div>
+            </div>
+
+            <!-- Mobile QR Display Section -->
+            <div id="mobile-qr-display-section" class="mobile-qr-payment-content" style="display: none;">
+                <div class="mobile-drawer-title" style="font-size: 24px;">Waiting for Payment</div>
+                <div style="background: #F9FAFB; padding: 20px; border-radius: 16px;">
+                    <img id="mobile-qr-payment-img" src="" alt="QR Payment" style="max-width: 250px; height: auto; display: block;"/>
+                </div>
+                <div id="mobile-qr-timer" style="font-size: 32px; font-weight: 600; color: #2D71F8;">02:00</div>
+                <p class="mobile-cart-empty-subtitle">Scan this QR Code with your banking app to complete payment</p>
+                <button type="button" class="btn btn-link" id="mobile-qr-back-to-methods" style="color: #6A7282;">Back to Methods</button>
+            </div>
+        </div>
+    </div>
     
     <!-- Mobile Sidebar Menu Backdrop -->
     <div class="mobile-sidebar-backdrop" id="mobile-sidebar-backdrop"></div>
@@ -3795,6 +3988,121 @@ body, html {
             </button>
         </div>
     </div>
+    
+    <!-- Mobile Cancel Transaction Confirmation Drawer -->
+    <div class="mobile-confirm-drawer" id="mobile-cancel-confirm-drawer">
+        <div class="mobile-drawer-handle"></div>
+        <div class="mobile-drawer-header">
+            <div class="mobile-drawer-title">Cancel Transaction</div>
+            <button class="mobile-drawer-close" id="mobile-cancel-confirm-close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-drawer-content" style="padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 24px;">
+            <!-- Delete Icon -->
+            <div style="display: flex; width: 80px; height: 80px; aspect-ratio: 1/1; justify-content: center; align-items: center;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                    <path d="M47.5 4.42578C49.6415 4.42578 51.6957 5.27576 53.21 6.79004C54.7242 8.30431 55.5742 10.3585 55.5742 12.5V14.4258L67.5 14.4258C68.3154 14.4258 69.0972 14.7496 69.6738 15.3262C70.2504 15.9028 70.5742 16.6846 70.5742 17.5C70.5742 18.3154 70.2504 19.0972 69.6738 19.6738C69.0972 20.2504 68.3154 20.5742 67.5 20.5742H65.5742V65C65.5742 66.4785 64.9868 67.896 63.9414 68.9414C62.896 69.9868 61.4785 70.5742 60 70.5742H20C18.5215 70.5742 17.104 69.9868 16.0586 68.9414C15.0132 67.896 14.4258 66.4785 14.4258 65L14.4258 20.5742H12.5C11.6846 20.5742 10.9028 20.2504 10.3262 19.6738C9.74958 19.0972 9.42578 18.3154 9.42578 17.5L9.42969 17.3477C9.46737 16.5877 9.78559 15.8668 10.3262 15.3262C10.9028 14.7496 11.6846 14.4258 12.5 14.4258H24.4258V12.5C24.4258 10.3585 25.2758 8.30432 26.79 6.79004C28.3043 5.27576 30.3585 4.42578 32.5 4.42578L47.5 4.42578ZM32.5 30.5742C31.9893 30.5742 31.4998 30.7776 31.1387 31.1387C30.7776 31.4998 30.5742 31.9893 30.5742 32.5L30.5742 55C30.5742 55.5107 30.7776 56.0002 31.1387 56.3613C31.4998 56.7224 31.9893 56.9258 32.5 56.9258C33.0107 56.9258 33.5002 56.7224 33.8613 56.3613C34.2224 56.0002 34.4258 55.5107 34.4258 55L34.4258 32.5C34.4258 31.9893 34.2224 31.4998 33.8613 31.1387C33.5002 30.7776 33.0107 30.5742 32.5 30.5742ZM47.5 30.5742C46.9893 30.5742 46.4998 30.7776 46.1387 31.1387C45.7776 31.4998 45.5742 31.9893 45.5742 32.5L45.5742 55C45.5742 55.5107 45.7776 56.0002 46.1387 56.3613C46.4998 56.7224 46.9893 56.9258 47.5 56.9258C48.0107 56.9258 48.5002 56.7224 48.8613 56.3613C49.2224 56.0002 49.4258 55.5107 49.4258 55L49.4258 32.5C49.4258 31.9893 49.2224 31.4998 48.8613 31.1387C48.5002 30.7776 48.0107 30.5742 47.5 30.5742Z" fill="#D54033"/>
+                </svg>
+            </div>
+            
+            <!-- Message -->
+            <div style="text-align: center;">
+                <div style="color: #030712; font-family: 'Geist', sans-serif; font-size: 20px; font-weight: 600; line-height: 28px; margin-bottom: 8px;">
+                    Are you sure you want to cancel this transaction?
+                </div>
+                <div style="color: #6A7282; font-family: 'Geist', sans-serif; font-size: 14px; line-height: 20px;">
+                    This action cannot be undone. All items in this order will be removed.
+                </div>
+            </div>
+            
+            <!-- Order Details -->
+            <div style="width: 100%; padding: 16px; background: #F9FAFB; border-radius: 12px; display: flex; flex-direction: column; gap: 12px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="color: #6A7282; font-family: 'Geist', sans-serif; font-size: 14px;">Order ID:</span>
+                    <span style="color: #030712; font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 500;" id="mobile-cancel-order-id">-</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="color: #6A7282; font-family: 'Geist', sans-serif; font-size: 14px;">Customer:</span>
+                    <span style="color: #030712; font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 500;" id="mobile-cancel-customer-name">-</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="color: #6A7282; font-family: 'Geist', sans-serif; font-size: 14px;">Total:</span>
+                    <span style="color: #030712; font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 500;" id="mobile-cancel-grand-total">-</span>
+                </div>
+            </div>
+        </div>
+        <div class="mobile-drawer-footer" style="padding: 16px; gap: 12px; display: flex;">
+            <button type="button" class="mobile-cancel-btn" id="mobile-cancel-confirm-cancel" style="flex: 1; height: 48px; padding: 0 24px; border-radius: 12px; border: 1px solid #E5E7EB; background: #FFF; color: #030712; font-family: 'Geist', sans-serif; font-size: 16px; font-weight: 500; cursor: pointer;">
+                Cancel
+            </button>
+            <button type="button" class="mobile-confirm-btn" id="mobile-cancel-confirm-action" style="flex: 1; height: 48px; padding: 0 24px; border-radius: 12px; background: #D54033; color: #FFF; font-family: 'Geist', sans-serif; font-size: 16px; font-weight: 500; border: none; cursor: pointer; box-shadow: 0 0 0 1px #B22E23, 0 0 0 2px #8B1E1E, 0 5px 2px 0 rgba(16, 24, 40, 0.05);">
+                Cancel Transaction
+            </button>
+        </div>
+    </div>
+    
+    <!-- Mobile Hold Transaction Confirmation Drawer -->
+    <div class="mobile-confirm-drawer" id="mobile-hold-confirm-drawer">
+        <div class="mobile-drawer-handle"></div>
+        <div class="mobile-drawer-header">
+            <div class="mobile-drawer-title">Hold Transaction</div>
+            <button class="mobile-drawer-close" id="mobile-hold-confirm-close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-drawer-content" style="padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 24px;">
+            <!-- Hold Icon -->
+            <div style="display: flex; width: 80px; height: 80px; aspect-ratio: 1/1; justify-content: center; align-items: center;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                    <path d="M40 4.42578C20.1172 4.42578 4.42578 20.1172 4.42578 40C4.42578 59.8828 20.1172 75.5742 40 75.5742C59.8828 75.5742 75.5742 59.8828 75.5742 40C75.5742 20.1172 59.8828 4.42578 40 4.42578ZM40 10.5742C55.4648 10.5742 68.0742 23.1836 68.0742 38.6484C68.0742 54.1133 55.4648 66.7227 40 66.7227C24.5352 66.7227 11.9258 54.1133 11.9258 38.6484C11.9258 23.1836 24.5352 10.5742 40 10.5742ZM35.5742 25.5742V38.6484H22.5C21.6846 38.6484 20.9028 38.9722 20.3262 39.5488C19.7496 40.1254 19.4258 40.9072 19.4258 41.7227C19.4258 42.5381 19.7496 43.3199 20.3262 43.8965C20.9028 44.4731 21.6846 44.7969 22.5 44.7969H35.5742V57.8711C35.5742 58.6865 35.898 59.4683 36.4746 60.0449C37.0512 60.6215 37.833 60.9453 38.6484 60.9453C39.4639 60.9453 40.2457 60.6215 40.8223 60.0449C41.3989 59.4683 41.7227 58.6865 41.7227 57.8711V44.7969H54.7969C55.6123 44.7969 56.3941 44.4731 56.9707 43.8965C57.5473 43.3199 57.8711 42.5381 57.8711 41.7227C57.8711 40.9072 57.5473 40.1254 56.9707 39.5488C56.3941 38.9722 55.6123 38.6484 54.7969 38.6484H41.7227V25.5742C41.7227 24.7588 41.3989 23.977 40.8223 23.4004C40.2457 22.8238 39.4639 22.5 38.6484 22.5C37.833 22.5 37.0512 22.8238 36.4746 23.4004C35.898 23.977 35.5742 24.7588 35.5742 25.5742Z" fill="#CA8A04"/>
+                </svg>
+            </div>
+            
+            <!-- Message -->
+            <div style="text-align: center;">
+                <div style="color: #030712; font-family: 'Geist', sans-serif; font-size: 20px; font-weight: 600; line-height: 28px; margin-bottom: 8px;">
+                    Hold this transaction?
+                </div>
+                <div style="color: #6A7282; font-family: 'Geist', sans-serif; font-size: 14px; line-height: 20px;">
+                    This order will be saved as a draft and can be resumed later.
+                </div>
+            </div>
+            
+            <!-- Order Details -->
+            <div style="width: 100%; padding: 16px; background: #F9FAFB; border-radius: 12px; display: flex; flex-direction: column; gap: 12px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="color: #6A7282; font-family: 'Geist', sans-serif; font-size: 14px;">Order ID:</span>
+                    <span style="color: #030712; font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 500;" id="mobile-hold-order-id">-</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="color: #6A7282; font-family: 'Geist', sans-serif; font-size: 14px;">Customer:</span>
+                    <span style="color: #030712; font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 500;" id="mobile-hold-customer-name">-</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="color: #6A7282; font-family: 'Geist', sans-serif; font-size: 14px;">Total:</span>
+                    <span style="color: #030712; font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 500;" id="mobile-hold-grand-total">-</span>
+                </div>
+            </div>
+        </div>
+        <div class="mobile-drawer-footer" style="padding: 16px; gap: 12px; display: flex;">
+            <button type="button" class="mobile-cancel-btn" id="mobile-hold-confirm-cancel" style="flex: 1; height: 48px; padding: 0 24px; border-radius: 12px; border: 1px solid #E5E7EB; background: #FFF; color: #030712; font-family: 'Geist', sans-serif; font-size: 16px; font-weight: 500; cursor: pointer;">
+                Cancel
+            </button>
+            <button type="button" class="mobile-confirm-btn" id="mobile-hold-confirm-action" style="flex: 1; height: 48px; padding: 0 24px; border-radius: 12px; background: #CA8A04; color: #FFF; font-family: 'Geist', sans-serif; font-size: 16px; font-weight: 500; border: none; cursor: pointer; box-shadow: 0 0 0 1px #A16207, 0 0 0 2px #854D0E, 0 5px 2px 0 rgba(16, 24, 40, 0.05);">
+                Hold Transaction
+            </button>
+        </div>
+    </div>
+    
+    <!-- Mobile Confirmation Drawer Backdrop -->
+    <div class="mobile-drawer-backdrop" id="mobile-confirm-backdrop"></div>
     
     <!-- END MOBILE POS COMPONENTS -->
     
@@ -3938,7 +4246,7 @@ body, html {
                 </source>
             </audio>
             <!-- product list - Leftmost Column -->
-            <div class="order-first" style="flex: 0 0 400px; min-width: 400px; max-width: 400px; padding: 0; height: 100%; display: flex; flex-direction: column; overflow: hidden;">
+            <div class="order-first" style="flex: 0 0 400px; min-width: 400px; max-width: 400px; padding: 0; height: 100%; display: flex; flex-direction: column;">
                 <!-- navbar-->
                 <header style="display: none;">
                     <nav class="navbar">
@@ -6353,6 +6661,63 @@ function closeMobileSidebar() {
     document.body.style.overflow = '';
 }
 
+// Mobile confirmation drawer functions
+function openMobileCancelConfirmDrawer() {
+    document.getElementById('mobile-cancel-confirm-drawer').classList.add('active');
+    document.getElementById('mobile-confirm-backdrop').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeMobileCancelConfirmDrawer() {
+    document.getElementById('mobile-cancel-confirm-drawer').classList.remove('active');
+    document.getElementById('mobile-confirm-backdrop').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function openMobileHoldConfirmDrawer() {
+    document.getElementById('mobile-hold-confirm-drawer').classList.add('active');
+    document.getElementById('mobile-confirm-backdrop').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeMobileHoldConfirmDrawer() {
+    document.getElementById('mobile-hold-confirm-drawer').classList.remove('active');
+    document.getElementById('mobile-confirm-backdrop').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function openMobileCardQrDrawer() {
+    document.getElementById('mobile-card-qr-drawer').classList.add('active');
+    document.getElementById('mobile-card-qr-backdrop').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    var grandTotal = $("#pos-grand-total-display").text() || "$0.00";
+    $('#mobile-card-qr-total').text(grandTotal);
+}
+
+function closeMobileCardQrDrawer() {
+    document.getElementById('mobile-card-qr-drawer').classList.remove('active');
+    document.getElementById('mobile-card-qr-backdrop').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function openMobileQrPaymentDrawer() {
+    document.getElementById('mobile-qr-payment-drawer').classList.add('active');
+    document.getElementById('mobile-qr-payment-backdrop').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    var grandTotal = $("#pos-grand-total-display").text() || "$0.00";
+    $('#mobile-qr-confirm-amount').text(grandTotal);
+    
+    // Reset mobile QR view
+    $('#mobile-qr-confirm-section').show();
+    $('#mobile-qr-display-section').hide();
+}
+
+function closeMobileQrPaymentDrawer() {
+    document.getElementById('mobile-qr-payment-drawer').classList.remove('active');
+    document.getElementById('mobile-qr-payment-backdrop').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
 // Update mobile cart display
 function updateMobileCartDisplay() {
     var grandTotalText = $('#pos-grand-total-display').text() || '$0.00';
@@ -6412,7 +6777,7 @@ function updateMobileCartItems() {
         var price = $row.find('.product-price').val() || $row.find('td:eq(1) input').val() || '0';
         var qty = $row.find('.qty').val() || '1';
         var productId = $row.data('product-id') || index;
-        var imgSrc = $row.data('image') || '{{url("/images/product/zummXD2dvAtI.png")}}';
+        var imgSrc = $row.data('image') || $row.attr('data-image') || '{{url("/images/zummXD2dvAtI.png")}}';
         
         var itemHtml = '<div class="mobile-cart-item" data-row-index="' + index + '">' +
             '<img src="' + imgSrc + '" alt="" class="mobile-cart-item-img">' +
@@ -6537,17 +6902,96 @@ $(document).ready(function(){
         
         setTimeout(function() {
             if (paymentMethod === 'card') {
-                $('#card-qr-btn').click();
+                if (document.body.classList.contains('mobile-pos-active')) {
+                    openMobileCardQrDrawer();
+                } else {
+                    $('#card-qr-btn').click();
+                }
             } else {
                 // Default to cash
                 $('#cash-btn').click();
             }
         }, 200);
     });
+
+    // Mobile Card/QR Drawer handlers
+    $('#mobile-card-qr-close, #mobile-card-qr-backdrop').on('click', function() {
+        closeMobileCardQrDrawer();
+    });
+
+    $('#mobile-choose-qr').on('click', function() {
+        closeMobileCardQrDrawer();
+        setTimeout(function() {
+            openMobileQrPaymentDrawer();
+        }, 300);
+    });
+
+    $('#mobile-choose-card').on('click', function() {
+        closeMobileCardQrDrawer();
+        // Trigger desktop card flow
+        $('#credit-card-btn').click();
+    });
+
+    // Mobile QR Payment Drawer handlers
+    $('#mobile-qr-payment-close, #mobile-qr-payment-backdrop').on('click', function() {
+        closeMobileQrPaymentDrawer();
+        clearQrTimers();
+        $('#mobile-qr-payment-img').attr('src', '');
+    });
+
+    $('#mobile-qr-confirm-yes').on('click', function() {
+        // Prepare data
+        var amountText = $('#pos-grand-total-display').text() || '0';
+        var cleanedAmount = amountText.toString().replace(/[^\d.-]/g, '');
+        var orderId = 'POS-' + Date.now();
+        var subdomain = '{{ $subdomain ?? "" }}';
+
+        // Show loading/waiting state in mobile drawer
+        $('#mobile-qr-confirm-section').hide();
+        $('#mobile-qr-display-section').css('display', 'flex');
+        $('#mobile-qr-payment-img').attr('src', ''); // loading...
+        $('#mobile-qr-timer').text('02:00');
+
+        // Create transaction (re-use polling logic)
+        $.ajax({
+            url: '/create-powertranz-transaction',
+            type: 'POST',
+            headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+            data: { order_id: orderId, amount: cleanedAmount },
+            success: function(response) {
+                if (response.success) {
+                    var qrUrl = '/qr-cash.php?' + $.param({
+                        amount: cleanedAmount,
+                        order_id: orderId,
+                        subdomain: subdomain
+                    });
+                    $('#mobile-qr-payment-img').attr('src', qrUrl);
+                    
+                    // Start global polling and timers
+                    startQrCountdown(function() { 
+                        // re-generate logic if needed - for now simple
+                    });
+                    startPolling(orderId);
+                }
+            }
+        });
+    });
+
+    $('#mobile-qr-confirm-no').on('click', function() {
+        closeMobileQrPaymentDrawer();
+    });
+
+    $('#mobile-qr-back-to-methods').on('click', function() {
+        closeMobileQrPaymentDrawer();
+        clearQrTimers();
+        setTimeout(function() {
+            openMobileCardQrDrawer();
+        }, 300);
+    });
     
     // Mobile payment method selection
-    $('.mobile-payment-method-btn').on('click', function() {
-        $('.mobile-payment-method-btn').removeClass('active');
+    $('.mobile-payment-methods .mobile-payment-method-btn').on('click', function() {
+        $('.mobile-payment-methods .mobile-payment-method-btn').removeClass('active');
         $(this).addClass('active');
     });
     
@@ -6598,6 +7042,36 @@ $(document).ready(function(){
         setTimeout(function() {
             $('#register-details-btn-modern').click();
         }, 300);
+    });
+    
+    // Mobile confirmation drawer event listeners
+    $('#mobile-cancel-confirm-close, #mobile-cancel-confirm-cancel').on('click', function() {
+        closeMobileCancelConfirmDrawer();
+    });
+    
+    $('#mobile-confirm-backdrop').on('click', function(e) {
+        if ($(e.target).is('#mobile-confirm-backdrop')) {
+            closeMobileCancelConfirmDrawer();
+            closeMobileHoldConfirmDrawer();
+        }
+    });
+    
+    $('#mobile-cancel-confirm-action').on('click', function() {
+        closeMobileCancelConfirmDrawer();
+        setTimeout(function() {
+            cancel($('table.order-list tbody tr:last').index());
+        }, 200);
+    });
+    
+    $('#mobile-hold-confirm-close, #mobile-hold-confirm-cancel').on('click', function() {
+        closeMobileHoldConfirmDrawer();
+    });
+    
+    $('#mobile-hold-confirm-action').on('click', function() {
+        closeMobileHoldConfirmDrawer();
+        setTimeout(function() {
+            $('#confirm-hold-transaction').click();
+        }, 200);
     });
     
     $('#mobile-today-sales').on('click', function(e) {
@@ -6710,17 +7184,20 @@ $(document).ready(function(){
 
         // Update timer display in new format (MM:SS)
         $('#qr-timer').text(formatTime(qrTimeLeft));
+        $('#mobile-qr-timer').text(formatTime(qrTimeLeft));
         qrCountdownTimer = setInterval(function() {
             qrTimeLeft -= 1;
             if (qrTimeLeft <= 0) {
                 clearInterval(qrCountdownTimer);
                 qrCountdownTimer = null;
                 $('#qr-timer').text('00:00');
+                $('#mobile-qr-timer').text('00:00');
                 if (typeof onExpire === 'function') onExpire();
                 return;
             }
             // Update timer display in new format (MM:SS)
             $('#qr-timer').text(formatTime(qrTimeLeft));
+            $('#mobile-qr-timer').text(formatTime(qrTimeLeft));
         }, 1000);
     }
 
@@ -6739,27 +7216,27 @@ $(document).ready(function(){
                     if (statusResponse.success) {
                         console.log('Polling - Transaction Status:', statusResponse.transaction.status, '| Order ID:', statusResponse.transaction.order_id, '| Amount:', statusResponse.transaction.amount);
 
-                        // Handle UI for QR flow if modal is open
+                        // Handle UI for QR flow if modal or mobile drawer is open
                         var isQrVisible = $('#qr-display-section').is(':visible');
-                        if (isQrVisible) {
+                        var isMobileQrVisible = $('#mobile-qr-display-section').is(':visible');
+                        
+                        if (isQrVisible || isMobileQrVisible) {
                             var $status = $('#qr-status');
                             var $retry = $('#qr-retry-btn');
+                            
                             if (statusResponse.transaction.status === 'completed') {
                                 // Success tick and continue sale
-                                $status.html('<span class="text-success"><i class="fa fa-check-circle mr-1"></i> ' + translations['Payment Completed'] + '</span>');
-                                $retry.hide();
+                                if (isQrVisible) $status.html('<span class="text-success"><i class="fa fa-check-circle mr-1"></i> ' + translations['Payment Completed'] + '</span>');
+                                if (isQrVisible) $retry.hide();
+                                
                                 // Stop polling and finalize sale
-                                if (qrPollInterval) {
-                                    clearInterval(qrPollInterval);
-                                    qrPollInterval = null;
-                                }
-                                if (qrPollStopTimer) {
-                                    clearTimeout(qrPollStopTimer);
-                                    qrPollStopTimer = null;
-                                }
+                                clearPollingTimers();
+                                
                                 // Optionally auto-close QR modal and submit sale
                                 setTimeout(function() {
-                                    $('#qr-payment-modal').modal('hide');
+                                    if (isQrVisible) $('#qr-payment-modal').modal('hide');
+                                    if (isMobileQrVisible) closeMobileQrPaymentDrawer();
+                                    
                                     // Trigger existing submit flow (only if not already submitting)
                                     if (!isPaymentFormSubmitting) {
                                         $('.payment-form').submit();
@@ -6768,12 +7245,12 @@ $(document).ready(function(){
                                     }
                                 }, 1200);
                             } else if (statusResponse.transaction.status === 'failed' || statusResponse.transaction.status === 'declined' || statusResponse.transaction.status === 'error') {
-                                $status.html('<span class="text-danger"><i class="fa fa-times-circle mr-1"></i> ' + translations['Payment Failed'] + '</span>');
-                                $retry.show();
+                                if (isQrVisible) $status.html('<span class="text-danger"><i class="fa fa-times-circle mr-1"></i> ' + translations['Payment Failed'] + '</span>');
+                                if (isQrVisible) $retry.show();
                             } else {
                                 // pending/in-progress
-                                $status.html('<span class="text-info"><i class="fa fa-spinner fa-spin mr-1"></i> ' + translations['Awaiting Payment'] + '...</span>');
-                                $retry.hide();
+                                if (isQrVisible) $status.html('<span class="text-info"><i class="fa fa-spinner fa-spin mr-1"></i> ' + translations['Awaiting Payment'] + '...</span>');
+                                if (isQrVisible) $retry.hide();
                             }
                         }
                     } else {
@@ -7984,6 +8461,13 @@ $(document).ready(function(){
         }
 
         newRow.append(cols);
+        
+        // Add image data for mobile view
+        var imageUrl = '{{url("/images/zummXD2dvAtI.png")}}';
+        if(data[20]) {
+            imageUrl = '{{url("/images/product")}}/' + data[20];
+        }
+        newRow.attr('data-image', imageUrl);
         if(keyboard_active==1) {
             $("table.order-list tbody").prepend(newRow).find('.qty').keyboard({usePreview: false, layout: 'custom', display: { 'accept'  : '&#10004;', 'cancel'  : '&#10006;' }, customLayout : {
             'normal' : ['1 2 3', '4 5 6', '7 8 9','0 {dec} {bksp}','{clear} {cancel} {accept}']}, restrictInput : true, preventPaste : true, autoAccept : true, css: { container: 'center-block dropdown-menu', buttonDefault: 'btn btn-default', buttonHover: 'btn-primary',buttonAction: 'active', buttonDisabled: 'disabled'},});
@@ -9536,13 +10020,22 @@ $(document).ready(function(){
         var customerName = $('#customer_id option:selected').text().split(' [')[0] || 'Walk-in Customer';
         var grandTotal = $('#grand-total').text() || '$0.00';
 
-        // Populate hold transaction confirm modal
-        $('#hold-transaction-order-id').text(referenceNo);
-        $('#hold-transaction-customer-name').text(customerName);
-        $('#hold-transaction-grand-total').text(grandTotal);
-
-        // Show confirmation modal
-        $('#hold-transaction-confirm-modal').modal('show');
+        // Check if mobile view is active
+        var isMobileView = document.body.classList.contains('mobile-pos-active');
+        
+        if (isMobileView) {
+            // Use mobile drawer
+            $('#mobile-hold-order-id').text(referenceNo);
+            $('#mobile-hold-customer-name').text(customerName);
+            $('#mobile-hold-grand-total').text(grandTotal);
+            openMobileHoldConfirmDrawer();
+        } else {
+            // Use desktop modal
+            $('#hold-transaction-order-id').text(referenceNo);
+            $('#hold-transaction-customer-name').text(customerName);
+            $('#hold-transaction-grand-total').text(grandTotal);
+            $('#hold-transaction-confirm-modal').modal('show');
+        }
     });
 
     // Confirm Hold Transaction
@@ -10425,13 +10918,22 @@ $(document).ready(function(){
         var customerName = $('#customer_id option:selected').text().split(' [')[0] || 'Walk-in Customer';
         var grandTotal = $('#grand-total').text() || '$0.00';
 
-        // Populate cancel transaction confirm modal
-        $('#cancel-transaction-order-id').text(referenceNo);
-        $('#cancel-transaction-customer-name').text(customerName);
-        $('#cancel-transaction-grand-total').text(grandTotal);
-
-        // Show confirmation modal
-        $('#cancel-transaction-confirm-modal').modal('show');
+        // Check if mobile view is active
+        var isMobileView = document.body.classList.contains('mobile-pos-active');
+        
+        if (isMobileView) {
+            // Use mobile drawer
+            $('#mobile-cancel-order-id').text(referenceNo);
+            $('#mobile-cancel-customer-name').text(customerName);
+            $('#mobile-cancel-grand-total').text(grandTotal);
+            openMobileCancelConfirmDrawer();
+        } else {
+            // Use desktop modal
+            $('#cancel-transaction-order-id').text(referenceNo);
+            $('#cancel-transaction-customer-name').text(customerName);
+            $('#cancel-transaction-grand-total').text(grandTotal);
+            $('#cancel-transaction-confirm-modal').modal('show');
+        }
         
         return false;
     }

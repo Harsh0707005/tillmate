@@ -2119,9 +2119,18 @@ class SaleController extends Controller
             if(!empty($lims_product_data->extras)){
                 $extras = explode(',',$lims_product_data->extras);
                 $extras = Product::whereIn('id', $extras)->where('is_active',1)->get();
-                $product[] = $extras;
+                $product[19] = $extras;
+            }
+            else {
+                $product[19] = null;
             }
         }
+        else {
+            $product[19] = null;
+        }
+
+        $images = explode(",", $lims_product_data->image);
+        $product[20] = $images[0];
 
         return $product;
 
