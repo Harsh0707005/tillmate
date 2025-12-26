@@ -418,10 +418,10 @@
 
 /* Enhanced Filter Toggle */
 .filter-toggle {
-    background: linear-gradient(145deg, #ffffff, #f8f9fa);
+    /* background: linear-gradient(145deg, #ffffff, #f8f9fa); */
     border-radius: 25px;
     padding: 0.5rem;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    /* box-shadow: 0 5px 15px rgba(0,0,0,0.08); */
 }
 
 .filter-toggle .btn {
@@ -475,21 +475,138 @@
 
 /* Enhanced Responsive Design */
 @media (max-width: 768px) {
-    .wrapper.count-title {
-        margin-bottom: 1rem;
+    /* Global Container Standard - Fixed side gutters at 15px */
+    .container-fluid {
+        padding-left: 15px !important;
+        padding-right: 15px !important;
     }
-    
-    .brand-text h3 {
-        font-size: 1.8rem;
+
+    /* Standardize all main rows and flex section containers */
+    .row, 
+    .dashboard-counts .row,
+    .dashboard-flex-row,
+    .status-grid-container,
+    .row.mt-4,
+    #quickSetupSection,
+    #quickSetupContent {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        width: 100% !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
     }
-    
-    .report-icon {
-        width: 3rem;
-        height: 3rem;
+
+    /* Consolidate all section containers that should be full width with consistent side alignment */
+    .dashboard-metrics-column,
+    .dashboard-sales-channel-column,
+    .row.mt-4 > div,
+    .dashboard-flex-row > div:not(.status-grid-container > div),
+    .dashboard-counts .col-12 {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        margin-bottom: 15px !important;
     }
-    
-    .report-icon i {
-        font-size: 2rem;
+
+    /* Specific Metric/Status Card 2-Column Grid alignment */
+    .dashboard-counts .col-6,
+    .status-grid-container > div {
+        width: calc(50% - 8px) !important;
+        flex: 0 0 calc(50% - 8px) !important;
+        padding: 0 !important;
+        margin: 0 0 15px 0 !important;
+    }
+
+    /* Ensure the 2-column rows use space-between for consistent edge alignment */
+    .dashboard-counts .row, 
+    .status-grid-container {
+        justify-content: space-between !important;
+    }
+
+    /* Section-specific internal tweaks */
+    #quickSetupSection [style*="padding: 20px"] {
+        padding: 15px !important;
+    }
+
+    .dashboard-counts .wrapper.count-title {
+        padding: 12px 10px !important;
+    }
+
+    .count-number {
+        font-size: 20px !important;
+    }
+
+    .outstanding-credit-row {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 15px !important;
+        padding: 15px !important;
+    }
+
+    /* Layout Resilience: allow headers to wrap to avoid squashing */
+    [style*="justify-content: space-between; align-items: center; display: flex"] {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    /* Chart specific padding */
+    .chart-container {
+        padding: 10px !important;
+    }
+
+    /* General responsive utility for chart bars */
+    .cashflow-bar-group div, .profit-bar-group div {
+        min-width: 10px !important;
+    }
+
+    /* Quick Setup Section Optimizations */
+    #quickSetupContent {
+        padding: 15px !important;
+        margin-top: 10px !important;
+    }
+
+    #quickSetupContent [style*="font-size: 36px"] {
+        font-size: 20px !important;
+        line-height: 1.2 !important;
+        margin-bottom: 5px !important;
+    }
+
+    #quickSetupContent [style*="font-size: 16px"] {
+        font-size: 13px !important;
+        line-height: 1.4 !important;
+    }
+
+    #quickSetupContent [style*="margin-bottom: 20px"] {
+        margin-bottom: 10px !important;
+    }
+
+    #quickSetupCards [style*="padding: 20px"] {
+        padding: 12px !important;
+    }
+
+    #quickSetupCards [style*="font-size: 18px"] {
+        font-size: 15px !important;
+        line-height: 1.2 !important;
+    }
+
+    #quickSetupCards [style*="font-size: 14px"] {
+        font-size: 12px !important;
+    }
+
+    #quickSetupCards [style*="width: 48px"] {
+        width: 32px !important;
+        height: 32px !important;
+    }
+
+    #quickSetupCards svg {
+        width: 100% !important;
+        height: 100% !important;
     }
 }
 
@@ -636,10 +753,10 @@ nav.navbar .badge.notification-number {
             @endif
           @endif
           
-          @if(isset($showQuickSetup) && $showQuickSetup)
+          @if(isset($showQuickSetup) && $showQuickSetup && !isset($_COOKIE['quickSetupHidden']))
           <!-- Quick Setup Section -->
           <div class="col-md-12 mb-4" id="quickSetupSection">
-            <div style="padding: 20px; display: flex; justify-content: flex-start; align-items: center; gap: 20px; flex-wrap: wrap;">
+            <div class="quick-setup-header" style="padding: 20px; display: flex; justify-content: flex-start; align-items: center; gap: 20px; flex-wrap: wrap;">
               <div style="flex: 1 1 0; min-width: 300px; display: flex; flex-direction: column; gap: 8px;">
                 <div style="color: black; font-size: 28px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 33.60px;">
                   Welcome back, {{ explode(' ', Auth::user()->name)[0] }}!
@@ -692,7 +809,7 @@ nav.navbar .badge.notification-number {
             </div>
             
             <div id="quickSetupContent" style="padding: 20px; background: #303030; border-radius: 12px; margin-top: 20px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 12px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 12px; flex-wrap: wrap;">
                 <div style="flex: 1;">
                   <div style="color: white; font-size: 36px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 43.2px; margin-bottom: 8px;">
                     Quick-start your store setup process
@@ -714,7 +831,7 @@ nav.navbar .badge.notification-number {
               <div id="quickSetupCards">
                 <!-- Main Setup Card -->
                 <div style="background: white; border: 1px solid #e8e8e9; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
-                  <div style="display: flex; gap: 20px; align-items: center; justify-content: space-between;">
+                  <div style="display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
                     <div style="display: flex; gap: 8px; align-items: center; flex: 1;">
                       <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
@@ -947,10 +1064,9 @@ nav.navbar .badge.notification-number {
           <div class="col-md-12" id="welcomeSection" @if(isset($showQuickSetup) && $showQuickSetup && !isset($_COOKIE['quickSetupHidden'])) style="display: none;" @endif>
             <div class="brand-text float-left mt-4">
                 <h3 style="text-transform: capitalize;">{{__('db.welcome')}}, <span style="color:#0D141D; font-weight:700;">{{Auth::user()->name}}!</span></h3>
-                <p class="text-muted mb-0" style="text-transform: capitalize; font-size: 1.1rem; margin-top: 0.5rem; color:#0D141D;">
-                  <!-- <i class="fa fa-calendar-alt mr-2"></i> -->
-                  {{date('l, F j, Y')}}
-                </p>
+                <div style="align-self: stretch; color: #707070; font-family: 'Geist', sans-serif; font-size: 16px; font-weight: 500; line-height: normal; letter-spacing: -0.16px; margin-top: 8px;">
+                  Let's take a moment to assess the current state of your business
+                </div>
             </div>
             @if(in_array('restaurant',explode(',',cache()->get('general_setting')->modules)))
               @if(Auth::user()->role_id > 2 && isset(Auth::user()->service_staff))
@@ -976,35 +1092,76 @@ nav.navbar .badge.notification-number {
               $revenue_profit_summary = $role_has_permissions_list->where('name', 'revenue_profit_summary')->first();
             @endphp
             @if($revenue_profit_summary)
-            <div class="filter-toggle btn-group d-inline-block">
+            <div class="filter-toggle" style="display: flex; flex-direction: column; gap: 10px; align-self: stretch; width: 100%; margin-top: 24px; background: transparent; border-radius: 0px !important;">
               @if (\Auth::user()->role_id <= 2)
-              <select name="warehouse_id" class="selectpicker" id="warehouse_btn" data-live-search="true" data-live-search-style="begins" style="border-radius: 20px; border: 1px solid #e9ecef; padding: 0.5rem 1rem;">
-                  <option value="0">{{__('db.All Warehouse')}}</option>
+              <!-- Custom Warehouse Selector -->
+              <div class="dropdown" style="width: 100%;">
+                <div id="warehouse-selector" data-toggle="dropdown" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); cursor: pointer; width: 100%;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <div id="main-warehouse-display" style="flex: 1 0 0; color: #030712; font-family: 'Geist', sans-serif; font-size: 16px; font-weight: 400; letter-spacing: -0.16px;">
+                    {{__('db.All Warehouse')}}
+                  </div>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M8 10L12 14L16 10" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="dropdown-menu custom-dropdown-menu" style="border-radius: 12px; border: 1px solid #E5E7EB; box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.08); padding: 8px; width: 100%; margin-top: 8px;">
+                  <button class="dropdown-item warehouse-option active" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 500; background-color: #F3F4F6; color: #2D71F8; transition: all 0.2s;" data-value="0">
+                    {{__('db.All Warehouse')}}
+                  </button>
                   @foreach($lims_warehouse_list as $warehouse)
-                      <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
+                    <button class="dropdown-item warehouse-option" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 400; color: #030712; transition: all 0.2s;" data-value="{{$warehouse->id}}">
+                      {{$warehouse->name}}
+                    </button>
                   @endforeach
-              </select>
+                </div>
+                <!-- Hidden real select for existing JS compatibility -->
+              </div>
               @endif
 
-              <div class="dropdown d-inline">
-                <button type="button" class="btn btn-info dropdown-toggle" data-toggle="dropdown" style="border-radius: 20px; margin-left: 0.5rem;">
-                  <i class="fa fa-calendar mr-2"></i>
-                  {{__('db.Date Range')}}
-                </button>
-                <div class="dropdown-menu">
-                  <button class="btn btn-default date-btn w-100" style="border:none; border-radius: 10px; margin: 0.25rem 0;" data-start_date="{{date('Y-m-d')}}" data-end_date="{{date('Y-m-d')}}">
-                    <i class="fa fa-calendar-day mr-2"></i>{{__('db.Today')}}
+              <!-- Custom Date Range Selector -->
+              <div class="dropdown" style="width: 100%;">
+                <div id="date-range-selector" data-toggle="dropdown" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); cursor: pointer; width: 100%;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M6.25278 2.50098V5.00202" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M13.7567 2.50098V5.00202" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2.5 7.91977H17.5062" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="2.5" y="3.75146" width="15.0062" height="13.7557" rx="3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <div id="main-date-display" style="flex: 1 0 0; color: #030712; font-family: 'Geist', sans-serif; font-size: 16px; font-weight: 400; letter-spacing: -0.16px;">
+                    {{__('db.Date Range')}}
+                  </div>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M8 10L12 14L16 10" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="dropdown-menu custom-dropdown-menu" style="border-radius: 12px; border: 1px solid #E5E7EB; box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.08); padding: 8px; width: 100%; margin-top: 8px;">
+                  <button class="dropdown-item date-btn" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 400; color: #030712; transition: all 0.2s;" data-start_date="{{date('Y-m-d')}}" data-end_date="{{date('Y-m-d')}}">
+                    {{__('db.Today')}}
                   </button>
-                  <button class="btn btn-default date-btn w-100" style="border:none; border-radius: 10px; margin: 0.25rem 0;" data-start_date="{{date('Y-m-d', strtotime(' -7 day'))}}" data-end_date="{{date('Y-m-d')}}">
-                    <i class="fa fa-calendar-week mr-2"></i>{{__('db.Last 7 Days')}}
+                  <button class="dropdown-item date-btn" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 400; color: #030712; transition: all 0.2s;" data-start_date="{{date('Y-m-d', strtotime(' -7 day'))}}" data-end_date="{{date('Y-m-d')}}">
+                    {{__('db.Last 7 Days')}}
                   </button>
-                  <button class="btn btn-default date-btn w-100 active" style="border:none; border-radius: 10px; margin: 0.25rem 0;" data-start_date="{{date('Y').'-'.date('m').'-'.'01'}}" data-end_date="{{date('Y-m-d')}}">
-                    <i class="fa fa-calendar-alt mr-2"></i>{{__('db.This Month')}}
+                  <button class="dropdown-item date-btn active" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 500; background-color: #F3F4F6; color: #2D71F8; transition: all 0.2s;" data-start_date="{{date('Y').'-'.date('m').'-'.'01'}}" data-end_date="{{date('Y-m-d')}}">
+                    {{__('db.This Month')}}
                   </button>
-                  <button class="btn btn-default date-btn w-100" style="border:none; border-radius: 10px; margin: 0.25rem 0;" data-start_date="{{date('Y').'-01'.'-01'}}" data-end_date="{{date('Y').'-12'.'-31'}}">
-                    <i class="fa fa-calendar mr-2"></i>{{__('db.This Year')}}
+                  <button class="dropdown-item date-btn" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 400; color: #030712; transition: all 0.2s;" data-start_date="{{date('Y').'-01'.'-01'}}" data-end_date="{{date('Y').'-12'.'-31'}}">
+                    {{__('db.This Year')}}
                   </button>
                 </div>
+                <style>
+                  .custom-dropdown-menu .dropdown-item:hover {
+                    background-color: #F9FAFB !important;
+                    color: #030712 !important;
+                  }
+                  .custom-dropdown-menu .dropdown-item.active {
+                    background-color: #E8F2FF !important;
+                    color: #2D71F8 !important;
+                  }
+                </style>
               </div>
             </div>
             @endif
@@ -1016,82 +1173,79 @@ nav.navbar .badge.notification-number {
         <div class="container-fluid">
           <div class="row" style="align-items: stretch;">
             @if($revenue_profit_summary)
-            <div class="col-lg-8 col-12 form-group" style="display: flex; flex-direction: column; align-items: stretch; padding-right: 0;">
+            <div class="col-lg-8 col-12 form-group dashboard-metrics-column" style="display: flex; flex-direction: column; align-items: stretch;">
               <div class="row" style="justify-content: center; flex: 1; margin: 0; align-items: stretch; margin-left: -8px; margin-right: -8px;">
-                <!-- Row 1 -->
-                <div class="col-6 col-md-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
+                <!-- Today's Sales -->
+                <div class="col-6 col-md-4" style="display: flex; padding: 0 8px 8px 8px;">
                   <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
                         <div class="name"><strong style="color:#161924">Today's Sales</strong></div>
-                      <!-- <button type="button" class="metric-details-btn">See Details</button> -->
                     </div>
                     <div class="count-number todays-sales-data" style="color:#0D141D;">
                       ${{number_format((float)($todays_sales ?? 0),$general_setting->decimal, '.', ',')}}
                     </div>
                   </div>
                 </div>
-                <div class="col-6 col-md-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
+                <!-- MTD Sales -->
+                <div class="col-6 col-md-4" style="display: flex; padding: 0 8px 8px 8px;">
                   <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
                         <div class="name"><strong style="color:#161924">MTD Sales</strong></div>
-                      <!-- <button type="button" class="metric-details-btn">See Details</button> -->
                     </div>
                     <div class="count-number mtd-sales-data" style="color:#0D141D;">
                       ${{number_format((float)($mtd_sales ?? 0),$general_setting->decimal, '.', ',')}}
                     </div>
                   </div>
                 </div>
-                <div class="col-6 col-md-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
+                <!-- Wallet Balance -->
+                <div class="col-6 col-md-4" style="display: flex; padding: 0 8px 8px 8px;">
                   <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
                         <div class="name"><strong style="color:#161924">Wallet Balance</strong></div>
-                      <!-- <button type="button" class="metric-details-btn">See Details</button> -->
                     </div>
                     <div class="count-number wallet-balance-data" style="color:#0D141D;">
                       ${{number_format((float)($wallet_balance ?? 0),$general_setting->decimal, '.', ',')}}
                     </div>
                   </div>
                 </div>
-              </div>
-              <div class="row" style="justify-content: center; flex: 1; margin: 0; margin-top: 8px; align-items: stretch; margin-left: -8px; margin-right: -8px;">
-                <div class="col-6 col-md-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
+                <!-- Total Expenses -->
+                <div class="col-6 col-md-4" style="display: flex; padding: 0 8px 8px 8px;">
                   <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
                         <div class="name"><strong style="color:#161924">Total Expenses</strong></div>
-                      <!-- <button type="button" class="metric-details-btn">See Details</button> -->
                     </div>
                     <div class="count-number expense-data" style="color:#0D141D;">
                       ${{number_format((float)$expense,$general_setting->decimal, '.', ',')}}
                     </div>
                   </div>
                 </div>
-                <div class="col-6 col-md-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
+                <!-- Net Profit -->
+                <div class="col-6 col-md-4" style="display: flex; padding: 0 8px 8px 8px;">
                   <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
                         <div class="name"><strong style="color:#161924">Net Profit</strong></div>
-                      <!-- <button type="button" class="metric-details-btn">See Details</button> -->
                     </div>
                     <div class="count-number profit-data" style="color:#0D141D;">
                       ${{number_format((float)$profit,$general_setting->decimal, '.', ',')}}
                     </div>
                   </div>
                 </div>
-                <div class="col-6 col-md-4" style="display: flex; padding-left: 8px; padding-right: 8px;">
+                <!-- Stock Value -->
+                <div class="col-6 col-md-4" style="display: flex; padding: 0 8px 8px 8px;">
                   <div class="wrapper count-title" style="flex: 1;">
                     <div class="metric-header">
                         <div class="name"><strong style="color:#161924">Stock Value</strong></div>
-                      <!-- <button type="button" class="metric-details-btn">See Details</button> -->
                     </div>
                     <div class="count-number stock-value-data" style="color:#0D141D;">
                       ${{number_format((float)($stock_value ?? 0),$general_setting->decimal, '.', ',')}}
                     </div>
                   </div>
                 </div>
-                    </div>
-                    </div>
+              </div>
+            </div>
             
             <!-- Sales Channel Card -->
-            <div class="col-lg-4 col-md-6 col-12 form-group" style="display: flex; align-items: stretch; padding-left: 20px; padding-right: 0; flex: 1 1 320px; min-width: 280px;">
+            <div class="col-lg-4 col-md-6 col-12 form-group dashboard-sales-channel-column" style="display: flex; align-items: stretch; flex: 1 1 320px;">
               <div style="width: 100%; align-self: stretch; background: white; overflow: hidden; border-radius: 12px; outline: 1px solid #E5E7EB; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex;">
                 <div style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
                   <div style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Sales Channel</div>
@@ -1317,7 +1471,7 @@ nav.navbar .badge.notification-number {
                 <div style="align-self: stretch; flex: 1 1 0; padding: 20px; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex; flex-wrap: wrap;">
                   <div style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: inline-flex;">
                     <!-- Sales Card -->
-                    <div style="align-self: stretch; flex: 1 1 0; padding: 16px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E8E8E9 solid; outline-offset: -1px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; display: flex;">
+                    <div style="align-self: stretch; flex: 1 1 0; padding: 16px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E8E8E9 solid; outline-offset: -1px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; display: flex; min-height: 100px;">
                       <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex;">
                         <div style="flex: 1 1 0; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Sales</div>
                       </div>
@@ -1633,10 +1787,10 @@ nav.navbar .badge.notification-number {
             @endif
             
             <!-- Top Products Section (Below Cashflow/Profit Charts) -->
-            <div style="width: 100%; padding: 20px; justify-content: flex-start; align-items: flex-start; gap: 20px; display: inline-flex">
+            <div class="dashboard-flex-row" style="width: 100%; padding: 20px; justify-content: center; align-items: stretch; gap: 20px; display: flex; flex-wrap: wrap;">
               <!-- Top Physical Products -->
-              <div style="flex: 1 1 0; align-self: stretch; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-                <div style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex">
+              <div style="flex: 1 1 340px; align-self: stretch; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
+                <div style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: flex; flex-wrap: wrap;">
                   <div style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Top Physical Products</div>
                   <div style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Last 7 days</div>
                   <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
@@ -1693,8 +1847,8 @@ nav.navbar .badge.notification-number {
         </div>
 
               <!-- Top Digital Products -->
-              <div style="flex: 1 1 0; align-self: stretch; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-                <div style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex">
+              <div style="flex: 1 1 340px; align-self: stretch; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
+                <div style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: flex; flex-wrap: wrap;">
                   <div style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Top Digital Products</div>
                   <div style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Last 7 days</div>
                   <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
@@ -1751,7 +1905,7 @@ nav.navbar .badge.notification-number {
                 </div>
               
               <!-- Cart Section -->
-              <div style="flex: 1 1 0; flex-direction: column; justify-content: center; align-items: flex-start; gap: 20px; display: inline-flex">
+              <div style="flex: 1 1 340px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 20px; display: flex">
                 <div style="align-self: stretch; padding: 20px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E8E8E9 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 20px; display: flex">
                   <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex">
                     <div style="flex: 1 1 0; color: #161924; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; word-wrap: break-word">Slow Moving Items</div>
@@ -1789,10 +1943,10 @@ nav.navbar .badge.notification-number {
             </div>
             
             <!-- Status Cards Section -->
-            <div style="width: 100%; padding: 16px; justify-content: flex-start; align-items: center; gap: 16px; display: inline-flex">
+            <div class="dashboard-flex-row status-grid-container" style="width: 100%; padding: 16px; justify-content: center; align-items: stretch; gap: 16px; display: flex; flex-wrap: wrap;">
               <!-- Open Purchase Orders -->
-              <div style="flex: 1 1 0; align-self: stretch; background: white; border: 1px #E8E8E9 solid; border-radius: 12px; padding: 20px; flex-direction: column; gap: 48px; display: flex">
-                <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
+              <div style="flex: 1 1 240px; align-self: stretch; background: white; border: 1px #E8E8E9 solid; border-radius: 12px; padding: 20px; flex-direction: column; gap: 48px; display: flex">
+                <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex; flex-wrap: wrap;">
                   <div style="color: #161924; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">Open Purchase Orders</div>
                   <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
                     <!-- <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div> -->
@@ -1804,8 +1958,8 @@ nav.navbar .badge.notification-number {
               </div>
               
               <!-- Pending Refunds -->
-              <div style="flex: 1 1 0; align-self: stretch; background: white; border: 1px #E8E8E9 solid; border-radius: 12px; padding: 20px; flex-direction: column; gap: 48px; display: flex">
-                <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
+              <div style="flex: 1 1 240px; align-self: stretch; background: white; border: 1px #E8E8E9 solid; border-radius: 12px; padding: 20px; flex-direction: column; gap: 48px; display: flex">
+                <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex; flex-wrap: wrap;">
                   <div style="color: #161924; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">Pending Refunds</div>
                   <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
                     <!-- <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div> -->
@@ -1817,8 +1971,8 @@ nav.navbar .badge.notification-number {
                   </div>
               
               <!-- Unpaid Invoices -->
-              <div style="flex: 1 1 0; align-self: stretch; background: white; border: 1px #E8E8E9 solid; border-radius: 12px; padding: 20px; flex-direction: column; gap: 48px; display: flex">
-                <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
+              <div style="flex: 1 1 240px; align-self: stretch; background: white; border: 1px #E8E8E9 solid; border-radius: 12px; padding: 20px; flex-direction: column; gap: 48px; display: flex">
+                <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex; flex-wrap: wrap;">
                   <div style="color: #161924; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; letter-spacing: -0.14px;">Unpaid Invoices</div>
                   <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
                     <!-- <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div> -->
@@ -1830,8 +1984,8 @@ nav.navbar .badge.notification-number {
               </div>
               
               <!-- Register Status -->
-              <div style="flex: 1 1 0; align-self: stretch; background: white; border: 1px #E8E8E9 solid; border-radius: 12px; padding: 20px; flex-direction: column; gap: 48px; display: flex">
-                <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
+              <div style="flex: 1 1 240px; align-self: stretch; background: white; border: 1px #E8E8E9 solid; border-radius: 12px; padding: 20px; flex-direction: column; gap: 48px; display: flex">
+                <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex; flex-wrap: wrap;">
                   <div style="color: #161924; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; letter-spacing: -0.14px;">Register Status</div>
                   <div style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
                     <!-- <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div> -->
@@ -1845,9 +1999,9 @@ nav.navbar .badge.notification-number {
             </div>
             
             <!-- Customer Insights and Top Spenders Section -->
-            <div style="width: 100%; padding: 20px; justify-content: flex-start; align-items: flex-start; gap: 20px; display: inline-flex">
+            <div class="dashboard-flex-row" style="width: 100%; padding: 20px; justify-content: center; align-items: stretch; gap: 20px; display: flex; flex-wrap: wrap;">
               <!-- Customer Insights -->
-              <div style="flex: 1 1 0; background: white; border: 1px #E5E7EB solid; border-radius: 12px; flex-direction: column; display: flex">
+              <div style="flex: 1 1 340px; background: white; border: 1px #E5E7EB solid; border-radius: 12px; flex-direction: column; display: flex">
                 <div style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: flex">
                   <div style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Customer Insights</div>
                   <div style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Last 7 days</div>
@@ -1888,7 +2042,7 @@ nav.navbar .badge.notification-number {
               </div>
             </div>
                   </div>
-                  <div style="align-self: stretch; background: #F5F5F5; border-radius: 6px; padding: 20px; gap: 20px; display: flex">
+                  <div class="outstanding-credit-row" style="align-self: stretch; background: #F5F5F5; border-radius: 6px; padding: 20px; gap: 20px; display: flex">
                     <div style="flex: 1 1 0; flex-direction: column; gap: 4px; display: flex">
                       <div style="color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 24px; letter-spacing: -0.16px;">Outstanding Credit</div>
                       <div style="gap: 8px; display: flex">
@@ -1902,7 +2056,7 @@ nav.navbar .badge.notification-number {
               </div>
               
               <!-- Top Spenders -->
-              <div style="flex: 1 1 0; background: white; border: 1px #E5E7EB solid; border-radius: 12px; flex-direction: column; display: flex">
+              <div style="flex: 1 1 340px; background: white; border: 1px #E5E7EB solid; border-radius: 12px; flex-direction: column; display: flex">
                 <div style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: flex">
                   <div style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Top Spenders</div>
                   <div style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">Last 7 days</div>
@@ -1937,7 +2091,8 @@ nav.navbar .badge.notification-number {
                 </div>
               </div>
             </div>
-            
+          </div>
+        </div>
       </section>
       @endif {{-- End trial expired check - closes @else from trial expired message --}}
 
@@ -2002,9 +2157,20 @@ nav.navbar .badge.notification-number {
         $('#custom-style').attr('href', style_link);
     });
 
+    // Location selection functionality
+    $(".warehouse-option").on("click", function() {
+        $(".warehouse-option").removeClass("active");
+        $(this).addClass("active");
+        var text = $(this).text().trim();
+        var value = $(this).data('value');
+        $("#main-warehouse-display").text(text);
+        $("#warehouse_btn").val(value).trigger('change');
+    });
+
     $(".date-btn").on("click", function() {
         $(".date-btn").removeClass("active");
         $(this).addClass("active");
+        $("#main-date-display").text($(this).text().trim());
         var start_date = $(this).data('start_date');
         var end_date = $(this).data('end_date');
         var warehouse_id = $("#warehouse_btn").val();
@@ -2281,11 +2447,16 @@ nav.navbar .badge.notification-number {
         }
         // Store in localStorage to persist across page loads
         localStorage.setItem('quickSetupHidden', 'true');
+        
+        // Also set a COOKIE so the server knows (30 days expiry)
+        let date = new Date();
+        date.setTime(date.getTime() + (30 * 24 * 60 * 60 * 1000));
+        document.cookie = "quickSetupHidden=true; expires=" + date.toUTCString() + "; path=/";
     }
     
     // Check if quick setup was previously hidden or collapsed
     $(document).ready(function() {
-        if (localStorage.getItem('quickSetupHidden') === 'true') {
+        if (localStorage.getItem('quickSetupHidden') === 'true' || document.cookie.indexOf('quickSetupHidden=true') !== -1) {
             var quickSetupSection = document.getElementById('quickSetupSection');
             if (quickSetupSection) {
                 quickSetupSection.style.display = 'none';
