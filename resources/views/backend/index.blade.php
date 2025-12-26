@@ -473,12 +473,100 @@
     border: none;
 }
 
+/* Desktop View: Filter Toggle Styles */
+@media (min-width: 769px) {
+    .filter-toggle {
+        flex-direction: row !important;
+        justify-content: flex-end !important;
+        align-items: center !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+
+    .filter-dropdown {
+        width: auto !important;
+        min-width: 200px !important;
+    }
+
+    #warehouse-selector,
+    #date-range-selector {
+        width: auto !important;
+        min-width: 200px !important;
+        white-space: nowrap !important;
+    }
+
+    .custom-dropdown-menu {
+        width: auto !important;
+        min-width: 200px !important;
+    }
+}
+
 /* Enhanced Responsive Design */
 @media (max-width: 768px) {
     /* Global Container Standard - Fixed side gutters at 15px */
     .container-fluid {
         padding-left: 15px !important;
         padding-right: 15px !important;
+    }
+
+    /* Welcome Section Mobile Styles - Match Figma Design */
+    .welcome-section-container {
+        padding: 20px !important;
+        gap: 20px !important;
+    }
+
+    .welcome-text-section {
+        gap: 8px !important;
+    }
+
+    .welcome-heading {
+        font-size: 28px !important;
+        font-weight: 500 !important;
+        line-height: 1.2 !important;
+        letter-spacing: -0.56px !important;
+        color: #030712 !important;
+        font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif !important;
+    }
+
+    .welcome-subtitle {
+        font-size: 16px !important;
+        font-weight: 500 !important;
+        line-height: normal !important;
+        letter-spacing: -0.16px !important;
+        color: #707070 !important;
+        font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif !important;
+    }
+
+    .filter-toggle {
+        padding: 0 !important;
+        gap: 6px !important;
+    }
+
+    #date-range-selector,
+    #warehouse-selector {
+        height: 48px !important;
+        padding: 8px 12px !important;
+        border-radius: 10px !important;
+        border: 1px solid #E5E7EB !important;
+        box-shadow: 0px 1px 1.5px 0px rgba(44, 54, 53, 0.03) !important;
+        gap: 8px !important;
+    }
+
+    #main-date-display,
+    #main-warehouse-display {
+        font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif !important;
+        font-size: 16px !important;
+        font-weight: 400 !important;
+        letter-spacing: -0.16px !important;
+        color: #030712 !important;
+    }
+
+    /* Mobile: Ensure left alignment for text */
+    .welcome-text-section,
+    .welcome-heading,
+    .welcome-subtitle {
+        text-align: left !important;
+        align-items: flex-start !important;
     }
 
     /* Standardize all main rows and flex section containers */
@@ -1062,12 +1150,94 @@ nav.navbar .badge.notification-number {
           @endif
           
           <div class="col-md-12" id="welcomeSection" @if(isset($showQuickSetup) && $showQuickSetup && !isset($_COOKIE['quickSetupHidden'])) style="display: none;" @endif>
-            <div class="brand-text float-left mt-4">
-                <h3 style="text-transform: capitalize;">{{__('db.welcome')}}, <span style="color:#0D141D; font-weight:700;">{{Auth::user()->name}}!</span></h3>
-                <div style="align-self: stretch; color: #707070; font-family: 'Geist', sans-serif; font-size: 16px; font-weight: 500; line-height: normal; letter-spacing: -0.16px; margin-top: 8px;">
+            <div class="welcome-section-container" style="display: flex; flex-direction: column; gap: 20px; padding: 20px; align-items: flex-start; justify-content: center;">
+              <div class="welcome-text-section" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; width: 100%;">
+                <h3 class="welcome-heading" style="color: #030712; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 28px; font-weight: 500; line-height: 1.2; letter-spacing: -0.56px; margin: 0; text-transform: capitalize;">
+                  Welcome back, {{ explode(' ', Auth::user()->name)[0] }}!
+                </h3>
+                <div class="welcome-subtitle" style="color: #707070; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 16px; font-weight: 500; line-height: normal; letter-spacing: -0.16px; margin: 0;">
                   Let's take a moment to assess the current state of your business
                 </div>
-            </div>
+              </div>
+              
+              @php
+                $revenue_profit_summary = $role_has_permissions_list->where('name', 'revenue_profit_summary')->first();
+              @endphp
+              @if($revenue_profit_summary)
+              <div class="filter-toggle" style="display: flex; flex-direction: column; gap: 6px; align-self: stretch; width: 100%; background: transparent; border-radius: 0px !important;">
+              @if (\Auth::user()->role_id <= 2)
+              <!-- Custom Warehouse Selector -->
+              <div class="dropdown filter-dropdown" style="width: 100%;">
+                <div id="warehouse-selector" data-toggle="dropdown" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0px 1px 1.5px 0px rgba(44, 54, 53, 0.03); cursor: pointer; width: 100%;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <div id="main-warehouse-display" style="flex: 1 0 0; color: #030712; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 16px; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
+                    {{__('db.All Warehouse')}}
+                  </div>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M8 10L12 14L16 10" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="dropdown-menu custom-dropdown-menu" style="border-radius: 12px; border: 1px solid #E5E7EB; box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.08); padding: 8px; width: 100%; margin-top: 8px;">
+                  <button class="dropdown-item warehouse-option active" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 14px; font-weight: 500; background-color: #F3F4F6; color: #2D71F8; transition: all 0.2s;" data-value="0">
+                    {{__('db.All Warehouse')}}
+                  </button>
+                  @foreach($lims_warehouse_list as $warehouse)
+                    <button class="dropdown-item warehouse-option" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 14px; font-weight: 400; color: #030712; transition: all 0.2s;" data-value="{{$warehouse->id}}">
+                      {{$warehouse->name}}
+                    </button>
+                  @endforeach
+                </div>
+                <!-- Hidden real select for existing JS compatibility -->
+              </div>
+              @endif
+
+              <!-- Custom Date Range Selector -->
+              <div class="dropdown filter-dropdown" style="width: 100%;">
+                <div id="date-range-selector" data-toggle="dropdown" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0px 1px 1.5px 0px rgba(44, 54, 53, 0.03); cursor: pointer; width: 100%;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M6.25278 2.50098V5.00202" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M13.7567 2.50098V5.00202" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2.5 7.91977H17.5062" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="2.5" y="3.75146" width="15.0062" height="13.7557" rx="3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <div id="main-date-display" style="flex: 1 0 0; color: #030712; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 16px; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
+                    {{__('db.Date Range')}}
+                  </div>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M8 10L12 14L16 10" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="dropdown-menu custom-dropdown-menu" style="border-radius: 12px; border: 1px solid #E5E7EB; box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.08); padding: 8px; width: 100%; margin-top: 8px;">
+                  <button class="dropdown-item date-btn" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 14px; font-weight: 400; color: #030712; transition: all 0.2s;" data-start_date="{{date('Y-m-d')}}" data-end_date="{{date('Y-m-d')}}">
+                    {{__('db.Today')}}
+                  </button>
+                  <button class="dropdown-item date-btn" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 14px; font-weight: 400; color: #030712; transition: all 0.2s;" data-start_date="{{date('Y-m-d', strtotime(' -7 day'))}}" data-end_date="{{date('Y-m-d')}}">
+                    {{__('db.Last 7 Days')}}
+                  </button>
+                  <button class="dropdown-item date-btn active" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 14px; font-weight: 500; background-color: #F3F4F6; color: #2D71F8; transition: all 0.2s;" data-start_date="{{date('Y').'-'.date('m').'-'.'01'}}" data-end_date="{{date('Y-m-d')}}">
+                    {{__('db.This Month')}}
+                  </button>
+                  <button class="dropdown-item date-btn" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 14px; font-weight: 400; color: #030712; transition: all 0.2s;" data-start_date="{{date('Y').'-01'.'-01'}}" data-end_date="{{date('Y').'-12'.'-31'}}">
+                    {{__('db.This Year')}}
+                  </button>
+                </div>
+                <style>
+                  .custom-dropdown-menu .dropdown-item:hover {
+                    background-color: #F9FAFB !important;
+                    color: #030712 !important;
+                  }
+                  .custom-dropdown-menu .dropdown-item.active {
+                    background-color: #E8F2FF !important;
+                    color: #2D71F8 !important;
+                  }
+                </style>
+              </div>
+              </div>
+              @endif
+              
             @if(in_array('restaurant',explode(',',cache()->get('general_setting')->modules)))
               @if(Auth::user()->role_id > 2 && isset(Auth::user()->service_staff))
                   @php
@@ -1087,84 +1257,7 @@ nav.navbar .badge.notification-number {
               </div>
             </a>
             @endif
-
-            @php
-              $revenue_profit_summary = $role_has_permissions_list->where('name', 'revenue_profit_summary')->first();
-            @endphp
-            @if($revenue_profit_summary)
-            <div class="filter-toggle" style="display: flex; flex-direction: column; gap: 10px; align-self: stretch; width: 100%; margin-top: 24px; background: transparent; border-radius: 0px !important;">
-              @if (\Auth::user()->role_id <= 2)
-              <!-- Custom Warehouse Selector -->
-              <div class="dropdown" style="width: 100%;">
-                <div id="warehouse-selector" data-toggle="dropdown" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); cursor: pointer; width: 100%;">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
-                  </svg>
-                  <div id="main-warehouse-display" style="flex: 1 0 0; color: #030712; font-family: 'Geist', sans-serif; font-size: 16px; font-weight: 400; letter-spacing: -0.16px;">
-                    {{__('db.All Warehouse')}}
-                  </div>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    <path d="M8 10L12 14L16 10" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </div>
-                <div class="dropdown-menu custom-dropdown-menu" style="border-radius: 12px; border: 1px solid #E5E7EB; box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.08); padding: 8px; width: 100%; margin-top: 8px;">
-                  <button class="dropdown-item warehouse-option active" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 500; background-color: #F3F4F6; color: #2D71F8; transition: all 0.2s;" data-value="0">
-                    {{__('db.All Warehouse')}}
-                  </button>
-                  @foreach($lims_warehouse_list as $warehouse)
-                    <button class="dropdown-item warehouse-option" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 400; color: #030712; transition: all 0.2s;" data-value="{{$warehouse->id}}">
-                      {{$warehouse->name}}
-                    </button>
-                  @endforeach
-                </div>
-                <!-- Hidden real select for existing JS compatibility -->
-              </div>
-              @endif
-
-              <!-- Custom Date Range Selector -->
-              <div class="dropdown" style="width: 100%;">
-                <div id="date-range-selector" data-toggle="dropdown" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); cursor: pointer; width: 100%;">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <path d="M6.25278 2.50098V5.00202" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M13.7567 2.50098V5.00202" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M2.5 7.91977H17.5062" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <rect x="2.5" y="3.75146" width="15.0062" height="13.7557" rx="3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  <div id="main-date-display" style="flex: 1 0 0; color: #030712; font-family: 'Geist', sans-serif; font-size: 16px; font-weight: 400; letter-spacing: -0.16px;">
-                    {{__('db.Date Range')}}
-                  </div>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    <path d="M8 10L12 14L16 10" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </div>
-                <div class="dropdown-menu custom-dropdown-menu" style="border-radius: 12px; border: 1px solid #E5E7EB; box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.08); padding: 8px; width: 100%; margin-top: 8px;">
-                  <button class="dropdown-item date-btn" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 400; color: #030712; transition: all 0.2s;" data-start_date="{{date('Y-m-d')}}" data-end_date="{{date('Y-m-d')}}">
-                    {{__('db.Today')}}
-                  </button>
-                  <button class="dropdown-item date-btn" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 400; color: #030712; transition: all 0.2s;" data-start_date="{{date('Y-m-d', strtotime(' -7 day'))}}" data-end_date="{{date('Y-m-d')}}">
-                    {{__('db.Last 7 Days')}}
-                  </button>
-                  <button class="dropdown-item date-btn active" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 500; background-color: #F3F4F6; color: #2D71F8; transition: all 0.2s;" data-start_date="{{date('Y').'-'.date('m').'-'.'01'}}" data-end_date="{{date('Y-m-d')}}">
-                    {{__('db.This Month')}}
-                  </button>
-                  <button class="dropdown-item date-btn" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 400; color: #030712; transition: all 0.2s;" data-start_date="{{date('Y').'-01'.'-01'}}" data-end_date="{{date('Y').'-12'.'-31'}}">
-                    {{__('db.This Year')}}
-                  </button>
-                </div>
-                <style>
-                  .custom-dropdown-menu .dropdown-item:hover {
-                    background-color: #F9FAFB !important;
-                    color: #030712 !important;
-                  }
-                  .custom-dropdown-menu .dropdown-item.active {
-                    background-color: #E8F2FF !important;
-                    color: #2D71F8 !important;
-                  }
-                </style>
-              </div>
             </div>
-            @endif
           </div>
         </div>
       </div>
