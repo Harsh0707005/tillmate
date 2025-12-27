@@ -1490,8 +1490,8 @@
         }
     }
     
-    /* ===== RESPONSIVE FIXES FOR 800-900px SCREEN WIDTH ===== */
-    @media (min-width: 800px) and (max-width: 1024px) {
+    /* ===== RESPONSIVE FIXES FOR 870-900px SCREEN WIDTH ===== */
+    @media (min-width: 870px) and (max-width: 1024px) {
         /* Why Choose Tillmate Section - ensure consistent card widths and wrapping */
         .why-choose-section > div:last-child {
             width: 100% !important;
@@ -2720,21 +2720,22 @@
                 
                 .footer-top-section {
                     gap: 60px !important;
+                    justify-content: space-between !important;
                 }
                 
                 .footer-logo-section {
-                    width: 100% !important;
-                    max-width: 100% !important;
+                    width: 320px !important;
+                    max-width: 320px !important;
                 }
                 
                 .footer-nav-section {
-                    gap: 40px !important;
-                    width: 100% !important;
+                    gap: 60px !important;
+                    width: auto !important;
                 }
                 
                 .footer-newsletter-section {
-                    width: 100% !important;
-                    max-width: 100% !important;
+                    width: 350px !important;
+                    max-width: 350px !important;
                 }
             }
             
@@ -2746,26 +2747,27 @@
                 }
                 
                 .footer-top-section {
-                    flex-direction: column !important;
                     gap: 40px !important;
+                    justify-content: space-between !important;
                 }
                 
                 .footer-logo-section {
-                    width: 100% !important;
+                    width: 280px !important;
+                    max-width: 280px !important;
                 }
                 
                 .footer-nav-section {
-                    flex-direction: column !important;
-                    gap: 40px !important;
-                    width: 100% !important;
+                    gap: 30px !important;
+                    width: auto !important;
                 }
                 
                 .footer-nav-links {
-                    width: 100% !important;
+                    width: auto !important;
+                    gap: 16px !important;
                 }
                 
                 .footer-newsletter-section {
-                    width: 100% !important;
+                    width: 300px !important;
                 }
                 
                 .footer-newsletter-form {
@@ -2781,7 +2783,7 @@
                 }
             }
             
-            @media (max-width: 768px) {
+            @media (max-width: 870px) {
                 .main-footer {
                     padding-left: 20px !important;
                     padding-right: 20px !important;
@@ -2791,11 +2793,14 @@
                 }
                 
                 .footer-top-section {
-                    gap: 30px !important;
+                    flex-direction: column !important;
+                    gap: 40px !important;
+                    justify-content: flex-start !important;
                 }
                 
                 .footer-logo-section {
                     width: 100% !important;
+                    max-width: 100% !important;
                     gap: 20px !important;
                 }
                 
@@ -2810,10 +2815,13 @@
                 }
                 
                 .footer-nav-section {
-                    gap: 30px !important;
+                    flex-direction: column !important;
+                    gap: 40px !important;
+                    width: 100% !important;
                 }
                 
                 .footer-nav-links {
+                    width: 100% !important;
                     gap: 16px !important;
                 }
                 
@@ -2822,6 +2830,8 @@
                 }
                 
                 .footer-newsletter-section {
+                    width: 100% !important;
+                    max-width: 100% !important;
                     gap: 24px !important;
                 }
                 
@@ -6078,7 +6088,7 @@
 
     <!-- Footer section Starts-->
     <footer class="main-footer" style="align-self: stretch; padding-top: 80px; padding-bottom: 40px; padding-left: 120px; padding-right: 120px; background: white; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 80px; display: flex; width: 100%;">
-        <div class="footer-top-section" style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 248px; display: flex; flex-wrap: wrap;">
+        <div class="footer-top-section" style="align-self: stretch; justify-content: center; align-items: flex-start; gap: 248px; display: flex; flex-wrap: wrap;">
             <!-- Logo and Description Section -->
             <div class="footer-logo-section" style="width: 372px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex;">
                 <img style="width: 157.76px; height: 41px" src="{{url('/')}}/landlord/images/logo/tillmate.png" alt="Tillmate Logo" />
