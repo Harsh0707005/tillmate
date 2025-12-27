@@ -10,6 +10,15 @@ use App\Models\MarketplaceDistributor;
 use App\Models\MarketplaceOrder;
 use App\Models\landlord\Wallet;
 use App\Models\landlord\WalletTransaction;
+use App\Models\Purchase;
+use App\Models\ProductPurchase;
+use App\Models\Payment;
+use App\Models\Warehouse;
+use App\Models\Currency;
+use App\Models\Supplier;
+use App\Models\Product;
+use App\Models\Unit;
+use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -228,6 +237,152 @@ class WholesaleController extends Controller
     }
 
     /**
+     * Create a Purchase record from wholesale order.
+     */
+    private function createPurchaseFromWholesaleOrder($tenantId, $merchantId, $orderItems, $totalAmount, $orderDetails)
+    {
+        try {
+            // Get default warehouse (user's warehouse or first active warehouse)
+            $warehouse = null;
+            if (Auth::user()->warehouse_id) {
+                $warehouse = Warehouse::where('id', Auth::user()->warehouse_id)->where('is_active', true)->first();
+            }
+            if (!$warehouse) {
+                $warehouse = Warehouse::where('is_active', true)->first();
+            }
+            $warehouseId = $warehouse ? $warehouse->id : 0;
+
+            // Get default currency (first active currency or default to USD)
+            $currency = Currency::where('is_active', true)->first();
+            $currencyId = $currency ? $currency->id : 0;
+            $exchangeRate = $currency ? (float) $currency->exchange_rate : 1.0;
+
+            // Get or create "Wholesale Marketplace" supplier
+            $supplier = Supplier::where('name', 'Wholesale Marketplace')->where('is_active', true)->first();
+            if (!$supplier) {
+                $supplier = Supplier::create([
+                    'name' => 'Wholesale Marketplace',
+                    'company_name' => 'Wholesale Marketplace',
+                    'email' => 'wholesale@marketplace.com',
+                    'phone_number' => 'N/A',
+                    'address' => 'N/A',
+                    'city' => 'N/A',
+                    'country' => 'N/A',
+                    'is_active' => true,
+                ]);
+            }
+            $supplierId = $supplier->id;
+
+            // Calculate totals
+            $totalQty = array_sum(array_column($orderItems, 'quantity'));
+            $itemCount = count($orderItems);
+
+            // Create purchase note with order details
+            $purchaseNote = "Wholesale Marketplace Order\n";
+            $purchaseNote .= "Customer: " . ($orderDetails['customer_name'] ?? 'N/A') . "\n";
+            $purchaseNote .= "Recipient: " . ($orderDetails['recipient_name'] ?? 'N/A') . "\n";
+            $purchaseNote .= "Address: " . ($orderDetails['detailed_address'] ?? 'N/A') . "\n";
+            $purchaseNote .= "Items: " . $itemCount . "\n";
+            $purchaseNote .= "Reference: " . ($orderDetails['sales_reference'] ?? 'N/A');
+
+            // Create Purchase record
+            $purchase = Purchase::create([
+                'reference_no' => 'wh-' . date("Ymd") . '-' . date("his"),
+                'user_id' => $merchantId,
+                'warehouse_id' => $warehouseId,
+                'supplier_id' => $supplierId,
+                'currency_id' => $currencyId,
+                'exchange_rate' => $exchangeRate,
+                'item' => $itemCount,
+                'total_qty' => $totalQty,
+                'total_discount' => 0,
+                'total_tax' => 0,
+                'total_cost' => $totalAmount,
+                'order_tax_rate' => 0,
+                'order_tax' => 0,
+                'order_discount' => 0,
+                'shipping_cost' => 0,
+                'grand_total' => $totalAmount,
+                'paid_amount' => $totalAmount,
+                'status' => 0, // Pending (products not received yet)
+                'payment_status' => 1, // Paid (wallet was deducted)
+                'note' => $purchaseNote,
+            ]);
+
+            // Get default unit (first active unit or unit with id 1)
+            $defaultUnit = Unit::where('is_active', true)->first() ?? Unit::find(1);
+            $defaultUnitId = $defaultUnit ? $defaultUnit->id : 1;
+
+            // Get default category (first active category or category with id 1)
+            $defaultCategory = Category::where('is_active', true)->first() ?? Category::find(1);
+            $defaultCategoryId = $defaultCategory ? $defaultCategory->id : 1;
+
+            // Create ProductPurchase records for each item
+            foreach ($orderItems as $item) {
+                $marketplaceProduct = $item['product'];
+                
+                // Try to find matching product in tenant system by name
+                $tenantProduct = Product::where('name', $marketplaceProduct->name)->first();
+
+                // If product doesn't exist, create a placeholder product
+                if (!$tenantProduct) {
+                    $tenantProduct = Product::create([
+                        'name' => $marketplaceProduct->name,
+                        'code' => 'WH-' . $marketplaceProduct->id . '-' . time(),
+                        'type' => 'standard',
+                        'barcode_symbology' => 'C128',
+                        'brand_id' => null,
+                        'category_id' => $defaultCategoryId,
+                        'unit_id' => $defaultUnitId,
+                        'purchase_unit_id' => $defaultUnitId,
+                        'sale_unit_id' => $defaultUnitId,
+                        'cost' => $item['unit_price'],
+                        'price' => $item['unit_price'],
+                        'qty' => 0,
+                        'alert_quantity' => 0,
+                        'tax_id' => null,
+                        'tax_method' => 1,
+                        'is_variant' => false,
+                        'is_active' => true,
+                    ]);
+                }
+
+                // Create ProductPurchase record
+                ProductPurchase::create([
+                    'purchase_id' => $purchase->id,
+                    'product_id' => $tenantProduct->id,
+                    'qty' => $item['quantity'],
+                    'recieved' => 0, // Not received yet (status = 0)
+                    'purchase_unit_id' => $tenantProduct->purchase_unit_id ?? $defaultUnitId,
+                    'net_unit_cost' => $item['unit_price'],
+                    'discount' => 0,
+                    'tax_rate' => 0,
+                    'tax' => 0,
+                    'total' => $item['total_price'],
+                ]);
+            }
+
+            // Create Payment record
+            Payment::create([
+                'payment_reference' => 'wh-' . date("Ymd") . '-' . date("his"),
+                'user_id' => $merchantId,
+                'purchase_id' => $purchase->id,
+                'account_id' => 0,
+                'amount' => $totalAmount,
+                'change' => 0,
+                'paying_method' => 'Wallet',
+                'payment_note' => 'Wholesale Marketplace Order - Paid via Wallet',
+            ]);
+
+        } catch (\Exception $e) {
+            // Log error but don't fail the wholesale order
+            \Log::error('Failed to create purchase record from wholesale order: ' . $e->getMessage());
+            // Optionally, you could throw the exception to rollback the transaction
+            // throw $e;
+        }
+    }
+
+    /**
      * Get wallet balance via AJAX.
      */
     public function getWalletBalanceAjax()
@@ -357,6 +512,9 @@ class WholesaleController extends Controller
                         'notes' => $notesJson,
                     ]);
                 }
+
+                // Create Purchase record for the tenant
+                $this->createPurchaseFromWholesaleOrder($tenantId, $merchantId, $orderItems, $totalAmount, $orderDetails);
             });
 
             return redirect()
