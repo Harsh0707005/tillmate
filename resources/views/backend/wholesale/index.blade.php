@@ -1,6 +1,14 @@
 @extends('backend.layout.main')
 
 @section('content')
+
+@php
+    // Capture session messages before any component consumes them
+    // Use pull() to get and remove, or get() if we want to keep it for the component
+    $wholesaleSuccessMsg = session()->pull('message', null);
+    $wholesaleErrorMsg = session()->pull('error', null);
+@endphp
+
 <style>
     .wholesale-marketplace {
         background: #fff;
@@ -350,6 +358,127 @@
         color: #6a7282;
         flex-shrink: 0;
     }
+    
+    /* Toast Notification Styles */
+    .toast-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 100000;
+        min-width: 320px;
+        max-width: 400px;
+    }
+
+    .toast-notification {
+        display: none;
+        padding: 16px 20px;
+        margin-bottom: 12px;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        animation: slideInRight 0.3s ease-out;
+        position: relative;
+        backdrop-filter: blur(10px);
+    }
+
+    .toast-notification.show {
+        display: flex;
+    }
+
+    @keyframes slideInRight {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    .toast-notification.success {
+        background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .toast-notification.error {
+        background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .toast-content {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .toast-icon {
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .toast-message {
+        flex: 1;
+        font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.5;
+    }
+
+    .toast-close {
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+        padding: 0;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0.8;
+        transition: opacity 0.2s ease;
+        flex-shrink: 0;
+    }
+
+    .toast-close:hover {
+        opacity: 1;
+    }
+    
+    /* Hide default alert messages since we're using toast notifications */
+    .alert {
+        display: none !important;
+    }
+    
+    /* Mobile responsive toast */
+    @media (max-width: 767px) {
+        .toast-container {
+            top: 10px;
+            right: 10px;
+            left: 10px;
+            min-width: auto;
+            max-width: none;
+        }
+        
+        .toast-notification {
+            padding: 14px 16px;
+        }
+        
+        .toast-message {
+            font-size: 13px;
+        }
+    }
 </style>
 
 <!-- Breadcrumbs - Full Width -->
@@ -509,6 +638,9 @@
     </div>
 </div>
 
+<!-- Toast Notification Container -->
+<div class="toast-container" id="toast-container"></div>
+
 <script>
 function switchTab(tab) {
     const form = document.querySelector('.wholesale-search-form');
@@ -516,5 +648,126 @@ function switchTab(tab) {
     tabInput.value = tab;
     form.submit();
 }
+
+// Toast Notification Function
+function showToast(message, type = 'success') {
+    if (!message) {
+        console.warn('showToast called with empty message');
+        return;
+    }
+    
+    console.log('showToast called:', message, type);
+    
+    var icon = type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ';
+    
+    var container = document.getElementById('toast-container');
+    if (!container) {
+        // Create container if it doesn't exist
+        container = document.createElement('div');
+        container.id = 'toast-container';
+        container.className = 'toast-container';
+        document.body.appendChild(container);
+        console.log('Created toast container');
+    }
+    
+    var toast = document.createElement('div');
+    toast.className = 'toast-notification ' + type;
+    toast.innerHTML = '<div class="toast-content">' +
+        '<span class="toast-icon">' + icon + '</span>' +
+        '<span class="toast-message">' + message + '</span>' +
+        '<button type="button" class="toast-close">×</button>' +
+        '</div>';
+    
+    // Add close button handler
+    var closeBtn = toast.querySelector('.toast-close');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', function() {
+            toast.classList.remove('show');
+            setTimeout(function() {
+                if (toast.parentNode) {
+                    toast.remove();
+                }
+            }, 300);
+        });
+    }
+    
+    container.appendChild(toast);
+    console.log('Toast appended to container');
+    
+    // Trigger show animation
+    setTimeout(function() {
+        toast.classList.add('show');
+        console.log('Toast shown');
+    }, 10);
+    
+    // Auto remove after 5 seconds
+    setTimeout(function() {
+        toast.classList.remove('show');
+        setTimeout(function() {
+            if (toast.parentNode) {
+                toast.remove();
+            }
+        }, 300);
+    }, 5000);
+}
+
+// Wait for DOM to be ready
+(function() {
+    function initToast() {
+        var messageToShow = null;
+        var messageType = 'success';
+        
+        // Check for success message from session
+        @if($wholesaleSuccessMsg)
+            messageToShow = {!! json_encode($wholesaleSuccessMsg) !!};
+            messageType = 'success';
+        @endif
+        
+        // Check for error message from session
+        @if($wholesaleErrorMsg)
+            messageToShow = {!! json_encode($wholesaleErrorMsg) !!};
+            messageType = 'error';
+        @endif
+        
+        // Fallback: Check URL parameters
+        if (!messageToShow) {
+            var urlParams = new URLSearchParams(window.location.search);
+            var urlMessage = urlParams.get('message');
+            var urlError = urlParams.get('error');
+            
+            if (urlMessage) {
+                messageToShow = decodeURIComponent(urlMessage);
+                messageType = 'success';
+            } else if (urlError) {
+                messageToShow = decodeURIComponent(urlError);
+                messageType = 'error';
+            }
+        }
+        
+        // Show toast if we have a message
+        if (messageToShow) {
+            console.log('Showing toast:', messageToShow, messageType);
+            showToast(messageToShow, messageType);
+        } else {
+            console.log('No message found in session or URL');
+        }
+    }
+    
+    // Initialize when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initToast);
+    } else {
+        // DOM already loaded
+        initToast();
+    }
+    
+    // Also try with jQuery if available (for compatibility)
+    if (typeof jQuery !== 'undefined') {
+        jQuery(document).ready(function() {
+            // Re-check in case session was set after initial load
+            initToast();
+        });
+    }
+})();
 </script>
 @endsection

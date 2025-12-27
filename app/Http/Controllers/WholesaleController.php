@@ -206,7 +206,7 @@ class WholesaleController extends Controller
 
         return redirect()
             ->route('wholesale.index')
-            ->with('message', 'Order placed successfully. The superadmin will process it shortly.');
+            ->with('message', 'Order placed successfully.');
     }
 
     /**
@@ -361,7 +361,7 @@ class WholesaleController extends Controller
 
             return redirect()
                 ->route('wholesale.index')
-                ->with('message', 'Order placed successfully. The superadmin will process it shortly.');
+                ->with('message', 'Order placed successfully.');
 
         } catch (\Exception $e) {
             return redirect()->back()->with('error', $e->getMessage());
