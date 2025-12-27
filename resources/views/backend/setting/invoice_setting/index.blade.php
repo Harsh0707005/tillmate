@@ -1611,10 +1611,13 @@
     }
 
     .payment-options-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        grid-template-rows: repeat(2, auto);
-        gap: 24px;
+        display: flex;
+        /* grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(2, auto); */
+        /* gap: 24px; */
+        flex-wrap: wrap;
+        flex-direction: row;
+        justify-content: space-around;
         width: 100%;
     }
 
@@ -2046,7 +2049,7 @@
             </div>
 
             <div class="payment-options-card">
-                <form id="payment-options-form" method="POST" action="{{ route('setting.posStore') }}">
+                <form id="payment-options-form" method="POST" action="{{ route('setting.posStore') }}" style="width: 100%;">
                     @csrf
                     <input type="hidden" name="customer_id" value="@if($lims_pos_setting_data){{ $lims_pos_setting_data->customer_id }}@endif">
                     <input type="hidden" name="biller_id" value="@if($lims_pos_setting_data){{ $lims_pos_setting_data->biller_id }}@endif">
@@ -2071,6 +2074,20 @@
                             <input type="checkbox" name="options[]" value="card" class="payment-option-input" style="display: none;" @if(in_array('card', $options)) checked @endif>
                         </div>
                         <div class="payment-option-item">
+                            <div class="payment-option-toggle @if(in_array('credit_sale', $options)) active @endif" data-option="credit_sale">
+                                <div class="payment-option-toggle-handle"></div>
+                            </div>
+                            <label class="payment-option-label">Credit Sale</label>
+                            <input type="checkbox" name="options[]" value="credit_sale" class="payment-option-input" style="display: none;" @if(in_array('credit_sale', $options)) checked @endif>
+                        </div>
+                        <div class="payment-option-item">
+                            <div class="payment-option-toggle @if(in_array('wallet', $options)) active @endif" data-option="wallet">
+                                <div class="payment-option-toggle-handle"></div>
+                            </div>
+                            <label class="payment-option-label">Wallet</label>
+                            <input type="checkbox" name="options[]" value="wallet" class="payment-option-input" style="display: none;" @if(in_array('wallet', $options)) checked @endif>
+                        </div>
+                        <!-- <div class="payment-option-item">
                             <div class="payment-option-toggle @if(in_array('cheque', $options)) active @endif" data-option="cheque">
                                 <div class="payment-option-toggle-handle"></div>
                             </div>
@@ -2103,12 +2120,12 @@
                                 <img src="/landlord/images/logo/blue_plus_icon.svg" alt="Add" width="24" height="24">
                             </div>
                             <label class="payment-option-add-label">Add new payment option</label>
-                        </div>
+                        </div> -->
                     </div>
 
                     <div id="payment-options-custom" style="margin-top: 16px; display: none;">
                         @foreach($options as $option)
-                        @if($option !== 'cash' && $option !== 'card' && $option !== 'cheque' && $option !== 'gift_card' && $option !== 'deposit' && $option !== 'paypal' && $option !== 'pesapal')
+                        @if($option !== 'cash' && $option !== 'card' && $option !== 'credit_sale' && $option !== 'wallet' && $option !== 'cheque' && $option !== 'gift_card' && $option !== 'deposit' && $option !== 'paypal' && $option !== 'pesapal')
                         <div class="payment-option-custom-item">
                             <input type="text" value="{{ $option }}" class="payment-option-custom-input" name="options[]" placeholder="Payment option name">
                             <button type="button" class="payment-option-custom-remove">×</button>

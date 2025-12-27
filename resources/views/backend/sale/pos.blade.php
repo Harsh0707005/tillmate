@@ -5357,6 +5357,352 @@ body, html {
                     .payment-option-btn:active {
                         transform: scale(0.98);
                     }
+                    
+                    /* Responsive calculator/keypad container for desktop */
+                    @media (min-width: 768px) {
+                        #add-payment .modal-dialog {
+                            max-height: calc(100vh - 40px);
+                            display: flex;
+                            flex-direction: column;
+                        }
+                        
+                        #add-payment .modal-content {
+                            max-height: calc(100vh - 40px);
+                            display: flex;
+                            flex-direction: column;
+                            overflow: hidden;
+                        }
+                        
+                        #add-payment .modal-body {
+                            overflow-y: auto;
+                            overflow-x: hidden;
+                            flex: 1 1 auto;
+                            max-height: calc(100vh - 200px);
+                        }
+                        
+                        /* Adjust keypad container to fit within available space */
+                        #add-payment .payment-keypad {
+                            max-height: calc(100vh - 450px);
+                            overflow-y: auto;
+                            overflow-x: hidden;
+                        }
+                        
+                        /* Reduce all elements if viewport is small - 900px and below */
+                        @media (max-height: 900px) {
+                            #add-payment .modal-dialog {
+                                max-width: 460px !important;
+                            }
+                            
+                            #add-payment .modal-header {
+                                padding: 16px 20px !important;
+                            }
+                            
+                            #add-payment .modal-title {
+                                font-size: 16px !important;
+                            }
+                            
+                            #add-payment .modal-body > div:first-child {
+                                padding: 16px 20px 12px !important;
+                            }
+                            
+                            #add-payment .modal-body > div:first-child span {
+                                font-size: 14px !important;
+                            }
+                            
+                            #add-payment .total_payable {
+                                font-size: 18px !important;
+                            }
+                            
+                            #add-payment .modal-body > div:nth-child(2) {
+                                padding: 16px 20px !important;
+                                gap: 12px !important;
+                            }
+                            
+                            #add-payment .cash-received-container label {
+                                font-size: 13px !important;
+                                margin-bottom: 6px !important;
+                            }
+                            
+                            #add-payment .cash-received-container input {
+                                height: 56px !important;
+                                font-size: 20px !important;
+                                padding: 12px 20px !important;
+                            }
+                            
+                            #add-payment .payment-keypad {
+                                gap: 10px !important;
+                                margin-top: 12px !important;
+                            }
+                            
+                            #add-payment .payment-keypad .payment-key-btn {
+                                height: 60px !important;
+                                font-size: 22px !important;
+                                padding: 18px !important;
+                                flex: 0 0 calc(33.333% - 7px) !important;
+                            }
+                            
+                            #add-payment .row.mt-3 {
+                                margin-top: 12px !important;
+                            }
+                            
+                            #add-payment .row.mt-3 label {
+                                font-size: 13px !important;
+                            }
+                            
+                            #add-payment .row.mt-3 textarea {
+                                min-height: 50px !important;
+                                padding: 8px 12px !important;
+                                font-size: 13px !important;
+                            }
+                            
+                            #add-payment .modal-footer {
+                                padding: 16px 20px !important;
+                            }
+                            
+                            #add-payment .payment-submit-btn {
+                                height: 44px !important;
+                                font-size: 15px !important;
+                                padding: 10px 20px !important;
+                            }
+                        }
+                        
+                        /* More aggressive reduction for 800px and below */
+                        @media (max-height: 800px) {
+                            #add-payment .modal-dialog {
+                                max-width: 420px !important;
+                            }
+                            
+                            #add-payment .modal-header {
+                                padding: 12px 16px !important;
+                            }
+                            
+                            #add-payment .modal-title {
+                                font-size: 15px !important;
+                            }
+                            
+                            #add-payment .modal-body > div:first-child {
+                                padding: 12px 16px 10px !important;
+                            }
+                            
+                            #add-payment .modal-body > div:first-child span {
+                                font-size: 13px !important;
+                            }
+                            
+                            #add-payment .total_payable {
+                                font-size: 17px !important;
+                            }
+                            
+                            #add-payment .modal-body > div:nth-child(2) {
+                                padding: 12px 16px !important;
+                                gap: 10px !important;
+                            }
+                            
+                            #add-payment .cash-received-container label {
+                                font-size: 12px !important;
+                                margin-bottom: 5px !important;
+                            }
+                            
+                            #add-payment .cash-received-container input {
+                                height: 50px !important;
+                                font-size: 18px !important;
+                                padding: 10px 16px !important;
+                            }
+                            
+                            #add-payment .payment-keypad {
+                                gap: 8px !important;
+                                margin-top: 10px !important;
+                            }
+                            
+                            #add-payment .payment-keypad .payment-key-btn {
+                                height: 52px !important;
+                                font-size: 20px !important;
+                                padding: 14px !important;
+                                flex: 0 0 calc(33.333% - 6px) !important;
+                            }
+                            
+                            #add-payment .row.mt-3 {
+                                margin-top: 10px !important;
+                            }
+                            
+                            #add-payment .row.mt-3 label {
+                                font-size: 12px !important;
+                            }
+                            
+                            #add-payment .row.mt-3 textarea {
+                                min-height: 45px !important;
+                                padding: 6px 10px !important;
+                                font-size: 12px !important;
+                            }
+                            
+                            #add-payment .modal-footer {
+                                padding: 12px 16px !important;
+                            }
+                            
+                            #add-payment .payment-submit-btn {
+                                height: 40px !important;
+                                font-size: 14px !important;
+                                padding: 8px 16px !important;
+                            }
+                        }
+                        
+                        /* Maximum reduction for 700px and below */
+                        @media (max-height: 700px) {
+                            #add-payment .modal-dialog {
+                                max-width: 380px !important;
+                            }
+                            
+                            #add-payment .modal-header {
+                                padding: 10px 14px !important;
+                            }
+                            
+                            #add-payment .modal-title {
+                                font-size: 14px !important;
+                            }
+                            
+                            #add-payment .modal-body > div:first-child {
+                                padding: 10px 14px 8px !important;
+                            }
+                            
+                            #add-payment .modal-body > div:first-child span {
+                                font-size: 12px !important;
+                            }
+                            
+                            #add-payment .total_payable {
+                                font-size: 16px !important;
+                            }
+                            
+                            #add-payment .modal-body > div:nth-child(2) {
+                                padding: 10px 14px !important;
+                                gap: 8px !important;
+                            }
+                            
+                            #add-payment .cash-received-container label {
+                                font-size: 11px !important;
+                                margin-bottom: 4px !important;
+                            }
+                            
+                            #add-payment .cash-received-container input {
+                                height: 44px !important;
+                                font-size: 16px !important;
+                                padding: 8px 14px !important;
+                            }
+                            
+                            #add-payment .payment-keypad {
+                                gap: 6px !important;
+                                margin-top: 8px !important;
+                            }
+                            
+                            #add-payment .payment-keypad .payment-key-btn {
+                                height: 44px !important;
+                                font-size: 18px !important;
+                                padding: 10px !important;
+                                flex: 0 0 calc(33.333% - 5px) !important;
+                            }
+                            
+                            #add-payment .row.mt-3 {
+                                margin-top: 8px !important;
+                            }
+                            
+                            #add-payment .row.mt-3 label {
+                                font-size: 11px !important;
+                            }
+                            
+                            #add-payment .row.mt-3 textarea {
+                                min-height: 40px !important;
+                                padding: 5px 8px !important;
+                                font-size: 11px !important;
+                            }
+                            
+                            #add-payment .modal-footer {
+                                padding: 10px 14px !important;
+                            }
+                            
+                            #add-payment .payment-submit-btn {
+                                height: 36px !important;
+                                font-size: 13px !important;
+                                padding: 6px 14px !important;
+                            }
+                        }
+                        
+                        /* Extreme reduction for 600px and below */
+                        @media (max-height: 600px) {
+                            #add-payment .modal-dialog {
+                                max-width: 340px !important;
+                            }
+                            
+                            #add-payment .modal-header {
+                                padding: 8px 12px !important;
+                            }
+                            
+                            #add-payment .modal-title {
+                                font-size: 13px !important;
+                            }
+                            
+                            #add-payment .modal-body > div:first-child {
+                                padding: 8px 12px 6px !important;
+                            }
+                            
+                            #add-payment .modal-body > div:first-child span {
+                                font-size: 11px !important;
+                            }
+                            
+                            #add-payment .total_payable {
+                                font-size: 15px !important;
+                            }
+                            
+                            #add-payment .modal-body > div:nth-child(2) {
+                                padding: 8px 12px !important;
+                                gap: 6px !important;
+                            }
+                            
+                            #add-payment .cash-received-container label {
+                                font-size: 10px !important;
+                                margin-bottom: 3px !important;
+                            }
+                            
+                            #add-payment .cash-received-container input {
+                                height: 38px !important;
+                                font-size: 14px !important;
+                                padding: 6px 12px !important;
+                            }
+                            
+                            #add-payment .payment-keypad {
+                                gap: 5px !important;
+                                margin-top: 6px !important;
+                            }
+                            
+                            #add-payment .payment-keypad .payment-key-btn {
+                                height: 36px !important;
+                                font-size: 16px !important;
+                                padding: 8px !important;
+                                flex: 0 0 calc(33.333% - 4px) !important;
+                            }
+                            
+                            #add-payment .row.mt-3 {
+                                margin-top: 6px !important;
+                            }
+                            
+                            #add-payment .row.mt-3 label {
+                                font-size: 10px !important;
+                            }
+                            
+                            #add-payment .row.mt-3 textarea {
+                                min-height: 35px !important;
+                                padding: 4px 6px !important;
+                                font-size: 10px !important;
+                            }
+                            
+                            #add-payment .modal-footer {
+                                padding: 8px 12px !important;
+                            }
+                            
+                            #add-payment .payment-submit-btn {
+                                height: 32px !important;
+                                font-size: 12px !important;
+                                padding: 5px 12px !important;
+                            }
+                        }
+                    }
                 </style>
 
                 <!-- QR Payment Modal - redesigned (Figma) -->
@@ -11217,6 +11563,141 @@ $(document).ready(function(){
         });
     });
 
+    // Function to adjust calculator/keypad and all modal elements based on viewport (desktop only)
+    function adjustPaymentModalHeight() {
+        if (window.innerWidth >= 768 && $('#add-payment').hasClass('show')) {
+            var viewportHeight = window.innerHeight;
+            var $modal = $('#add-payment');
+            var $modalDialog = $modal.find('.modal-dialog');
+            var $header = $modal.find('.modal-header');
+            var $footer = $modal.find('.modal-footer');
+            var $title = $modal.find('.modal-title');
+            var $totalSection = $modal.find('.modal-body > div:first-child');
+            var $totalLabel = $totalSection.find('span:first-child');
+            var $totalAmount = $modal.find('.total_payable');
+            var $bodySection = $modal.find('.modal-body > div:nth-child(2)');
+            var $cashLabel = $modal.find('.cash-received-container label');
+            var $cashInput = $modal.find('.cash-received-container input');
+            var $keypad = $modal.find('.payment-keypad');
+            var $keypadButtons = $keypad.find('.payment-key-btn');
+            var $notesLabel = $modal.find('.row.mt-3 label');
+            var $notesTextarea = $modal.find('.row.mt-3 textarea');
+            var $submitBtn = $modal.find('.payment-submit-btn');
+            
+            // Apply size reductions based on viewport height
+            if (viewportHeight <= 600) {
+                // Extreme reduction for 600px and below
+                $modalDialog.css({'max-width': '340px'});
+                $header.css({'padding': '8px 12px'});
+                $title.css({'font-size': '13px'});
+                $totalSection.css({'padding': '8px 12px 6px'});
+                $totalLabel.css({'font-size': '11px'});
+                $totalAmount.css({'font-size': '15px'});
+                $bodySection.css({'padding': '8px 12px', 'gap': '6px'});
+                $cashLabel.css({'font-size': '10px', 'margin-bottom': '3px'});
+                $cashInput.css({'height': '38px', 'font-size': '14px', 'padding': '6px 12px'});
+                $keypad.css({'gap': '5px', 'margin-top': '6px'});
+                $keypadButtons.css({'height': '36px', 'font-size': '16px', 'padding': '8px', 'flex': '0 0 calc(33.333% - 4px)'});
+                $notesLabel.css({'font-size': '10px'});
+                $notesTextarea.css({'min-height': '35px', 'padding': '4px 6px', 'font-size': '10px'});
+                $footer.css({'padding': '8px 12px'});
+                $submitBtn.css({'height': '32px', 'font-size': '12px', 'padding': '5px 12px'});
+            } else if (viewportHeight <= 700) {
+                // Maximum reduction for 700px and below
+                $modalDialog.css({'max-width': '380px'});
+                $header.css({'padding': '10px 14px'});
+                $title.css({'font-size': '14px'});
+                $totalSection.css({'padding': '10px 14px 8px'});
+                $totalLabel.css({'font-size': '12px'});
+                $totalAmount.css({'font-size': '16px'});
+                $bodySection.css({'padding': '10px 14px', 'gap': '8px'});
+                $cashLabel.css({'font-size': '11px', 'margin-bottom': '4px'});
+                $cashInput.css({'height': '44px', 'font-size': '16px', 'padding': '8px 14px'});
+                $keypad.css({'gap': '6px', 'margin-top': '8px'});
+                $keypadButtons.css({'height': '44px', 'font-size': '18px', 'padding': '10px', 'flex': '0 0 calc(33.333% - 5px)'});
+                $notesLabel.css({'font-size': '11px'});
+                $notesTextarea.css({'min-height': '40px', 'padding': '5px 8px', 'font-size': '11px'});
+                $footer.css({'padding': '10px 14px'});
+                $submitBtn.css({'height': '36px', 'font-size': '13px', 'padding': '6px 14px'});
+            } else if (viewportHeight <= 800) {
+                // More aggressive reduction for 800px and below
+                $modalDialog.css({'max-width': '420px'});
+                $header.css({'padding': '12px 16px'});
+                $title.css({'font-size': '15px'});
+                $totalSection.css({'padding': '12px 16px 10px'});
+                $totalLabel.css({'font-size': '13px'});
+                $totalAmount.css({'font-size': '17px'});
+                $bodySection.css({'padding': '12px 16px', 'gap': '10px'});
+                $cashLabel.css({'font-size': '12px', 'margin-bottom': '5px'});
+                $cashInput.css({'height': '50px', 'font-size': '18px', 'padding': '10px 16px'});
+                $keypad.css({'gap': '8px', 'margin-top': '10px'});
+                $keypadButtons.css({'height': '52px', 'font-size': '20px', 'padding': '14px', 'flex': '0 0 calc(33.333% - 6px)'});
+                $notesLabel.css({'font-size': '12px'});
+                $notesTextarea.css({'min-height': '45px', 'padding': '6px 10px', 'font-size': '12px'});
+                $footer.css({'padding': '12px 16px'});
+                $submitBtn.css({'height': '40px', 'font-size': '14px', 'padding': '8px 16px'});
+            } else if (viewportHeight <= 900) {
+                // Moderate reduction for 900px and below
+                $modalDialog.css({'max-width': '460px'});
+                $header.css({'padding': '16px 20px'});
+                $title.css({'font-size': '16px'});
+                $totalSection.css({'padding': '16px 20px 12px'});
+                $totalLabel.css({'font-size': '14px'});
+                $totalAmount.css({'font-size': '18px'});
+                $bodySection.css({'padding': '16px 20px', 'gap': '12px'});
+                $cashLabel.css({'font-size': '13px', 'margin-bottom': '6px'});
+                $cashInput.css({'height': '56px', 'font-size': '20px', 'padding': '12px 20px'});
+                $keypad.css({'gap': '10px', 'margin-top': '12px'});
+                $keypadButtons.css({'height': '60px', 'font-size': '22px', 'padding': '18px', 'flex': '0 0 calc(33.333% - 7px)'});
+                $notesLabel.css({'font-size': '13px'});
+                $notesTextarea.css({'min-height': '50px', 'padding': '8px 12px', 'font-size': '13px'});
+                $footer.css({'padding': '16px 20px'});
+                $submitBtn.css({'height': '44px', 'font-size': '15px', 'padding': '10px 20px'});
+            } else {
+                // Reset to default for larger screens
+                $modalDialog.css({'max-width': '520px'});
+                $header.css({'padding': '24px'});
+                $title.css({'font-size': '18px'});
+                $totalSection.css({'padding': '24px 24px 16px'});
+                $totalLabel.css({'font-size': '16px'});
+                $totalAmount.css({'font-size': '20px'});
+                $bodySection.css({'padding': '24px', 'gap': '20px'});
+                $cashLabel.css({'font-size': '14px', 'margin-bottom': '8px'});
+                $cashInput.css({'height': '68px', 'font-size': '24px', 'padding': '16px 24px'});
+                $keypad.css({'gap': '12px', 'margin-top': '12px'});
+                $keypadButtons.css({'height': '68px', 'font-size': '24px', 'padding': '20px', 'flex': '0 0 calc(33.333% - 8px)'});
+                $notesLabel.css({'font-size': '14px'});
+                $notesTextarea.css({'min-height': '60px', 'padding': '12px 16px', 'font-size': '14px'});
+                $footer.css({'padding': '24px'});
+                $submitBtn.css({'height': '48px', 'font-size': '16px', 'padding': '12px 24px'});
+            }
+            
+            // Calculate and set keypad max-height
+            var modalHeader = $header.outerHeight(true) || 0;
+            var modalFooter = $footer.outerHeight(true) || 0;
+            var totalSection = $totalSection.outerHeight(true) || 0;
+            var cashInputSection = $cashInput.closest('.cash-received-container').outerHeight(true) || 0;
+            var notesSection = $modal.find('.row.mt-3').outerHeight(true) || 0;
+            var padding = parseInt($bodySection.css('padding-top')) + parseInt($bodySection.css('padding-bottom')) || 24;
+            
+            var availableHeight = viewportHeight - modalHeader - modalFooter - totalSection - cashInputSection - notesSection - padding - 80;
+            
+            if ($keypad.length && availableHeight > 0) {
+                $keypad.css('max-height', Math.max(150, availableHeight) + 'px');
+            }
+        }
+    }
+    
+    // Adjust calculator/keypad height based on viewport when modal is shown (desktop only)
+    $('#add-payment').on('shown.bs.modal', function() {
+        adjustPaymentModalHeight();
+    });
+    
+    // Adjust on window resize (only when modal is open)
+    $(window).on('resize', function() {
+        adjustPaymentModalHeight();
+    });
+    
     // Reset button state when payment modal is closed (in case user closes it manually)
     $('#add-payment').on('hidden.bs.modal', function() {
         // Only reset if not successfully completed (check if success modal is showing)
