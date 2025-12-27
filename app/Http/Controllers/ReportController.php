@@ -5269,7 +5269,12 @@ class ReportController extends Controller
 
     public function supplierReport(Request $request)
     {
+        $lims_supplier_list = Supplier::where('is_active', true)->get();
         $supplier_id = $request->input('supplier_id');
+
+        if(!$supplier_id && count($lims_supplier_list))
+            $supplier_id = $lims_supplier_list[0]->id;
+
         if($request->input('start_date')) {
             $start_date = $request->input('start_date');
             $end_date = $request->input('end_date');
@@ -5278,7 +5283,6 @@ class ReportController extends Controller
             $start_date = date("Y-m-d", strtotime(date('Y-m-d', strtotime('-1 year', strtotime(date('Y-m-d') )))));
             $end_date = date("Y-m-d");
         }
-        $lims_supplier_list = Supplier::where('is_active', true)->get();
         return view('backend.report.supplier_report',compact('start_date', 'end_date', 'supplier_id', 'lims_supplier_list'));
     }
 

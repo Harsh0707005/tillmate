@@ -610,7 +610,7 @@
                 @endif
                 @if($supplier_report_active)
                 <li id="supplier-report-menu">
-                    <a id="supplier-report-link" href="">Supplier Report</a>
+                    <a href="{{route('report.supplier')}}">Supplier Report</a>
                 </li>
                 @endif
                 @if($warehouse_stock_report_active)
