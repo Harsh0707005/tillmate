@@ -1069,7 +1069,7 @@
 <body class="@if($theme == 'dark')dark-mode dripicons-brightness-low @endif  @if(Route::current()->getName() == 'sale.pos') pos-page @endif" onload="myFunction()">
   <div id="loader"></div>
   <!-- Side Navbar -->
-  <nav class="side-navbar shrink d-print-none">
+  <nav class="side-navbar shrink d-print-none" style="background: var(--Greyscale-50, #F3F4F6);">
     <span class="brand-big" style="padding-top: 20px; padding-left: 16px; text-align: left; display: block; width: 110px">
       <a href="{{url('/dashboard') }}">
       @if($general_setting->site_logo)
