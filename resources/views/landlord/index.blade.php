@@ -5194,9 +5194,18 @@
             <div style="text-align: center; color: #042F2F; font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 40.80px; word-wrap: break-word">Choose the Perfect Plan for Your Team</div>
             <div style="width: 804px; max-width: 100%; text-align: center; color: #7C7C7C; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Choose the perfect plan to suit your needs, whether you're a small team starting out or a large organization requiring advanced tools. All plans feature transparent pricing with no hidden fees.</div>
             
-            <!-- Monthly/Yearly Toggle -->
+            <!-- Weekly/Monthly/Yearly Toggle -->
             <div style="margin-top: 16px;">
-                <ul class="nav nav-tabs pricing-tab" id="pricingTab" role="tablist" style="border: none; gap: 8px; display: flex; background: transparent;">
+                <ul class="nav nav-tabs pricing-tab" id="pricingTab" role="tablist" style="border: none; gap: 8px; display: flex; background: transparent; flex-wrap: wrap; justify-content: center;">
+                    @php
+                        // Check if any package has weekly pricing
+                        $hasWeeklyPricing = $packages->whereNotNull('weekly_fee')->where('weekly_fee', '>', 0)->count() > 0;
+                    @endphp
+                    @if($hasWeeklyPricing)
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="weekly-tab" data-bs-toggle="tab" data-bs-target="#weekly-tab-pane" type="button" role="tab" aria-controls="weekly-tab-pane" aria-selected="false" style="padding: 8px 16px; border-radius: 26px; border: 1px solid #042F2F; background: transparent; color: #042F2F; cursor: pointer;">{{ trans('file.Weekly') }}</button>
+                    </li>
+                    @endif
                     <li class="nav-item" role="presentation">
                         <button class="nav-link active" id="monthly-tab" data-bs-toggle="tab" data-bs-target="#monthly-tab-pane" type="button" role="tab" aria-controls="monthly-tab-pane" aria-selected="true" style="padding: 8px 16px; border-radius: 26px; border: 1px solid #042F2F; background: #042F2F; color: white; cursor: pointer;">{{ trans('file.Monthly') }}</button>
                     </li>
@@ -5240,7 +5249,7 @@
                                 <div style="padding-left: 12px; padding-right: 12px; padding-top: 6px; padding-bottom: 6px; background: #EEEEEE; border-radius: 26px; justify-content: center; align-items: center; gap: 10px; display: inline-flex">
                                     <div style="color: #042F2F; font-size: 12px; font-family: Instrument Sans; font-weight: 500; line-height: 19.20px; word-wrap: break-word">{{ $package->name }}</div>
                                 </div>
-                                <div style="align-self: stretch; color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word"><span class="currency-code">$</span> <span class="package-price" data-monthly="{{ $package->monthly_fee }}" data-yearly="{{ $package->yearly_fee }}">{{ $package->monthly_fee }}/month</span></div>
+                                <div style="align-self: stretch; color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word"><span class="currency-code">$</span> <span class="package-price" data-weekly="{{ $package->weekly_fee ?? '' }}" data-monthly="{{ $package->monthly_fee }}" data-yearly="{{ $package->yearly_fee }}">{{ $package->monthly_fee }}/month</span></div>
                             </div>
                             <div style="align-self: stretch; color: #042F2F; font-size: 14px; font-family: Instrument Sans; font-weight: 400; line-height: 22.40px; word-wrap: break-word">{{ $package->description ?? 'Best for growing teams that require advanced features.' }}</div>
                         </div>
@@ -5251,7 +5260,7 @@
                                 <div style="padding-left: 12px; padding-right: 12px; padding-top: 6px; padding-bottom: 6px; background: #EEEEEE; border-radius: 26px; justify-content: center; align-items: center; gap: 10px; display: inline-flex">
                                     <div style="color: #042F2F; font-size: 12px; font-family: Instrument Sans; font-weight: 500; line-height: 19.20px; word-wrap: break-word">{{ $package->name }}</div>
                                 </div>
-                                <div style="align-self: stretch; color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word"><span class="currency-code">$</span> <span class="package-price" data-monthly="{{ $package->monthly_fee }}" data-yearly="{{ $package->yearly_fee }}">{{ $package->monthly_fee }}/month</span></div>
+                                <div style="align-self: stretch; color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word"><span class="currency-code">$</span> <span class="package-price" data-weekly="{{ $package->weekly_fee ?? '' }}" data-monthly="{{ $package->monthly_fee }}" data-yearly="{{ $package->yearly_fee }}">{{ $package->monthly_fee }}/month</span></div>
                             </div>
                             <div style="align-self: stretch; color: #042F2F; font-size: 14px; font-family: Instrument Sans; font-weight: 400; line-height: 22.40px; word-wrap: break-word">{{ $package->description ?? ($is_premium ? 'Tailored for large organizations with specific needs.' : 'Ideal for small teams looking to manage limited projects.') }}</div>
                         </div>
@@ -5665,7 +5674,7 @@
                         <span class="h3">{{ $package->name }}</span>
                     </div>
                     <div class="price">
-                        <span class="h4"><span class="currency-code">$</span> <span class="package-price" data-monthly="{{ $package->monthly_fee }}" data-yearly="{{ $package->yearly_fee }}">{{ $package->monthly_fee }}/month USD</span></span>
+                        <span class="h4"><span class="currency-code">$</span> <span class="package-price" data-weekly="{{ $package->weekly_fee ?? '' }}" data-monthly="{{ $package->monthly_fee }}" data-yearly="{{ $package->yearly_fee }}">{{ $package->monthly_fee }}/month USD</span></span>
                     </div>
                 </div>
                 <div class="price">
@@ -6665,20 +6674,44 @@
             // Note: Cards and table now share a unified scroll container (.pricing-unified-scroll)
             // No synchronization needed - they scroll together automatically
 
+            // Pricing tab click handlers
+            function updatePricingTabs($activeTab) {
+                $('.pricing-tab .nav-link').removeClass('active').attr('aria-selected', 'false')
+                    .css({'background': 'transparent', 'color': '#042F2F'});
+                $activeTab.addClass('active').attr('aria-selected', 'true')
+                    .css({'background': '#042F2F', 'color': 'white'});
+            }
+
+            $("#weekly-tab").on('click', function(){
+                $('input[name=subscription_type]').val('weekly');
+                updatePricingTabs($(this));
+
+                $(".package-price").each(function(){
+                    var weeklyPrice = $(this).data('weekly');
+                    if(weeklyPrice && weeklyPrice !== '') {
+                        var plan = weeklyPrice+'/week';
+                        $(this).html(plan);
+                    } else {
+                        // Fall back to monthly if weekly not available
+                        var plan = $(this).data('monthly')+'/month';
+                        $(this).html(plan);
+                    }
+                })
+            })
+            
             $("#yearly-tab").on('click', function(){
                 $('input[name=subscription_type]').val('yearly');
-                $(this).addClass('active').attr('aria-selected', 'true');
-                $('#monthly-tab').removeClass('active').attr('aria-selected', 'false');
+                updatePricingTabs($(this));
 
                 $(".package-price").each(function(){
                     var plan = $(this).data('yearly')+'/year';
                     $(this).html(plan);
                 })
             })
+            
             $("#monthly-tab").on('click', function(){
                 $('input[name=subscription_type]').val('monthly');
-                $(this).addClass('active').attr('aria-selected', 'true');
-                $('#yearly-tab').removeClass('active').attr('aria-selected', 'false');
+                updatePricingTabs($(this));
 
                 $(".package-price").each(function(){
                     var plan = $(this).data('monthly')+'/month';

@@ -30,30 +30,40 @@
                                     <input type="checkbox" id="is_free_trial" name="is_free_trial" value="1" checked>
                                     <label>{{trans('file.Free Trial')}}</label>
                                 </div>
+                                <div class="col-md-2 form-group">
+                                	<label>{{trans('file.Weekly Fee')}}</label>
+                                    <input type="number" step="0.01" id="weekly_fee" name="weekly_fee" class="form-control" placeholder="Optional">
+                                    <small class="text-muted">Leave empty to disable weekly plan</small>
+                                </div>
                                 <div class="col-md-3 form-group">
                                 	<label>{{trans('file.Monthly Fee')}} *</label>
-                                    <input type="number" id="monthly_fee" name="monthly_fee" required class="form-control">
+                                    <input type="number" step="0.01" id="monthly_fee" name="monthly_fee" required class="form-control">
                                 </div>
                                 <div class="col-md-2 form-group">
                                 	<label>{{trans('file.Yearly Fee')}} *</label>
-                                    <input type="number" id="yearly_fee" name="yearly_fee" required class="form-control">
+                                    <input type="number" step="0.01" id="yearly_fee" name="yearly_fee" required class="form-control">
                                 </div>
                                 <div class="col-md-12">
                                     <hr>
                                     <h5>Stripe Integration Settings</h5>
-                                    <p class="text-muted small">Get these Price IDs from your Stripe Dashboard → Products. Each product should have 2 prices (monthly & yearly).</p>
+                                    <p class="text-muted small">Get these Price IDs from your Stripe Dashboard → Products. Each product should have prices for each billing period you want to offer.</p>
                                 </div>
-                                <div class="col-md-4 form-group">
+                                <div class="col-md-3 form-group">
+                                	<label>Stripe Weekly Price ID</label>
+                                    <input type="text" name="stripe_weekly_price_id" class="form-control" placeholder="price_xxxxxxxxxxxxx">
+                                    <small class="text-muted">Optional - for weekly billing</small>
+                                </div>
+                                <div class="col-md-3 form-group">
                                 	<label>Stripe Monthly Price ID</label>
                                     <input type="text" name="stripe_monthly_price_id" class="form-control" placeholder="price_xxxxxxxxxxxxx">
                                     <small class="text-muted">Example: price_1ABC2DEF3GHI4JKL</small>
                                 </div>
-                                <div class="col-md-4 form-group">
+                                <div class="col-md-3 form-group">
                                 	<label>Stripe Yearly Price ID</label>
                                     <input type="text" name="stripe_yearly_price_id" class="form-control" placeholder="price_xxxxxxxxxxxxx">
                                     <small class="text-muted">Example: price_1ABC2DEF3GHI4JKL</small>
                                 </div>
-                                <div class="col-md-4 form-group">
+                                <div class="col-md-3 form-group">
                                 	<label>Trial Period (Days)</label>
                                     <input type="number" name="trial_days" class="form-control" value="7" min="0">
                                     <small class="text-muted">Set to 0 for no trial period</small>
@@ -151,13 +161,14 @@
     function isFreeCheckedOrNot(element) {
         if (element.is(':checked')) {
             $('#is_free_trial').prop('checked', false);
+            $('#weekly_fee').val('');
             $('#monthly_fee').val(0);
             $('#yearly_fee').val(0);
-            $('#is_free_trial, #monthly_fee, #yearly_fee').hide().siblings('label').hide();
+            $('#is_free_trial, #weekly_fee, #monthly_fee, #yearly_fee').hide().siblings('label').hide();
         }
         else {
             $('#is_free_trial').prop('checked', true);
-            $('#is_free_trial, #monthly_fee, #yearly_fee').show().siblings('label').show();
+            $('#is_free_trial, #weekly_fee, #monthly_fee, #yearly_fee').show().siblings('label').show();
         }
     }
 </script>

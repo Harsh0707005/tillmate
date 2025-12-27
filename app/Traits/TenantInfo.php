@@ -158,6 +158,8 @@ trait TenantInfo
             // Use .env variable if set, otherwise fall back to general_settings
             $numberOfDaysToExpired = env('TRIAL_DAYS', $general_setting->free_trial_limit ?? 7);
         }
+        elseif ($request->subscription_type == 'weekly')
+            $numberOfDaysToExpired = 7;
         elseif ($request->subscription_type == 'monthly')
             $numberOfDaysToExpired = 30;
         elseif ($request->subscription_type == 'yearly')

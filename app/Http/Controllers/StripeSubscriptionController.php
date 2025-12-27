@@ -15,17 +15,26 @@ class StripeSubscriptionController extends Controller
         try {
             $validated = $request->validate([
                 'package_id' => 'required|exists:packages,id',
-                'subscription_type' => 'required|in:monthly,yearly',
+                'subscription_type' => 'required|in:weekly,monthly,yearly',
                 'email' => 'required|email',
                 'tenant_id' => 'nullable|string', // For existing tenants
             ]);
 
             $package = Package::findOrFail($request->package_id);
             
-            // Determine which price ID to use
-            $priceId = $request->subscription_type === 'monthly' 
-                ? $package->stripe_monthly_price_id 
-                : $package->stripe_yearly_price_id;
+            // Determine which price ID to use based on subscription type
+            $priceId = null;
+            switch ($request->subscription_type) {
+                case 'weekly':
+                    $priceId = $package->stripe_weekly_price_id;
+                    break;
+                case 'monthly':
+                    $priceId = $package->stripe_monthly_price_id;
+                    break;
+                case 'yearly':
+                    $priceId = $package->stripe_yearly_price_id;
+                    break;
+            }
 
             if (empty($priceId)) {
                 return response()->json([
@@ -557,7 +566,13 @@ class StripeSubscriptionController extends Controller
             }
             
             // Use TenantInfo trait to update permissions
-            $expiryDate = date('Y-m-d', strtotime('+' . ($subscriptionType === 'yearly' ? 365 : 30) . ' days'));
+            $daysToAdd = 30; // default monthly
+            if ($subscriptionType === 'yearly') {
+                $daysToAdd = 365;
+            } elseif ($subscriptionType === 'weekly') {
+                $daysToAdd = 7;
+            }
+            $expiryDate = date('Y-m-d', strtotime('+' . $daysToAdd . ' days'));
             
             $this->changePermission(
                 $tenant,

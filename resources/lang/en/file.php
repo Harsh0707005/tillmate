@@ -683,6 +683,7 @@ return [
 	"Add Package" => "Add Package",
 	"Update Package" => "Update Package",
 	"Free Trial" => "Free Trial",
+	"Weekly Fee" => "Weekly Fee",
 	"Monthly Fee" => "Monthly Fee",
 	"Yearly Fee" => "Yearly Fee",
 	"Number of Warehouses" => "Number of Locations",

@@ -16,6 +16,7 @@
                     <th class="not-exported"></th>
                     <th>{{trans('file.name')}}</th>
                     <th>{{trans('file.Free Trial')}}</th>
+                    <th>{{trans('file.Weekly Fee')}}</th>
                     <th>{{trans('file.Monthly Fee')}}</th>
                     <th>{{trans('file.Yearly Fee')}}</th>
                     <th>{{trans('file.Number of Warehouses')}}</th>
@@ -40,6 +41,7 @@
                     @else
                         <td>No</td>
                     @endif
+                    <td>{{ $package->weekly_fee ?? '-'}}</td>
                     <td>{{ $package->monthly_fee}}</td>
                     <td>{{ $package->yearly_fee}}</td>
                     <td>
@@ -149,7 +151,7 @@
         'columnDefs': [
             {
                 "orderable": false,
-                'targets': [0, 1, 8]
+                'targets': [0, 1, 9]
             },
             {
                 'render': function(data, type, row, meta){
