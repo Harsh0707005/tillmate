@@ -1360,7 +1360,7 @@ nav.navbar .badge.notification-number {
                   <!-- POS (In-Store) -->
                   <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
                     <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
-                      <div style="text-align: center; color: #161924; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">POS (In-Store)</div>
+                      <div style="text-align: center; color: #161924; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Retail</div>
                       <div style="text-align: center; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word;">${{number_format((float)($pos_sales ?? 0), $general_setting->decimal, '.', ',')}}</div>
                 </div>
                     <div style="align-self: stretch; height: 8px; position: relative; background: #F5F5F5; overflow: hidden; border-radius: 999px;">
@@ -1427,7 +1427,7 @@ nav.navbar .badge.notification-number {
                     </div>
                     <div style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 2px; display: flex;">
                       <div style="align-self: stretch; padding-left: 4px; padding-right: 4px; justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
-                        <div style="color: #303030; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">POS</div>
+                        <div style="color: #303030; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">Retail</div>
                       </div>
                     </div>
                     <div style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 2px; display: flex;">
@@ -1545,7 +1545,7 @@ nav.navbar .badge.notification-number {
                 <div style="align-self: stretch; padding-bottom: 12px; padding-left: 16px; padding-right: 16px; border-bottom: 1px #E5E7EB solid; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
                   <div style="flex: 1 1 0; padding: 4px; background: #F3F4F6; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 4px; display: flex;">
                     <div style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.10); overflow: hidden; border-radius: 6px; outline: 1px #F5F5F5 solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 2px; display: flex;">
-                      <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">POS</div>
+                      <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">Retail</div>
                     </div>
                     <div style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 2px; display: flex;">
                       <div style="align-self: stretch; padding-left: 4px; padding-right: 4px; justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
