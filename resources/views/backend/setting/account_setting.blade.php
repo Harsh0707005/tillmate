@@ -899,19 +899,33 @@
                 </div>
                 
                 <!-- Danger Zone -->
-                <div style="align-self: stretch; padding: 16px; background: #FDF4F3; overflow: hidden; border-radius: 12px; outline: 1px #FCD0CC solid; outline-offset: -1px; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex">
-                    <div style="width: 24px; height: 24px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                            <path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM11 15H13V17H11V15ZM11 7H13V13H11V7Z" fill="#F14437"/>
+                <div id="danger-zone-container" style="align-self: stretch; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; display: flex;">
+                    <!-- Danger Zone Header (Clickable) -->
+                    <div id="danger-zone-header" style="padding: 16px; justify-content: space-between; align-items: center; display: flex; cursor: pointer; transition: background-color 0.2s ease;">
+                        <div id="danger-zone-header-text" style="color: black; font-size: 16px; font-family: Geist, sans-serif; font-weight: 600; line-height: 19.20px; word-wrap: break-word">Danger Zone</div>
+                        <svg id="danger-zone-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="transition: transform 0.3s ease;">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </div>
-                    <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: inline-flex">
-                        <div style="align-self: stretch; color: var(--Red-500, #F14437); font-size: 16px; font-family: Geist, sans-serif; font-weight: 600; line-height: 19.20px; word-wrap: break-word">Danger Zone</div>
-                        <div style="width: 100%; color: #D54033; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 21px; word-wrap: break-word">Cancel your subscription and permanently delete your account. This action cannot be undone.</div>
+                    
+                    <!-- Danger Zone Content (Collapsible) -->
+                    <div id="danger-zone-content" style="display: none; padding: 0 16px 16px 16px; flex-direction: column; gap: 16px;">
+                        <div style="display: flex; align-items: flex-start; gap: 16px;">
+                            <div style="width: 24px; height: 24px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM11 15H13V17H11V15ZM11 7H13V13H11V7Z" fill="#F14437"/>
+                                </svg>
+                            </div>
+                            <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                                <div style="width: 100%; color: #D54033; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 21px; word-wrap: break-word">Cancel your subscription and permanently delete your account. This action cannot be undone.</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: flex-end;">
+                            <button type="button" data-toggle="modal" data-target="#cancel-subscription-modal" style="height: 36px; padding-left: 16px; padding-right: 16px; background: var(--Red-500, #F14437); overflow: hidden; border-radius: 9px; border: none; border-top: 1px rgba(255, 255, 255, 0.30) solid; justify-content: center; align-items: center; gap: 8px; display: flex; cursor: pointer;">
+                                <div style="text-align: center; color: white; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500; word-wrap: break-word">Cancel Subscription & Delete Account</div>
+                            </button>
+                        </div>
                     </div>
-                    <button type="button" data-toggle="modal" data-target="#cancel-subscription-modal" style="height: 36px; padding-left: 16px; padding-right: 16px; background: var(--Red-500, #F14437); overflow: hidden; border-radius: 9px; border: none; border-top: 1px rgba(255, 255, 255, 0.30) solid; justify-content: center; align-items: center; gap: 8px; display: flex; cursor: pointer;">
-                        <div style="text-align: center; color: white; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500; word-wrap: break-word">Cancel Subscription & Delete Account</div>
-                    </button>
                 </div>
             </div>
             @else
@@ -1987,6 +2001,36 @@
         $('.modal-backdrop').remove();
         $('body').removeClass('modal-open');
         $('body').css('padding-right', '');
+    });
+    
+    // Danger Zone Expandable Dropdown
+    $('#danger-zone-header').on('click', function() {
+        var content = $('#danger-zone-content');
+        var arrow = $('#danger-zone-arrow');
+        var headerText = $('#danger-zone-header-text');
+        var container = $('#danger-zone-container');
+        
+        if (content.is(':visible')) {
+            // Collapse - return to normal styling
+            content.slideUp(300);
+            arrow.css('transform', 'rotate(0deg)');
+            arrow.find('path').attr('stroke', '#6A7282');
+            headerText.css('color', 'black');
+            container.css({
+                'background': 'white',
+                'outline': '1px #E5E7EB solid'
+            });
+        } else {
+            // Expand - apply red styling
+            content.slideDown(300);
+            arrow.css('transform', 'rotate(180deg)');
+            arrow.find('path').attr('stroke', '#F14437');
+            headerText.css('color', '#F14437');
+            container.css({
+                'background': '#FDF4F3',
+                'outline': '1px #FCD0CC solid'
+            });
+        }
     });
 </script>
 @endpush
