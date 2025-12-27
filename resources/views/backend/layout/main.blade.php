@@ -356,6 +356,7 @@
       align-items: center;
       gap: 8px;
       margin: 0;
+      overflow: visible;
     }
     
     .nav-menu .nav-item {
@@ -558,6 +559,7 @@
     #notification-icon {
       position: relative;
       cursor: pointer;
+      z-index: 10000;
     }
     
     #notification-icon > a {
@@ -583,6 +585,15 @@
     #notification-icon > a i {
       color: #030712;
       font-size: 16px;
+      pointer-events: none;
+    }
+    
+    #notification-icon > a svg {
+      pointer-events: none;
+    }
+    
+    #notification-icon > a svg path {
+      pointer-events: none;
     }
     
     #notification-icon .badge.notification-number {
@@ -596,6 +607,7 @@
       padding: 0.2em 0.5em;
       font-size: 10px;
       line-height: 1.2;
+      pointer-events: none;
     }
     
     #notification-icon .right-sidebar {
@@ -605,25 +617,31 @@
       right: 0;
       min-width: 300px;
       max-width: 350px;
+      width: max-content;
+      min-height: 60px;
+      height: auto !important;
+      max-height: 400px;
       background: #fff;
       border: 1px solid #e8e8e9;
       border-radius: 12px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-      padding: 8px 0;
+      padding: 0;
       margin-top: 8px;
-      z-index: 1000;
+      z-index: 9999;
       list-style: none;
+      overflow: visible !important;
     }
     
-    #notification-icon:hover .right-sidebar,
     #notification-icon.active .right-sidebar {
-      display: block;
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
     }
     
     #notification-icon .right-sidebar li {
       padding: 0;
       margin: 0;
-      border-bottom: 1px solid #f0f0f0;
+      border-bottom: 1px solid #F3F4F6;
     }
     
     #notification-icon .right-sidebar li:last-child {
@@ -631,19 +649,43 @@
     }
     
     #notification-icon .right-sidebar li a {
-      display: block;
-      padding: 10px 16px;
-      color: #333;
-      font-size: 13px;
-      text-decoration: none;
-      transition: background 0.2s ease;
+      display: flex !important;
+      align-items: center;
+      padding: 12px 16px !important;
+      color: #364153 !important;
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      text-decoration: none !important;
+      transition: all 0.2s ease;
       white-space: normal;
       word-wrap: break-word;
+      line-height: 1.4 !important;
+      text-align: left !important;
+      width: 100%;
     }
     
     #notification-icon .right-sidebar li a:hover {
-      background: #f8f9fa;
-      color: #2D71F8;
+      background: #F9FAFB !important;
+      color: #2D71F8 !important;
+    }
+
+    #notification-icon .right-sidebar .mCSB_container {
+        padding: 0 !important;
+        margin-right: 0 !important;
+        height: auto !important;
+        min-height: 100% !important;
+    }
+
+    #notification-icon .right-sidebar .mCustomScrollBox {
+        height: auto !important;
+        max-height: 400px !important;
+    }
+
+    /* Force visibility of content inside mCustomScrollbar if present */
+    #notification-icon .right-sidebar.mCustomScrollbar {
+        height: auto !important;
+        max-height: 400px !important;
+        overflow: visible !important;
     }
     
     /* Dark mode notification styles */
@@ -658,6 +700,10 @@
     
     .dark-mode #notification-icon > a i {
       color: #d0d2d6;
+    }
+    
+    .dark-mode #notification-icon > a svg path {
+      stroke: #d0d2d6;
     }
     
     .dark-mode #notification-icon .right-sidebar {
@@ -685,7 +731,7 @@
             min-height: 56px;
             padding: 8px 12px;
             flex-wrap: nowrap;
-            overflow: hidden;
+            overflow: visible;
         }
         
         nav.navbar {
@@ -693,7 +739,7 @@
             flex-wrap: nowrap;
             gap: 6px;
             align-items: center;
-            overflow: hidden;
+            overflow: visible;
         }
         
         nav.navbar > .d-flex {
@@ -1162,6 +1208,45 @@
           $language_setting_active = $role_has_permissions_list->where('name', 'language_setting')->first();
 
           ?>
+          @php
+            $unread_notification_count = \Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d'))->count();
+            $total_notification_count = $unread_notification_count;
+            if($product_qty_alert_active) {
+                $total_notification_count += ($alert_product + $dso_alert_product_no);
+            }
+          @endphp
+          @if($total_notification_count > 0)
+          <li class="nav-item" id="notification-icon">
+            <a rel="nofollow" data-toggle="tooltip" title="{{__('Notifications') }}">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 5.33333C12 4.27247 11.5786 3.25505 10.8284 2.50491C10.0783 1.75476 9.06087 1.33333 8 1.33333C6.93913 1.33333 5.92172 1.75476 5.17157 2.50491C4.42143 3.25505 4 4.27247 4 5.33333C4 9.33333 2.66667 10.6667 2.66667 10.6667H13.3333C13.3333 10.6667 12 9.33333 12 5.33333Z" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9.15332 12.6667C9.05777 12.8315 8.92082 12.9681 8.756 13.0633C8.59117 13.1584 8.40424 13.2087 8.21366 13.2091C8.02307 13.2094 7.83574 13.1598 7.67049 13.0652C7.50523 12.9705 7.36785 12.8344 7.27214 12.6701" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="badge badge-danger notification-number">{{$total_notification_count}}</span>
+            </a>
+            <ul class="right-sidebar">
+              @if($product_qty_alert_active && $alert_product > 0)
+              <li class="notifications" style="width: 100%;">
+                <a href="{{route('report.qtyAlert') }}"> {{$alert_product}} product exceeds alert quantity</a>
+              </li>
+              @endif
+              @if($product_qty_alert_active && $dso_alert_product_no > 0)
+              <li class="notifications" style="width: 100%;">
+                <a href="{{route('report.dailySaleObjective') }}"> {{$dso_alert_product_no}} product could not fulfill daily sale objective</a>
+              </li>
+              @endif
+              @foreach(\Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d')) as $key => $notification)
+              <li class="notifications" style="width: 100%;">
+                @if($notification->data['document_name'])
+                <a target="_blank" href="{{url('documents/notification', $notification->data['document_name'])}}">{{ $notification->data['message'] }}</a>
+                @else
+                <a href="#">{{ $notification->data['message'] }}</a>
+                @endif
+              </li>
+              @endforeach
+            </ul>
+          </li>
+          @endif
           @if($sale_add_permission_active)
           <li class="nav-item">
             <a class="btn-pos btn-sm" href="{{route('sale.pos') }}">
@@ -1177,54 +1262,12 @@
                 <path d="M6.00064 12.555C5.93931 12.555 5.88931 12.605 5.88997 12.6663C5.88997 12.7277 5.93997 12.7777 6.00131 12.7777C6.06264 12.7777 6.11264 12.7277 6.11264 12.6663C6.11264 12.605 6.06264 12.555 6.00064 12.555" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M10 6H13.3333C13.7013 6 14 6.29867 14 6.66667V10C14 10.368 13.7013 10.6667 13.3333 10.6667H10" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M10 8.00033H14" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M8.00064 10.5555C7.93931 10.5555 7.88931 10.6055 7.88997 10.6668C7.88997 10.7282 7.93997 10.7782 8.00131 10.7782C8.06264 10.7782 8.11264 10.7282 8.11264 10.6668C8.11264 10.6055 8.06264 10.5555 8.00064 10.5555" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8.00064 10.5555C7.93931 10.5555 7.88931 10.6055 7.88997 10.6668C7.88997 10.7282 7.93997 10.7782 8.00131 10.7782C8.06264 10.7782 8.11264 10.6668C8.11264 10.6055 8.06264 10.5555 8.00064 10.5555" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
               <span>POS</span>
             </a>
           </li>
           @endif
-            <!-- @if($product_qty_alert_active && ($alert_product + $dso_alert_product_no + \Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d'))->count() ) > 0)
-            <li class="nav-item" id="notification-icon">
-              <a rel="nofollow" data-toggle="tooltip" title="{{__('Notifications') }}" class="nav-link dropdown-item"><i class="dripicons-bell"></i><span class="badge badge-danger notification-number">{{$alert_product + $dso_alert_product_no + \Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d'))->count()}}</span>
-              </a>
-              <ul class="right-sidebar">
-                <li class="notifications">
-                  <a href="{{route('report.qtyAlert') }}" class="btn btn-link"> {{$alert_product}} product exceeds alert quantity</a>
-                </li>
-                @if($dso_alert_product_no)
-                <li class="notifications">
-                  <a href="{{route('report.dailySaleObjective') }}" class="btn btn-link"> {{$dso_alert_product_no}} product could not fulfill daily sale objective</a>
-                </li>
-                @endif
-                @foreach(\Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d')) as $key => $notification)
-                <li class="notifications">
-                  @if($notification->data['document_name'])
-                  <a target="_blank" href="{{url('documents/notification', $notification->data['document_name'])}}" class="btn btn-link">{{ $notification->data['message'] }}</a>
-                  @else
-                  <a href="#" class="btn btn-link">{{ $notification->data['message'] }}</a>
-                  @endif
-                </li>
-                @endforeach
-              </ul>
-            </li>
-            @endif
-            @if(\Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d'))->count() > 0)
-            <li class="nav-item" id="notification-icon">
-              <a rel="nofollow" data-toggle="tooltip" title="{{__('Notifications') }}" class="nav-link dropdown-item"><i class="dripicons-bell"></i><span class="badge badge-danger notification-number">{{\Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d'))->count()}}</span>
-              </a>
-              <ul class="right-sidebar">
-                @foreach(\Auth::user()->unreadNotifications->where('data.reminder_date', date('Y-m-d')) as $key => $notification)
-                <li class="notifications">
-                  @if($notification->data['document_name'])
-                  <a target="_blank" href="{{url('documents/notification', $notification->data['document_name'])}}" class="btn btn-link">{{ $notification->data['message'] }}</a>
-                  @else
-                  <a href="#" class="btn btn-link">{{ $notification->data['message'] }}</a>
-                  @endif
-                </li>
-                @endforeach
-              </ul>
-            </li>
-            @endif -->
             
             <div class="dropdown">
               <a href="#" data-toggle="dropdown" aria-expanded="false">
@@ -2269,9 +2312,41 @@
       return false;
     }
 
-    $("li#notification-icon").on("click", function(argument) {
-      $.get('notifications/mark-as-read', function(data) {
-        $("span.notification-number").text(alert_product);
+    // Notification icon click handler - wrapped in document ready
+    $(document).ready(function() {
+      $(document).on("click", "#notification-icon > a", function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        const $notificationIcon = $('#notification-icon');
+        const $dropdown = $notificationIcon.find('.right-sidebar');
+        const wasActive = $notificationIcon.hasClass("active");
+        
+        $notificationIcon.toggleClass("active");
+        
+        const $badge = $notificationIcon.find(".notification-number");
+        if ($notificationIcon.hasClass("active") && !wasActive && $badge.length && parseInt($badge.text()) > 0) {
+          $.get('notifications/mark-as-read', function(data) {
+            // After marking user notifications as read, the badge should only show alert_product count
+            if (alert_product > 0) {
+              $badge.text(alert_product);
+            } else {
+              $badge.hide();
+            }
+          });
+        }
+      });
+
+      // Close notification dropdown when clicking outside
+      $(document).on("click", function(e) {
+        if (!$(e.target).closest("#notification-icon").length) {
+          $("#notification-icon").removeClass("active");
+        }
+      });
+      
+      // Prevent dropdown from closing when clicking inside it
+      $(document).on("click", "#notification-icon .right-sidebar", function(e) {
+        e.stopPropagation();
       });
     });
 
