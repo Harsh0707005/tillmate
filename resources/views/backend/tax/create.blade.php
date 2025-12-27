@@ -11,62 +11,539 @@
 /* Page Header */
 .tax-page-header {
     display: flex;
-    justify-content: space-between;
+    padding: 20px;
     align-items: center;
-    padding: 16px 0;
-    margin-bottom: 16px;
+    gap: 20px;
+    align-self: stretch;
+    margin-bottom: 0;
 }
 
 .tax-page-title {
-    font-size: 24px;
-    font-weight: 600;
-    color: #030712;
+    align-self: stretch;
+    color: var(--text-black-900, #000);
+    font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 120%;
+    letter-spacing: -0.56px;
     margin: 0;
+    flex: 1;
 }
 
 .tax-header-buttons {
     display: flex;
-    gap: 8px;
+    align-items: center;
+    gap: 12px;
 }
 
 .tax-add-btn {
-    display: inline-flex;
+    display: flex;
+    height: 40px;
+    padding: 0 20px;
+    justify-content: center;
     align-items: center;
-    gap: 6px;
-    padding: 10px 16px;
+    gap: 8px;
+    border-radius: 10px;
+    border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+    background: var(--Primary-500---Base, #2D71F8);
+    box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+    color: var(--Greyscale-0, #FFF);
+    text-align: center;
+    font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 14px;
+    font-style: normal;
     font-weight: 500;
-    border-radius: 8px;
-    background: #030712;
-    color: #fff;
+    line-height: normal;
+    letter-spacing: -0.14px;
     border: none;
-    cursor: pointer;
+    border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
     transition: all 0.2s ease;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
 }
 
 .tax-add-btn:hover {
-    background: #1f2937;
-    color: #fff;
+    background: #1e5fd8;
+    box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    color: var(--Greyscale-0, #FFF);
+    text-decoration: none;
 }
 
 .tax-import-btn {
-    display: inline-flex;
+    display: flex;
+    height: 40px;
+    padding: 0 20px;
+    justify-content: center;
     align-items: center;
-    gap: 6px;
-    padding: 10px 16px;
+    gap: 8px;
+    border-radius: 10px;
+    border: 1px solid var(--Greyscale-100, #E5E7EB);
+    background: var(--Greyscale-0, #FFF);
+    color: var(--Greyscale-900, #030712);
+    box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+    text-align: center;
+    font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 14px;
+    font-style: normal;
     font-weight: 500;
-    border-radius: 8px;
-    background: #3b82f6;
-    color: #fff;
-    border: none;
+    line-height: normal;
+    letter-spacing: -0.14px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.tax-import-btn:hover {
+    background: var(--Greyscale-50, #F3F4F6);
+    border-color: var(--Greyscale-200, #D1D5DB);
+    color: var(--Greyscale-900, #030712);
+}
+
+/* Tax Navigation Container */
+.tax-nav-container {
+    display: flex;
+    padding: 0 20px 16px 20px;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+}
+
+/* Tax Navigation Left Side (Search) */
+.tax-nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Tax Navigation Right Side (Show Row + Export) */
+.tax-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Tax Navigation Dropdown Container */
+.tax-nav-dropdown {
+    position: relative;
+}
+
+/* Tax Navigation Dropdown Button */
+.tax-nav-dropdown-btn {
+    display: flex;
+    height: 40px;
+    padding: 0 20px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border-radius: 10px;
+    border: 1px solid var(--Greyscale-100, #E5E7EB);
+    background: var(--bg-white-0, #FFF);
+    box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+    color: var(--Greyscale-900, #030712);
+    text-align: center;
+    font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.14px;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
-.tax-import-btn:hover {
-    background: #2563eb;
-    color: #fff;
+.tax-nav-dropdown-btn:hover {
+    background: var(--Greyscale-50, #F3F4F6);
+    border-color: var(--Greyscale-200, #D1D5DB);
+}
+
+.tax-nav-dropdown-btn:focus {
+    outline: none;
+    border-color: var(--Greyscale-200, #D1D5DB);
+    box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset, 0 0 0 3px rgba(45, 113, 248, 0.1);
+}
+
+/* Dropdown Icon */
+.tax-nav-dropdown-icon {
+    display: flex;
+    width: 20px;
+    height: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.tax-nav-dropdown-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Dropdown Text */
+.tax-nav-dropdown-text {
+    white-space: nowrap;
+}
+
+/* Dropdown Arrow */
+.tax-nav-dropdown-arrow {
+    display: flex;
+    width: 20px;
+    height: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.tax-nav-dropdown-arrow svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Show Row Button - Different text color */
+.tax-nav-dropdown-btn-show {
+    color: var(--text-black-900, #000);
+}
+
+/* Tax Navigation Search Container */
+.tax-nav-search {
+    display: flex;
+    width: 200px;
+    height: 40px;
+    padding: 0 12px 0 16px;
+    align-items: center;
+    gap: 8px;
+    border-radius: 10px;
+    border: 1px solid var(--Greyscale-100, #E5E7EB);
+    background: var(--Greyscale-0, #FFF);
+    box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+    position: relative;
+}
+
+/* Search Icon */
+.tax-nav-search-icon {
+    display: flex;
+    width: 16px;
+    height: 16px;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    aspect-ratio: 1/1;
+}
+
+.tax-nav-search-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Search Input */
+.tax-nav-search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--Greyscale-900, #030712);
+    font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.14px;
+    padding: 0;
+}
+
+.tax-nav-search-input::placeholder {
+    color: var(--Greyscale-300, #99A1AF);
+    font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.14px;
+}
+
+.tax-nav-search-input:focus {
+    outline: none;
+}
+
+.tax-nav-search:focus-within {
+    border-color: var(--Greyscale-200, #D1D5DB);
+    box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset, 0 0 0 3px rgba(45, 113, 248, 0.1);
+}
+
+/* Show Row Container */
+.tax-show-row-container {
+    position: relative;
+}
+
+/* Show Row Dropdown */
+.tax-show-row-dropdown {
+    display: none;
+    position: absolute;
+    width: 163px;
+    padding: 8px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    border-radius: 12px;
+    border: 1px solid var(--Greyscale-100, #E5E7EB);
+    background: var(--Greyscale-0, #FFF);
+    box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 1000;
+}
+
+.tax-show-row-dropdown.show {
+    display: flex;
+}
+
+/* Show Row Option */
+.tax-show-row-option {
+    display: flex;
+    height: 36px;
+    padding: 12px;
+    align-items: center;
+    gap: 8px;
+    align-self: stretch;
+    border-radius: 8px;
+    background: var(--Greyscale-0, #FFF);
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.tax-show-row-option:hover {
+    background: var(--Greyscale-50, #F3F4F6);
+}
+
+/* Show Row Checkmark */
+.tax-show-row-checkmark {
+    display: flex;
+    width: 16px;
+    height: 16px;
+    padding: 2.667px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5.333px;
+    background: var(--Primary-500---Base, #2D71F8);
+    flex-shrink: 0;
+}
+
+.tax-show-row-checkmark svg {
+    width: 10.667px;
+    height: 10.667px;
+}
+
+/* Show Row Text */
+.tax-show-row-text {
+    flex: 1 0 0;
+    color: var(--Greyscale-900, #030712);
+    font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.12px;
+}
+
+/* Show Row Option - Unchecked State */
+.tax-show-row-option.unchecked .tax-show-row-checkmark {
+    background: var(--Greyscale-200, #D1D5DB);
+}
+
+.tax-show-row-option.unchecked .tax-show-row-checkmark svg {
+    display: none;
+}
+
+/* Export Container */
+.tax-export-container {
+    position: relative;
+}
+
+/* Export Dropdown */
+.tax-export-dropdown {
+    display: none;
+    position: absolute;
+    width: 202px;
+    padding: 8px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    border-radius: 12px;
+    border: 1px solid var(--Greyscale-100, #E5E7EB);
+    background: var(--Greyscale-0, #FFF);
+    box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 1000;
+}
+
+.tax-export-dropdown.show {
+    display: flex;
+}
+
+/* Export Option */
+.tax-export-option {
+    display: flex;
+    height: 36px;
+    padding: 12px;
+    align-items: center;
+    gap: 8px;
+    align-self: stretch;
+    border-radius: 8px;
+    background: var(--Greyscale-0, #FFF);
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.tax-export-option:hover {
+    background: var(--Greyscale-50, #F3F4F6);
+}
+
+/* Export Icon */
+.tax-export-icon {
+    display: flex;
+    width: 16px;
+    height: 16px;
+    padding: 2px 2.667px;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.tax-export-icon svg {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+}
+
+/* Specific icon sizes */
+.tax-export-option[data-export="pdf"] .tax-export-icon svg {
+    width: 12px;
+    height: 13px;
+}
+
+.tax-export-option[data-export="xlsx"] .tax-export-icon svg {
+    width: 16.007px;
+    height: 16.007px;
+}
+
+.tax-export-option[data-export="csv"] .tax-export-icon svg {
+    width: 13px;
+    height: 10px;
+}
+
+.tax-export-option[data-export="print"] .tax-export-icon svg {
+    width: 12.158px;
+    height: 12.159px;
+}
+
+/* Export Text */
+.tax-export-text {
+    flex: 1 0 0;
+    color: var(--Greyscale-900, #030712);
+    font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.12px;
+}
+
+/* Table Responsive Container - No border */
+.table-responsive {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Modern Table Design */
+.modern-table {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--Greyscale-100, #E5E7EB);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    position: relative;
+}
+
+.modern-table tbody td:last-child,
+.modern-table thead th:last-child {
+    overflow: visible;
+}
+
+.modern-table thead {
+    background: #f8f9fa;
+    border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+}
+
+.modern-table thead th {
+    font-weight: 600;
+    font-size: 13px;
+    color: #030712;
+    padding: 12px 16px;
+    border: 1px solid var(--Greyscale-100, #E5E7EB);
+    text-transform: none;
+    letter-spacing: 0;
+    vertical-align: middle;
+}
+
+.modern-table thead th:not(.not-exported) {
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+}
+
+.modern-table thead th:not(.not-exported):hover {
+    background: #f1f3f5;
+}
+
+.modern-table tbody td {
+    padding: 14px 16px;
+    border: 1px solid var(--Greyscale-100, #E5E7EB);
+    font-size: 14px;
+    color: #374151;
+    vertical-align: middle;
+}
+
+.modern-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.modern-table tbody tr:hover {
+    background: #f9fafb;
+}
+
+.modern-table tbody tr.selected {
+    background: #eff6ff;
+}
+
+/* Checkbox styling */
+.modern-table .checkbox {
+    margin: 0;
+}
+
+.modern-table .checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #2d71f8;
+}
+
+/* Hide default DataTables elements */
+.dataTables_wrapper .dataTables_filter {
+    display: none !important;
+}
+
+.dataTables_wrapper .dataTables_length {
+    display: none !important;
+}
+
+.dataTables_wrapper .dt-buttons {
+    display: none !important;
 }
 
 /* Mobile Cards */
@@ -206,32 +683,83 @@
         display: block;
     }
     .table-responsive {
-        display: none;
+        display: none !important;
     }
     
     .tax-page-header {
         flex-direction: column;
         align-items: stretch;
         gap: 12px;
-        padding-left: 16px;
-        padding-right: 16px;
+        padding: 16px;
+    }
+    
+    .tax-page-title {
+        font-size: 22px;
+        text-align: left;
     }
     
     .tax-header-buttons {
-        flex-direction: column;
         width: 100%;
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
     }
     
     .tax-add-btn,
     .tax-import-btn {
+        flex: 1;
+        width: 50%;
+    }
+    
+    .tax-nav-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 0 16px 16px 16px;
+    }
+    
+    .tax-nav-left {
+        width: 100%;
+    }
+    
+    .tax-nav-search {
+        width: 100%;
+    }
+    
+    .tax-nav-right {
+        flex-direction: column;
+        width: 100%;
+        gap: 8px;
+    }
+    
+    .tax-nav-dropdown {
+        width: 100%;
+    }
+    
+    .tax-nav-dropdown-btn {
         width: 100%;
         justify-content: center;
+    }
+    
+    .tax-show-row-container {
+        width: 100%;
+    }
+    
+    .tax-export-container {
+        width: 100%;
+    }
+    
+    .tax-show-row-dropdown,
+    .tax-export-dropdown {
+        width: 100%;
+        right: 0;
+        left: 0;
     }
 }
 </style>
 
-<section>
-    <div class="container-fluid">
+<section style="padding:0;">
+    <div class="container-fluid" style="padding: 0;">
         <!-- Tax Page Header -->
         <div class="tax-page-header">
             <h1 class="tax-page-title">{{__('db.Tax')}}</h1>
@@ -251,6 +779,151 @@
                     </svg>
                     {{__('db.Import Tax')}}
                 </button>
+            </div>
+        </div>
+        
+        <!-- Tax Navigation Container - Search/Filter Row -->
+        <div class="tax-nav-container">
+            <!-- Left Group: Search -->
+            <div class="tax-nav-left">
+                <!-- Search Input -->
+                <div class="tax-nav-search">
+                    <span class="tax-nav-search-icon">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="7.37593" cy="7.37593" r="4.70796" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M13.3415 13.339L10.707 10.7046" stroke="black" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <input type="text" class="tax-nav-search-input" placeholder="Search by name or rate">
+                </div>
+            </div>
+            
+            <!-- Right Group: Show Row and Export -->
+            <div class="tax-nav-right">
+                <!-- Show Row Dropdown -->
+                <div class="tax-nav-dropdown tax-show-row-container">
+                    <button class="tax-nav-dropdown-btn tax-nav-dropdown-btn-show" type="button" id="tax-show-row-btn">
+                        <span class="tax-nav-dropdown-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M11.7683 8.23312C12.7441 9.20896 12.7441 10.7931 11.7683 11.7706C10.7924 12.7465 9.20828 12.7465 8.23078 11.7706C7.25494 10.7948 7.25494 9.21062 8.23078 8.23312C9.20828 7.25563 10.7916 7.25563 11.7683 8.23312" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 9.99935C2.5 9.45018 2.62667 8.90685 2.87167 8.40602V8.40602C4.13417 5.82518 6.92417 4.16602 10 4.16602C13.0758 4.16602 15.8658 5.82518 17.1283 8.40602V8.40602C17.3733 8.90685 17.5 9.45018 17.5 9.99935C17.5 10.5485 17.3733 11.0918 17.1283 11.5927V11.5927C15.8658 14.1735 13.0758 15.8327 10 15.8327C6.92417 15.8327 4.13417 14.1735 2.87167 11.5927V11.5927C2.62667 11.0918 2.5 10.5485 2.5 9.99935Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="tax-nav-dropdown-text">Show Row</span>
+                        <span class="tax-nav-dropdown-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    
+                    <!-- Show Row Dropdown Menu -->
+                    <div class="tax-show-row-dropdown" id="tax-show-row-dropdown">
+                        <div class="tax-show-row-option" data-column="all">
+                            <span class="tax-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="tax-show-row-text">Show all</span>
+                        </div>
+                        <div class="tax-show-row-option" data-column="name">
+                            <span class="tax-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="tax-show-row-text">Name</span>
+                        </div>
+                        <div class="tax-show-row-option" data-column="rate">
+                            <span class="tax-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="tax-show-row-text">Rate</span>
+                        </div>
+                        <div class="tax-show-row-option" data-column="actions">
+                            <span class="tax-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="tax-show-row-text">Actions</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Export/Print List Dropdown -->
+                <div class="tax-nav-dropdown tax-export-container">
+                    <button class="tax-nav-dropdown-btn" type="button" id="tax-export-btn">
+                        <span class="tax-nav-dropdown-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 14.1667V2.5" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.6667 17.5007H3.33337" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M14.1667 10L9.99919 14.1675L5.83252 10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="tax-nav-dropdown-text">Export/Print List</span>
+                        <span class="tax-nav-dropdown-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    
+                    <!-- Export Dropdown Menu -->
+                    <div class="tax-export-dropdown" id="tax-export-dropdown">
+                        <div class="tax-export-option" data-export="pdf">
+                            <span class="tax-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="13" viewBox="0 0 12 13" fill="none">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 12.5H9.16667C10.2712 12.5 11.1667 11.6046 11.1667 10.5V4.08111C11.1667 3.55068 10.956 3.04197 10.5809 2.6669L8.99977 1.08579C8.62469 0.710714 8.11599 0.5 7.58555 0.5H2.5C1.39543 0.5 0.5 1.39543 0.5 2.5V10.5C0.5 11.6046 1.39543 12.5 2.5 12.5Z" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8.49984 9.83333H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8.49984 7.49935H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5.1665 5.16732H3.1665" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11.1667 4.16667H8.83333C8.09695 4.16667 7.5 3.56971 7.5 2.83333V0.5" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="tax-export-text">Export as .PDF</span>
+                        </div>
+                        <div class="tax-export-option" data-export="xlsx">
+                            <span class="tax-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M4.6687 4.66778V3.33389C4.6687 2.5972 5.2659 2 6.00259 2H12.672C13.4087 2 14.0059 2.5972 14.0059 3.33389V12.6711C14.0059 13.4078 13.4087 14.005 12.672 14.005H6.00259C5.2659 14.005 4.6687 13.4078 4.6687 12.6711V11.3372" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="2.66772" y="4.66797" width="6.66944" height="6.66944" rx="1.33333" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14.0058 6.05613H9.33716" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14.0058 10.0034H9.33716" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M9.33713 2V14.005" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M7.04771 9.17024L5.04688 6.83594" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5.04688 9.17024L7.04771 6.83594" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="tax-export-text">Export as .XLSX</span>
+                        </div>
+                        <div class="tax-export-option" data-export="csv">
+                            <span class="tax-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="10" viewBox="0 0 13 10" fill="none">
+                                    <path d="M12.5 0H0.5C0.367392 0 0.240215 0.0526785 0.146447 0.146447C0.0526784 0.240215 0 0.367392 0 0.5V9C0 9.26522 0.105357 9.51957 0.292893 9.70711C0.48043 9.89464 0.734784 10 1 10H12C12.2652 10 12.5196 9.89464 12.7071 9.70711C12.8946 9.51957 13 9.26522 13 9V0.5C13 0.367392 12.9473 0.240215 12.8536 0.146447C12.7598 0.0526785 12.6326 0 12.5 0ZM1 4H3.5V6H1V4ZM4.5 4H12V6H4.5V4ZM12 1V3H1V1H12ZM1 7H3.5V9H1V7ZM12 9H4.5V7H12V9Z" fill="black"/>
+                                </svg>
+                            </span>
+                            <span class="tax-export-text">Export as .CSV</span>
+                        </div>
+                        <div class="tax-export-option" data-export="print">
+                            <span class="tax-export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                    <path d="M3.29175 3.95833V1.29167C3.29175 0.923667 3.59041 0.625 3.95841 0.625H9.29175C9.65975 0.625 9.95841 0.923667 9.95841 1.29167V3.95833" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M3.29167 9.95898H1.95833C1.22167 9.95898 0.625 9.36232 0.625 8.62565V5.29232C0.625 4.55565 1.22167 3.95898 1.95833 3.95898H11.2917C12.0283 3.95898 12.625 4.55565 12.625 5.29232V5.95898" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M3.29175 5.95833H3.95841" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5.95841 12.6257H3.95841C3.59041 12.6257 3.29175 12.335 3.29175 11.9777V7.95898H5.95841" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12.4504 12.2755C12.3537 12.2755 12.2757 12.3549 12.2757 12.4509C12.2757 12.5469 12.3544 12.6255 12.4504 12.6255C12.5464 12.6255 12.625 12.5469 12.6244 12.4502C12.625 12.3542 12.547 12.2755 12.4504 12.2755" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12.6251 10.291C11.2591 10.321 10.3217 11.2583 10.2917 12.6243" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M7.95825 12.6257C7.96492 12.0357 8.06492 11.4823 8.24359 10.9763C8.70092 9.68098 9.68025 8.70232 10.9756 8.24432C11.4816 8.06565 12.0349 7.96565 12.6249 7.95898" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="tax-export-text">Print Tax List</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
         
@@ -307,7 +980,7 @@
     </div>
     
     <div class="table-responsive">
-        <table id="tax-table" class="table">
+        <table id="tax-table" class="table tax-list modern-table" style="width: 100%">
             <thead>
                 <tr>
                     <th class="not-exported"></th>
@@ -450,6 +1123,137 @@
     $("ul#setting").siblings('a').attr('aria-expanded','true');
     $("ul#setting").addClass("show");
     $("ul#setting #tax-menu").addClass("active");
+    
+    $(document).ready(function() {
+        // Connect search input to DataTables
+        var searchTimeout;
+        $('.tax-nav-search-input').on('keyup', function() {
+            var value = $(this).val();
+            var table = $('#tax-table').DataTable();
+            
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(function() {
+                table.search(value).draw();
+            }, 300);
+        });
+
+        // Clear search on escape key
+        $('.tax-nav-search-input').on('keydown', function(e) {
+            if (e.key === 'Escape') {
+                $(this).val('');
+                var table = $('#tax-table').DataTable();
+                table.search('').draw();
+            }
+        });
+
+        // Show Row Dropdown Toggle
+        $('#tax-show-row-btn').on('click', function(e) {
+            e.stopPropagation();
+            $('#tax-show-row-dropdown').toggleClass('show');
+        });
+
+        // Close show row dropdown when clicking outside
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.tax-show-row-container').length) {
+                $('#tax-show-row-dropdown').removeClass('show');
+            }
+            if (!$(e.target).closest('.tax-export-container').length) {
+                $('#tax-export-dropdown').removeClass('show');
+            }
+        });
+
+        // Show Row Option Click Handler
+        $(document).on('click', '.tax-show-row-option', function(e) {
+            e.stopPropagation();
+            var option = $(this);
+            var column = option.data('column');
+            var table = $('#tax-table').DataTable();
+            
+            if (option.hasClass('unchecked')) {
+                option.removeClass('unchecked');
+            } else {
+                option.addClass('unchecked');
+            }
+            
+            if (column === 'all') {
+                if (!option.hasClass('unchecked')) {
+                    $('.tax-show-row-option').removeClass('unchecked');
+                } else {
+                    $('.tax-show-row-option').addClass('unchecked');
+                }
+            } else {
+                if (option.hasClass('unchecked')) {
+                    $('.tax-show-row-option[data-column="all"]').addClass('unchecked');
+                } else {
+                    var allChecked = true;
+                    $('.tax-show-row-option').not('[data-column="all"]').each(function() {
+                        if ($(this).hasClass('unchecked')) {
+                            allChecked = false;
+                            return false;
+                        }
+                    });
+                    if (allChecked) {
+                        $('.tax-show-row-option[data-column="all"]').removeClass('unchecked');
+                    }
+                }
+            }
+            
+            var columnMap = {
+                'name': 1,
+                'rate': 2,
+                'actions': 3
+            };
+            
+            var columnIndex = -1;
+            
+            if (column === 'all') {
+                var show = !option.hasClass('unchecked');
+                table.columns(':gt(0)').visible(show);
+            } else {
+                columnIndex = columnMap[column];
+                if (columnIndex !== undefined && columnIndex >= 0) {
+                    var show = !option.hasClass('unchecked');
+                    table.column(columnIndex).visible(show);
+                }
+            }
+        });
+
+        // Export Dropdown Toggle
+        $('#tax-export-btn').on('click', function(e) {
+            e.stopPropagation();
+            $('#tax-export-dropdown').toggleClass('show');
+        });
+
+        // Export Option Click Handler
+        $(document).on('click', '.tax-export-option', function(e) {
+            e.stopPropagation();
+            var option = $(this);
+            var exportType = option.data('export');
+            var table = $('#tax-table').DataTable();
+            
+            $('#tax-export-dropdown').removeClass('show');
+            
+            var buttonIndex = -1;
+            switch(exportType) {
+                case 'pdf':
+                    buttonIndex = 0;
+                    break;
+                case 'xlsx':
+                    buttonIndex = 1;
+                    break;
+                case 'csv':
+                    buttonIndex = 2;
+                    break;
+                case 'print':
+                    buttonIndex = 3;
+                    break;
+            }
+            
+            if (buttonIndex >= 0) {
+                table.button(buttonIndex).trigger();
+            }
+        });
+    });
 
     var tax_id = [];
     var user_verified = <?php echo json_encode(env('USER_VERIFIED')) ?>;
@@ -521,7 +1325,7 @@ $(document).ready(function() {
             'style': 'multi'
         },
         'select': { style: 'multi',  selector: 'td:first-child'},
-        dom: '<"row"lfB>rtip',
+        dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f><"d-none"B>>rtip',
         buttons: [
             {
                 extend: 'pdf',
