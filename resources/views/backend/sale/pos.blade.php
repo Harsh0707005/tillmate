@@ -2567,15 +2567,16 @@
     }
     .pos-payment-methods {
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
         gap: 12px;
     }
     .pos-payment-row {
-        display: flex;
-        gap: 12px;
+        display: contents;
     }
     .pos-payment-card {
-        flex: 1;
+        flex: 0 0 auto;
         display: flex;
         flex-direction: column;
         gap: 6px;
@@ -2583,7 +2584,7 @@
     }
     .pos-payment-card-btn {
         aspect-ratio: 130/80;
-        width: 100%;
+        width: 130px;
         border-radius: 12px;
         display: flex;
         align-items: center;
@@ -3064,6 +3065,7 @@
         }
         .pos-payment-card-btn {
             aspect-ratio: 130/75;
+            width: 120px;
         }
         .pos-payment-card-btn svg,
         .pos-payment-card-btn i {
@@ -3138,6 +3140,7 @@
         }
         .pos-payment-card-btn {
             aspect-ratio: 130/70;
+            width: 110px;
         }
         .pos-payment-card-btn svg,
         .pos-payment-card-btn i {
@@ -3212,6 +3215,7 @@
         }
         .pos-payment-card-btn {
             aspect-ratio: 130/65;
+            width: 100px;
         }
         .pos-payment-card-btn svg,
         .pos-payment-card-btn i {
@@ -3793,7 +3797,8 @@ body, html {
             <div class="mobile-checkout-section">
                 <div class="mobile-checkout-section-title">Payment Method</div>
                 <div class="mobile-payment-methods">
-                    <button class="mobile-payment-method-btn active" data-payment="cash" id="mobile-pay-cash">
+                    @if(in_array("cash", $options))
+                    <button class="mobile-payment-method-btn {{ in_array("cash", $options) ? 'active' : '' }}" data-payment="cash" id="mobile-pay-cash">
                         <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
                             <path d="M23.3333 21.3335H25.3333C27.1742 21.3335 28.6666 19.8411 28.6666 18.0002V8.66683C28.6666 6.82588 27.1742 5.3335 25.3333 5.3335H10.6666C8.82571 5.3335 7.33329 6.82588 7.33329 8.66683V10.6668" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                             <rect x="3.33329" y="10.6665" width="20" height="16" rx="2.3" stroke="#030712" stroke-width="2"/>
@@ -3801,7 +3806,9 @@ body, html {
                         </svg>
                         <span class="mobile-payment-method-label">Cash</span>
                     </button>
-                    <button class="mobile-payment-method-btn" data-payment="card" id="mobile-pay-card">
+                    @endif
+                    @if(in_array("card", $options))
+                    <button class="mobile-payment-method-btn {{ !in_array("cash", $options) && in_array("card", $options) ? 'active' : '' }}" data-payment="card" id="mobile-pay-card">
                         <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
                             <path d="M4 10.6667L28 10.6667" stroke="#030712" stroke-width="2" stroke-linecap="round"/>
                             <path d="M17.3334 24.0002H8.00004C5.79088 24.0002 4 22.2094 4 20.0002V9.3335C4 7.12436 5.79088 5.3335 8.00004 5.3335H24C26.2091 5.3335 28 7.12436 28 9.3335V16.0002" stroke="#030712" stroke-width="2" stroke-linecap="round"/>
@@ -3810,6 +3817,19 @@ body, html {
                         </svg>
                         <span class="mobile-payment-method-label">Card/QR</span>
                     </button>
+                    @endif
+                    @if(in_array("credit_sale", $options))
+                    <button class="mobile-payment-method-btn {{ !in_array("cash", $options) && !in_array("card", $options) && in_array("credit_sale", $options) ? 'active' : '' }}" data-payment="credit" id="mobile-pay-credit">
+                        <i class="dripicons-clock" style="font-size: 24px;"></i>
+                        <span class="mobile-payment-method-label">Credit Sale</span>
+                    </button>
+                    @endif
+                    @if(in_array("wallet", $options))
+                    <button class="mobile-payment-method-btn {{ !in_array("cash", $options) && !in_array("card", $options) && !in_array("credit_sale", $options) && in_array("wallet", $options) ? 'active' : '' }}" data-payment="wallet" id="mobile-pay-wallet">
+                        <i class="dripicons-wallet" style="font-size: 24px;"></i>
+                        <span class="mobile-payment-method-label">Wallet</span>
+                    </button>
+                    @endif
                 </div>
             </div>
             
@@ -6814,6 +6834,7 @@ body, html {
                             <div class="pos-form-label">Payment Method</div>
                             <div class="pos-payment-methods">
                                 <div class="pos-payment-row">
+                                    @if(in_array("cash", $options))
                                     <div class="pos-payment-card">
                                         <div class="pos-payment-card-btn cash active" data-payment="cash">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
@@ -6826,8 +6847,10 @@ body, html {
                                         </div>
                                         <div class="pos-payment-card-label">Cash</div>
                                     </div>
+                                    @endif
+                                    @if(in_array("card", $options))
                                     <div class="pos-payment-card">
-                                        <div class="pos-payment-card-btn inactive" data-payment="card">
+                                        <div class="pos-payment-card-btn {{ !in_array("cash", $options) && in_array("card", $options) ? 'active' : 'inactive' }}" data-payment="card">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none" style="width: 40px; height: 40px; flex-shrink: 0;">
                                                 <path d="M5 13.3333L35 13.3333" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                                 <path d="M15.0001 19.9998H11.6667" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -6838,20 +6861,25 @@ body, html {
                                         </div>
                                         <div class="pos-payment-card-label">Card/QR</div>
                                     </div>
+                                    @endif
                                 </div>
                                 <div class="pos-payment-row">
+                                    @if(in_array("credit_sale", $options))
                                     <div class="pos-payment-card">
-                                        <div class="pos-payment-card-btn inactive" data-payment="credit">
+                                        <div class="pos-payment-card-btn {{ !in_array("cash", $options) && !in_array("card", $options) && in_array("credit_sale", $options) ? 'active' : 'inactive' }}" data-payment="credit">
                                             <i class="dripicons-clock"></i>
                                         </div>
                                         <div class="pos-payment-card-label">Credit Sale</div>
                                     </div>
+                                    @endif
+                                    @if(in_array("wallet", $options))
                                     <div class="pos-payment-card">
-                                        <div class="pos-payment-card-btn inactive" data-payment="wallet">
+                                        <div class="pos-payment-card-btn {{ !in_array("cash", $options) && !in_array("card", $options) && !in_array("credit_sale", $options) && in_array("wallet", $options) ? 'active' : 'inactive' }}" data-payment="wallet">
                                             <i class="dripicons-wallet"></i>
                                         </div>
                                         <div class="pos-payment-card-label">Wallet</div>
                                     </div>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -12472,9 +12500,15 @@ $(document).ready(function() {
         // Clear stored sale ID
         window.lastSaleId = null;
         
-        // Reset payment method selection
-        $('.pos-payment-card-btn').removeClass('active').addClass('inactive');
-        $('.pos-payment-card-btn[data-payment="cash"]').removeClass('inactive').addClass('active');
+        // Reset payment method selection - activate first available payment option
+        $('.pos-payment-card-btn').removeClass('active cash').addClass('inactive');
+        var $firstPayment = $('.pos-payment-card-btn').first();
+        if ($firstPayment.length) {
+            $firstPayment.removeClass('inactive').addClass('active');
+            if ($firstPayment.data('payment') === 'cash') {
+                $firstPayment.addClass('cash');
+            }
+        }
     });
     
     // Cash Register Details
