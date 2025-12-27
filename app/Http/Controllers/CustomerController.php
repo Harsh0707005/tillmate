@@ -71,7 +71,7 @@ class CustomerController extends Controller
 
     public function customerData(Request $request)
     {
-        $q = Customer::where('is_active', true);
+        $q = Customer::with('customerGroup', 'discountPlans')->where('is_active', true);
         $totalData = $q->count();
         $totalFiltered = $totalData;
 
@@ -102,7 +102,6 @@ class CustomerController extends Controller
         {
             $search = $request->input('search.value');
             $q = $q
-                ->with('discountPlans', 'customerGroup')
                 ->where('customers.name', 'LIKE', "%{$search}%")
                 ->orwhere('customers.company_name', 'LIKE', "%{$search}%")
                 ->orwhere('customers.phone_number', 'LIKE', "%{$search}%");
@@ -119,7 +118,7 @@ class CustomerController extends Controller
             {
                 $nestedData['id'] = $customer->id;
                 $nestedData['key'] = $key;
-                $nestedData['customer_group'] = $customer->customerGroup->name;
+                $nestedData['customer_group'] = $customer->customerGroup->name ?? 'N/A';
                 $nestedData['customer_details'] = $customer->name;
                 if($customer->company_name)
                     $nestedData['customer_details'] .= '<br>'.$customer->company_name;
