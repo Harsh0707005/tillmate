@@ -2924,6 +2924,25 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Format price (what user pays from wallet)
                 const priceText = '$' + chargeAmount.toFixed(2);
                 
+                // Format Delivered Amount
+                let deliveredHtml = '';
+                const minDelivered = variant.min?.deliveredAmount;
+                const maxDelivered = variant.max?.deliveredAmount;
+                const deliveredCurr = variant.min?.deliveryCurrencyCode || variant.max?.deliveryCurrencyCode || '';
+                
+                if (minDelivered !== undefined && minDelivered !== null) {
+                    let deliveredText = '';
+                    if (minFace === maxFace || minDelivered === maxDelivered) {
+                         deliveredText = minDelivered.toFixed(2) + ' ' + deliveredCurr;
+                    } else if (maxDelivered) {
+                         deliveredText = minDelivered.toFixed(2) + ' - ' + maxDelivered.toFixed(2) + ' ' + deliveredCurr;
+                    } else {
+                         deliveredText = minDelivered.toFixed(2) + ' ' + deliveredCurr;
+                    }
+                    
+                    deliveredHtml = `<p class="figma-giftcard-denomination-delivered" style="font-size: 11px; color: #6b7280; margin: 4px 0 0 0;">Delivered Amount: ${deliveredText}</p>`;
+                }
+                
                 const itemEl = document.createElement('div');
                 itemEl.className = 'figma-giftcard-denomination-item';
                 itemEl.setAttribute('data-sku-id', variant.skuId);
@@ -2932,6 +2951,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 itemEl.innerHTML = `
                     <p class="figma-giftcard-denomination-label">${label}</p>
                     <p class="figma-giftcard-denomination-price">${priceText}</p>
+                    ${deliveredHtml}
                 `;
                 
                 itemEl.addEventListener('click', function() {

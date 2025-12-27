@@ -115,6 +115,14 @@
                 var maxVal = (it.max && (it.max.faceValueInWalletCurrency??it.max.faceValue)) ?? 0;
                 var curr = (it.min && (it.min.faceValueCurrency)) || (it.max && (it.max.faceValueCurrency)) || '';
                 var fixed = (num(minVal) > 0 && Math.abs(num(minVal) - num(maxVal)) < 0.00001);
+                
+                var minDelivered = (it.min && it.min.deliveredAmount) ?? 0;
+                var maxDelivered = (it.max && it.max.deliveredAmount) ?? 0;
+                var deliveredCurr = (it.min && it.min.deliveryCurrencyCode) || (it.max && it.max.deliveryCurrencyCode) || '';
+                var deliveredText = fixed 
+                    ? (fmt2(minDelivered) + ' ' + deliveredCurr)
+                    : (fmt2(minDelivered) + ' - ' + fmt2(maxDelivered) + ' ' + deliveredCurr);
+
                 var uniqueId = 'giftcard-' + skuId + '-' + index;
 
                 var safeName = $('<div>').text(skuName).html();
@@ -181,6 +189,10 @@
                                 '</svg>'+
                                 '<span>'+(fixed ? 'Fixed amount' : 'Min: '+fmt2(minVal)+' '+curr+', Max: '+fmt2(maxVal)+' '+curr)+'</span>'+
                             '</div>'+
+                            '<div class="ppn-delivered-info" style="margin-top: 8px; font-size: 13px; color: #1f2937; background-color: #f3f4f6; padding: 8px 12px; border-radius: 6px; display: flex; align-items: center; gap: 8px;">'+
+                                '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'+
+                                '<span>Delivered amount: <strong>'+deliveredText+'</strong></span>'+
+                            '</div>'+
                         '</div>'+
                         '<button type="submit" class="ppn-submit-btn">Buy Gift Card</button>'+
                     '</form>';
@@ -192,6 +204,7 @@
                         '<div class="ppn-expandable-title-group">'+
                             '<div class="ppn-expandable-title">'+safeName+'</div>'+
                             '<div class="ppn-expandable-subtitle">'+safeCountry+' • SKU: '+skuId+'</div>'+
+                            '<div class="ppn-expandable-subtitle" style="color: #059669; font-weight: 500; font-size: 11px;">Delivered Amount: '+deliveredText+'</div>'+
                         '</div>'+
                         '<div class="ppn-expandable-arrow">'+
                             '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">'+
