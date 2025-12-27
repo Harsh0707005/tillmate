@@ -18,6 +18,7 @@
         "kwn/number-to-words": "^1.12",
         "laravel/framework": "^10.15.0",
         "laravel/sanctum": "^3.3",
+        "laravel/socialite": "^5.24",
         "laravel/tinker": "^2.8",
         "laravel/ui": "^4.0",
         "laravelcollective/html": "^6.2",
@@ -25,13 +26,13 @@
         "milon/barcode": "^10.0",
         "nwidart/laravel-modules": "^8.3",
         "orangehill/iseed": "^3.0",
+        "razorpay/razorpay": "^2.9",
         "salla/zatca": "^2.0",
         "spatie/laravel-permission": "^5.8",
         "srmklive/paypal": "^3.0",
         "stancl/tenancy": "^3.7",
         "stripe/stripe-php": "^7.57",
         "twilio/sdk": "^6.10",
-        "razorpay/razorpay": "^2.9",
         "xendit/xendit-php": "^5.0"
     },
     "require-dev": {

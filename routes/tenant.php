@@ -109,6 +109,11 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
         });
 
         Auth::routes();
+        
+        // Google OAuth routes for tenant login (proxied through main domain)
+        Route::get('auth/google', [App\Http\Controllers\Auth\TenantGoogleAuthController::class, 'redirectToGoogle'])->name('auth.google.login');
+        Route::get('auth/google/complete', [App\Http\Controllers\Auth\TenantGoogleAuthController::class, 'completeGoogleLogin'])->name('auth.google.complete');
+        
         Route::get('/documentation', [HomeController::class, 'documentation']);
 
         Route::get('/ecommerce-documentation', [HomeController::class, 'ecomDocumentation']);

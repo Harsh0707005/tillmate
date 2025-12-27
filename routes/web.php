@@ -80,6 +80,13 @@ Route::controller(Auth\SuperAdminLoginController::class)->group(function () {
     Route::post('superadmin-login/store', 'store')->name('superadmin.login');
 });
 
+// Google OAuth routes for signup AND tenant login (proxied through main domain)
+Route::controller(Auth\GoogleAuthController::class)->group(function () {
+    Route::get('auth/google', 'redirectToGoogle')->name('auth.google');
+    Route::get('auth/google/callback', 'handleGoogleCallback')->name('auth.google.callback');
+    Route::get('auth/google/tenant-login', 'redirectToGoogleTenantLogin')->name('auth.google.tenant.login');
+});
+
 //landing page routes
 Route::controller(landlord\LandingPageController::class)->group(function () {
     if(empty(env('LANDLORD_DB'))) {
