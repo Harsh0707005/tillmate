@@ -12,7 +12,7 @@
     </div>
     
     <div class="container-fluid">
-        <!-- Purchase Page Header Container -->
+        <!-- Purchase Page Header Container - Title Row -->
         <div class="purchase-page-header">
             <h1 class="purchase-page-title">Purchases</h1>
             <div class="purchase-header-buttons">
@@ -20,11 +20,13 @@
                     <a href="{{route('purchases.create')}}" class="btn purchase-add-btn">+ Add Purchase</a>
                     <a href="{{url('purchases/purchase_by_csv')}}" class="btn purchase-import-btn">+ Import Purchase</a>
                 @endif
+            </div>
         </div>
         
-        <!-- Purchase Navigation Container -->
+        <!-- Purchase Navigation Container - Search/Filter Row -->
         <div class="purchase-nav-container">
-            <div class="purchase-nav-right">
+            <!-- Left Group: Search and Filter -->
+            <div class="purchase-nav-left">
                 <!-- Search Input -->
                 <div class="purchase-nav-search">
                     <span class="purchase-nav-search-icon">
@@ -149,7 +151,10 @@
                         {!! Form::close() !!}
                     </div>
                 </div>
-                
+            </div>
+            
+            <!-- Right Group: Show Row and Export -->
+            <div class="purchase-nav-right">
                 <!-- Show Row Dropdown -->
                 <div class="purchase-nav-dropdown purchase-show-row-container">
                     <button class="purchase-nav-dropdown-btn purchase-nav-dropdown-btn-show" type="button" id="purchase-show-row-btn">
@@ -1763,12 +1768,19 @@
     .purchase-nav-container {
         display: flex;
         padding: 0 20px 16px 20px;
-        justify-content: flex-end;
+        justify-content: space-between;
         align-items: center;
         align-self: stretch;
     }
 
-    /* Purchase Navigation Right Side */
+    /* Purchase Navigation Left Side (Search + Filter) */
+    .purchase-nav-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    /* Purchase Navigation Right Side (Show Row + Export) */
     .purchase-nav-right {
         display: flex;
         align-items: center;
@@ -2909,13 +2921,15 @@
 
         .purchase-header-buttons {
             width: 100%;
-            flex-direction: column;
+            display: flex;
+            flex-direction: row;
             gap: 8px;
         }
 
         .purchase-add-btn,
         .purchase-import-btn {
-            width: 100%;
+            flex: 1;
+            width: 50%;
         }
 
         .purchase-nav-container {
@@ -2925,15 +2939,32 @@
             padding: 0 16px 16px 16px;
         }
 
-        .purchase-nav-right {
-            flex-direction: column;
+        .purchase-nav-left {
             width: 100%;
+            display: flex;
+            flex-direction: row;
             gap: 8px;
         }
 
         .purchase-nav-search {
+            flex: 3;
+            width: 75%;
+        }
+
+        .purchase-filter-container {
+            flex: 1;
+            width: 25%;
+        }
+
+        .purchase-filter-container .purchase-nav-dropdown-btn {
             width: 100%;
-            order: 1;
+            padding: 0 12px;
+        }
+
+        .purchase-nav-right {
+            flex-direction: column;
+            width: 100%;
+            gap: 8px;
         }
 
         .purchase-nav-dropdown {
@@ -2945,16 +2976,12 @@
             justify-content: center;
         }
 
-        .purchase-filter-container {
-            order: 2;
-        }
-
         .purchase-show-row-container {
-            order: 3;
+            width: 100%;
         }
 
         .purchase-export-container {
-            order: 4;
+            width: 100%;
         }
 
         .purchase-filter-dropdown {
