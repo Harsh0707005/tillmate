@@ -539,7 +539,7 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
                     Route::post('warehouse-expense-data', 'warehouseExpenseData');
                     Route::post('warehouse-quotation-data', 'warehouseQuotationData');
                     Route::post('warehouse-return-data', 'warehouseReturnData');
-                    Route::post('user_report', 'userReport')->name('report.user');
+                    Route::match(['get','post'], 'user_report', 'userReport')->name('report.user');
                     Route::post('user-sale-data', 'userSaleData');
                     Route::post('user-purchase-data', 'userPurchaseData');
                     Route::post('user-expense-data', 'userExpenseData');

@@ -3300,11 +3300,20 @@ class ReportController extends Controller
 
     public function userReport(Request $request)
     {
-        $data = $request->all();
-        $user_id = $data['user_id'];
-        $start_date = $data['start_date'];
-        $end_date = $data['end_date'];
         $lims_user_list = User::where('is_active', true)->get();
+        $user_id = $request->input('user_id');
+
+        if(!$user_id && count($lims_user_list))
+             $user_id = $lims_user_list[0]->id;
+
+        if($request->input('start_date')) {
+            $start_date = $request->input('start_date');
+            $end_date = $request->input('end_date');
+        }
+        else {
+            $start_date = date("Y-m-d", strtotime(date('Y-m-d', strtotime('-1 year', strtotime(date('Y-m-d') )))));
+            $end_date = date("Y-m-d");
+        }
         return view('backend.report.user_report', compact('user_id', 'start_date', 'end_date', 'lims_user_list'));
     }
 

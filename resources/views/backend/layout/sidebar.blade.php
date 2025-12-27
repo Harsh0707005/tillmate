@@ -620,7 +620,7 @@
                 @endif
                 @if($user_report_active)
                 <li id="user-report-menu">
-                <a id="user-report-link" href="">Staff Performances</a>
+                <a href="{{route('report.user')}}">Staff Performances</a>
                 </li>
                 @endif
                 @if($dso_report_active)
