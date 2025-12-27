@@ -559,7 +559,7 @@
     #notification-icon {
       position: relative;
       cursor: pointer;
-      z-index: 10000;
+      z-index: 10;
     }
     
     #notification-icon > a {
@@ -627,7 +627,7 @@
       box-shadow: 0 10px 30px rgba(0,0,0,0.15);
       padding: 0;
       margin-top: 8px;
-      z-index: 9999;
+      z-index: 100;
       list-style: none;
       overflow: visible !important;
     }
