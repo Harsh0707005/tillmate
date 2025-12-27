@@ -2380,6 +2380,17 @@
       }
     });
 
+    // Global Image Error Handler for Tillmate Placeholder
+    document.addEventListener('error', function (event) {
+        if (event.target.tagName.toLowerCase() === 'img') {
+            const placeholder = '{{url("images/tillmate_placeholder_v2.svg")}}';
+            // Check if we already tried setting the placeholder to avoid infinite loop
+            if (event.target.src !== placeholder) {
+                event.target.src = placeholder;
+            }
+        }
+    }, true);
+
     $('.date').datepicker({
       format: "dd-mm-yyyy",
       autoclose: true,

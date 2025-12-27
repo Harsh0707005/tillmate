@@ -1381,7 +1381,7 @@
                                 @if($category->image)
                                     <img  src="{{url('images/category', $category->image)}}" />
                                 @else
-                                    <img  src="{{url('images/product/zummXD2dvAtI.png')}}" />
+                                    <img  src="{{url('images/tillmate_placeholder_v2.svg')}}" />
                                 @endif
                                 <p class="text-center">{{$category->name}}</p>
                             </div>
@@ -1406,7 +1406,7 @@
                                 </div>
                             @else
                                 <div class="col-md-3 brand-img" data-brand="{{$brand->id}}">
-                                    <img  src="{{url('images/product/zummXD2dvAtI.png')}}" />
+                                    <img  src="{{url('images/tillmate_placeholder_v2.svg')}}" />
                                     <p class="text-center">{{$brand->title}}</p>
                                 </div>
                             @endif

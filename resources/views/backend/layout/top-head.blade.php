@@ -296,6 +296,17 @@
             $('#account-statement-modal input[name="end_date"]').val(end_date);
           }
       });
+
+      // Global Image Error Handler for Tillmate Placeholder
+      document.addEventListener('error', function (event) {
+          if (event.target.tagName.toLowerCase() === 'img') {
+              const placeholder = '{{url("images/tillmate_placeholder_v2.svg")}}';
+              // Check if we already tried setting the placeholder to avoid infinite loop
+              if (event.target.src !== placeholder) {
+                  event.target.src = placeholder;
+              }
+          }
+      }, true);
     </script>
   </body>
 </html>

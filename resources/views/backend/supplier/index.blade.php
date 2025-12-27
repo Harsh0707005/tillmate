@@ -253,7 +253,7 @@
                         <img src="{{url('images/supplier',$supplier->image)}}" height="80" width="80" style="border-radius: 8px; object-fit: cover;">
                     </td>
                     @else
-                    <td><img src="{{url('images/product/zummXD2dvAtI.png')}}" height="80" width="80" style="border-radius: 8px; object-fit: cover;"></td>
+                    <td><img src="{{url('images/tillmate_placeholder_v2.svg')}}" height="80" width="80" style="border-radius: 8px; object-fit: cover;"></td>
                     @endif
                     <td>
                         {{$supplier->name}}
@@ -431,10 +431,7 @@
                             @if($supplier->image)
                                 <img src="{{url('images/supplier',$supplier->image)}}" alt="{{ $supplier->name }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 999px; display: block;">
                             @else
-                                <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <rect x="4" y="6" width="24" height="20" rx="2" fill="#6A7282"/>
-                                    <path d="M4 12L16 18L28 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
+                                <img src="{{url('images/tillmate_placeholder_v2.svg')}}" alt="Placeholder" style="width: 100%; height: 100%; object-fit: cover; border-radius: 999px; display: block;">
                             @endif
                         </div>
                         <span class="supplier-card-name">{{ $supplier->name }}</span>

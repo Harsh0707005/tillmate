@@ -1,0 +1,6 @@
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Simple Dark grey background -->
+  <rect width="400" height="400" fill="#374151"/>
+  <!-- Simple grey "T" -->
+  <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" style="font-family: sans-serif; font-weight: 600; font-size: 200px;" fill="#9CA3AF">T</text>
+</svg>

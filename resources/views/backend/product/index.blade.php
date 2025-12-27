@@ -315,7 +315,7 @@
                                 @if($product_image && $product_image != 'zummXD2dvAtI.png')
                                     <img src="{{ url('images/product/small', $product_image) }}" alt="{{ $product->name }}">
                                 @else
-                                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="6" width="24" height="20" rx="2" fill="#6A7282"/><path d="M4 12L16 18L28 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                    <img src="{{ url('images/tillmate_placeholder_v2.svg') }}" alt="Placeholder">
                                 @endif
                             </div>
                             <span class="product-card-name">{{ $product->name }}</span>

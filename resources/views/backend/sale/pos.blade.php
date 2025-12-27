@@ -4394,7 +4394,7 @@ body, html {
                                 @if($category->image)
                                 <img src="{{url('images/category', $category->image)}}" />
                                 @else
-                                <img src="{{url('/images/product/zummXD2dvAtI.png')}}" />
+                                <img src="{{url('images/tillmate_placeholder_v2.svg')}}" />
                                 @endif
                                 <p class="text-center">{{$category->name}}</p>
                             </div>
@@ -4416,7 +4416,7 @@ body, html {
                                 @if($brand->image)
                                 <img src="{{url('images/brand',$brand->image)}}" />
                                 @else
-                                <img src="{{url('/images/product/zummXD2dvAtI.png')}}" />
+                                <img src="{{url('images/tillmate_placeholder_v2.svg')}}" />
                                 @endif
                                 <p class="text-center">{{$brand->title}}</p>
                             </div>
@@ -6795,7 +6795,7 @@ function updateMobileCartItems() {
         var price = $row.find('.product-price').val() || $row.find('td:eq(1) input').val() || '0';
         var qty = $row.find('.qty').val() || '1';
         var productId = $row.data('product-id') || index;
-        var imgSrc = $row.data('image') || $row.attr('data-image') || '{{url("/images/zummXD2dvAtI.png")}}';
+        var imgSrc = $row.data('image') || $row.attr('data-image') || '{{url("images/tillmate_placeholder_v2.svg")}}';
         
         var itemHtml = '<div class="mobile-cart-item" data-row-index="' + index + '">' +
             '<img src="' + imgSrc + '" alt="" class="mobile-cart-item-img">' +
@@ -8211,10 +8211,10 @@ $(document).ready(function(){
             if(response.data['image'][index]) {
                 imageUrl = '{{url("/images/product")}}/' + response.data['image'][index];
             } else {
-                imageUrl = '{{url("/images/zummXD2dvAtI.png")}}';
+                imageUrl = '{{url("/images/tillmate_placeholder_v2.svg")}}';
             }
             var category = response.data['category'] && response.data['category'][index] ? response.data['category'][index] : '';
-            tableData += '<div class="product-img sound-btn" title="'+response.data['name'][index]+'" data-product = "'+product_info+'"><img src="'+imageUrl+'" onerror="this.src=\'{{url("/images/zummXD2dvAtI.png")}}\'" /><div class="product-content"><div class="product-category">'+(category || '')+'</div><p>'+response.data['name'][index]+'</p><span>'+response.data['code'][index]+'</span></div></div>';
+            tableData += '<div class="product-img sound-btn" title="'+response.data['name'][index]+'" data-product = "'+product_info+'"><img src="'+imageUrl+'" /><div class="product-content"><div class="product-category">'+(category || '')+'</div><p>'+response.data['name'][index]+'</p><span>'+response.data['code'][index]+'</span></div></div>';
         });
 
         tableData += '</div>';
@@ -8248,10 +8248,10 @@ $(document).ready(function(){
             if(response.data['image'][index]) {
                 imageUrl = '{{url("/images/product")}}/' + response.data['image'][index];
             } else {
-                imageUrl = '{{url("/images/zummXD2dvAtI.png")}}';
+                imageUrl = '{{url("/images/tillmate_placeholder_v2.svg")}}';
             }
             var category = response.data['category'] && response.data['category'][index] ? response.data['category'][index] : '';
-            tableData += '<div class="product-img sound-btn" title="'+response.data['name'][index]+'" data-product = "'+product_info+'"><img src="'+imageUrl+'" onerror="this.src=\'{{url("/images/zummXD2dvAtI.png")}}\'" /><div class="product-content"><div class="product-category">'+(category || '')+'</div><p>'+response.data['name'][index]+'</p><span>'+response.data['code'][index]+'</span></div></div>';
+            tableData += '<div class="product-img sound-btn" title="'+response.data['name'][index]+'" data-product = "'+product_info+'"><img src="'+imageUrl+'" /><div class="product-content"><div class="product-category">'+(category || '')+'</div><p>'+response.data['name'][index]+'</p><span>'+response.data['code'][index]+'</span></div></div>';
         });
         $(".table-container .product-grid").append(tableData);
 
@@ -8481,7 +8481,7 @@ $(document).ready(function(){
         newRow.append(cols);
         
         // Add image data for mobile view
-        var imageUrl = '{{url("/images/zummXD2dvAtI.png")}}';
+        var imageUrl = '{{url("images/tillmate_placeholder_v2.svg")}}';
         if(data[20]) {
             imageUrl = '{{url("/images/product")}}/' + data[20];
         }
@@ -11470,7 +11470,7 @@ $(document).ready(function() {
             var categoryHtml = '<div class="product-grid" style="display: flex; flex-wrap: wrap; gap: 12px; width: 100%;">';
 
             $.each(categories, function(index, category) {
-                var categoryImage = category.image ? '{{url("images/category")}}/' + category.image : '{{url("/images/product/zummXD2dvAtI.png")}}';
+                var categoryImage = category.image ? '{{url("images/category")}}/' + category.image : '{{url("/images/tillmate_placeholder_v2.svg")}}';
                 // Use same class structure as product cards for identical dimensions and layout
                 // Ensure category.id is an integer for consistent data handling
                 var categoryId = parseInt(category.id, 10);

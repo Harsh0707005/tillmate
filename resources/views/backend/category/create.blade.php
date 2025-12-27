@@ -214,7 +214,7 @@
                         @if($category->image)
                             <img src="{{url('images/category', $category->image)}}" alt="{{$category->name}}">
                         @else
-                            <img src="{{url('images/zummXD2dvAtI.png')}}" alt="Default">
+                            <img src="{{url('images/tillmate_placeholder_v2.svg')}}" alt="Default">
                         @endif
                     </div>
                     <div class="category-card-info">
