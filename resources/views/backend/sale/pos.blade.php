@@ -271,6 +271,21 @@
         display: none !important;
     }
     
+    /* Global hide for mobile components - ensure they never show on desktop */
+    .mobile-pos-header,
+    .mobile-cart-bar,
+    .mobile-drawer-backdrop,
+    .mobile-cart-drawer,
+    .mobile-checkout-drawer,
+    .mobile-card-qr-drawer,
+    .mobile-qr-payment-drawer,
+    .mobile-sidebar-menu,
+    .mobile-sidebar-backdrop,
+    .mobile-confirm-drawer,
+    .mobile-pos-header-placeholder {
+        display: none !important;
+    }
+    
     @media (max-width: 768px) {
         /* Reset mobile elements visibility - will be controlled by JS class */
         .mobile-pos-header,
@@ -479,11 +494,6 @@
             box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
         }
         
-        .mobile-checkout-btn svg {
-            width: 24px;
-            height: 24px;
-        }
-        
         /* Mobile Cart Drawer */
         body.mobile-pos-active .mobile-cart-drawer {
             display: none !important;
@@ -504,6 +514,14 @@
         body.mobile-pos-active .mobile-cart-drawer.active {
             display: flex !important;
             transform: translateY(0);
+        }
+        
+        body.mobile-pos-active .mobile-pos-header {
+            display: flex !important;
+        }
+
+        body.mobile-pos-active .mobile-cart-bar {
+            display: flex !important;
         }
         
         body.mobile-pos-active .mobile-drawer-backdrop {
@@ -4111,7 +4129,7 @@ body, html {
         <div class="pos-header-modern" style="flex-shrink: 0;">
             <div class="pos-header-logo">
                 @if(isset($general_setting) && $general_setting->site_logo)
-                    <img src="{{url('logo', $general_setting->site_logo)}}" alt="Logo" style="height: 100px;">
+                    <img src="{{url('logo', $general_setting->site_logo)}}" alt="Logo" style="height: 60px;">
                 @else
                     <span style="font-family: 'Geist', sans-serif; font-size: 18px; font-weight: 600; color: #030712;">Tillmate</span>
                 @endif
