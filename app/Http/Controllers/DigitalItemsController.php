@@ -385,7 +385,97 @@ class DigitalItemsController extends Controller
             }));
         }
 
+        // Enrich products with SKU price data
+        $products = $this->enrichTopupProductsWithPrices($products);
+
         return $products;
+    }
+
+    /**
+     * Enrich topup products with price ranges from SKU data.
+     *
+     * @param array<int, array<string,mixed>> $products
+     * @return array<int, array<string,mixed>>
+     */
+    protected function enrichTopupProductsWithPrices(array $products): array
+    {
+        if (empty($products)) {
+            return $products;
+        }
+
+        // Limit enrichment to first 100 products to avoid performance issues
+        // Remaining products will use default/fallback values
+        $maxEnrichment = 100;
+        $enrichedProducts = [];
+        $enrichmentCount = 0;
+        
+        foreach ($products as $product) {
+            if (!is_array($product) || empty($product['productId'])) {
+                $enrichedProducts[] = $product;
+                continue;
+            }
+
+            $productId = (int) $product['productId'];
+            $shouldEnrich = $enrichmentCount < $maxEnrichment;
+            
+            if ($shouldEnrich) {
+                // Try to get SKU data from cache first
+                $cacheKey = 'ppn_topup_sku_' . $productId;
+                $skuData = Cache::remember($cacheKey, 3600, function () use ($productId) {
+                    try {
+                        $response = $this->ppnClient->listSkusByProduct($productId);
+                        
+                        if (($response['status'] ?? 0) !== 200) {
+                            return null;
+                        }
+
+                        $payLoad = $response['data']['payLoad'] ?? [];
+                        
+                        // Return first SKU if available
+                        return is_array($payLoad) && !empty($payLoad) ? $payLoad[0] : null;
+                    } catch (\Throwable $e) {
+                        Log::warning('Failed to fetch SKU for topup product', [
+                            'productId' => $productId,
+                            'error' => $e->getMessage(),
+                        ]);
+                        return null;
+                    }
+                });
+
+                // Extract min/max prices from SKU data
+                if ($skuData && is_array($skuData)) {
+                    $minPrice = null;
+                    $maxPrice = null;
+
+                    // Try to get from faceValueInWalletCurrency first (preferred)
+                    if (isset($skuData['min']['faceValueInWalletCurrency'])) {
+                        $minPrice = (float) $skuData['min']['faceValueInWalletCurrency'];
+                    } elseif (isset($skuData['min']['faceValue'])) {
+                        $minPrice = (float) $skuData['min']['faceValue'];
+                    }
+
+                    if (isset($skuData['max']['faceValueInWalletCurrency'])) {
+                        $maxPrice = (float) $skuData['max']['faceValueInWalletCurrency'];
+                    } elseif (isset($skuData['max']['faceValue'])) {
+                        $maxPrice = (float) $skuData['max']['faceValue'];
+                    }
+
+                    // Add price data to product
+                    if ($minPrice !== null) {
+                        $product['minAmount'] = $minPrice;
+                    }
+                    if ($maxPrice !== null) {
+                        $product['maxAmount'] = $maxPrice;
+                    }
+                }
+                
+                $enrichmentCount++;
+            }
+
+            $enrichedProducts[] = $product;
+        }
+
+        return $enrichedProducts;
     }
 
     /**

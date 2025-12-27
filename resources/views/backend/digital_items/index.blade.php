@@ -919,6 +919,96 @@ body {
     gap: 24px;
     box-sizing: border-box;
     min-width: 0;
+    position: relative;
+}
+
+/* Loading Overlay */
+.figma-topup-loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.95);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    border-radius: 0 0 12px 12px;
+}
+
+.figma-topup-loading-overlay.show {
+    display: flex;
+}
+
+.figma-topup-loading-spinner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.figma-topup-loading-text {
+    font-size: 14px;
+    color: #6a7282;
+    margin: 0;
+    font-weight: 500;
+}
+
+.spinner-border {
+    width: 48px;
+    height: 48px;
+    border-width: 4px;
+}
+
+/* Fixed Amount Display */
+.figma-topup-fixed-amount {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.figma-topup-fixed-amount-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.figma-topup-fixed-icon {
+    font-size: 20px;
+    color: #6a7282;
+    flex-shrink: 0;
+}
+
+.figma-topup-fixed-amount-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.figma-topup-fixed-label {
+    font-size: 12px;
+    color: #6a7282;
+    font-weight: 500;
+    letter-spacing: -0.12px;
+}
+
+.figma-topup-fixed-value {
+    font-size: 20px;
+    color: #030712;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+}
+
+.figma-topup-amount-input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
 .figma-topup-info-card {
@@ -970,6 +1060,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    margin-top: 20px;
 }
 
 .figma-topup-label {
@@ -1139,6 +1230,14 @@ body {
     color: #9ca3af;
 }
 
+.dark-mode .figma-topup-delivered-amount {
+    color: #9ca3af;
+}
+
+.dark-mode .figma-topup-delivered-amount span {
+    color: #9ca3af;
+}
+
 .dark-mode .figma-topup-label {
     color: #fff;
 }
@@ -1153,6 +1252,31 @@ body {
 }
 
 .dark-mode .figma-topup-input::placeholder {
+    color: #9ca3af;
+}
+
+.dark-mode .figma-topup-loading-overlay {
+    background: rgba(40, 48, 70, 0.95);
+}
+
+.dark-mode .figma-topup-loading-text {
+    color: #9ca3af;
+}
+
+.dark-mode .figma-topup-fixed-amount-container {
+    background: #1f2937;
+    border-color: #3b4253;
+}
+
+.dark-mode .figma-topup-fixed-label {
+    color: #9ca3af;
+}
+
+.dark-mode .figma-topup-fixed-value {
+    color: #fff;
+}
+
+.dark-mode .figma-topup-fixed-icon {
     color: #9ca3af;
 }
 
@@ -1209,6 +1333,33 @@ body {
         -webkit-overflow-scrolling: touch;
         min-width: 0;
         max-width: 100%;
+        position: relative;
+    }
+
+    .figma-topup-loading-overlay {
+        border-radius: 0;
+    }
+
+    .figma-topup-loading-text {
+        font-size: 12px;
+    }
+
+    .spinner-border {
+        width: 40px;
+        height: 40px;
+        border-width: 3px;
+    }
+
+    .figma-topup-fixed-amount-container {
+        padding: 12px;
+    }
+
+    .figma-topup-fixed-icon {
+        font-size: 18px;
+    }
+
+    .figma-topup-fixed-value {
+        font-size: 18px;
     }
     
     .figma-topup-modal-footer {
@@ -1959,7 +2110,29 @@ body {
                                         {{ $countryName }}
                                     </p>
                                     <p class="figma-topup-price">
-                                        ${{ number_format($product['minAmount'] ?? 2, 2) }} - ${{ number_format($product['maxAmount'] ?? 40, 2) }}
+                                        @php
+                                            $minAmount = $product['minAmount'] ?? null;
+                                            $maxAmount = $product['maxAmount'] ?? null;
+                                            
+                                            if ($minAmount !== null && $maxAmount !== null) {
+                                                if ($maxAmount > 0 && $minAmount !== $maxAmount) {
+                                                    // Show range
+                                                    echo '$' . number_format($minAmount, 2) . ' - $' . number_format($maxAmount, 2);
+                                                } else {
+                                                    // Show single price
+                                                    echo '$' . number_format($minAmount, 2);
+                                                }
+                                            } elseif ($minAmount !== null) {
+                                                // Only min available
+                                                echo '$' . number_format($minAmount, 2);
+                                            } elseif ($maxAmount !== null) {
+                                                // Only max available
+                                                echo '$' . number_format($maxAmount, 2);
+                                            } else {
+                                                // Fallback if no price data
+                                                echo '$2.00 - $40.00';
+                                            }
+                                        @endphp
                                     </p>
                                     <div class="figma-topup-btn-wrapper">
                                         <button class="figma-topup-btn btn-send-topup" data-product='@json($product)'>
@@ -2180,6 +2353,16 @@ body {
         </div>
         
         <div class="figma-topup-modal-body">
+            <!-- Loading Indicator -->
+            <div class="figma-topup-loading-overlay" id="topup-loading-overlay">
+                <div class="figma-topup-loading-spinner">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                    <p class="figma-topup-loading-text">Loading topup details...</p>
+                </div>
+            </div>
+
             <form id="send-topup-form">
                 <!-- Operator Info Card -->
                 <div class="figma-topup-info-card">
@@ -2220,21 +2403,47 @@ body {
                     </div>
                 </div>
 
-                <!-- Amount Input -->
+                <!-- Amount Input / Fixed Amount Display -->
                 <div class="figma-topup-input-group">
                     <label class="figma-topup-label">Amount</label>
-                    <div class="figma-topup-input-wrapper">
-                        <i class="fa fa-dollar-sign figma-topup-input-icon"></i>
-                        <input type="number"
-                               class="figma-topup-input"
-                               id="topup-amount"
-                               step="0.01"
-                               placeholder="Input how much do you want to send"
-                               required>
+                    
+                    <!-- Amount Input (shown when min !== max) -->
+                    <div class="figma-topup-amount-input-wrapper" id="topup-amount-input-wrapper">
+                        <div class="figma-topup-input-wrapper">
+                            <i class="fa fa-dollar-sign figma-topup-input-icon"></i>
+                            <input type="number"
+                                   class="figma-topup-input"
+                                   id="topup-amount"
+                                   step="0.01"
+                                   placeholder="Input how much do you want to send"
+                                   required>
+                        </div>
+                        <div class="figma-topup-hint">
+                            <i class="fa fa-info-circle"></i>
+                            <span id="topup-amount-range">Min: 2.00, Max: 40.00</span>
+                        </div>
                     </div>
-                    <div class="figma-topup-hint">
-                        <i class="fa fa-info-circle"></i>
-                        <span id="topup-amount-range">Min: 2.00, Max: 40.00</span>
+
+                    <!-- Fixed Amount Display (shown when min === max) -->
+                    <div class="figma-topup-fixed-amount" id="topup-fixed-amount" style="display: none;">
+                        <div class="figma-topup-fixed-amount-container">
+                            <i class="fa fa-lock figma-topup-fixed-icon"></i>
+                            <div class="figma-topup-fixed-amount-content">
+                                <span class="figma-topup-fixed-label">Fixed Amount</span>
+                                <span class="figma-topup-fixed-value" id="topup-fixed-amount-value">$0.00</span>
+                            </div>
+                        </div>
+                        <div class="figma-topup-hint">
+                            <i class="fa fa-info-circle"></i>
+                            <span>This amount cannot be changed</span>
+                        </div>
+                    </div>
+
+                    <!-- Delivered Amount Display -->
+                    <div class="figma-topup-delivered-amount" id="topup-delivered-amount" style="display: none; margin-top: 8px;">
+                        <p style="font-size: 16px; color: #6a7282; margin: 0; font-weight: 400;">
+                            Delivered Amount: <span id="topup-delivered-text" style="font-weight: 500;"></span>
+                        </p>
                     </div>
                 </div>
 
@@ -3274,12 +3483,24 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('topup-error').style.display = 'none';
             document.getElementById('topup-success').style.display = 'none';
             
+            // Hide delivered amount
+            const deliveredAmountEl = document.getElementById('topup-delivered-amount');
+            if (deliveredAmountEl) {
+                deliveredAmountEl.style.display = 'none';
+            }
+            
             // Reset button state
             const btn = document.getElementById('btn-confirm-topup');
             if (btn) {
                 btn.disabled = true;
                 btn.classList.remove('enabled');
             }
+
+            // Reset amount display state
+            const amountInputWrapper = document.getElementById('topup-amount-input-wrapper');
+            const fixedAmountDisplay = document.getElementById('topup-fixed-amount');
+            if (amountInputWrapper) amountInputWrapper.style.display = 'flex';
+            if (fixedAmountDisplay) fixedAmountDisplay.style.display = 'none';
 
             // Populate product info
             const operatorName = currentTopupProduct.operatorName || currentTopupProduct.productName || 'Topup Product';
@@ -3291,6 +3512,17 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('topup-product-id').value = currentTopupProduct.productId || '';
             document.getElementById('topup-country-code').value = currentTopupProduct.countryCode || '';
 
+            // Show modal - slide in from right
+            const modal = document.getElementById('sendTopupModal');
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+
+            // Show loading indicator
+            const loadingOverlay = document.getElementById('topup-loading-overlay');
+            if (loadingOverlay) {
+                loadingOverlay.classList.add('show');
+            }
+
             // Load SKU for this product from backend (mirrors Node /api/topups/skus)
             const skuUrl = '{{ route("digital-items.topups-skus") }}' + '?productId=' + encodeURIComponent(currentTopupProduct.productId);
             document.getElementById('topup-mobile-format').textContent = '';
@@ -3299,6 +3531,11 @@ document.addEventListener('DOMContentLoaded', function() {
             fetch(skuUrl)
                 .then(response => response.json())
                 .then(data => {
+                    // Hide loading indicator
+                    if (loadingOverlay) {
+                        loadingOverlay.classList.remove('show');
+                    }
+
                     if (!data.success || !data.skus || !data.skus.length) {
                         throw new Error(data.message || 'Could not load topup details');
                     }
@@ -3318,15 +3555,63 @@ document.addEventListener('DOMContentLoaded', function() {
                         priceRangeEl.textContent = '$' + minFace.toFixed(2) + ' - $' + maxFace.toFixed(2);
                     } else if (minFace && (!maxFace || maxFace === minFace)) {
                         priceRangeEl.textContent = '$' + minFace.toFixed(2);
-                        document.getElementById('topup-amount').value = minFace.toFixed(2);
                     }
 
-                    // Update amount range hint
-                    const amountRangeEl = document.getElementById('topup-amount-range');
-                    if (minFace && maxFace && maxFace > 0 && minFace !== maxFace) {
-                        amountRangeEl.textContent = 'Min: ' + minFace.toFixed(2) + ', Max: ' + maxFace.toFixed(2);
-                    } else if (minFace && (!maxFace || maxFace === minFace)) {
-                        amountRangeEl.textContent = 'Min: ' + minFace.toFixed(2) + ', Max: ' + minFace.toFixed(2);
+                    // Update Delivered Amount display
+                    const deliveredAmountEl = document.getElementById('topup-delivered-amount');
+                    const deliveredTextEl = document.getElementById('topup-delivered-text');
+                    const minDelivered = currentTopupSku.min?.deliveredAmount;
+                    const maxDelivered = currentTopupSku.max?.deliveredAmount;
+                    const deliveredCurrency = currentTopupSku.min?.deliveryCurrencyCode || currentTopupSku.max?.deliveryCurrencyCode || currentTopupSku.min?.faceValueCurrency || '';
+                    
+                    if (minDelivered !== undefined && minDelivered !== null && deliveredCurrency) {
+                        let deliveredText = '';
+                        if (minDelivered === maxDelivered || !maxDelivered) {
+                            deliveredText = minDelivered.toFixed(2) + ' ' + deliveredCurrency;
+                        } else if (maxDelivered) {
+                            deliveredText = minDelivered.toFixed(2) + ' - ' + maxDelivered.toFixed(2) + ' ' + deliveredCurrency;
+                        } else {
+                            deliveredText = minDelivered.toFixed(2) + ' ' + deliveredCurrency;
+                        }
+                        
+                        if (deliveredTextEl) {
+                            deliveredTextEl.textContent = deliveredText;
+                        }
+                        if (deliveredAmountEl) {
+                            deliveredAmountEl.style.display = 'block';
+                        }
+                    } else {
+                        if (deliveredAmountEl) {
+                            deliveredAmountEl.style.display = 'none';
+                        }
+                    }
+
+                    // Handle amount input vs fixed amount display
+                    const isFixedAmount = minFace > 0 && maxFace > 0 && minFace === maxFace;
+                    
+                    if (isFixedAmount) {
+                        // Show fixed amount display, hide input
+                        if (amountInputWrapper) amountInputWrapper.style.display = 'none';
+                        if (fixedAmountDisplay) {
+                            fixedAmountDisplay.style.display = 'flex';
+                            document.getElementById('topup-fixed-amount-value').textContent = '$' + minFace.toFixed(2);
+                        }
+                        // Set the amount value for form submission
+                        document.getElementById('topup-amount').value = minFace.toFixed(2);
+                    } else {
+                        // Show input, hide fixed amount display
+                        if (amountInputWrapper) amountInputWrapper.style.display = 'flex';
+                        if (fixedAmountDisplay) fixedAmountDisplay.style.display = 'none';
+                        
+                        // Update amount range hint
+                        const amountRangeEl = document.getElementById('topup-amount-range');
+                        if (minFace && maxFace && maxFace > 0 && minFace !== maxFace) {
+                            amountRangeEl.textContent = 'Min: ' + minFace.toFixed(2) + ', Max: ' + maxFace.toFixed(2);
+                        } else if (minFace) {
+                            amountRangeEl.textContent = 'Min: ' + minFace.toFixed(2);
+                        } else {
+                            amountRangeEl.textContent = 'Enter amount';
+                        }
                     }
 
                     // Phone format helper
@@ -3346,15 +3631,16 @@ document.addEventListener('DOMContentLoaded', function() {
                 })
                 .catch(error => {
                     console.error('Topup SKU load error:', error);
+                    
+                    // Hide loading indicator
+                    if (loadingOverlay) {
+                        loadingOverlay.classList.remove('show');
+                    }
+                    
                     const errDiv = document.getElementById('topup-error');
                     errDiv.textContent = 'We cannot display this at the moment, please try again later.';
                     errDiv.style.display = 'block';
                 });
-
-            // Show modal - slide in from right
-            const modal = document.getElementById('sendTopupModal');
-            modal.classList.add('show');
-            document.body.style.overflow = 'hidden';
             
             // Add event listeners for form validation
             const mobileInput = document.getElementById('topup-mobile');

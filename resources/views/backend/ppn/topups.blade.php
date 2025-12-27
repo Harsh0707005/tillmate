@@ -151,23 +151,53 @@
                         '</div>'+
                         '<div class="ppn-form-group">'+
                             '<label class="ppn-form-label">Amount</label>'+
-                            '<div class="ppn-input-wrapper">'+
-                                '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" class="ppn-input-icon" style="width: 20px; height: 20px; flex-shrink: 0;">'+
-                                    '<path d="M4.01331 14.49C5.38497 16.3117 7.55747 17.5 9.99997 17.5C14.125 17.5 17.5 14.125 17.5 10C17.5 5.875 14.125 2.5 9.99997 2.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'+
-                                    '<path d="M4.01333 14.49C3.06833 13.235 2.5 11.6825 2.5 10C2.5 5.875 5.875 2.5 10 2.5" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'+
-                                    '<path d="M9.79167 5.8335V6.87516" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'+
-                                    '<path d="M9.79167 14.1667V13.125" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'+
-                                    '<path d="M11.8642 8.33333C11.81 7.52 11.1392 6.875 10.3125 6.875H9.17087C8.36254 6.875 7.70837 7.53 7.70837 8.3375C7.70837 9.00833 8.16504 9.59333 8.81504 9.75667L10.7675 10.2467C11.4184 10.41 11.8742 10.995 11.8742 11.6658C11.8742 12.4742 11.2192 13.1283 10.4117 13.1283H9.27004C8.44171 13.1283 7.77087 12.4817 7.71754 11.6667" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'+
-                                '</svg>'+
-                                '<input type="number" step="0.01" min="0.01" name="amount" id="'+amountInputId+'" class="ppn-input" placeholder="25.00" required>'+
+                            
+                            // Amount Input (shown when min !== max)
+                            '<div class="ppn-amount-input-wrapper" id="ppn-amount-input-wrapper-'+uniqueId+'">'+
+                                '<div class="ppn-input-wrapper">'+
+                                    '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" class="ppn-input-icon" style="width: 20px; height: 20px; flex-shrink: 0;">'+
+                                        '<path d="M4.01331 14.49C5.38497 16.3117 7.55747 17.5 9.99997 17.5C14.125 17.5 17.5 14.125 17.5 10C17.5 5.875 14.125 2.5 9.99997 2.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'+
+                                        '<path d="M4.01333 14.49C3.06833 13.235 2.5 11.6825 2.5 10C2.5 5.875 5.875 2.5 10 2.5" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'+
+                                        '<path d="M9.79167 5.8335V6.87516" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'+
+                                        '<path d="M9.79167 14.1667V13.125" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'+
+                                        '<path d="M11.8642 8.33333C11.81 7.52 11.1392 6.875 10.3125 6.875H9.17087C8.36254 6.875 7.70837 7.53 7.70837 8.3375C7.70837 9.00833 8.16504 9.59333 8.81504 9.75667L10.7675 10.2467C11.4184 10.41 11.8742 10.995 11.8742 11.6658C11.8742 12.4742 11.2192 13.1283 10.4117 13.1283H9.27004C8.44171 13.1283 7.77087 12.4817 7.71754 11.6667" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'+
+                                    '</svg>'+
+                                    '<input type="number" step="0.01" min="0.01" name="amount" id="'+amountInputId+'" class="ppn-input" placeholder="25.00" required>'+
+                                '</div>'+
+                                '<div class="ppn-input-hint">'+
+                                    '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none" class="ppn-hint-icon">'+
+                                        '<circle cx="5" cy="5" r="4" stroke="#4A5565" stroke-width="0.5"/>'+
+                                        '<path d="M5 3V5" stroke="#4A5565" stroke-width="0.5" stroke-linecap="round"/>'+
+                                        '<path d="M5 7H5.01" stroke="#4A5565" stroke-width="0.5" stroke-linecap="round"/>'+
+                                    '</svg>'+
+                                    '<span id="'+amountHintId+'">Enter amount</span>'+
+                                '</div>'+
                             '</div>'+
-                            '<div class="ppn-input-hint">'+
-                                '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none" class="ppn-hint-icon">'+
-                                    '<circle cx="5" cy="5" r="4" stroke="#4A5565" stroke-width="0.5"/>'+
-                                    '<path d="M5 3V5" stroke="#4A5565" stroke-width="0.5" stroke-linecap="round"/>'+
-                                    '<path d="M5 7H5.01" stroke="#4A5565" stroke-width="0.5" stroke-linecap="round"/>'+
-                                '</svg>'+
-                                '<span id="'+amountHintId+'">Enter amount</span>'+
+                            
+                            // Fixed Amount Display (shown when min === max)
+                            '<div class="ppn-fixed-amount" id="ppn-fixed-amount-'+uniqueId+'" style="display: none;">'+
+                                '<div class="ppn-fixed-amount-container" style="display: flex; align-items: center; gap: 12px; padding: 16px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px;">'+
+                                    '<i class="fa fa-lock" style="font-size: 20px; color: #6a7282; flex-shrink: 0;"></i>'+
+                                    '<div style="display: flex; flex-direction: column; gap: 4px; flex: 1;">'+
+                                        '<span style="font-size: 12px; color: #6a7282; font-weight: 500;">Fixed Amount</span>'+
+                                        '<span id="ppn-fixed-amount-value-'+uniqueId+'" style="font-size: 20px; color: #030712; font-weight: 600;">$0.00</span>'+
+                                    '</div>'+
+                                '</div>'+
+                                '<div class="ppn-input-hint" style="margin-top: 6px;">'+
+                                    '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none" class="ppn-hint-icon">'+
+                                        '<circle cx="5" cy="5" r="4" stroke="#4A5565" stroke-width="0.5"/>'+
+                                        '<path d="M5 3V5" stroke="#4A5565" stroke-width="0.5" stroke-linecap="round"/>'+
+                                        '<path d="M5 7H5.01" stroke="#4A5565" stroke-width="0.5" stroke-linecap="round"/>'+
+                                    '</svg>'+
+                                    '<span>This amount cannot be changed</span>'+
+                                '</div>'+
+                            '</div>'+
+                            
+                            // Delivered Amount Display
+                            '<div class="ppn-delivered-amount" id="topup-delivered-amount-'+uniqueId+'" style="display: none; margin-top: 8px;">'+
+                                '<p style="font-size: 16px; color: #6a7282; margin: 0; font-weight: 400;">'+
+                                    'Delivered Amount: <span id="topup-delivered-text-'+uniqueId+'" style="font-weight: 500;"></span>'+
+                                '</p>'+
                             '</div>'+
                         '</div>'+
                         '<button type="submit" class="ppn-submit-btn">Send Mobile Top Up</button>'+
@@ -187,7 +217,17 @@
                         '</div>'+
                     '</div>'+
                     '<div class="ppn-expandable-content">'+
-                        formHtml+
+                        // Loading Indicator
+                        '<div class="ppn-topup-loading" id="ppn-topup-loading-'+uniqueId+'" style="display: none; padding: 40px 20px; text-align: center;">'+
+                            '<div class="spinner-border text-primary" role="status" style="width: 48px; height: 48px; border-width: 4px;">'+
+                                '<span class="sr-only">Loading...</span>'+
+                            '</div>'+
+                            '<p style="font-size: 14px; color: #6a7282; margin: 16px 0 0 0; font-weight: 500;">Loading topup details...</p>'+
+                        '</div>'+
+                        // Form (shown by default, hidden when loading)
+                        '<div class="ppn-topup-form-wrapper" id="ppn-topup-form-'+uniqueId+'">'+
+                            formHtml+
+                        '</div>'+
                     '</div>'+
                 '</div>';
             }).join('');
@@ -230,12 +270,22 @@
                 var mobileHintId = 'topup-mobile-hint-' + id;
                 var amountHintId = 'topup-amount-hint-' + id;
                 var amountInputId = 'topup-amount-input-' + id;
+                var loadingEl = document.getElementById('ppn-topup-loading-' + id);
+                var formWrapper = document.getElementById('ppn-topup-form-' + id);
+                
+                // Show loading indicator, hide form
+                if (loadingEl) loadingEl.style.display = 'block';
+                if (formWrapper) formWrapper.style.display = 'none';
                 
                 // Fetch SKU data
                 var skuUrl = '{{ route("digital-items.topups-skus") }}' + '?productId=' + encodeURIComponent(productId);
                 fetch(skuUrl)
                     .then(function(response) { return response.json(); })
                     .then(function(data) {
+                        // Hide loading indicator, show form
+                        if (loadingEl) loadingEl.style.display = 'none';
+                        if (formWrapper) formWrapper.style.display = 'block';
+                        
                         if (data.success && data.skus && data.skus.length > 0) {
                             var sku = data.skus[0];
                             var localLen = sku.localPhoneNumberLength;
@@ -257,26 +307,77 @@
                             
                             var amountInput = document.getElementById(amountInputId);
                             var amountHintEl = document.getElementById(amountHintId);
+                            var amountInputWrapper = document.getElementById('ppn-amount-input-wrapper-' + id);
+                            var fixedAmountDisplay = document.getElementById('ppn-fixed-amount-' + id);
+                            var fixedAmountValue = document.getElementById('ppn-fixed-amount-value-' + id);
                             
-                            if (amountInput) {
-                                if (minFace > 0) {
-                                    amountInput.setAttribute('min', minFace.toFixed(2));
+                            // Check if fixed amount (min === max)
+                            var isFixedAmount = minFace > 0 && maxFace > 0 && minFace === maxFace;
+                            
+                            if (isFixedAmount) {
+                                // Show fixed amount display, hide input
+                                if (amountInputWrapper) amountInputWrapper.style.display = 'none';
+                                if (fixedAmountDisplay) {
+                                    fixedAmountDisplay.style.display = 'block';
+                                    if (fixedAmountValue) {
+                                        fixedAmountValue.textContent = '$' + minFace.toFixed(2);
+                                    }
                                 }
-                                if (maxFace > 0) {
-                                    amountInput.setAttribute('max', maxFace.toFixed(2));
+                                // Set the amount value for form submission
+                                if (amountInput) {
+                                    amountInput.value = minFace.toFixed(2);
+                                }
+                            } else {
+                                // Show input, hide fixed amount display
+                                if (amountInputWrapper) amountInputWrapper.style.display = 'block';
+                                if (fixedAmountDisplay) fixedAmountDisplay.style.display = 'none';
+                                
+                                if (amountInput) {
+                                    if (minFace > 0) {
+                                        amountInput.setAttribute('min', minFace.toFixed(2));
+                                    }
+                                    if (maxFace > 0) {
+                                        amountInput.setAttribute('max', maxFace.toFixed(2));
+                                    }
+                                }
+                                
+                                if (amountHintEl) {
+                                    if (minFace && maxFace && maxFace > 0 && minFace !== maxFace) {
+                                        amountHintEl.textContent = 'Min: ' + minFace.toFixed(2) + ', Max: ' + maxFace.toFixed(2);
+                                    } else if (minFace) {
+                                        amountHintEl.textContent = 'Min: ' + minFace.toFixed(2);
+                                    } else {
+                                        amountHintEl.textContent = 'Enter amount';
+                                    }
                                 }
                             }
                             
-                            if (amountHintEl) {
-                                if (minFace && maxFace && maxFace > 0 && minFace !== maxFace) {
-                                    amountHintEl.textContent = 'Min: ' + minFace.toFixed(2) + ', Max: ' + maxFace.toFixed(2);
-                                } else if (minFace && (!maxFace || maxFace === minFace)) {
-                                    amountHintEl.textContent = 'Min: ' + minFace.toFixed(2) + ', Max: ' + minFace.toFixed(2);
-                                    if (amountInput) {
-                                        amountInput.value = minFace.toFixed(2);
-                                    }
+                            // Update Delivered Amount display
+                            var deliveredAmountEl = document.getElementById('topup-delivered-amount-' + id);
+                            var deliveredTextEl = document.getElementById('topup-delivered-text-' + id);
+                            var minDelivered = sku.min && sku.min.deliveredAmount;
+                            var maxDelivered = sku.max && sku.max.deliveredAmount;
+                            var deliveredCurrency = (sku.min && sku.min.deliveryCurrencyCode) || (sku.max && sku.max.deliveryCurrencyCode) || (sku.min && sku.min.faceValueCurrency) || '';
+                            
+                            if (minDelivered !== undefined && minDelivered !== null && deliveredCurrency) {
+                                var deliveredText = '';
+                                if (minDelivered === maxDelivered || !maxDelivered) {
+                                    deliveredText = minDelivered.toFixed(2) + ' ' + deliveredCurrency;
+                                } else if (maxDelivered) {
+                                    deliveredText = minDelivered.toFixed(2) + ' - ' + maxDelivered.toFixed(2) + ' ' + deliveredCurrency;
                                 } else {
-                                    amountHintEl.textContent = 'Enter amount';
+                                    deliveredText = minDelivered.toFixed(2) + ' ' + deliveredCurrency;
+                                }
+                                
+                                if (deliveredTextEl) {
+                                    deliveredTextEl.textContent = deliveredText;
+                                }
+                                if (deliveredAmountEl) {
+                                    deliveredAmountEl.style.display = 'block';
+                                }
+                            } else {
+                                if (deliveredAmountEl) {
+                                    deliveredAmountEl.style.display = 'none';
                                 }
                             }
                             
@@ -286,6 +387,10 @@
                     })
                     .catch(function(error) {
                         console.error('Topup SKU load error:', error);
+                        
+                        // Hide loading indicator, show form (even if error, show empty form)
+                        if (loadingEl) loadingEl.style.display = 'none';
+                        if (formWrapper) formWrapper.style.display = 'block';
                     });
             }
         };
