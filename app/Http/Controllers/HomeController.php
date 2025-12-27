@@ -505,6 +505,17 @@ class HomeController extends Controller
         // Combined Sales Summary
         $combined_sales_summary = $pos_sales_summary + $digital_sales_summary;
         $combined_transactions_count = $pos_transactions_count + $digital_transactions_count;
+
+        // Combined Payment Methods (Digital Items are considered Wallet payments)
+        $combined_cash_amount = $cash_amount;
+        $combined_cards_amount = $cards_amount;
+        $combined_qr_amount = $qr_amount;
+        $combined_credit_iou_amount = $credit_iou_amount;
+        $combined_wallet_amount = $wallet_amount + $digital_sales_summary;
+        $combined_others_amount = $others_amount;
+        
+        $combined_payment_methods_amount = $combined_cash_amount + $combined_cards_amount + $combined_qr_amount + $combined_credit_iou_amount + $combined_wallet_amount + $combined_others_amount;
+        $combined_payment_methods_transactions = $total_payment_methods_transactions + $digital_transactions_count;
         
         // Calculate margin (for now, using a simple calculation - you may need to adjust based on your business logic)
         $pos_margin = $pos_sales_summary * 0.05; // 5% margin as placeholder
@@ -946,7 +957,7 @@ class HomeController extends Controller
             ]);
         }
         
-        return view('backend.index', compact('revenue', 'purchase', 'expense', 'return', 'purchase_return', 'profit', 'payment_recieved', 'payment_sent', 'returns_data', 'month', 'yearly_sale_amount', 'yearly_purchase_amount', 'versionUpgradeData', 'payroll', 'stock_count', 'showQuickSetup', 'companyNameFilled', 'hasProducts', 'hasStock', 'hasStaff', 'hasIntegrations', 'todays_sales', 'mtd_sales', 'wallet_balance', 'stock_value', 'pos_sales', 'digital_items_sales', 'invoice_payments', 'subscription_sales', 'cash_amount', 'cards_amount', 'qr_amount', 'credit_iou_amount', 'wallet_amount', 'others_amount', 'total_payment_methods_amount', 'total_payment_methods_transactions', 'pos_sales_summary', 'pos_transactions_count', 'digital_sales_summary', 'digital_transactions_count', 'combined_sales_summary', 'combined_transactions_count', 'pos_margin', 'digital_margin', 'combined_margin', 'cashflow_chart_dates', 'cashflow_chart_sales', 'cashflow_chart_purchases', 'cashflow_chart_expenses', 'cashflow_chart_max_value', 'profit_chart_dates', 'profit_chart_sales', 'profit_chart_expenses', 'profit_chart_profits', 'profit_chart_max_abs_value', 'top_physical_products', 'top_digital_products', 'slow_moving_count', 'low_stock_count', 'out_of_stock_count', 'open_purchase_orders', 'pending_refunds', 'unpaid_invoices', 'register_status', 'register_status_text', 'total_customers', 'new_customers', 'returning_customers', 'outstanding_credit_customers', 'outstanding_credit_amount', 'top_spenders', 'trialDaysRemaining', 'isOnTrial', 'trialExpired'));
+        return view('backend.index', compact('revenue', 'purchase', 'expense', 'return', 'purchase_return', 'profit', 'payment_recieved', 'payment_sent', 'returns_data', 'month', 'yearly_sale_amount', 'yearly_purchase_amount', 'versionUpgradeData', 'payroll', 'stock_count', 'showQuickSetup', 'companyNameFilled', 'hasProducts', 'hasStock', 'hasStaff', 'hasIntegrations', 'todays_sales', 'mtd_sales', 'wallet_balance', 'stock_value', 'pos_sales', 'digital_items_sales', 'invoice_payments', 'subscription_sales', 'cash_amount', 'cards_amount', 'qr_amount', 'credit_iou_amount', 'wallet_amount', 'others_amount', 'total_payment_methods_amount', 'total_payment_methods_transactions', 'pos_sales_summary', 'pos_transactions_count', 'digital_sales_summary', 'digital_transactions_count', 'combined_sales_summary', 'combined_transactions_count', 'pos_margin', 'digital_margin', 'combined_margin', 'combined_cash_amount', 'combined_cards_amount', 'combined_qr_amount', 'combined_credit_iou_amount', 'combined_wallet_amount', 'combined_others_amount', 'combined_payment_methods_amount', 'combined_payment_methods_transactions', 'cashflow_chart_dates', 'cashflow_chart_sales', 'cashflow_chart_purchases', 'cashflow_chart_expenses', 'cashflow_chart_max_value', 'profit_chart_dates', 'profit_chart_sales', 'profit_chart_expenses', 'profit_chart_profits', 'profit_chart_max_abs_value', 'top_physical_products', 'top_digital_products', 'slow_moving_count', 'low_stock_count', 'out_of_stock_count', 'open_purchase_orders', 'pending_refunds', 'unpaid_invoices', 'register_status', 'register_status_text', 'total_customers', 'new_customers', 'returning_customers', 'outstanding_credit_customers', 'outstanding_credit_amount', 'top_spenders', 'trialDaysRemaining', 'isOnTrial', 'trialExpired'));
     }
 
     public function newVersionReleasePage()

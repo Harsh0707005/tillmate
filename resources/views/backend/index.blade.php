@@ -1422,15 +1422,15 @@ nav.navbar .badge.notification-number {
                 <!-- Tabs -->
                 <div style="align-self: stretch; padding-bottom: 12px; padding-left: 16px; padding-right: 16px; border-bottom: 1px #E5E7EB solid; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
                   <div style="flex: 1 1 0; padding: 4px; background: #F3F4F6; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 4px; display: flex;">
-                    <div style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.10); overflow: hidden; border-radius: 6px; outline: 1px #F5F5F5 solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 2px; display: flex;">
+                    <div id="pm-tab-all" onclick="switchPaymentMethodTab('combined')" style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.10); overflow: hidden; border-radius: 6px; outline: 1px #F5F5F5 solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 2px; display: flex; cursor: pointer; transition: all 0.2s;">
                       <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">All</div>
                     </div>
-                    <div style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 2px; display: flex;">
+                    <div id="pm-tab-retail" onclick="switchPaymentMethodTab('retail')" style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 2px; display: flex; cursor: pointer; transition: all 0.2s;">
                       <div style="align-self: stretch; padding-left: 4px; padding-right: 4px; justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
                         <div style="color: #303030; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">Retail</div>
                       </div>
                     </div>
-                    <div style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 2px; display: flex;">
+                    <div id="pm-tab-digital" onclick="switchPaymentMethodTab('digital')" style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 2px; display: flex; cursor: pointer; transition: all 0.2s;">
                       <div style="flex: 1 1 0; align-self: stretch; padding-left: 4px; padding-right: 4px; justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
                         <div style="flex: 1 1 0; text-align: center; color: #303030; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">Digital</div>
                       </div>
@@ -1443,8 +1443,8 @@ nav.navbar .badge.notification-number {
                   <!-- Total Amount and Transactions -->
                   <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex;">
                     <div style="align-self: stretch; justify-content: flex-start; align-items: flex-end; gap: 8px; display: inline-flex;">
-                      <div style="color: #030712; font-size: 24px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 28.80px; word-wrap: break-word;">${{number_format((float)($total_payment_methods_amount ?? 0), $general_setting->decimal, '.', ',')}}</div>
-                      <div style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word;">{{number_format((float)($total_payment_methods_transactions ?? 0), 0, '.', ',')}} transactions</div>
+                      <div id="pm-total-amount" style="color: #030712; font-size: 24px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 28.80px; word-wrap: break-word;">${{number_format((float)($combined_payment_methods_amount ?? $total_payment_methods_amount ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                      <div id="pm-transactions-count" style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word;">{{number_format((float)($combined_payment_methods_transactions ?? $total_payment_methods_transactions ?? 0), 0, '.', ',')}} transactions</div>
                     </div>
                     
                     <!-- Progress Bar -->
@@ -1458,10 +1458,12 @@ nav.navbar .badge.notification-number {
                       $others_width = $max_payment > 0 ? (($others_amount ?? 0) / $max_payment * 100) : 0;
                     @endphp
                     <div style="align-self: stretch; height: 16px; border-radius: 4px; justify-content: flex-start; align-items: center; gap: 2px; display: inline-flex;">
-                      <div style="width: {{$cash_width}}%; align-self: stretch; opacity: 0.25; background: #2D71F8; border-radius: 4px;"></div>
-                      <div style="width: {{$cards_width}}%; align-self: stretch; background: #049228; border-radius: 4px;"></div>
-                      <div style="width: {{$qr_width}}%; align-self: stretch; opacity: 0.25; background: #E99F00; border-radius: 4px;"></div>
-                      <div style="flex: 1 1 0; align-self: stretch; opacity: 0.25; background: #D54033; border-radius: 4px;"></div>
+                      <div id="pm-bar-cash" style="width: {{$cash_width}}%; align-self: stretch; opacity: 0.25; background: #2D71F8; border-radius: 4px; transition: width 0.3s;"></div>
+                      <div id="pm-bar-cards" style="width: {{$cards_width}}%; align-self: stretch; background: #049228; border-radius: 4px; transition: width 0.3s;"></div>
+                      <div id="pm-bar-qr" style="width: {{$qr_width}}%; align-self: stretch; opacity: 0.25; background: #E99F00; border-radius: 4px; transition: width 0.3s;"></div>
+                      <div id="pm-bar-wallet" style="width: {{$wallet_width}}%; align-self: stretch; opacity: 0.25; background: #D54033; border-radius: 4px; transition: width 0.3s;"></div>
+                      <div id="pm-bar-credit" style="width: {{$credit_iou_width}}%; align-self: stretch; opacity: 0.25; background: #A5DA08; border-radius: 4px; transition: width 0.3s; display: none;"></div>
+                      <div id="pm-bar-others" style="width: {{$others_width}}%; align-self: stretch; opacity: 0.25; background: #4A5565; border-radius: 4px; transition: width 0.3s; display: none;"></div>
                     </div>
                   </div>
                   
@@ -1473,7 +1475,7 @@ nav.navbar .badge.notification-number {
                       <div style="align-self: stretch; opacity: 0.25; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
                         <div style="width: 2px; align-self: stretch; background: #2D71F8; border-radius: 4px;"></div>
                         <div style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-end; align-items: flex-start; display: inline-flex;">
-                          <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 27px; word-wrap: break-word;">${{number_format((float)($cash_amount ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                          <div id="pm-val-cash" style="align-self: stretch; color: #030712; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 27px; word-wrap: break-word;">${{number_format((float)($combined_cash_amount ?? $cash_amount ?? 0), $general_setting->decimal, '.', ',')}}</div>
                           <div style="align-self: stretch; color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word;">Cash</div>
                         </div>
                       </div>
@@ -1482,7 +1484,7 @@ nav.navbar .badge.notification-number {
                       <div style="align-self: stretch; opacity: 0.25; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
                         <div style="width: 2px; align-self: stretch; background: #E99F00; border-radius: 4px;"></div>
                         <div style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-end; align-items: flex-start; display: inline-flex;">
-                          <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 27px; word-wrap: break-word;">${{number_format((float)($qr_amount ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                          <div id="pm-val-qr" style="align-self: stretch; color: #030712; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 27px; word-wrap: break-word;">${{number_format((float)($combined_qr_amount ?? $qr_amount ?? 0), $general_setting->decimal, '.', ',')}}</div>
                           <div style="align-self: stretch; color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word;">QR</div>
                         </div>
                       </div>
@@ -1491,7 +1493,7 @@ nav.navbar .badge.notification-number {
                       <div style="align-self: stretch; opacity: 0.25; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
                         <div style="width: 2px; align-self: stretch; background: #A5DA08; border-radius: 4px;"></div>
                         <div style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-end; align-items: flex-start; display: inline-flex;">
-                          <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 27px; word-wrap: break-word;">${{number_format((float)($credit_iou_amount ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                          <div id="pm-val-credit" style="align-self: stretch; color: #030712; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 27px; word-wrap: break-word;">${{number_format((float)($combined_credit_iou_amount ?? $credit_iou_amount ?? 0), $general_setting->decimal, '.', ',')}}</div>
                           <div style="align-self: stretch; color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word;">Credit/IOU</div>
                         </div>
                       </div>
@@ -1503,7 +1505,7 @@ nav.navbar .badge.notification-number {
                       <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
                         <div style="width: 2px; align-self: stretch; background: #049228; border-radius: 4px;"></div>
                         <div style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-end; align-items: flex-start; display: inline-flex;">
-                          <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 27px; word-wrap: break-word;">${{number_format((float)($cards_amount ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                          <div id="pm-val-cards" style="align-self: stretch; color: #030712; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 27px; word-wrap: break-word;">${{number_format((float)($combined_cards_amount ?? $cards_amount ?? 0), $general_setting->decimal, '.', ',')}}</div>
                           <div style="align-self: stretch; color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word;">Cards</div>
                         </div>
                       </div>
@@ -1512,7 +1514,7 @@ nav.navbar .badge.notification-number {
                       <div style="align-self: stretch; opacity: 0.25; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
                         <div style="width: 2px; align-self: stretch; background: #D54033; border-radius: 4px;"></div>
                         <div style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-end; align-items: flex-start; display: inline-flex;">
-                          <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 27px; word-wrap: break-word;">${{number_format((float)($wallet_amount ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                          <div id="pm-val-wallet" style="align-self: stretch; color: #030712; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 27px; word-wrap: break-word;">${{number_format((float)($combined_wallet_amount ?? $wallet_amount ?? 0), $general_setting->decimal, '.', ',')}}</div>
                           <div style="align-self: stretch; color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word;">Wallet</div>
                         </div>
                       </div>
@@ -1521,7 +1523,7 @@ nav.navbar .badge.notification-number {
                       <div style="align-self: stretch; opacity: 0.25; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
                         <div style="width: 2px; align-self: stretch; background: #4A5565; border-radius: 4px;"></div>
                         <div style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-end; align-items: flex-start; display: inline-flex;">
-                          <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 27px; word-wrap: break-word;">${{number_format((float)($others_amount ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                          <div id="pm-val-others" style="align-self: stretch; color: #030712; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 27px; word-wrap: break-word;">${{number_format((float)($combined_others_amount ?? $others_amount ?? 0), $general_setting->decimal, '.', ',')}}</div>
                           <div style="align-self: stretch; color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word;">Others</div>
                         </div>
                       </div>
@@ -1544,15 +1546,15 @@ nav.navbar .badge.notification-number {
                 <!-- Tabs -->
                 <div style="align-self: stretch; padding-bottom: 12px; padding-left: 16px; padding-right: 16px; border-bottom: 1px #E5E7EB solid; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
                   <div style="flex: 1 1 0; padding: 4px; background: #F3F4F6; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 4px; display: flex;">
-                    <div style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.10); overflow: hidden; border-radius: 6px; outline: 1px #F5F5F5 solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 2px; display: flex;">
+                    <div id="ss-tab-retail" onclick="switchSalesSummaryTab('retail')" style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.10); overflow: hidden; border-radius: 6px; outline: 1px #F5F5F5 solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 2px; display: flex; cursor: pointer; transition: all 0.2s;">
                       <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">Retail</div>
                     </div>
-                    <div style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 2px; display: flex;">
+                    <div id="ss-tab-digital" onclick="switchSalesSummaryTab('digital')" style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 2px; display: flex; cursor: pointer; transition: all 0.2s;">
                       <div style="align-self: stretch; padding-left: 4px; padding-right: 4px; justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
                         <div style="color: #303030; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">Digital Items</div>
                       </div>
                     </div>
-                    <div style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 2px; display: flex;">
+                    <div id="ss-tab-combined" onclick="switchSalesSummaryTab('combined')" style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 2px; display: flex; cursor: pointer; transition: all 0.2s;">
                       <div style="flex: 1 1 0; align-self: stretch; padding-left: 4px; padding-right: 4px; justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
                         <div style="flex: 1 1 0; text-align: center; color: #303030; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">Combined</div>
                       </div>
@@ -1568,7 +1570,7 @@ nav.navbar .badge.notification-number {
                       <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex;">
                         <div style="flex: 1 1 0; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Sales</div>
                       </div>
-                      <div style="align-self: stretch; color: #030712; font-size: 28px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 33.60px; word-wrap: break-word;">${{number_format((float)($pos_sales_summary ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                      <div id="ss-sales" style="align-self: stretch; color: #030712; font-size: 28px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 33.60px; word-wrap: break-word;">${{number_format((float)($pos_sales_summary ?? 0), $general_setting->decimal, '.', ',')}}</div>
                     </div>
                     
                     <!-- Transactions and Margin Row -->
@@ -1578,7 +1580,7 @@ nav.navbar .badge.notification-number {
                         <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex;">
                           <div style="flex: 1 1 0; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Transactions</div>
                         </div>
-                        <div style="align-self: stretch; color: #030712; font-size: 28px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 33.60px; word-wrap: break-word;">{{number_format((float)($pos_transactions_count ?? 0), 0, '.', ',')}}</div>
+                        <div id="ss-transactions" style="align-self: stretch; color: #030712; font-size: 28px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 33.60px; word-wrap: break-word;">{{number_format((float)($pos_transactions_count ?? 0), 0, '.', ',')}}</div>
                       </div>
                       
                       <!-- Margin Card -->
@@ -1586,7 +1588,7 @@ nav.navbar .badge.notification-number {
                         <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex;">
                           <div style="flex: 1 1 0; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">Margin</div>
                         </div>
-                        <div style="align-self: stretch; color: #030712; font-size: 28px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 33.60px; word-wrap: break-word;">${{number_format((float)($pos_margin ?? 0), $general_setting->decimal, '.', ',')}}</div>
+                        <div id="ss-margin" style="align-self: stretch; color: #030712; font-size: 28px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 33.60px; word-wrap: break-word;">${{number_format((float)($pos_margin ?? 0), $general_setting->decimal, '.', ',')}}</div>
                       </div>
                     </div>
                   </div>
@@ -2411,6 +2413,157 @@ nav.navbar .badge.notification-number {
             applyTimeframe(parseInt(days));
         }
     });
+
+    // Dashboard Data Object
+    const dashboardData = {
+        paymentMethods: {
+            retail: {
+                total: {{ $total_payment_methods_amount ?? 0 }},
+                transactions: {{ $total_payment_methods_transactions ?? 0 }},
+                cash: {{ $cash_amount ?? 0 }},
+                cards: {{ $cards_amount ?? 0 }},
+                qr: {{ $qr_amount ?? 0 }},
+                credit: {{ $credit_iou_amount ?? 0 }},
+                wallet: {{ $wallet_amount ?? 0 }},
+                others: {{ $others_amount ?? 0 }}
+            },
+            digital: {
+                total: {{ $digital_items_sales ?? 0 }},
+                transactions: {{ $digital_transactions_count ?? 0 }},
+                cash: 0,
+                cards: 0,
+                qr: 0,
+                credit: 0,
+                wallet: {{ $digital_items_sales ?? 0 }},
+                others: 0
+            },
+            combined: {
+                total: {{ $combined_payment_methods_amount ?? (($total_payment_methods_amount ?? 0) + ($digital_items_sales ?? 0)) }},
+                transactions: {{ $combined_payment_methods_transactions ?? (($total_payment_methods_transactions ?? 0) + ($digital_transactions_count ?? 0)) }},
+                cash: {{ $combined_cash_amount ?? ($cash_amount ?? 0) }},
+                cards: {{ $combined_cards_amount ?? ($cards_amount ?? 0) }},
+                qr: {{ $combined_qr_amount ?? ($qr_amount ?? 0) }},
+                credit: {{ $combined_credit_iou_amount ?? ($credit_iou_amount ?? 0) }},
+                wallet: {{ $combined_wallet_amount ?? (($wallet_amount ?? 0) + ($digital_items_sales ?? 0)) }},
+                others: {{ $combined_others_amount ?? ($others_amount ?? 0) }}
+            }
+        },
+        salesSummary: {
+            retail: {
+                sales: {{ $pos_sales_summary ?? 0 }},
+                transactions: {{ $pos_transactions_count ?? 0 }},
+                margin: {{ $pos_margin ?? 0 }}
+            },
+            digital: {
+                sales: {{ $digital_sales_summary ?? 0 }},
+                transactions: {{ $digital_transactions_count ?? 0 }},
+                margin: {{ $digital_margin ?? 0 }}
+            },
+            combined: {
+                sales: {{ $combined_sales_summary ?? (($pos_sales_summary ?? 0) + ($digital_sales_summary ?? 0)) }},
+                transactions: {{ $combined_transactions_count ?? (($pos_transactions_count ?? 0) + ($digital_transactions_count ?? 0)) }},
+                margin: {{ $combined_margin ?? (($pos_margin ?? 0) + ($digital_margin ?? 0)) }}
+            }
+        }
+    };
+
+    // Helper to format currency
+    function formatCurrency(value) {
+        return formatPriceWithCommas(value, {{ $general_setting->decimal }}, true);
+    }
+    
+    // Helper to format number
+    function formatNumber(value) {
+        return new Intl.NumberFormat('en-US').format(value);
+    }
+
+    // Tab Styling Helper
+    function updateTabStyles(activeTabId, allTabIds) {
+        allTabIds.forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            
+            if (id === activeTabId) {
+                // Active Style
+                el.style.background = 'white';
+                el.style.boxShadow = '0px 1px 2px rgba(0, 0, 0, 0.10)';
+                el.style.opacity = '1';
+                el.style.outline = '1px #F5F5F5 solid';
+                el.style.outlineOffset = '-1px';
+            } else {
+                // Inactive Style
+                el.style.background = 'transparent';
+                el.style.boxShadow = 'none';
+                el.style.opacity = '0.80';
+                el.style.outline = 'none';
+            }
+        });
+    }
+
+    // Payment Method Tab Switcher
+    window.switchPaymentMethodTab = function(tabName) {
+        const data = dashboardData.paymentMethods[tabName];
+        if (!data) return;
+        
+        // Update Total & Transactions
+        $('#pm-total-amount').text(formatCurrency(data.total));
+        $('#pm-transactions-count').text(formatNumber(data.transactions) + ' transactions');
+        
+        // Update Breakdown Values
+        $('#pm-val-cash').text(formatCurrency(data.cash));
+        $('#pm-val-cards').text(formatCurrency(data.cards));
+        $('#pm-val-qr').text(formatCurrency(data.qr));
+        $('#pm-val-credit').text(formatCurrency(data.credit));
+        $('#pm-val-wallet').text(formatCurrency(data.wallet));
+        $('#pm-val-others').text(formatCurrency(data.others));
+        
+        // Update Progress Bars
+        const maxVal = Math.max(data.cash, data.cards, data.qr, data.credit, data.wallet, data.others);
+        if (maxVal > 0) {
+            $('#pm-bar-cash').css('width', (data.cash / maxVal * 100) + '%');
+            $('#pm-bar-cards').css('width', (data.cards / maxVal * 100) + '%');
+            $('#pm-bar-qr').css('width', (data.qr / maxVal * 100) + '%');
+            $('#pm-bar-wallet').css('width', (data.wallet / maxVal * 100) + '%');
+            // Check if others/credit bars exist/are visible (initially hidden/small)
+            // They are using same class logic, just updating widths
+            $('#pm-bar-credit').css('width', (data.credit / maxVal * 100) + '%');
+            $('#pm-bar-others').css('width', (data.others / maxVal * 100) + '%');
+        } else {
+            $('#pm-bar-cash, #pm-bar-cards, #pm-bar-qr, #pm-bar-wallet, #pm-bar-credit, #pm-bar-others').css('width', '0%');
+        }
+
+        // Update Tab Styles
+        let activeId = 'pm-tab-all';
+        if (tabName === 'retail') activeId = 'pm-tab-retail';
+        if (tabName === 'digital') activeId = 'pm-tab-digital';
+        
+        updateTabStyles(activeId, ['pm-tab-all', 'pm-tab-retail', 'pm-tab-digital']);
+    };
+
+    // Sales Summary Tab Switcher
+    window.switchSalesSummaryTab = function(tabName) {
+        const data = dashboardData.salesSummary[tabName];
+        if (!data) return;
+        
+        // Update Content
+        $('#ss-sales').text(formatCurrency(data.sales));
+        $('#ss-transactions').text(formatNumber(data.transactions));
+        $('#ss-margin').text(formatCurrency(data.margin));
+        
+        // Update Tab Styles
+        let activeId = 'ss-tab-retail';
+        if (tabName === 'digital') activeId = 'ss-tab-digital';
+        if (tabName === 'combined') activeId = 'ss-tab-combined';
+        
+        updateTabStyles(activeId, ['ss-tab-retail', 'ss-tab-digital', 'ss-tab-combined']);
+    };
+
+    // Initialize Default States
+    // Payment Methods: All (Combined) is default in HTML structure but let's ensure
+    // Sales Summary: Retail is default in HTML structure (I think I made Retail default style-wise)
+    // Actually in my HTML replacement I gave 'All' the active style for PM, and 'Retail' the active style for SS.
+    // So logic matches.
+
 
     // Update chart dropdowns when main timeframe changes
     function updateChartDropdowns() {
