@@ -14,7 +14,7 @@
                     <div class="card-body">
                         <p class="italic"><small>{{__('db.The field labels marked with * are required input fields')}}.</small></p>
                         {!! Form::open(['route' => 'setting.posStore', 'method' => 'post']) !!}
-                            <div class="row">
+                            <div class="row align-items-end">
                                 <div class="col-md-3">
                                     <div class="form-group">
                                         <label>{{__('db.Default Customer')}} *</label>

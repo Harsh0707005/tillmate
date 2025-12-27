@@ -1150,7 +1150,7 @@ nav.navbar .badge.notification-number {
           @endif
           
           <div class="col-md-12" id="welcomeSection" @if(isset($showQuickSetup) && $showQuickSetup && !isset($_COOKIE['quickSetupHidden'])) style="display: none;" @endif>
-            <div class="welcome-section-container" style="display: flex; flex-direction: column; gap: 20px; padding: 20px; align-items: flex-start; justify-content: center;">
+            <div class="welcome-section-container" style="display: flex; flex-direction: row; gap: 20px; padding: 20px; align-items: flex-start; justify-content: center;">
               <div class="welcome-text-section" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; width: 100%;">
                 <h3 class="welcome-heading" style="color: #030712; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 28px; font-weight: 500; line-height: 1.2; letter-spacing: -0.56px; margin: 0; text-transform: capitalize;">
                   Welcome back, {{ explode(' ', Auth::user()->name)[0] }}!

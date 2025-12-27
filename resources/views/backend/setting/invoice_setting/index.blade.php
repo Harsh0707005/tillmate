@@ -1446,7 +1446,7 @@
     .pos-settings-form-row {
         display: flex;
         gap: 24px;
-        align-items: flex-start;
+        align-items: flex-end;
         width: 100%;
         flex-wrap: wrap;
     }
