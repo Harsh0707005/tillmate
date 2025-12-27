@@ -4346,7 +4346,13 @@ class ReportController extends Controller
 
     public function customerReport(Request $request)
     {
+        $lims_customer_list = Customer::where('is_active', true)->get();
         $customer_id = $request->input('customer_id');
+
+        if(!$customer_id && count($lims_customer_list)) {
+            $customer_id = $lims_customer_list[0]->id;
+        }
+
         if($request->input('start_date')) {
             $start_date = $request->input('start_date');
             $end_date = $request->input('end_date');
@@ -4355,7 +4361,7 @@ class ReportController extends Controller
             $start_date = date("Y-m-d", strtotime(date('Y-m-d', strtotime('-1 year', strtotime(date('Y-m-d') )))));
             $end_date = date("Y-m-d");
         }
-        $lims_customer_list = Customer::where('is_active', true)->get();
+
         return view('backend.report.customer_report',compact('start_date', 'end_date', 'customer_id', 'lims_customer_list'));
     }
 

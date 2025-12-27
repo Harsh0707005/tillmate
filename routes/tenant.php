@@ -551,7 +551,7 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
                     Route::post('biller-sale-data','billerSaleData');
                     Route::post('biller-quotation-data','billerQuotationData');
                     Route::post('biller-payment-data','billerPaymentData');
-                    Route::post('customer_report', 'customerReport')->name('report.customer');
+                    Route::match(['get', 'post'], 'customer_report', 'customerReport')->name('report.customer');
                     Route::post('customer-sale-data', 'customerSaleData');
                     Route::post('customer-payment-data', 'customerPaymentData');
                     Route::post('customer-quotation-data', 'customerQuotationData');

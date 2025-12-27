@@ -605,7 +605,7 @@
                 @endif
                 @if($customer_report_active)
                 <li id="customer-report-menu">
-                <a id="customer-report-link" href="">Customer Report</a>
+                <a href="{{route('report.customer')}}">Customer Report</a>
                 </li>
                 @endif
                 @if($supplier_report_active)
