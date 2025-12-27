@@ -22,41 +22,90 @@
         </div>
 
         @if(count($lims_customer_list))
-        <!-- Filters -->
+        <!-- Filters & Controls -->
         <div class="report-nav-container">
-            {!! Form::open(['route' => 'report.customer', 'method' => 'post', 'id' => 'report-filter-form', 'class' => 'report-filter-form']) !!}
-            <div class="report-filter-group">
-                <!-- Date Range -->
-                <div class="report-nav-date">
-                    <span class="report-nav-date-icon">
+            <div class="report-nav-left">
+                {!! Form::open(['route' => 'report.customer', 'method' => 'post', 'id' => 'report-filter-form', 'class' => 'report-filter-form']) !!}
+                <div class="report-filter-group">
+                    <!-- Date Range -->
+                    <div class="report-nav-date">
+                        <span class="report-nav-date-icon">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12.6667 2.66666H3.33333C2.59695 2.66666 2 3.26361 2 4V13.3333C2 14.0697 2.59695 14.6667 3.33333 14.6667H12.6667C13.403 14.6667 14 14.0697 14 13.3333V4C14 3.26361 13.403 2.66666 12.6667 2.66666Z" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M10.6667 1.33334V4" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M5.33331 1.33334V4" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 6.66666H14" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <input type="text" class="daterangepicker-field report-nav-date-input" value="{{$start_date}} To {{$end_date}}" required />
+                        <input type="hidden" name="start_date" value="{{$start_date}}" />
+                        <input type="hidden" name="end_date" value="{{$end_date}}" />
+                    </div>
+
+                    <!-- Customer Select -->
+                    <div class="report-nav-select">
+                        <span class="report-nav-select-icon">
+                            <i class="dripicons-user"></i>
+                        </span>
+                        <input type="hidden" name="customer_id_hidden" value="{{$customer_id}}" />
+                        <select id="customer_id" name="customer_id" class="selectpicker" data-live-search="true" data-live-search-style="begins" title="{{__('db.Choose Customer')}}...">
+                            @foreach($lims_customer_list as $customer)
+                            <option value="{{$customer->id}}">{{$customer->name}} ({{$customer->phone_number}})</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <button type="submit" class="report-submit-btn">Submit</button>
+                </div>
+                {!! Form::close() !!}
+            </div>
+
+            <div class="report-nav-right">
+                <!-- Search Input -->
+                <div class="report-nav-search">
+                    <span class="report-nav-search-icon">
                         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12.6667 2.66666H3.33333C2.59695 2.66666 2 3.26361 2 4V13.3333C2 14.0697 2.59695 14.6667 3.33333 14.6667H12.6667C13.403 14.6667 14 14.0697 14 13.3333V4C14 3.26361 13.403 2.66666 12.6667 2.66666Z" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M10.6667 1.33334V4" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M5.33331 1.33334V4" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M2 6.66666H14" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="7.37593" cy="7.37593" r="4.70796" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M13.3415 13.339L10.707 10.7046" stroke="black" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </span>
-                    <input type="text" class="daterangepicker-field report-nav-date-input" value="{{$start_date}} To {{$end_date}}" required />
-                    <input type="hidden" name="start_date" value="{{$start_date}}" />
-                    <input type="hidden" name="end_date" value="{{$end_date}}" />
+                    <input type="text" class="report-nav-search-input" placeholder="{{__('db.Search')}} report...">
                 </div>
 
-                <!-- Customer Select -->
-                <div class="report-nav-select">
-                    <span class="report-nav-select-icon">
-                        <i class="dripicons-user"></i>
-                    </span>
-                    <input type="hidden" name="customer_id_hidden" value="{{$customer_id}}" />
-                    <select id="customer_id" name="customer_id" class="selectpicker" data-live-search="true" data-live-search-style="begins" title="{{__('db.Choose Customer')}}...">
-                        @foreach($lims_customer_list as $customer)
-                        <option value="{{$customer->id}}">{{$customer->name}} ({{$customer->phone_number}})</option>
-                        @endforeach
-                    </select>
+                <!-- Export Dropdown -->
+                <div class="report-nav-dropdown report-export-container">
+                    <button class="report-nav-dropdown-btn" type="button" id="report-export-btn">
+                        <span class="report-nav-dropdown-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 14.1667V2.5" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.6667 17.5007H3.33337" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M14.1667 10L9.99919 14.1675L5.83252 10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="report-nav-dropdown-text">Export/Print List</span>
+                        <span class="report-nav-dropdown-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <!-- Export Dropdown Menu -->
+                    <div class="report-export-dropdown" id="report-export-dropdown">
+                        <div class="report-export-option" data-export="pdf">
+                            <span class="report-export-icon"><i class="fa fa-file-pdf-o"></i></span>
+                            <span class="report-export-text">Export as .PDF</span>
+                        </div>
+                        <div class="report-export-option" data-export="csv">
+                            <span class="report-export-icon"><i class="fa fa-file-text-o"></i></span>
+                            <span class="report-export-text">Export as .CSV</span>
+                        </div>
+                        <div class="report-export-option" data-export="print">
+                            <span class="report-export-icon"><i class="fa fa-print"></i></span>
+                            <span class="report-export-text">Print Report</span>
+                        </div>
+                    </div>
                 </div>
-
-                <button type="submit" class="report-submit-btn">Submit</button>
             </div>
-            {!! Form::close() !!}
         </div>
 
         <!-- Custom Tabs -->
@@ -94,7 +143,7 @@
                                 <th>{{__('db.grand total')}}</th>
                                 <th>{{__('db.Paid')}}</th>
                                 <th>{{__('db.Due')}}</th>
-                                <th>{{__('db.Status')}}</th>
+                                <th>Status</th>
                             </tr>
                         </thead> 
                         <tfoot class="tfoot active">
@@ -158,7 +207,7 @@
                                 <th>{{__('db.Supplier')}}</th>
                                 <th>{{__('db.product')}} ({{__('db.qty')}})</th>
                                 <th>{{__('db.grand total')}}</th>
-                                <th>{{__('db.Status')}}</th>
+                                <th>Status</th>
                             </tr>
                         </thead>
                         <tfoot class="tfoot active">
@@ -219,6 +268,29 @@
         </div>
         @endif
     </div>
+
+        @if(count($lims_customer_list))
+        <!-- Pagination Container -->
+        <div class="report-pagination-container">
+            <div class="report-pagination-left">
+                <span class="report-pagination-info"></span>
+            </div>
+            <div class="report-pagination-middle">
+                <!-- Pagination buttons moved here by JS -->
+            </div>
+            <div class="report-pagination-right">
+                <div class="report-pagination-rows">
+                    <span class="report-pagination-rows-text">10 data per row</span>
+                    <span class="report-pagination-rows-arrow">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </div>
+            </div>
+        </div>
+        @endif
+    </div>
 </section>
 
 @endsection
@@ -237,7 +309,11 @@
     .report-page-title { font-family: 'Public Sans', sans-serif; font-size: 24px; font-weight: 700; color: var(--text-dark); margin: 0; }
     
     /* Filter Bar Styles */
-    .report-filter-form { background: #fff; padding: 16px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    .report-nav-container { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .report-nav-left { flex: 1; min-width: 0; }
+    .report-nav-right { display: flex; align-items: center; gap: 12px; }
+
+    .report-filter-form { background: #fff; padding: 16px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 1px 2px rgba(0,0,0,0.05); width: fit-content; }
     .report-filter-group { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     
     .report-nav-date, .report-nav-select {
@@ -247,6 +323,31 @@
     
     .report-nav-date-input { border: none; outline: none; width: 100%; font-size: 13px; font-family: 'Inter', sans-serif; color: var(--text-dark); background: transparent; }
     .report-nav-date-icon, .report-nav-select-icon { margin-right: 10px; color: var(--text-dark); display: flex; align-items: center; }
+
+    /* Search & Export Controls */
+    .report-nav-search { position: relative; width: 240px; }
+    .report-nav-search-input { width: 100%; height: 40px; padding: 0 12px 0 40px; border-radius: 8px; border: 1px solid var(--border-color); font-family: 'Inter', sans-serif; font-size: 13px; color: var(--text-dark); outline: none; transition: all 0.2s; }
+    .report-nav-search-input:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(45, 113, 248, 0.1); }
+    .report-nav-search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-gray); pointer-events: none; }
+
+    .report-nav-dropdown { position: relative; }
+    .report-nav-dropdown-btn { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; background: #fff; border: 1px solid var(--border-color); border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: var(--text-dark); cursor: pointer; transition: all 0.2s; }
+    .report-nav-dropdown-btn:hover, .report-nav-dropdown.active .report-nav-dropdown-btn { border-color: var(--primary-color); background: #F8FAFC; }
+    .report-export-dropdown { position: absolute; top: 100%; right: 0; margin-top: 8px; width: 200px; background: #fff; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); display: none; z-index: 10; padding: 4px; }
+    .report-nav-dropdown.active .report-export-dropdown { display: block; }
+    .report-export-option { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 6px; cursor: pointer; transition: all 0.2s; }
+    .report-export-option:hover { background: #F3F4F6; }
+    .report-export-text { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: var(--text-dark); }
+
+    /* Pagination */
+    .report-pagination-container { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; margin-top: 20px; border-top: 1px solid var(--border-color); }
+    .report-pagination-info { font-family: 'Inter', sans-serif; font-size: 13px; color: var(--text-gray); font-weight: 500; }
+    .report-pagination-middle { display: flex; gap: 8px; }
+    .report-pagination-btn { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid var(--border-color); border-radius: 8px; background: #fff; cursor: pointer; transition: all 0.2s; color: var(--text-dark); }
+    .report-pagination-btn:hover:not(:disabled) { border-color: var(--primary-color); color: var(--primary-color); }
+    .report-pagination-btn.active { background: var(--primary-color); border-color: var(--primary-color); color: #fff; }
+    .report-pagination-rows { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--border-color); border-radius: 8px; padding: 0 12px; height: 32px; cursor: pointer; }
+    .report-pagination-rows-text { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: var(--text-dark); }
 
     /* Customizing bootstrap select to match */
     .report-nav-select { padding: 0; position: relative; }
@@ -555,17 +656,17 @@
             {"data": "product"}, {"data": "total_cost"}, {"data": "grand_total"},
             {"data": "paid"}, {"data": "due"}, {"data": "status"}
         ],
-        'language': {
-            'lengthMenu': '_MENU_ {{__("db.records per page")}}',
-            "info":      '<small>{{__("db.Showing")}} _START_ - _END_ (_TOTAL_)</small>',
-            "search":  '{{__("db.Search")}}',
-            'paginate': { 'previous': '<i class="dripicons-chevron-left"></i>', 'next': '<i class="dripicons-chevron-right"></i>' }
-        },
+        // 'language': {
+        //     'lengthMenu': '_MENU_ {{__("db.records per page")}}',
+        //     "info":      '<small>{{__("db.Showing")}} _START_ - _END_ (_TOTAL_)</small>',
+        //     "search":  '{{__("db.Search")}}',
+        //     'paginate': { 'previous': '<i class="dripicons-chevron-left"></i>', 'next': '<i class="dripicons-chevron-right"></i>' }
+        // },
         order:[['1', 'desc']],
         "columnDefs": [ { "orderable": false, "targets": [0, 3, 4, 5, 6, 7, 8, 9] }, { 'render': function(data, type, row, meta){ if(type === 'display'){ data = '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>'; } return data; }, 'checkboxes': { 'selectRow': true, 'selectAllRender': '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>' }, 'targets': [0] } ],
         'select': { style: 'multi',  selector: 'td:first-child'},
         'lengthMenu': [[10, 25, 50, -1], [10, 25, 50, "All"]],
-        dom: '<"row"lfB>rtip',
+        dom: 'rt',
         buttons: commonButtons,
         drawCallback: function (settings) {
             var api = this.api();
@@ -588,12 +689,12 @@
         "processing": true, "serverSide": true,
         "ajax":{ url:"customer-payment-data", data:{ start_date: start_date, end_date: end_date, customer_id: customer_id }, dataType: "json", type:"post" },
         "columns": [ {"data": "key"}, {"data": "date"}, {"data": "reference_no"}, {"data": "sale_reference"}, {"data": "amount"}, {"data": "paying_method"} ],
-        'language': { 'lengthMenu': '_MENU_ {{__("db.records per page")}}', "info": '<small>{{__("db.Showing")}} _START_ - _END_ (_TOTAL_)</small>', "search": '{{__("db.Search")}}', 'paginate': { 'previous': '<i class="dripicons-chevron-left"></i>', 'next': '<i class="dripicons-chevron-right"></i>' } },
+        // 'language': { 'lengthMenu': '_MENU_ {{__("db.records per page")}}', "info": '<small>{{__("db.Showing")}} _START_ - _END_ (_TOTAL_)</small>', "search": '{{__("db.Search")}}', 'paginate': { 'previous': '<i class="dripicons-chevron-left"></i>', 'next': '<i class="dripicons-chevron-right"></i>' } },
         order:[['1', 'desc']],
         "columnDefs": [ { "orderable": false, "targets": [0, 2, 3, 4, 5] }, { 'render': function(data, type, row, meta){ if(type === 'display'){ data = '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>'; } return data; }, 'checkboxes': { 'selectRow': true, 'selectAllRender': '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>' }, 'targets': [0] } ],
         'select': { style: 'multi',  selector: 'td:first-child'},
         'lengthMenu': [[10, 25, 50, -1], [10, 25, 50, "All"]],
-        dom: '<"row"lfB>rtip',
+        dom: 'rt',
         buttons: commonButtons,
         drawCallback: function () {
             var api = this.api();
@@ -615,12 +716,12 @@
         "processing": true, "serverSide": true,
         "ajax":{ url:"customer-quotation-data", data:{ start_date: start_date, end_date: end_date, customer_id: customer_id }, dataType: "json", type:"post" },
         "columns": [ {"data": "key"}, {"data": "date"}, {"data": "reference_no"}, {"data": "warehouse"}, {"data": "supplier"}, {"data": "product"}, {"data": "grand_total"}, {"data": "status"} ],
-         'language': { 'lengthMenu': '_MENU_ {{__("db.records per page")}}', "info": '<small>{{__("db.Showing")}} _START_ - _END_ (_TOTAL_)</small>', "search": '{{__("db.Search")}}', 'paginate': { 'previous': '<i class="dripicons-chevron-left"></i>', 'next': '<i class="dripicons-chevron-right"></i>' } },
+         // 'language': { 'lengthMenu': '_MENU_ {{__("db.records per page")}}', "info": '<small>{{__("db.Showing")}} _START_ - _END_ (_TOTAL_)</small>', "search": '{{__("db.Search")}}', 'paginate': { 'previous': '<i class="dripicons-chevron-left"></i>', 'next': '<i class="dripicons-chevron-right"></i>' } },
         order:[['1', 'desc']],
         "columnDefs": [ { "orderable": false, "targets": [0, 3, 4, 5, 6, 7] }, { 'render': function(data, type, row, meta){ if(type === 'display'){ data = '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>'; } return data; }, 'checkboxes': { 'selectRow': true, 'selectAllRender': '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>' }, 'targets': [0] } ],
         'select': { style: 'multi',  selector: 'td:first-child'},
         'lengthMenu': [[10, 25, 50, -1], [10, 25, 50, "All"]],
-        dom: '<"row"lfB>rtip',
+        dom: 'rt',
         buttons: commonButtons,
         drawCallback: function () {
             var api = this.api();
@@ -642,12 +743,12 @@
         "processing": true, "serverSide": true,
         "ajax":{ url:"customer-return-data", data:{ start_date: start_date, end_date: end_date, customer_id: customer_id }, dataType: "json", type:"post" },
         "columns": [ {"data": "key"}, {"data": "date"}, {"data": "reference_no"}, {"data": "warehouse"}, {"data": "biller"}, {"data": "product"}, {"data": "grand_total"} ],
-        'language': { 'lengthMenu': '_MENU_ {{__("db.records per page")}}', "info": '<small>{{__("db.Showing")}} _START_ - _END_ (_TOTAL_)</small>', "search": '{{__("db.Search")}}', 'paginate': { 'previous': '<i class="dripicons-chevron-left"></i>', 'next': '<i class="dripicons-chevron-right"></i>' } },
+        // 'language': { 'lengthMenu': '_MENU_ {{__("db.records per page")}}', "info": '<small>{{__("db.Showing")}} _START_ - _END_ (_TOTAL_)</small>', "search": '{{__("db.Search")}}', 'paginate': { 'previous': '<i class="dripicons-chevron-left"></i>', 'next': '<i class="dripicons-chevron-right"></i>' } },
         order:[['1', 'desc']],
         "columnDefs": [ { "orderable": false, "targets": [0, 3, 4, 5] }, { 'render': function(data, type, row, meta){ if(type === 'display'){ data = '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>'; } return data; }, 'checkboxes': { 'selectRow': true, 'selectAllRender': '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>' }, 'targets': [0] } ],
         'select': { style: 'multi',  selector: 'td:first-child'},
         'lengthMenu': [[10, 25, 50, -1], [10, 25, 50, "All"]],
-        dom: '<"row"lfB>rtip',
+        dom: 'rt',
         buttons: commonButtons,
         drawCallback: function () {
             var api = this.api();
@@ -661,6 +762,91 @@
                     $container.append(getReturnCardHtml(row));
                 });
             }
+        }
+    });
+
+    /* --- Shared UI Logic for Search, Export & Pagination --- */
+
+    var tables = {
+        '#customer-sale': $('#sale-table').DataTable(),
+        '#customer-payments': $('#payment-table').DataTable(),
+        '#customer-quotation': $('#quotation-table').DataTable(),
+        '#customer-return': $('#return-table').DataTable()
+    };
+    var currentTab = '#customer-sale';
+
+    // Track active tab
+    $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+        currentTab = $(e.target).attr('href');
+        var api = tables[currentTab];
+        if(api) {
+            // Re-draw to update pagination view for the new tab
+             updatePagination(api);
+             api.columns.adjust().draw('page'); // Ensure columns align
+        }
+    });
+
+    // Custom Search
+    $('.report-nav-search-input').on('keyup', function() {
+        var api = tables[currentTab];
+        if(api) {
+            api.search(this.value).draw();
+        }
+    });
+
+    // Custom Export
+    $('#report-export-btn').on('click', function(e) {
+        e.stopPropagation();
+        $(this).parent().toggleClass('active');
+    });
+    
+    $(document).on('click', function() { $('.report-nav-dropdown').removeClass('active'); });
+
+    $('.report-export-option').on('click', function() {
+        var type = $(this).data('export');
+        var api = tables[currentTab];
+        if(api) {
+            if(type === 'pdf') api.button(0).trigger();
+            else if(type === 'csv') api.button(1).trigger();
+            else if(type === 'print') api.button(2).trigger();
+        }
+        $('.report-nav-dropdown').removeClass('active');
+    });
+
+    // Shared Pagination Update
+    function updatePagination(api) {
+        var info = api.page.info();
+        $('.report-pagination-info').html('Showing ' + (info.start + 1) + ' - ' + info.end + ' (' + info.recordsTotal + ')');
+        
+        var prevDisabled = info.page === 0 ? 'disabled' : '';
+        var nextDisabled = info.page === info.pages - 1 ? 'disabled' : '';
+        
+        var html = '<button class="report-pagination-btn prev" ' + prevDisabled + '><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+        
+        $('.report-pagination-middle').html(html + '<button class="report-pagination-btn next" ' + nextDisabled + '><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
+        
+        $('.report-pagination-btn.prev').on('click', function() { api.page('previous').draw('page'); });
+        $('.report-pagination-btn.next').on('click', function() { api.page('next').draw('page'); });
+
+        // Update rows per page text
+        $('.report-pagination-rows-text').text(info.length + ' data per row');
+    }
+
+    // Rows per page dropdown
+    $('.report-pagination-rows').on('click', function(e) {
+         var api = tables[currentTab];
+         var currentLen = api.page.len();
+         var nextLen = currentLen === 10 ? 25 : (currentLen === 25 ? 50 : (currentLen === 50 ? 100 : 10));
+         api.page.len(nextLen).draw();
+    });
+
+    // Global listener for ALL tables on this page to update pagination if they are active
+    $('table.dataTable').on('draw.dt', function () {
+        var api = $(this).DataTable();
+        // Identify which tab satisfies this table
+        var tabId = '#' + $(this).closest('.tab-pane').attr('id');
+        if(tabId === currentTab) {
+            updatePagination(api);
         }
     });
 
