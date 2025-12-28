@@ -84,22 +84,22 @@
         /* Slideshow styles */
         .slideshow-container {
             position: absolute;
-            left: -36px;
-            top: 158px;
-            width: 810px;
-            height: 901px;
+            left: -5%;
+            top: 15%;
+            width: 115%;
+            bottom: 0;
             overflow: hidden;
             z-index: 1;
         }
         .slideshow-wrapper {
             display: flex;
-            width: 3240px;
-            height: 901px;
+            width: 400%; /* 4 slides × 100% */
+            height: 100%;
             transition: transform 0.8s ease-in-out;
         }
         .slide {
-            width: 810px;
-            height: 901px;
+            width: 25%; /* 100% / 4 slides */
+            height: 100%;
             flex-shrink: 0;
             display: flex;
             align-items: center;
@@ -108,8 +108,8 @@
         .slide img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            object-position: center;
+            object-fit: contain;
+            object-position: bottom;
         }
         .carousel-dots {
             align-self: stretch;
@@ -669,10 +669,10 @@
         <div class="right-panel">
             <div class="slideshow-container">
                 <div class="slideshow-wrapper" id="slideshowWrapper">
-                    <div class="slide">
+                    <div class="slide" style="object-fit: contain !important;">
                         <img src="https://{{ env('CENTRAL_DOMAIN') }}/landlord/images/logo/login_works_online_offline.png" alt="Works online + offline">
                     </div>
-                    <div class="slide">
+                    <div class="slide" style="object-fit: contain !important;">
                         <img src="https://{{ env('CENTRAL_DOMAIN') }}/landlord/images/logo/login_unified_payments.png" alt="Unified payments">
                     </div>
                     <div class="slide">
@@ -1023,7 +1023,8 @@
             const totalSlides = slides.length;
             
             function updateSlide(index) {
-                slideshowWrapper.style.transform = `translateX(-${index * 810}px)`;
+                // Use percentage-based transform (each slide is 25% of wrapper width)
+                slideshowWrapper.style.transform = `translateX(-${index * 25}%)`;
                 
                 heroTitle.style.opacity = '0';
                 setTimeout(function() {
