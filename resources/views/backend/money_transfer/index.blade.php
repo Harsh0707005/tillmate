@@ -4,367 +4,594 @@
 <x-error-message key="not_permitted" />
 
 <style>
-/* ==================== PAGE HEADER STYLES ==================== */
+/* ==================== MONEY TRANSFER PAGE STYLES ==================== */
+
+/* Page Header */
 .money-transfer-page-header {
     display: flex;
-    justify-content: space-between;
+    padding: 20px;
     align-items: center;
-    padding: 16px 0;
-    margin-bottom: 16px;
+    gap: 20px;
+    align-self: stretch;
+    margin-bottom: 0;
 }
 
 .money-transfer-page-title {
-    font-size: 24px;
-    font-weight: 600;
-    color: #030712;
-    margin: 0;
-}
-
-.money-transfer-add-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 10px 20px;
-    font-size: 14px;
+    align-self: stretch;
+    color: var(--text-black-900, #000);
+    font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 28px;
+    font-style: normal;
     font-weight: 500;
-    border-radius: 8px;
-    background: #030712;
-    color: #fff;
-    border: none;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    line-height: 120%;
+    letter-spacing: -0.56px;
+    margin: 0;
+    flex: 1;
 }
 
-.money-transfer-add-btn:hover {
-    background: #1f2937;
-    color: #fff;
-}
-
-/* ==================== NAVIGATION CONTAINER STYLES ==================== */
-.money-transfer-nav-container {
+.money-transfer-header-buttons {
     display: flex;
-    justify-content: flex-end;
     align-items: center;
-    padding: 12px 0;
-    margin-bottom: 16px;
     gap: 12px;
 }
 
+.money-transfer-add-btn {
+    display: flex;
+    height: 40px;
+    padding: 0 20px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border-radius: 10px;
+    border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+    background: var(--Primary-500---Base, #2D71F8);
+    box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+    color: var(--Greyscale-0, #FFF) !important;
+    text-align: center;
+    font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.14px;
+    border: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.money-transfer-add-btn:hover {
+    background: #1e5fd8;
+    box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    color: var(--Greyscale-0, #FFF);
+    text-decoration: none;
+}
+
+/* Money Transfer Navigation Container */
+.money-transfer-nav-container {
+    display: flex;
+    padding: 0 20px 16px 20px;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+}
+
+/* Money Transfer Navigation Left Side (Search) */
+.money-transfer-nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Money Transfer Navigation Right Side (Show Row + Export) */
 .money-transfer-nav-right {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
-/* Search Input */
-.money-transfer-nav-search {
-    display: flex;
-    align-items: center;
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    padding: 8px 12px;
-    min-width: 280px;
-}
-
-.money-transfer-nav-search-icon {
-    display: flex;
-    align-items: center;
-    margin-right: 8px;
-    color: #6b7280;
-}
-
-.money-transfer-nav-search-input {
-    border: none;
-    outline: none;
-    background: transparent;
-    font-size: 14px;
-    color: #030712;
-    width: 100%;
-}
-
-.money-transfer-nav-search-input::placeholder {
-    color: #9ca3af;
-}
-
-/* Dropdown Buttons */
+/* Money Transfer Navigation Dropdown Container */
 .money-transfer-nav-dropdown {
     position: relative;
 }
 
+/* Money Transfer Navigation Dropdown Button */
 .money-transfer-nav-dropdown-btn {
     display: flex;
+    height: 40px;
+    padding: 0 20px;
+    justify-content: center;
     align-items: center;
     gap: 8px;
-    padding: 8px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--Greyscale-100, #E5E7EB);
+    background: var(--bg-white-0, #FFF);
+    box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+    color: var(--Greyscale-900, #030712);
+    text-align: center;
+    font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 14px;
+    font-style: normal;
     font-weight: 500;
-    color: #030712;
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
+    line-height: normal;
+    letter-spacing: -0.14px;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .money-transfer-nav-dropdown-btn:hover {
-    background: #f9fafb;
-    border-color: #d1d5db;
+    background: var(--Greyscale-50, #F3F4F6);
+    border-color: var(--Greyscale-200, #D1D5DB);
 }
 
-.money-transfer-nav-dropdown-icon,
-.money-transfer-nav-dropdown-arrow {
+.money-transfer-nav-dropdown-btn:focus {
+    outline: none;
+    border-color: var(--Greyscale-200, #D1D5DB);
+    box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset, 0 0 0 3px rgba(45, 113, 248, 0.1);
+}
+
+/* Dropdown Icon */
+.money-transfer-nav-dropdown-icon {
     display: flex;
+    width: 20px;
+    height: 20px;
+    justify-content: center;
     align-items: center;
+    flex-shrink: 0;
 }
 
+.money-transfer-nav-dropdown-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Dropdown Text */
 .money-transfer-nav-dropdown-text {
     white-space: nowrap;
+}
+
+/* Dropdown Arrow */
+.money-transfer-nav-dropdown-arrow {
+    display: flex;
+    width: 20px;
+    height: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.money-transfer-nav-dropdown-arrow svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Show Row Button - Different text color */
+.money-transfer-nav-dropdown-btn-show {
+    color: var(--text-black-900, #000);
+}
+
+/* Money Transfer Navigation Search Container */
+.money-transfer-nav-search {
+    display: flex;
+    width: 300px;
+    height: 40px;
+    padding: 0 12px 0 16px;
+    align-items: center;
+    gap: 8px;
+    border-radius: 10px;
+    border: 1px solid var(--Greyscale-100, #E5E7EB);
+    background: var(--Greyscale-0, #FFF);
+    box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+    position: relative;
+}
+
+/* Search Icon */
+.money-transfer-nav-search-icon {
+    display: flex;
+    width: 16px;
+    height: 16px;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    aspect-ratio: 1/1;
+}
+
+.money-transfer-nav-search-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Search Input */
+.money-transfer-nav-search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--Greyscale-900, #030712);
+    font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.14px;
+    padding: 0;
+}
+
+.money-transfer-nav-search-input::placeholder {
+    color: var(--Greyscale-300, #99A1AF);
+    font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.14px;
+}
+
+.money-transfer-nav-search-input:focus {
+    outline: none;
+}
+
+.money-transfer-nav-search:focus-within {
+    border-color: var(--Greyscale-200, #D1D5DB);
+    box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset, 0 0 0 3px rgba(45, 113, 248, 0.1);
+}
+
+/* Show Row Container */
+.money-transfer-show-row-container {
+    position: relative;
 }
 
 /* Show Row Dropdown */
 .money-transfer-show-row-dropdown {
     display: none;
     position: absolute;
-    top: 100%;
-    left: 0;
-    margin-top: 4px;
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    min-width: 200px;
-    z-index: 100;
-    padding: 8px 0;
+    width: 163px;
+    padding: 8px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    border-radius: 12px;
+    border: 1px solid var(--Greyscale-100, #E5E7EB);
+    background: var(--Greyscale-0, #FFF);
+    box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 1000;
 }
 
 .money-transfer-show-row-dropdown.show {
-    display: block;
+    display: flex;
 }
 
+/* Show Row Option */
 .money-transfer-show-row-option {
     display: flex;
+    height: 36px;
+    padding: 12px;
     align-items: center;
-    gap: 10px;
-    padding: 10px 16px;
+    gap: 8px;
+    align-self: stretch;
+    border-radius: 8px;
+    background: var(--Greyscale-0, #FFF);
     cursor: pointer;
     transition: background 0.2s ease;
 }
 
 .money-transfer-show-row-option:hover {
-    background: #f3f4f6;
+    background: var(--Greyscale-50, #F3F4F6);
 }
 
+/* Show Row Checkmark */
 .money-transfer-show-row-checkmark {
     display: flex;
-    align-items: center;
+    width: 16px;
+    height: 16px;
+    padding: 2.667px;
     justify-content: center;
-    width: 18px;
-    height: 18px;
-    border-radius: 4px;
-    background: #030712;
+    align-items: center;
+    border-radius: 5.333px;
+    background: var(--Primary-500---Base, #2D71F8);
+    flex-shrink: 0;
 }
 
-.money-transfer-show-row-option:not(.active) .money-transfer-show-row-checkmark {
-    background: #e5e7eb;
+.money-transfer-show-row-checkmark svg {
+    width: 10.667px;
+    height: 10.667px;
 }
 
-.money-transfer-show-row-option:not(.active) .money-transfer-show-row-checkmark svg path {
-    stroke: transparent;
-}
-
+/* Show Row Text */
 .money-transfer-show-row-text {
-    font-size: 14px;
-    color: #030712;
+    flex: 1 0 0;
+    color: var(--Greyscale-900, #030712);
+    font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.12px;
+}
+
+/* Show Row Option - Unchecked State */
+.money-transfer-show-row-option.unchecked .money-transfer-show-row-checkmark {
+    background: var(--Greyscale-200, #D1D5DB);
+}
+
+.money-transfer-show-row-option.unchecked .money-transfer-show-row-checkmark svg {
+    display: none;
+}
+
+/* Export Container */
+.money-transfer-export-container {
+    position: relative;
 }
 
 /* Export Dropdown */
 .money-transfer-export-dropdown {
     display: none;
     position: absolute;
-    top: 100%;
+    width: 202px;
+    padding: 8px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    border-radius: 12px;
+    border: 1px solid var(--Greyscale-100, #E5E7EB);
+    background: var(--Greyscale-0, #FFF);
+    box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+    top: calc(100% + 8px);
     right: 0;
-    margin-top: 4px;
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    min-width: 200px;
-    z-index: 100;
-    padding: 8px 0;
+    z-index: 1000;
 }
 
 .money-transfer-export-dropdown.show {
-    display: block;
+    display: flex;
 }
 
+/* Export Option */
 .money-transfer-export-option {
     display: flex;
+    height: 36px;
+    padding: 12px;
     align-items: center;
-    gap: 10px;
-    padding: 10px 16px;
+    gap: 8px;
+    align-self: stretch;
+    border-radius: 8px;
+    background: var(--Greyscale-0, #FFF);
     cursor: pointer;
     transition: background 0.2s ease;
 }
 
 .money-transfer-export-option:hover {
-    background: #f3f4f6;
+    background: var(--Greyscale-50, #F3F4F6);
 }
 
+/* Export Icon */
 .money-transfer-export-icon {
     display: flex;
+    width: 16px;
+    height: 16px;
+    padding: 2px 2.667px;
+    justify-content: center;
     align-items: center;
+    flex-shrink: 0;
 }
 
+.money-transfer-export-icon svg {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+}
+
+/* Specific icon sizes */
+.money-transfer-export-option[data-export="pdf"] .money-transfer-export-icon svg {
+    width: 12px;
+    height: 13px;
+}
+
+.money-transfer-export-option[data-export="xlsx"] .money-transfer-export-icon svg {
+    width: 16.007px;
+    height: 16.007px;
+}
+
+.money-transfer-export-option[data-export="csv"] .money-transfer-export-icon svg {
+    width: 13px;
+    height: 10px;
+}
+
+.money-transfer-export-option[data-export="print"] .money-transfer-export-icon svg {
+    width: 12.158px;
+    height: 12.159px;
+}
+
+/* Export Text */
 .money-transfer-export-text {
-    font-size: 14px;
-    color: #030712;
+    flex: 1 0 0;
+    color: var(--Greyscale-900, #030712);
+    font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.12px;
 }
 
-/* ==================== ACTION MENU STYLES ==================== */
+/* Action Menu Container */
 .money-transfer-action-menu-container {
     position: relative;
+    display: inline-block;
 }
 
 .money-transfer-action-menu-btn {
     display: flex;
-    align-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 6px;
     justify-content: center;
-    width: 36px;
-    height: 36px;
-    border: 1px solid #e5e7eb;
+    align-items: center;
     border-radius: 8px;
-    background: #fff;
+    border: 1px solid var(--Greyscale-100, #E5E7EB);
+    background: #FFF;
+    color: #4B5563;
     cursor: pointer;
     transition: all 0.2s ease;
-    color: #6b7280;
 }
 
 .money-transfer-action-menu-btn:hover {
-    background: #f3f4f6;
-    color: #030712;
+    background: #F3F4F6;
+    color: #111827;
 }
 
+/* Action Menu Dropdown */
 .money-transfer-action-menu-dropdown {
     display: none;
     position: absolute;
-    top: 100%;
-    right: 0;
-    margin-top: 4px;
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    min-width: 180px;
-    z-index: 100;
-    padding: 8px 0;
+    width: 160px;
+    padding: 6px;
+    flex-direction: column;
+    border-radius: 10px;
+    border: 1px solid var(--Greyscale-100, #E5E7EB);
+    background: #FFF;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    top: 0;
+    right: calc(100% + 8px);
+    z-index: 2000;
 }
 
-.money-transfer-action-menu-container:hover .money-transfer-action-menu-dropdown,
 .money-transfer-action-menu-dropdown.show {
-    display: block;
+    display: flex;
 }
 
 .money-transfer-action-menu-option {
     display: flex;
+    padding: 8px 12px;
     align-items: center;
     gap: 10px;
-    padding: 10px 16px;
+    border-radius: 6px;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 500;
     cursor: pointer;
     transition: background 0.2s ease;
-    font-size: 14px;
-    color: #030712;
 }
 
 .money-transfer-action-menu-option:hover {
-    background: #f3f4f6;
+    background: #F3F4F6;
+    color: #111827;
+}
+
+.money-transfer-action-menu-option svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
 }
 
 .money-transfer-action-delete {
-    color: #dc2626;
+    color: #DC2626;
 }
 
 .money-transfer-action-delete:hover {
-    background: #fef2f2;
+    background: #FEF2F2;
+    color: #DC2626;
 }
 
-.money-transfer-delete-form {
-    margin: 0;
+/* Table Responsive Container - No border */
+.table-responsive {
+    border: none !important;
+    box-shadow: none !important;
 }
 
-/* ==================== PAGINATION STYLES ==================== */
-.money-transfer-pagination-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 0;
-    border-top: 1px solid #e5e7eb;
-    margin-top: 16px;
-}
-
-.money-transfer-pagination-left,
-.money-transfer-pagination-middle,
-.money-transfer-pagination-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.money-transfer-pagination-info {
-    font-size: 14px;
-    color: #6b7280;
-}
-
-.money-transfer-pagination-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
+/* Modern Table Design */
+.modern-table {
     background: #fff;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    color: #6b7280;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--Greyscale-100, #E5E7EB);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    position: relative;
 }
 
-.money-transfer-pagination-btn:hover:not(:disabled) {
-    background: #f3f4f6;
+.modern-table tbody td:last-child,
+.modern-table thead th:last-child {
+    overflow: visible;
+}
+
+.modern-table thead {
+    background: #f8f9fa;
+    border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+}
+
+.modern-table thead th {
+    font-weight: 600;
+    font-size: 13px;
     color: #030712;
+    padding: 12px 16px;
+    border: 1px solid var(--Greyscale-100, #E5E7EB);
+    text-transform: none;
+    letter-spacing: 0;
+    vertical-align: middle;
 }
 
-.money-transfer-pagination-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.money-transfer-pagination-rows {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
+.modern-table thead th:not(.not-exported) {
     cursor: pointer;
-    transition: all 0.2s ease;
+    position: relative;
+    user-select: none;
 }
 
-.money-transfer-pagination-rows:hover {
+.modern-table thead th:not(.not-exported):hover {
+    background: #f1f3f5;
+}
+
+.modern-table tbody td {
+    padding: 14px 16px;
+    border: 1px solid var(--Greyscale-100, #E5E7EB);
+    font-size: 14px;
+    color: #374151;
+    vertical-align: middle;
+}
+
+.modern-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.modern-table tbody tr:hover {
     background: #f9fafb;
 }
 
-.money-transfer-pagination-rows-text {
-    font-size: 14px;
-    color: #030712;
+.modern-table tbody tr.selected {
+    background: #eff6ff;
 }
 
-.money-transfer-pagination-rows-arrow {
-    display: flex;
-    align-items: center;
+/* Checkbox styling */
+.modern-table .checkbox {
+    margin: 0;
 }
 
-/* ==================== MOBILE CARDS STYLES ==================== */
+.modern-table .checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #2d71f8;
+}
+
+/* Hide default DataTables elements */
+.dataTables_wrapper .dataTables_filter {
+    display: none !important;
+}
+
+.dataTables_wrapper .dataTables_length {
+    display: none !important;
+}
+
+.dataTables_wrapper .dt-buttons {
+    display: none !important;
+}
+
+/* Mobile Cards */
 .money-transfer-cards-mobile {
     display: none;
     width: 100%;
@@ -505,70 +732,100 @@
         display: block;
     }
     .table-responsive {
-        display: none;
+        display: none !important;
     }
     
-    .money-transfer-page-header,
+    .money-transfer-page-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 16px;
+    }
+    
+    .money-transfer-page-title {
+        font-size: 22px;
+        text-align: left;
+    }
+    
+    .money-transfer-header-buttons {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+    }
+    
+    .money-transfer-add-btn {
+        flex: 1;
+        width: 100%;
+    }
+    
     .money-transfer-nav-container {
         flex-direction: column;
         align-items: stretch;
         gap: 12px;
-        padding-left: 16px;
-        padding-right: 16px;
+        padding: 0 16px 16px 16px;
     }
     
-    .money-transfer-add-btn {
+    .money-transfer-nav-left {
+        width: 100%;
+    }
+    
+    .money-transfer-nav-search {
         width: 100%;
     }
     
     .money-transfer-nav-right {
+        flex-direction: column;
         width: 100%;
-        flex-wrap: wrap;
         gap: 8px;
     }
     
-    .money-transfer-nav-search,
     .money-transfer-nav-dropdown {
         width: 100%;
     }
     
     .money-transfer-nav-dropdown-btn {
         width: 100%;
+        justify-content: center;
+    }
+    
+    .money-transfer-show-row-container {
+        width: 100%;
+    }
+    
+    .money-transfer-export-container {
+        width: 100%;
     }
     
     .money-transfer-show-row-dropdown,
     .money-transfer-export-dropdown {
-        width: calc(100% - 32px);
-        left: 16px;
-        right: 16px;
-    }
-    
-    .money-transfer-pagination-container {
-        flex-direction: column;
-        gap: 12px;
-        padding: 16px;
-    }
-    
-    .money-transfer-pagination-left,
-    .money-transfer-pagination-middle,
-    .money-transfer-pagination-right {
         width: 100%;
-        justify-content: center;
+        right: 0;
+        left: 0;
     }
 }
 </style>
 
-<section>
-    <div class="container-fluid">
-        <!-- Money Transfer Page Header Container -->
+<section style="padding:0;">
+    <div class="container-fluid" style="padding: 0;">
+        <!-- Money Transfer Page Header -->
         <div class="money-transfer-page-header">
             <h1 class="money-transfer-page-title">Money Transfer</h1>
-            <button class="btn money-transfer-add-btn" data-toggle="modal" data-target="#create-money-transfer-modal">+ Add Money Transfer</button>
+            <div class="money-transfer-header-buttons">
+                <button class="money-transfer-add-btn" data-toggle="modal" data-target="#create-money-transfer-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M8 3.33301V12.6663" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3.33325 8H12.6666" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    {{__('db.Add Money Transfer')}}
+                </button>
+            </div>
         </div>
         
-        <!-- Money Transfer Navigation Container -->
+        <!-- Money Transfer Navigation Container - Search/Filter Row -->
         <div class="money-transfer-nav-container">
-            <div class="money-transfer-nav-right">
+            <!-- Left Group: Search -->
+            <div class="money-transfer-nav-left">
                 <!-- Search Input -->
                 <div class="money-transfer-nav-search">
                     <span class="money-transfer-nav-search-icon">
@@ -579,7 +836,10 @@
                     </span>
                     <input type="text" class="money-transfer-nav-search-input" placeholder="Search by reference or account">
                 </div>
-                
+            </div>
+            
+            <!-- Right Group: Show Row and Export -->
+            <div class="money-transfer-nav-right">
                 <!-- Show Row Dropdown -->
                 <div class="money-transfer-nav-dropdown money-transfer-show-row-container">
                     <button class="money-transfer-nav-dropdown-btn money-transfer-nav-dropdown-btn-show" type="button" id="money-transfer-show-row-btn">
@@ -621,7 +881,7 @@
                                     <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="money-transfer-show-row-text">Reference No</span>
+                            <span class="money-transfer-show-row-text">Reference</span>
                         </div>
                         <div class="money-transfer-show-row-option" data-column="from_account">
                             <span class="money-transfer-show-row-checkmark">
@@ -731,7 +991,7 @@
             </div>
         </div>
     </div>
-    
+</section>
     <!-- Money Transfer List Content -->
     <div class="money-transfer-content-section" id="money-transfer-list-content">
     
@@ -859,41 +1119,7 @@
             </tfoot>
         </table>
     </div>
-    
-    <!-- Pagination Container -->
-    <div class="money-transfer-pagination-container">
-        <!-- Left: Page Info -->
-        <div class="money-transfer-pagination-left">
-            <span class="money-transfer-pagination-info">Page 1 of 1</span>
-        </div>
-        
-        <!-- Middle: Pagination Buttons -->
-        <div class="money-transfer-pagination-middle">
-            <button class="money-transfer-pagination-btn money-transfer-pagination-prev" type="button" disabled>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </button>
-            <!-- Page numbers will be dynamically generated -->
-            <button class="money-transfer-pagination-btn money-transfer-pagination-next" type="button">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </button>
-        </div>
-        
-        <!-- Right: Rows Per Page -->
-        <div class="money-transfer-pagination-right">
-            <div class="money-transfer-pagination-rows">
-                <span class="money-transfer-pagination-rows-text">10 data per row</span>
-                <span class="money-transfer-pagination-rows-arrow">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                        <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </div>
-        </div>
-    </div>
+
     </div>
 </section>
 
@@ -1002,62 +1228,115 @@
         card.classList.toggle('expanded');
     }
 
-    // Dropdown Toggle Functions
     $(document).ready(function() {
-        // Show Row Dropdown
+        // --- DROPDOWN HANDLERS ---
+        
+        // Show Row Dropdown Toggle
         $('#money-transfer-show-row-btn').on('click', function(e) {
             e.stopPropagation();
             $('#money-transfer-show-row-dropdown').toggleClass('show');
             $('#money-transfer-export-dropdown').removeClass('show');
+            $('.money-transfer-action-menu-dropdown').removeClass('show');
         });
 
-        // Export Dropdown
+        // Export Dropdown Toggle
         $('#money-transfer-export-btn').on('click', function(e) {
             e.stopPropagation();
             $('#money-transfer-export-dropdown').toggleClass('show');
             $('#money-transfer-show-row-dropdown').removeClass('show');
+            $('.money-transfer-action-menu-dropdown').removeClass('show');
         });
 
-        // Close dropdowns when clicking outside
-        $(document).on('click', function() {
+        // Action Menu Dropdown Toggle
+        $(document).on('click', '.money-transfer-action-menu-btn', function(e) {
+            e.stopPropagation();
+            const dropdown = $(this).next('.money-transfer-action-menu-dropdown');
+            $('.money-transfer-action-menu-dropdown').not(dropdown).removeClass('show');
+            dropdown.toggleClass('show');
             $('#money-transfer-show-row-dropdown').removeClass('show');
             $('#money-transfer-export-dropdown').removeClass('show');
         });
 
-        // Prevent dropdown from closing when clicking inside
-        $('.money-transfer-show-row-dropdown, .money-transfer-export-dropdown').on('click', function(e) {
+        // Close all dropdowns when clicking outside
+        $(document).on('click', function() {
+            $('#money-transfer-show-row-dropdown').removeClass('show');
+            $('#money-transfer-export-dropdown').removeClass('show');
+            $('.money-transfer-action-menu-dropdown').removeClass('show');
+        });
+
+        // Prevent closing when clicking inside specific dropdowns
+        $('.money-transfer-show-row-dropdown, .money-transfer-export-dropdown, .money-transfer-action-menu-dropdown').on('click', function(e) {
             e.stopPropagation();
         });
 
-        // Show Row Options Toggle
+        // --- FILTER & COLUMN VISIBILITY ---
+
         $('.money-transfer-show-row-option').on('click', function() {
-            var column = $(this).data('column');
-            $(this).toggleClass('active');
-            // Add your column visibility logic here
+            var option = $(this);
+            var column = option.data('column');
+            var table = $('#money-transfer-table').DataTable();
+            
+            option.toggleClass('unchecked');
+            
+            var columnMap = {
+                'date': 1,
+                'reference': 2,
+                'from_account': 3,
+                'to_account': 4,
+                'amount': 5,
+                'actions': 6
+            };
+            
+            if (column === 'all') {
+                var show = !option.hasClass('unchecked');
+                if (show) {
+                    $('.money-transfer-show-row-option').removeClass('unchecked');
+                } else {
+                    $('.money-transfer-show-row-option').addClass('unchecked');
+                }
+                table.columns(':gt(0)').visible(show);
+            } else {
+                var columnIndex = columnMap[column];
+                if (columnIndex !== undefined) {
+                    var show = !option.hasClass('unchecked');
+                    table.column(columnIndex).visible(show);
+                    
+                    // Update "Show all" state based on other options
+                    var allChecked = $('.money-transfer-show-row-option[data-column!="all"]:not(.unchecked)').length === Object.keys(columnMap).length;
+                    if (allChecked) {
+                        $('.money-transfer-show-row-option[data-column="all"]').removeClass('unchecked');
+                    } else {
+                        $('.money-transfer-show-row-option[data-column="all"]').addClass('unchecked');
+                    }
+                }
+            }
         });
 
-        // Export Options
+        // --- EXPORT HANDLERS ---
+
         $('.money-transfer-export-option').on('click', function() {
             var exportType = $(this).data('export');
             var table = $('#money-transfer-table').DataTable();
             
-            if (exportType === 'pdf') {
-                table.button('.buttons-pdf').trigger();
-            } else if (exportType === 'xlsx') {
-                table.button('.buttons-excel').trigger();
-            } else if (exportType === 'csv') {
-                table.button('.buttons-csv').trigger();
-            } else if (exportType === 'print') {
-                table.button('.buttons-print').trigger();
+            var buttonIndex = -1;
+            switch(exportType) {
+                case 'pdf': buttonIndex = 0; break;
+                case 'xlsx': buttonIndex = 1; break;
+                case 'csv': buttonIndex = 2; break;
+                case 'print': buttonIndex = 3; break;
+            }
+            
+            if (buttonIndex >= 0) {
+                table.button(buttonIndex).trigger();
             }
             
             $('#money-transfer-export-dropdown').removeClass('show');
         });
 
-        // Search functionality
+        // --- SEARCH HANDLER ---
+
         $('.money-transfer-nav-search-input').on('keyup', function() {
-            var table = $('#money-transfer-table').DataTable();
-            table.search($(this).val()).draw();
+            $('#money-transfer-table').DataTable().search($(this).val()).draw();
         });
     });
 
@@ -1067,7 +1346,6 @@
 
     var money_transfer_id = [];
     var user_verified = <?php echo json_encode(env('USER_VERIFIED')) ?>;
-
 
     $.ajaxSetup({
         headers: {
@@ -1085,13 +1363,10 @@
     });
 
     function confirmDelete() {
-        if (confirm("Are you sure want to delete?")) {
-            return true;
-        }
-        return false;
+        return confirm("Are you sure want to delete?");
     }
 
-    $('#money-transfer-table').DataTable( {
+    var table = $('#money-transfer-table').DataTable( {
         "order": [],
         'language': {
             'lengthMenu': '_MENU_ {{__("db.records per page")}}',
@@ -1112,7 +1387,6 @@
                     if(type === 'display'){
                         data = '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>';
                     }
-
                    return data;
                 },
                 'checkboxes': {
@@ -1124,11 +1398,10 @@
         ],
         'select': { style: 'multi',  selector: 'td:first-child'},
         'lengthMenu': [[10, 25, 50, -1], [10, 25, 50, "All"]],
-        dom: '<"row"lfB>rtip',
+        dom: 'rtip', // Hide default search and buttons, we use our custom UI
         buttons: [
             {
                 extend: 'pdf',
-                text: '<i title="export to pdf" class="fa fa-file-pdf-o"></i>',
                 exportOptions: {
                     columns: ':visible:Not(.not-exported)',
                     rows: ':visible'
@@ -1142,7 +1415,6 @@
             },
             {
                 extend: 'excel',
-                text: '<i title="export to excel" class="dripicons-document-new"></i>',
                 exportOptions: {
                     columns: ':visible:Not(.not-exported)',
                     rows: ':visible'
@@ -1156,7 +1428,6 @@
             },
             {
                 extend: 'csv',
-                text: '<i title="export to csv" class="fa fa-file-text-o"></i>',
                 exportOptions: {
                     columns: ':visible:Not(.not-exported)',
                     rows: ':visible'
@@ -1170,7 +1441,6 @@
             },
             {
                 extend: 'print',
-                text: '<i title="print" class="fa fa-print"></i>',
                 exportOptions: {
                     columns: ':visible:Not(.not-exported)',
                     rows: ':visible'
@@ -1181,49 +1451,29 @@
                     datatable_sum(dt, false);
                 },
                 footer:true
-            },
-            {
-                text: '<i title="delete" class="dripicons-cross"></i>',
-                className: 'buttons-delete',
-                action: function ( e, dt, node, config ) {
-                    if(user_verified == '1') {
-                        money_transfer_id.length = 0;
-                        $(':checkbox:checked').each(function(i){
-                            if(i){
-                                money_transfer_id[i-1] = $(this).closest('tr').data('id');
-                            }
-                        });
-                        if(money_transfer_id.length && confirm("Are you sure want to delete?")) {
-                            $.ajax({
-                                type:'POST',
-                                url:'money_transfers/deletebyselection',
-                                data:{
-                                    money_transferIdArray: money_transfer_id
-                                },
-                                success:function(data){
-                                    alert(data);
-                                }
-                            });
-                            dt.rows({ page: 'current', selected: true }).remove().draw(false);
-                        }
-                        else if(!money_transfer_id.length)
-                            alert('No money_transfer is selected!');
-                    }
-                    else
-                        alert('This feature is disable for demo!');
-                }
-            },
-            {
-                extend: 'colvis',
-                text: '<i title="column visibility" class="fa fa-eye"></i>',
-                columns: ':gt(0)'
-            },
+            }
         ],
         drawCallback: function () {
             var api = this.api();
             datatable_sum(api, false);
+            
+            // Update custom pagination
+            var info = api.page.info();
+            $('.money-transfer-pagination-info').text('Page ' + (info.page + 1) + ' of ' + info.pages);
+            $('.money-transfer-pagination-prev').prop('disabled', info.page === 0);
+            $('.money-transfer-pagination-next').prop('disabled', info.page === info.pages - 1 || info.pages === 0);
+            $('.money-transfer-pagination-rows-text').text(info.length + ' data per row');
         }
     } );
+
+    // Custom Pagination Events
+    $('.money-transfer-pagination-prev').on('click', function() {
+        table.page('previous').draw('page');
+    });
+
+    $('.money-transfer-pagination-next').on('click', function() {
+        table.page('next').draw('page');
+    });
 
     function datatable_sum(dt_selector, is_calling_first) {
         if (dt_selector.rows( '.selected' ).any() && is_calling_first) {
@@ -1231,7 +1481,7 @@
             $( dt_selector.column( 5 ).footer() ).html(dt_selector.cells( rows, 5, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
         }
         else {
-            $( dt_selector.column( 5 ).footer() ).html(dt_selector.cells( rows, 5, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
+            $( dt_selector.column( 5 ).footer() ).html(dt_selector.cells( null, 5, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
         }
     }
 
