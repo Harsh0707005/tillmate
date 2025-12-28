@@ -191,6 +191,19 @@ class HelpCenterController extends Controller
         try {
             $user = auth()->user();
             
+            // Get current tenant ID
+            $tenantId = null;
+            if (function_exists('tenant') && tenant()) {
+                $tenantId = tenant()->id;
+            } else {
+                // Fallback: get tenant ID from subdomain
+                $host = request()->getHost();
+                $subdomain = explode('.', $host)[0];
+                if ($subdomain && $subdomain !== 'www' && $subdomain !== env('CENTRAL_DOMAIN')) {
+                    $tenantId = $subdomain;
+                }
+            }
+            
             // Prepare ticket data for Zendesk API
             $ticketData = [
                 'ticket' => [
@@ -206,6 +219,11 @@ class HelpCenterController extends Controller
                     'priority' => $request->priority ?? 'normal', // urgent, high, normal, low
                 ]
             ];
+            
+            // Add tenant ID as a tag for filtering
+            if ($tenantId) {
+                $ticketData['ticket']['tags'] = ['tenant_' . $tenantId];
+            }
 
             // Create ticket via Zendesk API
             $response = Http::withBasicAuth($this->zendeskEmail . '/token', $this->zendeskApiToken)
@@ -260,6 +278,266 @@ class HelpCenterController extends Controller
             $errorMessage = 'An error occurred while creating the support ticket. Please try again.';
             
             // Return JSON response for AJAX requests
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $errorMessage
+                ], 500);
+            }
+            
+            return redirect()->back()
+                ->withInput()
+                ->with('error', $errorMessage);
+        }
+    }
+
+    /**
+     * List all tickets for the current tenant
+     *
+     * @return \Illuminate\View\View
+     */
+    public function tickets()
+    {
+        try {
+            $user = auth()->user();
+
+            // Get current tenant ID
+            $tenantId = null;
+            if (function_exists('tenant') && tenant()) {
+                $tenantId = tenant()->id;
+            } else {
+                // Fallback: get tenant ID from subdomain
+                $host = request()->getHost();
+                $subdomain = explode('.', $host)[0];
+                if ($subdomain && $subdomain !== 'www' && $subdomain !== env('CENTRAL_DOMAIN')) {
+                    $tenantId = $subdomain;
+                }
+            }
+
+            if (!$tenantId) {
+                return view('backend.help_center.tickets', ['tickets' => [], 'user' => $user]);
+            }
+
+            // Fetch tickets with tenant tag from Zendesk
+            $response = Http::withBasicAuth($this->zendeskEmail . '/token', $this->zendeskApiToken)
+                ->get($this->zendeskTicketsUrl . '.json', [
+                    'tags' => 'tenant_' . $tenantId,
+                    'sort_by' => 'updated_at',
+                    'sort_order' => 'desc'
+                ]);
+
+            $tickets = [];
+            if ($response->successful()) {
+                $data = $response->json();
+                $allTickets = $data['tickets'] ?? [];
+                
+                // Filter tickets to only show those with current tenant's tag
+                foreach ($allTickets as $ticket) {
+                    $ticketTags = $ticket['tags'] ?? [];
+                    if (in_array('tenant_' . $tenantId, $ticketTags)) {
+                        $tickets[] = $ticket;
+                    }
+                }
+            }
+
+            return view('backend.help_center.tickets', compact('tickets', 'user'));
+        } catch (\Exception $e) {
+            \Log::error('Error fetching tickets: ' . $e->getMessage());
+            return view('backend.help_center.tickets', ['tickets' => [], 'user' => auth()->user()]);
+        }
+    }
+
+    /**
+     * Show ticket details with comments/replies
+     *
+     * @param int $ticketId
+     * @return \Illuminate\View\View
+     */
+    public function showTicket($ticketId)
+    {
+        try {
+            $user = auth()->user();
+            $userEmail = $user->email;
+
+            // Get current tenant ID
+            $tenantId = null;
+            if (function_exists('tenant') && tenant()) {
+                $tenantId = tenant()->id;
+            } else {
+                // Fallback: get tenant ID from subdomain
+                $host = request()->getHost();
+                $subdomain = explode('.', $host)[0];
+                if ($subdomain && $subdomain !== 'www' && $subdomain !== env('CENTRAL_DOMAIN')) {
+                    $tenantId = $subdomain;
+                }
+            }
+
+            if (!$tenantId) {
+                abort(403, 'Tenant not identified');
+            }
+
+            // Fetch ticket details
+            $ticketResponse = Http::withBasicAuth($this->zendeskEmail . '/token', $this->zendeskApiToken)
+                ->get($this->zendeskTicketsUrl . '/' . $ticketId . '.json');
+
+            if (!$ticketResponse->successful()) {
+                abort(404, 'Ticket not found');
+            }
+
+            $ticketData = $ticketResponse->json();
+            $ticket = $ticketData['ticket'] ?? null;
+
+            if (!$ticket) {
+                abort(404, 'Ticket not found');
+            }
+
+            // Verify the ticket belongs to the current tenant by checking tag
+            $ticketTags = $ticket['tags'] ?? [];
+            if (!in_array('tenant_' . $tenantId, $ticketTags)) {
+                abort(403, 'You do not have permission to view this ticket');
+            }
+
+            // Fetch ticket comments
+            $commentsResponse = Http::withBasicAuth($this->zendeskEmail . '/token', $this->zendeskApiToken)
+                ->get($this->zendeskTicketsUrl . '/' . $ticketId . '/comments.json');
+
+            $comments = [];
+            if ($commentsResponse->successful()) {
+                $commentsData = $commentsResponse->json();
+                $comments = $commentsData['comments'] ?? [];
+            }
+
+            return view('backend.help_center.ticket_details', compact('ticket', 'comments', 'user'));
+        } catch (\Exception $e) {
+            \Log::error('Error fetching ticket details: ' . $e->getMessage());
+            abort(404, 'Ticket not found');
+        }
+    }
+
+    /**
+     * Add a reply/comment to a ticket
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param int $ticketId
+     * @return \Illuminate\Http\RedirectResponse|\Illuminate\Http\JsonResponse
+     */
+    public function reply(Request $request, $ticketId)
+    {
+        $request->validate([
+            'comment' => 'required|string|min:10',
+        ]);
+
+        try {
+            $user = auth()->user();
+            $userEmail = $user->email;
+
+            // Get current tenant ID
+            $tenantId = null;
+            if (function_exists('tenant') && tenant()) {
+                $tenantId = tenant()->id;
+            } else {
+                // Fallback: get tenant ID from subdomain
+                $host = request()->getHost();
+                $subdomain = explode('.', $host)[0];
+                if ($subdomain && $subdomain !== 'www' && $subdomain !== env('CENTRAL_DOMAIN')) {
+                    $tenantId = $subdomain;
+                }
+            }
+
+            if (!$tenantId) {
+                if ($request->ajax() || $request->wantsJson()) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Tenant not identified'
+                    ], 403);
+                }
+                return redirect()->back()->with('error', 'Tenant not identified');
+            }
+
+            // First verify the ticket belongs to the tenant
+            $ticketResponse = Http::withBasicAuth($this->zendeskEmail . '/token', $this->zendeskApiToken)
+                ->get($this->zendeskTicketsUrl . '/' . $ticketId . '.json');
+
+            if (!$ticketResponse->successful()) {
+                if ($request->ajax() || $request->wantsJson()) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Ticket not found'
+                    ], 404);
+                }
+                return redirect()->back()->with('error', 'Ticket not found');
+            }
+
+            $ticketData = $ticketResponse->json();
+            $ticket = $ticketData['ticket'] ?? null;
+
+            if (!$ticket) {
+                if ($request->ajax() || $request->wantsJson()) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Ticket not found'
+                    ], 404);
+                }
+                return redirect()->back()->with('error', 'Ticket not found');
+            }
+
+            // Verify ticket belongs to current tenant by checking tag
+            $ticketTags = $ticket['tags'] ?? [];
+            if (!in_array('tenant_' . $tenantId, $ticketTags)) {
+                if ($request->ajax() || $request->wantsJson()) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'You do not have permission to reply to this ticket'
+                    ], 403);
+                }
+                return redirect()->back()->with('error', 'You do not have permission to reply to this ticket');
+            }
+
+            // Add comment to ticket
+            $commentData = [
+                'ticket' => [
+                    'comment' => [
+                        'body' => $request->comment,
+                        'public' => true // Public comment visible to requester
+                    ]
+                ]
+            ];
+
+            $response = Http::withBasicAuth($this->zendeskEmail . '/token', $this->zendeskApiToken)
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->put($this->zendeskTicketsUrl . '/' . $ticketId . '.json', $commentData);
+
+            if ($response->successful()) {
+                if ($request->ajax() || $request->wantsJson()) {
+                    return response()->json([
+                        'success' => true,
+                        'message' => 'Reply added successfully'
+                    ]);
+                }
+                
+                return redirect()->route('help-center.ticket.show', $ticketId)
+                    ->with('success', 'Reply added successfully');
+            } else {
+                \Log::error('Zendesk reply failed: ' . $response->body());
+                $errorMessage = 'Failed to add reply. Please try again later.';
+                
+                if ($request->ajax() || $request->wantsJson()) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => $errorMessage
+                    ], 422);
+                }
+                
+                return redirect()->back()
+                    ->withInput()
+                    ->with('error', $errorMessage);
+            }
+        } catch (\Exception $e) {
+            \Log::error('Error adding reply: ' . $e->getMessage());
+            $errorMessage = 'An error occurred while adding your reply. Please try again.';
+            
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([
                     'success' => false,

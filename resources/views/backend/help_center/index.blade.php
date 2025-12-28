@@ -42,15 +42,26 @@
 <div class="help-center-container-responsive" style="padding: 24px 20px; background: #fff; min-height: calc(100vh - 200px);">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; flex-wrap: wrap; gap: 16px;">
         <h1 class="help-center-title-responsive" style="color: #030712; font-size: 32px; font-family: 'Geist', 'Inter', sans-serif; font-weight: 600; line-height: 40px; margin: 0;">Help Center</h1>
-        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#createTicketModal" 
-           style="display: inline-flex; align-items: center; padding: 10px 20px; background: #2563EB; color: #fff; font-size: 14px; font-family: 'Geist', 'Inter', sans-serif; font-weight: 500; border: none; border-radius: 6px; transition: background-color 0.2s ease; white-space: nowrap; cursor: pointer;"
-           onmouseover="this.style.backgroundColor='#1D4ED8';"
-           onmouseout="this.style.backgroundColor='#2563EB';">
-            <svg style="width: 16px; height: 16px; margin-right: 8px;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Create Support Ticket
-        </button>
+        <div style="display: flex; gap: 12px; align-items: center;">
+            <a href="{{ route('help-center.tickets') }}" 
+               style="display: inline-flex; align-items: center; padding: 10px 20px; background: #fff; color: #030712; font-size: 14px; font-family: 'Geist', 'Inter', sans-serif; font-weight: 500; border: 1px solid #D1D5DB; border-radius: 6px; transition: all 0.2s ease; white-space: nowrap; text-decoration: none;"
+               onmouseover="this.style.backgroundColor='#F3F4F6'; this.style.borderColor='#9CA3AF';"
+               onmouseout="this.style.backgroundColor='#fff'; this.style.borderColor='#D1D5DB';">
+                <svg style="width: 16px; height: 16px; margin-right: 8px;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 4H14M2 8H14M2 12H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                My Tickets
+            </a>
+            <a href="{{ route('help-center.ticket.create') }}" 
+               style="display: inline-flex; align-items: center; padding: 10px 20px; background: #2563EB; color: #fff; font-size: 14px; font-family: 'Geist', 'Inter', sans-serif; font-weight: 500; border: none; border-radius: 6px; transition: background-color 0.2s ease; white-space: nowrap; text-decoration: none; cursor: pointer;"
+               onmouseover="this.style.backgroundColor='#1D4ED8';"
+               onmouseout="this.style.backgroundColor='#2563EB';">
+                <svg style="width: 16px; height: 16px; margin-right: 8px;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Create Support Ticket
+            </a>
+        </div>
     </div>
 
     @if(session('success'))
