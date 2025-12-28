@@ -41,6 +41,7 @@
             background: white;
             border-radius: 12px;
             padding: 40px 60px;
+            height: calc(-24px + 100vh);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -531,7 +532,7 @@
     <div class="onboarding-container">
         <!-- Left Panel -->
         <div class="left-panel">
-            <div style="width: 100%;">
+            <div style="width: 100%; margin: auto;">
                 <div class="form-header">
                     <img src="https://{{ env('CENTRAL_DOMAIN') }}/landlord/images/logo/logo_icon.png" alt="Logo">
                     <h1 id="step-title">Let's get started</h1>
@@ -544,7 +545,7 @@
                     <div class="progress-step" data-step="3"></div>
                 </div>
 
-                <div class="form-content">
+                <div class="form-content" style="margin: auto;">
                     <div id="alert-container"></div>
 
                     <form id="onboarding-form">
