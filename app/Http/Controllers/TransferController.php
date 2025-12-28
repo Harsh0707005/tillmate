@@ -714,8 +714,12 @@ class TransferController extends Controller
                     'extension' => 'in:jpg,jpeg,png,gif,pdf,csv,docx,xlsx,txt',
                 ]
             );
-            if ($v->fails())
+            if ($v->fails()) {
+                if($request->expectsJson() || $request->ajax()) {
+                    return response()->json(['errors' => $v->errors()], 422);
+                }
                 return redirect()->back()->withErrors($v->errors());
+            }
 
             $documentName = $document->getClientOriginalName();
             $document->move(public_path('documents/transfer'), $documentName);
@@ -723,16 +727,16 @@ class TransferController extends Controller
         }
         $lims_transfer_data = Transfer::create($data);
 
-        $product_id = $data['product_id'];
-        $imei_number = $data['imei_number'] ?? NULL;
-        $product_batch_id = $data['product_batch_id'];
-        $product_code = $data['product_code'];
-        $qty = $data['qty'];
-        $purchase_unit = $data['purchase_unit'];
-        $net_unit_cost = $data['net_unit_cost'];
-        $tax_rate = $data['tax_rate'];
-        $tax = $data['tax'];
-        $total = $data['subtotal'];
+        $product_id = $data['product_id'] ?? [];
+        $imei_number = $data['imei_number'] ?? array_fill(0, count($product_id), null);
+        $product_batch_id = $data['product_batch_id'] ?? array_fill(0, count($product_id), null);
+        $product_code = $data['product_code'] ?? [];
+        $qty = $data['qty'] ?? [];
+        $purchase_unit = $data['purchase_unit'] ?? [];
+        $net_unit_cost = $data['net_unit_cost'] ?? [];
+        $tax_rate = $data['tax_rate'] ?? [];
+        $tax = $data['tax'] ?? [];
+        $total = $data['subtotal'] ?? [];
         $product_transfer = [];
 
         foreach ($product_id as $i => $id) {
@@ -889,11 +893,21 @@ class TransferController extends Controller
                 $lims_transfer_data->update(['is_sent'=> true]);
             }
             catch(\Exception $e) {
-                return $e;
+                if($request->expectsJson() || $request->ajax()) {
+                    return response()->json(['message' => $message . '. Please Setup Your Mail Credentials to send Email.', 'error' => $e->getMessage()], 500);
+                }
                 $lims_transfer_data->update(['is_sent'=> false]);
                 $message .= '. Please Setup Your Mail Credentials to send Email.';
             }
         }
+        
+        if($request->expectsJson() || $request->ajax()) {
+            return response()->json([
+                'message' => $message,
+                'transfer_id' => $lims_transfer_data->id
+            ], 200);
+        }
+        
         return redirect('transfers')->with('message', $message);
     }
 
