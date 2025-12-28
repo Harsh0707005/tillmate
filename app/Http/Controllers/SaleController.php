@@ -134,6 +134,20 @@ class SaleController extends Controller
                 $ending_date = date("Y-m-d");
             }
 
+            // Get data for Add Sale modal
+            $lims_customer_list = Customer::where('is_active', true)->get();
+            if(Auth::user()->role_id > 2) {
+                $lims_biller_list = Biller::where([
+                    ['is_active', true],
+                    ['id', Auth::user()->biller_id]
+                ])->get();
+            }
+            else {
+                $lims_biller_list = Biller::where('is_active', true)->get();
+            }
+            $lims_tax_list = Tax::where('is_active', true)->get();
+            $currency_list = Currency::where('is_active', true)->get();
+            
             $lims_gift_card_list = GiftCard::where("is_active", true)->get();
             $lims_pos_setting_data = PosSetting::latest()->first();
             $lims_reward_point_setting_data = RewardPointSetting::latest()->first();
@@ -154,7 +168,7 @@ class SaleController extends Controller
                 $field_name[] = str_replace(" ", "_", strtolower($fieldName));
             }
             $smsTemplates = SmsTemplate::all();
-            return view('backend.sale.index', compact('starting_date', 'ending_date', 'warehouse_id', 'sale_status', 'payment_status', 'sale_type', 'payment_method', 'lims_gift_card_list', 'lims_pos_setting_data', 'lims_reward_point_setting_data', 'lims_account_list', 'lims_warehouse_list', 'all_permission','options', 'numberOfInvoice', 'custom_fields', 'field_name', 'lims_courier_list','smsTemplates'));
+            return view('backend.sale.index', compact('starting_date', 'ending_date', 'warehouse_id', 'sale_status', 'payment_status', 'sale_type', 'payment_method', 'lims_gift_card_list', 'lims_pos_setting_data', 'lims_reward_point_setting_data', 'lims_account_list', 'lims_warehouse_list', 'all_permission','options', 'numberOfInvoice', 'custom_fields', 'field_name', 'lims_courier_list','smsTemplates', 'lims_customer_list', 'lims_biller_list', 'lims_tax_list', 'currency_list'));
         }
         else
             return redirect()->back()->with('not_permitted', __('db.Sorry! You are not allowed to access this module'));
@@ -599,9 +613,11 @@ class SaleController extends Controller
             //return dd($data);
 
             //set the paid_amount value to $new_data variable
-            $new_data['paid_amount'] = $data['paid_amount'];
+            $new_data['paid_amount'] = $data['paid_amount'] ?? [0];
 
-            if (is_array($data['paid_amount'])) {
+            if (!isset($data['paid_amount'])) {
+                $data['paid_amount'] = 0;
+            } elseif (is_array($data['paid_amount'])) {
                 $data['paid_amount'] = array_sum($data['paid_amount']);
             }
 
@@ -650,8 +666,12 @@ class SaleController extends Controller
                         'extension' => 'in:jpg,jpeg,png,gif,pdf,csv,docx,xlsx,txt',
                     ]
                 );
-                if ($v->fails())
+                if ($v->fails()) {
+                    if($request->expectsJson() || $request->ajax()) {
+                        return response()->json(['errors' => $v->errors()], 422);
+                    }
                     return redirect()->back()->withErrors($v->errors());
+                }
 
                 $ext = pathinfo($document->getClientOriginalName(), PATHINFO_EXTENSION);
                 $documentName = date("Ymdhis");
@@ -724,7 +744,7 @@ class SaleController extends Controller
 
             $product_id = $data['product_id'];
             $product_batch_id = $data['product_batch_id'] ?? [];
-            $imei_number = $data['imei_number'];
+            $imei_number = $data['imei_number'] ?? array_fill(0, count($product_id), null);
             $product_code = $data['product_code'];
             $qty = $data['qty'];
             $sale_unit = $data['sale_unit'];
@@ -1077,6 +1097,15 @@ class SaleController extends Controller
         //api calling code
         // if($lims_sale_data->sale_status == '1' && isset($data['draft']) && $data['draft'])
         //     return redirect('sales/gen_invoice/'.$lims_sale_data->id);
+        
+        // Handle AJAX requests
+        if($request->expectsJson() || $request->ajax()) {
+            return response()->json([
+                'message' => $message,
+                'sale_id' => $lims_sale_data->id
+            ], 200);
+        }
+        
         if($lims_sale_data->sale_status == '1') // sale status completed
             return $lims_sale_data->id;
         elseif(in_array('restaurant',explode(',',$general_setting->modules)) && $lims_sale_data->sale_status == '5')
@@ -1957,8 +1986,11 @@ class SaleController extends Controller
     public function getCustomerGroup($id)
     {
          $lims_customer_data = Customer::find($id);
+         if (!$lims_customer_data || !$lims_customer_data->customer_group_id) {
+             return 0;
+         }
          $lims_customer_group_data = CustomerGroup::find($lims_customer_data->customer_group_id);
-         return $lims_customer_group_data->percentage;
+         return $lims_customer_group_data ? $lims_customer_group_data->percentage : 0;
     }
 
     public function limsProductSearch(Request $request)
@@ -1970,26 +2002,17 @@ class SaleController extends Controller
         // return $product_data;
         // $product_code = explode("(", $request['data']);
         $product_info = explode("?", $request['data']);
-        $customer_id = $product_info[1];
+        $customer_id = isset($product_info[1]) ? $product_info[1] : null;
 
-        // if(strpos($request['data'], '|')) {
-        //     $product_info = explode("|", $request['data']);
-        //     $embeded_code = $product_code[0];
-        //     $product_code[0] = substr($embeded_code, 0, 7);
-        //     $qty = substr($embeded_code, 7, 5) / 1000;
-        // }
-        // else {
-        //     $product_code[0] = rtrim($product_code[0], " ");
-        //     $qty = $product_info[2];
-        // }
-        if($product_data[3][0]) {
+        // Check if embedded code format (has index 3 with value)
+        if(isset($product_data[3]) && isset($product_data[3][0]) && $product_data[3][0]) {
             $product_info = explode("|", $request['data']);
             $embeded_code = $product_data[0];
             $product_data[0] = substr($embeded_code, 0, 7);
             $qty = substr($embeded_code, 7, 5) / 1000;
         }
         else {
-            $qty = $product_info[2];
+            $qty = isset($product_info[2]) ? $product_info[2] : 1;
         }
         $product_variant_id = null;
         $all_discount = DB::table('discount_plan_customers')
@@ -2112,7 +2135,7 @@ class SaleController extends Controller
         $product[] = $qty;
         $product[] = $lims_product_data->wholesale_price;
         $product[] = $lims_product_data->cost;
-        $product[] = $product_data[2];
+        $product[] = isset($product_data[2]) ? $product_data[2] : null;
 
         $general_setting = DB::table('general_settings')->select('modules')->first();
         if(in_array('restaurant', explode(',',$general_setting->modules))) {

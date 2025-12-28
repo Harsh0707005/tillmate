@@ -23,7 +23,7 @@
             <div class="sale-header-buttons">
         @if(in_array("sales-add", $all_permission))
                 <a href="{{url('sales/sale_by_csv')}}" class="btn sale-import-btn add-sale-btn">+ Import Sale</a>
-                <a href="{{route('sales.create')}}" class="btn sale-add-btn add-sale-btn">+ Add Sale</a>
+                <button type="button" class="btn sale-add-btn add-sale-btn" data-toggle="modal" data-target="#add-sale-modal">+ Add Sale</button>
             @endif
         </div>
         </div>
@@ -921,6 +921,215 @@
         </div>
     </div>
 </div>
+
+<!-- Add Sale Modal -->
+<div id="add-sale-modal" tabindex="-1" role="dialog" aria-labelledby="addSaleModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div class="add-sale-modal-backdrop"></div>
+    <div class="add-sale-modal-container">
+        <div class="add-sale-modal-content">
+            <!-- Modal Header -->
+            <div class="add-sale-modal-header">
+                <h5 class="add-sale-modal-title">Add New Sale</h5>
+                <button type="button" class="add-sale-modal-close" data-dismiss="modal" aria-label="Close">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Steps Banner -->
+            <div class="add-sale-steps-banner">
+                <div class="add-sale-step-item active">
+                    <span class="add-sale-step-number">1</span>
+                    <span class="add-sale-step-text">Sale Details</span>
+                </div>
+                <div class="add-sale-step-item">
+                    <span class="add-sale-step-number">2</span>
+                    <span class="add-sale-step-text">Add Products</span>
+                </div>
+                <div class="add-sale-step-item">
+                    <span class="add-sale-step-number">3</span>
+                    <span class="add-sale-step-text">Finalize Order</span>
+                </div>
+            </div>
+            
+            <!-- Step 1: Sale Details -->
+            <div class="add-sale-step-content" id="sale-step-1">
+                <form class="add-sale-form" id="add-sale-form">
+                    @csrf
+                    
+                    <div class="add-sale-form-group">
+                        <label class="add-sale-label">{{__('db.Warehouse')}} *</label>
+                        <select name="warehouse_id" class="add-sale-select selectpicker" data-live-search="true" title="Select warehouse..." required>
+                            @foreach($lims_warehouse_list as $warehouse)
+                                <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    
+                    <div class="add-sale-form-group">
+                        <label class="add-sale-label">{{__('db.Biller')}} *</label>
+                        <select name="biller_id" class="add-sale-select selectpicker" data-live-search="true" title="Select biller..." required>
+                            @foreach($lims_biller_list as $biller)
+                                <option value="{{$biller->id}}">{{$biller->name}} ({{$biller->company_name}})</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    
+                    <div class="add-sale-form-group">
+                        <label class="add-sale-label">{{__('db.customer')}} *</label>
+                        <select name="customer_id" class="add-sale-select selectpicker" data-live-search="true" title="Select customer..." required>
+                            @foreach($lims_customer_list as $customer)
+                                <option value="{{$customer->id}}">{{$customer->name}} ({{$customer->phone_number}})</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    
+                    <div class="add-sale-form-row">
+                        <div class="add-sale-form-half">
+                            <div class="add-sale-form-group">
+                                <label class="add-sale-label">{{__('db.Currency')}} *</label>
+                                <select name="currency_id" id="modal-sale-currency-id" class="add-sale-select selectpicker" data-toggle="tooltip" title="Sale currency" required>
+                                    @foreach($currency_list as $currency_data)
+                                        <option value="{{$currency_data->id}}" data-rate="{{$currency_data->exchange_rate}}" @if($currency_data->exchange_rate == 1){{'selected'}}@endif>{{$currency_data->code}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="add-sale-form-half">
+                            <div class="add-sale-form-group">
+                                <label class="add-sale-label">{{__('db.Exchange Rate')}} *</label>
+                                <input type="text" id="modal-sale-exchange-rate" name="exchange_rate" class="add-sale-input" value="1" required>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Step 2: Add Products -->
+            <div class="add-sale-step-content" id="sale-step-2" style="display: none;">
+                <div class="add-sale-form" style="padding-bottom: 0;">
+                    <div class="add-sale-form-group">
+                        <label class="add-sale-label">{{__('db.Select Product')}}</label>
+                        <div class="add-sale-search-wrapper">
+                            <span class="add-sale-search-icon">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="7.37593" cy="7.37593" r="4.70796" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M13.3415 13.339L10.707 10.7046" stroke="#6A7282" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <input type="text" id="modal-sale-product-search" class="add-sale-input add-sale-search-input" placeholder="{{__('db.Please type product code and select')}}">
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="modal-sale-empty-state" class="add-sale-empty-products">
+                    <div class="add-sale-empty-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M40 14H33L29 8H19L15 14H8C5.8 14 4 15.8 4 18V36C4 38.2 5.8 40 8 40H40C42.2 40 44 38.2 44 36V18C44 15.8 42.2 14 40 14Z" stroke="#D1D5DB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M24 32C27.3137 32 30 29.3137 30 26C30 22.6863 27.3137 20 24 20C20.6863 20 18 22.6863 18 26C18 29.3137 20.6863 32 24 32Z" stroke="#D1D5DB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <p class="add-sale-empty-text">No products added yet. Search and add products to the order.</p>
+                </div>
+                
+                <div class="add-sale-products-table-wrapper" id="modal-sale-table-wrapper" style="display: none;">
+                    <table class="add-sale-products-table">
+                        <thead>
+                            <tr>
+                                <th>{{__('db.product')}}</th>
+                                <th>{{__('db.Price')}}</th>
+                                <th>{{__('db.Quantity')}}</th>
+                                <th>{{__('db.Subtotal')}}</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="modal-sale-order-body">
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="2"><strong>{{__('db.Total')}}</strong></td>
+                                <td id="modal-sale-total-qty">0</td>
+                                <td id="modal-sale-total"><span>0.00</span></td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Step 3: Finalize Order -->
+            <div class="add-sale-step-content" id="sale-step-3" style="display: none;">
+                <div class="add-sale-form">
+                    <div class="add-sale-form-group">
+                        <label class="add-sale-label">{{__('db.Order Tax')}}</label>
+                        <select name="order_tax_rate" id="modal-sale-order-tax" class="add-sale-select selectpicker">
+                            <option value="0">{{__('db.No Tax')}}</option>
+                            @foreach($lims_tax_list as $tax)
+                                <option value="{{$tax->rate}}">{{$tax->name}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    
+                    <div class="add-sale-form-group">
+                        <label class="add-sale-label">{{__('db.Discount')}}</label>
+                        <input type="number" name="order_discount" id="modal-sale-order-discount" class="add-sale-input" step="any" value="0" placeholder="0.00">
+                    </div>
+                    
+                    <div class="add-sale-form-group">
+                        <label class="add-sale-label">{{__('db.Shipping Cost')}}</label>
+                        <input type="number" name="shipping_cost" id="modal-sale-shipping-cost" class="add-sale-input" step="any" value="0" placeholder="0.00">
+                    </div>
+                    
+                    <div class="add-sale-form-group">
+                        <label class="add-sale-label">{{__('db.Note')}}</label>
+                        <textarea name="sale_note" class="add-sale-textarea" rows="3" placeholder="{{__('db.Type note here')}}"></textarea>
+                    </div>
+                    
+                    <!-- Summary Card -->
+                    <div class="add-sale-summary-card add-sale-grand-total-card">
+                        <h4 class="add-sale-summary-title">{{__('db.Order Summary')}}</h4>
+                        <div class="add-sale-summary-row">
+                            <span>{{__('db.Items')}}</span>
+                            <span id="modal-sale-summary-items">0 (0)</span>
+                        </div>
+                        <div class="add-sale-summary-row">
+                            <span>{{__('db.Total')}}</span>
+                            <span id="modal-sale-summary-total">0.00</span>
+                        </div>
+                        <div class="add-sale-summary-row">
+                            <span>{{__('db.Order Tax')}}</span>
+                            <span id="modal-sale-summary-tax">0.00</span>
+                        </div>
+                        <div class="add-sale-summary-row">
+                            <span>{{__('db.Order Discount')}}</span>
+                            <span id="modal-sale-summary-discount">0.00</span>
+                        </div>
+                        <div class="add-sale-summary-row">
+                            <span>{{__('db.Shipping Cost')}}</span>
+                            <span id="modal-sale-summary-shipping">0.00</span>
+                        </div>
+                        <div class="add-sale-summary-row add-sale-grand-total">
+                            <span>{{__('db.grand total')}}</span>
+                            <span id="modal-sale-summary-grand-total">0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer with Navigation Buttons -->
+            <div class="add-sale-modal-footer">
+                <button type="button" class="add-sale-back-btn" id="add-sale-back-btn" style="display: none;">Back</button>
+                <button type="button" class="add-sale-continue-btn" id="add-sale-continue-btn">Continue</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add AJAX Alert for Success/Error Messages -->
+<div id="sale-ajax-alert" class="alert" style="display:none; margin: 12px 20px 0;"></div>
+
 @push('css')
 <style>
     /* Sale Page Header Container */
@@ -2475,6 +2684,576 @@
         .sale-cards-mobile { display: none !important; }
         .sale-mobile-pagination { display: none !important; }
     }
+
+    /* Add Sale Modal Styles */
+    #add-sale-modal {
+        display: none;
+    }
+
+    #add-sale-modal.show {
+        display: flex !important;
+    }
+
+    .add-sale-modal-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1040;
+    }
+
+    .add-sale-modal-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1050;
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    .add-sale-modal-content {
+        display: flex;
+        width: 100%;
+        max-width: 800px;
+        max-height: 90vh;
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 24px 48px 0 rgba(17, 12, 34, 0.12), 0 8px 16px 0 rgba(17, 12, 34, 0.08);
+        position: relative;
+    }
+
+    /* Modal Header */
+    .add-sale-modal-header {
+        display: flex;
+        padding: 20px 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        border-radius: 16px 16px 0 0;
+    }
+
+    .add-sale-modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: normal;
+        letter-spacing: -0.2px;
+        margin: 0;
+    }
+
+    .add-sale-modal-close {
+        display: flex;
+        width: 32px;
+        height: 32px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 8px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .add-sale-modal-close:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    /* Steps Banner */
+    .add-sale-steps-banner {
+        display: flex;
+        padding: 16px 24px;
+        align-items: flex-start;
+        gap: 32px;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+    }
+
+    .add-sale-steps-banner::-webkit-scrollbar {
+        display: none;
+    }
+
+    .add-sale-step-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+
+    .add-sale-step-number {
+        display: flex;
+        width: 28px;
+        height: 28px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Primary-500---Base, #2D71F8);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .add-sale-step-item.active .add-sale-step-number {
+        background: var(--Primary-500---Base, #2D71F8);
+        color: #FFF;
+        border-color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    .add-sale-step-item.finished .add-sale-step-number {
+        background: #10B981;
+        color: #FFF;
+        border-color: #10B981;
+    }
+
+    .add-sale-step-text {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    /* Step Content */
+    .add-sale-step-content {
+        flex: 1 1 auto;
+        align-self: stretch;
+        overflow-y: auto;
+        min-height: 0;
+    }
+
+    /* Form Styles */
+    .add-sale-form {
+        display: flex;
+        padding: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        flex: 1 0 0;
+        align-self: stretch;
+    }
+
+    .add-sale-form-group {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        align-self: stretch;
+    }
+
+    .add-sale-form-row {
+        display: flex;
+        gap: 16px;
+        align-self: stretch;
+    }
+
+    .add-sale-form-half {
+        flex: 1;
+    }
+
+    .add-sale-label {
+        align-self: stretch;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    .add-sale-input,
+    .add-sale-select,
+    .add-sale-textarea {
+        display: flex;
+        height: 44px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        width: 100%;
+    }
+
+    .add-sale-input:focus,
+    .add-sale-select:focus,
+    .add-sale-textarea:focus {
+        outline: none;
+        border-color: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    .add-sale-textarea {
+        height: auto;
+        min-height: 80px;
+        resize: vertical;
+        padding: 12px;
+    }
+
+    /* Search Wrapper */
+    .add-sale-search-wrapper {
+        display: flex;
+        align-items: center;
+        position: relative;
+        width: 100%;
+    }
+
+    .add-sale-search-icon {
+        position: absolute;
+        left: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+    }
+
+    .add-sale-search-input {
+        padding-left: 40px;
+    }
+
+    /* Products Table */
+    .add-sale-products-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        margin: 0 24px;
+        max-width: calc(100% - 48px);
+    }
+
+    .add-sale-products-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .add-sale-products-table th,
+    .add-sale-products-table td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 13px;
+    }
+
+    .add-sale-products-table th {
+        background: var(--Greyscale-50, #F3F4F6);
+        font-weight: 600;
+        color: var(--Greyscale-700, #374151);
+    }
+
+    .add-sale-products-table td {
+        color: var(--Greyscale-900, #030712);
+    }
+
+    .add-sale-products-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .add-sale-products-table tfoot {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .add-sale-products-table tfoot td {
+        font-weight: 600;
+        border-bottom: none;
+    }
+
+    .add-sale-product-qty-input {
+        width: 70px;
+        height: 32px;
+        padding: 4px 8px;
+        border-radius: 6px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        text-align: center;
+        font-size: 13px;
+    }
+
+    .add-sale-product-remove-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        border: 1px solid #FEE2E2;
+        background: #FEF2F2;
+        color: #DC2626;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+    }
+
+    .add-sale-product-remove-btn:hover {
+        background: #FEE2E2;
+        border-color: #FECACA;
+    }
+
+    /* Empty Products State */
+    .add-sale-empty-products {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 24px;
+        text-align: center;
+        border-radius: 10px;
+        border: 2px dashed var(--Greyscale-200, #D1D5DB);
+        background: var(--Greyscale-50, #F3F4F6);
+        margin: 0 24px;
+    }
+
+    .add-sale-empty-icon {
+        margin-bottom: 16px;
+    }
+
+    .add-sale-empty-text {
+        color: var(--Greyscale-500, #6B7280);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    /* Summary Card */
+    .add-sale-summary-card {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-50, #F3F4F6);
+        width: 100%;
+    }
+
+    .add-sale-summary-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        margin: 0 0 8px 0;
+    }
+
+    .add-sale-summary-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .add-sale-summary-row span {
+        color: var(--Greyscale-600, #4B5563);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+    }
+
+    .add-sale-summary-row span:last-child {
+        color: var(--Greyscale-900, #030712);
+        font-weight: 500;
+    }
+
+    .add-sale-grand-total-card {
+        background: var(--Primary-50, #EFF5FF);
+        border-color: var(--Primary-100, #DBEAFE);
+    }
+
+    .add-sale-grand-total {
+        padding-top: 12px;
+        border-top: 1px solid var(--Primary-100, #DBEAFE);
+        margin-top: 4px;
+    }
+
+    .add-sale-grand-total span {
+        font-weight: 600 !important;
+        font-size: 16px !important;
+    }
+
+    .add-sale-grand-total span:last-child {
+        color: var(--Primary-500---Base, #2D71F8) !important;
+    }
+
+    /* Modal Footer */
+    .add-sale-modal-footer {
+        display: flex;
+        padding: 20px 24px;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    .add-sale-back-btn {
+        display: flex;
+        height: 44px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .add-sale-back-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .add-sale-continue-btn {
+        display: flex;
+        height: 44px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        cursor: pointer;
+        transition: all 0.2s ease;
+        flex: 1;
+        max-width: 200px;
+    }
+
+    .add-sale-continue-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    .add-sale-continue-btn:disabled {
+        background: var(--Greyscale-200, #D1D5DB);
+        box-shadow: none;
+        cursor: not-allowed;
+    }
+
+    /* Bootstrap Select Styling for Modal */
+    #add-sale-modal .bootstrap-select {
+        width: 100% !important;
+    }
+
+    /* Fix: bootstrap-select wrapper inherits `.add-sale-select` and gets a second border/padding */
+    #add-sale-modal .bootstrap-select.add-sale-select {
+        display: block;
+        height: auto;
+        padding: 0;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    #add-sale-modal .bootstrap-select > .dropdown-toggle {
+        display: flex;
+        height: 44px;
+        padding: 8px 48px 8px 12px;
+        align-items: center;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB) !important;
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    #add-sale-modal .bootstrap-select > .dropdown-toggle:focus {
+        outline: none;
+        border-color: var(--Primary-500---Base, #2D71F8) !important;
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    #add-sale-modal .bootstrap-select .filter-option {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+    }
+
+    #add-sale-modal .bootstrap-select .dropdown-toggle::after {
+        display: none;
+    }
+
+    /* Hide default modal backdrop */
+    #add-sale-modal + .modal-backdrop {
+        display: none !important;
+    }
+
+    /* Mobile Responsive for Modal */
+    @media (max-width: 767px) {
+        .add-sale-modal-content {
+            width: 100%;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .add-sale-modal-container {
+            padding: 0;
+            align-items: flex-end;
+        }
+
+        .add-sale-steps-banner {
+            padding: 16px;
+            gap: 16px;
+        }
+
+        .add-sale-step-text {
+            display: none;
+        }
+
+        .add-sale-form {
+            padding: 16px;
+            gap: 16px;
+        }
+
+        .add-sale-form-row {
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .add-sale-modal-footer {
+            padding: 16px;
+        }
+
+        .add-sale-continue-btn {
+            max-width: none;
+        }
+    }
 </style>
 @endpush
 
@@ -3925,6 +4704,691 @@
             $("#send-sms input[name='payment_status']").val($(this).data('payment_status'));
         });
     });
+
+    // ===== ADD SALE MODAL FUNCTIONALITY =====
+    
+    // Modal state variables
+    var modalCurrentStep = 1;
+    var modalTotalSteps = 3;
+    var modalSaleProducts = [];
+    var modalSaleProductPrices = [];
+    var modalSaleProductCosts = [];
+    var modalSaleDiscounts = [];
+    var modalTaxRates = [];
+    var modalTaxNames = [];
+    var modalTaxMethods = [];
+    var modalUnitNames = [];
+    var modalUnitOperators = [];
+    var modalUnitOperationValues = [];
+    
+    // Product arrays for search (populated when warehouse changes)
+    var modal_product_code = [];
+    var modal_product_name = [];
+    var modal_product_qty = [];
+    var modal_product_type = [];
+    var modal_product_id = [];
+    var modal_product_list = [];
+    var modal_qty_list = [];
+    var modal_product_warehouse_price = [];
+    var modal_batch_no = [];
+    var modal_product_batch_id = [];
+    var modal_is_embeded = [];
+    var modal_imei_number = [];
+    var modal_lims_product_array = [];
+    var modal_currency = <?php echo json_encode($currency ?? null); ?>;
+    var modal_customer_group_rate = 0;
+
+    // Function to close Add Sale modal reliably
+    function closeAddSaleModal() {
+        try {
+            $('#add-sale-modal').modal('hide');
+        } catch(e) {}
+        
+        $('#add-sale-modal').removeClass('show');
+        $('body').removeClass('modal-open');
+        $('.modal-backdrop').remove();
+        $('#add-sale-modal').css('display', '');
+        
+        $('#add-sale-modal .bootstrap-select').each(function() {
+            try {
+                $(this).selectpicker('toggle');
+                $(this).selectpicker('toggle');
+            } catch(e) {}
+        });
+        
+        setTimeout(function() {
+            showSaleStep(1);
+            $('#add-sale-form')[0].reset();
+            $('#modal-sale-order-body').empty();
+            modalSaleProducts = [];
+            modalSaleProductPrices = [];
+            modalSaleProductCosts = [];
+            modalSaleDiscounts = [];
+            modalTaxRates = [];
+            modalTaxNames = [];
+            modalTaxMethods = [];
+            modalUnitNames = [];
+            modalUnitOperators = [];
+            modalUnitOperationValues = [];
+            calculateSaleModalTotals();
+        }, 100);
+    }
+
+    // Add Sale Modal Handlers
+    $(document).on('click', '.sale-add-btn.add-sale-btn', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        $('#add-sale-modal').addClass('show');
+        $('body').addClass('modal-open');
+        $('.modal-backdrop').remove();
+    });
+
+    // Close modal when clicking close button
+    $(document).on('click', '#add-sale-modal .add-sale-modal-close', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeAddSaleModal();
+    });
+
+    // Initialize selectpickers in modal
+    $('#add-sale-modal').on('shown.bs.modal', function() {
+        $('#add-sale-modal .selectpicker').selectpicker({
+            liveSearch: true,
+            style: 'btn-default',
+            width: '100%'
+        });
+        $('.add-sale-steps-banner').scrollLeft(0);
+        modalCurrentStep = 1;
+        showSaleStep(1);
+        
+        // Load products if warehouse is already selected
+        var warehouseId = $('#add-sale-form select[name="warehouse_id"]').val();
+        if(warehouseId) {
+            $('#add-sale-form select[name="warehouse_id"]').trigger('change');
+        }
+    });
+
+    // Reset modal on close
+    $('#add-sale-modal').on('hidden.bs.modal', function() {
+        $('#add-sale-form')[0].reset();
+        $('#modal-sale-order-body').empty();
+        modalSaleProducts = [];
+        modalSaleProductPrices = [];
+        modalSaleProductCosts = [];
+        modalSaleDiscounts = [];
+        modalTaxRates = [];
+        modalTaxNames = [];
+        modalTaxMethods = [];
+        modalUnitNames = [];
+        modalUnitOperators = [];
+        modalUnitOperationValues = [];
+        modalCurrentStep = 1;
+        showSaleStep(1);
+        calculateSaleModalTotals();
+    });
+
+    // Step Navigation
+    function showSaleStep(step) {
+        $('.add-sale-step-content').hide();
+        var $currentStep = $('#sale-step-' + step);
+        $currentStep.show();
+        $currentStep.scrollTop(0);
+
+        $('.add-sale-step-item').removeClass('active finished');
+        for (var i = 0; i < step - 1; i++) {
+            $('.add-sale-step-item').eq(i).addClass('finished');
+        }
+        var $activeStepItem = $('.add-sale-step-item').eq(step - 1);
+        $activeStepItem.addClass('active');
+
+        setTimeout(function() {
+            var $stepsBanner = $('.add-sale-steps-banner');
+            if (step === 1) {
+                $stepsBanner.animate({ scrollLeft: 0 }, 300);
+            } else {
+                var bannerWidth = $stepsBanner.width();
+                var stepItemWidth = $activeStepItem.outerWidth(true);
+                var gap = 32;
+                var cumulativeWidth = 0;
+                for (var i = 0; i < step - 1; i++) {
+                    cumulativeWidth += $('.add-sale-step-item').eq(i).outerWidth(true);
+                    cumulativeWidth += gap;
+                }
+                var stepCenterPosition = cumulativeWidth + (stepItemWidth / 2);
+                var scrollPosition = stepCenterPosition - (bannerWidth / 2);
+                scrollPosition = Math.max(0, scrollPosition);
+                $stepsBanner.animate({ scrollLeft: scrollPosition }, 300);
+            }
+        }, 50);
+
+        if (step === 1) {
+            $('#add-sale-back-btn').hide();
+        } else {
+            $('#add-sale-back-btn').show();
+        }
+
+        if (step === modalTotalSteps) {
+            $('#add-sale-continue-btn').text('Submit Sale');
+        } else {
+            $('#add-sale-continue-btn').text('Continue');
+        }
+        modalCurrentStep = step;
+        setTimeout(function() {
+            $('#sale-step-' + step + ' .selectpicker').selectpicker('refresh');
+        }, 100);
+    }
+
+    $('#add-sale-continue-btn').on('click', function() {
+        if (modalCurrentStep < modalTotalSteps) {
+            // Validate current step
+            if(modalCurrentStep === 1) {
+                var warehouseId = $('#add-sale-form select[name="warehouse_id"]').val();
+                var billerId = $('#add-sale-form select[name="biller_id"]').val();
+                var customerId = $('#add-sale-form select[name="customer_id"]').val();
+                
+                if(!warehouseId) {
+                    alert('Please select a warehouse');
+                    return;
+                }
+                if(!billerId) {
+                    alert('Please select a biller');
+                    return;
+                }
+                if(!customerId) {
+                    alert('Please select a customer');
+                    return;
+                }
+            } else if(modalCurrentStep === 2) {
+                var warehouseId = $('#add-sale-form select[name="warehouse_id"]').val();
+                if(!warehouseId) {
+                    alert('Please select a warehouse first');
+                    showSaleStep(1);
+                    return;
+                }
+                // Ensure products are loaded when entering step 2
+                if(modal_lims_product_array.length === 0) {
+                    $('#add-sale-form select[name="warehouse_id"]').trigger('change');
+                }
+            } else if(modalCurrentStep === 3) {
+                // Validate step 2 before moving to step 3
+                if($('#modal-sale-order-body tr').length === 0) {
+                    alert('Please add at least one product');
+                    showSaleStep(2);
+                    return;
+                }
+            }
+            
+            showSaleStep(modalCurrentStep + 1);
+        } else {
+            submitSaleForm();
+        }
+    });
+
+    $('#add-sale-back-btn').on('click', function() {
+        if (modalCurrentStep > 1) {
+            showSaleStep(modalCurrentStep - 1);
+        }
+    });
+
+    // Currency change handler
+    $('#modal-sale-currency-id').on('change', function() {
+        var rate = $(this).find(':selected').data('rate');
+        $('#modal-sale-exchange-rate').val(rate);
+        if(modal_currency) {
+            modal_currency.exchange_rate = rate;
+        }
+    });
+
+    // Load products when warehouse changes
+    $('#add-sale-form select[name="warehouse_id"]').on('change', function() {
+        var warehouseId = $(this).val();
+        if(warehouseId) {
+            $.get('{{route("sale.getproduct", ":id")}}'.replace(':id', warehouseId), function(data) {
+                modal_lims_product_array = [];
+                modal_product_code = data[0];
+                modal_product_name = data[1];
+                modal_product_qty = data[2];
+                modal_product_type = data[3];
+                modal_product_id = data[4];
+                modal_product_list = data[5];
+                modal_qty_list = data[6];
+                modal_product_warehouse_price = data[7];
+                modal_batch_no = data[8];
+                modal_product_batch_id = data[9];
+                modal_is_embeded = data[11];
+                modal_imei_number = data[12] || [];
+                
+                // Format: product_code|product_name|imei_number|is_embedded (matching create_sale.blade.php)
+                $.each(modal_product_code, function(index) {
+                    var imei = modal_imei_number[index] || 'null';
+                    var embedded = modal_is_embeded[index] || 0;
+                    modal_lims_product_array.push(modal_product_code[index] + '|' + modal_product_name[index] + '|' + imei + '|' + embedded);
+                });
+            });
+        }
+    });
+
+    // Get customer group rate when customer changes
+    $('#add-sale-form select[name="customer_id"]').on('change', function() {
+        var customerId = $(this).val();
+        if(customerId) {
+            $.get('{{route("sale.getcustomergroup", ":id")}}'.replace(':id', customerId), function(data) {
+                modal_customer_group_rate = (data / 100);
+            });
+        }
+    });
+
+    // Initialize product autocomplete
+    var modal_productcodeSearch = $('#modal-sale-product-search');
+    
+    // Initialize autocomplete (will be populated when warehouse is selected)
+    modal_productcodeSearch.autocomplete({
+        source: function(request, response) {
+            if(modal_lims_product_array.length === 0) {
+                response([]);
+                return;
+            }
+            var matcher = new RegExp(".?" + $.ui.autocomplete.escapeRegex(request.term), "i");
+            response($.grep(modal_lims_product_array, function(item) {
+                return matcher.test(item);
+            }));
+        },
+        response: function(event, ui) {
+            if (ui.content.length == 1) {
+                var data = ui.content[0].value;
+                $(this).autocomplete("close");
+                modalProductSearch(data);
+            }
+            else if(ui.content.length == 0 && $('#modal-sale-product-search').val().length == 13) {
+                // Direct barcode scan - format: barcode|barcode|null|0 to match expected format
+                var barcode = $('#modal-sale-product-search').val();
+                modalProductSearch(barcode + '|' + barcode + '|null|0');
+            }
+        },
+        select: function(event, ui) {
+            var data = ui.item.value;
+            modalProductSearch(data);
+        },
+        minLength: 0
+    });
+    
+    // Show message if trying to search without selecting warehouse
+    modal_productcodeSearch.on('focus', function() {
+        var warehouseId = $('#add-sale-form select[name="warehouse_id"]').val();
+        if(!warehouseId) {
+            alert('Please select a warehouse first');
+            $(this).blur();
+            return false;
+        }
+        if(modal_lims_product_array.length === 0) {
+            // Products might still be loading
+            var warehouseId = $('#add-sale-form select[name="warehouse_id"]').val();
+            if(warehouseId) {
+                $('#add-sale-form select[name="warehouse_id"]').trigger('change');
+            }
+        }
+    });
+
+    // Product search function
+    // Expected data format: product_code|product_name|imei_number|is_embedded (from autocomplete)
+    // Or: barcode|1 (from barcode scanning)
+    function modalProductSearch(data) {
+        var product_info = data.split("|");
+        // Format: [product_code, product_name, imei_number, is_embedded]
+        var item_code = product_info[0];
+        
+        var pre_qty = 0;
+        var rowindex = -1;
+        
+        // Check if product already exists in order
+        $('#modal-sale-order-body tr').each(function(i) {
+            var productCode = $(this).find('input[name="product_code[]"]').val();
+            if (productCode == item_code) {
+                rowindex = i;
+                pre_qty = parseFloat($(this).find('.sale-qty').val()) || 0;
+            }
+        });
+        
+        // Build search data string in the expected format: product_code|product_name|imei_number|is_embedded?customer_id?qty
+        // Data is already in correct format from autocomplete, just append customer and qty
+        var customerId = $('#add-sale-form select[name="customer_id"]').val();
+        var searchData = data + '?' + (customerId || '') + '?' + (parseFloat(pre_qty) + 1);
+        
+        $.ajax({
+            type: 'GET',
+            async: false,
+            url: '{{route("product_sale.search")}}',
+            data: {
+                data: searchData
+            },
+            success: function(response) {
+                var flag = 1;
+                
+                // If product already exists, update quantity
+                if (pre_qty > 0 && rowindex >= 0) {
+                    var qty = response[15];
+                    var $row = $('#modal-sale-order-body tr').eq(rowindex);
+                    $row.find('.sale-qty').val(qty);
+                    
+                    var pos = modal_product_code.indexOf(response[1]);
+                    var productPrice;
+                    if(!response[11] && modal_product_warehouse_price[pos]) {
+                        productPrice = parseFloat(modal_product_warehouse_price[pos] * (modal_currency ? modal_currency.exchange_rate : 1)) + parseFloat(modal_product_warehouse_price[pos] * (modal_currency ? modal_currency.exchange_rate : 1) * modal_customer_group_rate);
+                    } else {
+                        productPrice = parseFloat(response[2] * (modal_currency ? modal_currency.exchange_rate : 1)) + parseFloat(response[2] * (modal_currency ? modal_currency.exchange_rate : 1) * modal_customer_group_rate);
+                    }
+                    
+                    modalSaleProductPrices[rowindex] = productPrice;
+                    var subtotal = qty * productPrice;
+                    $row.find('.sale-subtotal').text(subtotal.toFixed(2));
+                    flag = 0;
+                }
+                
+                $('#modal-sale-product-search').val('');
+                
+                if(flag) {
+                    addProductToSaleOrder(response);
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('Product search error:', error);
+                alert('Error searching for product. Please try again.');
+            }
+        });
+    }
+
+    // Function to add product to sale order
+    function addProductToSaleOrder(data) {
+        var rowIndex = modalSaleProducts.length;
+        var pos = modal_product_code.indexOf(data[1]);
+        
+        // Calculate product price
+        var productPrice;
+        if(!data[11] && modal_product_warehouse_price[pos]) {
+            productPrice = parseFloat(modal_product_warehouse_price[pos] * (modal_currency ? modal_currency.exchange_rate : 1)) + parseFloat(modal_product_warehouse_price[pos] * (modal_currency ? modal_currency.exchange_rate : 1) * modal_customer_group_rate);
+        } else {
+            productPrice = parseFloat(data[2] * (modal_currency ? modal_currency.exchange_rate : 1)) + parseFloat(data[2] * (modal_currency ? modal_currency.exchange_rate : 1) * modal_customer_group_rate);
+        }
+        
+        // Store product data
+        modalSaleProducts.push(data[9]); // product_id
+        modalSaleProductPrices.push(productPrice);
+        modalSaleProductCosts.push(data[2]);
+        modalSaleDiscounts.push(0);
+        modalTaxRates.push(parseFloat(data[3]));
+        modalTaxNames.push(data[4]);
+        modalTaxMethods.push(data[5]);
+        modalUnitNames.push(data[6]);
+        modalUnitOperators.push(data[7]);
+        modalUnitOperationValues.push(data[8]);
+        
+        // Create table row
+        var row = '<tr data-index="' + rowIndex + '">';
+        row += '<td><strong>' + data[0] + '</strong><br><small>' + data[1] + '</small></td>';
+        row += '<td class="sale-price">' + productPrice.toFixed(2) + '</td>';
+        row += '<td><input type="number" class="add-sale-product-qty-input sale-qty" value="' + data[15] + '" min="1" step="1" data-index="' + rowIndex + '"></td>';
+        row += '<td class="sale-subtotal">' + (productPrice * data[15]).toFixed(2) + '</td>';
+        row += '<td><button type="button" class="add-sale-product-remove-btn" data-index="' + rowIndex + '">×</button></td>';
+        row += '<input type="hidden" class="product-code" name="product_code[]" value="' + data[1] + '"/>';
+        row += '<input type="hidden" class="product-id" name="product_id[]" value="' + data[9] + '"/>';
+        row += '<input type="hidden" class="net-unit-price" name="net_unit_price[]" value="' + productPrice + '"/>';
+        row += '<input type="hidden" class="sale-unit" name="sale_unit[]" value="' + data[6].split(',')[0] + '"/>';
+        row += '<input type="hidden" class="discount-value" name="discount[]" value="0"/>';
+        row += '<input type="hidden" class="tax-rate" name="tax_rate[]" value="' + data[3] + '"/>';
+        row += '<input type="hidden" class="tax-value" name="tax[]" value="0"/>';
+        row += '<input type="hidden" class="subtotal-value" name="subtotal[]" value="' + (productPrice * data[15]) + '"/>';
+        row += '</tr>';
+        
+        $('#modal-sale-order-body').append(row);
+        $('#modal-sale-empty-state').hide();
+        $('#modal-sale-table-wrapper').show();
+        $('#modal-sale-product-search').val('');
+        
+        calculateSaleModalTotals();
+    }
+
+    // Remove product from order
+    $(document).on('click', '.add-sale-product-remove-btn', function() {
+        var index = parseInt($(this).data('index'));
+        $(this).closest('tr').remove();
+        
+        // Remove from arrays
+        if(index >= 0 && index < modalSaleProducts.length) {
+            modalSaleProducts.splice(index, 1);
+            modalSaleProductPrices.splice(index, 1);
+            modalSaleProductCosts.splice(index, 1);
+            modalSaleDiscounts.splice(index, 1);
+            modalTaxRates.splice(index, 1);
+            modalTaxNames.splice(index, 1);
+            modalTaxMethods.splice(index, 1);
+            modalUnitNames.splice(index, 1);
+            modalUnitOperators.splice(index, 1);
+            modalUnitOperationValues.splice(index, 1);
+        }
+        
+        // Rebuild arrays from remaining table rows to keep them in sync
+        modalSaleProducts = [];
+        modalSaleProductPrices = [];
+        modalSaleProductCosts = [];
+        modalSaleDiscounts = [];
+        modalTaxRates = [];
+        modalTaxNames = [];
+        modalTaxMethods = [];
+        modalUnitNames = [];
+        modalUnitOperators = [];
+        modalUnitOperationValues = [];
+        
+        $('#modal-sale-order-body tr').each(function(i) {
+            $(this).attr('data-index', i);
+            $(this).find('.sale-qty').attr('data-index', i);
+            $(this).find('.add-sale-product-remove-btn').attr('data-index', i);
+            
+            // Rebuild arrays from hidden inputs
+            modalSaleProducts.push($(this).find('input[name="product_id[]"]').val());
+            modalSaleProductPrices.push(parseFloat($(this).find('input[name="net_unit_price[]"]').val()));
+        });
+        
+        if($('#modal-sale-order-body tr').length === 0) {
+            $('#modal-sale-empty-state').show();
+            $('#modal-sale-table-wrapper').hide();
+        }
+        
+        calculateSaleModalTotals();
+    });
+
+    // Quantity change handler
+    $(document).on('input', '.sale-qty', function() {
+        var index = $(this).data('index');
+        var qty = parseFloat($(this).val()) || 1;
+        if(qty < 1) {
+            $(this).val(1);
+            qty = 1;
+        }
+        var price = modalSaleProductPrices[index];
+        var subtotal = qty * price;
+        
+        $(this).closest('tr').find('.sale-subtotal').text(subtotal.toFixed(2));
+        $(this).closest('tr').find('.subtotal-value').val(subtotal.toFixed(2));
+        calculateSaleModalTotals();
+    });
+
+    // Order inputs change handlers
+    $('#modal-sale-order-tax, #modal-sale-order-discount, #modal-sale-shipping-cost').on('input', function() {
+        calculateSaleModalTotals();
+    });
+
+    // Calculate sale modal totals
+    function calculateSaleModalTotals() {
+        var totalQty = 0;
+        var totalPrice = 0;
+        var itemCount = 0;
+        
+        $('#modal-sale-order-body tr').each(function() {
+            var qty = parseFloat($(this).find('.sale-qty').val()) || 0;
+            var subtotal = parseFloat($(this).find('.sale-subtotal').text()) || 0;
+            totalQty += qty;
+            totalPrice += subtotal;
+            itemCount++;
+        });
+        
+        var orderTaxRate = parseFloat($('#modal-sale-order-tax').val()) || 0;
+        var orderDiscount = parseFloat($('#modal-sale-order-discount').val()) || 0;
+        var shippingCost = parseFloat($('#modal-sale-shipping-cost').val()) || 0;
+        
+        var orderTax = (totalPrice - orderDiscount) * (orderTaxRate / 100);
+        var grandTotal = totalPrice + orderTax + shippingCost - orderDiscount;
+        
+        $('#modal-sale-total-qty').text(totalQty.toFixed(0));
+        $('#modal-sale-total span').text(totalPrice.toFixed(2));
+        
+        $('#modal-sale-summary-items').text(itemCount + ' (' + totalQty.toFixed(0) + ')');
+        $('#modal-sale-summary-total').text(totalPrice.toFixed(2));
+        $('#modal-sale-summary-tax').text(orderTax.toFixed(2));
+        $('#modal-sale-summary-discount').text(orderDiscount.toFixed(2));
+        $('#modal-sale-summary-shipping').text(shippingCost.toFixed(2));
+        $('#modal-sale-summary-grand-total').text(grandTotal.toFixed(2));
+    }
+
+    // Submit sale form
+    function submitSaleForm() {
+        var formData = new FormData();
+        
+        // Collect data from step 1
+        formData.append('warehouse_id', $('#add-sale-form select[name="warehouse_id"]').val());
+        formData.append('biller_id', $('#add-sale-form select[name="biller_id"]').val());
+        formData.append('customer_id', $('#add-sale-form select[name="customer_id"]').val());
+        formData.append('currency_id', $('#modal-sale-currency-id').val());
+        formData.append('exchange_rate', $('#modal-sale-exchange-rate').val());
+        formData.append('_token', '{{csrf_token()}}');
+        
+        // Collect product data from step 2 (from hidden inputs in table rows)
+        $('#modal-sale-order-body tr').each(function() {
+            formData.append('product_id[]', $(this).find('input[name="product_id[]"]').val());
+            formData.append('product_code[]', $(this).find('input[name="product_code[]"]').val());
+            formData.append('qty[]', $(this).find('.sale-qty').val());
+            formData.append('net_unit_price[]', $(this).find('input[name="net_unit_price[]"]').val());
+            formData.append('sale_unit[]', $(this).find('input[name="sale_unit[]"]').val());
+            formData.append('discount[]', $(this).find('input[name="discount[]"]').val() || 0);
+            formData.append('tax_rate[]', $(this).find('input[name="tax_rate[]"]').val() || 0);
+            formData.append('tax[]', $(this).find('input[name="tax[]"]').val() || 0);
+            formData.append('subtotal[]', $(this).find('input[name="subtotal[]"]').val());
+            formData.append('imei_number[]', ''); // Empty for modal sales
+            formData.append('product_batch_id[]', ''); // Empty for modal sales
+        });
+        
+        // Collect data from step 3
+        formData.append('order_tax_rate', $('#modal-sale-order-tax').val());
+        formData.append('order_discount', $('#modal-sale-order-discount').val() || 0);
+        formData.append('shipping_cost', $('#modal-sale-shipping-cost').val() || 0);
+        formData.append('sale_note', $('textarea[name="sale_note"]').val());
+        
+        // Calculate totals
+        var totalQty = 0;
+        var totalPrice = 0;
+        var totalDiscount = 0;
+        var totalTax = 0;
+        var itemCount = 0;
+        
+        $('#modal-sale-order-body tr').each(function() {
+            totalQty += parseFloat($(this).find('.sale-qty').val()) || 0;
+            totalPrice += parseFloat($(this).find('input[name="subtotal[]"]').val()) || 0;
+            totalDiscount += parseFloat($(this).find('input[name="discount[]"]').val()) || 0;
+            totalTax += parseFloat($(this).find('input[name="tax[]"]').val()) || 0;
+            itemCount++;
+        });
+        
+        var orderTaxRate = parseFloat($('#modal-sale-order-tax').val()) || 0;
+        var orderDiscount = parseFloat($('#modal-sale-order-discount').val()) || 0;
+        var shippingCost = parseFloat($('#modal-sale-shipping-cost').val()) || 0;
+        var orderTax = (totalPrice - orderDiscount) * (orderTaxRate / 100);
+        var grandTotal = totalPrice + orderTax + shippingCost - orderDiscount;
+        
+        formData.append('total_qty', totalQty);
+        formData.append('total_discount', totalDiscount);
+        formData.append('total_tax', totalTax);
+        formData.append('total_price', totalPrice);
+        formData.append('item', itemCount);
+        formData.append('order_tax', orderTax);
+        formData.append('grand_total', grandTotal);
+        formData.append('sale_status', 1);
+        formData.append('payment_status', 1);
+        formData.append('pos', 0); // Not from POS
+        formData.append('paid_amount', 0); // Unpaid sale
+        formData.append('draft', 0);
+        formData.append('coupon_active', 0);
+        formData.append('coupon_id', '');
+        formData.append('coupon_discount', 0);
+        
+        // Disable button and show loading
+        $('#add-sale-continue-btn').prop('disabled', true).text('Saving...');
+        
+        $.ajax({
+            type: 'POST',
+            url: '{{route("sales.store")}}',
+            data: formData,
+            headers: {
+                'Accept': 'application/json'
+            },
+            contentType: false,
+            processData: false,
+            success: function(response) {
+                closeAddSaleModal();
+
+                // Show success banner
+                $('#sale-ajax-alert')
+                    .removeClass('alert-danger')
+                    .addClass('alert-success')
+                    .text((response && response.message) ? response.message : 'Sale created successfully')
+                    .show();
+
+                // Refresh table without full page reload
+                if ($.fn.DataTable && $.fn.DataTable.isDataTable('#sale-table')) {
+                    $('#sale-table').DataTable().ajax.reload(null, false);
+                }
+                
+                setTimeout(function() {
+                    $('#sale-ajax-alert').fadeOut();
+                }, 5000);
+            },
+            error: function(response) {
+                console.error(response);
+                var errorMessage = 'Error saving sale. Please check the form and try again.';
+                
+                if(response.responseJSON && response.responseJSON.errors) {
+                    var errors = response.responseJSON.errors;
+                    var errorList = [];
+                    for(var field in errors) {
+                        if(errors.hasOwnProperty(field)) {
+                            errorList.push(errors[field][0]);
+                        }
+                    }
+                    if(errorList.length > 0) {
+                        errorMessage = errorList.join(', ');
+                    }
+                } else if(response.responseJSON && response.responseJSON.message) {
+                    errorMessage = response.responseJSON.message;
+                }
+                
+                // Show error banner
+                $('#sale-ajax-alert')
+                    .removeClass('alert-success')
+                    .addClass('alert-danger')
+                    .text(errorMessage)
+                    .show();
+
+                // Close modal on failure
+                closeAddSaleModal();
+                
+                setTimeout(function() {
+                    $('#sale-ajax-alert').fadeOut();
+                }, 10000);
+            },
+            complete: function() {
+                $('#add-sale-continue-btn').prop('disabled', false).text('Submit Sale');
+            }
+        });
+    }
+
 </script>
 <script type="text/javascript" src="https://js.stripe.com/v3/"></script>
 @endpush
