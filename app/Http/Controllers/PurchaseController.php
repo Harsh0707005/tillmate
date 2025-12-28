@@ -83,7 +83,16 @@ class PurchaseController extends Controller
             foreach($custom_fields as $fieldName) {
                 $field_name[] = str_replace(" ", "_", strtolower($fieldName));
             }
-            return view('backend.purchase.index', compact( 'lims_account_list', 'lims_warehouse_list', 'all_permission', 'lims_pos_setting_data', 'warehouse_id', 'starting_date', 'ending_date', 'purchase_status', 'payment_status', 'custom_fields', 'field_name'));
+            
+            // Additional data for Add Purchase Modal
+            $lims_supplier_list = Supplier::where('is_active', true)->get();
+            $lims_tax_list = Tax::where('is_active', true)->get();
+            $currency_list = Currency::where('is_active', true)->get();
+            $lims_product_list_without_variant = $this->productWithoutVariant();
+            $lims_product_list_with_variant = $this->productWithVariant();
+            $modal_custom_fields = CustomField::where('belongs_to', 'purchase')->get();
+            
+            return view('backend.purchase.index', compact( 'lims_account_list', 'lims_warehouse_list', 'all_permission', 'lims_pos_setting_data', 'warehouse_id', 'starting_date', 'ending_date', 'purchase_status', 'payment_status', 'custom_fields', 'field_name', 'lims_supplier_list', 'lims_tax_list', 'currency_list', 'lims_product_list_without_variant', 'lims_product_list_with_variant', 'modal_custom_fields'));
         }
         else
             return redirect()->back()->with('not_permitted', __('db.Sorry! You are not allowed to access this module'));
@@ -152,8 +161,15 @@ class PurchaseController extends Controller
                         'extension' => 'in:jpg,jpeg,png,gif,pdf,csv,docx,xlsx,txt',
                     ]
                 );
-                if ($v->fails())
+                if ($v->fails()) {
+                    if ($request->expectsJson() || $request->ajax()) {
+                        return response()->json([
+                            'message' => __('db.Validation errors'),
+                            'errors' => $v->errors(),
+                        ], 422);
+                    }
                     return redirect()->back()->withErrors($v->errors());
+                }
 
                 $ext = pathinfo($document->getClientOriginalName(), PATHINFO_EXTENSION);
                 $documentName = date("Ymdhis");
@@ -195,15 +211,16 @@ class PurchaseController extends Controller
             $product_code = $data['product_code'];
             $qty = $data['qty'];
             $recieved = $data['recieved'];
-            $batch_no = $data['batch_no'];
-            $expired_date = $data['expired_date'];
+            // These arrays are optional depending on product configuration; avoid 500s when missing.
+            $batch_no = $data['batch_no'] ?? array_fill(0, count($product_id), null);
+            $expired_date = $data['expired_date'] ?? array_fill(0, count($product_id), null);
             $purchase_unit = $data['purchase_unit'];
             $net_unit_cost = $data['net_unit_cost'];
             $discount = $data['discount'];
             $tax_rate = $data['tax_rate'];
             $tax = $data['tax'];
             $total = $data['subtotal'];
-            $imei_numbers = $data['imei_number'];
+            $imei_numbers = $data['imei_number'] ?? array_fill(0, count($product_id), null);
             $product_purchase = [];
 
             foreach ($product_id as $i => $id) {
@@ -314,11 +331,21 @@ class PurchaseController extends Controller
                     $imeis = array_map('trim', $imeis);
                     if (count($imeis) !== count(array_unique($imeis))) {
                         DB::rollBack();
+                        if ($request->expectsJson() || $request->ajax()) {
+                            return response()->json([
+                                'message' => __('db.Duplicate IMEI not allowed!'),
+                            ], 422);
+                        }
                         return redirect('purchases/create')->with('not_permitted', __('db.Duplicate IMEI not allowed!'));
                     }
                     foreach ($imeis as $imei) {
                         if ($this->isImeiExist($imei, $id)) {
                             DB::rollBack();
+                            if ($request->expectsJson() || $request->ajax()) {
+                                return response()->json([
+                                    'message' => __('db.Duplicate IMEI not allowed!'),
+                                ], 422);
+                            }
                             return redirect('purchases/create')->with('not_permitted', __('db.Duplicate IMEI not allowed!'));
                         }
                     }
@@ -346,9 +373,20 @@ class PurchaseController extends Controller
 
             DB::commit();
 
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'message' => __('db.Purchase created successfully'),
+                ]);
+            }
+
             return redirect('purchases')->with('message', __('db.Purchase created successfully'));
         } catch (\Exception $e) {
             DB::rollBack();
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'message' => 'Transaction failed: ' . $e->getMessage(),
+                ], 500);
+            }
             return redirect('purchases/create')->with('not_permitted', 'Transaction failed: ' . $e->getMessage());
         }
     }
