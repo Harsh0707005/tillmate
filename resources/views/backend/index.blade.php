@@ -1382,7 +1382,7 @@ nav.navbar .badge.notification-number {
                   <!-- Invoice Payments -->
                   <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
                     <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
-                      <div style="text-align: center; color: #161924; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Invoice Payments</div>
+                      <div style="text-align: center; color: #161924; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">One Time Payments</div>
                       <div style="text-align: center; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word;">${{number_format((float)($invoice_payments ?? 0), $general_setting->decimal, '.', ',')}}</div>
                     </div>
                     <div style="align-self: stretch; height: 8px; position: relative; background: #F5F5F5; overflow: hidden; border-radius: 999px;">
@@ -1393,7 +1393,7 @@ nav.navbar .badge.notification-number {
                   <!-- Subscription -->
                   <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
                     <div style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
-                      <div style="text-align: center; color: #161924; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Subscription</div>
+                      <div style="text-align: center; color: #161924; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Recurring Payments</div>
                       <div style="text-align: center; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word;">${{number_format((float)($subscription_sales ?? 0), $general_setting->decimal, '.', ',')}}</div>
                     </div>
                     <div style="align-self: stretch; height: 8px; position: relative; background: #F5F5F5; overflow: hidden; border-radius: 999px;">

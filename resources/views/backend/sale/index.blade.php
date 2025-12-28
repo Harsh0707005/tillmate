@@ -1084,7 +1084,7 @@
                     
                     <div class="add-sale-form-group">
                         <label class="add-sale-label">{{__('db.Note')}}</label>
-                        <textarea name="sale_note" class="add-sale-textarea" rows="3" placeholder="{{__('db.Type note here')}}"></textarea>
+                        <textarea name="sale_note" class="add-sale-textarea" rows="3" placeholder="Type note here"></textarea>
                     </div>
                     
                     <!-- Summary Card -->
