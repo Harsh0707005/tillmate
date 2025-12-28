@@ -378,7 +378,7 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
                 Route::post('sales/sendsms', 'sendSMS')->name('sale.sendsms');
                 Route::post('sales/whatsapp-notification', 'whatsappNotificationSend')->name('sale.wappnotification');
             });
-            Route::resource('sales', SaleController::class);
+            Route::resource('sales', SaleController::class)->except('show');
 
             Route::controller(PackingSlipController::class)->group(function () {
                 Route::prefix('packing-slips')->group(function () {

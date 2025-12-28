@@ -43,6 +43,7 @@ use App\Models\Table;
 use App\Models\Courier;
 use App\Models\ExternalService;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Cache;
 use App\Models\GeneralSetting;
 use App\Models\MailSetting;
@@ -1235,61 +1236,86 @@ class SaleController extends Controller
     {
         $data = $request->all();
         $lims_sale_data = Sale::find($data['sale_id']);
+        
+        if(!$lims_sale_data) {
+            return $this->setErrorMessage('Sale not found.');
+        }
+        
         $lims_product_sale_data = Product_Sale::where('sale_id', $data['sale_id'])->get();
         $lims_customer_data = Customer::find($lims_sale_data->customer_id);
+        
+        // Get tenant's mail settings
         $mail_setting = MailSetting::latest()->first();
 
         if(!$mail_setting) {
             return $this->setErrorMessage('Please Setup Your Mail Credentials First.');
         }
-        else if($lims_customer_data->email) {
-            //collecting male data
-            $mail_data['email'] = $lims_customer_data->email;
-            $mail_data['reference_no'] = $lims_sale_data->reference_no;
-            $mail_data['sale_status'] = $lims_sale_data->sale_status;
-            $mail_data['payment_status'] = $lims_sale_data->payment_status;
-            $mail_data['total_qty'] = $lims_sale_data->total_qty;
-            $mail_data['total_price'] = $lims_sale_data->total_price;
-            $mail_data['order_tax'] = $lims_sale_data->order_tax;
-            $mail_data['order_tax_rate'] = $lims_sale_data->order_tax_rate;
-            $mail_data['order_discount'] = $lims_sale_data->order_discount;
-            $mail_data['shipping_cost'] = $lims_sale_data->shipping_cost;
-            $mail_data['grand_total'] = $lims_sale_data->grand_total;
-            $mail_data['paid_amount'] = $lims_sale_data->paid_amount;
-
-            foreach ($lims_product_sale_data as $key => $product_sale_data) {
-                $lims_product_data = Product::find($product_sale_data->product_id);
-                if($product_sale_data->variant_id) {
-                    $variant_data = Variant::select('name')->find($product_sale_data->variant_id);
-                    $mail_data['products'][$key] = $lims_product_data->name . ' [' . $variant_data->name . ']';
-                }
-                else
-                    $mail_data['products'][$key] = $lims_product_data->name;
-                if($lims_product_data->type == 'digital')
-                    $mail_data['file'][$key] = url('/product/files').'/'.$lims_product_data->file;
-                else
-                    $mail_data['file'][$key] = '';
-                if($product_sale_data->sale_unit_id){
-                    $lims_unit_data = Unit::find($product_sale_data->sale_unit_id);
-                    $mail_data['unit'][$key] = $lims_unit_data->unit_code;
-                }
-                else
-                    $mail_data['unit'][$key] = '';
-
-                $mail_data['qty'][$key] = $product_sale_data->qty;
-                $mail_data['total'][$key] = $product_sale_data->qty;
-            }
-            $this->setMailInfo($mail_setting);
-            try{
-                Mail::to($mail_data['email'])->send(new SaleDetails($mail_data));
-                return $this->setSuccessMessage('Mail sent successfully');
-            }
-            catch(\Exception $e){
-                return $this->setErrorMessage('Please Setup Your Mail Credentials First.');
-            }
+        
+        // Determine email address: use provided email if given, otherwise use customer email
+        $email = null;
+        if(!empty($data['email']) && filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+            $email = $data['email'];
+        } elseif($lims_customer_data && $lims_customer_data->email) {
+            $email = $lims_customer_data->email;
         }
-        else
-            return $this->setErrorMessage('Customer doesnt have email!');
+        
+        if(!$email) {
+            return $this->setErrorMessage('No email address available. Please provide an email address or ensure the customer has an email.');
+        }
+        
+        // Collecting mail data
+        $mail_data['email'] = $email;
+        $mail_data['reference_no'] = $lims_sale_data->reference_no;
+        $mail_data['sale_status'] = $lims_sale_data->sale_status;
+        $mail_data['payment_status'] = $lims_sale_data->payment_status;
+        $mail_data['total_qty'] = $lims_sale_data->total_qty;
+        $mail_data['total_price'] = $lims_sale_data->total_price;
+        $mail_data['order_tax'] = $lims_sale_data->order_tax;
+        $mail_data['order_tax_rate'] = $lims_sale_data->order_tax_rate;
+        $mail_data['order_discount'] = $lims_sale_data->order_discount;
+        $mail_data['shipping_cost'] = $lims_sale_data->shipping_cost;
+        $mail_data['grand_total'] = $lims_sale_data->grand_total;
+        $mail_data['paid_amount'] = $lims_sale_data->paid_amount;
+        
+        // Handle subscription if provided
+        if(isset($data['subscription']) && $data['subscription'] == 1) {
+            $mail_data['subscription'] = true;
+        }
+
+        foreach ($lims_product_sale_data as $key => $product_sale_data) {
+            $lims_product_data = Product::find($product_sale_data->product_id);
+            if($product_sale_data->variant_id) {
+                $variant_data = Variant::select('name')->find($product_sale_data->variant_id);
+                $mail_data['products'][$key] = $lims_product_data->name . ' [' . $variant_data->name . ']';
+            }
+            else
+                $mail_data['products'][$key] = $lims_product_data->name;
+            if($lims_product_data->type == 'digital')
+                $mail_data['file'][$key] = url('/product/files').'/'.$lims_product_data->file;
+            else
+                $mail_data['file'][$key] = '';
+            if($product_sale_data->sale_unit_id){
+                $lims_unit_data = Unit::find($product_sale_data->sale_unit_id);
+                $mail_data['unit'][$key] = $lims_unit_data->unit_code;
+            }
+            else
+                $mail_data['unit'][$key] = '';
+
+            $mail_data['qty'][$key] = $product_sale_data->qty;
+            $mail_data['total'][$key] = $product_sale_data->qty;
+        }
+        
+        // Set mail configuration using tenant's mail settings
+        $this->setMailInfo($mail_setting);
+        
+        try{
+            Mail::to($mail_data['email'])->send(new SaleDetails($mail_data));
+            return $this->setSuccessMessage('Mail sent successfully to ' . $email);
+        }
+        catch(\Exception $e){
+            \Log::error('Email sending failed: ' . $e->getMessage());
+            return $this->setErrorMessage('Failed to send email. Please check your mail settings. Error: ' . $e->getMessage());
+        }
     }
 
     public function whatsappNotificationSend(Request $request)

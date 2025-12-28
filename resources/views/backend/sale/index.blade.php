@@ -502,53 +502,123 @@
     </div>
 </section>
 
-<div id="sale-details" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
-    <div role="document" class="modal-dialog">
-        <div class="modal-content">
-            <div class="container mt-3 pb-2 border-bottom">
-                <div class="row">
-                    <div class="col-md-6 d-print-none">
-                        <button id="print-btn" type="button" class="btn btn-default btn-sm"><i class="dripicons-print"></i> {{__('db.Print')}}</button>
-
-                        {{ Form::open(['route' => 'sale.sendmail', 'method' => 'post', 'class' => 'sendmail-form'] ) }}
-                            <input type="hidden" name="sale_id">
-                            <button class="btn btn-default btn-sm d-print-none"><i class="dripicons-mail"></i> {{__('db.Email')}}</button>
-                        {{ Form::close() }}
+<!-- Sale Details Modal -->
+<div id="sale-details" tabindex="-1" role="dialog" aria-labelledby="saleDetailsModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div class="sale-details-modal-backdrop"></div>
+    <div class="sale-details-modal-container">
+        <div class="sale-details-modal-content">
+            <!-- Modal Header -->
+            <div class="sale-details-modal-header">
+                <div class="sale-details-header-left">
+                    <div class="sale-details-logo">
+                        <img src="{{url('logo', $general_setting->site_logo)}}" alt="Logo">
                     </div>
-                    <div class="col-md-6 d-print-none">
-                        <button type="button" id="close-btn" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
-                    </div>
-                    <div class="col-md-4 text-left">
-                        <img src="{{url('logo', $general_setting->site_logo)}}" width="90px;">
-                    </div>
-                    <div class="col-md-4 text-center">
-                        <h3 id="exampleModalLabel" class="modal-title container-fluid">{{$general_setting->site_title}}</h3>
-                    </div>
-                    <div class="col-md-4 text-right">
-                        <i style="font-size: 15px;">{{__('db.Sale Details')}}</i>
+                    <div class="sale-details-header-info">
+                        <h5 class="sale-details-modal-title">{{$general_setting->site_title}}</h5>
+                        <span class="sale-details-subtitle">Sale Details</span>
                     </div>
                 </div>
+                <button type="button" class="sale-details-modal-close" data-dismiss="modal" aria-label="Close">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
             </div>
-            <div id="sale-content" class="modal-body">
+            
+            <!-- Modal Body -->
+            <div class="sale-details-modal-body">
+                <div id="sale-content" class="sale-details-content">
+                </div>
+                
+                <!-- Products Table -->
+                <div class="sale-details-table-wrapper">
+                    <table class="sale-details-products-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>{{__('db.product')}}</th>
+                                <th>{{__('db.Batch No')}}</th>
+                                <th>{{__('db.Qty')}}</th>
+                                <th>{{__('db.Returned')}}</th>
+                                <th>{{__('db.Unit Price')}}</th>
+                                <th>{{__('db.Tax')}}</th>
+                                <th>{{__('db.Discount')}}</th>
+                                <th>{{__('db.Subtotal')}}</th>
+                                <th>{{__('db.Delivered')}}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Footer Content -->
+                <div id="sale-footer" class="sale-details-footer-content"></div>
             </div>
-            <br>
-            <table class="table table-bordered product-sale-list">
-                <thead>
-                    <th>#</th>
-                    <th>{{__('db.product')}}</th>
-                    <th>{{__('db.Batch No')}}</th>
-                    <th>{{__('db.Qty')}}</th>
-                    <th>{{__('db.Returned')}}</th>
-                    <th>{{__('db.Unit Price')}}</th>
-                    <th>{{__('db.Tax')}}</th>
-                    <th>{{__('db.Discount')}}</th>
-                    <th>{{__('db.Subtotal')}}</th>
-                    <th>{{__('db.Delivered')}}</th>
-                </thead>
-                <tbody>
-                </tbody>
-            </table>
-            <div id="sale-footer" class="modal-body"></div>
+            
+            <!-- Modal Footer with Buttons -->
+            <div class="sale-details-modal-footer">
+                <button type="button" id="sale-details-print-btn" class="sale-details-print-btn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3.29175 3.95833V1.29167C3.29175 0.923667 3.59041 0.625 3.95841 0.625H9.29175C9.65975 0.625 9.95841 0.923667 9.95841 1.29167V3.95833" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3.29167 9.95898H1.95833C1.22167 9.95898 0.625 9.36232 0.625 8.62565V5.29232C0.625 4.55565 1.22167 3.95898 1.95833 3.95898H11.2917C12.0283 3.95898 12.625 4.55565 12.625 5.29232V5.95898" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3.29175 5.95833H3.95841" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5.95841 12.6257H3.95841C3.59041 12.6257 3.29175 12.335 3.29175 11.9777V7.95898H5.95841" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12.4504 12.2755C12.3537 12.2755 12.2757 12.3549 12.2757 12.4509C12.2757 12.5469 12.3544 12.6255 12.4504 12.6255C12.5464 12.6255 12.625 12.5469 12.6244 12.4502C12.625 12.3542 12.547 12.2755 12.4504 12.2755" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12.6251 10.291C11.2591 10.321 10.3217 11.2583 10.2917 12.6243" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M7.95825 12.6257C7.96492 12.0357 8.06492 11.4823 8.24359 10.9763C8.70092 9.68098 9.68025 8.70232 10.9756 8.24432C11.4816 8.06565 12.0349 7.96565 12.6249 7.95898" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Print
+                </button>
+                <button type="button" id="sale-details-send-email-btn" class="sale-details-send-email-btn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 2L7.33333 8.66667M14 2L10 14L7.33333 8.66667M14 2L2 6L7.33333 8.66667" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Send Email
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Send Email Modal for Sale Details -->
+<div id="sale-details-email-modal" tabindex="-1" role="dialog" aria-labelledby="saleDetailsEmailModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div class="sale-details-email-modal-backdrop"></div>
+    <div class="sale-details-email-modal-container">
+        <div class="sale-details-email-modal-content">
+            <!-- Modal Header -->
+            <div class="sale-details-email-modal-header">
+                <h5 class="sale-details-email-modal-title">Send Invoice Email</h5>
+                <button type="button" class="sale-details-email-modal-close" data-dismiss="modal" aria-label="Close">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Modal Body -->
+            <div class="sale-details-email-modal-body">
+                <div class="sale-details-email-form-group">
+                    <label class="sale-details-email-label">Email Recipient</label>
+                    <input type="email" id="sale-details-email-input" class="sale-details-email-input" placeholder="Add email recipient (optional - will use customer email if not provided)">
+                    <small class="sale-details-email-hint">Leave empty to send to customer's email address</small>
+                </div>
+            </div>
+            
+            <!-- Modal Footer -->
+            <div class="sale-details-email-modal-footer">
+                <button type="button" class="sale-details-email-cancel-btn" id="sale-details-email-cancel">
+                    Cancel
+                </button>
+                <button type="button" class="sale-details-email-send-btn" id="sale-details-email-send">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 2L7.33333 8.66667M14 2L10 14L7.33333 8.66667M14 2L2 6L7.33333 8.66667" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Send Email
+                </button>
+            </div>
         </div>
     </div>
 </div>
@@ -1089,7 +1159,7 @@
                     
                     <!-- Summary Card -->
                     <div class="add-sale-summary-card add-sale-grand-total-card">
-                        <h4 class="add-sale-summary-title">{{__('db.Order Summary')}}</h4>
+                        <h4 class="add-sale-summary-title">Order Summary</h4>
                         <div class="add-sale-summary-row">
                             <span>{{__('db.Items')}}</span>
                             <span id="modal-sale-summary-items">0 (0)</span>
@@ -1129,6 +1199,86 @@
 
 <!-- Add AJAX Alert for Success/Error Messages -->
 <div id="sale-ajax-alert" class="alert" style="display:none; margin: 12px 20px 0;"></div>
+
+<!-- Send Invoice Modal -->
+<div id="send-invoice-modal" tabindex="-1" role="dialog" aria-labelledby="sendInvoiceModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div class="send-invoice-modal-backdrop"></div>
+    <div class="send-invoice-modal-container">
+        <div class="send-invoice-modal-content">
+            <!-- Modal Header -->
+            <div class="send-invoice-modal-header">
+                <h5 class="send-invoice-modal-title">Send Invoice</h5>
+                <button type="button" class="send-invoice-modal-close" data-dismiss="modal" aria-label="Close">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Modal Body -->
+            <div class="send-invoice-modal-body">
+                <!-- Invoice Items Table -->
+                <div class="send-invoice-table-wrapper">
+                    <table class="send-invoice-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Code/ID</th>
+                                <th>Quantity</th>
+                                <th>Batch</th>
+                                <th>Subtotal</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="send-invoice-items-body">
+                            <!-- Items will be populated dynamically -->
+                        </tbody>
+                        <tfoot>
+                            <tr class="send-invoice-grand-total-row">
+                                <td colspan="2"><strong>Grand Total</strong></td>
+                                <td id="send-invoice-total-qty">0</td>
+                                <td></td>
+                                <td id="send-invoice-total-amount">0.00</td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                
+                <!-- Email Recipient Input -->
+                <div class="send-invoice-form-group">
+                    <label class="send-invoice-label">Email Recipient</label>
+                    <input type="email" id="send-invoice-email" class="send-invoice-input" placeholder="Add email recipient (optional - will use customer email if not provided)">
+                </div>
+                
+                <!-- Subscription Toggle -->
+                <div class="send-invoice-form-group">
+                    <div class="send-invoice-toggle-wrapper">
+                        <label class="send-invoice-label">Recurring payment as subscription?</label>
+                        <label class="send-invoice-toggle">
+                            <input type="checkbox" id="send-invoice-subscription">
+                            <span class="send-invoice-toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Modal Footer -->
+            <div class="send-invoice-modal-footer">
+                <button type="button" class="send-invoice-copy-link-btn" id="send-invoice-copy-link">
+                    Copy Link
+                </button>
+                <button type="button" class="send-invoice-send-email-btn" id="send-invoice-send-email">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 2L7.33333 8.66667M14 2L10 14L7.33333 8.66667M14 2L2 6L7.33333 8.66667" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Send Email
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 
 @push('css')
 <style>
@@ -3254,6 +3404,986 @@
             max-width: none;
         }
     }
+
+    /* Send Invoice Modal Styles */
+    #send-invoice-modal {
+        display: none;
+    }
+
+    #send-invoice-modal.show {
+        display: flex !important;
+    }
+
+    .send-invoice-modal-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1040;
+        backdrop-filter: blur(4px);
+    }
+
+    .send-invoice-modal-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1050;
+        padding: 20px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .send-invoice-modal-content {
+        display: flex;
+        width: 100%;
+        max-width: 800px;
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 24px 48px 0 rgba(17, 12, 34, 0.12), 0 8px 16px 0 rgba(17, 12, 34, 0.08);
+        position: relative;
+        overflow: visible;
+        margin: auto;
+    }
+
+    .send-invoice-modal-header {
+        display: flex;
+        padding: 20px 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        border-radius: 16px 16px 0 0;
+    }
+
+    .send-invoice-modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: normal;
+        letter-spacing: -0.2px;
+        margin: 0;
+    }
+
+    .send-invoice-modal-close {
+        display: flex;
+        width: 32px;
+        height: 32px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 8px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .send-invoice-modal-close:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .send-invoice-modal-body {
+        display: flex;
+        padding: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        flex: 1 0 auto;
+        align-self: stretch;
+        overflow: visible;
+        min-height: 0;
+    }
+
+    .send-invoice-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: visible;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .send-invoice-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .send-invoice-table thead {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .send-invoice-table th {
+        padding: 12px 16px;
+        text-align: left;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--Greyscale-700, #374151);
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .send-invoice-table th:not(:last-child) {
+        cursor: pointer;
+        user-select: none;
+        position: relative;
+    }
+
+    .send-invoice-table th:not(:last-child):hover {
+        background: var(--Greyscale-100, #E5E7EB);
+    }
+
+    .send-invoice-table td {
+        padding: 12px 16px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        color: var(--Greyscale-900, #030712);
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .send-invoice-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .send-invoice-table tfoot {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .send-invoice-grand-total-row td {
+        font-weight: 600;
+        padding: 16px;
+        border-bottom: none;
+    }
+
+    .send-invoice-item-remove {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        border: none;
+        background: transparent;
+        color: #DC2626;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        padding: 0;
+    }
+
+    .send-invoice-item-remove:hover {
+        background: #FEE2E2;
+    }
+
+    .send-invoice-item-remove svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .send-invoice-form-group {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        align-self: stretch;
+    }
+
+    .send-invoice-label {
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    .send-invoice-required {
+        color: #DC2626;
+        margin-left: 2px;
+    }
+
+    .send-invoice-input {
+        display: flex;
+        height: 44px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        width: 100%;
+    }
+
+    .send-invoice-input:focus {
+        outline: none;
+        border-color: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    .send-invoice-toggle-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+    }
+
+    .send-invoice-toggle {
+        position: relative;
+        display: inline-block;
+        width: 44px;
+        height: 24px;
+        cursor: pointer;
+    }
+
+    .send-invoice-toggle input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .send-invoice-toggle-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: var(--Greyscale-200, #D1D5DB);
+        transition: 0.3s;
+        border-radius: 24px;
+    }
+
+    .send-invoice-toggle-slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: 0.3s;
+        border-radius: 50%;
+    }
+
+    .send-invoice-toggle input:checked + .send-invoice-toggle-slider {
+        background-color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    .send-invoice-toggle input:checked + .send-invoice-toggle-slider:before {
+        transform: translateX(20px);
+    }
+
+    .send-invoice-modal-footer {
+        display: flex;
+        padding: 20px 24px;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    .send-invoice-copy-link-btn {
+        display: flex;
+        height: 44px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .send-invoice-copy-link-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .send-invoice-send-email-btn {
+        display: flex;
+        height: 44px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .send-invoice-send-email-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    .send-invoice-send-email-btn svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+
+    /* Mobile Responsive for Send Invoice Modal */
+    @media (max-width: 767px) {
+        .send-invoice-modal-content {
+            width: 100%;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .send-invoice-modal-container {
+            padding: 0;
+            align-items: flex-end;
+        }
+
+        .send-invoice-modal-body {
+            padding: 16px;
+            gap: 16px;
+        }
+
+        .send-invoice-modal-footer {
+            padding: 16px;
+            flex-direction: column;
+        }
+
+        .send-invoice-copy-link-btn,
+        .send-invoice-send-email-btn {
+            width: 100%;
+        }
+    }
+
+    /* Sale Details Modal Styles */
+    #sale-details {
+        display: none;
+    }
+
+    #sale-details.show {
+        display: flex !important;
+    }
+
+    .sale-details-modal-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1040;
+        backdrop-filter: blur(4px);
+    }
+
+    .sale-details-modal-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1050;
+        padding: 20px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .sale-details-modal-content {
+        display: flex;
+        width: 100%;
+        max-width: 1000px;
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 24px 48px 0 rgba(17, 12, 34, 0.12), 0 8px 16px 0 rgba(17, 12, 34, 0.08);
+        position: relative;
+        overflow: visible;
+        margin: auto;
+        max-height: 95vh;
+    }
+
+    .sale-details-modal-header {
+        display: flex;
+        padding: 20px 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        border-radius: 16px 16px 0 0;
+    }
+
+    .sale-details-header-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .sale-details-logo img {
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+    }
+
+    .sale-details-header-info {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .sale-details-modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: normal;
+        letter-spacing: -0.18px;
+        margin: 0;
+    }
+
+    .sale-details-subtitle {
+        color: var(--Greyscale-600, #4B5563);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+    }
+
+    .sale-details-modal-close {
+        display: flex;
+        width: 32px;
+        height: 32px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 8px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .sale-details-modal-close:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .sale-details-modal-body {
+        display: flex;
+        padding: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        flex: 1 0 auto;
+        align-self: stretch;
+        overflow-y: auto;
+        overflow-x: hidden;
+        min-height: 0;
+        max-height: calc(95vh - 200px);
+    }
+
+    .sale-details-content {
+        width: 100%;
+        color: var(--Greyscale-700, #374151);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .sale-details-content strong {
+        color: var(--Greyscale-900, #030712);
+        font-weight: 600;
+    }
+
+    .sale-details-info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .sale-details-info-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .sale-details-info-item strong {
+        color: var(--Greyscale-600, #4B5563);
+        font-size: 12px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .sale-details-info-item span {
+        color: var(--Greyscale-900, #030712);
+        font-size: 14px;
+        font-weight: 400;
+    }
+
+    .sale-details-info-item a {
+        color: var(--Primary-500---Base, #2D71F8);
+        text-decoration: none;
+    }
+
+    .sale-details-info-item a:hover {
+        text-decoration: underline;
+    }
+
+    .sale-details-addresses {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 24px;
+        margin-bottom: 24px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .sale-details-address-block {
+        color: var(--Greyscale-700, #374151);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .sale-details-address-block strong {
+        color: var(--Greyscale-900, #030712);
+        font-weight: 600;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .sale-details-footer-info {
+        width: 100%;
+        color: var(--Greyscale-700, #374151);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .sale-details-footer-info p {
+        margin-bottom: 12px;
+    }
+
+    .sale-details-footer-info strong {
+        color: var(--Greyscale-900, #030712);
+        font-weight: 600;
+    }
+
+    .sale-details-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: visible;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .sale-details-products-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .sale-details-products-table thead {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .sale-details-products-table th {
+        padding: 12px 16px;
+        text-align: left;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--Greyscale-700, #374151);
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .sale-details-products-table td {
+        padding: 12px 16px;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        color: var(--Greyscale-900, #030712);
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .sale-details-products-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .sale-details-footer-content {
+        width: 100%;
+        color: var(--Greyscale-700, #374151);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .sale-details-modal-footer {
+        display: flex;
+        padding: 20px 24px;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        border-radius: 0 0 16px 16px;
+    }
+
+    .sale-details-print-btn {
+        display: flex;
+        height: 44px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .sale-details-print-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .sale-details-print-btn svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+
+    .sale-details-send-email-btn {
+        display: flex;
+        height: 44px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .sale-details-send-email-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    .sale-details-send-email-btn svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+
+    /* Sale Details Email Modal Styles */
+    #sale-details-email-modal {
+        display: none;
+    }
+
+    #sale-details-email-modal.show {
+        display: flex !important;
+    }
+
+    .sale-details-email-modal-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1060;
+        backdrop-filter: blur(4px);
+    }
+
+    .sale-details-email-modal-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1070;
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    .sale-details-email-modal-content {
+        display: flex;
+        width: 100%;
+        max-width: 500px;
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 24px 48px 0 rgba(17, 12, 34, 0.12), 0 8px 16px 0 rgba(17, 12, 34, 0.08);
+        position: relative;
+        overflow: visible;
+    }
+
+    .sale-details-email-modal-header {
+        display: flex;
+        padding: 20px 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        border-radius: 16px 16px 0 0;
+    }
+
+    .sale-details-email-modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: normal;
+        letter-spacing: -0.2px;
+        margin: 0;
+    }
+
+    .sale-details-email-modal-close {
+        display: flex;
+        width: 32px;
+        height: 32px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 8px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .sale-details-email-modal-close:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .sale-details-email-modal-body {
+        display: flex;
+        padding: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        align-self: stretch;
+    }
+
+    .sale-details-email-form-group {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        align-self: stretch;
+    }
+
+    .sale-details-email-label {
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    .sale-details-email-input {
+        display: flex;
+        height: 44px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        width: 100%;
+    }
+
+    .sale-details-email-input:focus {
+        outline: none;
+        border-color: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    .sale-details-email-hint {
+        color: var(--Greyscale-500, #6B7280);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 400;
+        margin-top: -4px;
+    }
+
+    .sale-details-email-modal-footer {
+        display: flex;
+        padding: 20px 24px;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        border-radius: 0 0 16px 16px;
+    }
+
+    .sale-details-email-cancel-btn {
+        display: flex;
+        height: 44px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .sale-details-email-cancel-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-200, #D1D5DB);
+    }
+
+    .sale-details-email-send-btn {
+        display: flex;
+        height: 44px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .sale-details-email-send-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    .sale-details-email-send-btn svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+
+    /* Mobile Responsive for Sale Details Modal */
+    @media (max-width: 767px) {
+        .sale-details-modal-content {
+            width: 100%;
+            border-radius: 16px 16px 0 0;
+            max-height: 100vh;
+        }
+
+        .sale-details-modal-container {
+            padding: 0;
+            align-items: flex-end;
+        }
+
+        .sale-details-modal-body {
+            padding: 16px;
+            gap: 16px;
+            max-height: calc(100vh - 180px);
+        }
+
+        .sale-details-modal-footer {
+            padding: 16px;
+            flex-direction: column;
+        }
+
+        .sale-details-print-btn,
+        .sale-details-send-email-btn {
+            width: 100%;
+        }
+
+        .sale-details-email-modal-content {
+            width: 100%;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .sale-details-email-modal-container {
+            padding: 0;
+            align-items: flex-end;
+        }
+    }
 </style>
 @endpush
 
@@ -3891,20 +5021,26 @@
         $("input[name='is_packing[]']").prop('checked', true);
     });
 
-    $(document).on("click", "#print-btn", function() {
+    // Store current sale ID for email sending
+    var currentSaleIdForEmail = null;
+
+    // Print button handler
+    $(document).on("click", "#sale-details-print-btn", function() {
         var divContents = document.getElementById("sale-details").innerHTML;
-        //console.log(divContents);
         var a = window.open('');
         a.document.write('<html>');
         a.document.write('<body>');
-        a.document.write('<style>body{line-height: 1.15;-webkit-text-size-adjust: 100%;}.d-print-none{display:none}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.row{width:100%;margin-right: -15px;margin-left: -15px;}.col-md-12{width:100%;display:block;padding: 5px 15px;}.col-md-6{width: 50%;float:left;padding: 5px 15px;}table{width:100%;margin-top:30px;}th{text-aligh:left}td{padding:10px}table,th,td{border: 1px solid black; border-collapse: collapse;}</style><style>@media print {.modal-dialog { max-width: 1000px;} }</style>');
+        a.document.write('<style>body{line-height: 1.15;-webkit-text-size-adjust: 100%;}.sale-details-modal-footer{display:none}.sale-details-modal-close{display:none}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.row{width:100%;margin-right: -15px;margin-left: -15px;}.col-md-12{width:100%;display:block;padding: 5px 15px;}.col-md-6{width: 50%;float:left;padding: 5px 15px;}table{width:100%;margin-top:30px;}th{text-aligh:left}td{padding:10px}table,th,td{border: 1px solid black; border-collapse: collapse;}</style><style>@media print {.modal-dialog { max-width: 1000px;} }</style>');
         a.document.write(divContents);
         a.document.write('</body></html>');
         a.document.close();
         a.print();
         setTimeout(function(){a.close();},10);
-        //setTimeout(function(){a.print();},20);
-        //a.print();
+    });
+
+    // Legacy print button handler (for backward compatibility)
+    $(document).on("click", "#print-btn", function() {
+        $("#sale-details-print-btn").click();
     });
 
     $(document).on("click", "table.sale-list tbody .add-payment", function() {
@@ -4490,29 +5626,33 @@
     }
 
     function saleDetails(sale){
-        $("#sale-details input[name='sale_id']").val(sale[13]);
-
-        var htmltext = '<strong>{{__("db.date")}}: </strong>'+sale[0]+
-            '<br><strong>{{__("db.reference")}}: </strong>'+sale[1]+
-            '<br><strong>{{__("db.Warehouse")}}: </strong>'+sale[27]+
-            '<br><strong>{{__("db.Sale Status")}}: </strong>'+sale[2]+
-            '<br><strong>{{__("db.Currency")}}: </strong>'+sale[31];
+        currentSaleIdForEmail = sale[13];
+        
+        var htmltext = '<div class="sale-details-info-grid">';
+        htmltext += '<div class="sale-details-info-item"><strong>{{__("db.date")}}:</strong> <span>'+sale[0]+'</span></div>';
+        htmltext += '<div class="sale-details-info-item"><strong>{{__("db.reference")}}:</strong> <span>'+sale[1]+'</span></div>';
+        htmltext += '<div class="sale-details-info-item"><strong>{{__("db.Warehouse")}}:</strong> <span>'+sale[27]+'</span></div>';
+        htmltext += '<div class="sale-details-info-item"><strong>{{__("db.Sale Status")}}:</strong> <span>'+sale[2]+'</span></div>';
+        htmltext += '<div class="sale-details-info-item"><strong>{{__("db.Currency")}}:</strong> <span>'+sale[31]+'</span></div>';
 
         if(sale[32])
-            htmltext += '<br><strong>{{__("db.Exchange Rate")}}: </strong>'+sale[32]+'<br>';
+            htmltext += '<div class="sale-details-info-item"><strong>{{__("db.Exchange Rate")}}:</strong> <span>'+sale[32]+'</span></div>';
         else
-            htmltext += '<br><strong>{{__("db.Exchange Rate")}}: </strong>N/A<br>';
+            htmltext += '<div class="sale-details-info-item"><strong>{{__("db.Exchange Rate")}}:</strong> <span>N/A</span></div>';
         if(sale[33])
-            htmltext += '<strong>{{__("db.Table")}}: </strong>'+sale[33]+'<br>';
+            htmltext += '<div class="sale-details-info-item"><strong>{{__("db.Table")}}:</strong> <span>'+sale[33]+'</span></div>';
         if(sale[30])
-            htmltext += '<strong>{{__("db.Attach Document")}}: </strong><a href="documents/sale/'+sale[30]+'">Download</a><br>';
-
-        htmltext += '<br><div class="row"><div class="col-md-6"><strong>{{__("db.From")}}:</strong><br>'+sale[3]+'<br>'+sale[4]+'<br>'+sale[5]+'<br>'+sale[6]+'<br>'+sale[7]+'<br>'+sale[8]+
-        '</div><div class="col-md-6"><div class="float-right"><strong>{{__("db.To")}}:</strong><br>'+sale[9]+'<br>'+sale[10]+'<br>'+sale[11]+'<br>'+sale[12]+'</div></div></div>';
+            htmltext += '<div class="sale-details-info-item"><strong>{{__("db.Attach Document")}}:</strong> <span><a href="documents/sale/'+sale[30]+'" target="_blank">Download</a></span></div>';
+        
+        htmltext += '</div>';
+        htmltext += '<div class="sale-details-addresses">';
+        htmltext += '<div class="sale-details-address-block"><strong>{{__("db.From")}}:</strong><br>'+sale[3]+'<br>'+sale[4]+'<br>'+sale[5]+'<br>'+sale[6]+'<br>'+sale[7]+'<br>'+sale[8]+'</div>';
+        htmltext += '<div class="sale-details-address-block"><strong>{{__("db.To")}}:</strong><br>'+sale[9]+'<br>'+sale[10]+'<br>'+sale[11]+'<br>'+sale[12]+'</div>';
+        htmltext += '</div>';
 
         $.get('sales/product_sale/' + sale[13], function(data){
             // console.log(data);
-            $(".product-sale-list tbody").remove();
+            $(".sale-details-products-table tbody").empty();
             var name_code = data[0];
             var qty = data[1];
             var unit_code = data[2];
@@ -4654,13 +5794,123 @@
             newRow.append(cols);
             newBody.append(newRow);
 
-            $("table.product-sale-list").append(newBody);
+            $("table.sale-details-products-table tbody").append(newBody);
         });
-        var htmlfooter = '<p><strong>{{__("db.Sale Note")}}:</strong> '+sale[23]+'</p><p><strong>{{__("db.Staff Note")}}:</strong> '+sale[24]+'</p><strong>{{__("db.Created By")}}:</strong><br>'+sale[25]+'<br>'+sale[26];
+        var htmlfooter = '<div class="sale-details-footer-info"><p><strong>{{__("db.Sale Note")}}:</strong> '+sale[23]+'</p><p><strong>{{__("db.Staff Note")}}:</strong> '+sale[24]+'</p><p><strong>{{__("db.Created By")}}:</strong> '+sale[25]+'<br>'+sale[26]+'</p></div>';
         $('#sale-content').html(htmltext);
         $('#sale-footer').html(htmlfooter);
-        $('#sale-details').modal('show');
+        
+        // Show modal with new structure
+        $('#sale-details').addClass('show');
+        $('body').addClass('modal-open');
     }
+
+    // Close Sale Details Modal
+    $(document).on('click', '#sale-details .sale-details-modal-close', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        $('#sale-details').removeClass('show');
+        $('body').removeClass('modal-open');
+    });
+
+    $(document).on('click', '.sale-details-modal-backdrop', function(e) {
+        if($(e.target).hasClass('sale-details-modal-backdrop')) {
+            $('#sale-details').removeClass('show');
+            $('body').removeClass('modal-open');
+        }
+    });
+
+    // Send Email Button Handler
+    $(document).on('click', '#sale-details-send-email-btn', function() {
+        if(!currentSaleIdForEmail) {
+            alert('Sale ID not available');
+            return;
+        }
+        
+        // Reset email input
+        $('#sale-details-email-input').val('');
+        
+        // Show email modal
+        $('#sale-details-email-modal').addClass('show');
+        $('body').addClass('modal-open');
+    });
+
+    // Close Email Modal
+    $(document).on('click', '#sale-details-email-modal .sale-details-email-modal-close, #sale-details-email-cancel', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        $('#sale-details-email-modal').removeClass('show');
+        $('body').removeClass('modal-open');
+    });
+
+    $(document).on('click', '.sale-details-email-modal-backdrop', function(e) {
+        if($(e.target).hasClass('sale-details-email-modal-backdrop')) {
+            $('#sale-details-email-modal').removeClass('show');
+            $('body').removeClass('modal-open');
+        }
+    });
+
+    // Send Email from Email Modal
+    $(document).on('click', '#sale-details-email-send', function() {
+        if(!currentSaleIdForEmail) {
+            alert('Sale ID not available');
+            return;
+        }
+        
+        var email = $('#sale-details-email-input').val().trim();
+        
+        // Disable button
+        $(this).prop('disabled', true).html('<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 2L7.33333 8.66667M14 2L10 14L7.33333 8.66667M14 2L2 6L7.33333 8.66667" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Sending...');
+        
+        // Send email via AJAX (email is optional - backend will use customer email if not provided)
+        $.ajax({
+            type: 'POST',
+            url: '{{route("sale.sendmail")}}',
+            data: {
+                sale_id: currentSaleIdForEmail,
+                email: email || '', // Send empty string if no email provided
+                subscription: 0,
+                _token: '{{csrf_token()}}'
+            },
+            success: function(response) {
+                var successMessage = 'Invoice sent successfully';
+                if(email) {
+                    successMessage += ' to ' + email;
+                } else {
+                    successMessage += ' to customer email';
+                }
+                
+                alert(successMessage);
+                
+                // Close email modal
+                $('#sale-details-email-modal').removeClass('show');
+                $('body').removeClass('modal-open');
+                
+                // Show success banner
+                $('#sale-ajax-alert')
+                    .removeClass('alert-danger')
+                    .addClass('alert-success')
+                    .text('Invoice sent successfully')
+                    .show();
+                
+                setTimeout(function() {
+                    $('#sale-ajax-alert').fadeOut();
+                }, 5000);
+            },
+            error: function(xhr) {
+                var errorMessage = 'Failed to send invoice email. Please try again.';
+                if(xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMessage = xhr.responseJSON.message;
+                } else if(xhr.responseJSON && xhr.responseJSON.error) {
+                    errorMessage = xhr.responseJSON.error;
+                }
+                alert(errorMessage);
+            },
+            complete: function() {
+                $('#sale-details-email-send').prop('disabled', false).html('<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 2L7.33333 8.66667M14 2L10 14L7.33333 8.66667M14 2L2 6L7.33333 8.66667" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Send Email');
+            }
+        });
+    });
 
     $(document).on('submit', '.payment-form', function(e) {
         if( $('input[name="paying_amount"]').val() < parseFloat($('#amount').val()) ) {
@@ -5249,6 +6499,10 @@
         $('#modal-sale-summary-grand-total').text(grandTotal.toFixed(2));
     }
 
+    // Store sale data for send invoice modal
+    var lastCreatedSaleData = null;
+    var lastCreatedSaleId = null;
+
     // Submit sale form
     function submitSaleForm() {
         var formData = new FormData();
@@ -5261,17 +6515,36 @@
         formData.append('exchange_rate', $('#modal-sale-exchange-rate').val());
         formData.append('_token', '{{csrf_token()}}');
         
+        // Store product data for send invoice modal
+        var saleProducts = [];
+        
         // Collect product data from step 2 (from hidden inputs in table rows)
         $('#modal-sale-order-body tr').each(function() {
-            formData.append('product_id[]', $(this).find('input[name="product_id[]"]').val());
-            formData.append('product_code[]', $(this).find('input[name="product_code[]"]').val());
-            formData.append('qty[]', $(this).find('.sale-qty').val());
-            formData.append('net_unit_price[]', $(this).find('input[name="net_unit_price[]"]').val());
+            var $row = $(this);
+            var productNameCell = $row.find('td:first-child');
+            var productName = productNameCell.find('strong').text().trim();
+            var productCode = productNameCell.find('small').text().trim();
+            
+            var productData = {
+                product_id: $row.find('input[name="product_id[]"]').val(),
+                product_code: $row.find('input[name="product_code[]"]').val() || productCode,
+                product_name: productName || 'Product',
+                qty: $row.find('.sale-qty').val(),
+                price: $row.find('input[name="net_unit_price[]"]').val(),
+                subtotal: $row.find('input[name="subtotal[]"]').val(),
+                batch: '' // Batch will be empty for new sales
+            };
+            saleProducts.push(productData);
+            
+            formData.append('product_id[]', productData.product_id);
+            formData.append('product_code[]', productData.product_code);
+            formData.append('qty[]', productData.qty);
+            formData.append('net_unit_price[]', productData.price);
             formData.append('sale_unit[]', $(this).find('input[name="sale_unit[]"]').val());
             formData.append('discount[]', $(this).find('input[name="discount[]"]').val() || 0);
             formData.append('tax_rate[]', $(this).find('input[name="tax_rate[]"]').val() || 0);
             formData.append('tax[]', $(this).find('input[name="tax[]"]').val() || 0);
-            formData.append('subtotal[]', $(this).find('input[name="subtotal[]"]').val());
+            formData.append('subtotal[]', productData.subtotal);
             formData.append('imei_number[]', ''); // Empty for modal sales
             formData.append('product_batch_id[]', ''); // Empty for modal sales
         });
@@ -5319,6 +6592,13 @@
         formData.append('coupon_id', '');
         formData.append('coupon_discount', 0);
         
+        // Store sale data for send invoice modal
+        lastCreatedSaleData = {
+            products: saleProducts,
+            totalQty: totalQty,
+            grandTotal: grandTotal
+        };
+        
         // Disable button and show loading
         $('#add-sale-continue-btn').prop('disabled', true).text('Saving...');
         
@@ -5334,6 +6614,13 @@
             success: function(response) {
                 closeAddSaleModal();
 
+                // Store sale ID from response
+                if(response && response.sale_id) {
+                    lastCreatedSaleId = response.sale_id;
+                } else if(response && response.id) {
+                    lastCreatedSaleId = response.id;
+                }
+
                 // Show success banner
                 $('#sale-ajax-alert')
                     .removeClass('alert-danger')
@@ -5344,6 +6631,11 @@
                 // Refresh table without full page reload
                 if ($.fn.DataTable && $.fn.DataTable.isDataTable('#sale-table')) {
                     $('#sale-table').DataTable().ajax.reload(null, false);
+                }
+                
+                // Show send invoice modal
+                if(lastCreatedSaleData) {
+                    showSendInvoiceModal(lastCreatedSaleData);
                 }
                 
                 setTimeout(function() {
@@ -5388,6 +6680,173 @@
             }
         });
     }
+
+    // Show Send Invoice Modal
+    function showSendInvoiceModal(saleData) {
+        // Populate products table
+        var tbody = $('#send-invoice-items-body');
+        tbody.empty();
+        
+        var totalQty = 0;
+        var totalAmount = 0;
+        
+        saleData.products.forEach(function(product, index) {
+            totalQty += parseFloat(product.qty) || 0;
+            totalAmount += parseFloat(product.subtotal) || 0;
+            
+            var row = '<tr>';
+            row += '<td>' + product.product_name + '</td>';
+            row += '<td>' + product.product_code + '</td>';
+            row += '<td>' + product.qty + '</td>';
+            row += '<td>' + (product.batch || '-') + '</td>';
+            row += '<td>' + parseFloat(product.subtotal).toFixed(2) + '</td>';
+            row += '<td><button type="button" class="send-invoice-item-remove" data-index="' + index + '">';
+            row += '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">';
+            row += '<path d="M2 4H14M12.6667 4V13.3333C12.6667 14 12 14.6667 11.3333 14.6667H4.66667C4 14.6667 3.33333 14 3.33333 13.3333V4M5.33333 4V2.66667C5.33333 2 6 1.33333 6.66667 1.33333H9.33333C10 1.33333 10.6667 2 10.6667 2.66667V4M6.66667 7.33333V11.3333M9.33333 7.33333V11.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+            row += '</svg></button></td>';
+            row += '</tr>';
+            tbody.append(row);
+        });
+        
+        // Update totals
+        $('#send-invoice-total-qty').text(totalQty.toFixed(0));
+        $('#send-invoice-total-amount').text(totalAmount.toFixed(2));
+        
+        // Reset form (email is optional - backend will use customer email if not provided)
+        $('#send-invoice-email').val('');
+        $('#send-invoice-subscription').prop('checked', false);
+        
+        // Show modal
+        $('#send-invoice-modal').addClass('show');
+        $('body').addClass('modal-open');
+    }
+
+    // Close Send Invoice Modal
+    function closeSendInvoiceModal() {
+        $('#send-invoice-modal').removeClass('show');
+        $('body').removeClass('modal-open');
+        $('.send-invoice-modal-backdrop').remove();
+    }
+
+    // Send Invoice Modal Event Handlers
+    $(document).on('click', '#send-invoice-modal .send-invoice-modal-close', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeSendInvoiceModal();
+    });
+
+    // Remove item from invoice (optional - can be disabled if not needed)
+    $(document).on('click', '.send-invoice-item-remove', function() {
+        // For now, we'll keep this but it might not be needed based on requirements
+        // You can remove this handler if items shouldn't be removable
+    });
+
+    // Copy Link Button
+    $(document).on('click', '#send-invoice-copy-link', function() {
+        if(!lastCreatedSaleId) {
+            alert('Sale ID not available');
+            return;
+        }
+        
+        // Generate invoice link using the correct route
+        var invoiceUrl = window.location.origin + '/sales/gen_invoice/' + lastCreatedSaleId;
+        
+        // Copy to clipboard
+        if(navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(invoiceUrl).then(function() {
+                alert('Invoice link copied to clipboard!');
+            }).catch(function() {
+                // Fallback for older browsers
+                copyToClipboardFallback(invoiceUrl);
+            });
+        } else {
+            copyToClipboardFallback(invoiceUrl);
+        }
+    });
+
+    // Fallback copy to clipboard
+    function copyToClipboardFallback(text) {
+        var textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-999999px';
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+            document.execCommand('copy');
+            alert('Invoice link copied to clipboard!');
+        } catch(err) {
+            alert('Failed to copy link. Please copy manually: ' + text);
+        }
+        document.body.removeChild(textArea);
+    }
+
+    // Send Email Button
+    $(document).on('click', '#send-invoice-send-email', function() {
+        var email = $('#send-invoice-email').val().trim();
+        var isSubscription = $('#send-invoice-subscription').is(':checked');
+        
+        if(!lastCreatedSaleId) {
+            alert('Sale ID not available');
+            return;
+        }
+        
+        // Disable button
+        $(this).prop('disabled', true).html('<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 2L7.33333 8.66667M14 2L10 14L7.33333 8.66667M14 2L2 6L7.33333 8.66667" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Sending...');
+        
+        // Send email via AJAX (email is optional - backend will use customer email if not provided)
+        $.ajax({
+            type: 'POST',
+            url: '{{route("sale.sendmail")}}',
+            data: {
+                sale_id: lastCreatedSaleId,
+                email: email || '', // Send empty string if no email provided
+                subscription: isSubscription ? 1 : 0,
+                _token: '{{csrf_token()}}'
+            },
+            success: function(response) {
+                var successMessage = 'Invoice sent successfully';
+                if(email) {
+                    successMessage += ' to ' + email;
+                } else {
+                    successMessage += ' to customer email';
+                }
+                
+                alert(successMessage);
+                closeSendInvoiceModal();
+                
+                // Show success banner
+                $('#sale-ajax-alert')
+                    .removeClass('alert-danger')
+                    .addClass('alert-success')
+                    .text('Invoice sent successfully')
+                    .show();
+                
+                setTimeout(function() {
+                    $('#sale-ajax-alert').fadeOut();
+                }, 5000);
+            },
+            error: function(xhr) {
+                var errorMessage = 'Failed to send invoice email. Please try again.';
+                if(xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMessage = xhr.responseJSON.message;
+                } else if(xhr.responseJSON && xhr.responseJSON.error) {
+                    errorMessage = xhr.responseJSON.error;
+                }
+                alert(errorMessage);
+            },
+            complete: function() {
+                $('#send-invoice-send-email').prop('disabled', false).html('<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 2L7.33333 8.66667M14 2L10 14L7.33333 8.66667M14 2L2 6L7.33333 8.66667" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Send Email');
+            }
+        });
+    });
+
+    // Close modal when clicking backdrop
+    $(document).on('click', '.send-invoice-modal-backdrop', function(e) {
+        if($(e.target).hasClass('send-invoice-modal-backdrop')) {
+            closeSendInvoiceModal();
+        }
+    });
 
 </script>
 <script type="text/javascript" src="https://js.stripe.com/v3/"></script>
