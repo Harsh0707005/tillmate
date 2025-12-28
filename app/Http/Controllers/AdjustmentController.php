@@ -26,7 +26,8 @@ class AdjustmentController extends Controller
                 $lims_adjustment_all = Adjustment::orderBy('id', 'desc')->where('user_id', Auth::id())->get();
             else*/
                 $lims_adjustment_all = Adjustment::orderBy('id', 'desc')->get();
-            return view('backend.adjustment.index', compact('lims_adjustment_all'));
+            $lims_warehouse_list = Warehouse::where('is_active', true)->get();
+            return view('backend.adjustment.index', compact('lims_adjustment_all', 'lims_warehouse_list'));
         }
         else
             return redirect()->back()->with('not_permitted', __('db.Sorry! You are not allowed to access this module'));

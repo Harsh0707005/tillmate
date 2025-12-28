@@ -11,7 +11,13 @@
             <div class="adjustment-page-header-content">
                 <h1 class="adjustment-page-title">Stock Adjustment</h1>
             </div>
-            <a href="{{route('qty_adjustment.create')}}" class="btn adjustment-add-btn">+ Add Adjustment</a>
+            <button type="button" class="btn adjustment-add-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M4.16663 10H15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M10 4.16666V15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Add Adjustment</span>
+            </button>
         </div>
         
         <!-- Adjustment Navigation Container -->
@@ -370,6 +376,162 @@
     </div>
     </div>
 </section>
+
+
+<!-- Add Adjustment Modal -->
+<div id="add-adjustment-modal" tabindex="-1" role="dialog" aria-labelledby="addAdjustmentModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div class="add-adjustment-modal-backdrop"></div>
+    <div class="add-adjustment-modal-container">
+        <div class="add-adjustment-modal-content">
+            <!-- Modal Header -->
+            <div class="add-adjustment-modal-header">
+                <h5 class="add-adjustment-modal-title">Add New Adjustment</h5>
+                <button type="button" class="add-adjustment-modal-close" aria-label="Close">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Steps Banner -->
+            <div class="add-adjustment-steps-banner">
+                <div class="add-adjustment-step-item active">
+                    <span class="add-adjustment-step-number">1</span>
+                    <span class="add-adjustment-step-text">Adjustment Details</span>
+                </div>
+                <div class="add-adjustment-step-item">
+                    <span class="add-adjustment-step-number">2</span>
+                    <span class="add-adjustment-step-text">Add Products</span>
+                </div>
+                <div class="add-adjustment-step-item">
+                    <span class="add-adjustment-step-number">3</span>
+                    <span class="add-adjustment-step-text">Finalize</span>
+                </div>
+            </div>
+            
+            <!-- Step 1: Details -->
+            <div class="add-adjustment-step-content" id="adjustment-step-1">
+                <form class="add-adjustment-form" id="add-adjustment-form">
+                    @csrf
+                    <div class="add-adjustment-form-group">
+                        <label class="add-adjustment-label">{{__('db.Warehouse')}} *</label>
+                        <select required name="warehouse_id" class="add-adjustment-select selectpicker" data-live-search="true" id="modal-adjustment-warehouse-id" title="Select warehouse...">
+                            @foreach($lims_warehouse_list as $warehouse)
+                            <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    
+                    <div class="add-adjustment-form-group">
+                        <label class="add-adjustment-label">{{__('db.Attach Document')}}</label>
+                        <input type="file" name="document" class="add-adjustment-input add-adjustment-file-input">
+                        <small class="add-adjustment-hint">Only jpg, jpeg, png, gif, pdf, csv, docx, xlsx and txt file is supported</small>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Step 2: Add Products -->
+            <div class="add-adjustment-step-content" id="adjustment-step-2" style="display: none;">
+                <div class="add-adjustment-form">
+                    <div class="add-adjustment-form-group">
+                        <label class="add-adjustment-label">{{__('db.Select Product')}}</label>
+                        <div class="add-adjustment-search-wrapper">
+                            <span class="add-adjustment-search-icon">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14 14L11 11" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <input type="text" id="modal-adjustment-product-search" class="add-adjustment-input add-adjustment-search-input" placeholder="{{__('db.Please type product code and select')}}">
+                        </div>
+                    </div>
+                    
+                    <div class="add-adjustment-products-table-wrapper">
+                        <table class="add-adjustment-products-table" id="modal-adjustment-order-table">
+                            <thead>
+                                <tr>
+                                    <th>{{__('db.name')}}</th>
+                                    <th>{{__('db.Code')}}</th>
+                                    <th>{{__('db.Quantity')}}</th>
+                                    <th>{{__('db.action')}}</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="modal-adjustment-order-body">
+                                <!-- Products will be added dynamically -->
+                            </tbody>
+                            <tfoot>
+                                <tr class="add-adjustment-totals-row">
+                                    <td colspan="2"><strong>{{__('db.Total')}}</strong></td>
+                                    <td id="modal-adjustment-total-qty">0</td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    
+                    <div class="add-adjustment-empty-products" id="modal-adjustment-empty-products">
+                        <div class="add-adjustment-empty-icon">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M40 20V14C40 12.8954 39.1046 12 38 12H10C8.89543 12 8 12.8954 8 14V34C8 35.1046 8.89543 36 10 36H20" stroke="#D1D5DB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 18H40" stroke="#D1D5DB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="34" cy="34" r="8" stroke="#D1D5DB" stroke-width="2"/>
+                                <path d="M34 30V38" stroke="#D1D5DB" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M30 34H38" stroke="#D1D5DB" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <p class="add-adjustment-empty-text">No products added yet. Use the search bar above to add products.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 3: Finalize -->
+            <div class="add-adjustment-step-content" id="adjustment-step-3" style="display: none;">
+                <div class="add-adjustment-form">
+                    <div class="add-adjustment-form-group">
+                        <label class="add-adjustment-label">{{__('db.Note')}}</label>
+                        <textarea rows="5" class="add-adjustment-textarea" name="note" id="modal-adjustment-note" placeholder="Any additional notes..."></textarea>
+                    </div>
+                    
+                    <!-- Summary Table -->
+                    <div class="add-adjustment-summary-card">
+                        <h4 class="add-adjustment-summary-title">Adjustment Summary</h4>
+                        <div class="add-adjustment-summary-row">
+                            <span>Total Items</span>
+                            <span id="modal-adjustment-summary-items">0</span>
+                        </div>
+                        <div class="add-adjustment-summary-row">
+                            <span>Total Quantity</span>
+                            <span id="modal-adjustment-summary-qty">0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hidden fields for submission -->
+                <input type="hidden" name="total_qty" id="modal-adjustment-hidden-total-qty">
+                <input type="hidden" name="item" id="modal-adjustment-hidden-item">
+            </div>
+            
+            <!-- Modal Footer -->
+            <div class="add-adjustment-modal-footer">
+                <button type="button" class="add-adjustment-back-btn" id="add-adjustment-back-btn" style="display: none;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Back
+                </button>
+                <button type="button" class="add-adjustment-continue-btn" id="add-adjustment-continue-btn">
+                    Continue
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 
 @endsection
 @push('scripts')
@@ -817,6 +979,768 @@
             });
         }, 0);
     });
+</script>
+
+<style>
+    /* ==================== ADD ADJUSTMENT MODAL STYLES ==================== */
+    
+    /* Modal Backdrop */
+    .add-adjustment-modal-backdrop {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: var(--Overlay, rgba(10, 10, 10, 0.20));
+        backdrop-filter: blur(4px);
+    }
+
+    /* Modal Container */
+    .add-adjustment-modal-container {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 12px;
+        gap: 8px;
+        z-index: 1051;
+        animation: slideInRight 0.3s ease-out;
+    }
+
+    @keyframes slideInRight {
+        from { transform: translateX(100%); }
+        to { transform: translateX(0); }
+    }
+
+    /* Modal Content */
+    .add-adjustment-modal-content {
+        display: flex;
+        width: 560px;
+        flex-direction: column;
+        align-items: center;
+        flex-shrink: 0;
+        align-self: stretch;
+        border-radius: 16px;
+        background: var(--Greyscale-0, #FFF);
+        max-height: 100%;
+        overflow: hidden;
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        height: 100%;
+    }
+
+    /* Modal Header */
+    .add-adjustment-modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .add-adjustment-modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 20px;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .add-adjustment-modal-close {
+        background: none;
+        border: none;
+        padding: 4px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .add-adjustment-modal-close:hover {
+        opacity: 0.7;
+    }
+
+    /* Steps Banner */
+    .add-adjustment-steps-banner {
+        display: flex;
+        padding: 16px 24px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        overflow-x: auto;
+    }
+
+    .add-adjustment-step-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        opacity: 0.5;
+        transition: opacity 0.2s ease;
+    }
+
+    .add-adjustment-step-item.active,
+    .add-adjustment-step-item.finished {
+        opacity: 1;
+    }
+
+    .add-adjustment-step-number {
+        display: flex;
+        width: 28px;
+        height: 28px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Primary-500---Base, #2D71F8);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .add-adjustment-step-item.active .add-adjustment-step-number {
+        background: var(--Primary-500---Base, #2D71F8);
+        color: #FFF;
+        border-color: var(--Primary-500---Base, #2D71F8);
+    }
+
+    .add-adjustment-step-item.finished .add-adjustment-step-number {
+        background: #10B981;
+        color: #FFF;
+        border-color: #10B981;
+    }
+
+    .add-adjustment-step-text {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    /* Step Content */
+    .add-adjustment-step-content {
+        flex: 1 1 auto;
+        align-self: stretch;
+        overflow-y: auto;
+        min-height: 0;
+    }
+
+    /* Form Styles */
+    .add-adjustment-form {
+        display: flex;
+        padding: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        flex: 1 0 0;
+        align-self: stretch;
+    }
+
+    .add-adjustment-form-group {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        align-self: stretch;
+    }
+
+    .add-adjustment-label {
+        align-self: stretch;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    .add-adjustment-input,
+    .add-adjustment-select,
+    .add-adjustment-textarea {
+        display: flex;
+        height: 44px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        width: 100%;
+    }
+
+    .add-adjustment-input:focus,
+    .add-adjustment-select:focus,
+    .add-adjustment-textarea:focus {
+        outline: none;
+        border-color: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    .add-adjustment-textarea {
+        height: auto;
+        min-height: 80px;
+        resize: vertical;
+        padding: 12px;
+    }
+
+    .add-adjustment-hint {
+        color: var(--Greyscale-400, #6A7282);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 150%;
+    }
+
+    .add-adjustment-file-input {
+        padding: 8px 12px;
+        cursor: pointer;
+    }
+
+    /* Search Wrapper */
+    .add-adjustment-search-wrapper {
+        display: flex;
+        align-items: center;
+        position: relative;
+        width: 100%;
+    }
+
+    .add-adjustment-search-icon {
+        position: absolute;
+        left: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+    }
+
+    .add-adjustment-search-input {
+        padding-left: 40px;
+    }
+
+    /* Products Table */
+    .add-adjustment-products-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .add-adjustment-products-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .add-adjustment-products-table th,
+    .add-adjustment-products-table td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 13px;
+    }
+
+    .add-adjustment-products-table th {
+        background: var(--Greyscale-50, #F3F4F6);
+        font-weight: 600;
+        color: var(--Greyscale-700, #374151);
+    }
+
+    .add-adjustment-products-table td {
+        color: var(--Greyscale-900, #030712);
+        vertical-align: middle;
+    }
+
+    .add-adjustment-products-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .add-adjustment-product-qty-input {
+        width: 80px;
+        padding: 6px 8px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        border-radius: 6px;
+    }
+    
+    .add-adjustment-product-action-select {
+        padding: 6px 8px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        border-radius: 6px;
+        width: 100px;
+    }
+
+    .add-adjustment-product-remove-btn {
+        background: none;
+        border: none;
+        padding: 4px;
+        cursor: pointer;
+        color: var(--Greyscale-500, #6B7280);
+    }
+
+    .add-adjustment-product-remove-btn:hover {
+        color: #EF4444;
+    }
+
+    .add-adjustment-totals-row {
+        background: var(--Greyscale-50, #F3F4F6);
+        font-weight: 600;
+    }
+
+    .add-adjustment-empty-products {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 24px;
+        gap: 16px;
+        text-align: center;
+    }
+
+    .add-adjustment-empty-icon {
+        opacity: 0.5;
+    }
+
+    .add-adjustment-empty-text {
+        color: var(--Greyscale-500, #6B7280);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+    }
+
+    /* Summary Card */
+    .add-adjustment-summary-card {
+        display: flex;
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .add-adjustment-summary-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0 0 8px 0;
+    }
+
+    .add-adjustment-summary-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        color: var(--Greyscale-700, #374151);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+    }
+
+    /* Modal Footer */
+    .add-adjustment-modal-footer {
+        display: flex;
+        padding: 20px 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    .add-adjustment-back-btn,
+    .add-adjustment-continue-btn {
+        display: flex;
+        height: 40px;
+        padding: 0 20px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .add-adjustment-continue-btn {
+        background: var(--Primary-500---Base, #2D71F8);
+        color: #FFF;
+        border: none;
+    }
+
+    .add-adjustment-continue-btn:hover {
+        background: #1e5fd8;
+    }
+
+    .add-adjustment-back-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Fix: bootstrap-select wrapper inherits styles */
+    #add-adjustment-modal .bootstrap-select.add-adjustment-select {
+        display: block;
+        height: auto;
+        padding: 0;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    #add-adjustment-modal .bootstrap-select > .dropdown-toggle {
+        display: flex;
+        height: 44px;
+        padding: 8px 48px 8px 12px;
+        align-items: center;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB) !important;
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    #add-adjustment-modal .bootstrap-select > .dropdown-toggle:focus {
+        outline: none;
+        border-color: var(--Primary-500---Base, #2D71F8) !important;
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    #add-adjustment-modal .bootstrap-select .filter-option {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+    }
+
+    #add-adjustment-modal .bootstrap-select .dropdown-toggle::after {
+        display: none;
+    }
+
+    /* Hide default modal backdrop */
+    #add-adjustment-modal + .modal-backdrop {
+        display: none !important;
+    }
+
+    /* Modal show/hide */
+    #add-adjustment-modal {
+        display: none;
+    }
+
+    #add-adjustment-modal.show {
+        display: block;
+    }
+
+    #add-adjustment-modal.show .add-adjustment-modal-container {
+        display: flex;
+    }
+
+    @media (max-width: 768px) {
+        .add-adjustment-modal-container {
+            width: 100%;
+            padding: 0;
+        }
+
+        .add-adjustment-modal-content {
+            width: 100%;
+            border-radius: 16px 16px 0 0;
+            max-height: 90vh;
+        }
+    }
+</style>
+
+<script>
+    // --- ADD ADJUSTMENT MODAL LOGIC ---
+    var modalAdjustmentCurrentStep = 1;
+    var modalAdjustmentTotalSteps = 3;
+    var modalAdjustmentProducts = [];
+    var lims_product_array = [];
+    var product_code = [];
+    var product_name = [];
+    var product_qty = [];
+    var unit_cost = [];
+    var product_id = [];
+
+    // Step Navigation Function
+    function showAdjustmentStep(step) {
+        $('.add-adjustment-step-content').hide();
+        $('#adjustment-step-' + step).show();
+        $('.add-adjustment-step-item').removeClass('active finished');
+        for(var i = 0; i < step - 1; i++) {
+            $('.add-adjustment-step-item').eq(i).addClass('finished');
+        }
+        $('.add-adjustment-step-item').eq(step - 1).addClass('active');
+        
+        if(step === 1) {
+            $('#add-adjustment-back-btn').hide();
+        } else {
+            $('#add-adjustment-back-btn').show();
+        }
+        
+        if(step === modalAdjustmentTotalSteps) {
+            $('#add-adjustment-continue-btn').html('Save Adjustment <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        } else {
+            $('#add-adjustment-continue-btn').html('Continue <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+        
+        modalAdjustmentCurrentStep = step;
+        setTimeout(function() {
+            $('#adjustment-step-' + step + ' .selectpicker').selectpicker('refresh');
+        }, 100);
+    }
+
+    // Modal Open
+    $('.adjustment-add-btn').on('click', function(e) {
+        e.preventDefault();
+        $('#add-adjustment-modal').addClass('show').css('display', 'block');
+        $('body').addClass('modal-open');
+        
+        $('#add-adjustment-modal .selectpicker').selectpicker({
+            liveSearch: true,
+            style: 'btn-default',
+            width: '100%'
+        });
+        
+        modalAdjustmentCurrentStep = 1;
+        showAdjustmentStep(1);
+        updateModalAdjustmentEmptyState();
+        
+        // Trigger warehouse change if value exists (default)
+        if($('#modal-adjustment-warehouse-id').val()) {
+            $('#modal-adjustment-warehouse-id').trigger('change');
+        }
+    });
+
+    // Close Modal
+    function closeAddAdjustmentModal() {
+        $('#add-adjustment-modal').removeClass('show').css('display', 'none');
+        $('body').removeClass('modal-open');
+        $('.bootstrap-select.show').removeClass('show');
+        $('#add-adjustment-form')[0].reset();
+        clearModalAdjustmentProducts();
+        $('#modal-adjustment-note').val('');
+        showAdjustmentStep(1);
+        $('.selectpicker').selectpicker('refresh');
+    }
+    
+    $('#add-adjustment-modal .add-adjustment-modal-close').on('click', closeAddAdjustmentModal);
+    $('.add-adjustment-modal-backdrop').on('click', closeAddAdjustmentModal);
+
+    // Continue button handler
+    $('#add-adjustment-continue-btn').on('click', function() {
+        if(modalAdjustmentCurrentStep < modalAdjustmentTotalSteps) {
+            if(modalAdjustmentCurrentStep === 1) {
+                if(!$('#modal-adjustment-warehouse-id').val()) {
+                    alert('Please select a warehouse');
+                    return;
+                }
+            } else if(modalAdjustmentCurrentStep === 2) {
+                if($('#modal-adjustment-order-body tr').length === 0) {
+                    alert('Please add at least one product');
+                    return;
+                }
+            }
+            showAdjustmentStep(modalAdjustmentCurrentStep + 1);
+        } else {
+            submitAdjustmentForm();
+        }
+    });
+
+    // Back button handler
+    $('#add-adjustment-back-btn').on('click', function() {
+        if(modalAdjustmentCurrentStep > 1) {
+            showAdjustmentStep(modalAdjustmentCurrentStep - 1);
+        }
+    });
+
+    // Warehouse Change - Fetch Products
+    $('#modal-adjustment-warehouse-id').on('change', function() {
+        var id = $(this).val();
+        $.get('qty_adjustment/getproduct/' + id, function(data) {
+            lims_product_array = [];
+            product_code = data[0];
+            product_name = data[1];
+            product_qty = data[2];
+            unit_cost = data[3];
+            
+            $.each(product_code, function(index) {
+                lims_product_array.push(product_code[index] + ' (' + product_name[index] + ')' + '|' + unit_cost[index]);
+            });
+        });
+    });
+
+    // Product Search AutoComplete
+    $('#modal-adjustment-product-search').autocomplete({
+        source: function(request, response) {
+            var matcher = new RegExp(".?" + $.ui.autocomplete.escapeRegex(request.term), "i");
+            response($.grep(lims_product_array, function(item) {
+                return matcher.test(item);
+            }));
+        },
+        response: function(event, ui) {
+            if (ui.content.length == 1) {
+                var data = ui.content[0].value;
+                $(this).autocomplete( "close" );
+                productSearch(data);
+            };
+        },
+        select: function(event, ui) {
+            var data = ui.item.value;
+            productSearch(data);
+        }
+    });
+
+    function productSearch(data){
+        $.ajax({
+            type: 'GET',
+            url: 'qty_adjustment/lims_product_search',
+            data: {
+                data: data
+            },
+            success: function(data) {
+                var flag = 1;
+                $(".add-adjustment-product-code").each(function(i) {
+                    if ($(this).val() == data[1]) {
+                        var qtyInput = $(this).closest('tr').find('.add-adjustment-product-qty-input');
+                        var qty = parseFloat(qtyInput.val()) + 1;
+                        qtyInput.val(qty);
+                        checkQuantity(qty, $(this).closest('tr'));
+                        flag = 0;
+                    }
+                });
+                $("#modal-adjustment-product-search").val('');
+                if(flag){
+                    var newRow = $("<tr>");
+                    var cols = '';
+                    cols += '<td>' + data[0] + '</td>';
+                    cols += '<td>' + data[1] + '</td>';
+                    cols += '<td><input type="number" class="add-adjustment-product-qty-input" name="qty[]" value="1" required step="any" /></td>';
+                    cols += '<td><select name="action[]" class="add-adjustment-product-action-select"><option value="-">{{__("db.Subtraction")}}</option><option value="+">{{__("db.Addition")}}</option></select></td>';
+                    cols += '<td><button type="button" class="add-adjustment-product-remove-btn"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M12 4L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 4L12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>';
+                    
+                    // Hidden inputs
+                    cols += '<input type="hidden" class="add-adjustment-product-code" name="product_code[]" value="' + data[1] + '"/>';
+                    cols += '<input type="hidden" class="add-adjustment-product-id" name="product_id[]" value="' + data[2] + '"/>';
+                    cols += '<input type="hidden" class="add-adjustment-product-cost" name="unit_cost[]" value="' + data[4] + '"/>';
+                    
+                    newRow.append(cols);
+                    $("#modal-adjustment-order-body").append(newRow);
+                    calculateModalAdjustmentTotals();
+                    updateModalAdjustmentEmptyState();
+                }
+            }
+        });
+    }
+
+    // Event Delegation for Table (Qty Change & Remove & Action Change)
+    $('#modal-adjustment-order-body').on('input', '.add-adjustment-product-qty-input', function() {
+        checkQuantity($(this).val(), $(this).closest('tr'));
+        calculateModalAdjustmentTotals();
+    });
+
+    $('#modal-adjustment-order-body').on('change', '.add-adjustment-product-action-select', function() {
+        checkQuantity($(this).closest('tr').find('.add-adjustment-product-qty-input').val(), $(this).closest('tr'));
+    });
+
+    $('#modal-adjustment-order-body').on('click', '.add-adjustment-product-remove-btn', function() {
+        $(this).closest('tr').remove();
+        calculateModalAdjustmentTotals();
+        updateModalAdjustmentEmptyState();
+    });
+
+    function checkQuantity(qty, tr) {
+        var row_product_code = tr.find('.add-adjustment-product-code').val();
+        var action = tr.find('.add-adjustment-product-action-select').val();
+        var pos = product_code.indexOf(row_product_code);
+
+        if ( (qty > parseFloat(product_qty[pos])) && (action == '-') ) {
+            alert('Quantity exceeds stock quantity! Available: ' + product_qty[pos]);
+            var row_qty = qty.substring(0, qty.length - 1);
+            tr.find('.add-adjustment-product-qty-input').val(row_qty);
+        }
+        calculateModalAdjustmentTotals();
+    }
+
+    function calculateModalAdjustmentTotals() {
+        var total_qty = 0;
+        var itemCount = $('#modal-adjustment-order-body tr').length;
+        
+        $('.add-adjustment-product-qty-input').each(function() {
+            var val = $(this).val();
+            if(val == '') val = 0;
+            total_qty += parseFloat(val);
+        });
+
+        $('#modal-adjustment-total-qty').text(total_qty);
+        $('#modal-adjustment-summary-items').text(itemCount);
+        $('#modal-adjustment-summary-qty').text(total_qty);
+        
+        $('#modal-adjustment-hidden-total-qty').val(total_qty);
+        $('#modal-adjustment-hidden-item').val(itemCount);
+    }
+
+    function clearModalAdjustmentProducts() {
+        $('#modal-adjustment-order-body').empty();
+        calculateModalAdjustmentTotals();
+        updateModalAdjustmentEmptyState();
+    }
+
+    function updateModalAdjustmentEmptyState() {
+        if($('#modal-adjustment-order-body tr').length > 0) {
+            $('#modal-adjustment-empty-products').hide();
+            $('.add-adjustment-products-table-wrapper').show();
+        } else {
+            $('#modal-adjustment-empty-products').show();
+            $('.add-adjustment-products-table-wrapper').hide();
+        }
+    }
+
+    function submitAdjustmentForm() {
+        var formData = new FormData($('#add-adjustment-form')[0]);
+        // Append dynamic product data
+        $('#modal-adjustment-order-body tr').each(function(index) {
+            formData.append('qty[]', $(this).find('.add-adjustment-product-qty-input').val());
+            formData.append('product_id[]', $(this).find('.add-adjustment-product-id').val());
+            formData.append('product_code[]', $(this).find('.add-adjustment-product-code').val());
+            formData.append('unit_cost[]', $(this).find('.add-adjustment-product-cost').val());
+            formData.append('action[]', $(this).find('.add-adjustment-product-action-select').val());
+        });
+        
+        formData.append('note', $('#modal-adjustment-note').val());
+        formData.append('total_qty', $('#modal-adjustment-hidden-total-qty').val());
+        formData.append('item', $('#modal-adjustment-hidden-item').val());
+
+        $.ajax({
+            url: '{{route("qty_adjustment.store")}}',
+            type: 'POST',
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function(response) {
+                // Assuming successful store redirects or returns json
+                // We can just reload the page for now
+                location.reload(); 
+            },
+            error: function(response) {
+                alert('Error submitting adjustment');
+                console.log(response);
+            }
+        });
+        
+    }
 </script>
 @endpush
 
