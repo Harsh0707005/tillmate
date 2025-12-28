@@ -2349,61 +2349,104 @@
     $(document).ready(function() {
         $('select[name="paid_by_id"]').trigger("change");
         
-        // Load customer groups for modals (initialize selectpicker once)
-        $.get('{{route("customer_group.all")}}', function(data) {
-            var $select = $('.customer-group-select');
-            $select.html(data);
-            $select.each(function() {
-                if (!$(this).data('selectpicker')) {
-                    $(this).selectpicker({
-                        liveSearch: true,
-                        liveSearchStyle: 'begins',
-                        title: 'Select customer group'
-                    });
-                } else {
-                    $(this).selectpicker('refresh');
-                }
+        // Function to initialize customer group selectpicker properly
+        function initCustomerGroupSelectpicker($select) {
+            // Destroy existing selectpicker if it exists to avoid conflicts
+            if ($select.data('selectpicker')) {
+                $select.selectpicker('destroy');
+            }
+            
+            // Initialize selectpicker with proper options
+            $select.selectpicker({
+                liveSearch: true,
+                liveSearchStyle: 'begins',
+                title: 'Select customer group',
+                style: 'btn-default',
+                size: false
             });
-        });
+        }
         
         // Add blur backdrop class when customer modal is shown
         $('#customer-modal').on('shown.bs.modal', function() {
             $('.modal-backdrop').addClass('customer-modal-backdrop');
+            
+            // Ensure customer groups are loaded and selectpicker is properly initialized
+            var $select = $('#customer-modal .customer-group-select');
+            
+            // Check if options are already loaded
+            if ($select.children('option').length <= 1) { // Only has the default option or empty
+                // Load customer groups
+                $.get('{{route("customer_group.all")}}', function(data) {
+                    $select.html(data);
+                    
+                    // Use setTimeout to ensure DOM is updated before initializing selectpicker
+                    setTimeout(function() {
+                        initCustomerGroupSelectpicker($select);
+                    }, 100);
+                }).fail(function() {
+                    console.error('Failed to load customer groups');
+                });
+            } else {
+                // Options already loaded, just initialize/refresh selectpicker
+                setTimeout(function() {
+                    initCustomerGroupSelectpicker($select);
+                }, 100);
+            }
         });
         
         $('#customer-modal').on('hidden.bs.modal', function() {
             $('.modal-backdrop').removeClass('customer-modal-backdrop');
             $('#customer-modal form')[0].reset();
-            $('.customer-group-select').selectpicker('refresh');
+            
+            // Reset and destroy selectpicker to avoid conflicts
+            var $select = $('#customer-modal .customer-group-select');
+            if ($select.data('selectpicker')) {
+                $select.selectpicker('val', '');
+                $select.selectpicker('destroy');
+            }
         });
         
         // Edit Modal backdrop blur
         $('#editModal').on('shown.bs.modal', function() {
             $('.modal-backdrop').addClass('customer-modal-backdrop');
-            // Ensure selectpicker is properly initialized
-            $('#editModal .selectpicker').each(function() {
-                if (!$(this).data('selectpicker')) {
-                    $(this).selectpicker();
-                } else {
-                    $(this).selectpicker('refresh');
+            
+            // Ensure customer group selectpicker is properly initialized
+            var $select = $('#editModal .customer-group-select');
+            if ($select.length) {
+                setTimeout(function() {
+                    initCustomerGroupSelectpicker($select);
+                }, 100);
+            }
+            
+            // Initialize other selectpickers in edit modal
+            $('#editModal .selectpicker').not('.customer-group-select').each(function() {
+                var $thisSelect = $(this);
+                if ($thisSelect.data('selectpicker')) {
+                    $thisSelect.selectpicker('destroy');
                 }
+                setTimeout(function() {
+                    $thisSelect.selectpicker({
+                        style: 'btn-default',
+                        size: false
+                    });
+                }, 100);
             });
         });
         
         $('#editModal').on('hidden.bs.modal', function() {
             $('.modal-backdrop').removeClass('customer-modal-backdrop');
-            // Reset form and reload customer groups
+            // Reset form
             $('#editModal form')[0].reset();
+            
+            // Destroy selectpicker to avoid conflicts
+            var $select = $('#editModal .customer-group-select');
+            if ($select.data('selectpicker')) {
+                $select.selectpicker('destroy');
+            }
+            
+            // Reload customer groups for next time
             $.get('{{route("customer_group.all")}}', function(data) {
-                var $select = $('#editModal .customer-group-select');
                 $select.html(data);
-                
-                // Initialize or refresh selectpicker
-                if (!$select.data('selectpicker')) {
-                    $select.selectpicker();
-                } else {
-                    $select.selectpicker('refresh');
-                }
             });
         });
         
@@ -2669,30 +2712,35 @@
             // Ensure customer groups are loaded; if empty, load once then set value
             var $select = $('#editModal .customer-group-select');
             var setAndShow = function() {
-                if (!$select.data('selectpicker')) {
-                    $select.selectpicker({
-                        liveSearch: true,
-                        liveSearchStyle: 'begins',
-                        title: 'Select customer group'
-                    });
-                }
+                // Initialize selectpicker properly
+                initCustomerGroupSelectpicker($select);
+                
+                // Set value if provided
                 if (customerGroupId) {
-                    $select.val(customerGroupId);
+                    setTimeout(function() {
+                        $select.selectpicker('val', customerGroupId);
+                    }, 150);
                 }
-                $select.selectpicker('refresh');
+                
                 $('#editModal').modal('show');
             };
             
             if ($select.children('option').length === 0) {
                 $.get('{{route("customer_group.all")}}', function(data) {
                     $select.html(data);
-                    setAndShow();
+                    setTimeout(function() {
+                        setAndShow();
+                    }, 100);
                 }).fail(function() {
                     console.error('Failed to load customer groups');
-                    setAndShow();
+                    setTimeout(function() {
+                        setAndShow();
+                    }, 100);
                 });
             } else {
-                setAndShow();
+                setTimeout(function() {
+                    setAndShow();
+                }, 100);
             }
         });
         
