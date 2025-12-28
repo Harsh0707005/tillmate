@@ -2104,7 +2104,7 @@ body {
                             <div class="figma-topup-card">
                                 <div class="figma-topup-content">
                                     <h6 class="figma-topup-operator">
-                                        {{ $product['operatorName'] ?? $product['productName'] ?? 'Topup Product' }}
+                                        {{ $product['productName'] ?? $product['operatorName'] ?? 'Topup Product' }}
                                     </h6>
                                     <p class="figma-topup-country">
                                         {{ $countryName }}
