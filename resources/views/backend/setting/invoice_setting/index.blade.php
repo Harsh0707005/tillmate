@@ -775,16 +775,27 @@
 
     #invoice-template-create-modal .modal-content {
         display: flex;
-        width: 800px;
-        max-width: 90vw;
+        width: calc(100vw - 20px);
+        height: calc(100vh - 20px);
+        max-width: none;
         flex-direction: column;
         align-items: flex-start;
         flex-shrink: 0;
         border-radius: 12px;
         border: 1px solid var(--Greyscale-100, #E5E7EB);
         background: var(--Greyscale-0, #FFF);
-        max-height: 90vh;
         overflow: hidden;
+        margin: 10px;
+    }
+
+    @media (max-width: 768px) {
+        #invoice-template-create-modal .modal-content {
+            width: 90vw;
+            max-width: 800px;
+            height: auto;
+            max-height: 90vh;
+            margin: auto;
+        }
     }
 
     #invoice-template-create-modal.show {
@@ -794,11 +805,22 @@
     }
 
     #invoice-template-create-modal .modal-dialog {
-        max-width: 800px;
-        margin: auto;
+        max-width: none;
+        width: 100%;
+        margin: 0;
         display: flex;
         align-items: center;
-        min-height: calc(100% - 1rem);
+        justify-content: center;
+        min-height: 100%;
+        padding: 0;
+    }
+
+    @media (max-width: 768px) {
+        #invoice-template-create-modal .modal-dialog {
+            max-width: 800px;
+            margin: auto;
+            min-height: calc(100% - 1rem);
+        }
     }
 
     #invoice-template-create-modal.show .modal-dialog {
@@ -845,13 +867,236 @@
     }
 
     #invoice-template-create-modal .modal-body {
-        padding: 24px;
+        padding: 0;
         width: 100%;
         box-sizing: border-box;
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
         flex: 1;
+        overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+        #invoice-template-create-modal .modal-body {
+            flex-direction: column;
+            padding: 24px;
+            overflow-y: auto;
+        }
+    }
+
+    /* Create Modal Form Container */
+    #invoice-template-create-modal .invoice-create-form-container {
+        flex: 0 0 50%;
+        padding: 24px;
         overflow-y: auto;
+        border-right: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    @media (max-width: 768px) {
+        #invoice-template-create-modal .invoice-create-form-container {
+            flex: none;
+            border-right: none;
+            border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        }
+    }
+
+    /* Create Modal Preview Container */
+    #invoice-template-create-modal .invoice-create-preview-container {
+        flex: 0 0 50%;
+        padding: 24px;
+        overflow: hidden;
+        background: #F9F9F9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+
+    @media (max-width: 768px) {
+        #invoice-template-create-modal .invoice-create-preview-container {
+            flex: none;
+            height: 500px; /* Fixed height for mobile preview to ensure it's visible */
+        }
+    }
+
+    /* Invoice Preview Styles */
+    .invoice-preview {
+        background: white;
+        padding: 24px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        /* min-height: 100%; */
+        width: 794px; /* Standard A4 Width */
+        min-width: 794px;
+        flex-shrink: 0;
+        transform-origin: center center;
+        transition: transform 0.2s ease;
+    }
+
+    .invoice-preview-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #E5E7EB;
+    }
+
+    .invoice-preview-logo-section {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .invoice-preview-logo {
+        display: none;
+        max-width: 120px;
+        max-height: 80px;
+        object-fit: contain;
+        border-radius: 4px;
+    }
+
+    .invoice-preview-logo.show {
+        display: block;
+    }
+
+    .invoice-preview-company-name {
+        font-size: 18px;
+        font-weight: 600;
+        color: #030712;
+        margin: 0;
+    }
+
+    .invoice-preview-number {
+        font-size: 24px;
+        font-weight: 700;
+        color: #030712;
+        margin: 0;
+    }
+
+    .invoice-preview-info-section {
+        display: flex;
+        gap: 32px;
+        margin-bottom: 24px;
+    }
+
+    .invoice-preview-info-block {
+        flex: 1;
+    }
+
+    .invoice-preview-info-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: #707070;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    .invoice-preview-info-content {
+        font-size: 14px;
+        color: #030712;
+        line-height: 1.6;
+    }
+
+    .invoice-preview-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 24px;
+    }
+
+    .invoice-preview-table thead {
+        background: #F3F4F6;
+    }
+
+    .invoice-preview-table th {
+        padding: 12px;
+        text-align: left;
+        font-size: 12px;
+        font-weight: 600;
+        color: #030712;
+        border-bottom: 1px solid #E5E7EB;
+    }
+
+    .invoice-preview-table td {
+        padding: 12px;
+        font-size: 14px;
+        color: #030712;
+        border-bottom: 1px solid #E5E7EB;
+    }
+
+    .invoice-preview-summary {
+        margin-bottom: 24px;
+    }
+
+    .invoice-preview-summary-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        font-size: 14px;
+    }
+
+    .invoice-preview-summary-label {
+        color: #707070;
+    }
+
+    .invoice-preview-summary-value {
+        color: #030712;
+        font-weight: 500;
+    }
+
+    .invoice-preview-summary-row.grand-total {
+        border-top: 2px solid #E5E7EB;
+        margin-top: 8px;
+        padding-top: 12px;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .invoice-preview-notes {
+        margin-bottom: 24px;
+        padding-top: 16px;
+        border-top: 1px solid #E5E7EB;
+    }
+
+    .invoice-preview-note-row {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+
+    .invoice-preview-note-label {
+        font-weight: 600;
+        color: #030712;
+        min-width: 100px;
+    }
+
+    .invoice-preview-note-value {
+        color: #707070;
+    }
+
+    .invoice-preview-footer {
+        padding-top: 16px;
+        border-top: 1px solid #E5E7EB;
+        text-align: center;
+        font-size: 14px;
+        color: #707070;
+    }
+
+    .invoice-preview-footer-text {
+        display: none;
+        margin-bottom: 8px;
+    }
+
+    .invoice-preview-footer-text.show {
+        display: block;
+    }
+
+    .invoice-preview-created-by {
+        font-size: 12px;
+        color: #9CA3AF;
+        margin-top: 8px;
     }
 
     #invoice-template-create-modal .invoice-create-form-row {
@@ -2355,8 +2600,10 @@
                 
                 <!-- Body -->
                 <div class="modal-body">
-                    <form id="invoice-template-create-form" enctype="multipart/form-data">
-                        @csrf
+                    <!-- Form Container (Left Side) -->
+                    <div class="invoice-create-form-container">
+                        <form id="invoice-template-create-form" enctype="multipart/form-data">
+                            @csrf
                         
                         <!-- Template Name (Full Width) -->
                         <div class="invoice-create-form-row">
@@ -2581,12 +2828,148 @@
                                 </div>
                             </div>
                         </div>
-                    </form>
-                </div>
-                
-                <!-- Footer -->
-                <div class="invoice-create-submit-container">
-                    <button type="button" class="invoice-create-submit-btn" id="invoice-template-create-submit-btn" disabled>Add New Invoice Template</button>
+                        </form>
+                        
+                        <!-- Footer Button -->
+                        <div class="invoice-create-submit-container">
+                            <button type="button" class="invoice-create-submit-btn" id="invoice-template-create-submit-btn" disabled>Add New Invoice Template</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Preview Container (Right Side) -->
+                    <div class="invoice-create-preview-container">
+                        <div class="invoice-preview" id="invoice-preview">
+                            <!-- Header Section with Logo and Company Info -->
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #E5E7EB;">
+                                <div style="flex: 1;">
+                                    <div id="preview-warehouse-info">
+                                        <h2 style="margin: 0 0 8px 0; font-size: 20px; font-weight: 600; color: #030712;">Tillmate POS</h2>
+                                        <div style="font-size: 13px; color: #707070; line-height: 1.6;">
+                                            <div>Address: 123 Main Street, City</div>
+                                            <div>Phone: +1 234 567 8900</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="text-align: center; flex-shrink: 0;">
+                                    <img src="" alt="Logo" id="preview-logo" style="display: none; max-width: 120px; max-height: 80px; object-fit: contain;">
+                                </div>
+                                <div style="flex: 1; text-align: right;">
+                                    <div style="font-size: 13px; color: #707070; line-height: 1.8;">
+                                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #ddd; padding: 4px 0;">
+                                            <span>Reference:</span>
+                                            <span id="preview-invoice-number">INV2141120</span>
+                                        </div>
+                                        <div id="preview-date-row" style="display: none; justify-content: space-between; border-bottom: 1px solid #ddd; padding: 4px 0;">
+                                            <span>Date:</span>
+                                            <span id="preview-date"></span>
+                                        </div>
+                                        <div id="preview-biller-row" style="display: none; justify-content: space-between; border-bottom: 1px solid #ddd; padding: 4px 0;">
+                                            <span>Served By:</span>
+                                            <span>Alex (kimunhae1)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bill To Section -->
+                            <div id="preview-bill-to" style="margin-bottom: 16px;">
+                                <h3 style="margin: 0 0 8px 0; padding: 4px 10px; font-size: 14px; font-weight: 600; color: white; background-color: #014b94;">Bill To</h3>
+                                <div style="margin-left: 10px; font-size: 13px; color: #030712; line-height: 1.6;">
+                                    <div>Customer: John Doe</div>
+                                    <div>Address: 456 Customer St, City</div>
+                                    <div>Phone: +1 234 567 8901</div>
+                                </div>
+                            </div>
+
+                            <!-- Products Table -->
+                            <table class="invoice-preview-table" style="width: 100%; border-collapse: collapse; margin-bottom: 16px;">
+                                <thead>
+                                    <tr style="background-color: #014b94; color: white;">
+                                        <th style="border: 1px solid #222; padding: 6px 8px; text-align: center; font-size: 12px;">#</th>
+                                        <th style="border: 1px solid #222; padding: 6px 8px; text-align: left; font-size: 12px;">Description</th>
+                                        <th style="border: 1px solid #222; padding: 6px 8px; text-align: center; font-size: 12px;">Qty</th>
+                                        <th style="border: 1px solid #222; padding: 6px 8px; text-align: center; font-size: 12px;">Unit Price</th>
+                                        <th style="border: 1px solid #222; padding: 6px 8px; text-align: center; font-size: 12px;">Total</th>
+                                        <th style="border: 1px solid #222; padding: 6px 8px; text-align: center; font-size: 12px;">Tax</th>
+                                        <th style="border: 1px solid #222; padding: 6px 8px; text-align: center; font-size: 12px;">Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="border: 1px solid #222; padding: 6px 8px; text-align: center; font-size: 13px;">1</td>
+                                        <td style="border: 1px solid #222; padding: 6px 8px; font-size: 13px;">Organic Fuji Apple</td>
+                                        <td style="border: 1px solid #222; padding: 6px 8px; text-align: center; font-size: 13px;">100</td>
+                                        <td style="border: 1px solid #222; padding: 6px 8px; text-align: center; font-size: 13px;">250.00</td>
+                                        <td style="border: 1px solid #222; padding: 6px 8px; text-align: center; font-size: 13px;">25,000.00</td>
+                                        <td style="border: 1px solid #222; padding: 6px 8px; text-align: center; font-size: 13px;">2,250.00</td>
+                                        <td style="border: 1px solid #222; padding: 6px 8px; text-align: center; font-size: 13px;">27,250.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #222; padding: 6px 8px; text-align: center; font-size: 13px;">2</td>
+                                        <td style="border: 1px solid #222; padding: 6px 8px; font-size: 13px;">Whole Wheat Bread</td>
+                                        <td style="border: 1px solid #222; padding: 6px 8px; text-align: center; font-size: 13px;">50</td>
+                                        <td style="border: 1px solid #222; padding: 6px 8px; text-align: center; font-size: 13px;">150.00</td>
+                                        <td style="border: 1px solid #222; padding: 6px 8px; text-align: center; font-size: 13px;">7,500.00</td>
+                                        <td style="border: 1px solid #222; padding: 6px 8px; text-align: center; font-size: 13px;">675.00</td>
+                                        <td style="border: 1px solid #222; padding: 6px 8px; text-align: center; font-size: 13px;">8,175.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- Summary Section -->
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td rowspan="4" id="preview-payment-note" style="border: 1px solid #222; padding: 8px; vertical-align: top; width: 50%; background-color: rgb(205, 218, 235);">
+                                        <strong>Note:</strong><br>
+                                        Thank you for your business
+                                    </td>
+                                    <td colspan="2" style="border: 1px solid #222; padding: 6px 8px; background-color: rgb(205, 218, 235); font-size: 13px;">Total Before Tax</td>
+                                    <td style="border: 1px solid #222; padding: 6px 8px; text-align: center; background-color: rgb(205, 218, 235); font-size: 13px;">32,500.00</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="border: 1px solid #222; padding: 6px 8px; background-color: rgb(205, 218, 235); font-size: 13px;">Tax</td>
+                                    <td style="border: 1px solid #222; padding: 6px 8px; text-align: center; background-color: rgb(205, 218, 235); font-size: 13px;">2,925.00</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="border: 1px solid #222; padding: 6px 8px; background-color: rgb(205, 218, 235); font-size: 13px;">Discount</td>
+                                    <td style="border: 1px solid #222; padding: 6px 8px; text-align: center; background-color: rgb(205, 218, 235); font-size: 13px;">0.00</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="border: 1px solid #222; padding: 6px 8px; background-color: rgb(205, 218, 235); font-size: 13px; font-weight: 600;">Grand Total</td>
+                                    <td style="border: 1px solid #222; padding: 6px 8px; text-align: center; background-color: rgb(205, 218, 235); font-size: 13px; font-weight: 600;">35,425.00</td>
+                                </tr>
+                                <tr>
+                                    <td id="preview-in-words" rowspan="3" style="border: 1px solid #222; padding: 8px; vertical-align: top; background-color: rgb(205, 218, 235); font-size: 13px; display: none;">
+                                        <strong>In Words:</strong><br>
+                                        Thirty Five Thousand Four Hundred Twenty Five Dollars Only
+                                    </td>
+                                    <td colspan="2" style="border: 1px solid #222; padding: 6px 8px; background-color: rgb(205, 218, 235); font-size: 13px;">Paid</td>
+                                    <td style="border: 1px solid #222; padding: 6px 8px; text-align: center; background-color: rgb(205, 218, 235); font-size: 13px;">35,425.00</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="border: 1px solid #222; padding: 6px 8px; background-color: rgb(205, 218, 235); font-size: 13px;">Due</td>
+                                    <td style="border: 1px solid #222; padding: 6px 8px; text-align: center; background-color: rgb(205, 218, 235); font-size: 13px;">0.00</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="border: 1px solid #222; padding: 6px 8px; background-color: rgb(205, 218, 235); font-size: 13px;">Total Due</td>
+                                    <td style="border: 1px solid #222; padding: 6px 8px; text-align: center; background-color: rgb(205, 218, 235); font-size: 13px;">0.00</td>
+                                </tr>
+                            </table>
+
+                            <!-- Footer with Barcode/QR -->
+                            <div style="text-align: center; margin-top: 16px;">
+                                <div id="preview-barcode" style="display: none; margin: 16px 0;">
+                                    <div style="height: 50px; background: repeating-linear-gradient(90deg, #000 0px, #000 2px, #fff 2px, #fff 4px); width: 250px; margin: 0 auto;"></div>
+                                    <div style="font-size: 11px; margin-top: 4px;">INV2141120</div>
+                                </div>
+                                <div id="preview-qrcode" style="display: none; margin: 16px 0;">
+                                    <div style="width: 100px; height: 100px; background: #000; margin: 0 auto;"></div>
+                                    <div style="font-size: 11px; margin-top: 4px;">Scan for details</div>
+                                </div>
+                                <div id="preview-footer-text" style="display: none; margin-top: 16px; font-size: 13px; font-weight: 600;">Thank you for shopping with us!</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -3051,6 +3434,7 @@
                     reader.onload = function(e) {
                         var img = $('<img>').attr('src', e.target.result);
                         $('#create-logo-avatar').html(img);
+                        updateInvoicePreview();
                     };
                     reader.readAsDataURL(file);
                 }
@@ -3067,6 +3451,321 @@
                 var color = $(this).val();
                 $('#create-color-preview').css('background', color);
                 $('#create-primary-color-display').val(color.toUpperCase());
+                updateInvoicePreview();
+            });
+
+            // Update Invoice Preview Function
+            function updateInvoicePreview() {
+                // Update Invoice Number with Prefix
+                var prefix = $('#create-prefix').val().trim() || 'INV';
+                var numberingType = $('#create-numbering-type').val();
+                var invoiceNumber = '';
+                
+                if (numberingType === 'sequential') {
+                    var startNumber = $('#create-start-number').val().trim() || '2141120';
+                    invoiceNumber = prefix + startNumber;
+                } else if (numberingType === 'random') {
+                    var digits = $('#create-number-of-digit').val() || 6;
+                    var randomNum = Math.floor(Math.random() * Math.pow(10, digits));
+                    invoiceNumber = prefix + String(randomNum).padStart(digits, '0');
+                } else {
+                    // datewise
+                    var now = new Date();
+                    var dateStr = String(now.getDate()).padStart(2, '0') + 
+                                  String(now.getMonth() + 1).padStart(2, '0') + 
+                                  String(now.getFullYear()).slice(-2);
+                    invoiceNumber = prefix + dateStr + '2141120';
+                }
+                
+                $('#preview-invoice-number').text(invoiceNumber);
+
+                // Update Header Text - Replace company name text
+                var headerText = $('#create-header-text').val();
+                if (headerText) {
+                    $('#preview-warehouse-info h2').text(headerText);
+                } else {
+                    $('#preview-warehouse-info h2').text('Tillmate POS');
+                }
+
+                // Update Paper Type (Size) - Proper responsive handling
+                var paperSize = $('#create-size').val() || 'a4';
+                var $preview = $('#invoice-preview');
+                var $table = $('.invoice-preview-table');
+                
+                if (paperSize === 'a4') {
+                    $preview.css({
+                        'width': '794px',
+                        'min-width': '794px',
+                        'font-size': '13px',
+                        'padding': '20px'
+                    });
+                    $table.css({
+                        'font-size': '13px',
+                        'table-layout': 'auto'
+                    });
+                    $table.find('th, td').css({
+                        'padding': '6px 8px',
+                        'font-size': '12px'
+                    });
+                } else if (paperSize === '58mm') {
+                    $preview.css({
+                        'width': '220px',
+                        'min-width': '220px',
+                        'font-size': '8px',
+                        'padding': '8px'
+                    });
+                    $table.css({
+                        'font-size': '8px',
+                        'table-layout': 'fixed'
+                    });
+                    $table.find('th, td').css({
+                        'padding': '2px 3px',
+                        'font-size': '7px',
+                        'word-wrap': 'break-word'
+                    });
+                } else if (paperSize === '80mm') {
+                    $preview.css({
+                        'width': '302px',
+                        'min-width': '302px',
+                        'font-size': '9px',
+                        'padding': '10px'
+                    });
+                    $table.css({
+                        'font-size': '9px',
+                        'table-layout': 'fixed'
+                    });
+                    $table.find('th, td').css({
+                        'padding': '3px 4px',
+                        'font-size': '8px',
+                        'word-wrap': 'break-word'
+                    });
+                }
+
+                // Update Footer Text
+                var footerText = $('#create-footer-text').val() || 'Thank you for shopping with us!';
+                var showFooterText = $('#create-show-footer-text').is(':checked');
+                $('#preview-footer-text').text(footerText);
+                if (showFooterText && footerText) {
+                    $('#preview-footer-text').show();
+                } else {
+                    $('#preview-footer-text').hide();
+                }
+
+                // Update Brand Color
+                var brandColor = $('#create-primary-color').val() || '#014b94';
+                var applyColor = $('#create-active-primary-color').is(':checked');
+                if (applyColor) {
+                    $('#preview-bill-to h3').css('background-color', brandColor);
+                    $('.invoice-preview-table thead tr').css('background-color', brandColor);
+                } else {
+                    $('#preview-bill-to h3').css('background-color', '#014b94');
+                    $('.invoice-preview-table thead tr').css('background-color', '#014b94');
+                }
+
+                // Update Logo
+                var logoFile = $('#create-company-logo')[0].files[0];
+                var showLogo = $('#create-show-logo-toggle').hasClass('active');
+                if (showLogo && logoFile) {
+                    var reader = new FileReader();
+                    reader.onload = function(e) {
+                        $('#preview-logo').attr('src', e.target.result).css('display', 'block');
+                        var logoHeight = $('#create-logo-height').val() || 80;
+                        var logoWidth = $('#create-logo-width').val() || 120;
+                        
+                        // Scale logo for smaller paper sizes
+                        if (paperSize === '58mm') {
+                            logoHeight = Math.min(logoHeight, 40);
+                            logoWidth = Math.min(logoWidth, 60);
+                        } else if (paperSize === '80mm') {
+                            logoHeight = Math.min(logoHeight, 60);
+                            logoWidth = Math.min(logoWidth, 90);
+                        }
+                        
+                        $('#preview-logo').css({
+                            'max-width': logoWidth + 'px',
+                            'max-height': logoHeight + 'px'
+                        });
+                    };
+                    reader.readAsDataURL(logoFile);
+                } else {
+                    $('#preview-logo').css('display', 'none');
+                }
+
+                // Update Date Format
+                var dateFormat = $('#create-invoice-date-format').val() || 'd.m.y h:m A';
+                var activeDateFormat = $('#create-active-date-format').is(':checked');
+                var now = new Date();
+                var formattedDate = formatDate(now, dateFormat);
+                
+                if (activeDateFormat) {
+                    $('#preview-date').text(formattedDate);
+                    $('#preview-date-row').css('display', 'flex');
+                } else {
+                    $('#preview-date-row').css('display', 'none');
+                }
+
+                // Handle Customize Fields visibility - IMPORTANT: Only apply if toggle is active
+                var customizeActive = $('#create-customize-fields-toggle').hasClass('active');
+                
+                if (customizeActive) {
+                    // Show/Hide Barcode
+                    var showBarcode = $('#create-show-barcode').is(':checked');
+                    if (showBarcode) {
+                        $('#preview-barcode').show();
+                        $('#preview-barcode div:last-child').text(invoiceNumber);
+                    } else {
+                        $('#preview-barcode').hide();
+                    }
+
+                    // Show/Hide QR Code
+                    var showQRCode = $('#create-show-qr-code').is(':checked');
+                    if (showQRCode) {
+                        $('#preview-qrcode').show();
+                    } else {
+                        $('#preview-qrcode').hide();
+                    }
+
+                    // Show/Hide In Words
+                    var showInWords = $('#create-show-in-words').is(':checked');
+                    if (showInWords) {
+                        $('#preview-in-words').css('display', 'table-cell');
+                    } else {
+                        $('#preview-in-words').css('display', 'none');
+                    }
+
+                    // Show/Hide Warehouse Info
+                    var showWarehouseInfo = $('#create-show-warehouse-info').is(':checked');
+                    if (!showWarehouseInfo) {
+                        $('#preview-warehouse-info').hide();
+                    } else {
+                        $('#preview-warehouse-info').show();
+                    }
+
+                    // Show/Hide Bill To Info
+                    var showBillToInfo = $('#create-show-bill-to-info').is(':checked');
+                    if (!showBillToInfo) {
+                        $('#preview-bill-to').hide();
+                    } else {
+                        $('#preview-bill-to').show();
+                    }
+
+                    // Show/Hide Biller Info (Served By)
+                    var showBillerInfo = $('#create-show-biller-info').is(':checked');
+                    if (showBillerInfo) {
+                        $('#preview-biller-row').css('display', 'flex');
+                    } else {
+                        $('#preview-biller-row').css('display', 'none');
+                    }
+
+                    // Show/Hide Payment Note
+                    var showPaymentNote = $('#create-show-payment-note').is(':checked');
+                    if (!showPaymentNote) {
+                        $('#preview-payment-note').hide();
+                    } else {
+                        $('#preview-payment-note').show();
+                    }
+                } else {
+                    // When customize is NOT active, show all elements by default
+                    $('#preview-barcode').hide();
+                    $('#preview-qrcode').hide();
+                    $('#preview-in-words').css('display', 'none');
+                    $('#preview-warehouse-info').show();
+                    $('#preview-bill-to').show();
+                    $('#preview-biller-row').css('display', 'none');
+                    $('#preview-payment-note').show();
+                }
+                
+                // Adjust scale to fit - with debounce to prevent layout thrashing
+                setTimeout(function() {
+                    adjustInvoiceScale();
+                }, 100);
+            }
+
+            function adjustInvoiceScale() {
+                var $container = $('.invoice-create-preview-container');
+                var $preview = $('#invoice-preview');
+                
+                if ($container.length && $preview.length && $preview.is(':visible')) {
+                    // Reset transform to get accurate measurements
+                    $preview.css('transform', 'scale(1)');
+
+                    var containerWidth = $container.width();
+                    var containerHeight = $container.height();
+                    var previewWidth = $preview.outerWidth();
+                    var previewHeight = $preview.outerHeight();
+                    
+                    // Add some padding
+                    var padding = 48; // 24px * 2
+                    
+                    var availableWidth = containerWidth - padding;
+                    var availableHeight = containerHeight - padding;
+                    
+                    // Check logic to avoid division by zero
+                    if (previewWidth > 0 && previewHeight > 0 && availableWidth > 0 && availableHeight > 0) {
+                        var scaleX = availableWidth / previewWidth;
+                        var scaleY = availableHeight / previewHeight;
+                        
+                        var scale = Math.min(scaleX, scaleY);
+                        
+                        // Only scale down, don't scale up if it fits
+                        if (scale > 1) scale = 1;
+
+                        $preview.css('transform', 'scale(' + scale + ')');
+                    }
+                }
+            }
+
+            $(window).on('resize', function() {
+                if ($('#invoice-template-create-modal').hasClass('show')) {
+                    adjustInvoiceScale();
+                }
+            });
+
+            // Helper function to format date
+            function formatDate(date, format) {
+                var day = String(date.getDate()).padStart(2, '0');
+                var month = String(date.getMonth() + 1).padStart(2, '0');
+                var year = String(date.getFullYear()).slice(-2);
+                var hours = String(date.getHours() % 12 || 12).padStart(2, '0');
+                var minutes = String(date.getMinutes()).padStart(2, '0');
+                var ampm = date.getHours() >= 12 ? 'PM' : 'AM';
+
+                return format
+                    .replace('d', day)
+                    .replace('m', month)
+                    .replace('y', year)
+                    .replace('h', hours)
+                    .replace('m', minutes)
+                    .replace('A', ampm);
+            }
+
+            // Real-time preview updates - All input fields
+            $(document).on('input change', '#create-prefix, #create-start-number, #create-number-of-digit, #create-header-text, #create-footer-text, #create-primary-color, #create-show-footer-text, #create-active-primary-color, #create-logo-height, #create-logo-width, #create-invoice-date-format, #create-numbering-type, #create-size, #create-template-name', function() {
+                updateInvoicePreview();
+            });
+
+            // Update preview when logo toggle changes
+            $(document).on('click', '#create-show-logo-toggle', function() {
+                setTimeout(function() {
+                    updateInvoicePreview();
+                }, 100);
+            });
+
+            // Update preview when customize fields toggle changes
+            $(document).on('click', '#create-customize-fields-toggle', function() {
+                setTimeout(function() {
+                    updateInvoicePreview();
+                }, 100);
+            });
+
+            // Update preview when any customize field checkbox changes
+            $(document).on('change', '.invoice-create-customize-checkbox', function() {
+                updateInvoicePreview();
+            });
+
+            // Update preview when logo file is selected
+            $(document).on('change', '#create-company-logo', function() {
+                updateInvoicePreview();
             });
 
             // Create Modal - Form Validation
@@ -3232,6 +3931,8 @@
                 var color = $('#create-primary-color').val();
                 $('#create-color-preview').css('background', color);
                 $('#create-primary-color-display').val(color.toUpperCase());
+                // Initialize invoice preview
+                updateInvoicePreview();
             });
 
             $('#invoice-template-create-modal').on('hidden.bs.modal', function() {
