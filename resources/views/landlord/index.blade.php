@@ -2709,6 +2709,23 @@
             }
             
             /* Footer responsive styles */
+            
+            /* Ensure footer stays horizontal on all screens above mobile */
+            @media (min-width: 871px) {
+                .footer-top-section {
+                    flex-direction: row !important;
+                    flex-wrap: wrap !important;
+                }
+                
+                .footer-nav-section {
+                    flex-direction: row !important;
+                }
+                
+                .footer-bottom-bar {
+                    flex-direction: row !important;
+                }
+            }
+            
             @media (max-width: 1350px) {
                 .main-footer {
                     padding-left: 60px !important;
@@ -6097,7 +6114,7 @@
 
     <!-- Footer section Starts-->
     <footer class="main-footer" style="align-self: stretch; padding-top: 80px; padding-bottom: 40px; padding-left: 120px; padding-right: 120px; background: white; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 80px; display: flex; width: 100%;">
-        <div class="footer-top-section" style="align-self: stretch; justify-content: center; align-items: flex-start; gap: 248px; display: flex; flex-wrap: wrap;">
+        <div class="footer-top-section" style="align-self: stretch; justify-content: center; align-items: flex-start; gap: 150px; display: flex; flex-wrap: wrap;">
             <!-- Logo and Description Section -->
             <div class="footer-logo-section" style="width: 372px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex;">
                 <img style="width: 157.76px; height: 41px" src="{{url('/')}}/landlord/images/logo/tillmate.png" alt="Tillmate Logo" />
