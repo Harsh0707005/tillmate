@@ -193,6 +193,10 @@
                                 '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'+
                                 '<span>Delivered amount: <strong>'+deliveredText+'</strong></span>'+
                             '</div>'+
+                            '<div class="ppn-sales-tax-info" style="margin-top: 8px; font-size: 13px; color: #1f2937; background-color: #f3f4f6; padding: 8px 12px; border-radius: 6px; display: flex; align-items: center; gap: 8px;">'+
+                                '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'+
+                                '<span>Sales Tax: <strong>$'+(it.salesTax || 0).toFixed(2)+'</strong></span>'+
+                            '</div>'+
                         '</div>'+
                         '<button type="submit" class="ppn-submit-btn">Buy Gift Card</button>'+
                     '</form>';
@@ -205,6 +209,7 @@
                             '<div class="ppn-expandable-title">'+safeName+'</div>'+
                             '<div class="ppn-expandable-subtitle">'+safeCountry+' • SKU: '+skuId+'</div>'+
                             '<div class="ppn-expandable-subtitle" style="color: #059669; font-weight: 500; font-size: 11px;">Delivered Amount: '+deliveredText+'</div>'+
+                            '<div class="ppn-expandable-subtitle" style="color: #6b7280; font-weight: 500; font-size: 11px;">Sales Tax: $'+(it.salesTax || 0).toFixed(2)+'</div>'+
                         '</div>'+
                         '<div class="ppn-expandable-arrow">'+
                             '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">'+

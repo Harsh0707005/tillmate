@@ -2438,13 +2438,20 @@ body {
                             <span>This amount cannot be changed</span>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Delivered Amount Display -->
-                    <div class="figma-topup-delivered-amount" id="topup-delivered-amount" style="display: none; margin-top: 8px;">
-                        <p style="font-size: 16px; color: #6a7282; margin: 0; font-weight: 400;">
-                            Delivered Amount: <span id="topup-delivered-text" style="font-weight: 500;"></span>
-                        </p>
-                    </div>
+                <!-- Delivered Amount Display -->
+                <div class="figma-topup-delivered-amount" id="topup-delivered-amount" style="display: none; margin-top: 12px; padding: 12px; background: #f9fafb; border-radius: 8px;">
+                    <p style="font-size: 14px; color: #6a7282; margin: 0; font-weight: 400;">
+                        Delivered Amount: <span id="topup-delivered-text" style="font-weight: 600; color: #111827;"></span>
+                    </p>
+                </div>
+
+                <!-- Sales Tax Display -->
+                <div class="figma-topup-sales-tax" id="topup-sales-tax" style="display: none; margin-top: 8px; padding: 12px; background: #f9fafb; border-radius: 8px;">
+                    <p style="font-size: 14px; color: #6a7282; margin: 0; font-weight: 400;">
+                        Sales Tax: <span id="topup-sales-tax-text" style="font-weight: 600; color: #111827;"></span>
+                    </p>
                 </div>
 
                 <div class="alert alert-danger" id="topup-error" style="display:none;"></div>
@@ -3152,6 +3159,13 @@ document.addEventListener('DOMContentLoaded', function() {
                     deliveredHtml = `<p class="figma-giftcard-denomination-delivered" style="font-size: 11px; color: #6b7280; margin: 4px 0 0 0;">Delivered Amount: ${deliveredText}</p>`;
                 }
                 
+                // Format Sales Tax
+                let salesTaxHtml = '';
+                const salesTax = variant.salesTax || 0;
+                
+                // Always show sales tax
+                salesTaxHtml = `<p class="figma-giftcard-denomination-tax" style="font-size: 11px; color: #6b7280; margin: 4px 0 0 0;">Sales Tax: $${salesTax.toFixed(2)}</p>`;
+                
                 const itemEl = document.createElement('div');
                 itemEl.className = 'figma-giftcard-denomination-item';
                 itemEl.setAttribute('data-sku-id', variant.skuId);
@@ -3161,6 +3175,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <p class="figma-giftcard-denomination-label">${label}</p>
                     <p class="figma-giftcard-denomination-price">${priceText}</p>
                     ${deliveredHtml}
+                    ${salesTaxHtml}
                 `;
                 
                 itemEl.addEventListener('click', function() {
@@ -3585,6 +3600,21 @@ document.addEventListener('DOMContentLoaded', function() {
                             deliveredAmountEl.style.display = 'none';
                         }
                     }
+
+                    // Update Sales Tax display
+                    const salesTaxEl = document.getElementById('topup-sales-tax');
+                    const salesTaxTextEl = document.getElementById('topup-sales-tax-text');
+                    const salesTax = currentTopupSku.salesTax || 0;
+                    
+                    // Always show sales tax, even if it's 0
+                    if (salesTaxTextEl) {
+                        salesTaxTextEl.textContent = '$' + salesTax.toFixed(2);
+                    }
+                    if (salesTaxEl) {
+                        salesTaxEl.style.display = 'block';
+                    }
+
+
 
                     // Handle amount input vs fixed amount display
                     const isFixedAmount = minFace > 0 && maxFace > 0 && minFace === maxFace;

@@ -199,6 +199,13 @@
                                     'Delivered Amount: <span id="topup-delivered-text-'+uniqueId+'" style="font-weight: 500;"></span>'+
                                 '</p>'+
                             '</div>'+
+                            
+                            // Sales Tax Display
+                            '<div class="ppn-sales-tax" id="topup-sales-tax-'+uniqueId+'" style="display: none; margin-top: 8px;">'+
+                                '<p style="font-size: 16px; color: #6a7282; margin: 0; font-weight: 400;">'+
+                                    'Sales Tax: <span id="topup-sales-tax-text-'+uniqueId+'" style="font-weight: 500;"></span>'+
+                                '</p>'+
+                            '</div>'+
                         '</div>'+
                         '<button type="submit" class="ppn-submit-btn">Send Mobile Top Up</button>'+
                     '</form>';
@@ -379,6 +386,19 @@
                                 if (deliveredAmountEl) {
                                     deliveredAmountEl.style.display = 'none';
                                 }
+                            }
+                            
+                            // Update Sales Tax display
+                            var salesTaxEl = document.getElementById('topup-sales-tax-' + id);
+                            var salesTaxTextEl = document.getElementById('topup-sales-tax-text-' + id);
+                            var salesTax = sku.salesTax || 0;
+                            
+                            // Always show sales tax, even if it's 0
+                            if (salesTaxTextEl) {
+                                salesTaxTextEl.textContent = '$' + salesTax.toFixed(2);
+                            }
+                            if (salesTaxEl) {
+                                salesTaxEl.style.display = 'block';
                             }
                             
                             // Mark as loaded
