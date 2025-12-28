@@ -627,6 +627,8 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
             // Help Center Routes
             Route::get('help-center', [HelpCenterController::class, 'index'])->name('help-center.index');
             Route::get('help-center/article/{articleId}', [HelpCenterController::class, 'show'])->name('help-center.show');
+            Route::get('help-center/ticket/create', [HelpCenterController::class, 'create'])->name('help-center.ticket.create');
+            Route::post('help-center/ticket', [HelpCenterController::class, 'store'])->name('help-center.ticket.store');
 
             Route::get('/barcodes/set_default/{id}', [BarcodeController::class, 'setDefault']);
             Route::controller(BarcodeController::class)->group(function () {

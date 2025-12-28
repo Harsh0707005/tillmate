@@ -11,6 +11,7 @@ class HelpCenterController extends Controller
     private $zendeskEmail = 'harsh@usetillmate.com';
     private $zendeskApiToken = '9LNjndaRajfMGQ9d5jNfS6y6QXY6XcpxMVDAdIU8';
     private $zendeskBaseUrl = 'https://tillmate.zendesk.com/api/v2/help_center';
+    private $zendeskTicketsUrl = 'https://tillmate.zendesk.com/api/v2/tickets';
 
     /**
      * Fetch articles from Zendesk API
@@ -158,6 +159,117 @@ class HelpCenterController extends Controller
         } catch (\Exception $e) {
             \Log::error('Error fetching article: ' . $e->getMessage());
             abort(404, 'Article not found');
+        }
+    }
+
+    /**
+     * Show the form for creating a new support ticket
+     *
+     * @return \Illuminate\View\View
+     */
+    public function create()
+    {
+        $user = auth()->user();
+        return view('backend.help_center.create_ticket', compact('user'));
+    }
+
+    /**
+     * Store a newly created support ticket in Zendesk
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\RedirectResponse|\Illuminate\Http\JsonResponse
+     */
+    public function store(Request $request)
+    {
+        $request->validate([
+            'subject' => 'required|string|max:255',
+            'description' => 'required|string|min:10',
+            'email' => 'required|email',
+            'name' => 'required|string|max:255',
+        ]);
+
+        try {
+            $user = auth()->user();
+            
+            // Prepare ticket data for Zendesk API
+            $ticketData = [
+                'ticket' => [
+                    'subject' => $request->subject,
+                    'comment' => [
+                        'body' => $request->description
+                    ],
+                    'requester' => [
+                        'name' => $request->name,
+                        'email' => $request->email
+                    ],
+                    'type' => $request->type ?? 'question', // question, incident, problem, task
+                    'priority' => $request->priority ?? 'normal', // urgent, high, normal, low
+                ]
+            ];
+
+            // Create ticket via Zendesk API
+            $response = Http::withBasicAuth($this->zendeskEmail . '/token', $this->zendeskApiToken)
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->post($this->zendeskTicketsUrl . '.json', $ticketData);
+
+            if ($response->successful()) {
+                $ticket = $response->json()['ticket'];
+                
+                // Return JSON response for AJAX requests
+                if ($request->ajax() || $request->wantsJson()) {
+                    return response()->json([
+                        'success' => true,
+                        'message' => 'Support ticket created successfully! Ticket ID: #' . $ticket['id'],
+                        'ticket_id' => $ticket['id']
+                    ]);
+                }
+                
+                return redirect()->route('help-center.index')
+                    ->with('success', 'Support ticket created successfully! Ticket ID: #' . $ticket['id']);
+            } else {
+                \Log::error('Zendesk ticket creation failed: ' . $response->body());
+                $errorMessage = 'Failed to create support ticket. Please try again later.';
+                
+                // Return JSON response for AJAX requests
+                if ($request->ajax() || $request->wantsJson()) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => $errorMessage
+                    ], 422);
+                }
+                
+                return redirect()->back()
+                    ->withInput()
+                    ->with('error', $errorMessage);
+            }
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            // Return JSON response for validation errors
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $e->errors()
+                ], 422);
+            }
+            
+            throw $e;
+        } catch (\Exception $e) {
+            \Log::error('Error creating Zendesk ticket: ' . $e->getMessage());
+            $errorMessage = 'An error occurred while creating the support ticket. Please try again.';
+            
+            // Return JSON response for AJAX requests
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $errorMessage
+                ], 500);
+            }
+            
+            return redirect()->back()
+                ->withInput()
+                ->with('error', $errorMessage);
         }
     }
 }

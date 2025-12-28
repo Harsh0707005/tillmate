@@ -40,7 +40,30 @@
 </style>
 
 <div class="help-center-container-responsive" style="padding: 24px 20px; background: #fff; min-height: calc(100vh - 200px);">
-    <h1 class="help-center-title-responsive" style="color: #030712; font-size: 32px; font-family: 'Geist', 'Inter', sans-serif; font-weight: 600; line-height: 40px; margin-bottom: 32px;">Help Center</h1>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; flex-wrap: wrap; gap: 16px;">
+        <h1 class="help-center-title-responsive" style="color: #030712; font-size: 32px; font-family: 'Geist', 'Inter', sans-serif; font-weight: 600; line-height: 40px; margin: 0;">Help Center</h1>
+        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#createTicketModal" 
+           style="display: inline-flex; align-items: center; padding: 10px 20px; background: #2563EB; color: #fff; font-size: 14px; font-family: 'Geist', 'Inter', sans-serif; font-weight: 500; border: none; border-radius: 6px; transition: background-color 0.2s ease; white-space: nowrap; cursor: pointer;"
+           onmouseover="this.style.backgroundColor='#1D4ED8';"
+           onmouseout="this.style.backgroundColor='#2563EB';">
+            <svg style="width: 16px; height: 16px; margin-right: 8px;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Create Support Ticket
+        </button>
+    </div>
+
+    @if(session('success'))
+        <div style="background: #D1FAE5; border: 1px solid #10B981; border-radius: 8px; padding: 12px 16px; margin-bottom: 24px; color: #065F46; font-size: 14px; font-family: 'Geist', 'Inter', sans-serif;">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if(session('error'))
+        <div style="background: #FEE2E2; border: 1px solid #EF4444; border-radius: 8px; padding: 12px 16px; margin-bottom: 24px; color: #991B1B; font-size: 14px; font-family: 'Geist', 'Inter', sans-serif;">
+            {{ session('error') }}
+        </div>
+    @endif
 
     @if(isset($sectionsByCategory) && count($sectionsByCategory) > 0)
         @foreach($sectionsByCategory as $categoryData)
@@ -86,5 +109,253 @@
         </div>
     @endif
 </div>
+
+<!-- Create Ticket Modal -->
+<div class="modal fade" id="createTicketModal" tabindex="-1" role="dialog" aria-labelledby="createTicketModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content" style="border-radius: 8px; border: none;">
+            <div class="modal-header" style="border-bottom: 1px solid #E5E7EB; padding: 20px 24px;">
+                <h5 class="modal-title" id="createTicketModalLabel" style="color: #030712; font-size: 24px; font-family: 'Geist', 'Inter', sans-serif; font-weight: 600; margin: 0;">Create Support Ticket</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="opacity: 0.6; font-size: 1.5rem; padding: 0; background: none; border: none; cursor: pointer;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="padding: 24px;">
+                <p style="color: #6A7282; font-size: 14px; font-family: 'Geist', 'Inter', sans-serif; margin-bottom: 24px;">Fill out the form below and our support team will get back to you as soon as possible.</p>
+
+                <div id="ticketModalMessages"></div>
+
+                <form id="createTicketForm" action="{{ route('help-center.ticket.store') }}" method="POST">
+                    @csrf
+
+                    <div style="margin-bottom: 20px;">
+                        <label for="ticket_name" style="display: block; color: #030712; font-size: 14px; font-family: 'Geist', 'Inter', sans-serif; font-weight: 500; margin-bottom: 8px;">Name <span style="color: #EF4444;">*</span></label>
+                        <input type="text" id="ticket_name" name="name" value="{{ auth()->user()->name ?? '' }}" required
+                               class="form-control" style="padding: 10px 12px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 14px; font-family: 'Geist', 'Inter', sans-serif; color: #030712;">
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <label for="ticket_email" style="display: block; color: #030712; font-size: 14px; font-family: 'Geist', 'Inter', sans-serif; font-weight: 500; margin-bottom: 8px;">Email <span style="color: #EF4444;">*</span></label>
+                        <input type="email" id="ticket_email" name="email" value="{{ auth()->user()->email ?? '' }}" required
+                               class="form-control" style="padding: 10px 12px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 14px; font-family: 'Geist', 'Inter', sans-serif; color: #030712;">
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <label for="ticket_subject" style="display: block; color: #030712; font-size: 14px; font-family: 'Geist', 'Inter', sans-serif; font-weight: 500; margin-bottom: 8px;">Subject <span style="color: #EF4444;">*</span></label>
+                        <input type="text" id="ticket_subject" name="subject" value="{{ old('subject') }}" required placeholder="Brief description of your issue"
+                               class="form-control" style="padding: 10px 12px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 14px; font-family: 'Geist', 'Inter', sans-serif; color: #030712;">
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <label for="ticket_type" style="display: block; color: #030712; font-size: 14px; font-family: 'Geist', 'Inter', sans-serif; font-weight: 500; margin-bottom: 8px;">Ticket Type</label>
+                        <select id="ticket_type" name="type" class="form-control" style="padding: 10px 12px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 14px; font-family: 'Geist', 'Inter', sans-serif; color: #030712;">
+                            <option value="question" {{ old('type', 'question') == 'question' ? 'selected' : '' }}>Question</option>
+                            <option value="incident" {{ old('type') == 'incident' ? 'selected' : '' }}>Incident</option>
+                            <option value="problem" {{ old('type') == 'problem' ? 'selected' : '' }}>Problem</option>
+                            <option value="task" {{ old('type') == 'task' ? 'selected' : '' }}>Task</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <label for="ticket_priority" style="display: block; color: #030712; font-size: 14px; font-family: 'Geist', 'Inter', sans-serif; font-weight: 500; margin-bottom: 8px;">Priority</label>
+                        <select id="ticket_priority" name="priority" class="form-control" style="padding: 10px 12px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 14px; font-family: 'Geist', 'Inter', sans-serif; color: #030712;">
+                            <option value="low" {{ old('priority') == 'low' ? 'selected' : '' }}>Low</option>
+                            <option value="normal" {{ old('priority', 'normal') == 'normal' ? 'selected' : '' }}>Normal</option>
+                            <option value="high" {{ old('priority') == 'high' ? 'selected' : '' }}>High</option>
+                            <option value="urgent" {{ old('priority') == 'urgent' ? 'selected' : '' }}>Urgent</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-bottom: 24px;">
+                        <label for="ticket_description" style="display: block; color: #030712; font-size: 14px; font-family: 'Geist', 'Inter', sans-serif; font-weight: 500; margin-bottom: 8px;">Description <span style="color: #EF4444;">*</span></label>
+                        <textarea id="ticket_description" name="description" rows="5" required placeholder="Please provide detailed information about your issue..."
+                                  class="form-control" style="padding: 10px 12px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 14px; font-family: 'Geist', 'Inter', sans-serif; color: #030712; resize: vertical;">{{ old('description') }}</textarea>
+                        <p style="color: #6A7282; font-size: 12px; font-family: 'Geist', 'Inter', sans-serif; margin-top: 4px; margin-bottom: 0;">Minimum 10 characters required</p>
+                    </div>
+
+                    <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal" id="cancelTicketBtn"
+                                style="padding: 10px 20px; border: 1px solid #D1D5DB; border-radius: 6px; background: #fff; color: #030712; font-size: 14px; font-family: 'Geist', 'Inter', sans-serif; font-weight: 500;">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary" id="submitTicketBtn"
+                                style="padding: 10px 20px; border: none; border-radius: 6px; background: #2563EB; color: #fff; font-size: 14px; font-family: 'Geist', 'Inter', sans-serif; font-weight: 500;">
+                            <span class="submit-text">Submit Ticket</span>
+                            <span class="submit-loading" style="display: none;">
+                                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true" style="width: 14px; height: 14px; margin-right: 6px;"></span>
+                                Submitting...
+                            </span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        var $form = $('#createTicketForm');
+        var $submitBtn = $('#submitTicketBtn');
+        var $cancelBtn = $('#cancelTicketBtn');
+        var $modal = $('#createTicketModal');
+        var $modalMessages = $('#ticketModalMessages');
+        var $pageMessages = $('.help-center-container-responsive').first();
+        
+        // Function to show success message at top of page
+        function showPageSuccess(message) {
+            var successHtml = '<div id="ticketSuccessMessage" style="background: #D1FAE5; border: 1px solid #10B981; border-radius: 8px; padding: 12px 16px; margin-bottom: 24px; color: #065F46; font-size: 14px; font-family: \'Geist\', \'Inter\', sans-serif; animation: slideDown 0.3s ease;">' +
+                $('<div>').text(message).html() +
+                '</div>';
+            
+            // Remove existing success message if any
+            $('#ticketSuccessMessage').remove();
+            
+            // Insert at the top of the content area
+            $pageMessages.prepend(successHtml);
+            
+            // Auto-hide after 5 seconds
+            setTimeout(function() {
+                $('#ticketSuccessMessage').fadeOut(300, function() {
+                    $(this).remove();
+                });
+            }, 5000);
+        }
+        
+        // Function to show error in modal
+        function showModalError(message, errors) {
+            var errorHtml = '<div style="background: #FEE2E2; border: 1px solid #EF4444; border-radius: 8px; padding: 12px 16px; margin-bottom: 24px; color: #991B1B; font-size: 14px; font-family: \'Geist\', \'Inter\', sans-serif;">';
+            
+            if (errors && typeof errors === 'object') {
+                errorHtml += '<ul style="margin: 0; padding-left: 20px;">';
+                $.each(errors, function(field, messages) {
+                    $.each(messages, function(index, msg) {
+                        errorHtml += '<li>' + $('<div>').text(msg).html() + '</li>';
+                    });
+                });
+                errorHtml += '</ul>';
+            } else {
+                errorHtml += $('<div>').text(message).html();
+            }
+            errorHtml += '</div>';
+            
+            $modalMessages.html(errorHtml);
+        }
+        
+        // Handle form submission via AJAX
+        $form.on('submit', function(e) {
+            e.preventDefault();
+            
+            // Clear previous messages
+            $modalMessages.html('');
+            
+            // Disable submit button and show loading state
+            $submitBtn.prop('disabled', true);
+            $submitBtn.find('.submit-text').hide();
+            $submitBtn.find('.submit-loading').show();
+            $cancelBtn.prop('disabled', true);
+            
+            // Get form data
+            var formData = $form.serialize();
+            
+            // Submit via AJAX
+            $.ajax({
+                url: $form.attr('action'),
+                method: 'POST',
+                data: formData,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    if (response.success) {
+                        // Show success message at top of page
+                        showPageSuccess(response.message);
+                        
+                        // Close modal
+                        $modal.modal('hide');
+                        
+                        // Reset form
+                        $form[0].reset();
+                        $('#ticket_name').val('{{ auth()->user()->name ?? '' }}');
+                        $('#ticket_email').val('{{ auth()->user()->email ?? '' }}');
+                    }
+                },
+                error: function(xhr) {
+                    var errorMessage = 'An error occurred. Please try again.';
+                    var errors = null;
+                    
+                    if (xhr.responseJSON) {
+                        if (xhr.responseJSON.message) {
+                            errorMessage = xhr.responseJSON.message;
+                        }
+                        if (xhr.responseJSON.errors) {
+                            errors = xhr.responseJSON.errors;
+                        }
+                    }
+                    
+                    // Show error in modal
+                    showModalError(errorMessage, errors);
+                },
+                complete: function() {
+                    // Re-enable submit button and hide loading state
+                    $submitBtn.prop('disabled', false);
+                    $submitBtn.find('.submit-text').show();
+                    $submitBtn.find('.submit-loading').hide();
+                    $cancelBtn.prop('disabled', false);
+                }
+            });
+        });
+        
+        // Handle initial page load with session messages (for non-AJAX fallback)
+        @if(session('success'))
+            showPageSuccess({!! json_encode(session('success')) !!});
+            $modal.modal('hide');
+            $form[0].reset();
+            $('#ticket_name').val('{{ auth()->user()->name ?? '' }}');
+            $('#ticket_email').val('{{ auth()->user()->email ?? '' }}');
+        @endif
+
+        @if(session('error'))
+            $modal.modal('show');
+            showModalError({!! json_encode(session('error')) !!});
+        @endif
+
+        @if($errors->any())
+            $modal.modal('show');
+            var validationErrors = {};
+            @foreach($errors->all() as $key => $error)
+                validationErrors['{{ $key }}'] = [{!! json_encode($error) !!}];
+            @endforeach
+            showModalError('Please fix the errors below', validationErrors);
+        @endif
+
+        // Reset modal when closed
+        $modal.on('hidden.bs.modal', function () {
+            $modalMessages.html('');
+            $form[0].reset();
+            $('#ticket_name').val('{{ auth()->user()->name ?? '' }}');
+            $('#ticket_email').val('{{ auth()->user()->email ?? '' }}');
+            $submitBtn.prop('disabled', false);
+            $submitBtn.find('.submit-text').show();
+            $submitBtn.find('.submit-loading').hide();
+            $cancelBtn.prop('disabled', false);
+        });
+    });
+</script>
+<style>
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+@endpush
 
 @endsection
