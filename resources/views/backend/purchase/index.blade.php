@@ -359,7 +359,7 @@
                     <th>{{__('db.reference')}}</th>
                     <th>{{__('db.Supplier')}}</th>
                     <th>{{__('db.Purchase Status')}}</th>
-                    <th>{{__('db.grand total')}}</th>
+                    <th>Grand Total</th>
                     <th>{{__('db.Returned Amount')}}</th>
                     <th>{{__('db.Paid')}}</th>
                     <th>{{__('db.Due')}}</th>
@@ -427,44 +427,82 @@
     </div>
 </section>
 
-<div id="purchase-details" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
-    <div role="document" class="modal-dialog">
-      <div class="modal-content">
-        <div class="container mt-3 pb-2 border-bottom">
-            <div class="row">
-                <div class="col-md-6 d-print-none">
-                    <button id="print-btn" type="button" class="btn btn-default btn-sm"><i class="dripicons-print"></i> {{__('db.Print')}}</button>
+<!-- Purchase Details Modal - Revamped UI -->
+<div id="purchase-details-modal" class="purchase-details-modal-overlay" style="display: none;">
+    <div class="purchase-details-modal-container">
+        <div class="purchase-details-modal-content">
+            <!-- Modal Header -->
+            <div class="purchase-details-modal-header">
+                <div class="purchase-details-modal-header-content">
+                    <div class="purchase-details-modal-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 7L12 13L4 7" stroke="#2D71F8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="2" y="3" width="20" height="18" rx="4" stroke="#2D71F8" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="purchase-details-modal-title-section">
+                        <h2 class="purchase-details-modal-title">{{__('db.Purchase Details')}}</h2>
+                        <p class="purchase-details-modal-subtitle">{{$general_setting->site_title}}</p>
+                    </div>
                 </div>
-                <div class="col-md-6 d-print-none">
-                    <button type="button" id="close-btn" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+                <div class="purchase-details-modal-actions">
+                    <button type="button" class="purchase-details-print-btn" id="print-btn">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4.66667 10.6667H11.3333V8H4.66667V10.6667ZM12 5.33333H10.6667V4H5.33333V5.33333H4V6.66667H12V5.33333ZM11.3333 12H4.66667V14H11.3333V12ZM2.66667 2H13.3333C13.7015 2 14 2.29848 14 2.66667V13.3333C14 13.7015 13.7015 14 13.3333 14H11.3333V15.3333H4.66667V14H2.66667C2.29848 14 2 13.7015 2 13.3333V2.66667C2 2.29848 2.29848 2 2.66667 2Z" fill="currentColor"/>
+                        </svg>
+                        {{__('db.Print')}}
+                    </button>
+                    <button type="button" class="purchase-details-close-btn" id="close-btn">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M5 5L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </button>
                 </div>
-                <div class="col-md-12">
-                    <h3 id="exampleModalLabel" class="modal-title text-center container-fluid">{{$general_setting->site_title}}</h3>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="purchase-details-modal-body">
+                <!-- Purchase Info Cards -->
+                <div class="purchase-details-info-grid" id="purchase-content">
+                    <!-- Content will be populated by JavaScript -->
                 </div>
-                <div class="col-md-12 text-center">
-                    <i style="font-size: 15px;">{{__('db.Purchase Details')}}</i>
+
+                <!-- Products Section -->
+                <div class="purchase-details-products-section">
+                    <div class="purchase-details-section-header">
+                        <h3 class="purchase-details-section-title">{{__('db.Product Details')}}</h3>
+                        <div class="purchase-details-section-divider"></div>
+                    </div>
+
+                    <div class="purchase-details-products-table-container">
+                        <table class="purchase-details-products-table">
+                            <thead>
+                                <tr>
+                                    <th class="purchase-details-table-header">#</th>
+                                    <th class="purchase-details-table-header">{{__('db.product')}}</th>
+                                    <th class="purchase-details-table-header">{{__('db.Batch No')}}</th>
+                                    <th class="purchase-details-table-header">Qty</th>
+                                    <th class="purchase-details-table-header">{{__('db.Returned')}}</th>
+                                    <th class="purchase-details-table-header">{{__('db.Unit Cost')}}</th>
+                                    <th class="purchase-details-table-header">{{__('db.Tax')}}</th>
+                                    <th class="purchase-details-table-header">{{__('db.Discount')}}</th>
+                                    <th class="purchase-details-table-header">{{__('db.Subtotal')}}</th>
+                                </tr>
+                            </thead>
+                            <tbody class="purchase-details-products-body">
+                                <!-- Products will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Footer Summary -->
+                <div class="purchase-details-footer" id="purchase-footer">
+                    <!-- Footer content will be populated by JavaScript -->
                 </div>
             </div>
         </div>
-            <div id="purchase-content" class="modal-body"></div>
-            <br>
-            <table class="table table-bordered product-purchase-list">
-                <thead>
-                    <th>#</th>
-                    <th>{{__('db.product')}}</th>
-                    <th>{{__('db.Batch No')}}</th>
-                    <th>Qty</th>
-                    <th>{{__('db.Returned')}}</th>
-                    <th>{{__('db.Unit Cost')}}</th>
-                    <th>{{__('db.Tax')}}</th>
-                    <th>{{__('db.Discount')}}</th>
-                    <th>{{__('db.Subtotal')}}</th>
-                </thead>
-                <tbody>
-                </tbody>
-            </table>
-            <div id="purchase-footer" class="modal-body"></div>
-      </div>
     </div>
 </div>
 
@@ -1302,11 +1340,40 @@
         purchaseDetails(purchase);
     });
 
+    // Close purchase details modal
+    $(document).on('click', '#close-btn, .purchase-details-modal-overlay', function(e) {
+        if (e.target === this) {
+            $('#purchase-details-modal').hide();
+        }
+    });
+
+    // Prevent modal close when clicking inside modal content
+    $(document).on('click', '.purchase-details-modal-content', function(e) {
+        e.stopPropagation();
+    });
+
     $("#print-btn").on("click", function(){
-        var divContents = document.getElementById("purchase-details").innerHTML;
+        var modalContent = document.querySelector('.purchase-details-modal-content');
+        var divContents = modalContent.innerHTML;
         var a = window.open('');
         a.document.write('<html>');
-        a.document.write('<body><style>body{font-family: sans-serif;line-height: 1.15;-webkit-text-size-adjust: 100%;}.d-print-none{display:none}.text-center{text-align:center}.row{width:100%;margin-right: -15px;margin-left: -15px;}.col-md-12{width:100%;display:block;padding: 5px 15px;}.col-md-6{width: 50%;float:left;padding: 5px 15px;}table{width:100%;margin-top:30px;}th{text-aligh:left;}td{padding:10px}table, th, td{border: 1px solid black; border-collapse: collapse;}</style><style>@media print {.modal-dialog { max-width: 1000px;} }</style>');
+        a.document.write('<head><title>Purchase Details</title></head>');
+        a.document.write('<body><style>');
+        a.document.write('body{font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.5; margin: 20px;}');
+        a.document.write('.purchase-details-modal-header, .purchase-details-modal-actions, .purchase-details-close-btn {display: none !important;}');
+        a.document.write('.purchase-details-info-grid {display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 30px;}');
+        a.document.write('.purchase-details-info-card {background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 15px;}');
+        a.document.write('.purchase-details-info-card-title {font-size: 11px; color: #6c757d; text-transform: uppercase; margin-bottom: 8px;}');
+        a.document.write('.purchase-details-info-card-content {font-size: 14px; color: #212529; font-weight: 500;}');
+        a.document.write('.purchase-details-section-title {font-size: 18px; font-weight: 600; margin-bottom: 15px; color: #212529;}');
+        a.document.write('.purchase-details-products-table {width: 100%; border-collapse: collapse; margin-top: 20px;}');
+        a.document.write('.purchase-details-table-header {background: #f8f9fa; padding: 12px; border: 1px solid #dee2e6; font-size: 12px; font-weight: 600;}');
+        a.document.write('.purchase-details-products-table td {padding: 12px; border: 1px solid #dee2e6;}');
+        a.document.write('.purchase-details-footer {background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 20px; margin-top: 20px;}');
+        a.document.write('.purchase-details-footer-row {display: flex; justify-content: space-between; margin-bottom: 8px;}');
+        a.document.write('.purchase-details-footer-row:last-child {border-top: 1px solid #dee2e6; padding-top: 12px; margin-top: 8px;}');
+        a.document.write('@media print {body {margin: 0;}}');
+        a.document.write('</style>');
         a.document.write(divContents);
         a.document.write('</body></html>');
         a.document.close();
@@ -1817,23 +1884,66 @@
     }
 
     function purchaseDetails(purchase){
-        var htmltext = '<strong>{{__("db.date")}}: </strong>'+purchase[0]+'<br><strong>{{__("db.reference")}}: </strong>'+purchase[1]+'<br><strong>{{__("db.Purchase Status")}}: </strong>'+purchase[2]+'<br><strong>{{__("db.Currency")}}: </strong>'+purchase[26];
-        if(purchase[27])
-            htmltext += '<br><strong>{{__("db.Exchange Rate")}}: </strong>'+purchase[27]+'<br>';
-        else
-            htmltext += '<br><strong>{{__("db.Exchange Rate")}}: </strong>N/A<br>';
-        if(purchase[25])
-            htmltext += '<strong>{{__("db.Attach Document")}}: </strong><a href="documents/purchase/'+purchase[25]+'">Download</a><br>';
-        htmltext += '<br><div class="row"><div class="col-md-6"><strong>{{__("db.From")}}:</strong><br>'+purchase[7]+'<br>'+purchase[8]+'<br>'+purchase[9]+'<br>'+purchase[10]+'<br>'+purchase[11]+'<br>'+purchase[12]+'</div><div class="col-md-6"><div class="float-right"><strong>{{__("db.To")}}:</strong><br>'+purchase[4]+'<br>'+purchase[5]+'<br>'+purchase[6]+'</div></div></div>';
-        $(".product-purchase-list tbody").remove();
+        // Create info cards for the grid
+        var infoCards = '';
+
+        // Basic Info Cards
+        infoCards += '<div class="purchase-details-info-card">';
+        infoCards += '<h4 class="purchase-details-info-card-title">{{__("db.Date")}}</h4>';
+        infoCards += '<p class="purchase-details-info-card-content">' + purchase[0] + '</p>';
+        infoCards += '</div>';
+
+        infoCards += '<div class="purchase-details-info-card">';
+        infoCards += '<h4 class="purchase-details-info-card-title">{{__("db.Reference")}}</h4>';
+        infoCards += '<p class="purchase-details-info-card-content">' + purchase[1] + '</p>';
+        infoCards += '</div>';
+
+        infoCards += '<div class="purchase-details-info-card">';
+        infoCards += '<h4 class="purchase-details-info-card-title">{{__("db.Purchase Status")}}</h4>';
+        infoCards += '<p class="purchase-details-info-card-content">' + purchase[2] + '</p>';
+        infoCards += '</div>';
+
+        infoCards += '<div class="purchase-details-info-card">';
+        infoCards += '<h4 class="purchase-details-info-card-title">{{__("db.Currency")}}</h4>';
+        infoCards += '<p class="purchase-details-info-card-content">' + purchase[26] + '</p>';
+        infoCards += '</div>';
+
+        if(purchase[27]) {
+            infoCards += '<div class="purchase-details-info-card">';
+            infoCards += '<h4 class="purchase-details-info-card-title">{{__("db.Exchange Rate")}}</h4>';
+            infoCards += '<p class="purchase-details-info-card-content">' + purchase[27] + '</p>';
+            infoCards += '</div>';
+        }
+
+        // Warehouse Info Card
+        infoCards += '<div class="purchase-details-info-card">';
+        infoCards += '<h4 class="purchase-details-info-card-title">{{__("db.Warehouse")}}</h4>';
+        infoCards += '<p class="purchase-details-info-card-content">' + purchase[4] + '<br>' + purchase[5] + '<br>' + purchase[6] + '</p>';
+        infoCards += '</div>';
+
+        // Supplier Info Card
+        infoCards += '<div class="purchase-details-info-card">';
+        infoCards += '<h4 class="purchase-details-info-card-title">{{__("db.Supplier")}}</h4>';
+        infoCards += '<p class="purchase-details-info-card-content">' + purchase[7] + '<br>' + purchase[8] + '<br>' + purchase[9] + '<br>' + purchase[10] + '<br>' + purchase[11] + '<br>' + purchase[12] + '</p>';
+        infoCards += '</div>';
+
+        // Document Link Card (if exists)
+        if(purchase[25]) {
+            infoCards += '<div class="purchase-details-info-card">';
+            infoCards += '<h4 class="purchase-details-info-card-title">{{__("db.Attach Document")}}</h4>';
+            infoCards += '<p class="purchase-details-info-card-content"><a href="documents/purchase/'+purchase[25]+'" target="_blank">Download Document</a></p>';
+            infoCards += '</div>';
+        }
+
+        // Clear and populate products table
+        $(".purchase-details-products-body").empty();
+
         $.get('purchases/product_purchase/' + purchase[3], function(data) {
-            // console.log(data);
             if(data == 'Something is wrong!') {
-                var newBody = $("<tbody>");
                 var newRow = $("<tr>");
-                cols = '<td colspan="8">Something is wrong!</td>';
+                var cols = '<td colspan="9" style="text-align: center; padding: 40px; color: #6B7280;">Something went wrong loading product details.</td>';
                 newRow.append(cols);
-                newBody.append(newRow);
+                $(".purchase-details-products-body").append(newRow);
             }
             else {
                 var name_code = data[0];
@@ -1845,83 +1955,81 @@
                 var subtotal = data[6];
                 var batch_no = data[7];
                 var returned = data[8];
-                var newBody = $("<tbody>");
+
                 $.each(name_code, function(index) {
                     var newRow = $("<tr>");
                     var cols = '';
                     cols += '<td><strong>' + (index+1) + '</strong></td>';
                     cols += '<td>' + name_code[index] + '</td>';
-                    cols += '<td>' + batch_no[index] + '</td>';
+                    cols += '<td>' + (batch_no[index] || '—') + '</td>';
                     cols += '<td>' + qty[index] + ' ' + unit_code[index] + '</td>';
                     cols += '<td>' + returned[index] + '</td>';
-                    cols += '<td>' + (subtotal[index] / qty[index]) + '</td>';
-                    cols += '<td>' + tax[index] + '(' + tax_rate[index] + '%)' + '</td>';
+                    cols += '<td>' + (subtotal[index] / qty[index]).toFixed({{$general_setting->decimal}}) + '</td>';
+                    cols += '<td>' + tax[index] + ' (' + tax_rate[index] + '%)</td>';
                     cols += '<td>' + discount[index] + '</td>';
                     cols += '<td>' + subtotal[index] + '</td>';
                     newRow.append(cols);
-                    newBody.append(newRow);
+                    $(".purchase-details-products-body").append(newRow);
                 });
-
-                var newRow = $("<tr>");
-                cols = '';
-                cols += '<td colspan=6><strong>{{__("db.Total")}}:</strong></td>';
-                cols += '<td>' + purchase[13] + '</td>';
-                cols += '<td>' + purchase[14] + '</td>';
-                cols += '<td>' + purchase[15] + '</td>';
-                newRow.append(cols);
-                newBody.append(newRow);
-
-                var newRow = $("<tr>");
-                cols = '';
-                cols += '<td colspan=8><strong>{{__("db.Order Tax")}}:</strong></td>';
-                cols += '<td>' + purchase[16] + '(' + purchase[17] + '%)' + '</td>';
-                newRow.append(cols);
-                newBody.append(newRow);
-
-                var newRow = $("<tr>");
-                cols = '';
-                cols += '<td colspan=8><strong>{{__("db.Order Discount")}}:</strong></td>';
-                cols += '<td>' + purchase[18] + '</td>';
-                newRow.append(cols);
-                newBody.append(newRow);
-
-                var newRow = $("<tr>");
-                cols = '';
-                cols += '<td colspan=8><strong>{{__("db.Shipping Cost")}}:</strong></td>';
-                cols += '<td>' + purchase[19] + '</td>';
-                newRow.append(cols);
-                newBody.append(newRow);
-
-                var newRow = $("<tr>");
-                cols = '';
-                cols += '<td colspan=8><strong>{{__("db.grand total")}}:</strong></td>';
-                cols += '<td>' + purchase[20] + '</td>';
-                newRow.append(cols);
-                newBody.append(newRow);
-
-                var newRow = $("<tr>");
-                cols = '';
-                cols += '<td colspan=8><strong>{{__("db.Paid Amount")}}:</strong></td>';
-                cols += '<td>' + purchase[21] + '</td>';
-                newRow.append(cols);
-                newBody.append(newRow);
-
-                var newRow = $("<tr>");
-                cols = '';
-                cols += '<td colspan=8><strong>{{__("db.Due")}}:</strong></td>';
-                cols += '<td>' + (purchase[20] - purchase[21]) + '</td>';
-                newRow.append(cols);
-                newBody.append(newRow);
-
-                 $("table.product-purchase-list").append(newBody);
-             }
+            }
         });
 
-        var htmlfooter = '<p><strong>{{__("db.Note")}}:</strong> '+purchase[22]+'</p><strong>{{__("db.Created By")}}:</strong><br>'+purchase[23]+'<br>'+purchase[24];
+        // Create footer summary
+        var footerHtml = '';
 
-        $('#purchase-content').html(htmltext);
-        $('#purchase-footer').html(htmlfooter);
-        $('#purchase-details').modal('show');
+        footerHtml += '<div class="purchase-details-footer-row">';
+        footerHtml += '<span class="purchase-details-footer-label">{{__("db.Total")}}</span>';
+        footerHtml += '<span class="purchase-details-footer-value">' + purchase[15] + '</span>';
+        footerHtml += '</div>';
+
+        footerHtml += '<div class="purchase-details-footer-row">';
+        footerHtml += '<span class="purchase-details-footer-label">{{__("db.Order Tax")}}</span>';
+        footerHtml += '<span class="purchase-details-footer-value">' + purchase[16] + ' (' + purchase[17] + '%)</span>';
+        footerHtml += '</div>';
+
+        footerHtml += '<div class="purchase-details-footer-row">';
+        footerHtml += '<span class="purchase-details-footer-label">{{__("db.Order Discount")}}</span>';
+        footerHtml += '<span class="purchase-details-footer-value">' + purchase[18] + '</span>';
+        footerHtml += '</div>';
+
+        footerHtml += '<div class="purchase-details-footer-row">';
+        footerHtml += '<span class="purchase-details-footer-label">{{__("db.Shipping Cost")}}</span>';
+        footerHtml += '<span class="purchase-details-footer-value">' + purchase[19] + '</span>';
+        footerHtml += '</div>';
+
+        footerHtml += '<div class="purchase-details-footer-row">';
+        footerHtml += '<span class="purchase-details-footer-label">{{__("db.Grand Total")}}</span>';
+        footerHtml += '<span class="purchase-details-footer-value">' + purchase[20] + '</span>';
+        footerHtml += '</div>';
+
+        footerHtml += '<div class="purchase-details-footer-row">';
+        footerHtml += '<span class="purchase-details-footer-label">{{__("db.Paid Amount")}}</span>';
+        footerHtml += '<span class="purchase-details-footer-value">' + purchase[21] + '</span>';
+        footerHtml += '</div>';
+
+        footerHtml += '<div class="purchase-details-footer-row">';
+        footerHtml += '<span class="purchase-details-footer-label">{{__("db.Due")}}</span>';
+        footerHtml += '<span class="purchase-details-footer-value">' + (purchase[20] - purchase[21]).toFixed({{$general_setting->decimal}}) + '</span>';
+        footerHtml += '</div>';
+
+        if(purchase[22]) {
+            footerHtml += '<div class="purchase-details-footer-row" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--Greyscale-200, #D1D5DB); flex-direction: column; align-items: flex-start;">';
+            footerHtml += '<span class="purchase-details-footer-label" style="margin-bottom: 8px;">{{__("db.Note")}}</span>';
+            footerHtml += '<span class="purchase-details-footer-value" style="font-weight: 400;">' + purchase[22] + '</span>';
+            footerHtml += '</div>';
+        }
+
+        footerHtml += '<div class="purchase-details-footer-row" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--Greyscale-200, #D1D5DB); flex-direction: column; align-items: flex-start;">';
+        footerHtml += '<span class="purchase-details-footer-label" style="margin-bottom: 8px;">{{__("db.Created By")}}</span>';
+        footerHtml += '<span class="purchase-details-footer-value" style="font-weight: 400;">' + purchase[23] + '<br>' + purchase[24] + '</span>';
+        footerHtml += '</div>';
+
+        // Populate modal content
+        $('#purchase-content').html(infoCards);
+        $('#purchase-footer').html(footerHtml);
+
+        // Show modal
+        $('#purchase-details-modal').show();
     }
 
     $(document).on('submit', '.payment-form', function(e) {
@@ -4470,6 +4578,395 @@
 
         .add-purchase-continue-btn {
             max-width: none;
+        }
+    }
+
+    /* ==================== PURCHASE DETAILS MODAL STYLES ==================== */
+
+    /* Modal Overlay */
+    .purchase-details-modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(10, 10, 10, 0.20);
+        backdrop-filter: blur(4px);
+        z-index: 1051;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    /* Modal Container */
+    .purchase-details-modal-container {
+        width: 100%;
+        max-width: 900px;
+        max-height: 90vh;
+        animation: slideInScale 0.3s ease-out;
+    }
+
+    @keyframes slideInScale {
+        from {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    /* Modal Content */
+    .purchase-details-modal-content {
+        background: var(--Greyscale-0, #FFF);
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(149, 157, 165, 0.25);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        max-height: 90vh;
+    }
+
+    /* Modal Header */
+    .purchase-details-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px 32px;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    .purchase-details-modal-header-content {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .purchase-details-modal-icon {
+        display: flex;
+        width: 48px;
+        height: 48px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        background: var(--Primary-50, #EFF5FF);
+        flex-shrink: 0;
+    }
+
+    .purchase-details-modal-title-section {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .purchase-details-modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 120%;
+        letter-spacing: -0.4px;
+        margin: 0;
+    }
+
+    .purchase-details-modal-subtitle {
+        color: var(--Greyscale-600, #4B5563);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: -0.14px;
+        margin: 0;
+    }
+
+    .purchase-details-modal-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .purchase-details-print-btn {
+        display: flex;
+        height: 36px;
+        padding: 0 16px;
+        align-items: center;
+        gap: 8px;
+        border-radius: 8px;
+        border: 1px solid var(--Greyscale-200, #D1D5DB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-700, #374151);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .purchase-details-print-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-300, #9CA3AF);
+        color: var(--Greyscale-900, #030712);
+    }
+
+    .purchase-details-close-btn {
+        display: flex;
+        width: 36px;
+        height: 36px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        border: 1px solid var(--Greyscale-200, #D1D5DB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-500, #6B7280);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+    }
+
+    .purchase-details-close-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-300, #9CA3AF);
+        color: var(--Greyscale-700, #374151);
+    }
+
+    /* Modal Body */
+    .purchase-details-modal-body {
+        padding: 32px;
+        overflow-y: auto;
+        flex: 1;
+    }
+
+    /* Info Grid */
+    .purchase-details-info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-bottom: 32px;
+    }
+
+    /* Info Card */
+    .purchase-details-info-card {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-radius: 12px;
+        padding: 20px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .purchase-details-info-card-title {
+        color: var(--Greyscale-600, #4B5563);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin: 0 0 12px 0;
+    }
+
+    .purchase-details-info-card-content {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.16px;
+        margin: 0;
+    }
+
+    /* Products Section */
+    .purchase-details-products-section {
+        margin-bottom: 32px;
+    }
+
+    .purchase-details-section-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+
+    .purchase-details-section-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    .purchase-details-section-divider {
+        flex: 1;
+        height: 1px;
+        background: var(--Greyscale-200, #D1D5DB);
+    }
+
+    /* Products Table Container */
+    .purchase-details-products-table-container {
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        overflow: hidden;
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    .purchase-details-products-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .purchase-details-table-header {
+        background: var(--Greyscale-50, #F3F4F6);
+        color: var(--Greyscale-700, #374151);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 150%;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        padding: 16px 20px;
+        text-align: left;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .purchase-details-products-table tbody td {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: -0.14px;
+    }
+
+    .purchase-details-products-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .purchase-details-products-table tbody tr:hover td {
+        background: var(--Greyscale-25, #FCFCFD);
+    }
+
+    /* Footer Summary */
+    .purchase-details-footer {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-radius: 12px;
+        padding: 24px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .purchase-details-footer-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+    }
+
+    .purchase-details-footer-row:last-child {
+        margin-bottom: 0;
+        padding-top: 12px;
+        border-top: 1px solid var(--Greyscale-200, #D1D5DB);
+    }
+
+    .purchase-details-footer-label {
+        color: var(--Greyscale-600, #4B5563);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.14px;
+    }
+
+    .purchase-details-footer-value {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.14px;
+    }
+
+    .purchase-details-footer-row:last-child .purchase-details-footer-label,
+    .purchase-details-footer-row:last-child .purchase-details-footer-value {
+        font-weight: 600;
+        font-size: 16px;
+    }
+
+    /* Mobile Responsive for Purchase Details Modal */
+    @media (max-width: 767px) {
+        .purchase-details-modal-overlay {
+            padding: 0;
+            align-items: flex-end;
+        }
+
+        .purchase-details-modal-container {
+            max-width: 100%;
+            max-height: 100vh;
+        }
+
+        .purchase-details-modal-content {
+            border-radius: 16px 16px 0 0;
+            max-height: 100vh;
+        }
+
+        .purchase-details-modal-header {
+            padding: 20px 24px;
+        }
+
+        .purchase-details-modal-body {
+            padding: 24px 20px;
+        }
+
+        .purchase-details-info-grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .purchase-details-modal-actions {
+            gap: 8px;
+        }
+
+        .purchase-details-print-btn {
+            display: none;
+        }
+
+        .purchase-details-section-header {
+            gap: 12px;
+        }
+
+        .purchase-details-section-title {
+            font-size: 16px;
+        }
+
+        .purchase-details-products-table-container {
+            overflow-x: auto;
+        }
+
+        .purchase-details-products-table {
+            min-width: 800px;
+        }
+
+        .purchase-details-table-header,
+        .purchase-details-products-table tbody td {
+            padding: 12px 16px;
+            font-size: 13px;
+        }
+
+        .purchase-details-footer {
+            padding: 20px;
         }
     }
 </style>
