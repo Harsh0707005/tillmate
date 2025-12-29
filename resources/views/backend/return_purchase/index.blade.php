@@ -17,7 +17,7 @@
             <h1 class="purchase-page-title">Purchase Returns</h1>
             <div class="purchase-header-buttons">
                 @if(in_array("purchase-return-add", $all_permission))
-                    <a href="#" data-toggle="modal" data-target="#add-purchase-return" class="btn purchase-add-btn">+ Add Return</a>
+                    <a href="#" data-toggle="modal" data-target="#add-purchase-return" class="btn purchase-add-btn" style = "color:white;">+ Add Return</a>
                 @endif
             </div>
         </div>
@@ -195,44 +195,119 @@
     </div>
 </section>
 
-<div id="return-details" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
-    <div role="document" class="modal-dialog">
-      <div class="modal-content">
-        <div class="container mt-3 pb-2 border-bottom">
-        <div class="row">
-            <div class="col-md-6 d-print-none">
-                <button id="print-btn" type="button" class="btn btn-default btn-sm"><i class="dripicons-print"></i> {{__('db.Print')}}</button>
+<!-- Add Purchase Return Modal - Modern UI -->
+<div id="add-purchase-return" class="add-return-modal-overlay" tabindex="-1" role="dialog" aria-labelledby="addReturnModalLabel" aria-hidden="true" style="display: none;">
+    <div class="add-return-modal-container">
+        <div class="add-return-modal-content">
+            <!-- Modal Header -->
+            <div class="add-return-modal-header">
+                <h2 class="add-return-modal-title">Add Purchase Return</h2>
+                <button type="button" class="add-return-modal-close" data-dismiss="modal" aria-label="Close">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M5 5L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </button>
             </div>
-            <div class="col-md-6 d-print-none">
-                <button type="button" id="close-btn" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
-            </div>
-            <div class="col-md-12">
-                <h3 id="exampleModalLabel" class="modal-title text-center container-fluid">{{$general_setting->site_title}}</h3>
-            </div>
-            <div class="col-md-12 text-center">
-                <i style="font-size: 15px;">{{__('db.Purchase Return Details')}}</i>
+
+            <!-- Modal Body -->
+            <div class="add-return-modal-body">
+                <p class="add-return-modal-hint">The field labels marked with * are required input fields.</p>
+                {!! Form::open(['route' => 'return-purchase.create', 'method' => 'get', 'id' => 'add-return-form']) !!}
+                    <div class="add-return-form-group">
+                        <label class="add-return-label">{{__('db.Purchase Reference')}} *</label>
+                        <input type="text" name="purchase_reference" class="add-return-input" placeholder="Enter purchase reference number" required autofocus>
+                    </div>
+                    <div class="add-return-form-actions">
+                        <button type="button" class="add-return-cancel-btn" data-dismiss="modal">Cancel</button>
+                        <button type="submit" class="add-return-submit-btn">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Submit
+                        </button>
+                    </div>
+                {!! Form::close() !!}
             </div>
         </div>
     </div>
-            <div id="return-content" class="modal-body">
+</div>
+
+<!-- Purchase Return Details Modal - Revamped UI -->
+<div id="return-details-modal" class="return-details-modal-overlay" style="display: none;">
+    <div class="return-details-modal-container">
+        <div class="return-details-modal-content">
+            <!-- Modal Header -->
+            <div class="return-details-modal-header">
+                <div class="return-details-modal-header-content">
+                    <div class="return-details-modal-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5.83333 14.1667L2.5 10.8333L5.83333 7.5" stroke="#2D71F8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2.5 10.8333H12.5C15.2614 10.8333 17.5 8.59476 17.5 5.83333V5" stroke="#2D71F8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="return-details-modal-title-section">
+                        <h2 class="return-details-modal-title">{{__('db.Purchase Return Details')}}</h2>
+                        <p class="return-details-modal-subtitle">{{$general_setting->site_title}}</p>
+                    </div>
+                </div>
+                <div class="return-details-modal-actions">
+                    <button type="button" class="return-details-print-btn" id="print-btn">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4.66667 10.6667H11.3333V8H4.66667V10.6667ZM12 5.33333H10.6667V4H5.33333V5.33333H4V6.66667H12V5.33333ZM11.3333 12H4.66667V14H11.3333V12ZM2.66667 2H13.3333C13.7015 2 14 2.29848 14 2.66667V13.3333C14 13.7015 13.7015 14 13.3333 14H11.3333V15.3333H4.66667V14H2.66667C2.29848 14 2 13.7015 2 13.3333V2.66667C2 2.29848 2.29848 2 2.66667 2Z" fill="currentColor"/>
+                        </svg>
+                        {{__('db.Print')}}
+                    </button>
+                    <button type="button" class="return-details-close-btn" id="close-btn">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M5 5L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
             </div>
-            <br>
-            <table class="table table-bordered product-return-list">
-                <thead>
-                    <th>#</th>
-                    <th>{{__('db.product')}}</th>
-                    <th>{{__('db.Batch No')}}</th>
-                    <th>{{__('db.Qty')}}</th>
-                    <th>{{__('db.Unit Price')}}</th>
-                    <th>{{__('db.Tax')}}</th>
-                    <th>{{__('db.Discount')}}</th>
-                    <th>{{__('db.Subtotal')}}</th>
-                </thead>
-                <tbody>
-                </tbody>
-            </table>
-            <div id="return-footer" class="modal-body"></div>
-      </div>
+
+            <!-- Modal Body -->
+            <div class="return-details-modal-body">
+                <!-- Return Info Cards -->
+                <div class="return-details-info-grid" id="return-content">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+
+                <!-- Products Section -->
+                <div class="return-details-products-section">
+                    <div class="return-details-section-header">
+                        <h3 class="return-details-section-title">{{__('db.Product Details')}}</h3>
+                        <div class="return-details-section-divider"></div>
+                    </div>
+
+                    <div class="return-details-products-table-container">
+                        <table class="return-details-products-table">
+                            <thead>
+                                <tr>
+                                    <th class="return-details-table-header">#</th>
+                                    <th class="return-details-table-header">{{__('db.product')}}</th>
+                                    <th class="return-details-table-header">{{__('db.Batch No')}}</th>
+                                    <th class="return-details-table-header">{{__('db.Qty')}}</th>
+                                    <th class="return-details-table-header">{{__('db.Unit Price')}}</th>
+                                    <th class="return-details-table-header">{{__('db.Tax')}}</th>
+                                    <th class="return-details-table-header">{{__('db.Discount')}}</th>
+                                    <th class="return-details-table-header">{{__('db.Subtotal')}}</th>
+                                </tr>
+                            </thead>
+                            <tbody class="return-details-products-body">
+                                <!-- Products will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Footer Summary -->
+                <div class="return-details-footer" id="return-footer">
+                    <!-- Footer content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -362,12 +437,40 @@
         returnDetails(returns);
     });
 
+    // Close return details modal
+    $(document).on('click', '#close-btn, .return-details-modal-overlay', function(e) {
+        if (e.target === this) {
+            $('#return-details-modal').hide();
+        }
+    });
+
+    // Prevent modal close when clicking inside modal content
+    $(document).on('click', '.return-details-modal-content', function(e) {
+        e.stopPropagation();
+    });
+
     $("#print-btn").on("click", function(){
-        var divContents = document.getElementById("return-details").innerHTML;
+        var modalContent = document.querySelector('.return-details-modal-content');
+        var divContents = modalContent.innerHTML;
         var a = window.open('');
         a.document.write('<html>');
-        a.document.write('<body>');
-        a.document.write('<style>body{font-family: sans-serif;line-height: 1.15;-webkit-text-size-adjust: 100%;}.d-print-none{display:none}.text-center{text-align:center}.row{width:100%;margin-right: -15px;margin-left: -15px;}.col-md-12{width:100%;display:block;padding: 5px 15px;}.col-md-6{width: 50%;float:left;padding: 5px 15px;}table{width:100%;margin-top:30px;}th{text-aligh:left}td{padding:10px}table,th,td{border: 1px solid black; border-collapse: collapse;}</style><style>@media print {.modal-dialog { max-width: 1000px;} }</style>');
+        a.document.write('<head><title>Purchase Return Details</title></head>');
+        a.document.write('<body><style>');
+        a.document.write('body{font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.5; margin: 20px;}');
+        a.document.write('.return-details-modal-header, .return-details-modal-actions, .return-details-close-btn {display: none !important;}');
+        a.document.write('.return-details-info-grid {display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 30px;}');
+        a.document.write('.return-details-info-card {background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 15px;}');
+        a.document.write('.return-details-info-card-title {font-size: 11px; color: #6c757d; text-transform: uppercase; margin-bottom: 8px;}');
+        a.document.write('.return-details-info-card-content {font-size: 14px; color: #212529; font-weight: 500;}');
+        a.document.write('.return-details-section-title {font-size: 18px; font-weight: 600; margin-bottom: 15px; color: #212529;}');
+        a.document.write('.return-details-products-table {width: 100%; border-collapse: collapse; margin-top: 20px;}');
+        a.document.write('.return-details-table-header {background: #f8f9fa; padding: 12px; border: 1px solid #dee2e6; font-size: 12px; font-weight: 600;}');
+        a.document.write('.return-details-products-table td {padding: 12px; border: 1px solid #dee2e6;}');
+        a.document.write('.return-details-footer {background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 20px; margin-top: 20px;}');
+        a.document.write('.return-details-footer-row {display: flex; justify-content: space-between; margin-bottom: 8px;}');
+        a.document.write('.return-details-footer-row:last-child {border-top: 1px solid #dee2e6; padding-top: 12px; margin-top: 8px;}');
+        a.document.write('@media print {body {margin: 0;}}');
+        a.document.write('</style>');
         a.document.write(divContents);
         a.document.write('</body></html>');
         a.document.close();
@@ -557,6 +660,80 @@
         returnTable.search(this.value).draw();
     });
 
+    // Add Return Modal Functionality
+    $('a[data-toggle="modal"][data-target="#add-purchase-return"]').on('click', function(e) {
+        e.preventDefault();
+        $('#add-purchase-return').addClass('show');
+        $('body').addClass('modal-open');
+        $('#add-purchase-return .add-return-input').focus();
+    });
+
+    // Function to close modal
+    function closeAddReturnModal() {
+        var $modal = $('#add-purchase-return');
+        $modal.removeClass('show');
+        $('body').removeClass('modal-open');
+    }
+
+    // Close modal functionality - overlay click
+    $(document).on('click', '#add-purchase-return', function(e) {
+        // Close when clicking the overlay itself (not the modal content)
+        if ($(e.target).is('#add-purchase-return')) {
+            closeAddReturnModal();
+        }
+    });
+
+    // Close modal functionality - close and cancel buttons
+    // Handle clicks anywhere within the button (including SVG children)
+    $(document).on('click', function(e) {
+        var $target = $(e.target);
+        var $closeBtn = $target.closest('.add-return-modal-close');
+        var $cancelBtn = $target.closest('.add-return-cancel-btn');
+        
+        if ($closeBtn.length > 0) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            closeAddReturnModal();
+            return false;
+        }
+        
+        if ($cancelBtn.length > 0) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            closeAddReturnModal();
+            return false;
+        }
+    });
+
+    // Prevent modal close when clicking inside modal content (but allow close button)
+    $(document).on('click', '.add-return-modal-content', function(e) {
+        // Don't stop propagation if clicking the close button or its children
+        if (!$(e.target).closest('.add-return-modal-close, .add-return-cancel-btn').length) {
+            e.stopPropagation();
+        }
+    });
+
+    // Handle form submission
+    $('#add-return-form').on('submit', function(e) {
+        var purchaseRef = $('input[name="purchase_reference"]').val().trim();
+        if (!purchaseRef) {
+            e.preventDefault();
+            alert('Please enter a purchase reference number.');
+            $('input[name="purchase_reference"]').focus();
+            return false;
+        }
+    });
+
+    // Close modal on Escape key
+    $(document).on('keydown', function(e) {
+        if (e.key === 'Escape' && $('#add-purchase-return').hasClass('show')) {
+            $('#add-purchase-return').removeClass('show');
+            $('body').removeClass('modal-open');
+        }
+    });
+
     // Filter Dropdown Toggle
     $('#return-filter-btn').on('click', function(e) {
         e.stopPropagation();
@@ -664,17 +841,61 @@
     }
 
     function returnDetails(returns){
-        $('input[name="return_id"]').val(returns[11]);
-        var htmltext = '<strong>{{__("db.date")}}: </strong>'+returns[0]+'<br><strong>{{__("db.reference")}}: </strong>'+returns[1]+'<br><strong>{{__("db.Purchase Reference")}}: </strong>'+returns[22]+'<br><strong>{{__("db.Currency")}}: </strong>'+returns[24];
-        if(returns[25])
-            htmltext += '<br><strong>{{__("db.Exchange Rate")}}: </strong>'+returns[25]+'<br>';
-        else
-            htmltext += '<br><strong>{{__("db.Exchange Rate")}}: </strong>N/A<br>';
-        if(returns[23])
-            htmltext += '<strong>{{__("db.Attach Document")}}: </strong><a href="documents/purchase_return/'+returns[23]+'">Download</a><br>';
-        htmltext += '<br><div class="row"><div class="col-md-6"><strong>{{__("db.From")}}:</strong><br>'+returns[2]+'<br>'+returns[3]+'<br>'+returns[4]+'</div><div class="col-md-6"><div class="float-right"><strong>{{__("db.To")}}:</strong><br>'+returns[5]+'<br>'+returns[6]+'<br>'+returns[7]+'<br>'+returns[8]+'<br>'+returns[9]+', '+returns[10]+'</div></div></div>';
+        // Create info cards for the grid
+        var infoCards = '';
+
+        // Basic Info Cards
+        infoCards += '<div class="return-details-info-card">';
+        infoCards += '<h4 class="return-details-info-card-title">{{__("db.Date")}}</h4>';
+        infoCards += '<p class="return-details-info-card-content">' + returns[0] + '</p>';
+        infoCards += '</div>';
+
+        infoCards += '<div class="return-details-info-card">';
+        infoCards += '<h4 class="return-details-info-card-title">{{__("db.Reference")}}</h4>';
+        infoCards += '<p class="return-details-info-card-content">' + returns[1] + '</p>';
+        infoCards += '</div>';
+
+        infoCards += '<div class="return-details-info-card">';
+        infoCards += '<h4 class="return-details-info-card-title">{{__("db.Purchase Reference")}}</h4>';
+        infoCards += '<p class="return-details-info-card-content">' + returns[22] + '</p>';
+        infoCards += '</div>';
+
+        infoCards += '<div class="return-details-info-card">';
+        infoCards += '<h4 class="return-details-info-card-title">{{__("db.Currency")}}</h4>';
+        infoCards += '<p class="return-details-info-card-content">' + returns[24] + '</p>';
+        infoCards += '</div>';
+
+        if(returns[25]) {
+            infoCards += '<div class="return-details-info-card">';
+            infoCards += '<h4 class="return-details-info-card-title">{{__("db.Exchange Rate")}}</h4>';
+            infoCards += '<p class="return-details-info-card-content">' + returns[25] + '</p>';
+            infoCards += '</div>';
+        }
+
+        // Warehouse Info Card
+        infoCards += '<div class="return-details-info-card">';
+        infoCards += '<h4 class="return-details-info-card-title">{{__("db.Warehouse")}}</h4>';
+        infoCards += '<p class="return-details-info-card-content">' + returns[5] + '<br>' + returns[6] + '<br>' + returns[7] + '<br>' + returns[8] + '<br>' + returns[9] + ', ' + returns[10] + '</p>';
+        infoCards += '</div>';
+
+        // Supplier Info Card
+        infoCards += '<div class="return-details-info-card">';
+        infoCards += '<h4 class="return-details-info-card-title">{{__("db.Supplier")}}</h4>';
+        infoCards += '<p class="return-details-info-card-content">' + returns[2] + '<br>' + returns[3] + '<br>' + returns[4] + '</p>';
+        infoCards += '</div>';
+
+        // Document Link Card (if exists)
+        if(returns[23]) {
+            infoCards += '<div class="return-details-info-card">';
+            infoCards += '<h4 class="return-details-info-card-title">{{__("db.Attach Document")}}</h4>';
+            infoCards += '<p class="return-details-info-card-content"><a href="documents/purchase_return/'+returns[23]+'" target="_blank">Download Document</a></p>';
+            infoCards += '</div>';
+        }
+
+        // Clear and populate products table
+        $(".return-details-products-body").empty();
+
         $.get('return-purchase/product_return/' + returns[11], function(data){
-            $(".product-return-list tbody").remove();
             var name_code = data[0];
             var qty = data[1];
             var unit_code = data[2];
@@ -683,51 +904,66 @@
             var discount = data[5];
             var subtotal = data[6];
             var batch_no = data[7];
-            var newBody = $("<tbody>");
+
             $.each(name_code, function(index){
                 var newRow = $("<tr>");
                 var cols = '';
                 cols += '<td><strong>' + (index+1) + '</strong></td>';
                 cols += '<td>' + name_code[index] + '</td>';
-                cols += '<td>' + batch_no[index] + '</td>';
+                cols += '<td>' + (batch_no[index] || '—') + '</td>';
                 cols += '<td>' + qty[index] + ' ' + unit_code[index] + '</td>';
-                cols += '<td>' + (subtotal[index] / qty[index]) + '</td>';
-                cols += '<td>' + tax[index] + '(' + tax_rate[index] + '%)' + '</td>';
+                cols += '<td>' + (subtotal[index] / qty[index]).toFixed({{$general_setting->decimal}}) + '</td>';
+                cols += '<td>' + tax[index] + ' (' + tax_rate[index] + '%)</td>';
                 cols += '<td>' + discount[index] + '</td>';
                 cols += '<td>' + subtotal[index] + '</td>';
                 newRow.append(cols);
-                newBody.append(newRow);
+                $(".return-details-products-body").append(newRow);
             });
-
-            var newRow = $("<tr>");
-            cols = '';
-            cols += '<td colspan=5><strong>{{__("db.Total")}}:</strong></td>';
-            cols += '<td>' + returns[12] + '</td>';
-            cols += '<td>' + returns[13] + '</td>';
-            cols += '<td>' + returns[14] + '</td>';
-            newRow.append(cols);
-            newBody.append(newRow);
-
-            var newRow = $("<tr>");
-            cols = '';
-            cols += '<td colspan=7><strong>{{__("db.Order Tax")}}:</strong></td>';
-            cols += '<td>' + returns[15] + '(' + returns[16] + '%)' + '</td>';
-            newRow.append(cols);
-            newBody.append(newRow);
-
-            var newRow = $("<tr>");
-            cols = '';
-            cols += '<td colspan=7><strong>{{__("db.grand total")}}:</strong></td>';
-            cols += '<td>' + returns[17] + '</td>';
-            newRow.append(cols);
-            newBody.append(newRow);
-
-            $("table.product-return-list").append(newBody);
         });
-        var htmlfooter = '<p><strong>{{__("db.Return Note")}}:</strong> '+returns[18]+'</p><p><strong>{{__("db.Staff Note")}}:</strong> '+returns[19]+'</p><strong>{{__("db.Created By")}}:</strong><br>'+returns[20]+'<br>'+returns[21];
-        $('#return-content').html(htmltext);
-        $('#return-footer').html(htmlfooter);
-        $('#return-details').modal('show');
+
+        // Create footer summary
+        var footerHtml = '';
+
+        footerHtml += '<div class="return-details-footer-row">';
+        footerHtml += '<span class="return-details-footer-label">{{__("db.Total")}}</span>';
+        footerHtml += '<span class="return-details-footer-value">' + returns[14] + '</span>';
+        footerHtml += '</div>';
+
+        footerHtml += '<div class="return-details-footer-row">';
+        footerHtml += '<span class="return-details-footer-label">{{__("db.Order Tax")}}</span>';
+        footerHtml += '<span class="return-details-footer-value">' + returns[15] + ' (' + returns[16] + '%)</span>';
+        footerHtml += '</div>';
+
+        footerHtml += '<div class="return-details-footer-row">';
+        footerHtml += '<span class="return-details-footer-label">{{__("db.Grand Total")}}</span>';
+        footerHtml += '<span class="return-details-footer-value">' + returns[17] + '</span>';
+        footerHtml += '</div>';
+
+        if(returns[18]) {
+            footerHtml += '<div class="return-details-footer-row" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--Greyscale-200, #D1D5DB); flex-direction: column; align-items: flex-start;">';
+            footerHtml += '<span class="return-details-footer-label" style="margin-bottom: 8px;">{{__("db.Return Note")}}</span>';
+            footerHtml += '<span class="return-details-footer-value" style="font-weight: 400;">' + returns[18] + '</span>';
+            footerHtml += '</div>';
+        }
+
+        if(returns[19]) {
+            footerHtml += '<div class="return-details-footer-row" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--Greyscale-200, #D1D5DB); flex-direction: column; align-items: flex-start;">';
+            footerHtml += '<span class="return-details-footer-label" style="margin-bottom: 8px;">{{__("db.Staff Note")}}</span>';
+            footerHtml += '<span class="return-details-footer-value" style="font-weight: 400;">' + returns[19] + '</span>';
+            footerHtml += '</div>';
+        }
+
+        footerHtml += '<div class="return-details-footer-row" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--Greyscale-200, #D1D5DB); flex-direction: column; align-items: flex-start;">';
+        footerHtml += '<span class="return-details-footer-label" style="margin-bottom: 8px;">{{__("db.Created By")}}</span>';
+        footerHtml += '<span class="return-details-footer-value" style="font-weight: 400;">' + returns[20] + '<br>' + returns[21] + '</span>';
+        footerHtml += '</div>';
+
+        // Populate modal content
+        $('#return-content').html(infoCards);
+        $('#return-footer').html(footerHtml);
+
+        // Show modal
+        $('#return-details-modal').show();
     }
 
     if(all_permission.indexOf("returns-delete") == -1)
@@ -1459,6 +1695,660 @@
         /* Content section padding */
         .purchase-content-section {
             padding: 0 16px 16px 16px;
+        }
+    }
+
+    /* ==================== RETURN DETAILS MODAL STYLES ==================== */
+
+    /* Modal Overlay */
+    .return-details-modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(10, 10, 10, 0.20);
+        backdrop-filter: blur(4px);
+        z-index: 1051;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    /* Modal Container */
+    .return-details-modal-container {
+        width: 100%;
+        max-width: 900px;
+        max-height: 90vh;
+        animation: slideInScale 0.3s ease-out;
+    }
+
+    @keyframes slideInScale {
+        from {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    /* Modal Content */
+    .return-details-modal-content {
+        background: var(--Greyscale-0, #FFF);
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(149, 157, 165, 0.25);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        max-height: 90vh;
+    }
+
+    /* Modal Header */
+    .return-details-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px 32px;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    .return-details-modal-header-content {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .return-details-modal-icon {
+        display: flex;
+        width: 48px;
+        height: 48px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        background: var(--Primary-50, #EFF5FF);
+        flex-shrink: 0;
+    }
+
+    .return-details-modal-title-section {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .return-details-modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 120%;
+        letter-spacing: -0.4px;
+        margin: 0;
+    }
+
+    .return-details-modal-subtitle {
+        color: var(--Greyscale-600, #4B5563);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: -0.14px;
+        margin: 0;
+    }
+
+    .return-details-modal-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .return-details-print-btn {
+        display: flex;
+        height: 36px;
+        padding: 0 16px;
+        align-items: center;
+        gap: 8px;
+        border-radius: 8px;
+        border: 1px solid var(--Greyscale-200, #D1D5DB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-700, #374151);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .return-details-print-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-300, #9CA3AF);
+        color: var(--Greyscale-900, #030712);
+    }
+
+    .return-details-close-btn {
+        display: flex;
+        width: 36px;
+        height: 36px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        border: 1px solid var(--Greyscale-200, #D1D5DB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-500, #6B7280);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+    }
+
+    .return-details-close-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-300, #9CA3AF);
+        color: var(--Greyscale-700, #374151);
+    }
+
+    /* Modal Body */
+    .return-details-modal-body {
+        padding: 32px;
+        overflow-y: auto;
+        flex: 1;
+    }
+
+    /* Info Grid */
+    .return-details-info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-bottom: 32px;
+    }
+
+    /* Info Card */
+    .return-details-info-card {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-radius: 12px;
+        padding: 20px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .return-details-info-card-title {
+        color: var(--Greyscale-600, #4B5563);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin: 0 0 12px 0;
+    }
+
+    .return-details-info-card-content {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.16px;
+        margin: 0;
+    }
+
+    /* Products Section */
+    .return-details-products-section {
+        margin-bottom: 32px;
+    }
+
+    .return-details-section-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+
+    .return-details-section-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    .return-details-section-divider {
+        flex: 1;
+        height: 1px;
+        background: var(--Greyscale-200, #D1D5DB);
+    }
+
+    /* Products Table Container */
+    .return-details-products-table-container {
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        overflow: hidden;
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    .return-details-products-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .return-details-table-header {
+        background: var(--Greyscale-50, #F3F4F6);
+        color: var(--Greyscale-700, #374151);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 150%;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        padding: 16px 20px;
+        text-align: left;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .return-details-products-table tbody td {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: -0.14px;
+    }
+
+    .return-details-products-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .return-details-products-table tbody tr:hover td {
+        background: var(--Greyscale-25, #FCFCFD);
+    }
+
+    /* Footer Summary */
+    .return-details-footer {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-radius: 12px;
+        padding: 24px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .return-details-footer-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+    }
+
+    .return-details-footer-row:last-child {
+        margin-bottom: 0;
+        padding-top: 12px;
+        border-top: 1px solid var(--Greyscale-200, #D1D5DB);
+    }
+
+    .return-details-footer-label {
+        color: var(--Greyscale-600, #4B5563);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.14px;
+    }
+
+    .return-details-footer-value {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.14px;
+    }
+
+    .return-details-footer-row:last-child .return-details-footer-label,
+    .return-details-footer-row:last-child .return-details-footer-value {
+        font-weight: 600;
+        font-size: 16px;
+    }
+
+    /* Mobile Responsive for Return Details Modal */
+    @media (max-width: 767px) {
+        .return-details-modal-overlay {
+            padding: 0;
+            align-items: flex-end;
+        }
+
+        .return-details-modal-container {
+            max-width: 100%;
+            max-height: 100vh;
+        }
+
+        .return-details-modal-content {
+            border-radius: 16px 16px 0 0;
+            max-height: 100vh;
+        }
+
+        .return-details-modal-header {
+            padding: 20px 24px;
+        }
+
+        .return-details-modal-body {
+            padding: 24px 20px;
+        }
+
+        .return-details-info-grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .return-details-modal-actions {
+            gap: 8px;
+        }
+
+        .return-details-print-btn {
+            display: none;
+        }
+
+        .return-details-section-header {
+            gap: 12px;
+        }
+
+        .return-details-section-title {
+            font-size: 16px;
+        }
+
+        .return-details-products-table-container {
+            overflow-x: auto;
+        }
+
+        .return-details-products-table {
+            min-width: 800px;
+        }
+
+        .return-details-table-header,
+        .return-details-products-table tbody td {
+            padding: 12px 16px;
+            font-size: 13px;
+        }
+
+        .return-details-footer {
+            padding: 20px;
+        }
+    }
+
+    /* ==================== ADD PURCHASE RETURN MODAL STYLES ==================== */
+
+    /* Modal Overlay - Centered */
+    .add-return-modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(10, 10, 10, 0.20);
+        backdrop-filter: blur(4px);
+        z-index: 1050;
+        display: none !important;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        opacity: 0;
+        transition: opacity 0.3s ease-out;
+    }
+
+    .add-return-modal-overlay.show {
+        display: flex !important;
+        opacity: 1;
+        transition: opacity 0.3s ease-out;
+        animation: fadeIn 0.3s ease-out;
+    }
+
+    .add-return-modal-overlay.fade {
+        opacity: 0;
+        transition: opacity 0.15s linear;
+    }
+
+    /* Modal Container - Centered */
+    .add-return-modal-container {
+        width: 100%;
+        max-width: 480px;
+        margin: auto;
+        animation: slideInScale 0.3s ease-out;
+    }
+
+    /* Modal Content */
+    .add-return-modal-content {
+        background: var(--Greyscale-0, #FFF);
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(149, 157, 165, 0.25);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Modal Header */
+    .add-return-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px 32px;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    .add-return-modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 120%;
+        letter-spacing: -0.4px;
+        margin: 0;
+    }
+
+    .add-return-modal-close {
+        display: flex;
+        width: 36px;
+        height: 36px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        border: 1px solid var(--Greyscale-200, #D1D5DB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-500, #6B7280);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+        padding: 0;
+        margin: 0;
+    }
+
+    .add-return-modal-close:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-300, #9CA3AF);
+        color: var(--Greyscale-700, #374151);
+    }
+
+    .add-return-modal-close svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Modal Body */
+    .add-return-modal-body {
+        padding: 32px;
+    }
+
+    .add-return-modal-hint {
+        color: var(--Greyscale-600, #4B5563);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 150%;
+        margin: 0 0 24px 0;
+        font-style: italic;
+    }
+
+    /* Form Styles */
+    .add-return-form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 24px;
+    }
+
+    .add-return-label {
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    .add-return-input {
+        display: flex;
+        height: 44px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        width: 100%;
+        transition: all 0.2s ease;
+    }
+
+    .add-return-input:focus {
+        outline: none;
+        border-color: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    .add-return-input::placeholder {
+        color: var(--Greyscale-400, #6A7282);
+    }
+
+    /* Form Actions */
+    .add-return-form-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 8px;
+    }
+
+    .add-return-cancel-btn {
+        display: flex;
+        height: 44px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-200, #D1D5DB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-700, #374151);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .add-return-cancel-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-300, #9CA3AF);
+        color: var(--Greyscale-900, #030712);
+    }
+
+    .add-return-submit-btn {
+        display: flex;
+        height: 44px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .add-return-submit-btn:hover:not(:disabled) {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+        color: var(--Greyscale-0, #FFF);
+    }
+
+    .add-return-submit-btn:disabled {
+        background: var(--Greyscale-200, #D1D5DB);
+        box-shadow: none;
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    .add-return-submit-btn svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Mobile Responsive for Add Return Modal */
+    @media (max-width: 767px) {
+        .add-return-modal-overlay {
+            padding: 20px;
+            align-items: center;
+        }
+
+        .add-return-modal-container {
+            max-width: 100%;
+        }
+
+        .add-return-modal-content {
+            border-radius: 16px 16px 0 0;
+        }
+
+        .add-return-modal-header {
+            padding: 20px 24px;
+        }
+
+        .add-return-modal-body {
+            padding: 24px 20px;
+        }
+
+        .add-return-form-actions {
+            flex-direction: column-reverse;
+            width: 100%;
+        }
+
+        .add-return-cancel-btn,
+        .add-return-submit-btn {
+            width: 100%;
         }
     }
 </style>
