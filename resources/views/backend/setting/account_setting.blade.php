@@ -1869,9 +1869,20 @@
         $('#tab-content-' + tabName).show();
     });
 
+    // Check URL parameters to activate specific tab
+    $(document).ready(function() {
+        var urlParams = new URLSearchParams(window.location.search);
+        var tabParam = urlParams.get('tab');
+
+        if (tabParam === 'subscriptions') {
+            // Activate subscriptions tab
+            $('#tab-subscriptions').click();
+        }
+    });
+
     // Initialize selectpickers (if any remain)
     $('.selectpicker').selectpicker('refresh');
-    
+
     // Custom Timezone Dropdown
     $('#timezone-trigger').on('click', function(e) {
         e.stopPropagation();

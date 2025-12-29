@@ -1191,7 +1191,7 @@
         <div style="opacity: 0; width: 20px; height: 20px; flex-shrink: 0;"></div>
         <p style="flex: 1 0 0; font-family: 'Geist', 'Geist Sans Variable', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 500; line-height: 1.2; text-align: center; font-size: 18px; color: #707070; letter-spacing: -0.36px; margin: 0;">
             <span>{{ $trialDaysRemaining }} {{ $trialDaysRemaining == 1 ? 'day' : 'days' }} left in your trial! </span>
-            <a href="https://{{ env('CENTRAL_DOMAIN') }}/setup-subscription?id={{ function_exists('tenant') && tenant() ? tenant()->id : '' }}" style="color: #2d71f8; text-decoration: none; cursor: pointer;">Set up payment</a>
+            <a href="{{ route('setting.account') }}?tab=subscriptions" style="color: #2d71f8; text-decoration: none; cursor: pointer;">Set up payment</a>
             <span> now to ensure uninterrupted access</span>
         </p>
         <button type="button" onclick="dismissTrialBanner()" style="background: none; border: none; cursor: pointer; width: 20px; height: 20px; flex-shrink: 0; padding: 0; display: flex; align-items: center; justify-content: center;">
