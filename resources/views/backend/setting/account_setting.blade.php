@@ -144,6 +144,89 @@
         background: #F9FAFB !important;
     }
     
+    /* Powertranz Info Modal Styling */
+    #powertranz-info-modal .modal-dialog {
+        max-width: 700px;
+    }
+
+    #powertranz-info-modal .modal-content {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(149, 157, 165, 0.25);
+    }
+
+    #powertranz-info-modal .modal-header {
+        border-bottom: 1px solid #E5E7EB;
+        padding: 24px;
+    }
+
+    #powertranz-info-modal .modal-title {
+        font-family: 'Geist', 'Geist Sans Variable', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 500;
+        font-size: 18px;
+        color: #030712;
+        margin: 0;
+    }
+
+    #powertranz-info-modal .modal-body {
+        padding: 24px;
+        color: #374151;
+        font-family: 'Geist', 'Geist Sans Variable', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        line-height: 1.5;
+    }
+
+    #powertranz-info-modal .modal-body h6 {
+        margin: 0 0 12px 0;
+        color: #030712;
+        font-weight: 600;
+        font-size: 16px;
+    }
+
+    #powertranz-info-modal .modal-footer {
+        border-top: 1px solid #E5E7EB;
+        padding: 20px 24px;
+        gap: 12px;
+        justify-content: space-between;
+    }
+
+    #powertranz-info-modal .modal-footer .btn:first-child {
+        flex: 1;
+        height: 48px;
+        background: #2196F3;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-family: 'Geist', 'Geist Sans Variable', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 500;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    #powertranz-info-modal .modal-footer .btn:first-child:hover {
+        background: #1976D2;
+        transform: translateY(-1px);
+    }
+
+    #powertranz-info-modal .modal-footer .btn:last-child {
+        flex: 1;
+        height: 48px;
+        background: white;
+        color: #030712;
+        border: 1px solid #E5E7EB;
+        border-radius: 12px;
+        font-family: 'Geist', 'Geist Sans Variable', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 500;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    #powertranz-info-modal .modal-footer .btn:last-child:hover {
+        background: #F9FAFB;
+        border-color: #D1D5DB;
+    }
+
     /* Powertranz Modal Styling - High z-index to appear on top */
     #powertranz-integration-modal {
         z-index: 99999 !important;
@@ -1215,7 +1298,7 @@
                 </div>
                 <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 20px; display: inline-flex; flex-wrap: wrap;">
                     <!-- Powertranz Integration Card -->
-                    <div class="integration-item" style="width: 169.33px; border-radius: 12px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex; cursor: pointer;" data-toggle="modal" data-target="#powertranz-integration-modal">
+                    <div class="integration-item" style="width: 169.33px; border-radius: 12px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex; cursor: pointer;" data-toggle="modal" data-target="#powertranz-info-modal">
                         <img src="{{ url('/images/integrations/powertranz_logo.png') }}" alt="Powertranz" style="align-self: stretch; height: 169.34px; object-fit: contain; position: relative; border-radius: 16px; border: 1px #DFDFDF solid; background: white; padding: 16px;" onerror="this.src='https://placehold.co/169x169?text=Powertranz'; this.style.background='#F3F4F6';" />
                         <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; display: flex">
                             <div style="align-self: stretch; text-align: center; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 500; line-height: 21.60px; word-wrap: break-word">Powertranz</div>
@@ -1439,6 +1522,67 @@
                 </button>
                 <button type="button" id="submit-card-btn" style="display: flex; height: 40px; padding: 0 20px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 10px; background: #2196F3; cursor: pointer; border: none;">
                     <span style="color: #FFF; font-family: 'Public Sans', sans-serif; font-size: 14px; font-weight: 500;">Add Card</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Powertranz Info Modal -->
+<div id="powertranz-info-modal" tabindex="-1" role="dialog" aria-labelledby="powertranzInfoModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog modal-dialog-centered" style="max-width: 700px;">
+        <div class="modal-content" style="border-radius: 16px; border: none; box-shadow: 0 20px 60px rgba(149, 157, 165, 0.25);">
+            <!-- Modal Header -->
+            <div class="modal-header" style="border-bottom: 1px solid #E5E7EB; padding: 24px;">
+                <h5 class="modal-title" id="powertranzInfoModalLabel" style="font-family: 'Geist', 'Geist Sans Variable', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 500; font-size: 18px; color: #030712; margin: 0;">
+                    Powertranz (Payment Gateway) — quick intro for customers
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="border: none; background: none; font-size: 20px; color: #6B7280; padding: 0; margin: 0; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;">
+                    <span aria-hidden="true" style="font-size: 24px; line-height: 1;">×</span>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body" style="padding: 24px;">
+                <div style="margin-bottom: 24px;">
+                    <p style="margin: 0 0 16px 0; color: #374151; font-family: 'Geist', 'Geist Sans Variable', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 16px; line-height: 1.5;">
+                        <strong>Powertranz</strong> (formerly First Atlantic Commerce) is a multi-currency payment gateway built for the Caribbean and Central America, founded in 1998 and headquartered in Bermuda.
+                    </p>
+
+                    <p style="margin: 0 0 16px 0; color: #374151; font-family: 'Geist', 'Geist Sans Variable', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 16px; line-height: 1.5;">
+                        It's integrated with <strong>20+ acquiring banks/processors across 30 countries</strong> (plus 80+ shopping carts & plug-ins), helping merchants accept cards online through one integration.
+                    </p>
+                </div>
+
+                <div style="margin-bottom: 24px;">
+                    <h6 style="margin: 0 0 12px 0; color: #030712; font-family: 'Geist', 'Geist Sans Variable', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 600; font-size: 16px;">
+                        What it lets you do
+                    </h6>
+                    <p style="margin: 0 0 8px 0; color: #374151; font-family: 'Geist', 'Geist Sans Variable', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5;">
+                        Accept Visa, Mastercard, American Express, Discover online (and related security/fraud tools).
+                    </p>
+                    <p style="margin: 0; color: #374151; font-family: 'Geist', 'Geist Sans Variable', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5;">
+                        Powertranz says it powers <strong>10,000+ merchants</strong> across the region.
+                    </p>
+                </div>
+
+                <div style="margin-bottom: 24px;">
+                    <h6 style="margin: 0 0 12px 0; color: #030712; font-family: 'Geist', 'Geist Sans Variable', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 600; font-size: 16px;">
+                        Common markets served (examples; availability can vary by bank/acquirer)
+                    </h6>
+                    <p style="margin: 0; color: #374151; font-family: 'Geist', 'Geist Sans Variable', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5;">
+                        Antigua & Barbuda, Aruba, Bahamas, Barbados, Belize, Costa Rica, Dominica, Dominican Republic, El Salvador, Grenada, Guatemala, Honduras, Jamaica, Nicaragua, Panama, Saint Kitts & Nevis, Saint Lucia, Saint Vincent & the Grenadines, Suriname, Trinidad & Tobago, US Virgin Islands.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer" style="border-top: 1px solid #E5E7EB; padding: 20px 24px; gap: 12px; justify-content: space-between;">
+                <button type="button" class="btn" data-dismiss="modal" style="flex: 1; height: 48px; background: #2196F3; color: white; border: none; border-radius: 12px; font-family: 'Geist', 'Geist Sans Variable', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 500; font-size: 14px; cursor: pointer; transition: all 0.2s ease;" onclick="$('#powertranz-info-modal').modal('hide'); $('#powertranz-integration-modal').modal('show');">
+                    Login
+                </button>
+                <button type="button" class="btn" style="flex: 1; height: 48px; background: white; color: #030712; border: 1px solid #E5E7EB; border-radius: 12px; font-family: 'Geist', 'Geist Sans Variable', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 500; font-size: 14px; cursor: pointer; transition: all 0.2s ease;" onclick="window.open('https://powertranz.com', '_blank');">
+                    Create Account
                 </button>
             </div>
         </div>
