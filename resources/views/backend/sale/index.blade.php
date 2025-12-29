@@ -4384,6 +4384,11 @@
             align-items: flex-end;
         }
     }
+
+    /* Fix autocomplete dropdown appearing behind modal */
+    .ui-autocomplete {
+        z-index: 1060 !important;
+    }
 </style>
 @endpush
 
