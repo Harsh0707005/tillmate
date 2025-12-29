@@ -315,9 +315,81 @@
         z-index: 1051 !important;
         pointer-events: auto !important;
     }
-    
+
     #add-card-modal.show .modal-content-wrapper {
         z-index: 1052 !important;
+        pointer-events: auto !important;
+    }
+
+    /* Subscription Card Modal Styles */
+    #subscription-card-modal {
+        z-index: 1060 !important;
+    }
+
+    #subscription-card-modal.show {
+        z-index: 1060 !important;
+        pointer-events: auto !important;
+    }
+
+    #subscription-card-modal .modal-dialog {
+        z-index: 1061 !important;
+        position: relative;
+        pointer-events: auto !important;
+    }
+
+    #subscription-card-modal .modal-content-wrapper {
+        position: relative;
+        z-index: 1062 !important;
+        pointer-events: auto !important;
+        background: #FFF;
+    }
+
+    /* Ensure all interactive elements are clickable */
+    #subscription-card-modal input,
+    #subscription-card-modal button,
+    #subscription-card-modal select,
+    #subscription-card-modal textarea,
+    #subscription-card-modal form,
+    #subscription-card-modal label,
+    #subscription-card-modal #subscription-card-element,
+    #subscription-card-modal #subscription-card-element *,
+    #subscription-card-modal .modal-content-wrapper,
+    #subscription-card-modal .modal-content-wrapper *,
+    #subscription-card-modal .modal-dialog,
+    #subscription-card-modal .modal-dialog * {
+        pointer-events: auto !important;
+        position: relative !important;
+        z-index: 1063 !important;
+    }
+
+    /* Specifically target Stripe Elements iframe */
+    #subscription-card-modal iframe {
+        pointer-events: auto !important;
+        position: relative !important;
+        z-index: 1064 !important;
+    }
+
+    /* Ensure modal backdrop doesn't block interactions - backdrop should be below modal */
+    body.modal-open #subscription-card-modal ~ .modal-backdrop,
+    #subscription-card-modal + .modal-backdrop {
+        z-index: 1059 !important;
+        pointer-events: none !important;
+    }
+
+    /* Override Bootstrap modal-backdrop for subscription modal */
+    #subscription-card-modal ~ .modal-backdrop {
+        pointer-events: none !important;
+        opacity: 0.5 !important;
+    }
+
+    /* Make sure modal content is above backdrop */
+    #subscription-card-modal.show .modal-dialog {
+        z-index: 1061 !important;
+        pointer-events: auto !important;
+    }
+
+    #subscription-card-modal.show .modal-content-wrapper {
+        z-index: 1062 !important;
         pointer-events: auto !important;
     }
 </style>
@@ -841,6 +913,27 @@
         <div id="tab-content-subscriptions" class="tab-content" style="display: none; padding: 20px;">
             @if(config('database.connections.saleprosaas_landlord'))
             <div style="align-self: stretch; padding: 20px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 20px; display: inline-flex; width: 100%;">
+                <!-- Trial Warning Banner (Only show if on trial) -->
+                @if($isOnTrial ?? false)
+                <div style="align-self: stretch; padding: 16px; background: linear-gradient(90deg, #FEF3C7 0%, #FDE68A 100%); border-radius: 12px; border: 1px solid #FCD34D; flex-direction: row; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex; margin-bottom: 20px;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2ZM12 7C12.5523 7 13 7.44772 13 8V12C13 12.5523 12.5523 13 12 13C11.4477 13 11 12.5523 11 12V8C11 7.44772 11.4477 7 12 7ZM12 17C11.4477 17 11 16.5523 11 16C11 15.4477 11.4477 15 12 15C12.5523 15 13 15.4477 13 16C13 16.5523 12.5523 17 12 17Z" fill="#D97706"/>
+                    </svg>
+                    <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 4px; display: inline-flex">
+                        <div style="align-self: stretch; color: #92400E; font-size: 14px; font-family: Geist, sans-serif; font-weight: 600; line-height: 21px; word-wrap: break-word">
+                            You are on a free trial @if(($trialDaysRemaining ?? null) !== null) ({{$trialDaysRemaining}} days remaining) @endif
+                        </div>
+                        <div style="align-self: stretch; color: #78350F; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word">
+                            @if(($trialDaysRemaining ?? 0) > 0)
+                                Your trial expires on {{$trialEndsAt ? $trialEndsAt->format($lims_general_setting_data->date_format ?? "d-m-Y") : "N/A"}}. Subscribe to a plan below to continue using the platform after your trial ends.
+                            @else
+                                Your trial has expired. Please subscribe to a plan below to continue using the platform.
+                            @endif
+                        </div>
+                    </div>
+                </div>
+                @endif
+
                 <!-- Subscription Info Cards -->
                 <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 20px; display: inline-flex">
                     <!-- Subscription Type -->
@@ -848,15 +941,29 @@
                         <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex">
                             <div style="flex: 1 1 0; color: #5A5C66; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word">Subscription Type</div>
                         </div>
-                        <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 600; line-height: 21.60px; word-wrap: break-word">{{$lims_general_setting_data->subscription_type ?? 'N/A'}}</div>
+                        <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 600; line-height: 21.60px; word-wrap: break-word">
+                        @if($isOnTrial ?? false)
+                            <span style="color: #D97706;">Free Trial</span>
+                        @elseif($hasActiveSubscription ?? false)
+                            {{ucfirst($lims_general_setting_data->subscription_type ?? 'Active')}}
+                        @else
+                            {{$lims_general_setting_data->subscription_type ?? 'N/A'}}
+                        @endif
+                    </div>
                     </div>
                     
                     <!-- Package Name -->
                     <div style="flex: 1 1 0; padding: 16px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E8E8E9 solid; outline-offset: -1px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; display: inline-flex">
                         <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex">
-                            <div style="flex: 1 1 0; color: #5A5C66; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word">Package Name</div>
+                            <div style="flex: 1 1 0; color: #5A5C66; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word">Current Plan</div>
                         </div>
-                        <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 600; line-height: 21.60px; word-wrap: break-word" id="package-name-subscription">Loading...</div>
+                        <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 600; line-height: 21.60px; word-wrap: break-word" id="package-name-subscription">
+                            @if($isOnTrial ?? false)
+                                {{$package->name ?? 'Free Trial'}}
+                            @else
+                                Loading...
+                            @endif
+                        </div>
                     </div>
                     
                     <!-- Monthly Fee -->
@@ -864,7 +971,13 @@
                         <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex">
                             <div style="flex: 1 1 0; color: #5A5C66; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word">Monthly Fee</div>
                         </div>
-                        <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 600; line-height: 21.60px; word-wrap: break-word" id="monthly-fee-subscription">Loading...</div>
+                        <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 600; line-height: 21.60px; word-wrap: break-word" id="monthly-fee-subscription">
+                        @if($isOnTrial ?? false)
+                            <span style="color: #10B981;">Free</span>
+                        @else
+                            Loading...
+                        @endif
+                    </div>
                     </div>
                     
                     <!-- Yearly Fee -->
@@ -872,17 +985,97 @@
                         <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex">
                             <div style="flex: 1 1 0; color: #5A5C66; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word">Yearly Fee</div>
                         </div>
-                        <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 600; line-height: 21.60px; word-wrap: break-word" id="yearly-fee-subscription">Loading...</div>
+                        <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 600; line-height: 21.60px; word-wrap: break-word" id="yearly-fee-subscription">
+                        @if($isOnTrial ?? false)
+                            <span style="color: #10B981;">Free</span>
+                        @else
+                            Loading...
+                        @endif
+                    </div>
                     </div>
                     
                     <!-- Subscription Ends -->
                     <div style="flex: 1 1 0; padding: 16px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E8E8E9 solid; outline-offset: -1px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; display: inline-flex">
                         <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex">
-                            <div style="flex: 1 1 0; color: #5A5C66; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word">Subscription Ends</div>
+                            <div style="flex: 1 1 0; color: #5A5C66; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word">
+                            @if($isOnTrial ?? false) Trial Ends @else Subscription Ends @endif
+                        </div>
                         </div>
                         <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 600; line-height: 21.60px; word-wrap: break-word">@if($lims_general_setting_data && $lims_general_setting_data->expiry_date){{date($lims_general_setting_data->date_format, strtotime($lims_general_setting_data->expiry_date))}}@else N/A @endif</div>
                     </div>
                 </div>
+                
+                <!-- Upgrade Plan Section (Show all available plans for trial users) -->
+                @if($isOnTrial ?? false)
+                @php
+                    $plansToShow = ($availablePackages ?? collect())->count() > 0
+                        ? $availablePackages
+                        : collect($package ? [$package] : []);
+                    // Check if any package has weekly pricing
+                    $hasWeeklyPricing = $plansToShow->whereNotNull('weekly_fee')->where('weekly_fee', '>', 0)->count() > 0;
+                @endphp
+                @if($plansToShow->count() > 0)
+                <div style="align-self: stretch; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; display: flex; margin-top: 20px;">
+                    <div style="padding: 16px; border-bottom: 1px solid #E5E7EB;">
+                        <div style="color: black; font-size: 16px; font-family: Geist, sans-serif; font-weight: 600; line-height: 19.20px; word-wrap: break-word">Upgrade to a Paid Plan</div>
+                        <div style="color: #6A7282; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 21px; word-wrap: break-word; margin-top: 4px;">
+                            Choose a plan to continue using the platform after your trial ends
+                        </div>
+                    </div>
+                    <div style="padding: 20px; display: flex; flex-direction: column; gap: 20px;" id="available-plans">
+                        @foreach($plansToShow as $availablePackage)
+                        <div style="padding: 24px; border-radius: 12px; border: 1px solid #E5E7EB; background: white; transition: all 0.2s ease;" class="plan-card" onmouseover="this.style.borderColor='#2D71F8'; this.style.boxShadow='0 4px 12px rgba(45, 113, 248, 0.1)';" onmouseout="this.style.borderColor='#E5E7EB'; this.style.boxShadow='none';">
+                            <div style="display: flex; flex-direction: column; gap: 16px;">
+                                <!-- Plan Name and Description -->
+                                <div style="display: flex; flex-direction: column; gap: 8px;">
+                                    <div style="color: #030712; font-size: 20px; font-family: Geist, sans-serif; font-weight: 600;">{{$availablePackage->name ?? 'Plan'}}</div>
+                                    @if($availablePackage->description)
+                                    <div style="color: #6A7282; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 20px;">
+                                        {{$availablePackage->description}}
+                                    </div>
+                                    @endif
+                                </div>
+                                
+                                <!-- Pricing Section: Weekly, Monthly, Yearly -->
+                                <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #F9FAFB; border-radius: 8px;">
+                                    <div style="color: #030712; font-size: 14px; font-family: Geist, sans-serif; font-weight: 500; margin-bottom: 4px;">Pricing Options</div>
+                                    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
+                                        @if($hasWeeklyPricing && $availablePackage->weekly_fee && $availablePackage->weekly_fee > 0)
+                                        <div onclick="selectPricingOption({{$availablePackage->id}}, '{{$availablePackage->name}}', 'weekly', {{$availablePackage->weekly_fee}})" style="display: flex; flex-direction: column; gap: 4px; padding: 12px; background: white; border-radius: 8px; border: 1px solid #E5E7EB; min-width: 120px; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.borderColor='#2D71F8'; this.style.boxShadow='0 2px 8px rgba(45, 113, 248, 0.15)';" onmouseout="this.style.borderColor='#E5E7EB'; this.style.boxShadow='none';">
+                                            <div style="color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400;">Weekly</div>
+                                            <div style="color: #030712; font-size: 20px; font-family: Geist, sans-serif; font-weight: 700;">${{number_format($availablePackage->weekly_fee, 0)}}<span style="color: #6A7282; font-size: 14px; font-weight: 400;">/week</span></div>
+                                        </div>
+                                        @endif
+                                        <div onclick="selectPricingOption({{$availablePackage->id}}, '{{$availablePackage->name}}', 'monthly', {{$availablePackage->monthly_fee ?? 0}})" style="display: flex; flex-direction: column; gap: 4px; padding: 12px; background: white; border-radius: 8px; border: 1px solid #2D71F8; min-width: 120px; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.borderColor='#1E5FE6'; this.style.boxShadow='0 2px 8px rgba(45, 113, 248, 0.2)';" onmouseout="this.style.borderColor='#2D71F8'; this.style.boxShadow='none';">
+                                            <div style="color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400;">Monthly</div>
+                                            <div style="color: #2D71F8; font-size: 20px; font-family: Geist, sans-serif; font-weight: 700;">${{number_format($availablePackage->monthly_fee ?? 0, 0)}}<span style="color: #6A7282; font-size: 14px; font-weight: 400;">/mo</span></div>
+                                        </div>
+                                        <div onclick="selectPricingOption({{$availablePackage->id}}, '{{$availablePackage->name}}', 'yearly', {{$availablePackage->yearly_fee ?? 0}})" style="display: flex; flex-direction: column; gap: 4px; padding: 12px; background: white; border-radius: 8px; border: 1px solid #10B981; min-width: 120px; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.borderColor='#059669'; this.style.boxShadow='0 2px 8px rgba(16, 185, 129, 0.2)';" onmouseout="this.style.borderColor='#10B981'; this.style.boxShadow='none';">
+                                            <div style="color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400;">Yearly</div>
+                                            <div style="color: #10B981; font-size: 20px; font-family: Geist, sans-serif; font-weight: 700;">${{number_format($availablePackage->yearly_fee ?? 0, 0)}}<span style="color: #6A7282; font-size: 14px; font-weight: 400;">/yr</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Plan Features -->
+                                <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px;">
+                                    <div style="padding: 6px 12px; background: #F3F4F6; border-radius: 6px; color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400;">
+                                        {{$availablePackage->number_of_warehouse ? $availablePackage->number_of_warehouse . ' Locations' : 'Unlimited Locations'}}
+                                    </div>
+                                    <div style="padding: 6px 12px; background: #F3F4F6; border-radius: 6px; color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400;">
+                                        {{$availablePackage->number_of_product ? $availablePackage->number_of_product . ' Products' : 'Unlimited Products'}}
+                                    </div>
+                                    <div style="padding: 6px 12px; background: #F3F4F6; border-radius: 6px; color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400;">
+                                        {{$availablePackage->number_of_user_account ? $availablePackage->number_of_user_account . ' Users' : 'Unlimited Users'}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        @endforeach
+                    </div>
+                </div>
+                @endif
+                @endif
                 
                 <!-- Plan Details Table -->
                 <div style="align-self: stretch; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
@@ -1369,6 +1562,55 @@
     </div>
 </div>
 
+<!-- Subscription Card Collection Modal -->
+<div id="subscription-card-modal" tabindex="-1" role="dialog" aria-labelledby="subscriptionCardModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 500px;">
+        <div class="modal-content-wrapper" style="display: flex; flex-direction: column; align-items: flex-start; border-radius: 16px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 24px 48px 0 rgba(17, 12, 34, 0.12), 0 8px 16px 0 rgba(17, 12, 34, 0.08); width: 100%;">
+            <!-- Modal Header -->
+            <div style="display: flex; padding: 24px; align-items: center; gap: 16px; align-self: stretch; border-bottom: 1px solid #E5E7EB;">
+                <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex: 1 0 0;">
+                    <div style="color: #030712; font-family: 'Public Sans', sans-serif; font-size: 20px; font-style: normal; font-weight: 600; line-height: normal; letter-spacing: -0.2px;" id="subscription-modal-title">Subscribe to Plan</div>
+                    <div style="color: #6A7282; font-family: 'Public Sans', sans-serif; font-size: 14px; font-style: normal; font-weight: 400; line-height: 21px;" id="subscription-modal-subtitle">Enter your payment details to start your subscription</div>
+                </div>
+                <button type="button" onclick="closeSubscriptionModal()" aria-label="Close" style="display: flex; width: 32px; height: 32px; justify-content: center; align-items: center; border-radius: 8px; border: 1px solid #E5E7EB; background: #FFF; cursor: pointer;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Modal Body -->
+            <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px; align-self: stretch; padding: 24px;">
+                <!-- Plan Summary -->
+                <div style="display: flex; flex-direction: column; gap: 8px; align-self: stretch; padding: 16px; background: #F9FAFB; border-radius: 8px;">
+                    <div style="color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 600;" id="subscription-plan-name">Plan Name</div>
+                    <div style="color: #6A7282; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400;" id="subscription-plan-price">$0/month</div>
+                </div>
+                
+                <!-- Card Element -->
+                <div style="display: flex; flex-direction: column; gap: 8px; align-self: stretch;">
+                    <label style="color: #030712; font-size: 14px; font-family: Geist, sans-serif; font-weight: 500;">Card Details</label>
+                    <div id="subscription-card-element" style="padding: 12px; border: 1px solid #E5E7EB; border-radius: 8px; background: #FFF;">
+                        <!-- Stripe Elements will mount here -->
+                    </div>
+                    <div id="subscription-card-errors" style="color: #D54033; font-size: 12px; font-family: Geist, sans-serif; margin-top: 4px; display: none;"></div>
+                </div>
+            </div>
+            
+            <!-- Modal Footer -->
+            <div style="display: flex; padding: 24px; align-items: flex-start; gap: 12px; align-self: stretch; border-top: 1px solid #E5E7EB;">
+                <button type="button" onclick="closeSubscriptionModal()" style="flex: 1 1 0; height: 48px; padding: 0 20px; justify-content: center; align-items: center; gap: 8px; border-radius: 12px; border: 1px solid #E5E7EB; background: #FFF; cursor: pointer;">
+                    <div style="color: #030712; text-align: center; font-family: Geist, sans-serif; font-size: 14px; font-weight: 500;">Cancel</div>
+                </button>
+                <button type="button" id="subscription-submit-btn" onclick="processSubscriptionPayment()" style="flex: 1 1 0; height: 48px; padding: 0 20px; justify-content: center; align-items: center; gap: 8px; border-radius: 12px; border: none; background: #2D71F8; cursor: pointer;">
+                    <div style="color: #FFF; text-align: center; font-family: Geist, sans-serif; font-size: 14px; font-weight: 500;">Subscribe</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 @endsection
 
 @push('scripts')
@@ -1786,6 +2028,271 @@
     });
 
     // Function to load subscription data
+    // Global variables for subscription flow
+    var subscriptionCardElement = null;
+    var subscriptionCard = null;
+    var selectedSubscriptionData = {
+        packageId: null,
+        packageName: null,
+        subscriptionType: null,
+        price: null
+    };
+
+    // Handle pricing option selection (weekly, monthly, yearly)
+    function selectPricingOption(packageId, packageName, subscriptionType, price) {
+        console.log('Pricing option selected:', packageId, packageName, subscriptionType, price);
+        
+        // Store selected subscription data
+        selectedSubscriptionData = {
+            packageId: packageId,
+            packageName: packageName,
+            subscriptionType: subscriptionType,
+            price: price
+        };
+        
+        // Update modal content
+        var priceText = '';
+        switch(subscriptionType) {
+            case 'weekly':
+                priceText = '$' + price.toLocaleString() + '/week';
+                break;
+            case 'monthly':
+                priceText = '$' + price.toLocaleString() + '/month';
+                break;
+            case 'yearly':
+                priceText = '$' + price.toLocaleString() + '/year';
+                break;
+        }
+        
+        $('#subscription-plan-name').text(packageName);
+        $('#subscription-plan-price').text(priceText);
+        $('#subscription-modal-title').text('Subscribe to ' + packageName);
+        $('#subscription-modal-subtitle').text('Enter your payment details to start your ' + subscriptionType + ' subscription');
+        
+        // Show modal with specific options
+        $('#subscription-card-modal').modal({
+            backdrop: 'static',
+            keyboard: false,
+            show: true
+        });
+
+        // Ensure modal is interactive after opening
+        setTimeout(function() {
+            $('#subscription-card-modal').css('pointer-events', 'auto');
+            $('#subscription-card-modal .modal-dialog').css('pointer-events', 'auto');
+            $('#subscription-card-modal .modal-content-wrapper').css('pointer-events', 'auto');
+            $('#subscription-card-modal .modal-content-wrapper *').css('pointer-events', 'auto');
+            $('#subscription-card-element').css('pointer-events', 'auto');
+            $('#subscription-card-element *').css('pointer-events', 'auto');
+        }, 100);
+
+        // Initialize Stripe Elements when modal is shown
+        $('#subscription-card-modal').on('shown.bs.modal', function() {
+            initializeSubscriptionCardElement();
+        });
+    }
+    
+    // Initialize Stripe Elements for subscription card
+    function initializeSubscriptionCardElement() {
+        if (!window.stripe) {
+            alert('Stripe is not initialized. Please refresh the page.');
+            return;
+        }
+        
+        // Clear any existing element
+        $('#subscription-card-element').empty();
+        
+        // Ensure element is visible and clickable
+        $('#subscription-card-element').css({
+            'pointer-events': 'auto',
+            'position': 'relative',
+            'z-index': '1064'
+        });
+        
+        // Create Stripe Elements
+        var elements = window.stripe.elements();
+        subscriptionCardElement = elements.create('card', {
+            style: {
+                base: {
+                    fontSize: '16px',
+                    color: '#030712',
+                    fontFamily: 'Geist, sans-serif',
+                    '::placeholder': {
+                        color: '#9CA3AF',
+                    },
+                },
+                invalid: {
+                    color: '#D54033',
+                },
+            },
+        });
+        
+        subscriptionCard = subscriptionCardElement;
+        subscriptionCard.mount('#subscription-card-element');
+        
+        // Force Stripe iframe to be clickable after mount
+        setTimeout(function() {
+            $('#subscription-card-element iframe').css({
+                'pointer-events': 'auto',
+                'z-index': '1064'
+            });
+            $('#subscription-card-element *').css('pointer-events', 'auto');
+        }, 200);
+        
+        // Handle real-time validation errors
+        subscriptionCard.on('change', function(event) {
+            var displayError = $('#subscription-card-errors');
+            if (event.error) {
+                displayError.text(event.error.message).show();
+            } else {
+                displayError.hide();
+            }
+        });
+    }
+    
+    // Close subscription modal
+    function closeSubscriptionModal() {
+        $('#subscription-card-modal').modal('hide');
+
+        // Clean up Stripe elements
+        if (subscriptionCard) {
+            subscriptionCard.unmount();
+            subscriptionCard = null;
+            subscriptionCardElement = null;
+        }
+
+        // Clear any errors
+        $('#subscription-card-errors').hide();
+
+        // Reset selected data
+        selectedSubscriptionData = {
+            packageId: null,
+            packageName: null,
+            subscriptionType: null,
+            price: null
+        };
+    }
+    
+    // Process subscription payment
+    async function processSubscriptionPayment() {
+        if (!selectedSubscriptionData.packageId || !selectedSubscriptionData.subscriptionType) {
+            alert('Please select a plan and pricing option first.');
+            return;
+        }
+        
+        if (!subscriptionCard) {
+            alert('Card element not initialized. Please refresh and try again.');
+            return;
+        }
+        
+        // Disable submit button
+        var submitBtn = $('#subscription-submit-btn');
+        var originalText = submitBtn.find('div').text();
+        submitBtn.prop('disabled', true);
+        submitBtn.find('div').text('Processing...');
+        $('#subscription-card-errors').hide();
+        
+        try {
+            // Step 1: Create payment method from card
+            var {paymentMethod, error: pmError} = await window.stripe.createPaymentMethod({
+                type: 'card',
+                card: subscriptionCard,
+                billing_details: {
+                    email: '{{ auth()->check() ? auth()->user()->email : "" }}',
+                }
+            });
+            
+            if (pmError) {
+                $('#subscription-card-errors').text(pmError.message).show();
+                submitBtn.prop('disabled', false);
+                submitBtn.find('div').text(originalText);
+                return;
+            }
+            
+            // Step 2: Create subscription with payment method
+            var subscriptionResponse = await $.ajax({
+                url: '{{ route("subscription.createFromTrial") }}',
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                    'Content-Type': 'application/json'
+                },
+                data: JSON.stringify({
+                    package_id: selectedSubscriptionData.packageId,
+                    subscription_type: selectedSubscriptionData.subscriptionType,
+                    payment_method_id: paymentMethod.id
+                })
+            });
+            
+            if (subscriptionResponse.error) {
+                throw new Error(subscriptionResponse.error);
+            }
+            
+            // Step 3: If client_secret is returned, confirm payment/setup (SCA required)
+            if (subscriptionResponse.client_secret) {
+                var result;
+                // Determine intent type from client_secret format or response
+                if (subscriptionResponse.client_secret.startsWith('seti_')) {
+                    // Setup intent
+                    result = await window.stripe.confirmCardSetup(subscriptionResponse.client_secret, {
+                        payment_method: paymentMethod.id
+                    });
+                } else {
+                    // Payment intent
+                    result = await window.stripe.confirmCardPayment(subscriptionResponse.client_secret, {
+                        payment_method: paymentMethod.id
+                    });
+                }
+                
+                if (result.error) {
+                    $('#subscription-card-errors').text(result.error.message).show();
+                    submitBtn.prop('disabled', false);
+                    submitBtn.find('div').text(originalText);
+                    return;
+                }
+            }
+            
+            // Step 4: Set default payment method on subscription
+            if (subscriptionResponse.subscription_id) {
+                try {
+                    await $.ajax({
+                        url: '{{ route("stripe.set.default.payment") }}',
+                        method: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                            'Content-Type': 'application/json'
+                        },
+                        data: JSON.stringify({
+                            subscription_id: subscriptionResponse.subscription_id,
+                            payment_method_id: paymentMethod.id
+                        })
+                    });
+                } catch (err) {
+                    console.error('Failed to set default payment method:', err);
+                    // Continue anyway - webhook will handle it
+                }
+            }
+            
+            // Step 5: Success - reload page
+            alert('Subscription created successfully!');
+            $('#subscription-card-modal').modal('hide');
+            window.location.reload();
+            
+        } catch (error) {
+            console.error('Subscription error:', error);
+            var errorMsg = 'Failed to create subscription';
+            if (error.responseJSON && error.responseJSON.error) {
+                errorMsg = error.responseJSON.error;
+            } else if (error.message) {
+                errorMsg = error.message;
+            }
+            $('#subscription-card-errors').text(errorMsg).show();
+            submitBtn.prop('disabled', false);
+            submitBtn.find('div').text(originalText);
+        }
+    }
+
+
     function loadSubscriptionData() {
         @if(config('database.connections.saleprosaas_landlord'))
         $.ajax({
@@ -1882,17 +2389,17 @@
     });
 
     // Prevent clicks inside modal dialog/content from closing the modal
-    $(document).on('click', '#powertranz-integration-modal .modal-dialog, #cancel-subscription-modal .modal-dialog, #add-card-modal .modal-dialog', function(e) {
+    $(document).on('click', '#powertranz-integration-modal .modal-dialog, #cancel-subscription-modal .modal-dialog, #add-card-modal .modal-dialog, #subscription-card-modal .modal-dialog', function(e) {
         e.stopPropagation();
     });
 
     // Prevent clicks inside modal content div from closing the modal
-    $(document).on('click', '#powertranz-integration-modal .modal-dialog > div, #cancel-subscription-modal .modal-dialog > div, #add-card-modal .modal-dialog > div, #add-card-modal .modal-content-wrapper', function(e) {
+    $(document).on('click', '#powertranz-integration-modal .modal-dialog > div, #cancel-subscription-modal .modal-dialog > div, #add-card-modal .modal-dialog > div, #add-card-modal .modal-content-wrapper, #subscription-card-modal .modal-dialog > div, #subscription-card-modal .modal-content-wrapper', function(e) {
         e.stopPropagation();
     });
     
-    // For add-card-modal, ensure all elements are interactive (don't stop propagation on focus/input events)
-    $(document).on('mousedown click', '#add-card-modal .modal-content-wrapper, #add-card-modal .modal-content-wrapper *', function(e) {
+    // For add-card-modal and subscription-card-modal, ensure all elements are interactive (don't stop propagation on focus/input events)
+    $(document).on('mousedown click', '#add-card-modal .modal-content-wrapper, #add-card-modal .modal-content-wrapper *, #subscription-card-modal .modal-content-wrapper, #subscription-card-modal .modal-content-wrapper *', function(e) {
         // Only stop propagation to prevent modal close, but allow normal interactions
         if ($(e.target).closest('[data-dismiss="modal"]').length === 0) {
             e.stopPropagation();
@@ -2184,6 +2691,8 @@
         }
 
         var stripe = Stripe(stripePublishableKey);
+        // Make stripe globally accessible for subscription functions
+        window.stripe = stripe;
         var elements = stripe.elements();
         var cardElement = null;
         var cardsLoaded = false;
@@ -2274,7 +2783,7 @@
             var expiryYear = String(card.card.exp_year).slice(-2);
 
             var cardHtml = `
-                <div class="payment-card-item" data-card-id="${card.id}" style="display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 12px; border: 1px solid #E5E7EB; background: #FFF;">
+                <div class="payment-card-item ${isDefault ? 'card-default' : ''}" data-card-id="${card.id}" data-default="${isDefault}" style="display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 12px; border: 1px solid #E5E7EB; background: #FFF;">
                     <div style="width: 48px; height: 32px; background: #F9FAFB; border-radius: 6px; display: flex; align-items: center; justify-content: center; outline: 1px #E5E7EB solid; outline-offset: -1px;">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             ${getCardBrandIcon(card.card.brand)}
@@ -2336,7 +2845,7 @@
         });
 
     // Initialize Stripe Elements when modal opens
-    $('#add-card-modal').on('shown.bs.modal', function() {
+        $('#add-card-modal').on('shown.bs.modal', function() {
         // Ensure modal and all its elements are clickable
         var $modal = $(this);
         $modal.css({
@@ -2346,6 +2855,39 @@
         $modal.find('.modal-dialog').css({
             'pointer-events': 'auto',
             'z-index': '1051'
+        });
+
+        $('#subscription-card-modal').on('shown.bs.modal', function() {
+            // Ensure subscription modal and all its elements are clickable
+            var $subModal = $(this);
+            $subModal.css({
+                'pointer-events': 'auto',
+                'z-index': '1060'
+            });
+            $subModal.find('.modal-dialog').css({
+                'pointer-events': 'auto',
+                'z-index': '1061'
+            });
+            $subModal.find('.modal-content-wrapper').css({
+                'pointer-events': 'auto',
+                'z-index': '1062'
+            });
+
+            // Force all child elements to be clickable
+            $subModal.find('*').css('pointer-events', 'auto');
+            $subModal.find('input, button, select, textarea, label, #subscription-card-element').css({
+                'pointer-events': 'auto',
+                'position': 'relative',
+                'z-index': '1063'
+            });
+
+            // Force the backdrop to not block interactions
+            setTimeout(function() {
+                $subModal.next('.modal-backdrop').css({
+                    'pointer-events': 'none',
+                    'z-index': '1059'
+                });
+            }, 50);
         });
         $modal.find('.modal-content-wrapper, .modal-content-wrapper *').css({
             'pointer-events': 'auto'
@@ -2437,7 +2979,7 @@
                         if (response.message) {
                             alert(response.message);
                         } else {
-                            alert('Card added successfully!');
+                        alert('Card added successfully!');
                         }
                     },
                     error: function(xhr, status, error) {

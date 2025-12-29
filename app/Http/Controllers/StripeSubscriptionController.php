@@ -14,13 +14,13 @@ class StripeSubscriptionController extends Controller
     {
         try {
             $validated = $request->validate([
-                'package_id' => 'required|exists:packages,id',
+                'package_id' => 'required',
                 'subscription_type' => 'required|in:weekly,monthly,yearly',
                 'email' => 'required|email',
                 'tenant_id' => 'nullable|string', // For existing tenants
             ]);
 
-            $package = Package::findOrFail($request->package_id);
+            $package = Package::on('saleprosaas_landlord')->findOrFail($request->package_id);
             
             // Determine which price ID to use based on subscription type
             $priceId = null;
@@ -852,7 +852,7 @@ class StripeSubscriptionController extends Controller
     private function updateTenantPackage($tenant, $packageId, $subscriptionType)
     {
         try {
-            $package = Package::find($packageId);
+            $package = Package::on('saleprosaas_landlord')->find($packageId);
             if (!$package) {
                 return;
             }
@@ -880,7 +880,7 @@ class StripeSubscriptionController extends Controller
             }
             
             // Get previous package permissions
-            $prevPackage = Package::find($tenant->package_id ?? null);
+            $prevPackage = Package::on('saleprosaas_landlord')->find($tenant->package_id ?? null);
             $prev_permission_ids = [];
             if ($prevPackage && !empty($prevPackage->permission_id)) {
                 $prev_permission_ids = explode(",", $prevPackage->permission_id);
@@ -919,6 +919,196 @@ class StripeSubscriptionController extends Controller
                 'package_id' => $packageId,
                 'error' => $e->getMessage()
             ]);
+        }
+    }
+
+    /**
+     * Create a paid subscription for a tenant currently on trial (or wanting to upgrade early).
+     * Uses an existing payment method (default or provided) and starts billing immediately.
+     */
+    public function createFromTrial(Request $request)
+    {
+        try {
+            // Validate input
+            $validated = $request->validate([
+                'package_id' => 'required',
+                'subscription_type' => 'required|in:weekly,monthly,yearly',
+                'payment_method_id' => 'nullable|string', // optional: will fallback to customer's default
+            ]);
+
+            if (!config('database.connections.saleprosaas_landlord') || !function_exists('tenant') || !tenant()) {
+                return response()->json([
+                    'error' => 'Subscription creation is only available for SaaS tenants'
+                ], 400);
+            }
+
+            \Stripe\Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
+
+            $tenant = tenant();
+            $userEmail = auth()->check() ? auth()->user()->email : ($tenant->email ?? null);
+
+            // Ensure we have a Stripe customer
+            if (!$tenant->stripe_customer_id) {
+                if (!$userEmail) {
+                    return response()->json([
+                        'error' => 'No email found to create Stripe customer'
+                    ], 400);
+                }
+
+                $customer = \Stripe\Customer::create([
+                    'email' => $userEmail,
+                    'metadata' => [
+                        'tenant_id' => $tenant->id,
+                    ],
+                ]);
+
+                $tenant->update([
+                    'stripe_customer_id' => $customer->id,
+                ]);
+            } else {
+                $customer = \Stripe\Customer::retrieve($tenant->stripe_customer_id);
+            }
+
+            // Resolve price ID from package + subscription_type
+            $package = \App\Models\landlord\Package::on('saleprosaas_landlord')->findOrFail($validated['package_id']);
+            $priceId = null;
+            switch ($validated['subscription_type']) {
+                case 'weekly':
+                    $priceId = $package->stripe_weekly_price_id;
+                    break;
+                case 'monthly':
+                    $priceId = $package->stripe_monthly_price_id;
+                    break;
+                case 'yearly':
+                    $priceId = $package->stripe_yearly_price_id;
+                    break;
+            }
+
+            if (empty($priceId)) {
+                return response()->json([
+                    'error' => 'Stripe price ID not configured for this package'
+                ], 400);
+            }
+
+            // Determine payment method to use
+            $defaultPaymentMethodId = $validated['payment_method_id'] ?? ($customer->invoice_settings->default_payment_method ?? null);
+
+            if (!$defaultPaymentMethodId) {
+                // Try to pick first available card
+                $paymentMethods = \Stripe\PaymentMethod::all([
+                    'customer' => $customer->id,
+                    'type' => 'card',
+                ]);
+                if (!empty($paymentMethods->data)) {
+                    $defaultPaymentMethodId = $paymentMethods->data[0]->id;
+                }
+            }
+
+            if (!$defaultPaymentMethodId) {
+                return response()->json([
+                    'error' => 'No payment method found. Please add a card first.'
+                ], 400);
+            }
+
+            // Ensure the payment method is attached to this customer
+            try {
+                $pm = \Stripe\PaymentMethod::retrieve($defaultPaymentMethodId);
+                if (empty($pm->customer) || $pm->customer !== $customer->id) {
+                    $pm->attach(['customer' => $customer->id]);
+                }
+            } catch (\Exception $e) {
+                return response()->json([
+                    'error' => 'Invalid payment method: ' . $e->getMessage()
+                ], 400);
+            }
+
+            // Create subscription that starts billing immediately (trial ends now)
+            $subscription = \Stripe\Subscription::create([
+                'customer' => $customer->id,
+                'items' => [[
+                    'price' => $priceId,
+                ]],
+                'default_payment_method' => $defaultPaymentMethodId,
+                'payment_behavior' => 'default_incomplete',
+                'collection_method' => 'charge_automatically',
+                'trial_end' => 'now', // end trial immediately and start paid
+                'expand' => ['latest_invoice.payment_intent'],
+                'metadata' => [
+                    'package_id' => $package->id,
+                    'package_name' => $package->name,
+                    'subscription_type' => $validated['subscription_type'],
+                    'tenant_id' => $tenant->id,
+                ],
+            ]);
+
+            // If payment intent requires confirmation, attempt to confirm
+            if (isset($subscription->latest_invoice->payment_intent)) {
+                $pi = $subscription->latest_invoice->payment_intent;
+                if ($pi->status === 'requires_confirmation') {
+                    try {
+                        $piObj = \Stripe\PaymentIntent::retrieve($pi->id);
+                        $piObj->confirm([
+                            'payment_method' => $defaultPaymentMethodId,
+                        ]);
+                    } catch (\Stripe\Exception\ApiErrorException $e) {
+                        // If confirmation fails, surface error but return subscription info
+                        return response()->json([
+                            'error' => 'Payment requires additional action: ' . $e->getMessage(),
+                            'subscription_id' => $subscription->id,
+                            'client_secret' => $pi->client_secret,
+                            'status' => $pi->status,
+                        ], 402);
+                    }
+                }
+            }
+
+            // Refresh subscription to get updated status/period end
+            $subscription = \Stripe\Subscription::retrieve($subscription->id);
+
+            // Update tenant with subscription info and expiry
+            $expiryDate = date('Y-m-d', $subscription->current_period_end);
+            $tenant->update([
+                'stripe_subscription_id' => $subscription->id,
+                'stripe_status' => $subscription->status,
+                'package_id' => $package->id,
+                'subscription_type' => $validated['subscription_type'],
+                'expiry_date' => $expiryDate,
+            ]);
+
+            // Update tenant general settings expiry_date
+            $tenant->run(function () use ($expiryDate) {
+                $generalSetting = \App\Models\GeneralSetting::latest()->first();
+                if ($generalSetting) {
+                    $generalSetting->update(['expiry_date' => $expiryDate]);
+                }
+            });
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Subscription created successfully',
+                'subscription_id' => $subscription->id,
+                'status' => $subscription->status,
+                'current_period_end' => $expiryDate,
+                'client_secret' => isset($subscription->latest_invoice->payment_intent->client_secret)
+                    ? $subscription->latest_invoice->payment_intent->client_secret
+                    : null,
+            ]);
+
+        } catch (\Stripe\Exception\ApiErrorException $e) {
+            \Log::error('Stripe API error in createFromTrial', [
+                'error' => $e->getMessage(),
+            ]);
+            return response()->json([
+                'error' => $e->getMessage()
+            ], 400);
+        } catch (\Exception $e) {
+            \Log::error('Error in createFromTrial', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+            return response()->json([
+                'error' => 'An error occurred: ' . $e->getMessage()
+            ], 500);
         }
     }
 }

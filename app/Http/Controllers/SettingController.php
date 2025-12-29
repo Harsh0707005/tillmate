@@ -373,8 +373,6 @@ class SettingController extends Controller
                 while ($row = mysqli_fetch_row($result)) {
                     $sqlScript .= "INSERT INTO $table VALUES(";
                     for ($j = 0; $j < $columnCount; $j ++) {
-                        $row[$j] = $row[$j];
-
                         if (isset($row[$j])) {
                             $sqlScript .= '"' . $row[$j] . '"';
                         } else {
@@ -838,7 +836,80 @@ class SettingController extends Controller
             $zones_array[$key]['zone'] = $zone;
             $zones_array[$key]['diff_from_GMT'] = 'UTC/GMT ' . date('P', $timestamp);
         }
-        return view('backend.setting.account_setting', compact('installUrl','lims_general_setting_data', 'lims_account_list', 'zones_array', 'lims_currency_list'));
+
+        // Get tenant subscription data for trial/subscription status
+        $tenant = null;
+        $package = null;
+        $isOnTrial = false;
+        $trialDaysRemaining = null;
+        $trialEndsAt = null;
+        $hasActiveSubscription = false;
+        $availablePackages = collect();
+
+        if(config('database.connections.saleprosaas_landlord') && function_exists('tenant') && tenant()) {
+            try {
+                $tenant = tenant();
+
+                // Get package information
+                $packageId = $tenant->package_id ?? $lims_general_setting_data->package_id ?? null;
+                if ($packageId) {
+                    $package = \App\Models\landlord\Package::on('saleprosaas_landlord')->find($packageId);
+
+                    // Determine trial status:
+                    // 1) Package marked as free trial, OR
+                    // 2) Tenant has a future expiry date and no paid subscription yet
+                    if ($tenant->expiry_date) {
+                        $expiryDate = \Carbon\Carbon::parse($tenant->expiry_date);
+                        $now = \Carbon\Carbon::now();
+
+                        if ($expiryDate->isFuture()) {
+                            $trialDaysRemaining = max(0, $now->diffInDays($expiryDate, false));
+                            $trialEndsAt = $expiryDate;
+                        }
+                    }
+
+                    if (
+                        ($package && $package->is_free_trial && ($trialDaysRemaining === null || $trialDaysRemaining >= 0))
+                        || (
+                            isset($trialDaysRemaining) && $trialDaysRemaining !== null && $trialDaysRemaining >= 0
+                            && (empty($tenant->stripe_subscription_id) || empty($tenant->stripe_status) || $tenant->stripe_status === 'trialing')
+                        )
+                    ) {
+                        $isOnTrial = true;
+                    }
+                }
+
+                // Check if has active Stripe subscription
+                if ($tenant->stripe_subscription_id && in_array($tenant->stripe_status, ['active', 'trialing'])) {
+                    $hasActiveSubscription = true;
+                    $isOnTrial = false; // If they have active subscription, they're not on trial
+                }
+
+                // Get all available packages for upgrade selection (show all active packages for trial users)
+                $availablePackages = \App\Models\landlord\Package::on('saleprosaas_landlord')
+                    ->where('is_active', true)
+                    ->orderBy('monthly_fee', 'asc')
+                    ->get();
+
+            } catch (\Exception $e) {
+                \Log::error('Error fetching tenant subscription data: ' . $e->getMessage());
+            }
+        }
+
+        return view('backend.setting.account_setting', compact(
+            'installUrl',
+            'lims_general_setting_data',
+            'lims_account_list',
+            'zones_array',
+            'lims_currency_list',
+            'tenant',
+            'package',
+            'isOnTrial',
+            'trialDaysRemaining',
+            'trialEndsAt',
+            'hasActiveSubscription',
+            'availablePackages'
+        ));
     }
 
     public function businessSettings()
@@ -1113,7 +1184,7 @@ class SettingController extends Controller
                     \Log::info('Attached payment method to customer when setting as default', [
                         'payment_method_id' => $request->payment_method_id,
                         'customer_id' => $tenant->stripe_customer_id,
-                    ]);
+            ]);
                 }
             } catch (\Stripe\Exception\ApiErrorException $e) {
                 return response()->json([
@@ -1124,9 +1195,9 @@ class SettingController extends Controller
             // Update subscription's default payment method FIRST (most critical for auto-renewal)
             if ($tenant->stripe_subscription_id) {
                 try {
-                    \Stripe\Subscription::update($tenant->stripe_subscription_id, [
-                        'default_payment_method' => $request->payment_method_id,
-                    ]);
+                \Stripe\Subscription::update($tenant->stripe_subscription_id, [
+                    'default_payment_method' => $request->payment_method_id,
+                ]);
                     \Log::info('Updated subscription default payment method', [
                         'subscription_id' => $tenant->stripe_subscription_id,
                         'payment_method_id' => $request->payment_method_id,

@@ -629,6 +629,9 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
                 Route::resource('invoice', InvoiceSettingController::class);
             });
 
+            // Subscription upgrade from trial (paid subscriptions)
+            Route::post('/subscription/create-from-trial', [\App\Http\Controllers\StripeSubscriptionController::class, 'createFromTrial'])->name('subscription.createFromTrial');
+
             // Help Center Routes
             Route::get('help-center', [HelpCenterController::class, 'index'])->name('help-center.index');
             Route::get('help-center/article/{articleId}', [HelpCenterController::class, 'show'])->name('help-center.show');
