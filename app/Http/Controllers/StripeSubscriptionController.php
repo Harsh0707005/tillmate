@@ -220,6 +220,11 @@ class StripeSubscriptionController extends Controller
                 $this->handleSetupIntentSucceeded($setupIntent);
                 break;
 
+            case 'invoice.created':
+                $invoice = $event->data->object;
+                $this->handleInvoiceCreated($invoice);
+                break;
+
             case 'invoice.payment_succeeded':
                 $invoice = $event->data->object;
                 $this->handlePaymentSucceeded($invoice);
@@ -389,16 +394,297 @@ class StripeSubscriptionController extends Controller
         \Log::info('Subscription canceled', ['subscription_id' => $subscription->id]);
     }
 
+    private function handleInvoiceCreated($invoice)
+    {
+        try {
+            \Stripe\Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
+            
+            // When an invoice is created (before payment), ensure default payment method is set
+            if (!empty($invoice->subscription)) {
+                $subscription = \Stripe\Subscription::retrieve($invoice->subscription);
+                
+                // CRITICAL: Always ensure subscription has a default payment method before payment attempt
+                // This is the most important safeguard for auto-renewal
+                $needsDefaultPaymentMethod = empty($subscription->default_payment_method);
+                
+                if ($needsDefaultPaymentMethod) {
+                    \Log::warning('Subscription missing default payment method before invoice payment', [
+                        'subscription_id' => $subscription->id,
+                        'invoice_id' => $invoice->id,
+                        'customer_id' => $subscription->customer,
+                    ]);
+                    
+                    // Priority 1: Get customer's default payment method
+                    $customer = \Stripe\Customer::retrieve($subscription->customer);
+                    $defaultPaymentMethodId = $customer->invoice_settings->default_payment_method ?? null;
+                    
+                    // Priority 2: If customer doesn't have default, get first available payment method
+                    if (!$defaultPaymentMethodId) {
+                        $paymentMethods = \Stripe\PaymentMethod::all([
+                            'customer' => $subscription->customer,
+                            'type' => 'card',
+                        ]);
+                        
+                        if (!empty($paymentMethods->data)) {
+                            // Find the first valid (non-expired) payment method
+                            foreach ($paymentMethods->data as $pm) {
+                                if (isset($pm->card)) {
+                                    $expYear = $pm->card->exp_year ?? 0;
+                                    $expMonth = $pm->card->exp_month ?? 0;
+                                    $currentYear = (int)date('Y');
+                                    $currentMonth = (int)date('n');
+                                    
+                                    // Check if card is not expired
+                                    if ($expYear > $currentYear || ($expYear == $currentYear && $expMonth >= $currentMonth)) {
+                                        $defaultPaymentMethodId = $pm->id;
+                                        break;
+                                    }
+                                }
+                            }
+                            
+                            // If no valid card found, use first one anyway (Stripe will handle expiry)
+                            if (!$defaultPaymentMethodId && !empty($paymentMethods->data)) {
+                                $defaultPaymentMethodId = $paymentMethods->data[0]->id;
+                            }
+                        }
+                    }
+                    
+                    // Set default payment method if we found one
+                    if ($defaultPaymentMethodId) {
+                        // Update subscription FIRST (most critical)
+                        \Stripe\Subscription::update($subscription->id, [
+                            'default_payment_method' => $defaultPaymentMethodId,
+                        ]);
+                        
+                        // Also update customer (for consistency)
+                        if (!$customer->invoice_settings->default_payment_method) {
+                            \Stripe\Customer::update($subscription->customer, [
+                                'invoice_settings' => [
+                                    'default_payment_method' => $defaultPaymentMethodId,
+                                ],
+                            ]);
+                        }
+                        
+                        \Log::info('Set default payment method on subscription before invoice payment', [
+                            'subscription_id' => $subscription->id,
+                            'payment_method_id' => $defaultPaymentMethodId,
+                            'invoice_id' => $invoice->id,
+                            'source' => $customer->invoice_settings->default_payment_method ? 'customer_default' : 'first_available',
+                        ]);
+                    } else {
+                        // CRITICAL: No payment methods available - this will cause payment failure
+                        \Log::error('CRITICAL: No payment methods available for subscription invoice - payment will fail', [
+                            'subscription_id' => $subscription->id,
+                            'invoice_id' => $invoice->id,
+                            'customer_id' => $subscription->customer,
+                            'amount_due' => $invoice->amount_due ?? 0,
+                        ]);
+                        
+                        // Find tenant and log for admin notification
+                        $tenant = Tenant::where('stripe_subscription_id', $subscription->id)
+                            ->orWhere('stripe_customer_id', $subscription->customer)
+                            ->first();
+                        
+                        if ($tenant) {
+                            \Log::error('Tenant will experience payment failure - no payment methods', [
+                                'tenant_id' => $tenant->id,
+                                'subscription_id' => $subscription->id,
+                            ]);
+                        }
+                    }
+                } else {
+                    // Verify the default payment method is still valid
+                    try {
+                        $pm = \Stripe\PaymentMethod::retrieve($subscription->default_payment_method);
+                        if (empty($pm->customer) || $pm->customer !== $subscription->customer) {
+                            // Payment method not attached to customer - this is a problem
+                            \Log::warning('Subscription default payment method not attached to customer', [
+                                'subscription_id' => $subscription->id,
+                                'payment_method_id' => $subscription->default_payment_method,
+                                'invoice_id' => $invoice->id,
+                            ]);
+                        }
+                    } catch (\Exception $e) {
+                        \Log::warning('Could not verify subscription default payment method', [
+                            'subscription_id' => $subscription->id,
+                            'payment_method_id' => $subscription->default_payment_method,
+                            'error' => $e->getMessage(),
+                        ]);
+                    }
+                }
+            }
+        } catch (\Exception $e) {
+            \Log::error('Failed to handle invoice created', [
+                'invoice_id' => $invoice->id ?? 'unknown',
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+        }
+    }
+
     private function handlePaymentSucceeded($invoice)
     {
-        \Log::info('Payment succeeded', ['invoice_id' => $invoice->id]);
-        // You can add payment record creation here if needed
+        try {
+            \Stripe\Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
+            
+            \Log::info('Payment succeeded', [
+                'invoice_id' => $invoice->id,
+                'customer' => $invoice->customer,
+                'subscription' => $invoice->subscription ?? 'none',
+                'amount_paid' => $invoice->amount_paid,
+            ]);
+
+            // If this invoice is for a subscription, update tenant expiry date
+            if (!empty($invoice->subscription)) {
+                $subscription = \Stripe\Subscription::retrieve($invoice->subscription);
+                
+                // Find tenant by customer ID or subscription ID
+                $tenant = Tenant::where('stripe_customer_id', $invoice->customer)
+                    ->orWhere('stripe_subscription_id', $invoice->subscription)
+                    ->first();
+
+                if ($tenant) {
+                    // Update tenant expiry date based on subscription period end
+                    $expiryDate = date('Y-m-d', $subscription->current_period_end);
+                    
+                    $updateData = [
+                        'expiry_date' => $expiryDate,
+                        'stripe_status' => $subscription->status,
+                    ];
+                    
+                    // Update package info from subscription metadata if available
+                    if (!empty($subscription->metadata->package_id)) {
+                        $updateData['package_id'] = $subscription->metadata->package_id;
+                    }
+                    if (!empty($subscription->metadata->subscription_type)) {
+                        $updateData['subscription_type'] = $subscription->metadata->subscription_type;
+                    }
+                    
+                    $tenant->update($updateData);
+                    
+                    // Also update general_settings expiry_date in tenant database
+                    $tenant->run(function () use ($expiryDate) {
+                        $generalSetting = \App\Models\GeneralSetting::latest()->first();
+                        if ($generalSetting) {
+                            $generalSetting->update(['expiry_date' => $expiryDate]);
+                        }
+                    });
+                    
+                    \Log::info('Tenant subscription renewed via auto-payment', [
+                        'tenant_id' => $tenant->id,
+                        'expiry_date' => $expiryDate,
+                        'subscription_id' => $subscription->id,
+                    ]);
+                }
+            }
+        } catch (\Exception $e) {
+            \Log::error('Failed to handle payment succeeded', [
+                'invoice_id' => $invoice->id ?? 'unknown',
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+        }
     }
 
     private function handlePaymentFailed($invoice)
     {
-        \Log::warning('Payment failed', ['invoice_id' => $invoice->id]);
-        // You can add notification logic here
+        try {
+            \Stripe\Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
+            
+            \Log::warning('Payment failed', [
+                'invoice_id' => $invoice->id,
+                'customer' => $invoice->customer,
+                'subscription' => $invoice->subscription ?? 'none',
+                'amount_due' => $invoice->amount_due,
+                'attempt_count' => $invoice->attempt_count ?? 0,
+            ]);
+
+            // If this invoice is for a subscription, handle the failure
+            if (!empty($invoice->subscription)) {
+                $subscription = \Stripe\Subscription::retrieve($invoice->subscription);
+                
+                // Find tenant by customer ID or subscription ID
+                $tenant = Tenant::where('stripe_customer_id', $invoice->customer)
+                    ->orWhere('stripe_subscription_id', $invoice->subscription)
+                    ->first();
+
+                if ($tenant) {
+                    // Check if subscription is past_due or unpaid
+                    if (in_array($subscription->status, ['past_due', 'unpaid'])) {
+                        // Update tenant status
+                        $tenant->update([
+                            'stripe_status' => $subscription->status,
+                        ]);
+                        
+                        \Log::warning('Subscription payment failed - tenant status updated', [
+                            'tenant_id' => $tenant->id,
+                            'subscription_id' => $subscription->id,
+                            'status' => $subscription->status,
+                            'attempt_count' => $invoice->attempt_count ?? 0,
+                        ]);
+                        
+                        // TODO: Send notification email to tenant about payment failure
+                        // You can add email notification logic here
+                    }
+                    
+                    // If payment failed and subscription will be canceled, try to use another payment method
+                    if ($subscription->status === 'unpaid' && $invoice->attempt_count >= 3) {
+                        // Get all payment methods for this customer
+                        $paymentMethods = \Stripe\PaymentMethod::all([
+                            'customer' => $invoice->customer,
+                            'type' => 'card',
+                        ]);
+                        
+                        // Try to find another payment method that's not the current default
+                        $currentDefault = $subscription->default_payment_method ?? null;
+                        $alternativePaymentMethod = null;
+                        
+                        foreach ($paymentMethods->data as $pm) {
+                            if ($pm->id !== $currentDefault) {
+                                $alternativePaymentMethod = $pm->id;
+                                break;
+                            }
+                        }
+                        
+                        // If we found an alternative, try to update subscription
+                        if ($alternativePaymentMethod) {
+                            try {
+                                \Stripe\Subscription::update($subscription->id, [
+                                    'default_payment_method' => $alternativePaymentMethod,
+                                ]);
+                                
+                                \Stripe\Customer::update($invoice->customer, [
+                                    'invoice_settings' => [
+                                        'default_payment_method' => $alternativePaymentMethod,
+                                    ],
+                                ]);
+                                
+                                // Retry the invoice payment
+                                $invoiceObj = \Stripe\Invoice::retrieve($invoice->id);
+                                $invoiceObj->pay();
+                                
+                                \Log::info('Retried payment with alternative payment method', [
+                                    'tenant_id' => $tenant->id,
+                                    'subscription_id' => $subscription->id,
+                                    'payment_method_id' => $alternativePaymentMethod,
+                                ]);
+                            } catch (\Exception $e) {
+                                \Log::error('Failed to retry payment with alternative method', [
+                                    'tenant_id' => $tenant->id,
+                                    'error' => $e->getMessage(),
+                                ]);
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (\Exception $e) {
+            \Log::error('Failed to handle payment failed', [
+                'invoice_id' => $invoice->id ?? 'unknown',
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+        }
     }
 
     private function handleSetupIntentSucceeded($setupIntent)
@@ -466,11 +752,43 @@ class StripeSubscriptionController extends Controller
             
             \Stripe\Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
             
-            // Set default payment method
+            // Retrieve subscription to get customer ID
+            $subscription = \Stripe\Subscription::retrieve($request->subscription_id);
+            
+            // Ensure payment method is attached to customer
+            try {
+                $paymentMethod = \Stripe\PaymentMethod::retrieve($request->payment_method_id);
+                if (empty($paymentMethod->customer) || $paymentMethod->customer !== $subscription->customer) {
+                    // Attach payment method to customer if not already attached
+                    $paymentMethod->attach(['customer' => $subscription->customer]);
+                    \Log::info('Attached payment method to customer during subscription confirmation', [
+                        'payment_method_id' => $request->payment_method_id,
+                        'customer_id' => $subscription->customer,
+                    ]);
+                }
+            } catch (\Exception $e) {
+                \Log::warning('Failed to attach payment method to customer', [
+                    'payment_method_id' => $request->payment_method_id,
+                    'error' => $e->getMessage(),
+                ]);
+                // Continue anyway - payment method might already be attached
+            }
+            
+            // Set default payment method on subscription FIRST (most important)
             $subscription = \Stripe\Subscription::update(
                 $request->subscription_id,
                 [
                     'default_payment_method' => $request->payment_method_id,
+                ]
+            );
+            
+            // Update customer default payment method (for future invoices)
+            \Stripe\Customer::update(
+                $subscription->customer,
+                [
+                    'invoice_settings' => [
+                        'default_payment_method' => $request->payment_method_id,
+                    ],
                 ]
             );
             
@@ -482,19 +800,16 @@ class StripeSubscriptionController extends Controller
                 }
             }
             
-            // Update customer default payment method
-            \Stripe\Customer::update(
-                $subscription->customer,
-                [
-                    'invoice_settings' => [
-                        'default_payment_method' => $request->payment_method_id,
-                    ],
-                ]
-            );
-            
             // Update tenant package and permissions
             $tenant = Tenant::find($request->tenant_id);
             if ($tenant) {
+                // Update tenant with subscription info
+                $tenant->update([
+                    'stripe_customer_id' => $subscription->customer,
+                    'stripe_subscription_id' => $subscription->id,
+                    'stripe_status' => $subscription->status,
+                ]);
+                
                 $packageId = $subscription->metadata->package_id ?? null;
                 $subscriptionType = $subscription->metadata->subscription_type ?? null;
                 
@@ -503,6 +818,12 @@ class StripeSubscriptionController extends Controller
                 }
             }
             
+            \Log::info('Subscription confirmed with default payment method set', [
+                'subscription_id' => $subscription->id,
+                'payment_method_id' => $request->payment_method_id,
+                'tenant_id' => $request->tenant_id,
+            ]);
+            
             return response()->json([
                 'success' => true,
                 'message' => 'Subscription confirmed successfully',
@@ -510,10 +831,18 @@ class StripeSubscriptionController extends Controller
             ]);
             
         } catch (\Stripe\Exception\ApiErrorException $e) {
+            \Log::error('Stripe API error in confirmSubscription', [
+                'error' => $e->getMessage(),
+                'subscription_id' => $request->subscription_id ?? 'unknown',
+            ]);
             return response()->json([
                 'error' => $e->getMessage()
             ], 400);
         } catch (\Exception $e) {
+            \Log::error('Error in confirmSubscription', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
             return response()->json([
                 'error' => 'An error occurred: ' . $e->getMessage()
             ], 500);

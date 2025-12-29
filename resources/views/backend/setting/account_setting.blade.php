@@ -266,6 +266,60 @@
     #cancel-settings-btn:hover {
         background: #F9FAFB !important;
     }
+    
+    /* Add Card Modal Styling - Ensure it's clickable */
+    #add-card-modal {
+        z-index: 1050 !important;
+    }
+
+    #add-card-modal.show {
+        z-index: 1050 !important;
+        pointer-events: auto !important;
+    }
+
+    #add-card-modal .modal-dialog {
+        z-index: 1051 !important;
+        position: relative;
+        pointer-events: auto !important;
+    }
+
+    #add-card-modal .modal-content-wrapper {
+        position: relative;
+        z-index: 1052 !important;
+        pointer-events: auto !important;
+        background: #FFF;
+    }
+
+    /* Ensure all interactive elements are clickable */
+    #add-card-modal input,
+    #add-card-modal button,
+    #add-card-modal select,
+    #add-card-modal textarea,
+    #add-card-modal form,
+    #add-card-modal label,
+    #add-card-modal #card-element,
+    #add-card-modal .modal-content-wrapper,
+    #add-card-modal .modal-content-wrapper * {
+        pointer-events: auto !important;
+        position: relative;
+    }
+    
+    /* Ensure modal backdrop doesn't block interactions - backdrop should be below modal */
+    body.modal-open #add-card-modal ~ .modal-backdrop,
+    #add-card-modal + .modal-backdrop {
+        z-index: 1049 !important;
+    }
+    
+    /* Make sure modal content is above backdrop */
+    #add-card-modal.show .modal-dialog {
+        z-index: 1051 !important;
+        pointer-events: auto !important;
+    }
+    
+    #add-card-modal.show .modal-content-wrapper {
+        z-index: 1052 !important;
+        pointer-events: auto !important;
+    }
 </style>
 @endpush
 
@@ -897,7 +951,32 @@
                         </div>
                     </div>
                 </div>
-                
+
+                <!-- Payment Methods Card -->
+                <div id="payment-method-container" style="align-self: stretch; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; display: flex;">
+                    <div style="padding: 16px; border-bottom: 1px solid #E5E7EB; display: flex; justify-content: space-between; align-items: center;">
+                        <div style="color: black; font-size: 16px; font-family: Geist, sans-serif; font-weight: 600; line-height: 19.20px; word-wrap: break-word">Payment Methods</div>
+                        <button id="add-card-btn" style="display: flex; padding: 8px 12px; align-items: center; gap: 6px; border-radius: 8px; border: 1px solid #E5E7EB; background: white; cursor: pointer; transition: all 0.2s ease;">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 3.33333V12.6667" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M3.33333 8H12.6667" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span style="color: #030712; font-size: 14px; font-family: Geist, sans-serif; font-weight: 500;">Add Card</span>
+                        </button>
+                    </div>
+                    <div style="padding: 20px;">
+                        <div id="cards-loading" style="text-align: center; padding: 20px;">
+                            <div style="color: #6A7282; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400;">Loading payment methods...</div>
+                        </div>
+                        <div id="cards-error" style="display: none; text-align: center; padding: 20px;">
+                            <div style="color: #D54033; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400;" id="cards-error-message">No payment methods found</div>
+                        </div>
+                        <div id="cards-list" style="display: none; flex-direction: column; gap: 12px;">
+                            <!-- Cards will be dynamically added here -->
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Danger Zone -->
                 <div id="danger-zone-container" style="align-self: stretch; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; display: flex;">
                     <!-- Danger Zone Header (Clickable) -->
@@ -1123,6 +1202,56 @@
     </div>
 </div>
 
+<!-- Add Card Modal -->
+<div id="add-card-modal" tabindex="-1" role="dialog" aria-labelledby="addCardModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false" class="modal fade text-left">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 500px;">
+        <div class="modal-content-wrapper" style="display: flex; flex-direction: column; align-items: flex-start; border-radius: 16px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 24px 48px 0 rgba(17, 12, 34, 0.12), 0 8px 16px 0 rgba(17, 12, 34, 0.08); width: 100%;">
+
+            <!-- Modal Header -->
+            <div style="display: flex; padding: 24px; align-items: center; gap: 16px; align-self: stretch; border-bottom: 1px solid #E5E7EB;">
+                <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex: 1 0 0;">
+                    <div style="color: #030712; font-family: 'Public Sans', sans-serif; font-size: 20px; font-style: normal; font-weight: 600; line-height: normal; letter-spacing: -0.2px;">Add New Card</div>
+                    <div style="color: #6A7282; font-family: 'Public Sans', sans-serif; font-size: 14px; font-style: normal; font-weight: 400; line-height: 21px;">Add a payment method for your subscription</div>
+                </div>
+                <button type="button" data-dismiss="modal" aria-label="Close" style="display: flex; width: 32px; height: 32px; justify-content: center; align-items: center; border-radius: 8px; border: 1px solid #E5E7EB; background: #FFF; cursor: pointer;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div style="display: flex; padding: 24px; flex-direction: column; align-items: flex-start; gap: 20px; align-self: stretch;">
+                <form id="add-card-form" style="width: 100%; display: flex; flex-direction: column; gap: 16px;">
+                    <!-- Card Element Container -->
+                    <div style="display: flex; flex-direction: column; gap: 6px;">
+                        <label style="color: #030712; font-family: Geist, sans-serif; font-size: 14px; font-weight: 500;">Card Information</label>
+                        <div id="card-element" style="padding: 12px; border-radius: 8px; border: 1px solid #E5E7EB; background: #FFF;"></div>
+                        <div id="card-errors" style="color: #D54033; font-size: 12px; font-family: Geist, sans-serif; margin-top: 4px; display: none;"></div>
+                    </div>
+
+                    <!-- Set as Default Checkbox -->
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <input type="checkbox" id="set-as-default" style="width: 16px; height: 16px; cursor: pointer;">
+                        <label for="set-as-default" style="color: #030712; font-family: Geist, sans-serif; font-size: 14px; font-weight: 400; cursor: pointer; margin: 0;">Set as default payment method</label>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Modal Footer -->
+            <div style="display: flex; padding: 24px; align-items: flex-start; gap: 12px; align-self: stretch; border-top: 1px solid #E5E7EB;">
+                <button type="button" data-dismiss="modal" style="display: flex; height: 40px; padding: 0 20px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; cursor: pointer;">
+                    <span style="color: #030712; font-family: 'Public Sans', sans-serif; font-size: 14px; font-weight: 500;">Cancel</span>
+                </button>
+                <button type="button" id="submit-card-btn" style="display: flex; height: 40px; padding: 0 20px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 10px; background: #2196F3; cursor: pointer; border: none;">
+                    <span style="color: #FFF; font-family: 'Public Sans', sans-serif; font-size: 14px; font-weight: 500;">Add Card</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Powertranz Integration Modal -->
 <div id="powertranz-integration-modal" tabindex="-1" role="dialog" aria-labelledby="powertranzModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false" class="modal fade text-left" style="z-index: 99999 !important;">
     <div role="document" class="modal-dialog modal-dialog-centered" style="z-index: 99999 !important; pointer-events: auto !important;">
@@ -1244,6 +1373,7 @@
 
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://js.stripe.com/v3/"></script>
 <script type="text/javascript">
     $("ul#setting").siblings('a').attr('aria-expanded','true');
     $("ul#setting").addClass("show");
@@ -1752,18 +1882,21 @@
     });
 
     // Prevent clicks inside modal dialog/content from closing the modal
-    $(document).on('click', '#powertranz-integration-modal .modal-dialog, #cancel-subscription-modal .modal-dialog', function(e) {
+    $(document).on('click', '#powertranz-integration-modal .modal-dialog, #cancel-subscription-modal .modal-dialog, #add-card-modal .modal-dialog', function(e) {
         e.stopPropagation();
     });
-    
+
     // Prevent clicks inside modal content div from closing the modal
-    $(document).on('click', '#powertranz-integration-modal .modal-dialog > div, #cancel-subscription-modal .modal-dialog > div', function(e) {
+    $(document).on('click', '#powertranz-integration-modal .modal-dialog > div, #cancel-subscription-modal .modal-dialog > div, #add-card-modal .modal-dialog > div, #add-card-modal .modal-content-wrapper', function(e) {
         e.stopPropagation();
     });
     
-    // Prevent clicks on inputs, buttons, and other interactive elements from closing modal
-    $(document).on('click', '#powertranz-integration-modal input, #powertranz-integration-modal button, #powertranz-integration-modal textarea, #powertranz-integration-modal select, #cancel-subscription-modal input, #cancel-subscription-modal button, #cancel-subscription-modal textarea, #cancel-subscription-modal select', function(e) {
-        e.stopPropagation();
+    // For add-card-modal, ensure all elements are interactive (don't stop propagation on focus/input events)
+    $(document).on('mousedown click', '#add-card-modal .modal-content-wrapper, #add-card-modal .modal-content-wrapper *', function(e) {
+        // Only stop propagation to prevent modal close, but allow normal interactions
+        if ($(e.target).closest('[data-dismiss="modal"]').length === 0) {
+            e.stopPropagation();
+        }
     });
     
     // Copy form values to modal form when modal is shown
@@ -2032,5 +2165,436 @@
             });
         }
     });
+
+    // Stripe Payment Methods Management
+    @if(config('database.connections.saleprosaas_landlord'))
+    $(document).ready(function() {
+        console.log('Initializing Stripe payment methods...');
+
+        var stripePublishableKey = '{{ $lims_general_setting_data->stripe_public_key ?? env("STRIPE_PUBLIC_KEY") }}';
+        console.log('Stripe key loaded:', stripePublishableKey ? 'Yes' : 'No');
+        console.log('Stripe key value:', stripePublishableKey);
+
+        if (!stripePublishableKey) {
+            console.error('Stripe publishable key not found');
+            $('#cards-loading').hide();
+            $('#cards-error').show();
+            $('#cards-error-message').text('Stripe configuration error. Please contact support.');
+            return;
+        }
+
+        var stripe = Stripe(stripePublishableKey);
+        var elements = stripe.elements();
+        var cardElement = null;
+        var cardsLoaded = false;
+
+        // Helper function to get card brand icon
+        function getCardBrandIcon(brand) {
+            if (brand.toLowerCase() === 'visa') {
+                return '<rect x="2" y="6" width="20" height="12" rx="2" stroke="#1434CB" stroke-width="2"/><path d="M2 10H22" stroke="#1434CB" stroke-width="2"/>';
+            } else if (brand.toLowerCase() === 'mastercard') {
+                return '<circle cx="10" cy="12" r="5" fill="#EB001B"/><circle cx="14" cy="12" r="5" fill="#F79E1B"/>';
+            } else if (brand.toLowerCase() === 'amex') {
+                return '<rect x="2" y="6" width="20" height="12" rx="2" stroke="#006FCF" stroke-width="2"/><path d="M2 10H22" stroke="#006FCF" stroke-width="2"/>';
+            } else {
+                return '<rect x="2" y="6" width="20" height="12" rx="2" stroke="#6A7282" stroke-width="2"/><path d="M2 10H22" stroke="#6A7282" stroke-width="2"/>';
+            }
+        }
+
+        // Load all payment methods
+        function loadAllCards() {
+            console.log('Loading payment methods...');
+            $.ajax({
+                url: '{{ route("setting.listPaymentMethods") }}',
+                type: 'GET',
+                success: function(response) {
+                    console.log('Payment methods loaded:', response);
+                    $('#cards-loading').hide();
+
+                if (response.payment_methods && response.payment_methods.length > 0) {
+                    $('#cards-list').show();
+                    $('#cards-error').hide();
+                    renderCards(response.payment_methods, response.default_payment_method_id);
+                } else {
+                    $('#cards-error').show();
+                    $('#cards-error-message').text('No payment methods found. Add a card to get started.');
+                }
+            },
+            error: function(xhr) {
+                console.error('Error loading payment methods:', xhr);
+                $('#cards-loading').hide();
+                
+                // Handle 404 - No Stripe customer (this is okay, user can add first card)
+                if (xhr.status === 404) {
+                    $('#cards-list').hide();
+                    $('#cards-error').show();
+                    var errorMsg = 'No payment methods found. Add a card to get started.';
+                    if (xhr.responseJSON && xhr.responseJSON.error) {
+                        // If it's specifically about no customer, show friendly message
+                        if (xhr.responseJSON.error.includes('No Stripe customer')) {
+                            errorMsg = 'No payment methods found. Add your first card to get started.';
+                        } else {
+                            errorMsg = xhr.responseJSON.error;
+                        }
+                    }
+                    $('#cards-error-message').text(errorMsg);
+                } else {
+                    // Other errors
+                    $('#cards-error').show();
+                    var errorMsg = 'Failed to load payment methods';
+                    if (xhr.responseJSON && xhr.responseJSON.error) {
+                        errorMsg = xhr.responseJSON.error;
+                    } else if (xhr.responseText) {
+                        try {
+                            var errorData = JSON.parse(xhr.responseText);
+                            if (errorData.error) {
+                                errorMsg = errorData.error;
+                            } else if (errorData.message) {
+                                errorMsg = errorData.message;
+                            }
+                        } catch(e) {
+                            // Keep default message
+                        }
+                    }
+                    $('#cards-error-message').text(errorMsg);
+                }
+            }
+            });
+        }
+
+        // Render cards list
+        function renderCards(cards, defaultId) {
+            console.log('Rendering', cards.length, 'cards');
+        var cardsList = $('#cards-list');
+        cardsList.empty();
+
+        cards.forEach(function(card) {
+            var isDefault = card.id === defaultId;
+            var expiryMonth = String(card.card.exp_month).padStart(2, '0');
+            var expiryYear = String(card.card.exp_year).slice(-2);
+
+            var cardHtml = `
+                <div class="payment-card-item" data-card-id="${card.id}" style="display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 12px; border: 1px solid #E5E7EB; background: #FFF;">
+                    <div style="width: 48px; height: 32px; background: #F9FAFB; border-radius: 6px; display: flex; align-items: center; justify-content: center; outline: 1px #E5E7EB solid; outline-offset: -1px;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            ${getCardBrandIcon(card.card.brand)}
+                        </svg>
+                    </div>
+
+                    <div style="flex: 1;">
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                            <span style="color: #030712; font-size: 14px; font-family: Geist, sans-serif; font-weight: 600; text-transform: capitalize;">${card.card.brand}</span>
+                            <span style="color: #6A7282; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400;">ending in</span>
+                            <span style="color: #030712; font-size: 14px; font-family: Geist, sans-serif; font-weight: 600;">${card.card.last4}</span>
+                        </div>
+                        <div style="color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400;">
+                            Expires ${expiryMonth}/${expiryYear}
+                        </div>
+                    </div>
+
+                    ${isDefault ? `
+                        <div style="padding: 4px 8px; background: #ECFDF5; border-radius: 4px;">
+                            <span style="color: #059669; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500;">Default</span>
+                        </div>
+                    ` : `
+                        <button class="set-default-card-btn" data-card-id="${card.id}" style="display: flex; padding: 6px 12px; align-items: center; gap: 6px; border-radius: 6px; border: 1px solid #E5E7EB; background: white; cursor: pointer; transition: all 0.2s ease;">
+                            <span style="color: #030712; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500;">Set as Default</span>
+                        </button>
+                    `}
+
+                    ${!isDefault ? `
+                        <button class="remove-card-btn" data-card-id="${card.id}" style="display: flex; width: 32px; height: 32px; justify-content: center; align-items: center; border-radius: 6px; border: 1px solid #E5E7EB; background: white; cursor: pointer; transition: all 0.2s ease;">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 4L4 12" stroke="#D54033" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M4 4L12 12" stroke="#D54033" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    ` : ''}
+                </div>
+            `;
+
+            cardsList.append(cardHtml);
+            });
+        }
+
+        // Open Add Card Modal
+        $('#add-card-btn').on('click', function() {
+            console.log('Add card button clicked');
+            $('#add-card-modal').modal({
+                backdrop: 'static',
+                keyboard: false,
+                show: true
+            });
+            
+            // Ensure modal is interactive after opening
+            setTimeout(function() {
+                $('#add-card-modal').css('pointer-events', 'auto');
+                $('#add-card-modal .modal-dialog').css('pointer-events', 'auto');
+                $('#add-card-modal .modal-content-wrapper').css('pointer-events', 'auto');
+                $('#add-card-modal .modal-content-wrapper *').css('pointer-events', 'auto');
+            }, 100);
+        });
+
+    // Initialize Stripe Elements when modal opens
+    $('#add-card-modal').on('shown.bs.modal', function() {
+        // Ensure modal and all its elements are clickable
+        var $modal = $(this);
+        $modal.css({
+            'pointer-events': 'auto',
+            'z-index': '1050'
+        });
+        $modal.find('.modal-dialog').css({
+            'pointer-events': 'auto',
+            'z-index': '1051'
+        });
+        $modal.find('.modal-content-wrapper, .modal-content-wrapper *').css({
+            'pointer-events': 'auto'
+        });
+        
+        if (!cardElement) {
+            cardElement = elements.create('card', {
+                style: {
+                    base: {
+                        fontSize: '14px',
+                        color: '#030712',
+                        fontFamily: 'Geist, sans-serif',
+                        '::placeholder': {
+                            color: '#6A7282',
+                        },
+                    },
+                    invalid: {
+                        color: '#D54033',
+                    },
+                },
+            });
+            cardElement.mount('#card-element');
+
+            cardElement.on('change', function(event) {
+                var displayError = $('#card-errors');
+                if (event.error) {
+                    displayError.text(event.error.message).show();
+                } else {
+                    displayError.hide();
+                }
+            });
+        }
+    });
+
+    // Reset modal on close
+    $('#add-card-modal').on('hidden.bs.modal', function() {
+        if (cardElement) {
+            cardElement.clear();
+        }
+        $('#card-errors').hide();
+        $('#set-as-default').prop('checked', false);
+        $('#submit-card-btn span').text('Add Card');
+        $('#submit-card-btn').prop('disabled', false);
+    });
+
+    // Submit Card
+    $('#submit-card-btn').on('click', function() {
+        var btn = $(this);
+        var btnText = btn.find('span');
+        var originalText = btnText.text();
+
+        btnText.text('Processing...');
+        btn.prop('disabled', true);
+
+        stripe.createPaymentMethod({
+            type: 'card',
+            card: cardElement,
+        }).then(function(result) {
+            if (result.error) {
+                $('#card-errors').text(result.error.message).show();
+                btnText.text(originalText);
+                btn.prop('disabled', false);
+            } else {
+                // Get checkbox value - send as 1 or 0 for Laravel boolean validation
+                var setAsDefault = $('#set-as-default').is(':checked') ? 1 : 0;
+                
+                // Prepare data
+                var requestData = {
+                    payment_method_id: result.paymentMethod.id,
+                    set_as_default: setAsDefault,
+                    _token: '{{ csrf_token() }}'
+                };
+                
+                console.log('Sending payment method data:', requestData);
+                
+                // Send payment method to server
+                $.ajax({
+                    url: '{{ route("setting.addPaymentMethod") }}',
+                    type: 'POST',
+                    data: requestData,
+                    traditional: true, // Ensure proper serialization
+                    dataType: 'json',
+                    success: function(response) {
+                        console.log('Payment method added successfully:', response);
+                        $('#add-card-modal').modal('hide');
+                        loadAllCards();
+
+                        // Show success message (you can replace with a toast notification if available)
+                        if (response.message) {
+                            alert(response.message);
+                        } else {
+                            alert('Card added successfully!');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error adding payment method:', {
+                            status: xhr.status,
+                            statusText: xhr.statusText,
+                            responseText: xhr.responseText,
+                            responseJSON: xhr.responseJSON,
+                            error: error,
+                            requestData: requestData
+                        });
+                        
+                        var errorMsg = 'Failed to add card';
+                        
+                        // Try to extract error message from various formats
+                        if (xhr.responseJSON) {
+                            if (xhr.responseJSON.error) {
+                                errorMsg = xhr.responseJSON.error;
+                            } else if (xhr.responseJSON.message) {
+                                errorMsg = xhr.responseJSON.message;
+                            } else if (xhr.responseJSON.errors) {
+                                // Laravel validation errors
+                                var errors = [];
+                                $.each(xhr.responseJSON.errors, function(key, value) {
+                                    if (Array.isArray(value)) {
+                                        errors.push(value[0]);
+                                    } else {
+                                        errors.push(value);
+                                    }
+                                });
+                                errorMsg = errors.join(', ');
+                            }
+                        } else if (xhr.responseText) {
+                            try {
+                                var errorData = JSON.parse(xhr.responseText);
+                                if (errorData.error) {
+                                    errorMsg = errorData.error;
+                                } else if (errorData.message) {
+                                    errorMsg = errorData.message;
+                                } else {
+                                    errorMsg = 'Server error: ' + xhr.status + ' ' + xhr.statusText;
+                                }
+                            } catch(e) {
+                                // If response is HTML (Laravel error page), try to extract error
+                                if (xhr.responseText.includes('Whoops') || xhr.responseText.includes('Error')) {
+                                    // Try to find error message in HTML
+                                    var match = xhr.responseText.match(/<div[^>]*class="[^"]*message[^"]*"[^>]*>([^<]+)<\/div>/i);
+                                    if (match && match[1]) {
+                                        errorMsg = match[1].trim();
+                                    } else {
+                                        errorMsg = 'Server error (500). Please check the console for details.';
+                                    }
+                                } else {
+                                    errorMsg = 'Server error: ' + xhr.status + ' ' + xhr.statusText;
+                                }
+                            }
+                        } else {
+                            errorMsg = 'Server error: ' + xhr.status + ' ' + xhr.statusText;
+                        }
+                        
+                        // Show error message
+                        $('#card-errors').html('<div style="color: #D54033;">' + errorMsg + '</div>').show();
+                        btnText.text(originalText);
+                        btn.prop('disabled', false);
+                    }
+                });
+            }
+        });
+    });
+
+    // Set card as default
+    $(document).on('click', '.set-default-card-btn', function() {
+        var btn = $(this);
+        var cardId = btn.data('card-id');
+        var originalText = btn.find('span').text();
+
+        btn.find('span').text('Setting...');
+        btn.prop('disabled', true);
+
+        $.ajax({
+            url: '{{ route("setting.setDefaultPaymentMethod") }}',
+            type: 'POST',
+            data: {
+                payment_method_id: cardId,
+                _token: '{{ csrf_token() }}'
+            },
+            success: function(response) {
+                loadAllCards();
+                // Show success message
+                if (response.message) {
+                    alert(response.message);
+                }
+            },
+            error: function(xhr) {
+                var errorMsg = 'Failed to set default card';
+                if (xhr.responseJSON && xhr.responseJSON.error) {
+                    errorMsg = xhr.responseJSON.error;
+                }
+                alert(errorMsg);
+                btn.find('span').text(originalText);
+                btn.prop('disabled', false);
+            }
+        });
+    });
+
+    // Remove card
+    $(document).on('click', '.remove-card-btn', function() {
+        if (!confirm('Are you sure you want to remove this card?')) {
+            return;
+        }
+
+        var btn = $(this);
+        var cardId = btn.data('card-id');
+
+        btn.prop('disabled', true);
+
+        $.ajax({
+            url: '{{ route("setting.removePaymentMethod") }}',
+            type: 'POST',
+            data: {
+                payment_method_id: cardId,
+                _token: '{{ csrf_token() }}'
+            },
+            success: function(response) {
+                loadAllCards();
+                // Show success message
+                if (response.message) {
+                    alert(response.message);
+                }
+            },
+            error: function(xhr) {
+                var errorMsg = 'Failed to remove card';
+                if (xhr.responseJSON && xhr.responseJSON.error) {
+                    errorMsg = xhr.responseJSON.error;
+                }
+                alert(errorMsg);
+                btn.prop('disabled', false);
+            }
+        });
+    });
+
+        // Load cards when subscription tab is shown
+        $('#tab-subscriptions').on('click', function() {
+            console.log('Subscription tab clicked');
+            if (!cardsLoaded) {
+                loadAllCards();
+                cardsLoaded = true;
+            }
+        });
+
+        // Load cards immediately if subscription tab is active on page load
+        if ($('#tab-subscriptions').hasClass('active')) {
+            console.log('Subscription tab is active on load');
+            loadAllCards();
+            cardsLoaded = true;
+        }
+    });
+    @endif
 </script>
 @endpush

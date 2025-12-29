@@ -613,6 +613,11 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
                     Route::get('pos_setting', 'posSetting')->name('setting.pos');
                     Route::post('pos_setting_store', 'posSettingStore')->name('setting.posStore');
                     Route::get('account_setting', 'accountSetting')->name('setting.account');
+                    Route::get('stripe-card-details', 'getStripeCardDetails')->name('setting.stripeCardDetails');
+                    Route::get('payment-methods', 'listPaymentMethods')->name('setting.listPaymentMethods');
+                    Route::post('payment-methods/add', 'addPaymentMethod')->name('setting.addPaymentMethod');
+                    Route::post('payment-methods/set-default', 'setDefaultPaymentMethod')->name('setting.setDefaultPaymentMethod');
+                    Route::post('payment-methods/remove', 'removePaymentMethod')->name('setting.removePaymentMethod');
                     Route::get('business_setting', 'businessSettings')->name('setting.business');
                     Route::get('empty-database', 'emptyDatabase')->name('setting.emptyDatabase');
 

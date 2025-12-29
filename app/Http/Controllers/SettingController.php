@@ -849,4 +849,387 @@ class SettingController extends Controller
         $taxes = Tax::where('is_active', true)->get();
         return view('backend.setting.business_setting', compact('lims_warehouse_all', 'currencies', 'general_setting', 'taxes'));
     }
+
+    public function getStripeCardDetails(Request $request)
+    {
+        try {
+            if(!config('database.connections.saleprosaas_landlord')) {
+                return response()->json([
+                    'error' => 'This feature is only available for SaaS tenants'
+                ], 400);
+            }
+
+            // Get tenant information
+            $tenantId = $this->getTenantId();
+            $tenant = \App\Models\landlord\Tenant::find($tenantId);
+
+            if (!$tenant || !$tenant->stripe_customer_id) {
+                return response()->json([
+                    'error' => 'No Stripe customer found for this tenant'
+                ], 404);
+            }
+
+            // Initialize Stripe
+            \Stripe\Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
+
+            // Get customer's payment methods
+            $paymentMethods = \Stripe\PaymentMethod::all([
+                'customer' => $tenant->stripe_customer_id,
+                'type' => 'card',
+            ]);
+
+            // Get the default payment method from customer
+            $customer = \Stripe\Customer::retrieve($tenant->stripe_customer_id);
+            $defaultPaymentMethodId = $customer->invoice_settings->default_payment_method ?? null;
+
+            // Find the default payment method or use the first one
+            $defaultCard = null;
+            foreach ($paymentMethods->data as $pm) {
+                if ($pm->id === $defaultPaymentMethodId || !$defaultCard) {
+                    $defaultCard = $pm;
+                    if ($pm->id === $defaultPaymentMethodId) {
+                        break;
+                    }
+                }
+            }
+
+            if (!$defaultCard) {
+                return response()->json([
+                    'error' => 'No payment method found'
+                ], 404);
+            }
+
+            // Return card details
+            return response()->json([
+                'brand' => $defaultCard->card->brand,
+                'last4' => $defaultCard->card->last4,
+                'exp_month' => $defaultCard->card->exp_month,
+                'exp_year' => $defaultCard->card->exp_year,
+                'is_default' => $defaultCard->id === $defaultPaymentMethodId,
+            ]);
+
+        } catch (\Stripe\Exception\ApiErrorException $e) {
+            return response()->json([
+                'error' => $e->getMessage()
+            ], 400);
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => 'An error occurred: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function listPaymentMethods(Request $request)
+    {
+        try {
+            if(!config('database.connections.saleprosaas_landlord')) {
+                return response()->json([
+                    'error' => 'This feature is only available for SaaS tenants'
+                ], 400);
+            }
+
+            // Get tenant information
+            $tenantId = $this->getTenantId();
+            $tenant = \App\Models\landlord\Tenant::find($tenantId);
+
+            if (!$tenant || !$tenant->stripe_customer_id) {
+                return response()->json([
+                    'error' => 'No Stripe customer found for this tenant'
+                ], 404);
+            }
+
+            // Initialize Stripe
+            \Stripe\Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
+
+            // Get all payment methods
+            $paymentMethods = \Stripe\PaymentMethod::all([
+                'customer' => $tenant->stripe_customer_id,
+                'type' => 'card',
+            ]);
+
+            // Get the default payment method from customer
+            $customer = \Stripe\Customer::retrieve($tenant->stripe_customer_id);
+            $defaultPaymentMethodId = $customer->invoice_settings->default_payment_method ?? null;
+
+            return response()->json([
+                'payment_methods' => $paymentMethods->data,
+                'default_payment_method_id' => $defaultPaymentMethodId,
+            ]);
+
+        } catch (\Stripe\Exception\ApiErrorException $e) {
+            return response()->json([
+                'error' => $e->getMessage()
+            ], 400);
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => 'An error occurred: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function addPaymentMethod(Request $request)
+    {
+        try {
+            $validated = $request->validate([
+                'payment_method_id' => 'required|string',
+                'set_as_default' => 'boolean',
+            ]);
+
+            if(!config('database.connections.saleprosaas_landlord')) {
+                return response()->json([
+                    'error' => 'This feature is only available for SaaS tenants'
+                ], 400);
+            }
+
+            // Get tenant information
+            $tenantId = $this->getTenantId();
+            $tenant = \App\Models\landlord\Tenant::find($tenantId);
+
+            if (!$tenant) {
+                return response()->json([
+                    'error' => 'Tenant not found'
+                ], 404);
+            }
+
+            // Initialize Stripe
+            \Stripe\Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
+
+            // Create Stripe customer if one doesn't exist
+            if (!$tenant->stripe_customer_id) {
+                // Get user email from authenticated user or tenant
+                $userEmail = null;
+                if (Auth::check()) {
+                    $userEmail = Auth::user()->email;
+                }
+                
+                // If no email from auth, try tenant email
+                if (!$userEmail && $tenant->email) {
+                    $userEmail = $tenant->email;
+                }
+                
+                // If still no email, try to get from tenant's first user
+                if (!$userEmail) {
+                    $tenant->run(function () use (&$userEmail) {
+                        $firstUser = DB::table('users')->orderBy('id', 'asc')->first();
+                        if ($firstUser && !empty($firstUser->email)) {
+                            $userEmail = $firstUser->email;
+                        }
+                    });
+                }
+
+                if (!$userEmail) {
+                    return response()->json([
+                        'error' => 'Unable to create Stripe customer: No email found for this tenant'
+                    ], 400);
+                }
+
+                // Create Stripe customer
+                $customer = \Stripe\Customer::create([
+                    'email' => $userEmail,
+                    'metadata' => [
+                        'tenant_id' => $tenant->id,
+                    ]
+                ]);
+
+                // Save customer ID to tenant
+                $tenant->update([
+                    'stripe_customer_id' => $customer->id
+                ]);
+                
+                // Refresh tenant object to get updated stripe_customer_id
+                $tenant->refresh();
+            }
+
+            // Attach payment method to customer
+            $paymentMethod = \Stripe\PaymentMethod::retrieve($request->payment_method_id);
+            $paymentMethod->attach(['customer' => $tenant->stripe_customer_id]);
+
+            // Set as default if requested
+            if ($request->set_as_default) {
+                \Stripe\Customer::update($tenant->stripe_customer_id, [
+                    'invoice_settings' => [
+                        'default_payment_method' => $request->payment_method_id,
+                    ],
+                ]);
+
+                // Also update subscription's default payment method if subscription exists
+                if ($tenant->stripe_subscription_id) {
+                    \Stripe\Subscription::update($tenant->stripe_subscription_id, [
+                        'default_payment_method' => $request->payment_method_id,
+                    ]);
+                }
+            }
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Payment method added successfully',
+            ]);
+
+        } catch (\Stripe\Exception\ApiErrorException $e) {
+            return response()->json([
+                'error' => $e->getMessage()
+            ], 400);
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => 'An error occurred: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function setDefaultPaymentMethod(Request $request)
+    {
+        try {
+            $validated = $request->validate([
+                'payment_method_id' => 'required|string',
+            ]);
+
+            if(!config('database.connections.saleprosaas_landlord')) {
+                return response()->json([
+                    'error' => 'This feature is only available for SaaS tenants'
+                ], 400);
+            }
+
+            // Get tenant information
+            $tenantId = $this->getTenantId();
+            $tenant = \App\Models\landlord\Tenant::find($tenantId);
+
+            if (!$tenant || !$tenant->stripe_customer_id) {
+                return response()->json([
+                    'error' => 'No Stripe customer found for this tenant'
+                ], 404);
+            }
+
+            // Initialize Stripe
+            \Stripe\Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
+
+            // Verify payment method exists and is attached to customer
+            try {
+                $paymentMethod = \Stripe\PaymentMethod::retrieve($request->payment_method_id);
+                
+                // Ensure payment method is attached to this customer
+                if (empty($paymentMethod->customer) || $paymentMethod->customer !== $tenant->stripe_customer_id) {
+                    // Attach payment method to customer
+                    $paymentMethod->attach(['customer' => $tenant->stripe_customer_id]);
+                    \Log::info('Attached payment method to customer when setting as default', [
+                        'payment_method_id' => $request->payment_method_id,
+                        'customer_id' => $tenant->stripe_customer_id,
+                    ]);
+                }
+            } catch (\Stripe\Exception\ApiErrorException $e) {
+                return response()->json([
+                    'error' => 'Invalid payment method: ' . $e->getMessage()
+                ], 400);
+            }
+
+            // Update subscription's default payment method FIRST (most critical for auto-renewal)
+            if ($tenant->stripe_subscription_id) {
+                try {
+                    \Stripe\Subscription::update($tenant->stripe_subscription_id, [
+                        'default_payment_method' => $request->payment_method_id,
+                    ]);
+                    \Log::info('Updated subscription default payment method', [
+                        'subscription_id' => $tenant->stripe_subscription_id,
+                        'payment_method_id' => $request->payment_method_id,
+                    ]);
+                } catch (\Stripe\Exception\ApiErrorException $e) {
+                    \Log::error('Failed to update subscription default payment method', [
+                        'subscription_id' => $tenant->stripe_subscription_id,
+                        'error' => $e->getMessage(),
+                    ]);
+                    // Continue to update customer anyway
+                }
+            }
+
+            // Update customer's default payment method (for future invoices and new subscriptions)
+            \Stripe\Customer::update($tenant->stripe_customer_id, [
+                'invoice_settings' => [
+                    'default_payment_method' => $request->payment_method_id,
+                ],
+            ]);
+
+            \Log::info('Default payment method updated successfully', [
+                'tenant_id' => $tenant->id,
+                'payment_method_id' => $request->payment_method_id,
+                'subscription_id' => $tenant->stripe_subscription_id,
+            ]);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Default payment method updated successfully',
+            ]);
+
+        } catch (\Stripe\Exception\ApiErrorException $e) {
+            \Log::error('Stripe API error in setDefaultPaymentMethod', [
+                'error' => $e->getMessage(),
+                'payment_method_id' => $request->payment_method_id ?? 'unknown',
+            ]);
+            return response()->json([
+                'error' => $e->getMessage()
+            ], 400);
+        } catch (\Exception $e) {
+            \Log::error('Error in setDefaultPaymentMethod', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+            return response()->json([
+                'error' => 'An error occurred: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function removePaymentMethod(Request $request)
+    {
+        try {
+            $validated = $request->validate([
+                'payment_method_id' => 'required|string',
+            ]);
+
+            if(!config('database.connections.saleprosaas_landlord')) {
+                return response()->json([
+                    'error' => 'This feature is only available for SaaS tenants'
+                ], 400);
+            }
+
+            // Get tenant information
+            $tenantId = $this->getTenantId();
+            $tenant = \App\Models\landlord\Tenant::find($tenantId);
+
+            if (!$tenant || !$tenant->stripe_customer_id) {
+                return response()->json([
+                    'error' => 'No Stripe customer found for this tenant'
+                ], 404);
+            }
+
+            // Initialize Stripe
+            \Stripe\Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
+
+            // Get customer to check if this is the default payment method
+            $customer = \Stripe\Customer::retrieve($tenant->stripe_customer_id);
+            $defaultPaymentMethodId = $customer->invoice_settings->default_payment_method ?? null;
+
+            if ($defaultPaymentMethodId === $request->payment_method_id) {
+                return response()->json([
+                    'error' => 'Cannot remove the default payment method. Please set another card as default first.'
+                ], 400);
+            }
+
+            // Detach payment method
+            $paymentMethod = \Stripe\PaymentMethod::retrieve($request->payment_method_id);
+            $paymentMethod->detach();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Payment method removed successfully',
+            ]);
+
+        } catch (\Stripe\Exception\ApiErrorException $e) {
+            return response()->json([
+                'error' => $e->getMessage()
+            ], 400);
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => 'An error occurred: ' . $e->getMessage()
+            ], 500);
+        }
+    }
 }
