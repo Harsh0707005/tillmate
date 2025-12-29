@@ -212,24 +212,23 @@ class ReturnPurchaseController extends Controller
                     $nestedData['supplier'] = 'N/A';
                 }
                 $nestedData['grand_total'] = number_format($returns->grand_total, config('decimal'));
-                $nestedData['options'] = '<div class="btn-group">
-                            <button type="button" class="btn btn-default btn-sm dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">'.__("db.action").'
-                              <span class="caret"></span>
-                              <span class="sr-only">Toggle Dropdown</span>
+                $nestedData['options'] = '<div class="dropdown">
+                            <button type="button" class="btn btn-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="border: none; background: none; color: #6b7280; font-size: 18px; padding: 0 8px;">
+                                <i class="fa fa-ellipsis-h"></i>
                             </button>
-                            <ul class="dropdown-menu edit-options dropdown-menu-right dropdown-default" user="menu">
+                            <ul class="dropdown-menu dropdown-menu-right">
                                 <li>
-                                    <button type="button" class="btn btn-link view"><i class="fa fa-eye"></i> '.__('db.View').'</button>
+                                    <button type="button" class="btn btn-link view" style="width: 100%; text-align: left;"><i class="fa fa-eye"></i> '.__('db.View').'</button>
                                 </li>';
                 if(in_array("returns-edit", $request['all_permission'])) {
                     $nestedData['options'] .= '<li>
-                        <a href="'.route('return-purchase.edit', $returns->id).'" class="btn btn-link"><i class="dripicons-document-edit"></i> '.__('db.edit').'</a>
+                        <button type="button" class="btn btn-link edit-return-btn" data-return-id="'.$returns->id.'" style="width: 100%; text-align: left;"><i class="dripicons-document-edit"></i> '.__('db.edit').'</button>
                         </li>';
                 }
                 if(in_array("returns-delete", $request['all_permission']))
                     $nestedData['options'] .= \Form::open(["route" => ["return-purchase.destroy", $returns->id], "method" => "DELETE"] ).'
                             <li>
-                              <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> '.__("db.delete").'</button>
+                              <button type="submit" class="btn btn-link" onclick="return confirmDelete()" style="width: 100%; text-align: left;"><i class="dripicons-trash"></i> '.__("db.delete").'</button>
                             </li>'.\Form::close().'
                         </ul>
                     </div>';
@@ -712,6 +711,35 @@ class ReturnPurchaseController extends Controller
         }
         else
             return redirect()->back()->with('not_permitted', __('db.Sorry! You are not allowed to access this module'));
+    }
+
+    public function getEditData($id)
+    {
+        $role = Role::find(Auth::user()->role_id);
+        if($role->hasPermissionTo('purchase-return-edit')){
+            $lims_supplier_list = Supplier::where('is_active',true)->get();
+            $lims_warehouse_list = Warehouse::where('is_active',true)->get();
+            $lims_account_list = Account::where('is_active',true)->get();
+            $lims_tax_list = Tax::where('is_active',true)->get();
+            $lims_return_data = ReturnPurchase::find($id);
+            
+            if (!$lims_return_data) {
+                return response()->json(['error' => 'Return not found'], 404);
+            }
+            
+            $lims_product_return_data = PurchaseProductReturn::where('return_id', $id)->get();
+            
+            return response()->json([
+                'lims_supplier_list' => $lims_supplier_list->toArray(),
+                'lims_warehouse_list' => $lims_warehouse_list->toArray(),
+                'lims_account_list' => $lims_account_list->toArray(),
+                'lims_tax_list' => $lims_tax_list->toArray(),
+                'lims_return_data' => $lims_return_data->toArray(),
+                'lims_product_return_data' => $lims_product_return_data->toArray()
+            ]);
+        }
+        else
+            return response()->json(['error' => 'Not permitted'], 403);
     }
 
     public function update(Request $request, $id)

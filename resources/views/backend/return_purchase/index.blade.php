@@ -233,6 +233,136 @@
     </div>
 </div>
 
+<!-- Edit Purchase Return Modal - Modern UI -->
+<div id="edit-purchase-return" class="edit-return-modal-overlay" tabindex="-1" role="dialog" aria-labelledby="editReturnModalLabel" aria-hidden="true" style="display: none;">
+    <div class="edit-return-modal-container">
+        <div class="edit-return-modal-content">
+            <!-- Modal Header -->
+            <div class="edit-return-modal-header">
+                <h2 class="edit-return-modal-title">Update Purchase Return</h2>
+                <button type="button" class="edit-return-modal-close" data-dismiss="modal" aria-label="Close">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M5 5L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="edit-return-modal-body">
+                <p class="edit-return-modal-hint">The field labels marked with * are required input fields.</p>
+                {!! Form::open(['method' => 'put', 'files' => true, 'class' => 'edit-return-form', 'id' => 'edit-return-form']) !!}
+                    <input type="hidden" name="return_id" id="edit-return-id">
+                    <div class="edit-return-form-row">
+                        <div class="edit-return-form-group">
+                            <label class="edit-return-label">Reference</label>
+                            <p class="edit-return-reference-display" id="edit-return-reference"></p>
+                        </div>
+                        <div class="edit-return-form-group">
+                            <label class="edit-return-label">Warehouse *</label>
+                            <select required id="edit-warehouse-id" name="warehouse_id" class="edit-return-select selectpicker" data-live-search="true" data-live-search-style="begins" title="Select warehouse...">
+                            </select>
+                        </div>
+                        <div class="edit-return-form-group">
+                            <label class="edit-return-label">Supplier</label>
+                            <select id="edit-supplier-id" name="supplier_id" class="edit-return-select selectpicker" data-live-search="true" data-live-search-style="begins" title="Select supplier...">
+                            </select>
+                        </div>
+                        <div class="edit-return-form-group">
+                            <label class="edit-return-label">Account *</label>
+                            <select required id="edit-account-id" name="account_id" class="edit-return-select selectpicker" data-live-search="true" data-live-search-style="begins" title="Select account...">
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="edit-return-form-row">
+                        <div class="edit-return-form-group-full">
+                            <label class="edit-return-label">Select Product</label>
+                            <div class="edit-return-search-box">
+                                <button type="button" class="edit-return-search-btn">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M6.37593 6.37593C8.06584 6.37593 9.43258 5.00919 9.43258 3.31928C9.43258 1.62937 8.06584 0.262634 6.37593 0.262634C4.68602 0.262634 3.31928 1.62937 3.31928 3.31928C3.31928 5.00919 4.68602 6.37593 6.37593 6.37593Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M10.5693 10.5694L8.31836 8.31836" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                                <input type="text" name="product_code_name" id="edit-lims-productcodeSearch" placeholder="Please type product code and select" class="edit-return-search-input" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="edit-return-products-section">
+                        <h3 class="edit-return-section-title">Order Table *</h3>
+                        <div class="edit-return-products-table-container">
+                            <table id="edit-myTable" class="edit-return-products-table">
+                                <thead>
+                                    <tr>
+                                        <th class="edit-return-table-header">Name</th>
+                                        <th class="edit-return-table-header">Code</th>
+                                        <th class="edit-return-table-header">Batch No</th>
+                                        <th class="edit-return-table-header">Quantity</th>
+                                        <th class="edit-return-table-header">Net Unit Cost</th>
+                                        <th class="edit-return-table-header">Discount</th>
+                                        <th class="edit-return-table-header">Tax</th>
+                                        <th class="edit-return-table-header">Subtotal</th>
+                                        <th class="edit-return-table-header"><i class="dripicons-trash"></i></th>
+                                    </tr>
+                                </thead>
+                                <tbody class="edit-return-products-body">
+                                    <!-- Products will be populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="edit-return-form-row">
+                        <div class="edit-return-form-group">
+                            <label class="edit-return-label">Order Tax</label>
+                            <select class="edit-return-select" name="order_tax_rate" id="edit-order-tax-rate">
+                                <option value="0">No Tax</option>
+                            </select>
+                        </div>
+                        <div class="edit-return-form-group">
+                            <label class="edit-return-label">Attach Document</label>
+                            <i class="dripicons-question edit-return-tooltip" data-toggle="tooltip" title="Only jpg, jpeg, png, gif, pdf, csv, docx, xlsx and txt file is supported"></i>
+                            <input type="file" name="document" class="edit-return-file-input" />
+                        </div>
+                    </div>
+
+                    <div class="edit-return-form-row">
+                        <div class="edit-return-form-group">
+                            <label class="edit-return-label">Return Note</label>
+                            <textarea rows="5" class="edit-return-textarea" name="return_note" id="edit-return-note"></textarea>
+                        </div>
+                        <div class="edit-return-form-group">
+                            <label class="edit-return-label">Staff Note</label>
+                            <textarea rows="5" class="edit-return-textarea" name="staff_note" id="edit-staff-note"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Hidden fields for totals -->
+                    <input type="hidden" name="total_qty" id="edit-total-qty" />
+                    <input type="hidden" name="total_discount" id="edit-total-discount" />
+                    <input type="hidden" name="total_tax" id="edit-total-tax" />
+                    <input type="hidden" name="total_cost" id="edit-total-cost" />
+                    <input type="hidden" name="item" id="edit-item" />
+                    <input type="hidden" name="order_tax" id="edit-order-tax" />
+                    <input type="hidden" name="grand_total" id="edit-grand-total" />
+
+                    <div class="edit-return-form-actions">
+                        <button type="button" class="edit-return-cancel-btn" data-dismiss="modal">Cancel</button>
+                        <button type="submit" class="edit-return-submit-btn">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Update
+                        </button>
+                    </div>
+                {!! Form::close() !!}
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Purchase Return Details Modal - Revamped UI -->
 <div id="return-details-modal" class="return-details-modal-overlay" style="display: none;">
     <div class="return-details-modal-container">
@@ -968,6 +1098,443 @@
 
     if(all_permission.indexOf("returns-delete") == -1)
         $('.buttons-delete').addClass('d-none');
+
+    // ==================== EDIT PURCHASE RETURN MODAL FUNCTIONALITY ====================
+
+    // Function to close edit modal
+    function closeEditReturnModal() {
+        var $modal = $('#edit-purchase-return');
+        $modal.removeClass('show');
+        $('body').removeClass('modal-open');
+    }
+
+    // Check if modal exists on page load
+    $(document).ready(function() {
+        if ($('#edit-purchase-return').length === 0) {
+            console.error('Edit modal not found in DOM');
+        } else {
+            console.log('Edit modal found in DOM');
+        }
+    });
+
+    // Edit button click handler
+    $(document).on('click', '.edit-return-btn', function(e) {
+        console.log('Edit button clicked');
+        e.preventDefault();
+        e.stopPropagation();
+
+        var returnId = $(this).data('return-id');
+        console.log('Return ID:', returnId);
+        
+        if (!returnId) {
+            console.error('Return ID not found');
+            alert('Error: Return ID not found');
+            return;
+        }
+
+        console.log('Loading edit data for return ID:', returnId);
+
+        // Show loading overlay
+        var $modal = $('#edit-purchase-return');
+        $modal.addClass('show');
+        $('body').addClass('modal-open');
+        
+        // Add loading overlay
+        if ($('.edit-return-loading-overlay').length === 0) {
+            $('.edit-return-modal-body').prepend('<div class="edit-return-loading-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center; z-index: 1000;"><div style="text-align: center;"><p>Loading...</p></div></div>');
+        } else {
+            $('.edit-return-loading-overlay').show();
+        }
+
+        // Build URL - try relative first
+        var editUrl = 'return-purchase/get-edit-data/' + returnId;
+        console.log('AJAX URL:', editUrl);
+
+        // Load edit data via AJAX
+        $.ajax({
+            url: editUrl,
+            method: 'GET',
+            dataType: 'json',
+            timeout: 30000, // 30 second timeout
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(response) {
+                console.log('Edit data loaded successfully', response);
+                console.log('Response type:', typeof response);
+                console.log('Response keys:', Object.keys(response || {}));
+                
+                // Check if response is valid
+                if (!response) {
+                    console.error('Empty response received');
+                    $('.edit-return-loading-overlay').hide();
+                    alert('Error: Empty response received from server');
+                    closeEditReturnModal();
+                    return;
+                }
+                
+                // Hide loading overlay
+                $('.edit-return-loading-overlay').hide();
+                // Populate the modal with edit data
+                try {
+                    populateEditModal(response);
+                } catch (e) {
+                    console.error('Error in populateEditModal:', e);
+                    alert('Error populating form: ' + e.message);
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('Error loading edit data:', xhr, status, error);
+                console.error('Response:', xhr.responseText);
+                console.error('Status Code:', xhr.status);
+                console.error('Full XHR object:', xhr);
+                $('.edit-return-loading-overlay').hide();
+                closeEditReturnModal();
+                var errorMsg = 'Error loading edit data';
+                if (status === 'timeout') {
+                    errorMsg = 'Request timed out. Please try again.';
+                } else if (xhr.responseJSON && xhr.responseJSON.error) {
+                    errorMsg = xhr.responseJSON.error;
+                } else if (xhr.status === 404) {
+                    errorMsg = 'Return not found. URL: ' + editUrl;
+                } else if (xhr.status === 403) {
+                    errorMsg = 'You do not have permission to edit this return';
+                } else if (xhr.status === 500) {
+                    errorMsg = 'Server error. Please check the console for details.';
+                } else if (xhr.status === 0) {
+                    errorMsg = 'Network error. Please check your connection and the URL: ' + editUrl;
+                }
+                alert(errorMsg + '\n\nStatus: ' + xhr.status + '\nError: ' + error + '\n\nCheck browser console for more details.');
+            }
+        });
+    });
+
+    // Function to populate edit modal with data
+    function populateEditModal(data) {
+        try {
+            console.log('Populating modal with data:', data);
+            
+            if (!data || !data.lims_return_data) {
+                throw new Error('Invalid data structure received');
+            }
+
+            // Clear existing data
+            $('.edit-return-products-body').empty();
+
+            // Populate basic fields
+            $('#edit-return-id').val(data.lims_return_data.id);
+            $('#edit-return-reference').text(data.lims_return_data.reference_no || 'N/A');
+
+        // Populate select options
+        populateWarehouseSelect(data.lims_warehouse_list, data.lims_return_data.warehouse_id);
+        populateSupplierSelect(data.lims_supplier_list, data.lims_return_data.supplier_id);
+        populateAccountSelect(data.lims_account_list, data.lims_return_data.account_id);
+        populateTaxSelect(data.lims_tax_list, data.lims_return_data.order_tax_rate);
+
+        // Populate hidden fields
+        $('#edit-total-qty').val(data.lims_return_data.total_qty);
+        $('#edit-total-discount').val(data.lims_return_data.total_discount);
+        $('#edit-total-tax').val(data.lims_return_data.total_tax);
+        $('#edit-total-cost').val(data.lims_return_data.total_cost);
+        $('#edit-item').val(data.lims_return_data.item);
+        $('#edit-order-tax').val(data.lims_return_data.order_tax);
+        $('#edit-grand-total').val(data.lims_return_data.grand_total);
+
+        // Populate text areas
+        $('#edit-return-note').val(data.lims_return_data.return_note);
+        $('#edit-staff-note').val(data.lims_return_data.staff_note);
+
+        // Populate products table
+        if (data.lims_product_return_data && data.lims_product_return_data.length > 0) {
+            populateEditProductsTable(data.lims_product_return_data);
+        }
+
+        // Initialize selectpickers
+        $('.edit-return-select').selectpicker('refresh');
+        
+        console.log('Modal populated successfully');
+        } catch (error) {
+            console.error('Error populating modal:', error);
+            closeEditReturnModal();
+            alert('Error populating edit form: ' + error.message);
+        }
+    }
+
+    // Helper functions to populate select options
+    function populateWarehouseSelect(warehouses, selectedId) {
+        var $select = $('#edit-warehouse-id');
+        $select.empty();
+        warehouses.forEach(function(warehouse) {
+            var selected = warehouse.id == selectedId ? ' selected' : '';
+            $select.append('<option value="' + warehouse.id + '"' + selected + '>' + warehouse.name + '</option>');
+        });
+    }
+
+    function populateSupplierSelect(suppliers, selectedId) {
+        var $select = $('#edit-supplier-id');
+        $select.empty();
+        $select.append('<option value="">Select supplier...</option>');
+        suppliers.forEach(function(supplier) {
+            var selected = supplier.id == selectedId ? ' selected' : '';
+            $select.append('<option value="' + supplier.id + '"' + selected + '>' + supplier.name + ' (' + supplier.company_name + ')</option>');
+        });
+    }
+
+    function populateAccountSelect(accounts, selectedId) {
+        var $select = $('#edit-account-id');
+        $select.empty();
+        accounts.forEach(function(account) {
+            var selected = account.id == selectedId ? ' selected' : '';
+            $select.append('<option value="' + account.id + '"' + selected + '>' + account.name + '</option>');
+        });
+    }
+
+    function populateTaxSelect(taxes, selectedRate) {
+        var $select = $('#edit-order-tax-rate');
+        $select.empty();
+        $select.append('<option value="0">No Tax</option>');
+        taxes.forEach(function(tax) {
+            var selected = tax.rate == selectedRate ? ' selected' : '';
+            $select.append('<option value="' + tax.rate + '"' + selected + '>' + tax.name + '</option>');
+        });
+    }
+
+    // Function to populate products table
+    function populateEditProductsTable(products) {
+        var $tbody = $('.edit-return-products-body');
+        $tbody.empty();
+
+        products.forEach(function(product, index) {
+            var rowHtml = '<tr>' +
+                '<td><input type="hidden" name="product_id[]" value="' + product.product_id + '">' + (index + 1) + '</td>' +
+                '<td><input type="hidden" name="product_code[]" value="' + product.product_code + '">' + product.product_name + '</td>' +
+                '<td><input type="hidden" name="batch_no[]" value="' + (product.batch_no || '') + '">' + (product.batch_no || '—') + '</td>' +
+                '<td><input type="number" name="qty[]" class="form-control edit-qty" value="' + product.qty + '" min="0" step="0.01"></td>' +
+                '<td><input type="number" name="net_unit_cost[]" class="form-control edit-net-cost" value="' + product.net_unit_cost + '" min="0" step="0.01"></td>' +
+                '<td><input type="number" name="discount[]" class="form-control edit-discount" value="' + product.discount + '" min="0" step="0.01"></td>' +
+                '<td>' +
+                    '<select name="tax_rate[]" class="form-control edit-tax-rate">' +
+                        '<option value="0">No Tax</option>' +
+                        // Tax options will be populated by JavaScript
+                    '</select>' +
+                    '<input type="hidden" name="tax_name[]" value="' + product.tax_name + '">' +
+                    '<input type="hidden" name="tax_method[]" value="' + product.tax_method + '">' +
+                '</td>' +
+                '<td class="edit-subtotal">' + product.subtotal + '</td>' +
+                '<td><button type="button" class="btn btn-danger btn-sm remove-product"><i class="fa fa-trash"></i></button></td>' +
+            '</tr>';
+
+            $tbody.append(rowHtml);
+        });
+    }
+
+    // Edit modal close handlers
+    $(document).on('click', '#edit-purchase-return', function(e) {
+        if ($(e.target).is('#edit-purchase-return')) {
+            closeEditReturnModal();
+        }
+    });
+
+    $(document).on('click', '.edit-return-modal-close, .edit-return-cancel-btn', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeEditReturnModal();
+        return false;
+    });
+
+    // Prevent modal close when clicking inside modal content
+    $(document).on('click', '.edit-return-modal-content', function(e) {
+        if (!$(e.target).closest('.edit-return-modal-close, .edit-return-cancel-btn').length) {
+            e.stopPropagation();
+        }
+    });
+
+    // Edit form submission
+    $(document).on('submit', '#edit-return-form', function(e) {
+        e.preventDefault();
+
+        var formData = new FormData(this);
+
+        // Disable submit button
+        $('.edit-return-submit-btn').prop('disabled', true).text('Updating...');
+
+        $.ajax({
+            url: 'return-purchase/' + $('#edit-return-id').val(),
+            method: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            headers: {
+                'X-HTTP-Method-Override': 'PUT'
+            },
+            success: function(response) {
+                // Close modal
+                closeEditReturnModal();
+                // Reload the DataTable
+                returnTable.ajax.reload();
+                // Show success message
+                alert('Purchase return updated successfully!');
+            },
+            error: function(xhr, status, error) {
+                alert('Error updating purchase return: ' + error);
+            },
+            complete: function() {
+                // Re-enable submit button
+                $('.edit-return-submit-btn').prop('disabled', false).text('Update');
+            }
+        });
+    });
+
+    // Product search functionality for edit modal
+    var edit_lims_product_array = [];
+    var edit_product_code = [];
+    var edit_product_name = [];
+    var edit_product_qty = [];
+    var edit_product_type = [];
+
+    $(document).on('change', '#edit-warehouse-id', function() {
+        var warehouse_id = $(this).val();
+        if (warehouse_id) {
+            $.get('../getproduct/' + warehouse_id, function(data) {
+                edit_product_code = data[0];
+                edit_product_name = data[1];
+                edit_product_qty = data[2];
+                edit_product_type = data[3];
+                edit_lims_product_array = [];
+                $.each(edit_product_code, function(index) {
+                    edit_lims_product_array.push(edit_product_code[index] + ' (' + edit_product_name[index] + ')');
+                });
+            });
+        }
+    });
+
+    // Product search input autocomplete
+    $(document).on('input', '#edit-lims-productcodeSearch', function() {
+        var term = $(this).val();
+        if (term.length >= 2) {
+            $(this).autocomplete({
+                source: edit_lims_product_array,
+                select: function(event, ui) {
+                    var index = edit_lims_product_array.indexOf(ui.item.value);
+                    addProductToEditTable(index);
+                    $(this).val('');
+                    return false;
+                }
+            });
+        }
+    });
+
+    // Function to add product to edit table
+    function addProductToEditTable(index) {
+        var product_code = edit_product_code[index];
+        var product_name = edit_product_name[index];
+        var product_qty = edit_product_qty[index];
+        var product_type = edit_product_type[index];
+
+        // Check if product already exists in table
+        var exists = false;
+        $('.edit-return-products-body input[name="product_code[]"]').each(function() {
+            if ($(this).val() === product_code) {
+                exists = true;
+                return false;
+            }
+        });
+
+        if (exists) {
+            alert('Product already added to the table!');
+            return;
+        }
+
+        var rowCount = $('.edit-return-products-body tr').length;
+        var rowHtml = '<tr>' +
+            '<td><input type="hidden" name="product_id[]" value="' + index + '">' + (rowCount + 1) + '</td>' +
+            '<td><input type="hidden" name="product_code[]" value="' + product_code + '">' + product_name + '</td>' +
+            '<td><input type="text" name="batch_no[]" class="form-control" placeholder="Batch No"></td>' +
+            '<td><input type="number" name="qty[]" class="form-control edit-qty" value="1" min="1" step="0.01"></td>' +
+            '<td><input type="number" name="net_unit_cost[]" class="form-control edit-net-cost" value="0" min="0" step="0.01"></td>' +
+            '<td><input type="number" name="discount[]" class="form-control edit-discount" value="0" min="0" step="0.01"></td>' +
+            '<td>' +
+                '<select name="tax_rate[]" class="form-control edit-tax-rate">' +
+                    '<option value="0">No Tax</option>' +
+                '</select>' +
+            '</td>' +
+            '<td class="edit-subtotal">0.00</td>' +
+            '<td><button type="button" class="btn btn-danger btn-sm remove-product"><i class="fa fa-trash"></i></button></td>' +
+        '</tr>';
+
+        $('.edit-return-products-body').append(rowHtml);
+        calculateEditTotal();
+    }
+
+    // Remove product from edit table
+    $(document).on('click', '.remove-product', function() {
+        $(this).closest('tr').remove();
+        recalculateEditRowNumbers();
+        calculateEditTotal();
+    });
+
+    // Recalculate row numbers after removing a product
+    function recalculateEditRowNumbers() {
+        $('.edit-return-products-body tr').each(function(index) {
+            $(this).find('td:first').html((index + 1) + '<input type="hidden" name="product_id[]" value="' + $(this).find('input[name="product_id[]"]').val() + '">');
+        });
+    }
+
+    // Calculate totals when inputs change
+    $(document).on('input', '.edit-qty, .edit-net-cost, .edit-discount, .edit-tax-rate', function() {
+        calculateEditRowTotal($(this).closest('tr'));
+        calculateEditTotal();
+    });
+
+    // Calculate row total
+    function calculateEditRowTotal($row) {
+        var qty = parseFloat($row.find('.edit-qty').val()) || 0;
+        var cost = parseFloat($row.find('.edit-net-cost').val()) || 0;
+        var discount = parseFloat($row.find('.edit-discount').val()) || 0;
+        var taxRate = parseFloat($row.find('.edit-tax-rate').val()) || 0;
+
+        var subtotal = (qty * cost) - discount;
+        var taxAmount = subtotal * (taxRate / 100);
+        var total = subtotal + taxAmount;
+
+        $row.find('.edit-subtotal').text(total.toFixed(2));
+    }
+
+    // Calculate overall total
+    function calculateEditTotal() {
+        var totalQty = 0;
+        var totalDiscount = 0;
+        var totalTax = 0;
+        var totalCost = 0;
+        var itemCount = $('.edit-return-products-body tr').length;
+
+        $('.edit-return-products-body tr').each(function() {
+            var qty = parseFloat($(this).find('.edit-qty').val()) || 0;
+            var cost = parseFloat($(this).find('.edit-net-cost').val()) || 0;
+            var discount = parseFloat($(this).find('.edit-discount').val()) || 0;
+
+            totalQty += qty;
+            totalDiscount += discount;
+            totalCost += (qty * cost) - discount;
+        });
+
+        var orderTaxRate = parseFloat($('#edit-order-tax-rate').val()) || 0;
+        var orderTaxAmount = totalCost * (orderTaxRate / 100);
+        var grandTotal = totalCost + orderTaxAmount;
+
+        $('#edit-total-qty').val(totalQty);
+        $('#edit-total-discount').val(totalDiscount.toFixed(2));
+        $('#edit-total-tax').val(orderTaxAmount.toFixed(2));
+        $('#edit-total-cost').val(totalCost.toFixed(2));
+        $('#edit-item').val(itemCount);
+        $('#edit-order-tax').val(orderTaxAmount.toFixed(2));
+        $('#edit-grand-total').val(grandTotal.toFixed(2));
+    }
+
+    // Order tax change handler
+    $(document).on('change', '#edit-order-tax-rate', function() {
+        calculateEditTotal();
+    });
 
 </script>
 <script type="text/javascript" src="https://js.stripe.com/v3/"></script>
@@ -2348,6 +2915,530 @@
 
         .add-return-cancel-btn,
         .add-return-submit-btn {
+            width: 100%;
+        }
+    }
+
+    /* ==================== ACTION DROPDOWN STYLES ==================== */
+
+    /* Three dots action button */
+    .dropdown-toggle {
+        border: none !important;
+        background: none !important;
+        box-shadow: none !important;
+        padding: 4px 8px !important;
+        color: #6b7280 !important;
+        font-size: 16px !important;
+        line-height: 1 !important;
+        min-width: auto !important;
+    }
+
+    .dropdown-toggle:hover, .dropdown-toggle:focus {
+        background: rgba(0, 0, 0, 0.05) !important;
+        color: #374151 !important;
+        box-shadow: none !important;
+    }
+
+    .dropdown-toggle .fa-ellipsis-h {
+        font-size: 14px;
+    }
+
+    /* Remove Bootstrap dropdown caret */
+    .dropdown-toggle::after {
+        display: none !important;
+    }
+
+    /* Dropdown menu styling */
+    .dropdown-menu {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 4px 0;
+        min-width: 140px;
+    }
+
+    .dropdown-menu li {
+        margin: 0;
+    }
+
+    .dropdown-menu li button,
+    .dropdown-menu li a {
+        display: block;
+        width: 100%;
+        padding: 8px 16px;
+        border: none;
+        background: none;
+        color: #374151;
+        text-align: left;
+        font-size: 14px;
+        font-weight: 400;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+    .dropdown-menu li button:hover,
+    .dropdown-menu li a:hover {
+        background-color: #f3f4f6;
+        color: #374151;
+        text-decoration: none;
+    }
+
+    .dropdown-menu li button i,
+    .dropdown-menu li a i {
+        width: 16px;
+        margin-right: 8px;
+        text-align: center;
+    }
+
+    /* ==================== EDIT PURCHASE RETURN MODAL STYLES ==================== */
+
+    /* Modal Overlay - Centered */
+    .edit-return-modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(10, 10, 10, 0.20);
+        backdrop-filter: blur(4px);
+        z-index: 1050;
+        display: none !important;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        opacity: 0;
+        transition: opacity 0.3s ease-out;
+    }
+
+    .edit-return-modal-overlay.show {
+        display: flex !important;
+        opacity: 1;
+        transition: opacity 0.3s ease-out;
+        animation: fadeIn 0.3s ease-out;
+    }
+
+    /* Modal Container - Centered */
+    .edit-return-modal-container {
+        width: 100%;
+        max-width: 1200px;
+        margin: auto;
+        animation: slideInScale 0.3s ease-out;
+    }
+
+    /* Modal Content */
+    .edit-return-modal-content {
+        background: var(--Greyscale-0, #FFF);
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(149, 157, 165, 0.25);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        max-height: 90vh;
+    }
+
+    /* Modal Header */
+    .edit-return-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px 32px;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    .edit-return-modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 120%;
+        letter-spacing: -0.4px;
+        margin: 0;
+    }
+
+    .edit-return-modal-close {
+        display: flex;
+        width: 36px;
+        height: 36px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        border: 1px solid var(--Greyscale-200, #D1D5DB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-500, #6B7280);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+        padding: 0;
+        margin: 0;
+    }
+
+    .edit-return-modal-close:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-300, #9CA3AF);
+        color: var(--Greyscale-700, #374151);
+    }
+
+    .edit-return-modal-close svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Modal Body */
+    .edit-return-modal-body {
+        padding: 32px;
+        overflow-y: auto;
+        flex: 1;
+        position: relative;
+    }
+
+    .edit-return-modal-hint {
+        color: var(--Greyscale-600, #4B5563);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 150%;
+        margin: 0 0 24px 0;
+        font-style: italic;
+    }
+
+    /* Form Styles */
+    .edit-return-form-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-bottom: 24px;
+    }
+
+    .edit-return-form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .edit-return-form-group-full {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .edit-return-label {
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    .edit-return-reference-display {
+        color: var(--Greyscale-700, #374151);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 150%;
+        letter-spacing: -0.16px;
+        margin: 0;
+        padding: 12px;
+        background: var(--Greyscale-50, #F3F4F6);
+        border-radius: 8px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .edit-return-select {
+        display: flex;
+        height: 44px;
+        padding: 8px 12px;
+        align-items: center;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        transition: all 0.2s ease;
+    }
+
+    .edit-return-select:focus {
+        outline: none;
+        border-color: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    .edit-return-search-box {
+        display: flex;
+        align-items: center;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        overflow: hidden;
+    }
+
+    .edit-return-search-btn {
+        display: flex;
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        background: var(--Greyscale-50, #F3F4F6);
+        color: var(--Greyscale-600, #4B5563);
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .edit-return-search-input {
+        flex: 1;
+        border: none;
+        outline: none;
+        padding: 12px 16px;
+        background: transparent;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.14px;
+    }
+
+    .edit-return-search-input::placeholder {
+        color: var(--Greyscale-400, #6A7282);
+    }
+
+    .edit-return-file-input {
+        display: flex;
+        height: 44px;
+        padding: 8px 12px;
+        align-items: center;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        width: 100%;
+    }
+
+    .edit-return-textarea {
+        display: flex;
+        padding: 12px;
+        align-items: flex-start;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        resize: vertical;
+        min-height: 120px;
+        width: 100%;
+    }
+
+    .edit-return-textarea:focus {
+        outline: none;
+        border-color: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    .edit-return-tooltip {
+        color: var(--Greyscale-400, #6A7282);
+        cursor: help;
+        margin-left: 4px;
+    }
+
+    /* Products Section */
+    .edit-return-products-section {
+        margin-bottom: 32px;
+    }
+
+    .edit-return-section-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0 0 20px 0;
+    }
+
+    .edit-return-products-table-container {
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        overflow: hidden;
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    .edit-return-products-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .edit-return-table-header {
+        background: var(--Greyscale-50, #F3F4F6);
+        color: var(--Greyscale-700, #374151);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 150%;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        padding: 16px 20px;
+        text-align: left;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .edit-return-products-table tbody td {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: -0.14px;
+    }
+
+    .edit-return-products-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .edit-return-products-table tbody tr:hover td {
+        background: var(--Greyscale-25, #FCFCFD);
+    }
+
+    /* Form Actions */
+    .edit-return-form-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 32px;
+    }
+
+    .edit-return-cancel-btn {
+        display: flex;
+        height: 44px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--Greyscale-200, #D1D5DB);
+        background: var(--Greyscale-0, #FFF);
+        color: var(--Greyscale-700, #374151);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .edit-return-cancel-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-300, #9CA3AF);
+        color: var(--Greyscale-900, #030712);
+    }
+
+    .edit-return-submit-btn {
+        display: flex;
+        height: 44px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: none;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .edit-return-submit-btn:hover:not(:disabled) {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+        color: var(--Greyscale-0, #FFF);
+    }
+
+    .edit-return-submit-btn:disabled {
+        background: var(--Greyscale-200, #D1D5DB);
+        box-shadow: none;
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    .edit-return-submit-btn svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Mobile Responsive for Edit Return Modal */
+    @media (max-width: 767px) {
+        .edit-return-modal-overlay {
+            padding: 0;
+            align-items: center;
+        }
+
+        .edit-return-modal-container {
+            max-width: 100%;
+        }
+
+        .edit-return-modal-content {
+            border-radius: 16px;
+            max-height: 100vh;
+        }
+
+        .edit-return-modal-header {
+            padding: 20px 24px;
+        }
+
+        .edit-return-modal-body {
+            padding: 24px 20px;
+        }
+
+        .edit-return-form-row {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .edit-return-products-table-container {
+            overflow-x: auto;
+        }
+
+        .edit-return-products-table {
+            min-width: 800px;
+        }
+
+        .edit-return-table-header,
+        .edit-return-products-table tbody td {
+            padding: 12px 16px;
+            font-size: 13px;
+        }
+
+        .edit-return-form-actions {
+            flex-direction: column-reverse;
+            width: 100%;
+        }
+
+        .edit-return-cancel-btn,
+        .edit-return-submit-btn {
             width: 100%;
         }
     }

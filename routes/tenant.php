@@ -500,6 +500,7 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
                     Route::get('lims_product_search', 'limsProductSearch')->name('product_return-purchase.search');
                     Route::get('product_return/{id}', 'productReturnData');
                     Route::post('deletebyselection', 'deleteBySelection');
+                    Route::get('get-edit-data/{id}', 'getEditData')->name('return-purchase.get-edit-data');
                  });
             });
             Route::resource('return-purchase', ReturnPurchaseController::class);
