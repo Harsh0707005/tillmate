@@ -445,6 +445,19 @@
 
 @push('scripts')
 <script type="text/javascript">
+    // Initialize page loading system
+    $(document).ready(function() {
+        // Register required components for this page
+        if (typeof PageLoader !== 'undefined') {
+            PageLoader.requireComponents(['return-table']);
+            PageLoader.pageReady();
+        } else {
+            // Fallback: show content immediately if PageLoader is not available
+            $('#content').show();
+        }
+    });
+</script>
+<script type="text/javascript">
     
     // Mobile Card Toggle Function
     function togglePurchaseReturnCard(headerElement) {
@@ -782,6 +795,16 @@
             datatable_sum(api, false);
             updatePagination();
             populatePurchaseReturnMobileCards(api);
+        },
+        initComplete: function() {
+            var api = this.api();
+            updatePagination();
+            populatePurchaseReturnMobileCards(api);
+
+            // Signal that DataTable is ready
+            if (typeof PageLoader !== 'undefined') {
+                PageLoader.componentReady('return-table');
+            }
         }
     } );
 

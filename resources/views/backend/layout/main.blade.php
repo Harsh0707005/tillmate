@@ -198,6 +198,48 @@
       background: #fff;
       border-radius: 10px 10px 0 0;
     }
+
+    /* Full Page Loader */
+    .full-page-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .full-page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .full-page-loader-content {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .full-page-loader-spinner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .full-page-loader-text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    }
     
     /* Logo Container Background */
     .brand-big {
@@ -1113,7 +1155,20 @@
 </head>
 
 <body class="@if($theme == 'dark')dark-mode dripicons-brightness-low @endif  @if(Route::current()->getName() == 'sale.pos') pos-page @endif" onload="myFunction()">
-  <div id="loader"></div>
+  <!-- Full Page Loading Overlay -->
+  <div id="full-page-loader" class="full-page-loader">
+    <div class="full-page-loader-content">
+      <div class="full-page-loader-spinner">
+        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+          <span class="sr-only">Loading...</span>
+        </div>
+      </div>
+      <div class="full-page-loader-text">
+        <h5 style="margin: 0; color: #030712; font-family: 'Geist', 'Geist Sans Variable', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 500;">Loading...</h5>
+        <!-- <p style="margin: 8px 0 0 0; color: #6B7280; font-size: 14px;">Preparing your data</p> -->
+      </div>
+    </div>
+  </div>
   <!-- Side Navbar -->
   <nav class="side-navbar shrink d-print-none" style="background: var(--Greyscale-50, #F3F4F6);">
     <span class="brand-big" style="padding-top: 20px; padding-left: 16px; text-align: left; display: block; width: 110px">
@@ -2192,13 +2247,129 @@
       $('nav.side-navbar').removeClass('shrink');
     }
 
+    /**
+     * Global Page Loading System
+     *
+     * This system shows a full-page loading overlay until all required components are ready.
+     * Usage:
+     *
+     * 1. In your page's document ready:
+     *    PageLoader.requireComponents(['component-name-1', 'component-name-2']);
+     *    PageLoader.pageReady();
+     *
+     * 2. When each component is ready (e.g., DataTable loaded):
+     *    PageLoader.componentReady('component-name-1');
+     *
+     * 3. For AJAX operations that should show loading:
+     *    PageLoader.showLoader();
+     *    // ... do AJAX ...
+     *    PageLoader.hideLoader();
+     */
+    window.PageLoader = {
+      isReady: false,
+      componentsReady: [],
+      requiredComponents: [],
+
+      // Register required components for this page
+      requireComponents: function(components) {
+        this.requiredComponents = components;
+        this.checkAllReady();
+      },
+
+      // Register a component as ready
+      componentReady: function(componentName) {
+        if (this.componentsReady.indexOf(componentName) === -1) {
+          this.componentsReady.push(componentName);
+        }
+        this.checkAllReady();
+      },
+
+      // Check if all components are ready
+      checkAllReady: function() {
+        if (this.isReady) {
+          // If no specific components are required, just show the page
+          if (this.requiredComponents.length === 0) {
+            this.hideLoader();
+            return;
+          }
+
+          // Check if all required components are ready
+          const allReady = this.requiredComponents.every(component =>
+            this.componentsReady.indexOf(component) !== -1
+          );
+
+          if (allReady) {
+            // Add a small delay to ensure smooth transition
+            setTimeout(() => {
+              this.hideLoader();
+            }, 300);
+          }
+        }
+      },
+
+      // Mark the page as ready to be shown
+      pageReady: function() {
+        this.isReady = true;
+        this.checkAllReady();
+      },
+
+      // Hide the loader and show content
+      hideLoader: function() {
+        const loader = document.getElementById("full-page-loader");
+        const content = document.getElementById("content");
+
+        if (loader) {
+          loader.classList.add('hidden');
+        }
+
+        if (content) {
+          content.style.display = "block";
+        }
+
+        // Trigger a custom event for pages to listen to
+        document.dispatchEvent(new CustomEvent('pageLoaderHidden'));
+      },
+
+      // Show loader again (useful for AJAX operations)
+      showLoader: function() {
+        const loader = document.getElementById("full-page-loader");
+        if (loader) {
+          loader.classList.remove('hidden');
+        }
+      },
+
+      // Utility function to initialize DataTable with loading integration
+      initDataTable: function(selector, options, componentName) {
+        // Add initComplete callback if not already present
+        if (!options.initComplete) {
+          options.initComplete = function() {
+            // Signal that this DataTable is ready
+            PageLoader.componentReady(componentName);
+          };
+        } else {
+          // Wrap existing initComplete
+          const originalInitComplete = options.initComplete;
+          options.initComplete = function() {
+            originalInitComplete.call(this);
+            PageLoader.componentReady(componentName);
+          };
+        }
+
+        return $(selector).DataTable(options);
+      }
+    };
+
+    // Legacy function for backward compatibility
     function myFunction() {
-      setTimeout(showPage, 100);
+      // Initialize the page loader
+      setTimeout(() => {
+        PageLoader.pageReady();
+      }, 100);
     }
 
+    // Legacy showPage function for backward compatibility
     function showPage() {
-      document.getElementById("loader").style.display = "none";
-      document.getElementById("content").style.display = "block";
+      PageLoader.hideLoader();
     }
 
     $("div.alert").delay(4000);
