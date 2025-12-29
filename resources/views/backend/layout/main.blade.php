@@ -1370,7 +1370,7 @@
                 </li>
                 @if($general_setting_permission_active)
                 <li>
-                  <a href="{{route('setting.general') }}"><i class="dripicons-gear"></i> {{ __('db.settings') }}</a>
+                  <a href="{{ url('setting/account_setting') }}"><i class="dripicons-gear"></i> {{ __('db.settings') }}</a>
                 </li>
                 @endif
                 <li>
