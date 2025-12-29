@@ -440,6 +440,7 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
                     Route::post('purchase-data', 'purchaseData')->name('purchases.data');
                     Route::get('product_purchase/{id}', 'productPurchaseData');
                     Route::get('lims_product_search', 'limsProductSearch')->name('product_purchase.search');
+                    Route::get('get-edit-data/{id}', 'getEditData')->name('purchases.get-edit-data');
                     Route::post('add_payment', 'addPayment')->name('purchase.add-payment');
                     Route::get('getpayment/{id}', 'getPayment')->name('purchase.get-payment');
                     Route::post('updatepayment', 'updatePayment')->name('purchase.update-payment');

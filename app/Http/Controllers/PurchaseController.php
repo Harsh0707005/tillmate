@@ -780,10 +780,9 @@ class PurchaseController extends Controller
                 foreach($field_names as $field_name) {
                     $nestedData[$field_name] = $purchase->$field_name;
                 }
-                $nestedData['options'] = '<div class="btn-group">
-                            <button type="button" class="btn btn-default btn-sm dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">'.__("db.action").'
-                              <span class="caret"></span>
-                              <span class="sr-only">Toggle Dropdown</span>
+                $nestedData['options'] = '<div class="dropdown">
+                            <button type="button" class="btn btn-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="border: none; background: none; color: #6b7280; font-size: 18px; padding: 0 8px;">
+                                <i class="fa fa-ellipsis-h"></i>
                             </button>
                             <ul class="dropdown-menu edit-options dropdown-menu-right dropdown-default" user="menu">
                                 <li>
@@ -795,7 +794,7 @@ class PurchaseController extends Controller
                         </li>';
                 if(in_array("purchases-edit", $request['all_permission']))
                     $nestedData['options'] .= '<li>
-                        <a href="'.route('purchases.edit', $purchase->id).'" class="btn btn-link"><i class="dripicons-document-edit"></i> '.__('db.edit').'</a>
+                        <button type="button" class="btn btn-link edit-purchase-btn" data-purchase-id="'.$purchase->id.'"><i class="dripicons-document-edit"></i> '.__('db.edit').'</button>
                         </li>';
                 if(in_array("purchase-payment-index", $request['all_permission']))
                     $nestedData['options'] .=
@@ -1009,6 +1008,66 @@ class PurchaseController extends Controller
         else
             return redirect()->back()->with('not_permitted', __('db.Sorry! You are not allowed to access this module'));
 
+    }
+
+    public function getEditData($id)
+    {
+        $role = Role::find(Auth::user()->role_id);
+        if($role->hasPermissionTo('purchases-edit')){
+            $lims_supplier_list = Supplier::where('is_active', true)->get();
+            $lims_warehouse_list = Warehouse::where('is_active', true)->get();
+            $lims_tax_list = Tax::where('is_active', true)->get();
+            $lims_purchase_data = Purchase::find($id);
+            $lims_product_purchase_data = ProductPurchase::where('purchase_id', $id)->get();
+            
+            if($lims_purchase_data->exchange_rate)
+                $currency_exchange_rate = $lims_purchase_data->exchange_rate;
+            else
+                $currency_exchange_rate = 1;
+            
+            $custom_fields = CustomField::where('belongs_to', 'purchase')->get();
+            
+            // Prepare product purchase data
+            $product_purchases = [];
+            foreach($lims_product_purchase_data as $product_purchase) {
+                $product_data = DB::table('products')->find($product_purchase->product_id);
+                if($product_purchase->variant_id) {
+                    $product_variant_data = \App\Models\ProductVariant::FindExactProduct($product_data->id, $product_purchase->variant_id)->select('item_code')->first();
+                    if($product_variant_data)
+                        $product_data->code = $product_variant_data->item_code;
+                }
+                
+                $product_purchases[] = [
+                    'id' => $product_purchase->id,
+                    'product_id' => $product_purchase->product_id,
+                    'variant_id' => $product_purchase->variant_id,
+                    'product_code' => $product_data->code ?? '',
+                    'product_name' => $product_data->name ?? '',
+                    'qty' => $product_purchase->qty,
+                    'recieved' => $product_purchase->recieved,
+                    'purchase_unit_id' => $product_purchase->purchase_unit_id,
+                    'net_unit_cost' => $product_purchase->net_unit_cost,
+                    'discount' => $product_purchase->discount,
+                    'tax_rate' => $product_purchase->tax_rate,
+                    'tax' => $product_purchase->tax,
+                    'total' => $product_purchase->total,
+                    'batch_no' => $product_purchase->batch_no,
+                    'expired_date' => $product_purchase->expired_date,
+                ];
+            }
+            
+            return response()->json([
+                'purchase' => $lims_purchase_data->toArray(),
+                'product_purchases' => $product_purchases,
+                'suppliers' => $lims_supplier_list->toArray(),
+                'warehouses' => $lims_warehouse_list->toArray(),
+                'taxes' => $lims_tax_list->toArray(),
+                'currency_exchange_rate' => $currency_exchange_rate,
+                'custom_fields' => $custom_fields->toArray(),
+            ]);
+        }
+        else
+            return response()->json(['error' => __('db.Sorry! You are not allowed to access this module')], 403);
     }
 
     public function update(UpdatePurchaseRequest $request, $id)

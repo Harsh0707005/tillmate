@@ -21,7 +21,7 @@
             <div class="purchase-header-buttons">
                 @if(in_array("purchases-add", $all_permission))
                     <button type="button" class="btn purchase-add-btn" data-toggle="modal" data-target="#add-purchase-modal">+ Add Purchase</button>
-                    <a href="{{url('purchases/purchase_by_csv')}}" class="btn purchase-import-btn">+ Import Purchase</a>
+                    <button type="button" class="btn purchase-import-btn" data-toggle="modal" data-target="#import-purchase-modal">+ Import Purchase</button>
                 @endif
             </div>
         </div>
@@ -924,6 +924,284 @@
             <div class="add-purchase-modal-footer">
                 <button type="button" class="add-purchase-back-btn" id="add-purchase-back-btn" style="display: none;">Back</button>
                 <button type="button" class="add-purchase-continue-btn" id="add-purchase-continue-btn">Continue</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Purchase Modal -->
+<div id="edit-purchase-modal" class="edit-purchase-modal-overlay" style="display: none;">
+    <div class="edit-purchase-modal-container">
+        <div class="edit-purchase-modal-content">
+            <!-- Modal Header -->
+            <div class="edit-purchase-modal-header">
+                <h5 class="edit-purchase-modal-title">Edit Purchase</h5>
+                <button type="button" class="edit-purchase-modal-close" aria-label="Close">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Modal Body -->
+            <div class="edit-purchase-modal-body" style="position: relative;">
+                <div class="edit-purchase-loading-overlay" style="display: none; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.9); z-index: 10; display: flex; align-items: center; justify-content: center;">
+                    <div style="text-align: center;">
+                        <div class="spinner-border" role="status">
+                            <span class="sr-only">Loading...</span>
+                        </div>
+                        <p style="margin-top: 10px;">Loading purchase data...</p>
+                    </div>
+                </div>
+                
+                {!! Form::open(['route' => ['purchases.update', ':id'], 'method' => 'put', 'files' => true, 'id' => 'edit-purchase-form']) !!}
+                @csrf
+                <div class="add-purchase-form-group">
+                    <label class="add-purchase-label">{{__('db.date')}} *</label>
+                    <input type="text" name="created_at" class="add-purchase-input date edit-purchase-date-picker" placeholder="{{__('db.Choose date')}}" required/>
+                </div>
+                
+                <div class="add-purchase-form-group">
+                    <label class="add-purchase-label">{{__('db.Reference No')}}</label>
+                    <input type="text" name="reference_no" class="add-purchase-input" readonly style="background: #f3f4f6;"/>
+                </div>
+                
+                <div class="add-purchase-form-group">
+                    <label class="add-purchase-label">{{__('db.Warehouse')}} *</label>
+                    <select name="warehouse_id" class="add-purchase-select selectpicker" data-live-search="true" title="Select warehouse..." required>
+                        @foreach($lims_warehouse_list as $warehouse)
+                        <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
+                        @endforeach
+                    </select>
+                </div>
+                
+                <div class="add-purchase-form-group">
+                    <label class="add-purchase-label">{{__('db.Supplier')}}</label>
+                    <select name="supplier_id" class="add-purchase-select selectpicker" data-live-search="true" title="Select supplier...">
+                        @foreach($lims_supplier_list as $supplier)
+                        <option value="{{$supplier->id}}">{{$supplier->name .' ('. $supplier->company_name .')'}}</option>
+                        @endforeach
+                    </select>
+                </div>
+                
+                <div class="add-purchase-form-group">
+                    <label class="add-purchase-label">{{__('db.Purchase Status')}} *</label>
+                    <select name="status" class="add-purchase-select" required>
+                        <option value="1">{{__('db.Recieved')}}</option>
+                        <option value="2">{{__('db.Partial')}}</option>
+                        <option value="3">{{__('db.Pending')}}</option>
+                        <option value="4">{{__('db.Ordered')}}</option>
+                    </select>
+                </div>
+                
+                <div class="add-purchase-form-group">
+                    <label class="add-purchase-label">{{__('db.Attach Document')}}</label>
+                    <input type="file" name="document" class="add-purchase-input add-purchase-file-input">
+                    <small class="add-purchase-hint">Only jpg, jpeg, png, gif, pdf, csv, docx, xlsx and txt file is supported</small>
+                    <div class="edit-purchase-document-preview" style="margin-top: 8px;"></div>
+                </div>
+                
+                <div class="add-purchase-form-group">
+                    <label class="add-purchase-label">{{__('db.Select Product')}}</label>
+                    <div class="add-purchase-search-wrapper">
+                        <span class="add-purchase-search-icon">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M14 14L11 11" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <input type="text" id="edit-product-search" class="add-purchase-input add-purchase-search-input" placeholder="{{__('db.Please type product code and select')}}">
+                    </div>
+                </div>
+                
+                <div class="add-purchase-products-table-wrapper">
+                    <table class="add-purchase-products-table" id="edit-order-table">
+                        <thead>
+                            <tr>
+                                <th>{{__('db.name')}}</th>
+                                <th>{{__('db.Quantity')}}</th>
+                                <th class="edit-recieved-col d-none">{{__('db.Recieved')}}</th>
+                                <th>{{__('db.Batch No')}}</th>
+                                <th>{{__('db.Expired Date')}}</th>
+                                <th>{{__('db.Net Unit Cost')}}</th>
+                                <th>{{__('db.Subtotal')}}</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="edit-order-body">
+                            <!-- Products will be populated dynamically -->
+                        </tbody>
+                        <tfoot>
+                            <tr class="add-purchase-totals-row">
+                                <td><strong>{{__('db.Total')}}</strong></td>
+                                <td id="edit-total-qty">0</td>
+                                <td class="edit-recieved-col d-none"></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td id="edit-total-amount">0.00</td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                
+                <div class="add-purchase-form-group">
+                    <label class="add-purchase-label">{{__('db.Order Tax')}}</label>
+                    <select name="order_tax_rate" class="add-purchase-select" id="edit-order-tax-rate">
+                        <option value="0">{{__('db.No Tax')}}</option>
+                        @foreach($lims_tax_list as $tax)
+                        <option value="{{$tax->rate}}">{{$tax->name}}</option>
+                        @endforeach
+                    </select>
+                </div>
+                
+                <div class="add-purchase-form-group">
+                    <label class="add-purchase-label">{{__('db.Discount')}}</label>
+                    <input type="number" name="order_discount" id="edit-order-discount" class="add-purchase-input" step="any" value="0" placeholder="0.00">
+                </div>
+                
+                <div class="add-purchase-form-group">
+                    <label class="add-purchase-label">{{__('db.Shipping Cost')}}</label>
+                    <input type="number" name="shipping_cost" id="edit-shipping-cost" class="add-purchase-input" step="any" value="0" placeholder="0.00">
+                </div>
+                
+                <div class="add-purchase-form-group">
+                    <label class="add-purchase-label">{{__('db.Note')}}</label>
+                    <textarea name="note" rows="3" class="add-purchase-textarea" placeholder="Add any notes about this purchase..."></textarea>
+                </div>
+                
+                <!-- Hidden fields for form submission -->
+                <input type="hidden" name="total_qty" id="edit-hidden-total-qty">
+                <input type="hidden" name="total_discount" id="edit-hidden-total-discount">
+                <input type="hidden" name="total_tax" id="edit-hidden-total-tax">
+                <input type="hidden" name="total_cost" id="edit-hidden-total-cost">
+                <input type="hidden" name="item" id="edit-hidden-item">
+                <input type="hidden" name="order_tax" id="edit-hidden-order-tax">
+                <input type="hidden" name="grand_total" id="edit-hidden-grand-total">
+                {!! Form::close() !!}
+            </div>
+            
+            <!-- Modal Footer -->
+            <div class="edit-purchase-modal-footer">
+                <button type="button" class="add-purchase-back-btn edit-purchase-cancel-btn">Cancel</button>
+                <button type="button" class="add-purchase-continue-btn" id="edit-purchase-submit-btn">Update Purchase</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Import Purchase Modal -->
+<div id="import-purchase-modal" class="import-purchase-modal-overlay" style="display: none;">
+    <div class="import-purchase-modal-container">
+        <div class="import-purchase-modal-content">
+            <!-- Modal Header -->
+            <div class="import-purchase-modal-header">
+                <h5 class="import-purchase-modal-title">{{__('db.Import Purchase')}}</h5>
+                <button type="button" class="import-purchase-modal-close" aria-label="Close">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Modal Body -->
+            <div class="import-purchase-modal-body">
+                <p class="italic" style="margin-bottom: 20px;"><small>{{__('db.The field labels marked with * are required input fields')}}.</small></p>
+                {!! Form::open(['route' => 'purchase.import', 'method' => 'post', 'files' => true, 'id' => 'import-purchase-form']) !!}
+                @csrf
+                
+                <div class="add-purchase-form-group">
+                    <label class="add-purchase-label">{{__('db.Warehouse')}} *</label>
+                    <select required name="warehouse_id" class="add-purchase-select selectpicker" data-live-search="true" data-live-search-style="begins" title="Select warehouse...">
+                        @foreach($lims_warehouse_list as $warehouse)
+                        <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
+                        @endforeach
+                    </select>
+                </div>
+                
+                <div class="add-purchase-form-group">
+                    <label class="add-purchase-label">{{__('db.Supplier')}}</label>
+                    <select name="supplier_id" class="add-purchase-select selectpicker" data-live-search="true" data-live-search-style="begins" title="Select supplier...">
+                        @foreach($lims_supplier_list as $supplier)
+                        <option value="{{$supplier->id}}">{{$supplier->name .' ('. $supplier->company_name .')'}}</option>
+                        @endforeach
+                    </select>
+                </div>
+                
+                <div class="add-purchase-form-group">
+                    <label class="add-purchase-label">{{__('db.Purchase Status')}}</label>
+                    <select name="status" class="add-purchase-select">
+                        <option value="1">{{__('db.Recieved')}}</option>
+                        <option value="3">{{__('db.Pending')}}</option>
+                        <option value="4">{{__('db.Ordered')}}</option>
+                    </select>
+                </div>
+                
+                <div class="add-purchase-form-group">
+                    <label class="add-purchase-label">{{__('db.Attach Document')}}</label>
+                    <input type="file" name="document" class="add-purchase-input add-purchase-file-input">
+                    <small class="add-purchase-hint">Only jpg, jpeg, png, gif, pdf, csv, docx, xlsx and txt file is supported</small>
+                </div>
+                
+                <div class="add-purchase-form-group">
+                    <label class="add-purchase-label">{{__('db.Upload CSV File')}} *</label>
+                    <input type="file" name="file" class="add-purchase-input add-purchase-file-input" required />
+                    <small class="add-purchase-hint">{{__('db.The correct column order is')}} (product_code, quantity, purchase_unit_code, cost, discount_per_unit, tax_name) {{__('db.and you must follow this')}}. {{__('db.All columns are required')}}</small>
+                </div>
+                
+                <div class="add-purchase-form-group">
+                    <label class="add-purchase-label">{{__('db.Sample File')}}</label>
+                    <a href="{{url('sample_file/sample_purchase_products.csv')}}" class="btn purchase-import-btn" target="_blank" style="width: 100%;">
+                        <i class="dripicons-download"></i> {{__('db.Download Sample File')}}
+                    </a>
+                </div>
+                
+                <div class="add-purchase-form-group">
+                    <label class="add-purchase-label">{{__('db.Order Tax')}}</label>
+                    <select name="order_tax_rate" class="add-purchase-select">
+                        <option value="0">{{__('db.No Tax')}}</option>
+                        @foreach($lims_tax_list as $tax)
+                        <option value="{{$tax->rate}}">{{$tax->name}}</option>
+                        @endforeach
+                    </select>
+                </div>
+                
+                <div class="add-purchase-form-group">
+                    <label class="add-purchase-label">{{__('db.Discount')}}</label>
+                    <input type="number" name="order_discount" class="add-purchase-input" step="any" placeholder="0.00">
+                </div>
+                
+                <div class="add-purchase-form-group">
+                    <label class="add-purchase-label">{{__('db.Shipping Cost')}}</label>
+                    <input type="number" name="shipping_cost" class="add-purchase-input" step="any" placeholder="0.00">
+                </div>
+                
+                <div class="add-purchase-form-group">
+                    <label class="add-purchase-label">{{__('db.Note')}}</label>
+                    <textarea name="note" rows="3" class="add-purchase-textarea" placeholder="Add any notes about this purchase..."></textarea>
+                </div>
+                
+                <!-- Hidden fields -->
+                <input type="hidden" name="total_qty" value="0" />
+                <input type="hidden" name="total_discount" value="0"/>
+                <input type="hidden" name="total_tax" value="0" />
+                <input type="hidden" name="total_cost" value="0" />
+                <input type="hidden" name="item" value="0" />
+                <input type="hidden" name="order_tax" value="0" />
+                <input type="hidden" name="grand_total" value="0" />
+                <input type="hidden" name="paid_amount" value="{{number_format(0, $general_setting->decimal, '.', '')}}" />
+                <input type="hidden" name="payment_status" value="1" />
+                
+                {!! Form::close() !!}
+            </div>
+            
+            <!-- Modal Footer -->
+            <div class="import-purchase-modal-footer">
+                <button type="button" class="add-purchase-back-btn import-purchase-cancel-btn">Cancel</button>
+                <button type="submit" form="import-purchase-form" class="add-purchase-continue-btn">Import Purchase</button>
             </div>
         </div>
     </div>
@@ -2102,7 +2380,7 @@
         recalculateModalProducts();
     });
     
-    // Product search autocomplete
+    // Product search autocomplete for add modal
     $('#modal-product-search').autocomplete({
         source: function(request, response) {
             var matcher = new RegExp(".?" + $.ui.autocomplete.escapeRegex(request.term), "i");
@@ -2647,6 +2925,456 @@
     // Close modal button
     $('.add-purchase-modal-close').on('click', function() {
         closeAddPurchaseModal();
+    });
+
+    // ==================== EDIT PURCHASE MODAL FUNCTIONALITY ====================
+    
+    function closeEditPurchaseModal() {
+        $('#edit-purchase-modal').hide();
+        $('#edit-purchase-form')[0].reset();
+        $('#edit-order-body').empty();
+        $('.edit-purchase-loading-overlay').hide();
+    }
+    
+    function openEditPurchaseModal() {
+        $('#edit-purchase-modal').show();
+    }
+    
+    // Edit purchase button click handler
+    $(document).on('click', '.edit-purchase-btn', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        var purchaseId = $(this).data('purchase-id');
+        if (!purchaseId) {
+            alert('Purchase ID not found');
+            return;
+        }
+        
+        // Show modal and loading overlay
+        openEditPurchaseModal();
+        $('.edit-purchase-loading-overlay').show();
+        
+        // Update form action URL
+        var formAction = $('#edit-purchase-form').attr('action');
+        formAction = formAction.replace(':id', purchaseId);
+        $('#edit-purchase-form').attr('action', formAction);
+        
+        // Make AJAX call to get purchase data
+        $.ajax({
+            url: '{{url("purchases/get-edit-data")}}/' + purchaseId,
+            method: 'GET',
+            dataType: 'json',
+            timeout: 30000,
+            success: function(data) {
+                console.log('Purchase data loaded:', data);
+                populateEditPurchaseModal(data);
+                $('.edit-purchase-loading-overlay').hide();
+            },
+            error: function(xhr, status, error) {
+                console.error('Error loading purchase data:', error);
+                $('.edit-purchase-loading-overlay').hide();
+                alert('Error loading purchase data. Please try again.');
+                closeEditPurchaseModal();
+            }
+        });
+    });
+    
+    function populateEditPurchaseModal(data) {
+        var purchase = data.purchase;
+        
+        // Populate basic fields
+        if (purchase.created_at) {
+            // Format date to YYYY-MM-DD for datepicker
+            var dateStr = purchase.created_at;
+            if (dateStr.includes(' ')) {
+                dateStr = dateStr.split(' ')[0];
+            }
+            $('.edit-purchase-date-picker').val(dateStr);
+        }
+        $('input[name="reference_no"]').val(purchase.reference_no || '');
+        $('select[name="warehouse_id"]').val(purchase.warehouse_id);
+        $('select[name="supplier_id"]').val(purchase.supplier_id || '');
+        $('select[name="status"]').val(purchase.status);
+        $('textarea[name="note"]').val(purchase.note || '');
+        $('#edit-order-tax-rate').val(purchase.order_tax_rate || 0);
+        $('#edit-order-discount').val(purchase.order_discount || 0);
+        $('#edit-shipping-cost').val(purchase.shipping_cost || 0);
+        
+        // Show document if exists
+        if (purchase.document) {
+            $('.edit-purchase-document-preview').html('<a href="{{url("documents/purchase")}}/' + purchase.document + '" target="_blank">Current Document</a>');
+        }
+        
+        // Populate products table
+        $('#edit-order-body').empty();
+        var productPurchases = data.product_purchases || [];
+        
+        productPurchases.forEach(function(productPurchase) {
+            var row = '<tr data-product-id="' + productPurchase.product_id + '" data-variant-id="' + (productPurchase.variant_id || '') + '">';
+            row += '<td><div class="modal-product-name">' + productPurchase.product_name + '</div>';
+            row += '<div class="modal-product-code" style="font-size: 12px; color: #6B7280;">' + productPurchase.product_code + '</div></td>';
+            row += '<td><input type="number" class="edit-product-qty add-purchase-product-qty-input" value="' + productPurchase.qty + '" min="1" step="1">';
+            row += '<input type="hidden" name="product_id[]" value="' + productPurchase.product_id + '">';
+            row += '<input type="hidden" name="product_code[]" value="' + productPurchase.product_code + '">';
+            row += '<input type="hidden" name="qty[]" class="edit-qty-hidden" value="' + productPurchase.qty + '">';
+            row += '<input type="hidden" name="recieved[]" class="edit-recieved-hidden" value="' + productPurchase.recieved + '">';
+            row += '<input type="hidden" name="purchase_unit[]" value="' + (productPurchase.purchase_unit_id || '') + '">';
+            row += '<input type="hidden" name="net_unit_cost[]" class="edit-net-cost-hidden" value="' + productPurchase.net_unit_cost + '">';
+            row += '<input type="hidden" name="discount[]" value="' + (productPurchase.discount || 0) + '">';
+            row += '<input type="hidden" name="tax_rate[]" value="' + (productPurchase.tax_rate || 0) + '">';
+            row += '<input type="hidden" name="tax[]" class="edit-tax-hidden" value="' + (productPurchase.tax || 0) + '">';
+            row += '<input type="hidden" name="subtotal[]" class="edit-subtotal-hidden" value="' + productPurchase.total + '">';
+            row += '</td>';
+            row += '<td class="edit-recieved-col d-none"><input type="number" class="edit-product-recieved add-purchase-product-qty-input" value="' + productPurchase.recieved + '" min="0" step="any"></td>';
+            row += '<td><input type="text" class="add-purchase-input modal-batch-no" name="batch_no[]" value="' + (productPurchase.batch_no || '') + '" placeholder="{{__('db.Batch No')}}"></td>';
+            row += '<td><input type="text" class="add-purchase-input modal-expired-date date" name="expired_date[]" value="' + (productPurchase.expired_date || '') + '" placeholder="{{__('db.Expired Date')}}"></td>';
+            row += '<td class="edit-net-cost">' + parseFloat(productPurchase.net_unit_cost).toFixed({{$general_setting->decimal}}) + '</td>';
+            row += '<td class="edit-subtotal">' + parseFloat(productPurchase.total).toFixed({{$general_setting->decimal}}) + '</td>';
+            row += '<td><button type="button" class="add-purchase-product-remove-btn" onclick="removeEditProduct(this)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10.5 3.5L3.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3.5 3.5L10.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></td>';
+            row += '</tr>';
+            $('#edit-order-body').append(row);
+        });
+        
+        // Initialize date pickers
+        $('.edit-purchase-date-picker').datepicker({
+            format: 'yyyy-mm-dd',
+            autoclose: true,
+            todayHighlight: true
+        });
+        
+        $('.modal-expired-date').datepicker({
+            format: 'yyyy-mm-dd',
+            autoclose: true,
+            todayHighlight: true
+        });
+        
+        // Initialize product search autocomplete for edit modal
+        $('#edit-product-search').autocomplete({
+            source: function(request, response) {
+                var matcher = new RegExp(".?" + $.ui.autocomplete.escapeRegex(request.term), "i");
+                response($.grep(modal_lims_product_code, function(item) {
+                    return matcher.test(item);
+                }));
+            },
+            response: function(event, ui) {
+                if (ui.content.length == 1) {
+                    var data = ui.content[0].value;
+                    $(this).autocomplete("close");
+                    addEditProduct(data);
+                }
+            },
+            select: function(event, ui) {
+                var data = ui.item.value;
+                addEditProduct(data);
+            }
+        });
+        
+        // Refresh selectpickers
+        $('.selectpicker').selectpicker('refresh');
+        
+        // Show/hide received column based on status
+        if (purchase.status == 2) {
+            $('.edit-recieved-col').removeClass('d-none');
+        } else {
+            $('.edit-recieved-col').addClass('d-none');
+        }
+        
+        // Calculate totals
+        calculateEditTotals();
+    }
+    
+    function calculateEditTotals() {
+        var totalQty = 0;
+        var totalAmount = 0;
+        
+        $('#edit-order-body tr').each(function() {
+            var qty = parseFloat($(this).find('.edit-product-qty').val()) || 0;
+            var subtotal = parseFloat($(this).find('.edit-subtotal').text()) || 0;
+            totalQty += qty;
+            totalAmount += subtotal;
+        });
+        
+        $('#edit-total-qty').text(totalQty);
+        $('#edit-total-amount').text(totalAmount.toFixed({{$general_setting->decimal}}));
+    }
+    
+    function removeEditProduct(btn) {
+        $(btn).closest('tr').remove();
+        calculateEditTotals();
+    }
+    
+    // Add product to edit modal table
+    function addEditProduct(data) {
+        $.ajax({
+            type: 'GET',
+            url: '{{url("purchases/lims_product_search")}}',
+            data: { data: data },
+            success: function(response) {
+                if(response) {
+                    var productCode = response[1];
+                    var existingRow = $('#edit-order-body tr[data-product-code="' + productCode + '"]');
+                    
+                    if(existingRow.length) {
+                        // Product already exists, increase quantity
+                        var qtyInput = existingRow.find('.edit-product-qty');
+                        var newQty = parseFloat(qtyInput.val()) + 1;
+                        qtyInput.val(newQty).trigger('input');
+                    } else {
+                        // Add new product row
+                        var productCost = parseFloat(response[2]);
+                        var taxRate = parseFloat(response[3]);
+                        var taxName = response[4];
+                        var taxMethod = response[5];
+                        var unitNames = response[6].split(',');
+                        
+                        var netCost = productCost;
+                        var subtotal = productCost;
+                        
+                        var hasBatch = !!response[10];
+                        
+                        var batchNoCell = hasBatch
+                            ? `<input type="text" class="add-purchase-input modal-batch-no" name="batch_no[]" placeholder="{{__('db.Batch No')}}">`
+                            : `<input type="hidden" name="batch_no[]" value=""> <span style="color:#9CA3AF;">—</span>`;
+
+                        var expiredDateCell = hasBatch
+                            ? `<input type="text" class="add-purchase-input modal-expired-date date" name="expired_date[]" placeholder="{{__('db.Expired Date')}}">`
+                            : `<input type="hidden" name="expired_date[]" value=""> <span style="color:#9CA3AF;">—</span>`;
+
+                        var newRow = `
+                            <tr data-product-code="${productCode}" data-product-id="${response[9]}">
+                                <td>
+                                    <div class="modal-product-name">${response[0]}</div>
+                                    <div class="modal-product-code" style="font-size: 12px; color: #6B7280;">${productCode}</div>
+                                </td>
+                                <td>
+                                    <input type="number" class="edit-product-qty add-purchase-product-qty-input" value="1" min="1" step="1">
+                                    <input type="hidden" name="product_id[]" value="${response[9]}">
+                                    <input type="hidden" name="product_code[]" value="${productCode}">
+                                    <input type="hidden" name="qty[]" class="edit-qty-hidden" value="1">
+                                    <input type="hidden" name="recieved[]" class="edit-recieved-hidden" value="1">
+                                    <input type="hidden" name="purchase_unit[]" value="${unitNames[0] || ''}">
+                                    <input type="hidden" name="net_unit_cost[]" class="edit-net-cost-hidden" value="${netCost.toFixed({{$general_setting->decimal}})}">
+                                    <input type="hidden" name="discount[]" value="0">
+                                    <input type="hidden" name="tax_rate[]" value="${taxRate}">
+                                    <input type="hidden" name="tax[]" class="edit-tax-hidden" value="0">
+                                    <input type="hidden" name="subtotal[]" class="edit-subtotal-hidden" value="${subtotal.toFixed({{$general_setting->decimal}})}">
+                                </td>
+                                <td class="edit-recieved-col d-none">
+                                    <input type="number" class="edit-product-recieved add-purchase-product-qty-input" value="1" min="0" step="any">
+                                </td>
+                                <td>${batchNoCell}</td>
+                                <td>${expiredDateCell}</td>
+                                <td class="edit-net-cost">${netCost.toFixed({{$general_setting->decimal}})}</td>
+                                <td class="edit-subtotal">${subtotal.toFixed({{$general_setting->decimal}})}</td>
+                                <td>
+                                    <button type="button" class="add-purchase-product-remove-btn" onclick="removeEditProduct(this)">
+                                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M10.5 3.5L3.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                            <path d="M3.5 3.5L10.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                        
+                        $('#edit-order-body').append(newRow);
+                        
+                        // Init datepicker for newly added expired date fields
+                        if (hasBatch) {
+                            $('#edit-order-body .modal-expired-date').datepicker({
+                                format: 'yyyy-mm-dd',
+                                autoclose: true,
+                                todayHighlight: true
+                            });
+                        }
+                    }
+                    
+                    $('#edit-product-search').val('');
+                    calculateEditTotals();
+                }
+            }
+        });
+    }
+    
+    // Status change handler for edit modal
+    $(document).on('change', '#edit-purchase-form select[name="status"]', function() {
+        var status = $(this).val();
+        if(status == 2) {
+            $('.edit-recieved-col').removeClass('d-none');
+        } else {
+            $('.edit-recieved-col').addClass('d-none');
+        }
+    });
+    
+    // Quantity change handler for edit modal
+    $(document).on('input', '.edit-product-qty', function() {
+        var row = $(this).closest('tr');
+        var qty = parseFloat($(this).val()) || 1;
+        var netCost = parseFloat(row.find('.edit-net-cost').text()) || 0;
+        var subtotal = netCost * qty;
+        
+        row.find('.edit-subtotal').text(subtotal.toFixed({{$general_setting->decimal}}));
+        row.find('.edit-qty-hidden').val(qty);
+        row.find('.edit-subtotal-hidden').val(subtotal.toFixed({{$general_setting->decimal}}));
+        
+        calculateEditTotals();
+    });
+    
+    // Close edit modal handlers
+    $('.edit-purchase-modal-close, .edit-purchase-cancel-btn').on('click', function() {
+        closeEditPurchaseModal();
+    });
+    
+    // Close edit modal when clicking outside
+    $(document).on('click', '.edit-purchase-modal-overlay', function(e) {
+        if ($(e.target).is('.edit-purchase-modal-overlay')) {
+            closeEditPurchaseModal();
+        }
+    });
+    
+    // Prevent closing when clicking inside modal content
+    $(document).on('click', '.edit-purchase-modal-content', function(e) {
+        e.stopPropagation();
+    });
+    
+    // Submit edit purchase form
+    $('#edit-purchase-submit-btn').on('click', function() {
+        var formData = new FormData($('#edit-purchase-form')[0]);
+        
+        // Collect product data
+        $('#edit-order-body :input[name]').each(function() {
+            var name = $(this).attr('name');
+            if (name) {
+                formData.append(name, $(this).val());
+            }
+        });
+        
+        // Calculate and add totals
+        var totalQty = $('#edit-total-qty').text();
+        var totalAmount = parseFloat($('#edit-total-amount').text()) || 0;
+        var orderTaxRate = parseFloat($('#edit-order-tax-rate').val()) || 0;
+        var orderDiscount = parseFloat($('#edit-order-discount').val()) || 0;
+        var shippingCost = parseFloat($('#edit-shipping-cost').val()) || 0;
+        var orderTax = (totalAmount - orderDiscount) * (orderTaxRate / 100);
+        var grandTotal = totalAmount + orderTax + shippingCost - orderDiscount;
+        
+        formData.append('total_qty', totalQty);
+        formData.append('total_discount', orderDiscount);
+        formData.append('total_tax', orderTax);
+        formData.append('total_cost', totalAmount);
+        formData.append('item', $('#edit-order-body tr').length);
+        formData.append('order_tax', orderTax);
+        formData.append('grand_total', grandTotal);
+        
+        $(this).prop('disabled', true).text('Updating...');
+        
+        $.ajax({
+            type: 'POST',
+            url: $('#edit-purchase-form').attr('action'),
+            data: formData,
+            headers: {
+                'X-HTTP-Method-Override': 'PUT'
+            },
+            contentType: false,
+            processData: false,
+            success: function(response) {
+                closeEditPurchaseModal();
+                $('#purchase-ajax-alert')
+                    .removeClass('alert-danger')
+                    .addClass('alert-success')
+                    .text('Purchase updated successfully')
+                    .show();
+                
+                if ($.fn.DataTable && $.fn.DataTable.isDataTable('#purchase-table')) {
+                    $('#purchase-table').DataTable().ajax.reload(null, false);
+                }
+            },
+            error: function(response) {
+                console.error(response);
+                var errorMessage = 'Error updating purchase. Please check the form and try again.';
+                if(response.responseJSON && response.responseJSON.message) {
+                    errorMessage = response.responseJSON.message;
+                }
+                $('#purchase-ajax-alert')
+                    .removeClass('alert-success')
+                    .addClass('alert-danger')
+                    .text(errorMessage)
+                    .show();
+            },
+            complete: function() {
+                $('#edit-purchase-submit-btn').prop('disabled', false).text('Update Purchase');
+            }
+        });
+    });
+    
+    // ==================== IMPORT PURCHASE MODAL FUNCTIONALITY ====================
+    
+    function closeImportPurchaseModal() {
+        $('#import-purchase-modal').hide();
+        $('#import-purchase-form')[0].reset();
+    }
+    
+    // Close import modal handlers
+    $('.import-purchase-modal-close, .import-purchase-cancel-btn').on('click', function() {
+        closeImportPurchaseModal();
+    });
+    
+    // Close import modal when clicking outside
+    $(document).on('click', '.import-purchase-modal-overlay', function(e) {
+        if ($(e.target).is('.import-purchase-modal-overlay')) {
+            closeImportPurchaseModal();
+        }
+    });
+    
+    // Prevent closing when clicking inside modal content
+    $(document).on('click', '.import-purchase-modal-content', function(e) {
+        e.stopPropagation();
+    });
+    
+    // Submit import purchase form
+    $('#import-purchase-form').on('submit', function(e) {
+        e.preventDefault();
+        
+        var formData = new FormData(this);
+        var submitBtn = $(this).find('button[type="submit"]');
+        
+        submitBtn.prop('disabled', true).text('Importing...');
+        
+        $.ajax({
+            type: 'POST',
+            url: $(this).attr('action'),
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function(response) {
+                closeImportPurchaseModal();
+                $('#purchase-ajax-alert')
+                    .removeClass('alert-danger')
+                    .addClass('alert-success')
+                    .text('Purchase imported successfully')
+                    .show();
+                
+                if ($.fn.DataTable && $.fn.DataTable.isDataTable('#purchase-table')) {
+                    $('#purchase-table').DataTable().ajax.reload(null, false);
+                }
+            },
+            error: function(response) {
+                console.error(response);
+                var errorMessage = 'Error importing purchase. Please check the file and try again.';
+                if(response.responseJSON && response.responseJSON.message) {
+                    errorMessage = response.responseJSON.message;
+                }
+                $('#purchase-ajax-alert')
+                    .removeClass('alert-success')
+                    .addClass('alert-danger')
+                    .text(errorMessage)
+                    .show();
+            },
+            complete: function() {
+                submitBtn.prop('disabled', false).text('Import Purchase');
+            }
+        });
     });
 
 
@@ -4967,6 +5695,237 @@
 
         .purchase-details-footer {
             padding: 20px;
+        }
+    }
+
+    /* ==================== 3 DOTS BUTTON STYLES ==================== */
+    .dropdown-toggle .fa-ellipsis-h {
+        font-size: 14px;
+    }
+
+    /* Remove Bootstrap dropdown caret */
+    .dropdown-toggle::after {
+        display: none !important;
+    }
+
+    /* ==================== EDIT PURCHASE MODAL STYLES ==================== */
+    .edit-purchase-modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(10, 10, 10, 0.20);
+        backdrop-filter: blur(4px);
+        z-index: 1051;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .edit-purchase-modal-container {
+        width: 100%;
+        max-width: 900px;
+        max-height: 90vh;
+        margin: auto;
+    }
+
+    .edit-purchase-modal-content {
+        background: var(--Greyscale-0, #FFF);
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(149, 157, 165, 0.25);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        max-height: 90vh;
+    }
+
+    .edit-purchase-modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .edit-purchase-modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    .edit-purchase-modal-close {
+        width: 20px;
+        height: 20px;
+        aspect-ratio: 1/1;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.2s ease;
+    }
+
+    .edit-purchase-modal-close:hover {
+        opacity: 0.7;
+    }
+
+    .edit-purchase-modal-body {
+        flex: 1 1 auto;
+        align-self: stretch;
+        overflow-y: auto;
+        min-height: 0;
+        padding: 24px;
+    }
+
+    /* Edit modal field spacing */
+    .edit-purchase-modal-body .add-purchase-form-group {
+        margin-bottom: 15px;
+    }
+
+    .edit-purchase-modal-body .add-purchase-form-group:last-child {
+        margin-bottom: 0;
+    }
+
+    .edit-purchase-modal-footer {
+        display: flex;
+        padding: 20px 24px;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    /* ==================== IMPORT PURCHASE MODAL STYLES ==================== */
+    .import-purchase-modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(10, 10, 10, 0.20);
+        backdrop-filter: blur(4px);
+        z-index: 1051;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .import-purchase-modal-container {
+        width: 100%;
+        max-width: 700px;
+        max-height: 90vh;
+        margin: auto;
+    }
+
+    .import-purchase-modal-content {
+        background: var(--Greyscale-0, #FFF);
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(149, 157, 165, 0.25);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        max-height: 90vh;
+    }
+
+    .import-purchase-modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .import-purchase-modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    .import-purchase-modal-close {
+        width: 20px;
+        height: 20px;
+        aspect-ratio: 1/1;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.2s ease;
+    }
+
+    .import-purchase-modal-close:hover {
+        opacity: 0.7;
+    }
+
+    .import-purchase-modal-body {
+        flex: 1 1 auto;
+        align-self: stretch;
+        overflow-y: auto;
+        min-height: 0;
+        padding: 24px;
+    }
+
+    /* Import modal field spacing */
+    .import-purchase-modal-body .add-purchase-form-group {
+        margin-bottom: 15px;
+    }
+
+    .import-purchase-modal-body .add-purchase-form-group:last-child {
+        margin-bottom: 0;
+    }
+
+    .import-purchase-modal-footer {
+        display: flex;
+        padding: 20px 24px;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+    }
+
+    /* Mobile Responsive for Modals */
+    @media (max-width: 767px) {
+        .edit-purchase-modal-overlay,
+        .import-purchase-modal-overlay {
+            padding: 0;
+            align-items: flex-end;
+        }
+
+        .edit-purchase-modal-container,
+        .import-purchase-modal-container {
+            max-width: 100%;
+            max-height: 100vh;
+        }
+
+        .edit-purchase-modal-content,
+        .import-purchase-modal-content {
+            border-radius: 16px 16px 0 0;
+            max-height: 100vh;
         }
     }
 </style>
