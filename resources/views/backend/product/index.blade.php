@@ -1090,13 +1090,13 @@
                         </select>
                     </div>
                     
-                    <div class="add-product-form-group">
+                    <div class="add-product-form-group" style="display: none;">
                         <label class="add-product-label">Sale Unit</label>
                         <select name="sale_unit_id" class="add-product-select form-control selectpicker" title="Select Sale Unit...">
                         </select>
                     </div>
-                    
-                    <div class="add-product-form-group">
+
+                    <div class="add-product-form-group" style="display: none;">
                         <label class="add-product-label">Purchase Unit</label>
                         <select name="purchase_unit_id" class="add-product-select form-control selectpicker" title="Select Purchase Unit...">
                         </select>
@@ -2582,28 +2582,77 @@
         });
 
         // Unit selection change - populate sale and purchase units
-        $('#add-product-modal select[name="unit_id"]').on('changed.bs.select', function() {
+        // Use delegated event to ensure it works even if selectpicker is re-initialized
+        $(document).on('change', '#add-product-modal select[name="unit_id"]', function() {
             var unitID = $(this).val();
+            console.log('Unit ID selected:', unitID); // Debug log
+
             if (unitID) {
                 $.ajax({
                     url: 'saleunit/' + unitID,
                     type: "GET",
                     dataType: "json",
                     success: function(data) {
-                        $('select[name="sale_unit_id"]').empty();
-                        $('select[name="purchase_unit_id"]').empty();
+                        console.log('Received unit data:', data); // Debug log
+
+                        var sale_unit = $('#add-product-modal select[name="sale_unit_id"]');
+                        var purchase_unit = $('#add-product-modal select[name="purchase_unit_id"]');
+
+                        // Destroy selectpicker before modifying
+                        sale_unit.selectpicker('destroy');
+                        purchase_unit.selectpicker('destroy');
+
+                        // Clear and populate
+                        sale_unit.empty();
+                        purchase_unit.empty();
+
                         $.each(data, function(key, value) {
-                            $('select[name="sale_unit_id"]').append('<option value="' + key + '">' + value + '</option>');
-                            $('select[name="purchase_unit_id"]').append('<option value="' + key + '">' + value + '</option>');
+                            sale_unit.append('<option value="' + key + '">' + value + '</option>');
+                            purchase_unit.append('<option value="' + key + '">' + value + '</option>');
                         });
-                        $('.selectpicker').selectpicker('refresh');
+
+                        // Reinitialize selectpicker
+                        sale_unit.selectpicker({
+                            liveSearch: false,
+                            style: 'btn-default',
+                            width: '100%'
+                        });
+                        purchase_unit.selectpicker({
+                            liveSearch: false,
+                            style: 'btn-default',
+                            width: '100%'
+                        });
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error fetching units:', error); // Debug log
                     }
                 });
             } else {
-                $('select[name="sale_unit_id"]').empty();
-                $('select[name="purchase_unit_id"]').empty();
-                $('.selectpicker').selectpicker('refresh');
+                var sale_unit = $('#add-product-modal select[name="sale_unit_id"]');
+                var purchase_unit = $('#add-product-modal select[name="purchase_unit_id"]');
+
+                sale_unit.selectpicker('destroy');
+                purchase_unit.selectpicker('destroy');
+
+                sale_unit.empty();
+                purchase_unit.empty();
+
+                sale_unit.selectpicker({
+                    liveSearch: false,
+                    style: 'btn-default',
+                    width: '100%'
+                });
+                purchase_unit.selectpicker({
+                    liveSearch: false,
+                    style: 'btn-default',
+                    width: '100%'
+                });
             }
+        });
+
+        // Also listen for Bootstrap Select change event and trigger standard change
+        $(document).on('changed.bs.select', '#add-product-modal select[name="unit_id"]', function() {
+            $(this).trigger('change');
         });
 
         // Initialize date pickers for promotional dates
