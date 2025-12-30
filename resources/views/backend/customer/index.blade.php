@@ -326,7 +326,7 @@
 
           <!-- Download Sample CSV Card -->
           <div class="customer-import-download-card">
-            <a href="{{asset('sample_file/sample_customer.csv')}}" class="customer-import-download-btn" download>
+            <a href="sample_file/sample_customer.csv" class="customer-import-download-btn" download>
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path d="M9.99967 14.1667V2.5" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M16.6663 17.5002H3.33301" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
