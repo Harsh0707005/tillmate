@@ -370,7 +370,9 @@
                             <label class="customer-group-label">Customer Group *</label>
                             <div class="customer-group-wrapper">
                                 <select class="form-control selectpicker customer-group-select" name="customer_group_id" required data-live-search="true" data-live-search-style="begins" title="Select customer group">
-                                    <!-- Options will be loaded dynamically -->
+                                    @foreach($lims_customer_group_all as $customer_group)
+                                        <option value="{{$customer_group->id}}">{{$customer_group->name}}</option>
+                                    @endforeach
                                 </select>
                                 <span class="customer-group-arrow">
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -479,7 +481,9 @@
                             <label class="customer-group-label">Customer Group *</label>
                             <div class="customer-group-wrapper">
                                 <select class="form-control selectpicker customer-group-select" name="customer_group_id" required data-live-search="true" data-live-search-style="begins" title="Select customer group">
-                                    <!-- Options will be loaded dynamically -->
+                                    @foreach($lims_customer_group_all as $customer_group)
+                                        <option value="{{$customer_group->id}}">{{$customer_group->name}}</option>
+                                    @endforeach
                                 </select>
                                 <span class="customer-group-arrow">
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1764,6 +1768,12 @@
         width: 100%;
     }
 
+    /* Hide default bootstrap-select caret/arrow */
+    .customer-group-wrapper .bootstrap-select > .dropdown-toggle::after,
+    .customer-group-wrapper .bootstrap-select > .dropdown-toggle .caret {
+        display: none !important;
+    }
+
     .customer-group-arrow {
         position: absolute;
         right: 12px;
@@ -2369,40 +2379,21 @@
         // Add blur backdrop class when customer modal is shown
         $('#customer-modal').on('shown.bs.modal', function() {
             $('.modal-backdrop').addClass('customer-modal-backdrop');
-            
-            // Ensure customer groups are loaded and selectpicker is properly initialized
+
+            // Initialize customer group selectpicker
             var $select = $('#customer-modal .customer-group-select');
-            
-            // Check if options are already loaded
-            if ($select.children('option').length <= 1) { // Only has the default option or empty
-                // Load customer groups
-                $.get('{{route("customer_group.all")}}', function(data) {
-                    $select.html(data);
-                    
-                    // Use setTimeout to ensure DOM is updated before initializing selectpicker
-                    setTimeout(function() {
-                        initCustomerGroupSelectpicker($select);
-                    }, 100);
-                }).fail(function() {
-                    console.error('Failed to load customer groups');
-                });
-            } else {
-                // Options already loaded, just initialize/refresh selectpicker
-                setTimeout(function() {
-                    initCustomerGroupSelectpicker($select);
-                }, 100);
-            }
+            initCustomerGroupSelectpicker($select);
         });
         
         $('#customer-modal').on('hidden.bs.modal', function() {
             $('.modal-backdrop').removeClass('customer-modal-backdrop');
             $('#customer-modal form')[0].reset();
-            
-            // Reset and destroy selectpicker to avoid conflicts
+
+            // Reset selectpicker value
             var $select = $('#customer-modal .customer-group-select');
             if ($select.data('selectpicker')) {
                 $select.selectpicker('val', '');
-                $select.selectpicker('destroy');
+                $select.selectpicker('refresh');
             }
         });
         
@@ -2437,17 +2428,13 @@
             $('.modal-backdrop').removeClass('customer-modal-backdrop');
             // Reset form
             $('#editModal form')[0].reset();
-            
-            // Destroy selectpicker to avoid conflicts
+
+            // Reset selectpicker value
             var $select = $('#editModal .customer-group-select');
             if ($select.data('selectpicker')) {
-                $select.selectpicker('destroy');
+                $select.selectpicker('val', '');
+                $select.selectpicker('refresh');
             }
-            
-            // Reload customer groups for next time
-            $.get('{{route("customer_group.all")}}', function(data) {
-                $select.html(data);
-            });
         });
         
         // Delete Modal backdrop blur

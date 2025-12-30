@@ -56,6 +56,7 @@ class CustomerController extends Controller
 
             $lims_account_list = Account::where('is_active', true)->get();
             $lims_gift_card_list = GiftCard::where("is_active", true)->get();
+            $lims_customer_group_all = CustomerGroup::where('is_active', true)->get();
             $lims_reward_point_setting_data = RewardPointSetting::latest()->first();
             $lims_pos_setting_data = PosSetting::latest()->first();
             if($lims_pos_setting_data)
@@ -63,7 +64,7 @@ class CustomerController extends Controller
             else
                 $options = [];
 
-            return view('backend.customer.index', compact('all_permission', 'custom_fields', 'field_name','options', 'lims_reward_point_setting_data', 'lims_gift_card_list', 'lims_account_list', 'lims_pos_setting_data'));
+            return view('backend.customer.index', compact('all_permission', 'custom_fields', 'field_name','options', 'lims_reward_point_setting_data', 'lims_gift_card_list', 'lims_account_list', 'lims_pos_setting_data', 'lims_customer_group_all'));
         }
         else
             return redirect()->back()->with('not_permitted', __('db.Sorry! You are not allowed to access this module'));
