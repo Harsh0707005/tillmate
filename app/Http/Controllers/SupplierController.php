@@ -281,10 +281,23 @@ class SupplierController extends Controller
 
            if($data['email'] && $mail_setting) {
                 try {
+                    // Set mail configuration from database settings
+                    config([
+                        'mail.driver' => $mail_setting->driver,
+                        'mail.host' => $mail_setting->host,
+                        'mail.port' => $mail_setting->port,
+                        'mail.username' => $mail_setting->username,
+                        'mail.password' => $mail_setting->password,
+                        'mail.encryption' => $mail_setting->encryption,
+                        'mail.from.address' => $mail_setting->from_address,
+                        'mail.from.name' => $mail_setting->from_name,
+                    ]);
+
                     Mail::to($data['email'])->send(new SupplierCreate($data));
                 }
-                catch(\Excetion $e){
+                catch(\Exception $e){
                     $message = 'Supplier imported successfully. Please setup your <a href="setting/mail_setting">mail setting</a> to send mail.';
+                    \Log::error('Supplier import email failed: ' . $e->getMessage());
                 }
             }
         }
