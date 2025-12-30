@@ -329,6 +329,7 @@
             <a href="sample_file/sample_customer.csv" class="customer-import-download-btn" download>
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path d="M9.99967 14.1667V2.5" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                
                 <path d="M16.6663 17.5002H3.33301" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M14.1662 10L9.9987 14.1675L5.83203 10" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -1434,6 +1435,36 @@
     .customer-show-row-option:hover,
     .customer-export-option:hover {
         background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    /* Export Icon */
+    .customer-export-icon {
+        display: flex;
+        width: 16px;
+        height: 16px;
+        padding: 2px 2.667px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .customer-export-icon svg {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+    }
+
+    /* Export Text */
+    .customer-export-text {
+        flex: 1 0 0;
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
     }
 
     .customer-show-row-checkmark {
@@ -2689,30 +2720,149 @@
             var option = $(this);
             var exportType = option.data('export');
             var table = $('#customer-table').DataTable();
-            
+
             $('#customer-export-dropdown').removeClass('show');
-            
-            var buttonIndex = -1;
+
+            // Get current page data for export (from DOM since serverSide is true)
+            var exportData = [];
+            var headers = [];
+
+            // Get visible column headers from the DOM
+            $('#customer-table thead tr th:visible').each(function() {
+                if (!$(this).hasClass('not-exported')) {
+                    var headerText = $(this).text().trim();
+                    if (headerText) {
+                        headers.push(headerText);
+                    }
+                }
+            });
+
+            exportData.push(headers);
+
+            // Get visible rows data from the rendered DOM
+            $('#customer-table tbody tr').each(function() {
+                var $row = $(this);
+                var rowData = [];
+
+                // Get visible cells in this row
+                $row.find('td:visible').each(function(index) {
+                    // Check if corresponding header is not-exported
+                    var $header = $('#customer-table thead tr th:visible').eq(index);
+                    if (!$header.hasClass('not-exported')) {
+                        var cellData = $(this).clone();
+
+                        // Remove action buttons and other elements we don't want
+                        cellData.find('button, .btn, .dropdown, .action').remove();
+
+                        // Get text content
+                        var text = cellData.text().trim();
+
+                        // Clean up whitespace
+                        text = text.replace(/\s+/g, ' ').trim();
+
+                        rowData.push(text || '');
+                    }
+                });
+
+                if (rowData.length > 0) {
+                    exportData.push(rowData);
+                }
+            });
+
+            // Generate filename
+            var filename = 'customers_' + new Date().toISOString().split('T')[0];
+
             switch(exportType) {
                 case 'pdf':
-                    buttonIndex = 0;
+                    // For PDF export, we'll use a simple approach
+                    var printWindow = window.open('', '_blank');
+                    printWindow.document.write('<html><head><title>' + filename + '</title></head><body>');
+                    printWindow.document.write('<h1>Customers List</h1>');
+                    printWindow.document.write('<table border="1" style="border-collapse: collapse;">');
+
+                    exportData.forEach(function(row, index) {
+                        printWindow.document.write('<tr>');
+                        row.forEach(function(cell) {
+                            var tag = index === 0 ? 'th' : 'td';
+                            printWindow.document.write('<' + tag + ' style="padding: 5px;">' + cell + '</' + tag + '>');
+                        });
+                        printWindow.document.write('</tr>');
+                    });
+
+                    printWindow.document.write('</table>');
+                    printWindow.document.write('</body></html>');
+                    printWindow.document.close();
+                    printWindow.print();
                     break;
+
                 case 'xlsx':
-                    buttonIndex = 1;
+                    // For Excel export, create CSV format that Excel can open
+                    var csvContent = exportData.map(function(row) {
+                        return row.map(function(cell) {
+                            // Escape quotes and wrap in quotes if contains comma or quote
+                            if (typeof cell === 'string' && (cell.indexOf(',') !== -1 || cell.indexOf('"') !== -1)) {
+                                return '"' + cell.replace(/"/g, '""') + '"';
+                            }
+                            return cell;
+                        }).join(',');
+                    }).join('\n');
+
+                    var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                    var link = document.createElement('a');
+                    var url = URL.createObjectURL(blob);
+                    link.setAttribute('href', url);
+                    link.setAttribute('download', filename + '.csv');
+                    link.style.visibility = 'hidden';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
                     break;
+
                 case 'csv':
-                    buttonIndex = 2;
+                    // Standard CSV export
+                    var csvContent = exportData.map(function(row) {
+                        return row.map(function(cell) {
+                            if (typeof cell === 'string' && (cell.indexOf(',') !== -1 || cell.indexOf('"') !== -1)) {
+                                return '"' + cell.replace(/"/g, '""') + '"';
+                            }
+                            return cell;
+                        }).join(',');
+                    }).join('\n');
+
+                    var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                    var link = document.createElement('a');
+                    var url = URL.createObjectURL(blob);
+                    link.setAttribute('href', url);
+                    link.setAttribute('download', filename + '.csv');
+                    link.style.visibility = 'hidden';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
                     break;
+
                 case 'print':
-                    buttonIndex = 3;
+                    // Print functionality
+                    var printWindow = window.open('', '_blank');
+                    printWindow.document.write('<html><head><title>' + filename + '</title>');
+                    printWindow.document.write('<style>table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid #ddd; padding: 8px; text-align: left; } th { background-color: #f2f2f2; }</style>');
+                    printWindow.document.write('</head><body>');
+                    printWindow.document.write('<h1>Customers List</h1>');
+                    printWindow.document.write('<table>');
+
+                    exportData.forEach(function(row, index) {
+                        printWindow.document.write('<tr>');
+                        row.forEach(function(cell) {
+                            var tag = index === 0 ? 'th' : 'td';
+                            printWindow.document.write('<' + tag + '>' + cell + '</' + tag + '>');
+                        });
+                        printWindow.document.write('</tr>');
+                    });
+
+                    printWindow.document.write('</table>');
+                    printWindow.document.write('</body></html>');
+                    printWindow.document.close();
+                    printWindow.print();
                     break;
-            }
-            
-            if (buttonIndex >= 0) {
-                var button = table.button(buttonIndex);
-                if (button && button[0] && button[0].action) {
-                    button[0].action.call(button[0], e, table, button[0].node, button[0].conf);
-                }
             }
         });
         
