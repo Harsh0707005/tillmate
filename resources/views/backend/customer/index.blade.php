@@ -443,9 +443,10 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- Submit Button Section -->
                 <div class="customer-submit-btn-container">
+                    <input type="hidden" name="pos" value="0">
                     <button type="submit" class="customer-submit-btn">Add New Customer</button>
                 </div>
                 {{ Form::close() }}
@@ -554,9 +555,10 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- Submit Button Section -->
                 <div class="customer-submit-btn-container">
+                    <input type="hidden" name="pos" value="0">
                     <button type="submit" class="customer-submit-btn">{{__('Save Changes')}}</button>
                 </div>
                 {{ Form::close() }}
@@ -2358,14 +2360,32 @@
 
     $(document).ready(function() {
         $('select[name="paid_by_id"]').trigger("change");
-        
+
+        // Function to show toast notifications
+        function showToast(message, type) {
+            type = type || 'success';
+            var alertClass = type === 'error' ? 'alert-danger' : 'alert-success';
+            var $alert = $('<div class="alert ' + alertClass + ' alert-dismissible text-center" style="position: fixed; top: 20px; right: 20px; z-index: 9999; min-width: 300px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">' +
+                '<button type="button" class="close" data-dismiss="alert" aria-label="Close">' +
+                '<span aria-hidden="true">&times;</span>' +
+                '</button>' + message + '</div>');
+
+            $('body').append($alert);
+
+            setTimeout(function() {
+                $alert.fadeOut(500, function() {
+                    $(this).remove();
+                });
+            }, 5000);
+        }
+
         // Function to initialize customer group selectpicker properly
         function initCustomerGroupSelectpicker($select) {
             // Destroy existing selectpicker if it exists to avoid conflicts
             if ($select.data('selectpicker')) {
                 $select.selectpicker('destroy');
             }
-            
+
             // Initialize selectpicker with proper options
             $select.selectpicker({
                 liveSearch: true,
@@ -2396,7 +2416,64 @@
                 $select.selectpicker('refresh');
             }
         });
-        
+
+        // AJAX form submission for Add Customer modal
+        $('#customer-modal form').on('submit', function(e) {
+            e.preventDefault();
+
+            var $form = $(this);
+            var $submitBtn = $form.find('.customer-submit-btn');
+            var formData = new FormData(this);
+
+            // Disable submit button to prevent double submission
+            $submitBtn.prop('disabled', true).text('Creating...');
+
+            $.ajax({
+                url: $form.attr('action'),
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    // Check if response is JSON (from POS) or redirect response
+                    if (typeof response === 'object' && response.id) {
+                        // POS response - shouldn't happen with pos=0
+                        showToast('Customer created successfully!', 'success');
+                        $('#customer-modal').modal('hide');
+                        location.reload();
+                    } else {
+                        // Success - reload page to show success message
+                        location.reload();
+                    }
+                },
+                error: function(xhr) {
+                    $submitBtn.prop('disabled', false).text('Add New Customer');
+
+                    if (xhr.status === 422) {
+                        // Validation errors
+                        var errors = xhr.responseJSON.errors;
+                        var errorMessages = [];
+
+                        // Collect all error messages
+                        $.each(errors, function(field, messages) {
+                            $.each(messages, function(index, message) {
+                                errorMessages.push(message);
+                            });
+                        });
+
+                        // Show first error or combined errors
+                        if (errorMessages.length > 0) {
+                            showToast(errorMessages.join('<br>'), 'error');
+                        }
+                    } else if (xhr.status === 500) {
+                        showToast('Server error occurred. Please try again.', 'error');
+                    } else {
+                        showToast('An error occurred. Please try again.', 'error');
+                    }
+                }
+            });
+        });
+
         // Edit Modal backdrop blur
         $('#editModal').on('shown.bs.modal', function() {
             $('.modal-backdrop').addClass('customer-modal-backdrop');

@@ -408,6 +408,8 @@ class CustomerController extends Controller
                     return $query->where('is_active', 1);
                 }),
             ],
+        ], [
+            'phone_number.unique' => 'This phone number is already registered with another customer.',
         ]);
         //validation for supplier if create both user and supplier
         if(isset($request->both)) {
@@ -424,6 +426,9 @@ class CustomerController extends Controller
                         return $query->where('is_active', 1);
                     }),
                 ],
+            ], [
+                'company_name.unique' => 'This company name is already registered as a supplier.',
+                'email.unique' => 'This email is already registered with another supplier.',
             ]);
         }
         //validation for user if given user access
@@ -442,6 +447,9 @@ class CustomerController extends Controller
                         return $query->where('is_deleted', false);
                     }),
                 ],
+            ], [
+                'name.unique' => 'This username is already taken.',
+                'email.unique' => 'This email is already registered with another user.',
             ]);
         }
         $customer_data = $request->all();
