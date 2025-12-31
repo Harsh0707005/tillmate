@@ -424,7 +424,7 @@
         <table id="product-data-table" class="table product-list modern-table" style="width: 100%">
             <thead>
                 <tr>
-                    <th class="not-exported dtr-control" style="display: none !important;"></th>
+                    <th class="not-exported"></th>
                     <th>{{__('db.product')}}</th>
                     <th>{{__('db.Code')}}</th>
                     <th>{{__('db.Brand')}}</th>
