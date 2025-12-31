@@ -2691,16 +2691,20 @@
         // Ensure Brand modal appears above Add Product modal
         $('#addBrand').on('show.bs.modal', function() {
             $(this).css('z-index', '100000');
-            if ($('#add-product-modal').hasClass('show')) {
-                // Keep Add Product modal backdrop but dim it more
-                $('.modal-backdrop').not('#addBrand').css('z-index', '99999');
-            }
+            setTimeout(function() {
+                $('.modal-backdrop').last().css('z-index', '99999');
+            }, 10);
         });
 
-        // When Brand modal closes, ensure Add Product modal is still visible
+        // When Brand modal closes, remove its backdrop and ensure Add Product modal is still visible
         $('#addBrand').on('hidden.bs.modal', function() {
+            // Remove extra backdrops
+            if ($('.modal.show').length) {
+                $('.modal-backdrop').slice(1).remove();
+                $('body').addClass('modal-open');
+            }
+
             if ($('#add-product-modal').hasClass('show')) {
-                // Restore Add Product modal backdrop z-index
                 $('#add-product-modal').css('z-index', '99999');
             }
         });
@@ -2731,16 +2735,20 @@
         // Ensure Category modal appears above Add Product modal
         $('#category-modal').on('show.bs.modal', function() {
             $(this).css('z-index', '100000');
-            if ($('#add-product-modal').hasClass('show')) {
-                // Keep Add Product modal backdrop but dim it more
-                $('.modal-backdrop').not('#category-modal').css('z-index', '99999');
-            }
+            setTimeout(function() {
+                $('.modal-backdrop').last().css('z-index', '99999');
+            }, 10);
         });
 
-        // When Category modal closes, ensure Add Product modal is still visible
+        // When Category modal closes, remove its backdrop and ensure Add Product modal is still visible
         $('#category-modal').on('hidden.bs.modal', function() {
+            // Remove extra backdrops
+            if ($('.modal.show').length) {
+                $('.modal-backdrop').slice(1).remove();
+                $('body').addClass('modal-open');
+            }
+
             if ($('#add-product-modal').hasClass('show')) {
-                // Restore Add Product modal backdrop z-index
                 $('#add-product-modal').css('z-index', '99999');
             }
         });
