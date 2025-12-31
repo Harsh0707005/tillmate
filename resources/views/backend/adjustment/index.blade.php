@@ -585,7 +585,7 @@
         },
         'pageLength': 10,
         'pagingType': 'simple_numbers',
-        dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f>>rt',
+        dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f><"d-none"B>>rt',
         'columnDefs': [
             {
                 "orderable": false,
@@ -797,9 +797,9 @@
             var option = $(this);
             var exportType = option.data('export');
             var table = $('#adjustment-table').DataTable();
-            
+
             $('#adjustment-export-dropdown').removeClass('show');
-            
+
             var buttonIndex = -1;
             switch(exportType) {
                 case 'pdf':
@@ -815,12 +815,9 @@
                     buttonIndex = 3;
                     break;
             }
-            
+
             if (buttonIndex >= 0) {
-                var button = table.button(buttonIndex);
-                if (button && button[0] && button[0].action) {
-                    button[0].action.call(button[0], e, table, button[0].node, button[0].conf);
-                }
+                table.button(buttonIndex).trigger();
             }
         });
     });
