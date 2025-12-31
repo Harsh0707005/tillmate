@@ -367,7 +367,7 @@
                                    </button>
                                    <div class="product-card-actions-menu" style="display: none;">
                                         @if(in_array("products-edit", $all_permission))
-                                            <a href="{{ route('products.edit', $product->id) }}" class="product-card-action-item">{{ __('db.edit') }}</a>
+                                            <a href="#" class="product-card-action-item edit-product-btn" data-product-id="{{ $product->id }}" data-toggle="modal" data-target="#edit-product-modal">{{ __('db.edit') }}</a>
                                         @endif
                                         @php
                                             $jsproduct = [
@@ -1308,6 +1308,21 @@
     </div>
 </div>
 
+<!-- Edit Product Modal -->
+<div id="edit-product-modal" tabindex="-1" role="dialog" aria-labelledby="editProductModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div class="add-product-modal-backdrop"></div>
+    <div class="add-product-modal-container">
+        <div class="add-product-modal-content" id="edit-modal-content">
+            <!-- Content will be loaded dynamically -->
+            <div class="text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Brand Create Modal -->
 <div id="addBrand" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
@@ -1484,6 +1499,729 @@
         productDetails(product, image);
     });
 
+    // Function to load edit product form
+    function loadEditProductForm(productId) {
+        // Show loading spinner
+        $('#edit-modal-content').html('<div class="text-center py-5"><div class="spinner-border text-primary" role="status"><span class="sr-only">Loading...</span></div></div>');
+
+        // Load the edit form content via AJAX
+        $.ajax({
+            type: 'GET',
+            url: '/products/' + productId + '/edit',
+            success: function(response) {
+                // Extract the form content from the response
+                var $response = $(response);
+                var cardBody = $response.find('.card-body');
+                var form = cardBody.find('form').first();
+                
+                // If form not found, try to find it differently
+                if (form.length === 0) {
+                    form = $response.find('form').first();
+                }
+                
+                // If still no form, create a wrapper
+                if (form.length === 0) {
+                    var bodyContent = cardBody.length ? cardBody.html() : $response.html();
+                    form = $('<div>').html(bodyContent);
+                }
+
+                // Organize fields into steps and apply proper styling
+                var step1Fields = [];
+                var step2Fields = [];
+                var step3Fields = [];
+                var step4Fields = [];
+                
+                // Function to apply styling classes to a field group
+                function styleFieldGroup($group) {
+                    // Apply form-group class
+                    $group.addClass('add-product-form-group').removeClass('form-group');
+                    
+                    // Style labels
+                    $group.find('label').each(function() {
+                        var $label = $(this);
+                        $label.addClass('add-product-label');
+                    });
+                    
+                    // Style inputs
+                    $group.find('input[type="text"], input[type="number"], input[type="email"]').each(function() {
+                        var $input = $(this);
+                        if (!$input.hasClass('add-product-input')) {
+                            $input.addClass('add-product-input');
+                        }
+                    });
+                    
+                    // Style textareas
+                    $group.find('textarea').each(function() {
+                        var $textarea = $(this);
+                        if (!$textarea.hasClass('add-product-textarea')) {
+                            $textarea.addClass('add-product-textarea');
+                        }
+                    });
+                    
+                    // Style selects - wrap in select-wrapper if needed
+                    $group.find('select').each(function() {
+                        var $select = $(this);
+                        if (!$select.hasClass('add-product-select')) {
+                            $select.addClass('add-product-select');
+                        }
+                        // If select doesn't have a wrapper, add one
+                        if (!$select.parent().hasClass('add-product-select-wrapper')) {
+                            var $wrapper = $('<div>').addClass('add-product-select-wrapper');
+                            $select.wrap($wrapper);
+                        }
+                    });
+                    
+                    return $group;
+                }
+                
+                // Function to categorize a field into a step
+                function categorizeField($field, $group) {
+                    var inputName = ($field.attr('name') || '').toLowerCase();
+                    var inputId = ($field.attr('id') || '').toLowerCase();
+                    var label = ($group.find('label').first().text() || '').toLowerCase();
+                    var allText = (label + ' ' + inputName + ' ' + inputId).toLowerCase();
+                    
+                    // Step 1: About the Product (type, name, code, barcode, image, product_details, variants)
+                    var step1Patterns = ['type', 'name', 'code', 'barcode', 'image', 'product_details', 'variant', 'is_variant', 
+                                        'product type', 'product name', 'product code', 'photo', 'details'];
+                    for (var i = 0; i < step1Patterns.length; i++) {
+                        if (inputName.includes(step1Patterns[i]) || label.includes(step1Patterns[i]) || allText.includes(step1Patterns[i])) {
+                            return 1;
+                        }
+                    }
+                    
+                    // Step 2: Product Groupings (category, brand, unit - but not sale_unit or purchase_unit)
+                    // Skip sale_unit and purchase_unit fields entirely
+                    if (inputName.includes('sale_unit') || inputName.includes('purchase_unit') || 
+                        label.includes('sale unit') || label.includes('purchase unit')) {
+                        return 0; // Return 0 to skip these fields
+                    }
+                    
+                    var step2Patterns = ['category', 'brand'];
+                    var isUnit = inputName.includes('unit') || label.includes('unit');
+                    
+                    for (var i = 0; i < step2Patterns.length; i++) {
+                        if (inputName.includes(step2Patterns[i]) || label.includes(step2Patterns[i]) || allText.includes(step2Patterns[i])) {
+                            return 2;
+                        }
+                    }
+                    if (isUnit && !inputName.includes('sale_unit') && !inputName.includes('purchase_unit')) {
+                        return 2;
+                    }
+                    
+                    // Step 3: Price And Tax (cost, price, wholesale, daily_sale, diff_price, promotion, tax)
+                    var step3Patterns = ['cost', 'price', 'daily_sale', 'diff_price', 'promotion', 'tax', 'warehouse', 
+                                        'starting_date', 'ending_date', 'discount', 'shipping', 'wholesale'];
+                    for (var i = 0; i < step3Patterns.length; i++) {
+                        if (inputName.includes(step3Patterns[i]) || label.includes(step3Patterns[i]) || allText.includes(step3Patterns[i])) {
+                            return 3;
+                        }
+                    }
+                    
+                    // Step 4: Advanced Options (warranty, guarantee, featured, embedded, initial_stock, imei)
+                    var step4Patterns = ['warranty', 'guarantee', 'featured', 'embeded', 'initial_stock', 'is_imei', 
+                                       'embedded', 'initial', 'imei', 'serial'];
+                    for (var i = 0; i < step4Patterns.length; i++) {
+                        if (inputName.includes(step4Patterns[i]) || label.includes(step4Patterns[i]) || allText.includes(step4Patterns[i])) {
+                            return 4;
+                        }
+                    }
+                    
+                    // Default to step 1 if unsure
+                    return 1;
+                }
+                
+                // Find all form groups - handle both .form-group and nested structures
+                var allFormGroups = [];
+                var processedFields = new Set();
+                
+                // First, try to find direct .form-group elements
+                form.find('.form-group').each(function() {
+                    var $group = $(this);
+                    var $field = $group.find('input, select, textarea').not('[type="hidden"]').first();
+                    if ($field.length > 0) {
+                        var fieldId = $field.attr('name') || $field.attr('id') || '';
+                        if (fieldId && !processedFields.has(fieldId)) {
+                            allFormGroups.push($group);
+                            processedFields.add(fieldId);
+                        }
+                    }
+                });
+                
+                // If no .form-group found, look for rows with form fields
+                if (allFormGroups.length === 0) {
+                    form.find('.row').each(function() {
+                        var $row = $(this);
+                        $row.find('.col-md-6, .col-md-12, .col-md-4, .col-md-3, .col-md-8, .col-sm-6, .col-sm-12').each(function() {
+                            var $col = $(this);
+                            var $field = $col.find('input, select, textarea').not('[type="hidden"]').first();
+                            if ($field.length > 0) {
+                                var fieldId = $field.attr('name') || $field.attr('id') || '';
+                                if (fieldId && !processedFields.has(fieldId)) {
+                                    allFormGroups.push($col);
+                                    processedFields.add(fieldId);
+                                }
+                            }
+                        });
+                    });
+                }
+                
+                // If still no groups, find inputs directly and wrap them
+                if (allFormGroups.length === 0) {
+                    form.find('input, select, textarea').not('[type="hidden"]').not('[type="submit"]').not('[type="button"]').each(function() {
+                        var $field = $(this);
+                        var fieldId = $field.attr('name') || $field.attr('id') || '';
+                        if (fieldId && !processedFields.has(fieldId)) {
+                            // Find the closest container that might have a label
+                            var $container = $field.closest('div');
+                            if ($container.length && $container.find('label').length > 0) {
+                                allFormGroups.push($container);
+                            } else {
+                                // Create a minimal container
+                                allFormGroups.push($field.parent());
+                            }
+                            processedFields.add(fieldId);
+                        }
+                    });
+                }
+                
+                // Process each form group
+                allFormGroups.forEach(function($group) {
+                    $group = $($group);
+                    var $field = $group.find('input, select, textarea').not('[type="hidden"]').not('[type="submit"]').not('[type="button"]').first();
+                    
+                    if ($field.length === 0) return;
+                    
+                    var fieldName = $field.attr('name') || '';
+                    // Skip CSRF token, method fields, and sale/purchase unit fields
+                    if (fieldName === '_token' || fieldName === '_method') return;
+                    if (fieldName.includes('sale_unit') || fieldName.includes('purchase_unit')) return; // Skip sale/purchase unit fields
+                    
+                    // Clone the group to avoid modifying the original
+                    var $clonedGroup = $group.clone();
+                    
+                    // Style the group - make it full width
+                    var $styledGroup = styleFieldGroup($clonedGroup);
+                    $styledGroup.addClass('full-width'); // Add full-width class
+
+                    // Special handling for toggle fields - restructure them
+                    var $toggleWrapper = $styledGroup.find('.add-product-variant-toggle-wrapper');
+                    if ($toggleWrapper.length > 0) {
+                        var $toggleLabel = $toggleWrapper.find('.add-product-variant-toggle-label');
+                        var $toggleContent = $toggleWrapper.find('.add-product-variant-toggle-content');
+
+                        if ($toggleLabel.length > 0 && $toggleContent.length > 0) {
+                            // Create new structure: toggle label and title on same line
+                            var $toggleRow = $('<div>').addClass('add-product-variant-toggle-row');
+                            $toggleRow.append($toggleLabel.clone());
+                            $toggleRow.append($toggleContent.find('.add-product-variant-toggle-title').clone());
+
+                            // Keep description separate if it exists
+                            var $description = $toggleContent.find('.add-product-variant-toggle-description');
+                            if ($description.length > 0) {
+                                $toggleWrapper.empty();
+                                $toggleWrapper.append($toggleRow);
+                                $toggleWrapper.append($description.clone());
+                            } else {
+                                $toggleWrapper.empty();
+                                $toggleWrapper.append($toggleRow);
+                            }
+                        }
+                    }
+
+                    // Categorize the field
+                    var step = categorizeField($field, $group);
+                    
+                    // Skip if step is 0 (sale/purchase unit fields)
+                    if (step === 0) return;
+                    
+                    // Get the HTML - ensure it's properly formatted
+                    var html = $styledGroup[0].outerHTML;
+                    if (!html || html.trim() === '') {
+                        // Fallback: create a proper structure
+                        var $label = $group.find('label').first();
+                        var labelText = $label.length ? $label.text() : '';
+                        var $newGroup = $('<div>').addClass('add-product-form-group full-width');
+                        if ($label.length) {
+                            $newGroup.append($label.clone().addClass('add-product-label'));
+                        }
+                        $newGroup.append($field.clone());
+                        html = $newGroup[0].outerHTML;
+                    }
+                    
+                    // Add to appropriate step
+                    if (step === 1) {
+                        step1Fields.push(html);
+                    } else if (step === 2) {
+                        step2Fields.push(html);
+                    } else if (step === 3) {
+                        step3Fields.push(html);
+                    } else if (step === 4) {
+                        step4Fields.push(html);
+                    }
+                });
+                
+                // If no fields found, try a different approach - parse the entire form
+                if (step1Fields.length === 0 && step2Fields.length === 0 && step3Fields.length === 0 && step4Fields.length === 0) {
+                    // Find all inputs directly and create groups
+                    form.find('input, select, textarea').each(function() {
+                        var $field = $(this);
+                        var name = $field.attr('name');
+                        var type = $field.attr('type');
+                        
+                        // Skip hidden and submit buttons
+                        if (type === 'hidden' || type === 'submit' || type === 'button' || !name) {
+                            return;
+                        }
+                        
+                        // Create a form group
+                        var $group = $('<div>').addClass('add-product-form-group');
+                        
+                        // Add label if exists
+                        var $label = $field.closest('div').find('label').first();
+                        if ($label.length) {
+                            var $newLabel = $label.clone().addClass('add-product-label');
+                            $group.append($newLabel);
+                        }
+                        
+                        // Clone and style the field
+                        var $newField = $field.clone();
+                        if (type === 'text' || type === 'number' || type === 'email') {
+                            $newField.addClass('add-product-input');
+                        } else if ($field.is('textarea')) {
+                            $newField.addClass('add-product-textarea');
+                        } else if ($field.is('select')) {
+                            $newField.addClass('add-product-select form-control selectpicker');
+                            var $wrapper = $('<div>').addClass('add-product-select-wrapper');
+                            $newField.wrap($wrapper);
+                        }
+                        
+                        $group.append($newField.parent());
+                        
+                        // Categorize
+                        var step = categorizeField($field, $field.closest('div'));
+                        var html = $group[0].outerHTML;
+                        
+                        if (step === 1) {
+                            step1Fields.push(html);
+                        } else if (step === 2) {
+                            step2Fields.push(html);
+                        } else if (step === 3) {
+                            step3Fields.push(html);
+                        } else if (step === 4) {
+                            step4Fields.push(html);
+                        }
+                    });
+                }
+
+                // Get form action and method - use updateProduct route
+                var formAction = '/products/update'; // Use the correct route
+                var formMethod = 'POST';
+                var csrfToken = form.find('input[name="_token"]').val() || $('meta[name="csrf-token"]').attr('content');
+                var methodField = 'POST'; // The route uses POST, not PUT
+
+                // Build modal content with steps structure
+                var modalContent = `
+                    <div class="add-product-modal-header">
+                        <h5 class="add-product-modal-title">Edit Product</h5>
+                        <button type="button" class="add-product-modal-close" data-dismiss="modal" aria-label="Close">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <!-- Steps Banner -->
+                    <div class="add-product-steps-banner">
+                        <div class="add-product-step-item active" data-step="1">
+                            <div class="add-product-step-number">1</div>
+                            <span class="add-product-step-text">About the Product</span>
+                        </div>
+                        <div class="add-product-step-item" data-step="2">
+                            <div class="add-product-step-number">2</div>
+                            <span class="add-product-step-text">Product Groupings</span>
+                        </div>
+                        <div class="add-product-step-item" data-step="3">
+                            <div class="add-product-step-number">3</div>
+                            <span class="add-product-step-text">Price And Tax</span>
+                        </div>
+                        <div class="add-product-step-item" data-step="4">
+                            <div class="add-product-step-number">4</div>
+                            <span class="add-product-step-text">Advanced Options</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 1: About the Product -->
+                    <div class="add-product-step-content" id="edit-step-1">
+                        <form class="add-product-form" id="edit-product-form">
+                            <input type="hidden" name="_token" value="${csrfToken}">
+                            <input type="hidden" name="id" value="${productId}">
+                            ${step1Fields.join('')}
+                        </form>
+                    </div>
+                    
+                    <!-- Step 2: Product Groupings -->
+                    <div class="add-product-step-content" id="edit-step-2" style="display: none;">
+                        <form class="add-product-form">
+                            ${step2Fields.join('')}
+                        </form>
+                    </div>
+                    
+                    <!-- Step 3: Price And Tax -->
+                    <div class="add-product-step-content" id="edit-step-3" style="display: none;">
+                        <form class="add-product-form">
+                            ${step3Fields.join('')}
+                        </form>
+                    </div>
+                    
+                    <!-- Step 4: Advanced Options -->
+                    <div class="add-product-step-content" id="edit-step-4" style="display: none;">
+                        <form class="add-product-form">
+                            ${step4Fields.join('')}
+                        </form>
+                    </div>
+                    
+                    <!-- Footer with Navigation Buttons -->
+                    <div class="add-product-modal-footer">
+                        <button type="button" class="add-product-back-btn" id="edit-product-back-btn" style="display: none;">Back</button>
+                        <button type="button" class="add-product-continue-btn" id="edit-product-continue-btn">Continue</button>
+                    </div>
+                `;
+
+                $('#edit-modal-content').html(modalContent);
+
+                // Update form action
+                if (formAction) {
+                    $('#edit-product-form').attr('action', formAction);
+                }
+
+                // Apply styling to all fields in the modal and make them full width
+                setTimeout(function() {
+                    // Remove sale_unit and purchase_unit fields
+                    $('#edit-product-modal input[name*="sale_unit"], #edit-product-modal input[name*="purchase_unit"]').closest('.add-product-form-group').remove();
+                    $('#edit-product-modal select[name*="sale_unit"], #edit-product-modal select[name*="purchase_unit"]').closest('.add-product-form-group').remove();
+                    
+                    // Style all form groups and make them full width
+                    $('#edit-product-modal .form-group, #edit-product-modal .add-product-form-group').each(function() {
+                        var $group = $(this);
+                        $group.addClass('add-product-form-group full-width');
+                        
+                        // Remove half-width class if exists
+                        $group.removeClass('half-width');
+                        
+                        // Style labels
+                        $group.find('label').not('.add-product-label').addClass('add-product-label');
+                        
+                        // Style text/number inputs
+                        $group.find('input[type="text"], input[type="number"], input[type="email"]').not('.add-product-input').addClass('add-product-input');
+                        
+                        // Style textareas
+                        $group.find('textarea').not('.add-product-textarea').addClass('add-product-textarea');
+                        
+                        // Style selects
+                        $group.find('select').each(function() {
+                            var $select = $(this);
+                            // Skip sale/purchase unit selects
+                            var name = $select.attr('name') || '';
+                            if (name.includes('sale_unit') || name.includes('purchase_unit')) {
+                                $select.closest('.add-product-form-group').remove();
+                                return;
+                            }
+                            if (!$select.hasClass('add-product-select')) {
+                                $select.addClass('add-product-select');
+                            }
+                            // Wrap select in wrapper if needed
+                            if (!$select.parent().hasClass('add-product-select-wrapper')) {
+                                var $wrapper = $('<div>').addClass('add-product-select-wrapper');
+                                $select.wrap($wrapper);
+                            }
+                        });
+                    });
+                    
+                    // Also style fields that might not be in .form-group
+                    $('#edit-product-modal input[type="text"], #edit-product-modal input[type="number"]').not('.add-product-input').each(function() {
+                        var $input = $(this);
+                        var name = $input.attr('name') || '';
+                        // Skip sale/purchase unit fields
+                        if (name.includes('sale_unit') || name.includes('purchase_unit')) {
+                            $input.closest('.add-product-form-group').remove();
+                            return;
+                        }
+                        if (!$input.closest('.add-product-form-group').length) {
+                            var $group = $('<div>').addClass('add-product-form-group full-width');
+                            $input.wrap($group);
+                            $input.addClass('add-product-input');
+                        }
+                    });
+                    
+                    // Make single fields in rows full width
+                    $('#edit-product-modal .row, #edit-product-modal .add-product-form-row').each(function() {
+                        var $row = $(this);
+                        var $formGroups = $row.find('.add-product-form-group, .form-group');
+                        // If only one form group in the row, make it full width
+                        if ($formGroups.length === 1) {
+                            $formGroups.addClass('full-width');
+                            $formGroups.css({
+                                'width': '100%',
+                                'max-width': '100%',
+                                'flex': '1 1 100%'
+                            });
+                        }
+                    });
+                    
+                    // Check each form group - if it's the only child of its parent row, make it full width
+                    $('#edit-product-modal .add-product-form-group, #edit-product-modal .form-group').each(function() {
+                        var $group = $(this);
+                        var $parent = $group.parent();
+                        
+                        // Check if parent is a row/column structure
+                        if ($parent.hasClass('row') || $parent.hasClass('col-md-6') || $parent.hasClass('col-md-12') || 
+                            $parent.hasClass('col-md-4') || $parent.hasClass('col-md-3') || $parent.hasClass('col-sm-6') ||
+                            $parent.hasClass('col-sm-12')) {
+                            // Count siblings that are form groups
+                            var siblings = $parent.find('.add-product-form-group, .form-group');
+                            if (siblings.length === 1) {
+                                $group.addClass('full-width');
+                                $group.css({
+                                    'width': '100%',
+                                    'max-width': '100%',
+                                    'flex': '1 1 100%'
+                                });
+                            }
+                        }
+                        
+                        // If form group is directly in the form (not in a row), make it full width
+                        if ($group.parent().hasClass('add-product-form')) {
+                            $group.addClass('full-width');
+                            $group.css({
+                                'width': '100%',
+                                'max-width': '100%',
+                                'flex': '1 1 100%'
+                            });
+                        }
+                    });
+                    
+                    // Reinitialize selectpicker
+                    $('#edit-product-modal .selectpicker').selectpicker('refresh');
+                    $('#edit-product-modal .selectpicker').selectpicker('render');
+                }, 100);
+
+                // Initialize step navigation
+                var currentStep = 1;
+                var totalSteps = 4;
+
+                function updateStepDisplay() {
+                    // Hide all steps
+                    $('.add-product-step-content').hide();
+                    // Show current step
+                    $('#edit-step-' + currentStep).show();
+                    
+                    // Update step indicators
+                    $('.add-product-step-item').removeClass('active');
+                    $('.add-product-step-item[data-step="' + currentStep + '"]').addClass('active');
+                    
+                    // Update navigation buttons
+                    if (currentStep === 1) {
+                        $('#edit-product-back-btn').hide();
+                    } else {
+                        $('#edit-product-back-btn').show();
+                    }
+                    
+                    if (currentStep === totalSteps) {
+                        $('#edit-product-continue-btn').text('Update Product');
+                    } else {
+                        $('#edit-product-continue-btn').text('Continue');
+                    }
+                }
+
+                // Continue button handler
+                $('#edit-product-continue-btn').off('click').on('click', function() {
+                    if (currentStep < totalSteps) {
+                        currentStep++;
+                        updateStepDisplay();
+                    } else {
+                        // Submit the form - use the main form element
+                        var $mainForm = $('#edit-product-form');
+                        if ($mainForm.length === 0) {
+                            $mainForm = $('#edit-product-modal form').first();
+                        }
+                        
+                        // If form has action, use standard form submission
+                        if (formAction && $mainForm.length) {
+                        // Collect all data from all step forms into the main form
+                        $('#edit-product-modal form').each(function() {
+                            var $stepForm = $(this);
+                            if ($stepForm.attr('id') !== 'edit-product-form') {
+                                $stepForm.find('input, select, textarea').each(function() {
+                                    var $field = $(this);
+                                    var name = $field.attr('name');
+                                    var type = $field.attr('type');
+                                    var value = $field.val();
+                                    
+                                    // Skip sale_unit and purchase_unit fields
+                                    if (name && (name.includes('sale_unit') || name.includes('purchase_unit'))) {
+                                        return;
+                                    }
+                                    
+                                    if (name && type !== 'button' && type !== 'submit' && type !== 'hidden') {
+                                        // Check if field already exists in main form
+                                        var existingField = $mainForm.find('[name="' + name + '"]');
+                                        if (existingField.length === 0) {
+                                            // Clone and append to main form
+                                            var clonedField = $field.clone();
+                                            $mainForm.append(clonedField);
+                                        } else {
+                                            // Update existing field value
+                                            if (type === 'checkbox' || type === 'radio') {
+                                                existingField.prop('checked', $field.is(':checked'));
+                                            } else {
+                                                existingField.val(value);
+                                            }
+                                        }
+                                    }
+                                });
+                            }
+                        });
+                            
+                            // Submit the form normally (will handle file uploads and all fields)
+                            $mainForm.off('submit').on('submit', function(e) {
+                                e.preventDefault();
+                                
+                                var formData = new FormData(this);
+                                
+                                $.ajax({
+                                    url: $(this).attr('action') || formAction,
+                                    type: 'POST',
+                                    data: formData,
+                                    processData: false,
+                                    contentType: false,
+                                    success: function(response) {
+                                        $('#edit-product-modal').modal('hide');
+                                        if (typeof response === 'object' && response.redirect) {
+                                            window.location.href = response.redirect;
+                                        } else {
+                                            location.reload();
+                                        }
+                                    },
+                                    error: function(xhr) {
+                                        var errorMsg = 'Error updating product. Please try again.';
+                                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                                            errorMsg = xhr.responseJSON.message;
+                                        } else if (xhr.responseText) {
+                                            try {
+                                                var errorData = JSON.parse(xhr.responseText);
+                                                if (errorData.message) {
+                                                    errorMsg = errorData.message;
+                                                }
+                                            } catch(e) {
+                                                // Use default message
+                                            }
+                                        }
+                                        alert(errorMsg);
+                                    }
+                                });
+                            });
+                            
+                            $mainForm.submit();
+                        } else {
+                            // Fallback: manual form data collection
+                            var formData = new FormData();
+                            
+                            // Collect all form data from all steps (excluding sale/purchase unit fields)
+                            $('#edit-product-modal form').each(function() {
+                                var $form = $(this);
+                                $form.find('input, select, textarea').each(function() {
+                                    var $field = $(this);
+                                    var name = $field.attr('name');
+                                    var type = $field.attr('type') || '';
+                                    
+                                    // Skip sale_unit and purchase_unit fields
+                                    if (name && (name.includes('sale_unit') || name.includes('purchase_unit'))) {
+                                        return;
+                                    }
+                                    
+                                    if (name && type !== 'button' && type !== 'submit') {
+                                        if (type === 'file') {
+                                            var files = $field[0].files;
+                                            for (var i = 0; i < files.length; i++) {
+                                                formData.append(name + '[]', files[i]);
+                                            }
+                                        } else if (type === 'checkbox') {
+                                            if ($field.is(':checked')) {
+                                                formData.append(name, $field.val() || '1');
+                                            }
+                                        } else if (type === 'radio') {
+                                            if ($field.is(':checked')) {
+                                                formData.append(name, $field.val());
+                                            }
+                                        } else {
+                                            formData.append(name, $field.val() || '');
+                                        }
+                                    }
+                                });
+                            });
+                            
+                            // Submit via AJAX
+                            $.ajax({
+                                url: formAction || '/products/update',
+                                type: 'POST',
+                                data: formData,
+                                processData: false,
+                                contentType: false,
+                                success: function(response) {
+                                    $('#edit-product-modal').modal('hide');
+                                    if (typeof response === 'object' && response.redirect) {
+                                        window.location.href = response.redirect;
+                                    } else {
+                                        location.reload();
+                                    }
+                                },
+                                error: function(xhr) {
+                                    var errorMsg = 'Error updating product. Please try again.';
+                                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                                        errorMsg = xhr.responseJSON.message;
+                                    }
+                                    alert(errorMsg);
+                                }
+                            });
+                        }
+                    }
+                });
+
+                // Back button handler
+                $('#edit-product-back-btn').off('click').on('click', function() {
+                    if (currentStep > 1) {
+                        currentStep--;
+                        updateStepDisplay();
+                    }
+                });
+
+                // Initialize step display
+                updateStepDisplay();
+
+                // Handle modal close button
+                $('#edit-product-modal .add-product-modal-close').off('click').on('click', function() {
+                    $('#edit-product-modal').modal('hide');
+                });
+            },
+            error: function(xhr) {
+                $('#edit-modal-content').html('<div class="text-center py-5"><p class="text-danger">Error loading product data. Please try again.</p></div>');
+            }
+        });
+    }
+
+    // Handle edit product button click
+    $(document).on('click', '.edit-product-btn', function(e) {
+        e.preventDefault();
+        var productId = $(this).data('product-id');
+
+        // Close the actions menu if on mobile
+        $(this).closest('.product-card-actions-menu').hide();
+
+        // Load the form
+        loadEditProductForm(productId);
+    });
 
     $("ul#product").siblings('a').attr('aria-expanded','true');
     $("ul#product").addClass("show");
@@ -2788,6 +3526,75 @@
             }
         });
 
+        // ===== EDIT PRODUCT MODAL HANDLERS =====
+        $('#edit-product-modal').on('show.bs.modal', function() {
+            $(this).addClass('show');
+            $('body').addClass('modal-open');
+        });
+
+        $('#edit-product-modal').on('hide.bs.modal', function() {
+            // Force remove show class and modal-open
+            $(this).removeClass('show');
+            $('body').removeClass('modal-open');
+            // Remove any Bootstrap modal backdrop
+            $('.modal-backdrop').remove();
+            // Remove inline display style to allow CSS to control it
+            $(this).css('display', '');
+        });
+
+        // Close modal when clicking backdrop
+        $(document).on('click', '#edit-product-modal .add-product-modal-backdrop', function(e) {
+            if ($(e.target).hasClass('add-product-modal-backdrop')) {
+                // Force close the modal
+                $('#edit-product-modal').removeClass('show');
+                $('body').removeClass('modal-open');
+                $('.modal-backdrop').remove();
+                // Remove inline display style to allow CSS to control it
+                $('#edit-product-modal').css('display', '');
+                $('#edit-product-modal').modal('hide');
+            }
+        });
+
+        // Close modal when clicking close button
+        $(document).on('click', '#edit-product-modal .add-product-modal-close', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            // Force close the modal by removing show class
+            $('#edit-product-modal').removeClass('show');
+            $('body').removeClass('modal-open');
+            
+            // Remove any Bootstrap modal backdrop that might exist
+            $('.modal-backdrop').remove();
+            
+            // Remove inline display style to allow CSS to control it
+            $('#edit-product-modal').css('display', '');
+            
+            // Also try Bootstrap modal hide
+            $('#edit-product-modal').modal('hide');
+        });
+
+        // Initialize selectpickers in edit modal
+        $('#edit-product-modal').on('shown.bs.modal', function() {
+            $('#edit-product-modal .selectpicker').selectpicker({
+                liveSearch: false,
+                style: 'btn-default',
+                width: '100%'
+            });
+            
+            // Reset steps banner scroll position to start (left)
+            $('#edit-product-modal .add-product-steps-banner').scrollLeft(0);
+        });
+
+        // Close dropdown when option is selected in edit modal
+        $(document).on('changed.bs.select', '#edit-product-modal .selectpicker', function (e) {
+            var $bootstrapSelect = $(this).closest('.bootstrap-select');
+            // Remove open class and close the dropdown
+            $bootstrapSelect.removeClass('open show');
+            $bootstrapSelect.find('.dropdown-menu').removeClass('show');
+            $bootstrapSelect.find('.dropdown-toggle').attr('aria-expanded', 'false').blur();
+        });
+
         // Product Action Menu Dropdown Toggle
         $(document).on('click', '.product-action-menu-btn', function(e) {
             e.stopPropagation();
@@ -2900,13 +3707,17 @@
         // Edit Product Action
         $(document).on('click', '.product-action-edit', function(e) {
             e.stopPropagation();
-            var editUrl = $(this).data('edit-url');
-            
+            var productId = $(this).data('product-id');
+
             // Close menu
             $(this).closest('.product-action-menu-dropdown').removeClass('show');
-            
-            if (editUrl) {
-                window.location.href = editUrl;
+
+            if (productId) {
+                // Trigger the edit modal
+                $('.edit-product-btn[data-product-id="' + productId + '"]').first().trigger('click');
+                // Or directly open modal
+                $('#edit-product-modal').modal('show');
+                loadEditProductForm(productId);
             }
         });
 
@@ -3027,9 +3838,10 @@
     });
 
     $(document).on('click', '#product-details-edit-btn', function() {
-        var editUrl = $(this).data('edit-url');
-        if (editUrl) {
-            window.location.href = editUrl;
+        var productId = $(this).data('product-id');
+        if (productId) {
+            $('#edit-product-modal').modal('show');
+            loadEditProductForm(productId);
         }
     });
 
@@ -5382,6 +6194,47 @@
         align-self: stretch;
     }
 
+    /* Edit modal - full width form groups */
+    #edit-product-modal .add-product-form-group {
+        width: 100%;
+        max-width: 100%;
+        flex: 1 1 100%;
+    }
+    
+    #edit-product-modal .add-product-form-group.full-width {
+        width: 100%;
+        max-width: 100%;
+        flex: 1 1 100%;
+    }
+    
+    /* Make single form groups in rows full width */
+    #edit-product-modal .row .add-product-form-group:only-child,
+    #edit-product-modal .row .form-group:only-child,
+    #edit-product-modal .add-product-form-row .add-product-form-group:only-child,
+    #edit-product-modal .add-product-form-row .form-group:only-child {
+        width: 100%;
+        max-width: 100%;
+        flex: 1 1 100%;
+    }
+    
+    /* Make form groups directly in form full width */
+    #edit-product-modal .add-product-form > .add-product-form-group,
+    #edit-product-modal .add-product-form > .form-group {
+        width: 100%;
+        max-width: 100%;
+        flex: 1 1 100%;
+    }
+    
+    /* Ensure columns with single form groups are full width */
+    #edit-product-modal .col-md-6:has(.add-product-form-group:only-child),
+    #edit-product-modal .col-md-12:has(.add-product-form-group:only-child),
+    #edit-product-modal .col-md-4:has(.add-product-form-group:only-child),
+    #edit-product-modal .col-sm-6:has(.add-product-form-group:only-child),
+    #edit-product-modal .col-sm-12:has(.add-product-form-group:only-child) {
+        width: 100%;
+        max-width: 100%;
+    }
+    
     .add-product-form-group {
         display: flex;
         flex-direction: column;
@@ -5825,9 +6678,21 @@
 
     .add-product-variant-toggle-wrapper {
         display: flex;
-        gap: 8px;
-        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
         width: 100%;
+    }
+
+    .add-product-variant-toggle-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .add-product-variant-toggle-row .add-product-variant-toggle-title {
+        margin: 0;
+        flex: 1;
     }
 
     .add-product-variant-toggle-label {
@@ -5882,6 +6747,20 @@
         gap: 4px;
         align-items: flex-start;
         min-width: 0;
+    }
+
+    /* When used within toggle row, content is just the title */
+    .add-product-variant-toggle-row .add-product-variant-toggle-content {
+        flex: 1;
+        margin: 0;
+    }
+
+    /* Description when separate from title */
+    .add-product-variant-toggle-wrapper > .add-product-variant-toggle-description {
+        margin-left: 56px; /* Align with title (44px slider + 12px gap) */
+        color: var(--Greyscale-600, #6A7282);
+        font-size: 14px;
+        line-height: 1.4;
     }
 
     .add-product-variant-toggle-title {
@@ -7513,6 +8392,68 @@
             width: 100%;
         }
 
+        /* Full width form groups for edit modal */
+        #edit-product-modal .add-product-form-group.full-width {
+            width: 100%;
+            max-width: 100%;
+            flex: 1 1 100%;
+        }
+
+        #edit-product-modal .add-product-form-group {
+            width: 100%;
+            max-width: 100%;
+            flex: 1 1 100%;
+        }
+
+        /* Mobile toggle adjustments */
+        #add-product-modal .add-product-variant-toggle-wrapper,
+        #edit-product-modal .add-product-variant-toggle-wrapper {
+            gap: 12px;
+        }
+
+        #add-product-modal .add-product-variant-toggle-row,
+        #edit-product-modal .add-product-variant-toggle-row {
+            gap: 12px;
+        }
+
+        #add-product-modal .add-product-variant-toggle-wrapper > .add-product-variant-toggle-description,
+        #edit-product-modal .add-product-variant-toggle-wrapper > .add-product-variant-toggle-description {
+            margin-left: 56px;
+            font-size: 13px;
+        }
+        
+        /* Make single form groups in rows full width on mobile */
+        #edit-product-modal .row .add-product-form-group:only-child,
+        #edit-product-modal .row .form-group:only-child {
+            width: 100%;
+            max-width: 100%;
+            flex: 1 1 100%;
+        }
+        
+        /* Make form groups directly in form full width */
+        #edit-product-modal .add-product-form > .add-product-form-group,
+        #edit-product-modal .add-product-form > .form-group {
+            width: 100%;
+            max-width: 100%;
+            flex: 1 1 100%;
+        }
+
+        /* Mobile toggle adjustments for edit modal */
+        @media (max-width: 768px) {
+            #edit-product-modal .add-product-variant-toggle-wrapper {
+                gap: 12px;
+            }
+
+            #edit-product-modal .add-product-variant-toggle-row {
+                gap: 12px;
+            }
+
+            #edit-product-modal .add-product-variant-toggle-wrapper > .add-product-variant-toggle-description {
+                margin-left: 56px;
+                font-size: 13px;
+            }
+        }
+        
         #add-product-modal .add-product-form-group.half-width {
             width: 100%;
         }
