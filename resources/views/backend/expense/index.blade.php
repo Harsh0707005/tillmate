@@ -3478,7 +3478,7 @@
             e.stopPropagation();
             var option = $(this);
             var exportType = option.data('export');
-
+            
             // Determine which table to use based on active tab
             var activeTab = $('.expense-nav-tab-active').text().trim();
             var table;
@@ -3487,10 +3487,10 @@
             } else {
                 table = $('#expense-category-table').DataTable();
             }
-
+            
             // Close dropdown
             $('#expense-export-dropdown').removeClass('show');
-
+            
             // Directly trigger the export based on exportType
             switch(exportType) {
                 case 'pdf':

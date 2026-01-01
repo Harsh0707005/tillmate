@@ -19,14 +19,18 @@
     #createModal,
     #importWarehouse,
     #editModal,
-    #editCurrencyModal {
+    #editCurrencyModal,
+    #addTaxModal,
+    #addCurrencyModal {
         z-index: 1050 !important;
     }
     
     #createModal .modal-dialog,
     #importWarehouse .modal-dialog,
     #editModal .modal-dialog,
-    #editCurrencyModal .modal-dialog {
+    #editCurrencyModal .modal-dialog,
+    #addTaxModal .modal-dialog,
+    #addCurrencyModal .modal-dialog {
         z-index: 1051 !important;
         position: relative;
         margin: auto;
@@ -44,7 +48,9 @@
     #createModal .modal-content,
     #importWarehouse .modal-content,
     #editModal .modal-content,
-    #editCurrencyModal .modal-content {
+    #editCurrencyModal .modal-content,
+    #addTaxModal .modal-content,
+    #addCurrencyModal .modal-content {
         z-index: 1052 !important;
         position: relative;
     }
@@ -272,7 +278,7 @@
                     </div>
 
                     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; width: 100%;">
-                        <a href="{{ route('currency.index') }}" style="text-decoration: none;">
+                        <div style="text-decoration: none; cursor: pointer;" data-toggle="modal" data-target="#addCurrencyModal">
                             <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; height: 120px; border: 1px dashed #AAC7FF; border-radius: 12px; background: #F7FAFF; color: #2D71F8; cursor: pointer;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
                                     <path d="M16 6.66699V25.3337" stroke="#2D71F8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -280,7 +286,7 @@
                                 </svg>
                                 <div style="font-size: 14px; font-weight: 500; font-family: Geist, 'Inter', sans-serif !important;">Add new currency</div>
                             </div>
-                        </a>
+                        </div>
 
                         @foreach($currencies as $currency)
                         <div class="currency-card" data-id="{{$currency->id}}" style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid #E5E7EB; border-radius: 12px; background: #FFF; box-shadow: 0 1px 1px rgba(16, 24, 40, 0.05); font-family: Geist, 'Inter', sans-serif !important;">
@@ -327,7 +333,7 @@
                     </div>
 
                     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; width: 100%;">
-                        <a href="{{ route('tax.index') }}" style="text-decoration: none;">
+                        <div style="text-decoration: none; cursor: pointer;" data-toggle="modal" data-target="#addTaxModal">
                             <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; height: 120px; border: 1px dashed #AAC7FF; border-radius: 12px; background: #F7FAFF; color: #2D71F8; cursor: pointer;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
                                     <path d="M16 6.66699V25.3337" stroke="#2D71F8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -335,7 +341,7 @@
                                 </svg>
                                 <div style="font-size: 14px; font-weight: 500; font-family: Geist, 'Inter', sans-serif !important;">Add new tax</div>
                             </div>
-                        </a>
+                        </div>
 
                         @foreach($taxes as $tax)
                         <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid #E5E7EB; border-radius: 12px; background: #FFF; box-shadow: 0 1px 1px rgba(16, 24, 40, 0.05); font-family: Geist, 'Inter', sans-serif !important;">
@@ -515,19 +521,89 @@
           <input type="hidden" name="currency_id">
           <div class="form-group" style="display: flex; height: 75px; flex-direction: column; align-items: flex-start; gap: 6px; align-self: stretch;">
             <label style="display: flex; height: 21px; flex-direction: column; justify-content: center; flex-shrink: 0; align-self: stretch; color: var(--Greyscale-900, #030712); font-family: 'Public Sans'; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px; margin: 0;">{{__('db.name')}} *</label>
-            <input type="text" placeholder="{{__('db.Type currency name')}}" name="name" required="required" class="form-control" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
+            <input type="text" placeholder="Type currency name" name="name" required="required" class="form-control" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
           </div>
           <div class="form-group" style="display: flex; height: 75px; flex-direction: column; align-items: flex-start; gap: 6px; align-self: stretch;">
             <label style="display: flex; height: 21px; flex-direction: column; justify-content: center; flex-shrink: 0; align-self: stretch; color: var(--Greyscale-900, #030712); font-family: 'Public Sans'; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px; margin: 0;">{{__('db.Code')}} *</label>
-            <input type="text" name="code" placeholder="{{__('db.Type currency code')}}" class="form-control" required style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
+            <input type="text" name="code" placeholder="Type currency code" class="form-control" required style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
           </div>
           <div class="form-group" style="display: flex; height: 75px; flex-direction: column; align-items: flex-start; gap: 6px; align-self: stretch;">
             <label style="display: flex; flex-direction: row; align-items: center; gap: 4px; flex-shrink: 0; align-self: stretch; overflow: hidden; color: var(--Greyscale-900, #030712); text-overflow: ellipsis; font-family: Geist; font-size: 16px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.32px; margin: 0;">{{__('db.Exchange Rate')}} * <i class="dripicons-question" data-toggle="tooltip" title="{{__('db.If this is your default currency, the exchange rate must be 1')}}" style="cursor: help; flex-shrink: 0;"></i></label>
-            <input type="text" name="exchange_rate" id="edit_currency_exchange_rate" placeholder="{{__('db.Type exchange rate')}}" class="form-control" required style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
+            <input type="text" name="exchange_rate" id="edit_currency_exchange_rate" placeholder="Type exchange rate" class="form-control" required style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
           </div>
       </div>
       <div class="modal-footer" style="display: flex; padding: 24px; align-items: flex-start; gap: 16px; align-self: stretch; border-top: 1px solid var(--border-normal-100, #EFEFEF); width: 100%;">
         <button type="submit" id="submit-edit-currency-btn" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30)); background: var(--Primary-500---Base, #2D71F8); box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05); color: var(--Greyscale-0, #FFF); text-align: center; font-family: Geist; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px; border: none; cursor: pointer;">Update Currency</button>
+      </div>
+      {{ Form::close() }}
+    </div>
+  </div>
+</div>
+
+<!-- Add Tax Modal -->
+<div id="addTaxModal" tabindex="-1" role="dialog" aria-labelledby="addTaxModalLabel" aria-hidden="true" class="modal fade text-left">
+  <div role="document" class="modal-dialog" style="display: flex; align-items: center; justify-content: center; min-height: calc(100% - 1rem); margin: auto;">
+    <div class="modal-content" style="display: flex; width: 656px; flex-direction: column; align-items: flex-start; flex-shrink: 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); margin: auto; font-family: 'Geist', 'Inter', sans-serif;">
+        {!! Form::open(['route' => 'tax.store', 'method' => 'post', 'id' => 'add-tax-form', 'style' => 'display: flex; flex-direction: column; width: 100%;']) !!}
+      <div class="modal-header" style="display: flex; padding: 24px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB); width: 100%;">
+        <h5 id="addTaxModalLabel" class="modal-title" style="flex: 1 0 0; color: var(--Greyscale-900, #030712); font-family: Geist; font-size: 18px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.36px; margin: 0;">{{__('db.Add Tax')}}</h5>
+        <button type="button" id="close-tax-modal-btn" data-dismiss="modal" aria-label="Close" class="close" style="width: 20px; height: 20px; aspect-ratio: 1/1; border: none; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; position: relative;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="pointer-events: none;">
+            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" style="width: 100%; padding: 24px;">
+          <p class="italic" style="color: #6A7282; font-size: 12px; margin-bottom: 20px; font-family: Geist, 'Inter', sans-serif;"><small>{{__('db.The field labels marked with * are required input fields')}}.</small></p>
+          <div class="form-group" style="display: flex; height: 75px; flex-direction: column; align-items: flex-start; gap: 6px; align-self: stretch; margin-bottom: 20px;">
+            <label style="display: flex; height: 21px; flex-direction: column; justify-content: center; flex-shrink: 0; align-self: stretch; color: var(--Greyscale-900, #030712); font-family: 'Public Sans'; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px; margin: 0;">{{__('db.Tax Name')}} *</label>
+            {{Form::text('name',null,array('required' => 'required', 'class' => 'form-control', 'placeholder' => __('db.Type tax name'), 'style' => 'display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px;'))}}
+          </div>
+          <div class="form-group" style="display: flex; height: 75px; flex-direction: column; align-items: flex-start; gap: 6px; align-self: stretch; margin-bottom: 20px;">
+            <label style="display: flex; height: 21px; flex-direction: column; justify-content: center; flex-shrink: 0; align-self: stretch; color: var(--Greyscale-900, #030712); font-family: 'Public Sans'; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px; margin: 0;">{{__('db.Rate')}}(%) *</label>
+            {{Form::number('rate',null,array('required' => 'required', 'class' => 'form-control', 'step' => 'any', 'placeholder' => __('db.Type tax rate'), 'style' => 'display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px;'))}}
+          </div>
+      </div>
+      <div class="modal-footer" style="display: flex; padding: 24px; align-items: flex-start; gap: 16px; align-self: stretch; border-top: 1px solid var(--border-normal-100, #EFEFEF); width: 100%;">
+        <button type="submit" id="submit-tax-btn" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30)); background: var(--Greyscale-200, #D1D5DC); box-shadow: 0 0 0 1px #D1D5DC, 0 0 0 2px #BFC3CA, 0 5px 2px 0 rgba(16, 24, 40, 0.05); color: var(--Greyscale-0, #FFF); text-align: center; font-family: Geist; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px; border: none; cursor: pointer;">Submit</button>
+      </div>
+      {{ Form::close() }}
+    </div>
+  </div>
+</div>
+
+<!-- Add Currency Modal -->
+<div id="addCurrencyModal" tabindex="-1" role="dialog" aria-labelledby="addCurrencyModalLabel" aria-hidden="true" class="modal fade text-left">
+  <div role="document" class="modal-dialog" style="display: flex; align-items: center; justify-content: center; min-height: calc(100% - 1rem); margin: auto;">
+    <div class="modal-content" style="display: flex; width: 656px; flex-direction: column; align-items: flex-start; flex-shrink: 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); margin: auto; font-family: 'Geist', 'Inter', sans-serif;">
+        {!! Form::open(['route' => 'currency.store', 'method' => 'post', 'id' => 'add-currency-form', 'style' => 'display: flex; flex-direction: column; width: 100%;']) !!}
+      <div class="modal-header" style="display: flex; padding: 24px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB); width: 100%;">
+        <h5 id="addCurrencyModalLabel" class="modal-title" style="flex: 1 0 0; color: var(--Greyscale-900, #030712); font-family: Geist; font-size: 18px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.36px; margin: 0;">{{__('db.Add Currency')}}</h5>
+        <button type="button" id="close-currency-modal-btn" data-dismiss="modal" aria-label="Close" class="close" style="width: 20px; height: 20px; aspect-ratio: 1/1; border: none; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; position: relative;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="pointer-events: none;">
+            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" style="width: 100%; padding: 24px;">
+          <p class="italic" style="color: #6A7282; font-size: 12px; margin-bottom: 20px; font-family: Geist, 'Inter', sans-serif;"><small>{{__('db.The field labels marked with * are required input fields')}}.</small></p>
+          <div class="form-group" style="display: flex; height: 75px; flex-direction: column; align-items: flex-start; gap: 6px; align-self: stretch; margin-bottom: 20px;">
+            <label style="display: flex; height: 21px; flex-direction: column; justify-content: center; flex-shrink: 0; align-self: stretch; color: var(--Greyscale-900, #030712); font-family: 'Public Sans'; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px; margin: 0;">{{__('db.name')}} *</label>
+            <input type="text" placeholder="Type currency name" name="name" required="required" class="form-control" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
+          </div>
+          <div class="form-group" style="display: flex; height: 75px; flex-direction: column; align-items: flex-start; gap: 6px; align-self: stretch; margin-bottom: 20px;">
+            <label style="display: flex; height: 21px; flex-direction: column; justify-content: center; flex-shrink: 0; align-self: stretch; color: var(--Greyscale-900, #030712); font-family: 'Public Sans'; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px; margin: 0;">{{__('db.Code')}} *</label>
+            <input type="text" name="code" placeholder="Type currency code" class="form-control" required style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
+          </div>
+          <div class="form-group" style="display: flex; height: 75px; flex-direction: column; align-items: flex-start; gap: 6px; align-self: stretch; margin-bottom: 20px;">
+            <label style="display: flex; flex-direction: row; align-items: center; gap: 4px; flex-shrink: 0; align-self: stretch; overflow: hidden; color: var(--Greyscale-900, #030712); text-overflow: ellipsis; font-family: 'Public Sans'; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px; margin: 0;">{{__('db.Exchange Rate')}} * <i class="dripicons-question" data-toggle="tooltip" title="{{__('db.If this is your default currency, the exchange rate must be 1')}}" style="cursor: help; flex-shrink: 0;"></i></label>
+            <input type="text" name="exchange_rate" placeholder="Type exchange rate" class="form-control" required style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 12px; flex-shrink: 0; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); flex: 1 0 0; color: var(--Greyscale-400, #6A7282); font-family: Geist; font-size: 16px; font-style: normal; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
+          </div>
+      </div>
+      <div class="modal-footer" style="display: flex; padding: 24px; align-items: flex-start; gap: 16px; align-self: stretch; border-top: 1px solid var(--border-normal-100, #EFEFEF); width: 100%;">
+        <button type="submit" id="submit-currency-btn" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; flex: 1 0 0; border-radius: 12px; border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30)); background: var(--Greyscale-200, #D1D5DC); box-shadow: 0 0 0 1px #D1D5DC, 0 0 0 2px #BFC3CA, 0 5px 2px 0 rgba(16, 24, 40, 0.05); color: var(--Greyscale-0, #FFF); text-align: center; font-family: Geist; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px; border: none; cursor: pointer;">Submikey: t</button>
       </div>
       {{ Form::close() }}
     </div>
@@ -1741,6 +1817,313 @@
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         }
+    });
+
+    // Tax Modal Handling
+    $(document).ready(function() {
+        // Initialize tax modal
+        $('#addTaxModal').modal({
+            backdrop: true,
+            keyboard: true,
+            show: false
+        });
+
+        // Handle tax modal close button - multiple handlers for reliability
+        $(document).on('click', '#close-tax-modal-btn', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            $('#addTaxModal').modal('hide');
+        });
+
+        // Fallback handler for direct clicks
+        $('#close-tax-modal-btn').on('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            $('#addTaxModal').modal('hide');
+        });
+
+        // Also handle when tax modal is shown - reattach handlers
+        $('#addTaxModal').on('shown.bs.modal', function() {
+            $('#close-tax-modal-btn').off('click').on('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                $('#addTaxModal').modal('hide');
+            });
+        });
+
+        // Handle backdrop click to close tax modal
+        $('#addTaxModal').on('click', function(e) {
+            if ($(e.target).hasClass('modal') || $(e.target).hasClass('modal-dialog')) {
+                $('#addTaxModal').modal('hide');
+            }
+        });
+
+        // Prevent tax modal content clicks from closing the modal
+        $('#addTaxModal .modal-content').on('click', function(e) {
+            e.stopPropagation();
+        });
+
+        // Function to check if all required tax fields are filled and update button color
+        function checkTaxFormFields() {
+            var name = $('#addTaxModal input[name="name"]').val().trim();
+            var rate = $('#addTaxModal input[name="rate"]').val().trim();
+            var submitBtn = $('#submit-tax-btn');
+            
+            if (name && rate) {
+                // All fields filled - make button blue
+                submitBtn.css({
+                    'background': 'var(--Primary-500---Base, #2D71F8)',
+                    'box-shadow': '0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05)'
+                });
+            } else {
+                // Not all fields filled - make button grey
+                submitBtn.css({
+                    'background': 'var(--Greyscale-200, #D1D5DC)',
+                    'box-shadow': '0 0 0 1px #D1D5DC, 0 0 0 2px #BFC3CA, 0 5px 2px 0 rgba(16, 24, 40, 0.05)'
+                });
+            }
+        }
+
+        // Add event listeners to tax form fields
+        $(document).on('input', '#addTaxModal input[name="name"], #addTaxModal input[name="rate"]', function() {
+            checkTaxFormFields();
+        });
+
+        // Check form fields when tax modal is shown
+        $('#addTaxModal').on('shown.bs.modal', function () {
+            checkTaxFormFields();
+        });
+
+        // Clear form when tax modal is closed
+        $('#addTaxModal').on('hidden.bs.modal', function () {
+            $(this).find('form')[0].reset();
+            // Reset button to grey when modal is closed
+            $('#submit-tax-btn').css({
+                'background': 'var(--Greyscale-200, #D1D5DC)',
+                'box-shadow': '0 0 0 1px #D1D5DC, 0 0 0 2px #BFC3CA, 0 5px 2px 0 rgba(16, 24, 40, 0.05)'
+            });
+        });
+
+        // Handle tax form submission via AJAX to prevent redirect
+        $('#add-tax-form').on('submit', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            var $form = $(this);
+            var formData = $form.serialize();
+            var actionUrl = $form.attr('action');
+            var submitBtn = $('#submit-tax-btn');
+            
+            // Disable submit button to prevent double submission
+            submitBtn.prop('disabled', true).text('Adding...');
+            
+            $.ajax({
+                url: actionUrl,
+                type: 'POST',
+                data: formData,
+                success: function(response) {
+                    console.log('Tax added successfully');
+                    
+                    // Close the modal
+                    $('#addTaxModal').modal('hide');
+                    
+                    // Show success message
+                    alert('Tax added successfully!');
+                    
+                    // Reload the page to show updated data
+                    window.location.reload();
+                },
+                error: function(xhr, status, error) {
+                    console.error('Failed to add tax:', error);
+                    console.error('Response:', xhr.responseText);
+                    console.error('Status Code:', xhr.status);
+                    
+                    // Re-enable submit button
+                    submitBtn.prop('disabled', false).text('Submit');
+                    
+                    // Show error message
+                    var errorMsg = 'Failed to add tax. ';
+                    if (xhr.responseJSON) {
+                        if (xhr.responseJSON.message) {
+                            errorMsg += xhr.responseJSON.message;
+                        } else if (xhr.responseJSON.errors) {
+                            var errors = [];
+                            $.each(xhr.responseJSON.errors, function(key, value) {
+                                errors.push(value[0]);
+                            });
+                            errorMsg += errors.join(', ');
+                        }
+                    } else if (xhr.responseText) {
+                        try {
+                            var response = JSON.parse(xhr.responseText);
+                            if (response.message) {
+                                errorMsg += response.message;
+                            }
+                        } catch(e) {
+                            errorMsg += error;
+                        }
+                    } else {
+                        errorMsg += error;
+                    }
+                    alert(errorMsg);
+                }
+            });
+            
+            return false;
+        });
+
+        // Currency Modal Handling
+        // Initialize currency modal
+        $('#addCurrencyModal').modal({
+            backdrop: true,
+            keyboard: true,
+            show: false
+        });
+
+        // Handle currency modal close button - multiple handlers for reliability
+        $(document).on('click', '#close-currency-modal-btn', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            $('#addCurrencyModal').modal('hide');
+        });
+
+        // Fallback handler for direct clicks
+        $('#close-currency-modal-btn').on('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            $('#addCurrencyModal').modal('hide');
+        });
+
+        // Also handle when currency modal is shown - reattach handlers
+        $('#addCurrencyModal').on('shown.bs.modal', function() {
+            $('#close-currency-modal-btn').off('click').on('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                $('#addCurrencyModal').modal('hide');
+            });
+        });
+
+        // Handle backdrop click to close currency modal
+        $('#addCurrencyModal').on('click', function(e) {
+            if ($(e.target).hasClass('modal') || $(e.target).hasClass('modal-dialog')) {
+                $('#addCurrencyModal').modal('hide');
+            }
+        });
+
+        // Prevent currency modal content clicks from closing the modal
+        $('#addCurrencyModal .modal-content').on('click', function(e) {
+            e.stopPropagation();
+        });
+
+        // Function to check if all required currency fields are filled and update button color
+        function checkCurrencyFormFields() {
+            var name = $('#addCurrencyModal input[name="name"]').val().trim();
+            var code = $('#addCurrencyModal input[name="code"]').val().trim();
+            var exchangeRate = $('#addCurrencyModal input[name="exchange_rate"]').val().trim();
+            var submitBtn = $('#submit-currency-btn');
+            
+            if (name && code && exchangeRate) {
+                // All fields filled - make button blue
+                submitBtn.css({
+                    'background': 'var(--Primary-500---Base, #2D71F8)',
+                    'box-shadow': '0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05)'
+                });
+            } else {
+                // Not all fields filled - make button grey
+                submitBtn.css({
+                    'background': 'var(--Greyscale-200, #D1D5DC)',
+                    'box-shadow': '0 0 0 1px #D1D5DC, 0 0 0 2px #BFC3CA, 0 5px 2px 0 rgba(16, 24, 40, 0.05)'
+                });
+            }
+        }
+
+        // Add event listeners to currency form fields
+        $(document).on('input', '#addCurrencyModal input[name="name"], #addCurrencyModal input[name="code"], #addCurrencyModal input[name="exchange_rate"]', function() {
+            checkCurrencyFormFields();
+        });
+
+        // Check form fields when currency modal is shown
+        $('#addCurrencyModal').on('shown.bs.modal', function () {
+            checkCurrencyFormFields();
+        });
+
+        // Clear form when currency modal is closed
+        $('#addCurrencyModal').on('hidden.bs.modal', function () {
+            $(this).find('form')[0].reset();
+            // Reset button to grey when modal is closed
+            $('#submit-currency-btn').css({
+                'background': 'var(--Greyscale-200, #D1D5DC)',
+                'box-shadow': '0 0 0 1px #D1D5DC, 0 0 0 2px #BFC3CA, 0 5px 2px 0 rgba(16, 24, 40, 0.05)'
+            });
+        });
+
+        // Handle currency form submission via AJAX to prevent redirect
+        $('#add-currency-form').on('submit', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            var $form = $(this);
+            var formData = $form.serialize();
+            var actionUrl = $form.attr('action');
+            var submitBtn = $('#submit-currency-btn');
+            
+            // Disable submit button to prevent double submission
+            submitBtn.prop('disabled', true).text('Adding...');
+            
+            $.ajax({
+                url: actionUrl,
+                type: 'POST',
+                data: formData,
+                success: function(response) {
+                    console.log('Currency added successfully');
+                    
+                    // Close the modal
+                    $('#addCurrencyModal').modal('hide');
+                    
+                    // Show success message
+                    alert('Currency added successfully!');
+                    
+                    // Reload the page to show updated data
+                    window.location.reload();
+                },
+                error: function(xhr, status, error) {
+                    console.error('Failed to add currency:', error);
+                    console.error('Response:', xhr.responseText);
+                    console.error('Status Code:', xhr.status);
+                    
+                    // Re-enable submit button
+                    submitBtn.prop('disabled', false).text('Submit');
+                    
+                    // Show error message
+                    var errorMsg = 'Failed to add currency. ';
+                    if (xhr.responseJSON) {
+                        if (xhr.responseJSON.message) {
+                            errorMsg += xhr.responseJSON.message;
+                        } else if (xhr.responseJSON.errors) {
+                            var errors = [];
+                            $.each(xhr.responseJSON.errors, function(key, value) {
+                                errors.push(value[0]);
+                            });
+                            errorMsg += errors.join(', ');
+                        }
+                    } else if (xhr.responseText) {
+                        try {
+                            var response = JSON.parse(xhr.responseText);
+                            if (response.message) {
+                                errorMsg += response.message;
+                            }
+                        } catch(e) {
+                            errorMsg += error;
+                        }
+                    } else {
+                        errorMsg += error;
+                    }
+                    alert(errorMsg);
+                }
+            });
+            
+            return false;
+        });
     });
 </script>
 @endpush
