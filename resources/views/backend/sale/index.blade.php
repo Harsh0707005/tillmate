@@ -1056,7 +1056,7 @@
                         </select>
                     </div>
                     
-                    <div class="add-sale-form-row">
+                    <div class="add-sale-form-row" style="display: none;">
                         <div class="add-sale-form-half">
                             <div class="add-sale-form-group">
                                 <label class="add-sale-label">{{__('db.Currency')}} *</label>
