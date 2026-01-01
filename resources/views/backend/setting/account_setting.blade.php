@@ -475,6 +475,58 @@
         z-index: 1062 !important;
         pointer-events: auto !important;
     }
+
+    /* Mobile Responsive Styles for Subscription Cards */
+    @media (max-width: 768px) {
+        /* Make subscription info cards stack vertically on mobile */
+        #tab-content-subscriptions > div > div:first-of-type > div:first-of-type {
+            grid-template-columns: 1fr !important;
+            gap: 16px !important;
+        }
+
+        /* Reduce padding and font sizes for mobile */
+        #tab-content-subscriptions > div > div:first-of-type > div:first-of-type > div {
+            padding: 12px !important;
+        }
+
+        /* Adjust font sizes for better mobile readability */
+        #tab-content-subscriptions > div > div:first-of-type > div:first-of-type > div div:last-child {
+            font-size: 16px !important;
+            line-height: 19px !important;
+        }
+
+        /* Make plan cards more compact on mobile */
+        .plan-card {
+            padding: 16px !important;
+        }
+
+        .plan-card .plan-name {
+            font-size: 18px !important;
+        }
+
+        /* Adjust pricing options for mobile */
+        .plan-card .pricing-options {
+            flex-direction: column !important;
+            gap: 12px !important;
+        }
+
+        .plan-card .pricing-option {
+            min-width: 100% !important;
+        }
+    }
+
+    @media (max-width: 480px) {
+        /* Extra small screens - make pricing cards even more compact */
+        #tab-content-subscriptions > div > div:first-of-type > div:first-of-type > div:first-of-type > div:first-of-type > div {
+            padding: 8px !important;
+        }
+
+        /* Smaller font for very small screens */
+        #tab-content-subscriptions > div > div:first-of-type > div:first-of-type > div div:last-child {
+            font-size: 14px !important;
+            line-height: 17px !important;
+        }
+    }
 </style>
 @endpush
 
@@ -1018,7 +1070,7 @@
                 @endif
 
                 <!-- Subscription Info Cards -->
-                <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 20px; display: inline-flex">
+                <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
                     <!-- Subscription Type -->
                     <div style="flex: 1 1 0; padding: 16px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E8E8E9 solid; outline-offset: -1px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; display: inline-flex">
                         <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex">
@@ -1122,7 +1174,8 @@
                                 <!-- Pricing Section: Weekly, Monthly, Yearly -->
                                 <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #F9FAFB; border-radius: 8px;">
                                     <div style="color: #030712; font-size: 14px; font-family: Geist, sans-serif; font-weight: 500; margin-bottom: 4px;">Pricing Options</div>
-                                    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
+                                    <div 
+                                     style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center;justify-content: center;">
                                         @if($hasWeeklyPricing && $availablePackage->weekly_fee && $availablePackage->weekly_fee > 0)
                                         <div onclick="selectPricingOption({{$availablePackage->id}}, '{{$availablePackage->name}}', 'weekly', {{$availablePackage->weekly_fee}})" style="display: flex; flex-direction: column; gap: 4px; padding: 12px; background: white; border-radius: 8px; border: 1px solid #E5E7EB; min-width: 120px; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.borderColor='#2D71F8'; this.style.boxShadow='0 2px 8px rgba(45, 113, 248, 0.15)';" onmouseout="this.style.borderColor='#E5E7EB'; this.style.boxShadow='none';">
                                             <div style="color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400;">Weekly</div>
@@ -1265,20 +1318,22 @@
                     
                     <!-- Danger Zone Content (Collapsible) -->
                     <div id="danger-zone-content" style="display: none; padding: 0 16px 16px 16px; flex-direction: column; gap: 16px;">
-                        <div style="display: flex; align-items: flex-start; gap: 16px;">
-                            <div style="width: 24px; height: 24px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                    <path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM11 15H13V17H11V15ZM11 7H13V13H11V7Z" fill="#F14437"/>
-                                </svg>
+                        <div style="display: flex; align-items: flex-start; gap: 16px; justify-content: space-between;">
+                            <div style="display: flex; align-items: flex-start; gap: 16px; flex: 1;">
+                                <div style="width: 24px; height: 24px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM11 15H13V17H11V15ZM11 7H13V13H11V7Z" fill="#F14437"/>
+                                    </svg>
+                                </div>
+                                <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
+                                    <div style="width: 100%; color: #D54033; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 21px; word-wrap: break-word">Cancel your subscription and permanently delete your account. This action cannot be undone.</div>
+                                </div>
                             </div>
-                            <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex;">
-                                <div style="width: 100%; color: #D54033; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 21px; word-wrap: break-word">Cancel your subscription and permanently delete your account. This action cannot be undone.</div>
+                            <div style="display: flex; justify-content: flex-end; flex-shrink: 0;">
+                                <button type="button" data-toggle="modal" data-target="#cancel-subscription-modal" style="height: 36px; padding-left: 16px; padding-right: 16px; background: var(--Red-500, #F14437); overflow: hidden; border-radius: 9px; border: none; border-top: 1px rgba(255, 255, 255, 0.30) solid; justify-content: center; align-items: center; gap: 8px; display: flex; cursor: pointer;">
+                                    <div style="text-align: center; color: white; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500; word-wrap: break-word">Cancel Subscription & Delete Account</div>
+                                </button>
                             </div>
-                        </div>
-                        <div style="display: flex; justify-content: flex-end;">
-                            <button type="button" data-toggle="modal" data-target="#cancel-subscription-modal" style="height: 36px; padding-left: 16px; padding-right: 16px; background: var(--Red-500, #F14437); overflow: hidden; border-radius: 9px; border: none; border-top: 1px rgba(255, 255, 255, 0.30) solid; justify-content: center; align-items: center; gap: 8px; display: flex; cursor: pointer;">
-                                <div style="text-align: center; color: white; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500; word-wrap: break-word">Cancel Subscription & Delete Account</div>
-                            </button>
                         </div>
                     </div>
                 </div>
