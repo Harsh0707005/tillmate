@@ -529,7 +529,8 @@
                     
                     <div class="add-transfer-form-group">
                         <label class="add-transfer-label">{{__('db.From Warehouse')}} *</label>
-                        <select required name="from_warehouse_id" class="add-transfer-select selectpicker" data-live-search="true" id="modal-from-warehouse-id" title="Select warehouse...">
+                        <select required name="from_warehouse_id" class="add-transfer-select selectpicker" data-live-search="true" data-live-search-placeholder="Search warehouses..." data-selected-text-format="count > 3" data-size="10" id="modal-from-warehouse-id" title="Select from warehouse...">
+                            <option value="">Select From Warehouse</option>
                             @foreach($lims_warehouse_list as $warehouse)
                             <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
                             @endforeach
@@ -538,7 +539,8 @@
                     
                     <div class="add-transfer-form-group">
                         <label class="add-transfer-label">{{__('db.To Warehouse')}} *</label>
-                        <select required name="to_warehouse_id" class="add-transfer-select selectpicker" data-live-search="true" id="modal-to-warehouse-id" title="Select warehouse...">
+                        <select required name="to_warehouse_id" class="add-transfer-select selectpicker" data-live-search="true" data-live-search-placeholder="Search warehouses..." data-selected-text-format="count > 3" data-size="10" id="modal-to-warehouse-id" title="Select to warehouse...">
+                            <option value="">Select To Warehouse</option>
                             @foreach($lims_warehouse_list as $warehouse)
                             <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
                             @endforeach
@@ -547,10 +549,10 @@
                     
                     <div class="add-transfer-form-group">
                         <label class="add-transfer-label">Status</label>
-                        <select name="status" class="add-transfer-select">
-                            <option value="1">{{__('db.Completed')}}</option>
-                            <option value="2">{{__('db.Pending')}}</option>
-                            <option value="3">{{__('db.Sent')}}</option>
+                        <select name="status" class="add-transfer-select selectpicker" data-size="5">
+                            <option value="1" data-icon="fa fa-check-circle" style="color: #10B981;">{{__('db.Completed')}}</option>
+                            <option value="2" data-icon="fa fa-clock-o" style="color: #F59E0B;">{{__('db.Pending')}}</option>
+                            <option value="3" data-icon="fa fa-paper-plane" style="color: #3B82F6;">{{__('db.Sent')}}</option>
                         </select>
                     </div>
                     
@@ -1684,7 +1686,18 @@
         $('#add-transfer-modal .selectpicker').selectpicker({
             liveSearch: true,
             style: 'btn-default',
-            width: '100%'
+            width: '100%',
+            noneSelectedText: 'Please select an option',
+            size: 10,
+            showIcon: true,
+            showContent: true,
+            hideDisabled: true,
+            mobile: true
+        });
+
+        // Auto-close dropdowns on selection
+        $('#add-transfer-modal .selectpicker').on('changed.bs.select', function() {
+            $(this).selectpicker('toggle');
         });
         
         // Initialize datepicker
@@ -1758,7 +1771,18 @@
         $('#add-transfer-modal .selectpicker').selectpicker({
             liveSearch: true,
             style: 'btn-default',
-            width: '100%'
+            width: '100%',
+            noneSelectedText: 'Please select an option',
+            size: 10,
+            showIcon: true,
+            showContent: true,
+            hideDisabled: true,
+            mobile: true
+        });
+
+        // Auto-close dropdowns on selection
+        $('#add-transfer-modal .selectpicker').on('changed.bs.select', function() {
+            $(this).selectpicker('toggle');
         });
         $('.add-transfer-steps-banner').scrollLeft(0);
         modalTransferCurrentStep = 1;
@@ -3896,30 +3920,118 @@
 
     #add-transfer-modal .bootstrap-select > .dropdown-toggle {
         display: flex;
-        height: 44px;
-        padding: 8px 48px 8px 12px;
+        height: 48px;
+        padding: 12px 48px 12px 16px;
         align-items: center;
-        border-radius: 10px;
+        border-radius: 12px;
         border: 1px solid var(--Greyscale-100, #E5E7EB) !important;
         background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        box-shadow: 0 1px 2px 0 rgba(44, 54, 53, 0.05);
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--Greyscale-900, #030712);
+        transition: all 0.2s ease;
+    }
+
+    #add-transfer-modal .bootstrap-select > .dropdown-toggle:hover {
+        border-color: var(--Greyscale-200, #D1D5DB) !important;
+        box-shadow: 0 1px 3px 0 rgba(44, 54, 53, 0.1);
     }
 
     #add-transfer-modal .bootstrap-select > .dropdown-toggle:focus {
         outline: none;
         border-color: var(--Primary-500---Base, #2D71F8) !important;
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+        box-shadow: 0 1px 2px 0 rgba(44, 54, 53, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.15);
+    }
+
+    #add-transfer-modal .bootstrap-select.open > .dropdown-toggle {
+        border-color: var(--Primary-500---Base, #2D71F8) !important;
+        box-shadow: 0 1px 3px 0 rgba(44, 54, 53, 0.1), 0 0 0 3px rgba(45, 113, 248, 0.15);
     }
 
     #add-transfer-modal .bootstrap-select .filter-option {
         color: var(--Greyscale-900, #030712);
         font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         font-size: 14px;
-        font-weight: 400;
+        font-weight: 500;
+        letter-spacing: -0.14px;
+    }
+
+    #add-transfer-modal .bootstrap-select .filter-option-inner-inner {
+        font-weight: 500;
     }
 
     #add-transfer-modal .bootstrap-select .dropdown-toggle::after {
         display: none;
+    }
+
+    /* Custom dropdown menu styling */
+    #add-transfer-modal .bootstrap-select .dropdown-menu {
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
+        padding: 8px 0;
+        max-height: 300px;
+        overflow-y: auto;
+    }
+
+    #add-transfer-modal .bootstrap-select .dropdown-menu.inner {
+        border-radius: 8px;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+    }
+
+    #add-transfer-modal .bootstrap-select .dropdown-menu > li > a {
+        padding: 12px 16px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--Greyscale-900, #030712);
+        border-radius: 0;
+        transition: all 0.15s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    #add-transfer-modal .bootstrap-select .dropdown-menu > li > a:hover {
+        background-color: var(--Greyscale-50, #F3F4F6);
+        color: var(--Greyscale-900, #030712);
+    }
+
+    #add-transfer-modal .bootstrap-select .dropdown-menu > li.selected > a {
+        background-color: var(--Primary-50, #EFF6FF);
+        color: var(--Primary-500---Base, #2D71F8);
+        font-weight: 600;
+    }
+
+    /* Live search styling */
+    #add-transfer-modal .bootstrap-select .bs-searchbox {
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    #add-transfer-modal .bootstrap-select .bs-searchbox .form-control {
+        border-radius: 8px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    #add-transfer-modal .bootstrap-select .bs-searchbox .form-control:focus {
+        border-color: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 3px rgba(45, 113, 248, 0.1);
+    }
+
+    /* Status icons styling */
+    #add-transfer-modal .bootstrap-select .dropdown-menu > li > a i.fa {
+        width: 16px;
+        text-align: center;
+        opacity: 0.8;
+    }
+
+    #add-transfer-modal .bootstrap-select .dropdown-menu > li.selected > a i.fa {
+        opacity: 1;
     }
 
     /* Hide default modal backdrop */
