@@ -1582,22 +1582,64 @@
     // Product Search AutoComplete
     $('#modal-adjustment-product-search').autocomplete({
         source: function(request, response) {
+            if(lims_product_array.length === 0) {
+                response([{
+                    label: 'No products found',
+                    value: 'NO_PRODUCTS'
+                }]);
+                return;
+            }
             var matcher = new RegExp(".?" + $.ui.autocomplete.escapeRegex(request.term), "i");
-            response($.grep(lims_product_array, function(item) {
+            var filtered = $.grep(lims_product_array, function(item) {
                 return matcher.test(item);
-            }));
+            });
+
+            // If no products found, show "No products found" message
+            if(filtered.length === 0 && request.term.length > 0) {
+                response([{
+                    label: 'No products found',
+                    value: 'NO_PRODUCTS'
+                }]);
+            } else {
+                // Format filtered results for autocomplete
+                var formattedResults = $.map(filtered, function(item) {
+                    return {
+                        label: item,
+                        value: item
+                    };
+                });
+                response(formattedResults);
+            }
         },
         response: function(event, ui) {
-            if (ui.content.length == 1) {
+            // Don't auto-select if it's the "No products found" message
+            if (ui.content.length == 1 && ui.content[0].value !== 'NO_PRODUCTS') {
                 var data = ui.content[0].value;
                 $(this).autocomplete( "close" );
                 productSearch(data);
             };
         },
         select: function(event, ui) {
+            // Prevent selection of "No products found" message
+            if(ui.item.value === 'NO_PRODUCTS') {
+                event.preventDefault();
+                return false;
+            }
             var data = ui.item.value;
             productSearch(data);
-        }
+        },
+        _renderItem: function(ul, item) {
+            if(item.value === 'NO_PRODUCTS') {
+                return $("<li>")
+                    .addClass("ui-autocomplete-no-results")
+                    .append($("<div>").text(item.label))
+                    .appendTo(ul);
+            }
+            return $("<li>")
+                .append($("<div>").text(item.label))
+                .appendTo(ul);
+        },
+        minLength: 0
     });
 
     function productSearch(data){
@@ -1989,7 +2031,7 @@
         box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
         top: calc(100% + 8px);
         right: 0;
-        z-index: 1000;
+        z-index: 1100 !important;
     }
 
     .adjustment-show-row-dropdown.show {
@@ -2073,7 +2115,7 @@
         box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
         top: calc(100% + 8px);
         right: 0;
-        z-index: 1000;
+        z-index: 1100 !important;
     }
 
     .adjustment-export-dropdown.show {
@@ -2427,7 +2469,7 @@
         box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
         padding: 4px;
         min-width: 120px;
-        z-index: 1000;
+        z-index: 1100 !important;
     }
 
     .adjustment-pagination-rows-option {
@@ -2776,6 +2818,34 @@
 
     @media screen and (min-width: 768px) {
         .adjustment-cards-mobile { display: none !important; }
+    }
+
+    /* Style for "No products found" message in autocomplete */
+    .ui-autocomplete .ui-menu-item.ui-autocomplete-no-results {
+        cursor: default !important;
+        opacity: 0.6;
+        font-style: italic;
+        color: #6B7280;
+        pointer-events: none;
+    }
+
+    .ui-autocomplete .ui-menu-item.ui-autocomplete-no-results:hover {
+        background: transparent !important;
+        border: none !important;
+    }
+
+    /* Ensure autocomplete dropdown appears on top */
+    .ui-autocomplete {
+        z-index: 1100 !important;
+    }
+
+    /* Ensure bootstrap-select dropdowns appear on top */
+    .bootstrap-select.show .dropdown-menu {
+        z-index: 1100 !important;
+    }
+
+    .bootstrap-select .dropdown-menu {
+        z-index: 1100 !important;
     }
 </style>
 @endpush
