@@ -3478,7 +3478,7 @@
             e.stopPropagation();
             var option = $(this);
             var exportType = option.data('export');
-            
+
             // Determine which table to use based on active tab
             var activeTab = $('.expense-nav-tab-active').text().trim();
             var table;
@@ -3487,33 +3487,24 @@
             } else {
                 table = $('#expense-category-table').DataTable();
             }
-            
+
             // Close dropdown
             $('#expense-export-dropdown').removeClass('show');
-            
-            // Get the button instance from DataTables and trigger it
-            var buttonIndex = -1;
+
+            // Directly trigger the export based on exportType
             switch(exportType) {
                 case 'pdf':
-                    buttonIndex = 0;
+                    table.button(0).trigger();
                     break;
                 case 'xlsx':
-                    buttonIndex = 1;
+                    table.button(1).trigger();
                     break;
                 case 'csv':
-                    buttonIndex = 2;
+                    table.button(2).trigger();
                     break;
                 case 'print':
-                    buttonIndex = 3;
+                    table.button(3).trigger();
                     break;
-            }
-            
-            if (buttonIndex >= 0) {
-                // Trigger the button action
-                var button = table.button(buttonIndex);
-                if (button && button[0] && button[0].action) {
-                    button[0].action.call(button[0], e, table, button[0].node, button[0].conf);
-                }
             }
         });
 
