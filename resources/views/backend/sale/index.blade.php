@@ -22,7 +22,7 @@
             </div>
             <div class="sale-header-buttons">
         @if(in_array("sales-add", $all_permission))
-                <a href="{{url('sales/sale_by_csv')}}" class="btn sale-import-btn add-sale-btn">+ Import Sale</a>
+                <button type="button" class="btn sale-import-btn add-sale-btn" data-toggle="modal" data-target="#importSale">+ Import Sale</button>
                 <button type="button" class="btn sale-add-btn add-sale-btn" data-toggle="modal" data-target="#add-sale-modal">+ Add Sale</button>
             @endif
         </div>
@@ -988,6 +988,169 @@
                     <button type="submit" class="btn btn-primary mt-2">{{__('db.submit')}}</button>
                 </form>
             </div>
+        </div>
+    </div>
+</div>
+
+<!-- Import Sale Modal -->
+<div id="importSale" tabindex="-1" role="dialog" aria-labelledby="importSaleModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog">
+        <div class="modal-content">
+            {!! Form::open(['route' => 'sale.import', 'method' => 'post', 'files' => true, 'id' => 'import-sale-form']) !!}
+            <div class="modal-header sale-import-modal-header">
+                <h5 id="importSaleModalLabel" class="modal-title sale-import-modal-title">{{__('db.Import Sale')}}</h5>
+                <button type="button" data-dismiss="modal" aria-label="Close" class="close sale-import-close-btn">
+                    <span aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+            <div class="modal-body sale-import-modal-body">
+                <!-- Form Fields Section -->
+                <div class="sale-import-form-section">
+                    <div class="sale-import-form-row">
+                        <div class="sale-import-form-group">
+                            <label class="sale-import-label">{{__('db.customer')}} *</label>
+                            <select required name="customer_id" class="sale-import-select selectpicker" data-live-search="true" data-live-search-style="begins" title="Select customer...">
+                                @foreach($lims_customer_list as $customer)
+                                <option value="{{$customer->id}}">{{$customer->name . ' (' . $customer->phone_number . ')'}}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="sale-import-form-group">
+                            <label class="sale-import-label">{{__('db.Warehouse')}} *</label>
+                            <select required name="warehouse_id" class="sale-import-select selectpicker" data-live-search="true" data-live-search-style="begins" title="Select warehouse...">
+                                @foreach($lims_warehouse_list as $warehouse)
+                                <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="sale-import-form-group">
+                            <label class="sale-import-label">{{__('db.Biller')}} *</label>
+                            <select required name="biller_id" class="sale-import-select selectpicker" data-live-search="true" data-live-search-style="begins" title="Select Biller...">
+                                @foreach($lims_biller_list as $biller)
+                                <option value="{{$biller->id}}">{{$biller->name . ' (' . $biller->company_name . ')'}}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload CSV File Card -->
+                <div class="sale-import-upload-card">
+                    <div class="sale-import-upload-content">
+                        <div class="sale-import-upload-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                <path d="M28 6H4C3.73478 6 3.48043 6.10536 3.29289 6.29289C3.10536 6.48043 3 6.73478 3 7V24C3 24.5304 3.21071 25.0391 3.58579 25.4142C3.96086 25.7893 4.46957 26 5 26H27C27.5304 26 28.0391 25.7893 28.4142 25.4142C28.7893 25.0391 29 24.5304 29 24V7C29 6.73478 28.8946 6.48043 28.7071 6.29289C28.5196 6.10536 28.2652 6 28 6ZM5 14H10V18H5V14ZM12 14H27V18H12V14ZM27 8V12H5V8H27ZM5 20H10V24H5V20ZM27 24H12V20H27V24Z" fill="#707070"/>
+                            </svg>
+                        </div>
+                        <div class="sale-import-upload-info">
+                            <h6 class="sale-import-upload-title">Upload CSV file</h6>
+                            <ul class="sale-import-upload-instructions">
+                                <li>Formats allowed is .CSV</li>
+                                <li>Follow instructions below</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <label for="sale-csv-file-input" class="sale-import-upload-btn">
+                        <span class="sale-import-upload-btn-text">Upload</span>
+                        {{Form::file('file', array('id' => 'sale-csv-file-input', 'name' => 'file', 'class' => 'sale-import-file-input','required', 'accept' => '.csv'))}}
+                    </label>
+                </div>
+
+                <!-- File Formatting Instructions -->
+                <div class="sale-import-instructions-section">
+                    <h6 class="sale-import-instructions-title">File formatting instructions</h6>
+                    <ul class="sale-import-instructions-list">
+                        <li>The correct column order is (product_code, quantity, sale_unit_code, price, discount_per_unit, tax_name) and you must follow this.</li>
+                        <li>For Digital product sale_unit will be n/a. All columns are required.</li>
+                        <li>Download and modify the sample file below to make sure the .CSV file meet the requirements</li>
+                    </ul>
+                </div>
+
+                <!-- Additional Fields Section -->
+                <div class="sale-import-form-section">
+                    <div class="sale-import-form-row">
+                        <div class="sale-import-form-group">
+                            <label class="sale-import-label">{{__('db.Order Tax')}}</label>
+                            <select class="sale-import-select" name="order_tax_rate">
+                                <option value="0">No Tax</option>
+                                @foreach($lims_tax_list as $tax)
+                                <option value="{{$tax->rate}}">{{$tax->name}}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="sale-import-form-group">
+                            <label class="sale-import-label">{{__('db.Order Discount')}}</label>
+                            <input type="number" name="order_discount" class="sale-import-input" step="any" />
+                        </div>
+                        <div class="sale-import-form-group">
+                            <label class="sale-import-label">{{__('db.Shipping Cost')}}</label>
+                            <input type="number" name="shipping_cost" class="sale-import-input" step="any" />
+                        </div>
+                    </div>
+                    <div class="sale-import-form-row">
+                        <div class="sale-import-form-group">
+                            <label class="sale-import-label">{{__('db.Attach Document')}}</label>
+                            <input type="file" name="document" class="sale-import-input" />
+                            <small style="color: #6A7282; font-size: 12px;">Only jpg, jpeg, png, gif, pdf, csv, docx, xlsx and txt file is supported</small>
+                        </div>
+                        <div class="sale-import-form-group">
+                            <label class="sale-import-label">{{__('db.Sale Status')}} *</label>
+                            <select name="sale_status" class="sale-import-select" required>
+                                <option value="1">{{__('db.Completed')}}</option>
+                                <option value="2">{{__('db.Pending')}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="sale-import-form-row">
+                        <div class="sale-import-form-group sale-import-form-group-full">
+                            <label class="sale-import-label">{{__('db.Sale Note')}}</label>
+                            <textarea rows="3" class="sale-import-textarea" name="sale_note"></textarea>
+                        </div>
+                    </div>
+                    <div class="sale-import-form-row">
+                        <div class="sale-import-form-group sale-import-form-group-full">
+                            <label class="sale-import-label">{{__('db.Staff Note')}}</label>
+                            <textarea rows="3" class="sale-import-textarea" name="staff_note"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hidden Fields -->
+                <input type="hidden" name="total_qty" value="0" />
+                <input type="hidden" name="total_discount" value="0"/>
+                <input type="hidden" name="total_tax" value="0" />
+                <input type="hidden" name="total_price" value="0" />
+                <input type="hidden" name="item" value="0" />
+                <input type="hidden" name="order_tax" value="0" />
+                <input type="hidden" name="grand_total" value="0" />
+                <input type="hidden" name="paid_amount" value="0" />
+                <input type="hidden" name="payment_status" value="2" />
+
+                <!-- Download Sample CSV Card -->
+                <div class="sale-import-download-card">
+                    <a href="sample_file/sample_sale_products.csv" class="sale-import-download-btn" download>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M9.99967 14.1667V2.5" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16.6663 17.5002H3.33301" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M14.1662 10L9.9987 14.1675L5.83203 10" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Download Sample CSV</span>
+                    </a>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="sale-import-submit-section">
+                    <button type="submit" class="sale-import-submit-btn" id="sale-import-submit-button">
+                        {{__('db.submit')}}
+                    </button>
+                </div>
+            </div>
+            {!! Form::close() !!}
         </div>
     </div>
 </div>
@@ -4403,6 +4566,419 @@
         background: transparent !important;
         border: none !important;
     }
+
+    /* Import Sale Modal Styles */
+    #importSale .modal-dialog {
+        max-width: 800px;
+        margin: 1.75rem auto;
+        display: flex;
+        align-items: center;
+        min-height: calc(100% - 3.5rem);
+    }
+
+    @media (max-width: 575.98px) {
+        #importSale .modal-dialog {
+            margin: 0.5rem;
+            min-height: calc(100% - 1rem);
+        }
+    }
+
+    #importSale.show .modal-dialog {
+        transform: translate(0, 0);
+    }
+
+    #importSale .modal-content {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        flex-shrink: 0;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: none;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .sale-import-modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        width: 100%;
+    }
+
+    .sale-import-modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    .sale-import-close-btn {
+        width: 20px;
+        height: 20px;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        opacity: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    .sale-import-close-btn:hover {
+        opacity: 0.7;
+    }
+
+    .sale-import-modal-body {
+        display: flex;
+        padding: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        align-self: stretch;
+        width: 100%;
+    }
+
+    /* Form Section */
+    .sale-import-form-section {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+    }
+
+    .sale-import-form-row {
+        display: flex;
+        gap: 16px;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .sale-import-form-group {
+        flex: 1 1 0;
+        min-width: 200px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .sale-import-form-group-full {
+        flex: 1 1 100%;
+    }
+
+    .sale-import-label {
+        color: #030712;
+        font-size: 14px;
+        font-family: Inter, sans-serif;
+        font-weight: 500;
+        line-height: 21px;
+    }
+
+    .sale-import-select,
+    .sale-import-input {
+        height: 48px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid #E5E7EB;
+        background: #FFF;
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: #030712;
+        font-size: 16px;
+        font-family: Geist, sans-serif;
+        font-weight: 400;
+        width: 100%;
+    }
+
+    .sale-import-textarea {
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid #E5E7EB;
+        background: #FFF;
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: #030712;
+        font-size: 16px;
+        font-family: Geist, sans-serif;
+        font-weight: 400;
+        width: 100%;
+        resize: vertical;
+    }
+
+    /* Upload CSV File Card */
+    .sale-import-upload-card {
+        display: flex;
+        padding: 16px 24px 16px 16px;
+        align-items: center;
+        gap: 16px;
+        align-self: stretch;
+        border-radius: 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    .sale-import-upload-content {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex: 1 0 0;
+    }
+
+    .sale-import-upload-icon {
+        display: flex;
+        width: 64px;
+        padding: 16px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        align-self: stretch;
+        aspect-ratio: 1/1;
+        border-radius: 8px;
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .sale-import-upload-icon svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .sale-import-upload-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        flex: 1 0 0;
+    }
+
+    .sale-import-upload-title {
+        color: var(--Greyscale-800, #161924);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.16px;
+        margin: 0;
+    }
+
+    .sale-import-upload-instructions {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .sale-import-upload-instructions li {
+        color: var(--Greyscale-600, #5A5C66);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: -0.12px;
+        position: relative;
+        padding-left: 16px;
+    }
+
+    .sale-import-upload-instructions li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: var(--Greyscale-600, #5A5C66);
+    }
+
+    .sale-import-upload-btn {
+        display: flex;
+        height: 36px;
+        padding: 0 16px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 9px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+        text-decoration: none;
+        position: relative;
+    }
+
+    .sale-import-upload-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-300, #9CA3AF);
+        text-decoration: none;
+        color: var(--Greyscale-900, #030712);
+    }
+
+    .sale-import-file-input {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+    }
+
+    /* File Formatting Instructions Section */
+    .sale-import-instructions-section {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        align-self: stretch;
+    }
+
+    .sale-import-instructions-title {
+        color: var(--Greyscale-70, #434343);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 120%;
+        letter-spacing: -0.32px;
+        margin: 0;
+    }
+
+    .sale-import-instructions-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-self: stretch;
+    }
+
+    .sale-import-instructions-list li {
+        color: var(--Greyscale-400, #6A7282);
+        font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 150%;
+        position: relative;
+        padding-left: 16px;
+    }
+
+    .sale-import-instructions-list li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: var(--Greyscale-400, #6A7282);
+    }
+
+    /* Download Sample CSV Card */
+    .sale-import-download-card {
+        display: flex;
+        padding: 24px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 24px;
+        align-self: stretch;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .sale-import-download-btn {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        text-decoration: none;
+        transition: opacity 0.2s ease;
+    }
+
+    .sale-import-download-btn:hover {
+        opacity: 0.7;
+        text-decoration: none;
+        color: var(--Greyscale-900, #030712);
+    }
+
+    .sale-import-download-btn svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+
+    /* Submit Section */
+    .sale-import-submit-section {
+        display: flex;
+        justify-content: flex-end;
+        width: 100%;
+        padding-top: 16px;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .sale-import-submit-btn {
+        display: flex;
+        height: 40px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        border: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.30);
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .sale-import-submit-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    .sale-import-submit-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
 </style>
 @endpush
 
@@ -6902,6 +7478,76 @@
         if($(e.target).hasClass('send-invoice-modal-backdrop')) {
             closeSendInvoiceModal();
         }
+    });
+
+    // Import Sale Modal - Handle backdrop and centering
+    $('#importSale').on('shown.bs.modal', function() {
+        $('.modal-backdrop').css({
+            'background': 'rgba(10, 10, 10, 0.20)',
+            'backdrop-filter': 'blur(4px)',
+            '-webkit-backdrop-filter': 'blur(4px)'
+        });
+        
+        // Initialize selectpicker for dropdowns
+        $('.sale-import-select.selectpicker').selectpicker({
+            style: 'btn-link',
+        });
+    });
+    
+    // Reset backdrop when import modal is hidden
+    $('#importSale').on('hidden.bs.modal', function() {
+        $('.modal-backdrop').css({
+            'background': '',
+            'backdrop-filter': '',
+            '-webkit-backdrop-filter': ''
+        });
+        
+        // Reset form
+        $('#import-sale-form')[0].reset();
+        $('.sale-import-upload-btn-text').text('Upload');
+        $('.sale-import-select.selectpicker').selectpicker('refresh');
+    });
+    
+    // Import Sale Modal - Handle file selection
+    $('#sale-csv-file-input').on('change', function(e) {
+        var fileInput = this;
+        var fileName = fileInput.files[0]?.name;
+        if (fileName) {
+            // Validate file extension
+            var fileExtension = fileName.split('.').pop().toLowerCase();
+            if (fileExtension !== 'csv') {
+                alert('Please select a CSV file. Selected file: ' + fileName);
+                $(fileInput).val('');
+                return;
+            }
+            
+            // Update button text to show selected file
+            $('.sale-import-upload-btn-text').text(fileName.length > 20 ? fileName.substring(0, 20) + '...' : fileName);
+        }
+    });
+    
+    // Handle form submission
+    $('#import-sale-form').on('submit', function(e) {
+        // Validate required fields
+        var customerId = $('select[name="customer_id"]').val();
+        var warehouseId = $('select[name="warehouse_id"]').val();
+        var billerId = $('select[name="biller_id"]').val();
+        var file = $('#sale-csv-file-input')[0].files[0];
+        
+        if (!customerId || !warehouseId || !billerId) {
+            e.preventDefault();
+            alert('Please fill in all required fields (Customer, Warehouse, Biller)');
+            return false;
+        }
+        
+        if (!file) {
+            e.preventDefault();
+            alert('Please select a CSV file to upload');
+            return false;
+        }
+        
+        // Show loading state
+        $('#sale-import-submit-button').prop('disabled', true);
     });
 
 </script>
