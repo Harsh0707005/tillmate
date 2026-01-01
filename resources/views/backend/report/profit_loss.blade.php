@@ -407,11 +407,11 @@
                 </div>
             </div>
             <!-- Bottom Section -->
-            <div style="display: flex; padding: 16px; flex-direction: column; align-items: flex-start; gap: 8px; align-self: stretch; background: #FAFAFA;">
+            <!-- <div style="display: flex; padding: 16px; flex-direction: column; align-items: flex-start; gap: 8px; align-self: stretch; background: #FAFAFA;">
                 <div style="display: flex; align-items: flex-start; color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">
                     ({{__('db.Sale')}} USD {{number_format((float)($sale_data->grand_total), $general_setting->decimal, '.', ',')}} - {{__('db.Sale')}} Returns USD {{number_format((float)($return_data->grand_total), $general_setting->decimal, '.', ',')}} + {{__('db.Income')}} USD {{number_format((float)($income), $general_setting->decimal, '.', ',')}}) - ({{__('db.Product Cost')}} USD {{number_format((float)($product_cost), $general_setting->decimal, '.', ',')}} - {{__('db.Purchase Return')}} USD {{number_format((float)($purchase_return_data->grand_total), $general_setting->decimal, '.', ',')}} + {{__('db.Expense')}} USD {{number_format((float)($expense), $general_setting->decimal, '.', ',')}} + {{__('db.Payroll')}} USD {{number_format((float)($payroll), $general_setting->decimal, '.', ',')}})
                 </div>
-            </div>
+            </div> -->
         </div>
         
         <!-- Expenses Card Row -->
