@@ -183,17 +183,17 @@
                             <th class="not-exported"></th>
                             <th>{{__('db.product')}}</th>
                             <th>{{__('db.category')}}</th>
-                            <th>{{__('db.imei_numbers')}}</th>
+                            <th>IMEI/Serial Numbers</th>
                             <th>{{__('db.Purchased Amount')}}</th>
-                            <th>{{__('db.Purchased qty')}}</th>
+                            <th>Purchased qty</th>
                             <th>{{__('db.Sold Amount')}}</th>
-                            <th>{{__('db.Sold qty')}}</th>
+                            <th>Sold qty</th>
                             <th>Returned Amount</th>
                             <th>Returned Qty</th>
-                            <th>P. Returned Amount</th>
-                            <th>P. Returned Qty</th>
-                            <th>{{__('db.profit')}}</th>
-                            <th>{{__('db.In Stock')}}</th>
+                            <th>Returned Amount</th>
+                            <th>Returned Qty</th>
+                            <th>Profit</th>
+                            <th>In Stock</th>
                             <th>Stock Worth</th>
                         </tr>
                     </thead>

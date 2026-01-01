@@ -121,7 +121,7 @@
                 <a class="nav-link" style="border-bottom: 0px;" href="#supplier-quotation" role="tab" data-toggle="tab">{{__('db.Quotation')}}</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" style="border-bottom: 0px;" href="#supplier-return" role="tab" data-toggle="tab">{{__('db.Return')}}</a>
+                <a class="nav-link" style="border-bottom: 0px;" href="#supplier-return" role="tab" data-toggle="tab">Return</a>
               </li>
             </ul>
         </div>
