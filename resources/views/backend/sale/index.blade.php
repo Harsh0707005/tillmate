@@ -4389,6 +4389,20 @@
     .ui-autocomplete {
         z-index: 1060 !important;
     }
+
+    /* Style for "No products found" message in autocomplete */
+    .ui-autocomplete .ui-menu-item.ui-autocomplete-no-results {
+        cursor: default !important;
+        opacity: 0.6;
+        font-style: italic;
+        color: #6B7280;
+        pointer-events: none;
+    }
+
+    .ui-autocomplete .ui-menu-item.ui-autocomplete-no-results:hover {
+        background: transparent !important;
+        border: none !important;
+    }
 </style>
 @endpush
 
@@ -6240,16 +6254,37 @@
     modal_productcodeSearch.autocomplete({
         source: function(request, response) {
             if(modal_lims_product_array.length === 0) {
-                response([]);
+                response([{
+                    label: 'No products found',
+                    value: 'NO_PRODUCTS'
+                }]);
                 return;
             }
             var matcher = new RegExp(".?" + $.ui.autocomplete.escapeRegex(request.term), "i");
-            response($.grep(modal_lims_product_array, function(item) {
+            var filtered = $.grep(modal_lims_product_array, function(item) {
                 return matcher.test(item);
-            }));
+            });
+            
+            // If no products found, show "No products found" message
+            if(filtered.length === 0 && request.term.length > 0) {
+                response([{
+                    label: 'No products found',
+                    value: 'NO_PRODUCTS'
+                }]);
+            } else {
+                // Format filtered results for autocomplete
+                var formattedResults = $.map(filtered, function(item) {
+                    return {
+                        label: item,
+                        value: item
+                    };
+                });
+                response(formattedResults);
+            }
         },
         response: function(event, ui) {
-            if (ui.content.length == 1) {
+            // Don't auto-select if it's the "No products found" message
+            if (ui.content.length == 1 && ui.content[0].value !== 'NO_PRODUCTS') {
                 var data = ui.content[0].value;
                 $(this).autocomplete("close");
                 modalProductSearch(data);
@@ -6261,8 +6296,24 @@
             }
         },
         select: function(event, ui) {
+            // Prevent selection of "No products found" message
+            if(ui.item.value === 'NO_PRODUCTS') {
+                event.preventDefault();
+                return false;
+            }
             var data = ui.item.value;
             modalProductSearch(data);
+        },
+        _renderItem: function(ul, item) {
+            if(item.value === 'NO_PRODUCTS') {
+                return $("<li>")
+                    .addClass("ui-autocomplete-no-results")
+                    .append($("<div>").text(item.label))
+                    .appendTo(ul);
+            }
+            return $("<li>")
+                .append($("<div>").text(item.label))
+                .appendTo(ul);
         },
         minLength: 0
     });
