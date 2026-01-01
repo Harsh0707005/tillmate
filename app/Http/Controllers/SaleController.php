@@ -842,15 +842,19 @@ class SaleController extends Controller
                             ])->first();
                             $lims_product_batch_data = ProductBatch::find($product_batch_id[$i]);
                             //deduct product batch quantity
-                            $lims_product_batch_data->qty -= $quantity;
-                            $lims_product_batch_data->save();
+                            if($lims_product_batch_data) {
+                                $lims_product_batch_data->qty -= $quantity;
+                                $lims_product_batch_data->save();
+                            }
                         }
                         else {
                             $lims_product_warehouse_data = Product_Warehouse::FindProductWithoutVariant($id, $data['warehouse_id'])->first();
                         }
                         //deduct quantity from warehouse
-                        $lims_product_warehouse_data->qty -= $quantity;
-                        $lims_product_warehouse_data->save();
+                        if($lims_product_warehouse_data) {
+                            $lims_product_warehouse_data->qty -= $quantity;
+                            $lims_product_warehouse_data->save();
+                        }
                     }
                 }
                 else
