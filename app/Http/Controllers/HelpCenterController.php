@@ -102,6 +102,49 @@ class HelpCenterController extends Controller
     }
 
     /**
+     * Search articles in Zendesk Help Center
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\View\View|\Illuminate\Http\JsonResponse
+     */
+    public function search(Request $request)
+    {
+        $query = $request->get('q', '');
+        $searchResults = [];
+        $sectionsByCategory = [];
+
+        if (!empty($query)) {
+            try {
+                // Search articles using Zendesk API
+                $url = $this->zendeskBaseUrl . '/articles/search.json';
+                $response = Http::withBasicAuth($this->zendeskEmail . '/token', $this->zendeskApiToken)
+                    ->get($url, [
+                        'query' => $query
+                    ]);
+
+                if ($response->successful()) {
+                    $data = $response->json();
+                    $searchResults = $data['results'] ?? [];
+                }
+            } catch (\Exception $e) {
+                \Log::error('Error searching Zendesk articles: ' . $e->getMessage());
+            }
+        }
+
+        // Return JSON for AJAX requests
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json([
+                'searchResults' => $searchResults,
+                'query' => $query,
+                'success' => true
+            ]);
+        }
+
+        // Return view for regular requests (fallback)
+        return view('backend.help_center.search', compact('searchResults', 'query', 'sectionsByCategory'));
+    }
+
+    /**
      * Display the help center page with dynamic content from Zendesk
      *
      * @return \Illuminate\View\View

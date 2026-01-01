@@ -636,6 +636,7 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
 
             // Help Center Routes
             Route::get('help-center', [HelpCenterController::class, 'index'])->name('help-center.index');
+            Route::get('help-center/search', [HelpCenterController::class, 'search'])->name('help-center.search');
             Route::get('help-center/article/{articleId}', [HelpCenterController::class, 'show'])->name('help-center.show');
             Route::get('help-center/tickets', [HelpCenterController::class, 'tickets'])->name('help-center.tickets');
             Route::get('help-center/ticket/create', [HelpCenterController::class, 'create'])->name('help-center.ticket.create');
