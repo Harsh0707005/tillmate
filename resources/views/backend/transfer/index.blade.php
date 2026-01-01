@@ -546,7 +546,7 @@
                     </div>
                     
                     <div class="add-transfer-form-group">
-                        <label class="add-transfer-label">{{__('db.Status')}}</label>
+                        <label class="add-transfer-label">Status</label>
                         <select name="status" class="add-transfer-select">
                             <option value="1">{{__('db.Completed')}}</option>
                             <option value="2">{{__('db.Pending')}}</option>
@@ -1447,7 +1447,7 @@
             position: 'absolute',
             top: offset.top - containerOffset.top + $rows.outerHeight() + 4,
             right: containerOffset.left + $('.transfer-pagination-container').outerWidth() - offset.left - $rows.outerWidth(),
-            zIndex: 1000
+            zIndex: 1100
         });
 
         $('.transfer-pagination-container').append($dropdown);
@@ -1558,6 +1558,15 @@
     var modalTransferProductArray = [];
     var modalTransferProductCodeMain = [];
     var modalTransferProductQtyMain = [];
+    
+    // Product arrays for search (populated when warehouse changes)
+    var modal_transfer_product_code = [];
+    var modal_transfer_product_name = [];
+    var modal_transfer_product_qty = [];
+    var modal_transfer_product_warehouse_price = [];
+    var modal_transfer_is_embeded = [];
+    var modal_transfer_imei_number = [];
+    var modal_transfer_lims_product_array = [];
 
     // Step Navigation Function
     function showTransferStep(step) {
@@ -1762,9 +1771,427 @@
         }
     });
 
-    // Placeholder for submitTransferForm - will be added when product search is implemented
+    // Load products when from warehouse changes
+    $('#modal-from-warehouse-id').on('change', function() {
+        var warehouseId = $(this).val();
+        if(warehouseId) {
+            $.get('{{route("transfer.getproduct", ":id")}}'.replace(':id', warehouseId), function(data) {
+                modal_transfer_lims_product_array = [];
+                modal_transfer_product_code = data[0];
+                modal_transfer_product_name = data[1];
+                modal_transfer_product_qty = data[2];
+                modal_transfer_product_warehouse_price = data[7];
+                modal_transfer_is_embeded = data[11];
+                modal_transfer_imei_number = data[12] || [];
+                
+                // Format: product_code|product_name|imei_number|is_embedded|product_qty|
+                $.each(modal_transfer_product_code, function(index) {
+                    var imei = modal_transfer_imei_number[index] || 'null';
+                    var embedded = modal_transfer_is_embeded[index] || 0;
+                    var qty = modal_transfer_product_qty[index] || 0;
+                    modal_transfer_lims_product_array.push(modal_transfer_product_code[index] + '|' + modal_transfer_product_name[index] + '|' + imei + '|' + embedded + '|' + qty + '|');
+                });
+            });
+        }
+    });
+
+    // Initialize product autocomplete
+    var modal_transfer_productcodeSearch = $('#modal-transfer-product-search');
+    
+    // Initialize autocomplete (will be populated when warehouse is selected)
+    modal_transfer_productcodeSearch.autocomplete({
+        source: function(request, response) {
+            if(modal_transfer_lims_product_array.length === 0) {
+                response([{
+                    label: 'No products found',
+                    value: 'NO_PRODUCTS'
+                }]);
+                return;
+            }
+            var matcher = new RegExp(".?" + $.ui.autocomplete.escapeRegex(request.term), "i");
+            var filtered = $.grep(modal_transfer_lims_product_array, function(item) {
+                return matcher.test(item);
+            });
+            
+            // If no products found, show "No products found" message
+            if(filtered.length === 0 && request.term.length > 0) {
+                response([{
+                    label: 'No products found',
+                    value: 'NO_PRODUCTS'
+                }]);
+            } else {
+                // Format filtered results for autocomplete
+                var formattedResults = $.map(filtered, function(item) {
+                    return {
+                        label: item,
+                        value: item
+                    };
+                });
+                response(formattedResults);
+            }
+        },
+        response: function(event, ui) {
+            // Don't auto-select if it's the "No products found" message
+            if (ui.content.length == 1 && ui.content[0].value !== 'NO_PRODUCTS') {
+                var data = ui.content[0].value;
+                $(this).autocomplete("close");
+                modalTransferProductSearch(data);
+            }
+            else if(ui.content.length == 0 && $('#modal-transfer-product-search').val().length == 13) {
+                // Direct barcode scan - format: barcode|barcode|null|0|0|
+                var barcode = $('#modal-transfer-product-search').val();
+                modalTransferProductSearch(barcode + '|' + barcode + '|null|0|0|');
+            }
+        },
+        select: function(event, ui) {
+            // Prevent selection of "No products found" message
+            if(ui.item.value === 'NO_PRODUCTS') {
+                event.preventDefault();
+                return false;
+            }
+            var data = ui.item.value;
+            modalTransferProductSearch(data);
+        },
+        _renderItem: function(ul, item) {
+            if(item.value === 'NO_PRODUCTS') {
+                return $("<li>")
+                    .addClass("ui-autocomplete-no-results")
+                    .append($("<div>").text(item.label))
+                    .appendTo(ul);
+            }
+            return $("<li>")
+                .append($("<div>").text(item.label))
+                .appendTo(ul);
+        },
+        minLength: 0
+    });
+    
+    // Show message if trying to search without selecting warehouse
+    modal_transfer_productcodeSearch.on('focus', function() {
+        var warehouseId = $('#modal-from-warehouse-id').val();
+        if(!warehouseId) {
+            alert('Please select a warehouse first');
+            $(this).blur();
+            return false;
+        }
+        if(modal_transfer_lims_product_array.length === 0) {
+            // Products might still be loading
+            var warehouseId = $('#modal-from-warehouse-id').val();
+            if(warehouseId) {
+                $('#modal-from-warehouse-id').trigger('change');
+            }
+        }
+    });
+
+    // Product search function
+    // Expected data format: product_code|product_name|imei_number|is_embedded|product_qty| (from autocomplete)
+    function modalTransferProductSearch(data) {
+        var product_info = data.split("|");
+        // Format: [product_code, product_name, imei_number, is_embedded, product_qty]
+        var item_code = product_info[0];
+        
+        var pre_qty = 0;
+        var rowindex = -1;
+        
+        // Check if product already exists in order
+        $('#modal-transfer-order-body tr').each(function(i) {
+            var productCode = $(this).find('input[name="product_code[]"]').val();
+            if (productCode == item_code) {
+                rowindex = i;
+                pre_qty = parseFloat($(this).find('.modal-transfer-product-qty').val()) || 0;
+            }
+        });
+        
+        // Build search data string matching old create page format
+        // Format: product_code|product_name|imei_number|is_embedded|product_qty|?customer_id?qty
+        // For transfers, customer_id is empty, so we append ?qty
+        var searchData = data + '?' + '' + '?' + (parseFloat(pre_qty) + 1);
+        
+        $.ajax({
+            type: 'GET',
+            async: false,
+            url: '{{route("product_transfer.search")}}',
+            data: {
+                data: searchData
+            },
+            success: function(response) {
+                var flag = 1;
+                
+                // If product already exists, update quantity
+                if (pre_qty > 0 && rowindex >= 0) {
+                    var qty = parseFloat(pre_qty) + 1;
+                    var $row = $('#modal-transfer-order-body tr').eq(rowindex);
+                    $row.find('.modal-transfer-product-qty').val(qty);
+                    
+                    var pos = modal_transfer_product_code.indexOf(response[1]);
+                    var productCost;
+                    if(!response[11] && modal_transfer_product_warehouse_price[pos]) {
+                        productCost = parseFloat(modal_transfer_product_warehouse_price[pos]);
+                    } else {
+                        productCost = parseFloat(response[2]);
+                    }
+                    
+                    modalTransferProductCosts[rowindex] = productCost;
+                    var taxRate = parseFloat(response[3]) || 0;
+                    var taxMethod = response[5];
+                    var subtotal = qty * productCost;
+                    var tax = 0;
+                    if(taxMethod == 1) {
+                        tax = subtotal * (taxRate / 100);
+                    } else if(taxMethod == 2) {
+                        tax = qty * (productCost * (taxRate / (100 + taxRate)));
+                    }
+                    var finalSubtotal = subtotal + tax;
+                    
+                    $row.find('.modal-transfer-subtotal').text(finalSubtotal.toFixed(modalTransferDecimal));
+                    $row.find('.modal-transfer-tax-hidden').val(tax.toFixed(modalTransferDecimal));
+                    flag = 0;
+                }
+                
+                $('#modal-transfer-product-search').val('');
+                
+                if(flag) {
+                    addProductToTransferOrder(response);
+                } else {
+                    calculateModalTransferTotals();
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('Product search error:', error);
+                alert('Error searching for product. Please try again.');
+            }
+        });
+    }
+
+    // Function to add product to transfer order
+    function addProductToTransferOrder(data) {
+        var rowIndex = modalTransferProducts.length;
+        var pos = modal_transfer_product_code.indexOf(data[1]);
+        
+        // Calculate product cost
+        var productCost;
+        if(!data[11] && modal_transfer_product_warehouse_price[pos]) {
+            productCost = parseFloat(modal_transfer_product_warehouse_price[pos]);
+        } else {
+            productCost = parseFloat(data[2]);
+        }
+        
+        // Store product data
+        modalTransferProducts.push(data[9]); // product_id
+        modalTransferProductCosts.push(productCost);
+        modalTransferTaxRates.push(parseFloat(data[3]) || 0);
+        modalTransferTaxMethods.push(data[5]);
+        
+        var unitNames = data[6].split(',');
+        var unitOperators = data[7].split(',');
+        var unitOperationValues = data[8].split(',');
+        modalTransferUnitNames.push(unitNames);
+        modalTransferUnitOperators.push(unitOperators);
+        modalTransferUnitOperationValues.push(unitOperationValues);
+        
+        // Calculate tax
+        var qty = parseFloat(data[15]) || 1;
+        var subtotal = qty * productCost;
+        var taxRate = parseFloat(data[3]) || 0;
+        var taxMethod = data[5];
+        var tax = 0;
+        if(taxMethod == 1) {
+            tax = subtotal * (taxRate / 100);
+        } else if(taxMethod == 2) {
+            tax = qty * (productCost * (taxRate / (100 + taxRate)));
+        }
+        var finalSubtotal = subtotal + tax;
+        
+        // Create table row
+        var row = '<tr data-index="' + rowIndex + '">';
+        row += '<td><strong>' + data[0] + '</strong><br><small>' + data[1] + '</small></td>';
+        row += '<td><input type="number" class="add-transfer-product-qty-input modal-transfer-product-qty" value="' + qty + '" min="1" step="1" data-index="' + rowIndex + '"></td>';
+        row += '<td><input type="text" class="add-transfer-batch-input modal-transfer-batch-no" placeholder="Batch No" /></td>';
+        row += '<td class="modal-transfer-net-unit-cost">' + productCost.toFixed(modalTransferDecimal) + '</td>';
+        row += '<td class="modal-transfer-subtotal">' + finalSubtotal.toFixed(modalTransferDecimal) + '</td>';
+        row += '<td><button type="button" class="add-transfer-product-remove-btn" data-index="' + rowIndex + '">×</button></td>';
+        row += '<input type="hidden" class="product-code" name="product_code[]" value="' + data[1] + '"/>';
+        row += '<input type="hidden" class="product-id" name="product_id[]" value="' + data[9] + '"/>';
+        row += '<input type="hidden" class="purchase-unit" name="purchase_unit[]" value="' + (unitNames[0] || '') + '"/>';
+        row += '<input type="hidden" class="net-unit-cost" name="net_unit_cost[]" value="' + productCost + '"/>';
+        row += '<input type="hidden" class="tax-rate" name="tax_rate[]" value="' + (data[3] || 0) + '"/>';
+        row += '<input type="hidden" class="tax-value" name="tax[]" value="' + tax.toFixed(modalTransferDecimal) + '"/>';
+        row += '<input type="hidden" class="subtotal-value" name="subtotal[]" value="' + finalSubtotal.toFixed(modalTransferDecimal) + '"/>';
+        row += '<input type="hidden" class="modal-transfer-tax-hidden" value="' + tax.toFixed(modalTransferDecimal) + '"/>';
+        row += '<input type="hidden" class="product-batch-id" name="product_batch_id[]" value=""/>';
+        row += '<input type="hidden" class="imei-number" name="imei_number[]" value=""/>';
+        row += '</tr>';
+        
+        $('#modal-transfer-order-body').append(row);
+        updateModalTransferEmptyState();
+        $('#modal-transfer-product-search').val('');
+        
+        calculateModalTransferTotals();
+    }
+
+    // Remove product from order
+    $(document).on('click', '.add-transfer-product-remove-btn', function() {
+        var index = parseInt($(this).data('index'));
+        $(this).closest('tr').remove();
+        
+        // Remove from arrays
+        if(index >= 0 && index < modalTransferProducts.length) {
+            modalTransferProducts.splice(index, 1);
+            modalTransferProductCosts.splice(index, 1);
+            modalTransferTaxRates.splice(index, 1);
+            modalTransferTaxMethods.splice(index, 1);
+            modalTransferUnitNames.splice(index, 1);
+            modalTransferUnitOperators.splice(index, 1);
+            modalTransferUnitOperationValues.splice(index, 1);
+        }
+        
+        // Rebuild arrays from remaining table rows to keep them in sync
+        modalTransferProducts = [];
+        modalTransferProductCosts = [];
+        modalTransferTaxRates = [];
+        modalTransferTaxMethods = [];
+        modalTransferUnitNames = [];
+        modalTransferUnitOperators = [];
+        modalTransferUnitOperationValues = [];
+        
+        $('#modal-transfer-order-body tr').each(function(i) {
+            $(this).attr('data-index', i);
+            $(this).find('.modal-transfer-product-qty').attr('data-index', i);
+            $(this).find('.add-transfer-product-remove-btn').attr('data-index', i);
+            
+            // Rebuild arrays from hidden inputs
+            modalTransferProducts.push($(this).find('input[name="product_id[]"]').val());
+            modalTransferProductCosts.push(parseFloat($(this).find('input[name="net_unit_cost[]"]').val()));
+        });
+        
+        updateModalTransferEmptyState();
+        calculateModalTransferTotals();
+    });
+
+    // Quantity change handler
+    $(document).on('input', '.modal-transfer-product-qty', function() {
+        var index = $(this).data('index');
+        var qty = parseFloat($(this).val()) || 1;
+        if(qty < 1) {
+            $(this).val(1);
+            qty = 1;
+        }
+        
+        var cost = modalTransferProductCosts[index];
+        var taxRate = modalTransferTaxRates[index] || 0;
+        var taxMethod = modalTransferTaxMethods[index];
+        var subtotal = qty * cost;
+        var tax = 0;
+        if(taxMethod == 1) {
+            tax = subtotal * (taxRate / 100);
+        } else if(taxMethod == 2) {
+            tax = qty * (cost * (taxRate / (100 + taxRate)));
+        }
+        var finalSubtotal = subtotal + tax;
+        
+        $(this).closest('tr').find('.modal-transfer-subtotal').text(finalSubtotal.toFixed(modalTransferDecimal));
+        $(this).closest('tr').find('.subtotal-value').val(finalSubtotal.toFixed(modalTransferDecimal));
+        $(this).closest('tr').find('.tax-value').val(tax.toFixed(modalTransferDecimal));
+        $(this).closest('tr').find('.modal-transfer-tax-hidden').val(tax.toFixed(modalTransferDecimal));
+        calculateModalTransferTotals();
+    });
+
+    // Shipping cost change handler
+    $('#modal-transfer-shipping-cost').on('input', function() {
+        calculateModalTransferGrandTotal();
+    });
+
+    // Submit transfer form
     function submitTransferForm() {
-        alert('Form submission will be implemented with product search functionality');
+        var formData = new FormData();
+        
+        // Get form data from step 1
+        formData.append('_token', $('meta[name="csrf-token"]').attr('content'));
+        formData.append('created_at', $('#add-transfer-form input[name="created_at"]').val());
+        formData.append('from_warehouse_id', $('#modal-from-warehouse-id').val());
+        formData.append('to_warehouse_id', $('#modal-to-warehouse-id').val());
+        formData.append('status', $('#add-transfer-form select[name="status"]').val());
+        formData.append('shipping_cost', $('#modal-transfer-shipping-cost').val() || 0);
+        formData.append('note', $('#modal-transfer-note').val() || '');
+        
+        // Get product data
+        var productIds = [];
+        var productCodes = [];
+        var qtys = [];
+        var purchaseUnits = [];
+        var netUnitCosts = [];
+        var taxRates = [];
+        var taxes = [];
+        var subtotals = [];
+        var productBatchIds = [];
+        var imeiNumbers = [];
+        
+        $('#modal-transfer-order-body tr').each(function() {
+            productIds.push($(this).find('input[name="product_id[]"]').val());
+            productCodes.push($(this).find('input[name="product_code[]"]').val());
+            qtys.push($(this).find('.modal-transfer-product-qty').val());
+            purchaseUnits.push($(this).find('input[name="purchase_unit[]"]').val());
+            netUnitCosts.push($(this).find('input[name="net_unit_cost[]"]').val());
+            taxRates.push($(this).find('input[name="tax_rate[]"]').val());
+            taxes.push($(this).find('input[name="tax[]"]').val());
+            subtotals.push($(this).find('input[name="subtotal[]"]').val());
+            productBatchIds.push($(this).find('input[name="product_batch_id[]"]').val() || '');
+            imeiNumbers.push($(this).find('input[name="imei_number[]"]').val() || '');
+        });
+        
+        formData.append('product_id', productIds);
+        formData.append('product_code', productCodes);
+        formData.append('qty', qtys);
+        formData.append('purchase_unit', purchaseUnits);
+        formData.append('net_unit_cost', netUnitCosts);
+        formData.append('tax_rate', taxRates);
+        formData.append('tax', taxes);
+        formData.append('subtotal', subtotals);
+        formData.append('product_batch_id', productBatchIds);
+        formData.append('imei_number', imeiNumbers);
+        formData.append('total_qty', $('#modal-transfer-hidden-total-qty').val());
+        formData.append('total_tax', $('#modal-transfer-hidden-total-tax').val());
+        formData.append('total_cost', $('#modal-transfer-hidden-total-cost').val());
+        formData.append('grand_total', $('#modal-transfer-hidden-grand-total').val());
+        
+        // Handle document upload if exists
+        var documentInput = $('#add-transfer-form input[name="document"]')[0];
+        if(documentInput && documentInput.files.length > 0) {
+            formData.append('document', documentInput.files[0]);
+        }
+        
+        $.ajax({
+            type: 'POST',
+            url: '{{route("transfers.store")}}',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function(response) {
+                if(response.error) {
+                    alert(response.error);
+                } else {
+                    alert('Transfer added successfully!');
+                    closeAddTransferModal();
+                    location.reload();
+                }
+            },
+            error: function(xhr) {
+                var errorMsg = 'Error saving transfer.';
+                if(xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMsg = xhr.responseJSON.message;
+                } else if(xhr.responseText) {
+                    try {
+                        var errorData = JSON.parse(xhr.responseText);
+                        if(errorData.message) {
+                            errorMsg = errorData.message;
+                        }
+                    } catch(e) {
+                        errorMsg = xhr.responseText;
+                    }
+                }
+                alert(errorMsg);
+            }
+        });
     }
 
 </script>
@@ -2074,7 +2501,7 @@
         box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
         top: calc(100% + 8px);
         right: 0;
-        z-index: 1000;
+        z-index: 1100 !important;
     }
 
     .transfer-filter-dropdown.show {
@@ -2292,7 +2719,7 @@
         box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
         top: calc(100% + 8px);
         right: 0;
-        z-index: 1000;
+        z-index: 1100 !important;
     }
 
     .transfer-show-row-dropdown.show {
@@ -2376,7 +2803,7 @@
         box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
         top: calc(100% + 8px);
         right: 0;
-        z-index: 1000;
+        z-index: 1100 !important;
     }
 
     .transfer-export-dropdown.show {
@@ -2780,7 +3207,7 @@
         box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
         padding: 4px;
         min-width: 120px;
-        z-index: 1000;
+        z-index: 1100 !important;
     }
 
     .transfer-pagination-rows-option {
@@ -3329,6 +3756,14 @@
         border-radius: 6px;
     }
 
+    .add-transfer-batch-input {
+        width: 120px;
+        padding: 6px 8px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        border-radius: 6px;
+        font-size: 13px;
+    }
+
     .add-transfer-product-remove-btn {
         background: none;
         border: none;
@@ -3516,6 +3951,39 @@
             border-radius: 16px 16px 0 0;
             max-height: 90vh;
         }
+    }
+
+    /* Ensure bootstrap-select dropdowns appear on top */
+    .bootstrap-select.show .dropdown-menu {
+        z-index: 1100 !important;
+    }
+
+    .bootstrap-select .dropdown-menu {
+        z-index: 1100 !important;
+    }
+
+    /* Ensure datepicker appears on top */
+    .daterangepicker {
+        z-index: 1100 !important;
+    }
+
+    /* Ensure autocomplete dropdown appears on top */
+    .ui-autocomplete {
+        z-index: 1100 !important;
+    }
+
+    /* Style for "No products found" message in autocomplete */
+    .ui-autocomplete .ui-menu-item.ui-autocomplete-no-results {
+        cursor: default !important;
+        opacity: 0.6;
+        font-style: italic;
+        color: #6B7280;
+        pointer-events: none;
+    }
+
+    .ui-autocomplete .ui-menu-item.ui-autocomplete-no-results:hover {
+        background: transparent !important;
+        border: none !important;
     }
 </style>
 @endpush

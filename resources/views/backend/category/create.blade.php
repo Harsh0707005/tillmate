@@ -449,12 +449,12 @@
         <div class="modal-header category-import-modal-header">
           <h5 id="exampleModalLabel" class="modal-title category-import-modal-title">{{__('db.Import Category')}}</h5>
           <button type="button" data-dismiss="modal" aria-label="Close" class="close category-import-close-btn">
-            <span aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
+              <span aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                      <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+              </span>
           </button>
         </div>
         <div class="modal-body category-import-modal-body">
@@ -465,20 +465,20 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
                   <path d="M28 6H4C3.73478 6 3.48043 6.10536 3.29289 6.29289C3.10536 6.48043 3 6.73478 3 7V24C3 24.5304 3.21071 25.0391 3.58579 25.4142C3.96086 25.7893 4.46957 26 5 26H27C27.5304 26 28.0391 25.7893 28.4142 25.4142C28.7893 25.0391 29 24.5304 29 24V7C29 6.73478 28.8946 6.48043 28.7071 6.29289C28.5196 6.10536 28.2652 6 28 6ZM5 14H10V18H5V14ZM12 14H27V18H12V14ZM27 8V12H5V8H27ZM5 20H10V24H5V20ZM27 24H12V20H27V24Z" fill="#707070"/>
                 </svg>
-              </div>
+                </div>
               <div class="category-import-upload-info">
                 <h6 class="category-import-upload-title">Upload CSV file</h6>
                 <ul class="category-import-upload-instructions">
                   <li>Formats allowed is .CSV</li>
                   <li>Follow instructions below</li>
                 </ul>
-              </div>
+                </div>
             </div>
             <label for="category-csv-file-input" class="category-import-upload-btn">
               <span class="category-import-upload-btn-text">Upload</span>
               {{Form::file('file', array('id' => 'category-csv-file-input', 'name' => 'file', 'class' => 'category-import-file-input','required', 'accept' => '.csv'))}}
             </label>
-          </div>
+            </div>
 
           <!-- File Formatting Instructions -->
           <div class="category-import-instructions-section">

@@ -1427,20 +1427,20 @@ body:has(#importTax.show) .modal-backdrop.show {
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
                   <path d="M28 6H4C3.73478 6 3.48043 6.10536 3.29289 6.29289C3.10536 6.48043 3 6.73478 3 7V24C3 24.5304 3.21071 25.0391 3.58579 25.4142C3.96086 25.7893 4.46957 26 5 26H27C27.5304 26 28.0391 25.7893 28.4142 25.4142C28.7893 25.0391 29 24.5304 29 24V7C29 6.73478 28.8946 6.48043 28.7071 6.29289C28.5196 6.10536 28.2652 6 28 6ZM5 14H10V18H5V14ZM12 14H27V18H12V14ZM27 8V12H5V8H27ZM5 20H10V24H5V20ZM27 24H12V20H27V24Z" fill="#707070"/>
                 </svg>
-              </div>
+                    </div>
               <div class="tax-import-upload-info">
                 <h6 class="tax-import-upload-title">Upload CSV file</h6>
                 <ul class="tax-import-upload-instructions">
                   <li>Formats allowed is .CSV</li>
                   <li>Follow instructions below</li>
                 </ul>
-              </div>
-            </div>
+                </div>
+                    </div>
             <label for="tax-csv-file-input" class="tax-import-upload-btn">
               <span class="tax-import-upload-btn-text">Upload</span>
               {{Form::file('file', array('id' => 'tax-csv-file-input', 'name' => 'file', 'class' => 'tax-import-file-input','required', 'accept' => '.csv'))}}
             </label>
-          </div>
+                </div>
 
           <!-- File Formatting Instructions -->
           <div class="tax-import-instructions-section">
@@ -1449,7 +1449,7 @@ body:has(#importTax.show) .modal-backdrop.show {
               <li>The correct column order is (name*, rate*) {{__('db.and you must follow this')}}.</li>
               <li>Download and modify the sample file below to make sure the .CSV file meet the requirements</li>
             </ul>
-          </div>
+            </div>
 
           <!-- Download Sample CSV Card -->
           <div class="tax-import-download-card">
@@ -1461,7 +1461,7 @@ body:has(#importTax.show) .modal-backdrop.show {
               </svg>
               <span>Download Sample CSV</span>
             </a>
-          </div>
+        </div>
 
           <!-- Hidden Submit Button -->
           <input type="submit" value="submit" class="tax-import-submit-btn" id="tax-submit-button" style="display: none;">
