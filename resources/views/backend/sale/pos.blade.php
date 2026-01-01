@@ -964,19 +964,49 @@
         
         /* Ensure product containers are visible on mobile */
         body.mobile-pos-active #product-grid-container {
-            display: flex !important;
+            display: flex;
             flex-direction: column;
         }
         
         body.mobile-pos-active .table-container.main {
-            display: contents !important;
+            display: contents;
         }
         
         body.mobile-pos-active .table-container.main .product-grid {
-            display: flex !important;
+            display: flex;
             flex-wrap: wrap;
             gap: 12px;
             width: 100%;
+        }
+
+        /* When Digital (PPN) tab is active, force-hide product layouts on mobile */
+        body.mobile-pos-active.ppn-active #product-grid-container,
+        body.mobile-pos-active.ppn-active .table-container.main {
+            display: none !important;
+        }
+        
+        /* PPN Section mobile styles */
+        body.mobile-pos-active .ppn-section {
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+            background: #FFFFFF;
+        }
+
+        /* Ensure Bootstrap d-none always hides PPN section on mobile */
+        body.mobile-pos-active .ppn-section.d-none {
+            display: none !important;
+        }
+        
+        body.mobile-pos-active .ppn-container {
+            padding: 12px;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        body.mobile-pos-active .ppn-tab-content {
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
         
         /* Mobile sidebar menu */
@@ -8128,6 +8158,16 @@ $(document).ready(function(){
         e.preventDefault();
         e.stopPropagation();
         
+        // Cancel any pending PPN requests and hide PPN section
+        cancelPpnRequests();
+        $('.ppn-section').addClass('d-none');
+        $('.ppn-loading').removeClass('d-none');
+        $('.ppn-giftcards-content').addClass('d-none');
+        $('.ppn-topups-content').addClass('d-none');
+        $('.ppn-sims-content').addClass('d-none');
+        $('#product-grid-container').show();
+        $('.table-container').removeClass('d-none');
+        
         // Get fresh warehouse_id from DOM
         var current_warehouse_id = $('#warehouse_id').val();
         var category_id = $(this).data('category');
@@ -8200,9 +8240,19 @@ $(document).ready(function(){
         
         console.log('featured-filter clicked', {warehouse_id: current_warehouse_id});
         
+        // Leaving PPN view (Digital)
+        document.body.classList.remove('ppn-active');
+
+        // Cancel any pending PPN requests and hide PPN section
+        cancelPpnRequests();
+        $('.ppn-section').addClass('d-none');
+        $('.ppn-loading').removeClass('d-none');
+        $('.ppn-giftcards-content').addClass('d-none');
+        $('.ppn-topups-content').addClass('d-none');
+        $('.ppn-sims-content').addClass('d-none');
+        
         // Ensure PPN section is hidden and product grid container and table container are shown
         $('#product-grid-container').show();
-        $('.ppn-section').addClass('d-none');
         $('.table-container').removeClass('d-none');
         
         // Hide breadcrumb when viewing featured products
@@ -8238,16 +8288,26 @@ $(document).ready(function(){
     ///ppn button
     $('#ppn-filter').on('click', function(e){
         $(".table-container").removeClass('featured').removeClass('category').removeClass('brand');
+
+        // Entering PPN view (Digital)
+        document.body.classList.add('ppn-active');
         
         // Hide product grid container and show PPN section
         $('#product-grid-container').hide();
         $('.ppn-section').removeClass('d-none');
         $('.table-container').addClass('d-none');
 
+        // Reset loading states before loading
+        $('.ppn-loading').removeClass('d-none');
+        $('.ppn-giftcards-content').addClass('d-none');
+        $('.ppn-topups-content').addClass('d-none');
+        $('.ppn-sims-content').addClass('d-none');
+
         // Load PPN content via AJAX
         loadPpnContent();
 
-        if(isMobile == true){
+        // Only use legacy mobile behavior if new mobile POS is not active
+        if(isMobile == true && !document.body.classList.contains('mobile-pos-active')){
             e.stopPropagation();
             $('.filter-window').show('slide', {direction: 'right'}, 'fast');
         }
@@ -8257,8 +8317,18 @@ $(document).ready(function(){
     $(document).on('click', '#ppn-back-btn', function(e){
         e.preventDefault();
         
+        // Leaving PPN view (Digital)
+        document.body.classList.remove('ppn-active');
+
+        // Cancel any pending PPN requests
+        cancelPpnRequests();
+        
         // Hide PPN section and show product grid container and table container
         $('.ppn-section').addClass('d-none');
+        $('.ppn-loading').removeClass('d-none');
+        $('.ppn-giftcards-content').addClass('d-none');
+        $('.ppn-topups-content').addClass('d-none');
+        $('.ppn-sims-content').addClass('d-none');
         $('#product-grid-container').show();
         $('.table-container').removeClass('d-none');
         
@@ -8273,24 +8343,79 @@ $(document).ready(function(){
         $('#featured-filter-legacy').trigger('click');
     });
 
+    // Track pending PPN AJAX requests
+    var ppnAjaxRequests = {
+        giftcards: null,
+        topups: null,
+        sims: null
+    };
+
+    function cancelPpnRequests() {
+        // Cancel any pending AJAX requests
+        if (ppnAjaxRequests.giftcards) {
+            ppnAjaxRequests.giftcards.abort();
+            ppnAjaxRequests.giftcards = null;
+        }
+        if (ppnAjaxRequests.topups) {
+            ppnAjaxRequests.topups.abort();
+            ppnAjaxRequests.topups = null;
+        }
+        if (ppnAjaxRequests.sims) {
+            ppnAjaxRequests.sims.abort();
+            ppnAjaxRequests.sims = null;
+        }
+    }
+
     function loadPpnContent() {
+        // Only load if ppn-section is visible
+        if ($('.ppn-section').hasClass('d-none')) {
+            return;
+        }
+
+        // Cancel any pending requests first
+        cancelPpnRequests();
+
+        // Reset loading states
+        $('.ppn-loading').removeClass('d-none');
+        $('.ppn-giftcards-content').addClass('d-none');
+        $('.ppn-topups-content').addClass('d-none');
+        $('.ppn-sims-content').addClass('d-none');
+
         // Load Gift Cards
-        $.get('{{ route("ppn.giftcards") }}').then(function(response) {
-            $('.ppn-giftcards-content').html($(response).find('.ppn-giftcards-content').html() || response);
-            $('.ppn-giftcards-content').removeClass('d-none');
-            $('.ppn-loading').addClass('d-none');
+        ppnAjaxRequests.giftcards = $.get('{{ route("ppn.giftcards") }}').then(function(response) {
+            // Only update if ppn-section is still visible
+            if (!$('.ppn-section').hasClass('d-none')) {
+                $('.ppn-giftcards-content').html($(response).find('.ppn-giftcards-content').html() || response);
+                $('.ppn-giftcards-content').removeClass('d-none');
+                $('.ppn-loading').addClass('d-none');
+            }
+            ppnAjaxRequests.giftcards = null;
+        }).fail(function() {
+            ppnAjaxRequests.giftcards = null;
         });
 
         // Load Mobile Topups
-        $.get('{{ route("ppn.topups") }}').then(function(response) {
-            $('.ppn-topups-content').html($(response).find('.ppn-topups-content').html() || response);
-            $('.ppn-topups-content').removeClass('d-none');
+        ppnAjaxRequests.topups = $.get('{{ route("ppn.topups") }}').then(function(response) {
+            // Only update if ppn-section is still visible
+            if (!$('.ppn-section').hasClass('d-none')) {
+                $('.ppn-topups-content').html($(response).find('.ppn-topups-content').html() || response);
+                $('.ppn-topups-content').removeClass('d-none');
+            }
+            ppnAjaxRequests.topups = null;
+        }).fail(function() {
+            ppnAjaxRequests.topups = null;
         });
 
         // Load SIM Services
-        $.get('{{ route("ppn.sims") }}').then(function(response) {
-            $('.ppn-sims-content').html($(response).find('.ppn-sims-content').html() || response);
-            $('.ppn-sims-content').removeClass('d-none');
+        ppnAjaxRequests.sims = $.get('{{ route("ppn.sims") }}').then(function(response) {
+            // Only update if ppn-section is still visible
+            if (!$('.ppn-section').hasClass('d-none')) {
+                $('.ppn-sims-content').html($(response).find('.ppn-sims-content').html() || response);
+                $('.ppn-sims-content').removeClass('d-none');
+            }
+            ppnAjaxRequests.sims = null;
+        }).fail(function() {
+            ppnAjaxRequests.sims = null;
         });
     }
 
@@ -12050,12 +12175,22 @@ $(document).ready(function() {
         $('.pos-tab-btn').removeClass('active');
         $(this).addClass('active');
         
+        // Leaving PPN view (Digital)
+        document.body.classList.remove('ppn-active');
+
+        // Cancel any pending PPN requests and hide PPN section
+        cancelPpnRequests();
+        $('.ppn-section').addClass('d-none');
+        $('.ppn-loading').removeClass('d-none');
+        $('.ppn-giftcards-content').addClass('d-none');
+        $('.ppn-topups-content').addClass('d-none');
+        $('.ppn-sims-content').addClass('d-none');
+        
         // Hide breadcrumb when viewing featured products
         $('#breadcrumb-container').hide();
         
         // Show product grid container and hide PPN section
         $('#product-grid-container').show();
-        $('.ppn-section').addClass('d-none');
         $('.table-container').removeClass('d-none');
         
         $('#featured-filter-legacy').trigger('click');
@@ -12103,6 +12238,19 @@ $(document).ready(function() {
     $(document).on('click', '.category-card', function(e) {
         e.preventDefault();
         e.stopPropagation();
+        
+        // Leaving PPN view (Digital)
+        document.body.classList.remove('ppn-active');
+
+        // Cancel any pending PPN requests and hide PPN section
+        cancelPpnRequests();
+        $('.ppn-section').addClass('d-none');
+        $('.ppn-loading').removeClass('d-none');
+        $('.ppn-giftcards-content').addClass('d-none');
+        $('.ppn-topups-content').addClass('d-none');
+        $('.ppn-sims-content').addClass('d-none');
+        $('#product-grid-container').show();
+        $('.table-container').removeClass('d-none');
         
         // Get fresh warehouse_id from DOM
         var current_warehouse_id = $('#warehouse_id').val();
@@ -12165,6 +12313,17 @@ $(document).ready(function() {
         $('.pos-tab-btn').removeClass('active');
         $(this).addClass('active');
         
+        // Leaving PPN view (Digital)
+        document.body.classList.remove('ppn-active');
+
+        // Cancel any pending PPN requests and hide PPN section
+        cancelPpnRequests();
+        $('.ppn-section').addClass('d-none');
+        $('.ppn-loading').removeClass('d-none');
+        $('.ppn-giftcards-content').addClass('d-none');
+        $('.ppn-topups-content').addClass('d-none');
+        $('.ppn-sims-content').addClass('d-none');
+        
         // Hide the filter window modal
         $('.filter-window').hide();
         
@@ -12173,7 +12332,6 @@ $(document).ready(function() {
         
         // Show product grid container and hide PPN section
         $('#product-grid-container').show();
-        $('.ppn-section').addClass('d-none');
         $('.table-container').removeClass('d-none');
         
         // Load categories in card format directly in the grid
@@ -12184,6 +12342,9 @@ $(document).ready(function() {
         e.preventDefault();
         $('.pos-tab-btn').removeClass('active');
         $(this).addClass('active');
+
+        // Entering PPN view (Digital)
+        document.body.classList.add('ppn-active');
         
         // Hide breadcrumb when viewing PPN
         $('#breadcrumb-container').hide();
@@ -12192,6 +12353,12 @@ $(document).ready(function() {
         $('#product-grid-container').hide();
         $('.table-container').addClass('d-none');
         $('.ppn-section').removeClass('d-none');
+        
+        // Reset loading states before loading
+        $('.ppn-loading').removeClass('d-none');
+        $('.ppn-giftcards-content').addClass('d-none');
+        $('.ppn-topups-content').addClass('d-none');
+        $('.ppn-sims-content').addClass('d-none');
         
         // Load PPN content
         loadPpnContent();
