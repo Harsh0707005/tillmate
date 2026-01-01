@@ -1063,11 +1063,7 @@
             }
             
             if (buttonIndex >= 0) {
-                // Trigger the button action
-                var button = table.button(buttonIndex);
-                if (button && button[0] && button[0].action) {
-                    button[0].action.call(button[0], e, table, button[0].node, button[0].conf);
-                }
+                table.button(buttonIndex).trigger();
             }
         });
 
@@ -2414,7 +2410,7 @@
         box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
         top: calc(100% + 8px);
         right: 0;
-        z-index: 1000;
+        z-index: 1100 !important;
     }
 
     .income-filter-dropdown.show {
@@ -2640,7 +2636,7 @@
         box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
         top: calc(100% + 8px);
         right: 0;
-        z-index: 1000;
+        z-index: 1100 !important;
     }
 
     .income-show-row-dropdown.show {
@@ -2724,7 +2720,7 @@
         box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
         top: calc(100% + 8px);
         right: 0;
-        z-index: 1000;
+        z-index: 1100 !important;
     }
 
     .income-export-dropdown.show {
@@ -4787,7 +4783,7 @@
         box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
         padding: 4px;
         min-width: 120px;
-        z-index: 1000;
+        z-index: 1100 !important;
     }
 
     .income-pagination-rows-option {
@@ -5061,6 +5057,20 @@
             left: 50%;
             transform: translateX(-50%);
         }
+    }
+
+    /* Ensure bootstrap-select dropdowns appear on top */
+    .bootstrap-select.show .dropdown-menu {
+        z-index: 1100 !important;
+    }
+
+    .bootstrap-select .dropdown-menu {
+        z-index: 1100 !important;
+    }
+
+    /* Ensure autocomplete dropdown appears on top */
+    .ui-autocomplete {
+        z-index: 1100 !important;
     }
 </style>
 @endpush
