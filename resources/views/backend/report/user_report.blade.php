@@ -513,6 +513,9 @@
         display: none;
     }
 
+    /* Hide DataTables buttons since we use custom export dropdown */
+    .dt-buttons { display: none !important; }
+
     /* Table */
     .modern-table { border-collapse: separate; border-spacing: 0; width: 100%; }
     .modern-table thead th { background: #F9FAFB; padding: 16px; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-gray); border-bottom: 1px solid var(--border-color); text-align: left; }
@@ -837,7 +840,7 @@
         "columnDefs": [ { "orderable": false, "targets": [0, 3, 4, 5, 6, 7, 8] }, { 'render': function(data, type, row, meta){ if(type === 'display'){ data = '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>'; } return data; }, 'checkboxes': { 'selectRow': true, 'selectAllRender': '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>' }, 'targets': [0] } ],
         'select': { style: 'multi',  selector: 'td:first-child'},
         'lengthMenu': [[10, 25, 50, -1], [10, 25, 50, "All"]],
-        dom: 'rt',
+        dom: 'rtB',
         buttons: commonButtons,
         drawCallback: function () {
             var api = this.api();
@@ -862,7 +865,7 @@
         "columnDefs": [ { "orderable": false, "targets": [0, 3, 4, 5, 6, 7, 8] }, { 'render': function(data, type, row, meta){ if(type === 'display'){ data = '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>'; } return data; }, 'checkboxes': { 'selectRow': true, 'selectAllRender': '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>' }, 'targets': [0] } ],
         'select': { style: 'multi',  selector: 'td:first-child'},
         'lengthMenu': [[10, 25, 50, -1], [10, 25, 50, "All"]],
-        dom: 'rt',
+        dom: 'rtB',
         buttons: commonButtons,
         drawCallback: function () {
             var api = this.api();
@@ -887,7 +890,7 @@
         "columnDefs": [ { "orderable": false, "targets": [0, 3, 4, 5, 6, 7] }, { 'render': function(data, type, row, meta){ if(type === 'display'){ data = '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>'; } return data; }, 'checkboxes': { 'selectRow': true, 'selectAllRender': '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>' }, 'targets': [0] } ],
         'select': { style: 'multi',  selector: 'td:first-child'},
         'lengthMenu': [[10, 25, 50, -1], [10, 25, 50, "All"]],
-        dom: 'rt',
+        dom: 'rtB',
         buttons: commonButtons,
         drawCallback: function () {
             var api = this.api();
@@ -912,7 +915,7 @@
         "columnDefs": [ { "orderable": false, "targets": [0, 2, 3, 4] }, { 'render': function(data, type, row, meta){ if(type === 'display'){ data = '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>'; } return data; }, 'checkboxes': { 'selectRow': true, 'selectAllRender': '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>' }, 'targets': [0] } ],
         'select': { style: 'multi',  selector: 'td:first-child'},
         'lengthMenu': [[10, 25, 50, -1], [10, 25, 50, "All"]],
-        dom: 'rt',
+        dom: 'rtB',
         buttons: commonButtons,
         drawCallback: function () {
             var api = this.api();
@@ -937,7 +940,7 @@
         "columnDefs": [ { "orderable": false, "targets": [0, 2, 3, 4] }, { 'render': function(data, type, row, meta){ if(type === 'display'){ data = '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>'; } return data; }, 'checkboxes': { 'selectRow': true, 'selectAllRender': '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>' }, 'targets': [0] } ],
         'select': { style: 'multi',  selector: 'td:first-child'},
         'lengthMenu': [[10, 25, 50, -1], [10, 25, 50, "All"]],
-        dom: 'rt',
+        dom: 'rtB',
         buttons: commonButtons,
         drawCallback: function () {
             var api = this.api();
@@ -962,7 +965,7 @@
         "columnDefs": [ { "orderable": false, "targets": [0, 3, 4, 5, 6] }, { 'render': function(data, type, row, meta){ if(type === 'display'){ data = '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>'; } return data; }, 'checkboxes': { 'selectRow': true, 'selectAllRender': '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>' }, 'targets': [0] } ],
         'select': { style: 'multi',  selector: 'td:first-child'},
         'lengthMenu': [[10, 25, 50, -1], [10, 25, 50, "All"]],
-        dom: 'rt',
+        dom: 'rtB',
         buttons: commonButtons,
         drawCallback: function () {
             var api = this.api();
@@ -987,7 +990,7 @@
         "columnDefs": [ { "orderable": false, "targets": [0, 3, 4, 5] }, { 'render': function(data, type, row, meta){ if(type === 'display'){ data = '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>'; } return data; }, 'checkboxes': { 'selectRow': true, 'selectAllRender': '<div class="checkbox"><input type="checkbox" class="dt-checkboxes"><label></label></div>' }, 'targets': [0] } ],
         'select': { style: 'multi',  selector: 'td:first-child'},
         'lengthMenu': [[10, 25, 50, -1], [10, 25, 50, "All"]],
-        dom: 'rt',
+        dom: 'rtB',
         buttons: commonButtons,
         drawCallback: function () {
             var api = this.api();
@@ -1128,9 +1131,18 @@
         var type = $(this).data('export');
         var api = tables[currentTab];
         if(api) {
-            if(type === 'pdf') api.button(0).trigger();
-            else if(type === 'csv') api.button(1).trigger();
-            else if(type === 'print') api.button(2).trigger();
+            // Directly trigger the export based on type
+            switch(type) {
+                case 'pdf':
+                    api.button(0).trigger();
+                    break;
+                case 'csv':
+                    api.button(1).trigger();
+                    break;
+                case 'print':
+                    api.button(2).trigger();
+                    break;
+            }
         }
         $('.report-nav-dropdown').removeClass('active');
     });
