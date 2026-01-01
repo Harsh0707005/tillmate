@@ -29,7 +29,7 @@
                         </svg>
                         <span>Add Customer</span>
                     </button>
-                    <a href="#" data-toggle="modal" data-target="#importCustomer" class="btn customer-import-btn">
+                    <a href="#" data-toggle="modal" data-target="#importCustomer" class="btn customer-import-btn" style="color: black;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                             <path d="M8 2V14M2 8H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
