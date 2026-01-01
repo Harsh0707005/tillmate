@@ -392,9 +392,16 @@
                         <div style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">Net / Profit Loss</div>
                         <div style="align-self: stretch; color: #030712; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 18px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.36px;">
                             @php
-                                $net_profit_loss = (($sale_data->grand_total-$sale_data->shipping_cost-$sale_data->tax) - ($product_cost-$product_tax) - ($return_data->grand_total-$return_data->tax) + ($purchase_return_data->grand_total-$purchase_return_data->tax) - $expense + $income);
+                                // Revenue: Sales - Sale Returns + Income
+                                $revenue = $sale_data->grand_total - $return_data->grand_total + $income;
+
+                                // Costs: Product Cost (COGS) - Purchase Returns + Operating Expenses (Expenses + Payroll)
+                                $costs = $product_cost - $purchase_return_data->grand_total + $expense + $payroll;
+
+                                // Net Profit/Loss = Revenue - Costs
+                                $net_profit_loss = $revenue - $costs;
                             @endphp
-                            {{number_format((float)$net_profit_loss, $general_setting->decimal, '.', '')}}
+                            USD {{number_format((float)$net_profit_loss, $general_setting->decimal, '.', ',')}}
                         </div>
                     </div>
                 </div>
@@ -402,7 +409,7 @@
             <!-- Bottom Section -->
             <div style="display: flex; padding: 16px; flex-direction: column; align-items: flex-start; gap: 8px; align-self: stretch; background: #FAFAFA;">
                 <div style="display: flex; align-items: flex-start; color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">
-                    ({{__('db.Sale')}} {{number_format((float)($sale_data->grand_total), $general_setting->decimal, '.', '')}} - {{__('db.Shipping Cost')}} {{number_format((float)($sale_data->shipping_cost), $general_setting->decimal, '.', '')}}) - {{__('db.Tax')}} {{number_format((float)($sale_data->tax), $general_setting->decimal, '.', '')}}) - ({{__('db.Product Cost')}} {{number_format((float)($product_cost), $general_setting->decimal, '.', '')}} - {{__('db.Tax')}} {{number_format((float)($product_tax), $general_setting->decimal, '.', '')}}) - ("Returns" {{number_format((float)($return_data->grand_total), $general_setting->decimal, '.', '')}} - {{__('db.Tax')}} {{number_format((float)($return_data->tax), $general_setting->decimal, '.', '')}}) + ({{__('db.Purchase Return')}} {{number_format((float)($purchase_return_data->grand_total), $general_setting->decimal, '.', '')}} - {{__('db.Tax')}} {{number_format((float)($purchase_return_data->tax), $general_setting->decimal, '.', '')}}) - ({{__('db.Expense')}} {{number_format((float)($expense), $general_setting->decimal, '.', '')}}) + ({{__('db.Income')}} {{number_format((float)($income), $general_setting->decimal, '.', '')}})
+                    ({{__('db.Sale')}} USD {{number_format((float)($sale_data->grand_total), $general_setting->decimal, '.', ',')}} - {{__('db.Sale')}} Returns USD {{number_format((float)($return_data->grand_total), $general_setting->decimal, '.', ',')}} + {{__('db.Income')}} USD {{number_format((float)($income), $general_setting->decimal, '.', ',')}}) - ({{__('db.Product Cost')}} USD {{number_format((float)($product_cost), $general_setting->decimal, '.', ',')}} - {{__('db.Purchase Return')}} USD {{number_format((float)($purchase_return_data->grand_total), $general_setting->decimal, '.', ',')}} + {{__('db.Expense')}} USD {{number_format((float)($expense), $general_setting->decimal, '.', ',')}} + {{__('db.Payroll')}} USD {{number_format((float)($payroll), $general_setting->decimal, '.', ',')}})
                 </div>
             </div>
         </div>
@@ -430,7 +437,7 @@
                         <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex: 1 0 0;">
                             <div style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">Expenses</div>
                             <div style="align-self: stretch; color: #030712; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 18px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.36px;">
-                                {{number_format((float)$expense, $general_setting->decimal, '.', '')}}
+                                USD {{number_format((float)$expense, $general_setting->decimal, '.', ',')}}
                             </div>
                         </div>
                     </div>
@@ -440,22 +447,22 @@
                     <!-- Purchases Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">Purchases</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$purchase_data->grand_total, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$purchase_data->grand_total, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                     <!-- Paid Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">{{__('db.Paid')}}</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$purchase_data->paid_amount, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$purchase_data->paid_amount, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                     <!-- Tax Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">{{__('db.Tax')}}</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$purchase_data->tax, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$purchase_data->tax, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                     <!-- Discount Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">{{__('db.Discount')}}</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$purchase_data->discount, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$purchase_data->discount, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                 </div>
             </div>
@@ -480,7 +487,7 @@
                         <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex: 1 0 0;">
                             <div style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">Income</div>
                             <div style="align-self: stretch; color: #030712; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 18px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.36px;">
-                                {{number_format((float)$income, $general_setting->decimal, '.', '')}}
+                                USD {{number_format((float)$income, $general_setting->decimal, '.', ',')}}
                             </div>
                         </div>
                     </div>
@@ -490,27 +497,27 @@
                     <!-- Sales Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">{{__('db.Sale')}}</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$sale_data->grand_total, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$sale_data->grand_total, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                     <!-- Paid Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">{{__('db.Paid')}}</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$sale_data->paid_amount, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$sale_data->paid_amount, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                     <!-- Tax Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">{{__('db.Tax')}}</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$sale_data->tax, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$sale_data->tax, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                     <!-- Discount Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">{{__('db.Discount')}}</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$sale_data->discount, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$sale_data->discount, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                     <!-- Shipping Cost Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">{{__('db.Shipping Cost')}}</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$sale_data->shipping_cost, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$sale_data->shipping_cost, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                 </div>
             </div>
@@ -534,7 +541,7 @@
                         <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex: 1 0 0;">
                             <div style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">Payroll</div>
                             <div style="align-self: stretch; color: #030712; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 18px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.36px;">
-                                {{number_format((float)$payroll, $general_setting->decimal, '.', '')}}
+                                USD {{number_format((float)$payroll, $general_setting->decimal, '.', ',')}}
                             </div>
                         </div>
                     </div>
@@ -544,12 +551,12 @@
                     <!-- Returns Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">Returns</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$return_data->grand_total, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$return_data->grand_total, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                     <!-- Tax Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">{{__('db.Tax')}}</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$return_data->tax, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$return_data->tax, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                 </div>
             </div>
@@ -575,7 +582,7 @@
                         <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex: 1 0 0;">
                             <div style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">Purchases</div>
                             <div style="align-self: stretch; color: #030712; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 18px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.36px;">
-                                {{number_format((float)$purchase_data->grand_total, $general_setting->decimal, '.', '')}}
+                                USD {{number_format((float)$purchase_data->grand_total, $general_setting->decimal, '.', ',')}}
                             </div>
                         </div>
                     </div>
@@ -585,22 +592,22 @@
                     <!-- Purchases Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch; flex: 1 0 0;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">Purchases</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$purchase_data->grand_total, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$purchase_data->grand_total, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                     <!-- Paid Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch; flex: 1 0 0;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">{{__('db.Paid')}}</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$purchase_data->paid_amount, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$purchase_data->paid_amount, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                     <!-- Tax Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch; flex: 1 0 0;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">{{__('db.Tax')}}</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$purchase_data->tax, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$purchase_data->tax, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                     <!-- Discount Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch; flex: 1 0 0;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">{{__('db.Discount')}}</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$purchase_data->discount, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$purchase_data->discount, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                 </div>
             </div>
@@ -622,7 +629,7 @@
                         <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex: 1 0 0;">
                             <div style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">Sales</div>
                             <div style="align-self: stretch; color: #030712; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 18px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.36px;">
-                                {{number_format((float)$sale_data->grand_total, $general_setting->decimal, '.', '')}}
+                                USD {{number_format((float)$sale_data->grand_total, $general_setting->decimal, '.', ',')}}
                             </div>
                         </div>
                     </div>
@@ -632,27 +639,27 @@
                     <!-- Sales Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch; flex: 1 0 0;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">{{__('db.Sale')}}</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$sale_data->grand_total, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$sale_data->grand_total, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                     <!-- Paid Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch; flex: 1 0 0;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">{{__('db.Paid')}}</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$sale_data->paid_amount, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$sale_data->paid_amount, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                     <!-- Tax Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch; flex: 1 0 0;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">{{__('db.Tax')}}</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$sale_data->tax, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$sale_data->tax, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                     <!-- Discount Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch; flex: 1 0 0;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">{{__('db.Discount')}}</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$sale_data->discount, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$sale_data->discount, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                     <!-- Shipping Cost Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch; flex: 1 0 0;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">{{__('db.Shipping Cost')}}</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$sale_data->shipping_cost, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$sale_data->shipping_cost, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                 </div>
             </div>
@@ -678,7 +685,7 @@
                         <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex: 1 0 0;">
                             <div style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">Returned Sales</div>
                             <div style="align-self: stretch; color: #030712; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 18px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.36px;">
-                                {{number_format((float)$return_data->grand_total, $general_setting->decimal, '.', '')}}
+                                USD {{number_format((float)$return_data->grand_total, $general_setting->decimal, '.', ',')}}
                             </div>
                         </div>
                     </div>
@@ -688,12 +695,12 @@
                     <!-- Returns Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">Returns</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$return_data->grand_total, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$return_data->grand_total, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                     <!-- Tax Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">{{__('db.Tax')}}</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$return_data->tax, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$return_data->tax, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                 </div>
             </div>
@@ -714,7 +721,7 @@
                         <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex: 1 0 0;">
                             <div style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">Returned Stock</div>
                             <div style="align-self: stretch; color: #030712; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 18px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.36px;">
-                                {{number_format((float)$purchase_return_data->grand_total, $general_setting->decimal, '.', '')}}
+                                USD {{number_format((float)$purchase_return_data->grand_total, $general_setting->decimal, '.', ',')}}
                             </div>
                         </div>
                     </div>
@@ -724,12 +731,12 @@
                     <!-- Returns Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">Returns</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$purchase_return_data->grand_total, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$purchase_return_data->grand_total, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                     <!-- Tax Row -->
                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
                         <span style="color: #5A5C66; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">{{__('db.Tax')}}</span>
-                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">{{number_format((float)$purchase_return_data->tax, $general_setting->decimal, '.', '')}}</span>
+                        <span style="color: #000; font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.12px;">USD {{number_format((float)$purchase_return_data->tax, $general_setting->decimal, '.', ',')}}</span>
                     </div>
                 </div>
             </div>
@@ -743,11 +750,11 @@
                     <div class="card-body text-center">
                         <span class="report-icon icon-purchase"><i class="fa fa-heart"></i></span>
                         <div class="report-metric-label">Purchases</div>
-                        <div class="report-metric-value">{{number_format((float)$purchase_data->grand_total, $general_setting->decimal, '.', '')}}</div>
+                        <div class="report-metric-value">USD {{number_format((float)$purchase_data->grand_total, $general_setting->decimal, '.', ',')}}</div>
                         <div class="small text-muted mt-2">{{__('db.Purchase')}}: {{$total_purchase}}</div>
-                        <div class="small text-muted">{{__('db.Paid')}}: {{number_format((float)$purchase_data->paid_amount, $general_setting->decimal, '.', '')}}</div>
-                        <div class="small text-muted">{{__('db.Tax')}}: {{number_format((float)$purchase_data->tax, $general_setting->decimal, '.', '')}}</div>
-                        <div class="small text-muted">{{__('db.Discount')}}: {{number_format((float)$purchase_data->discount, $general_setting->decimal, '.', '')}}</div>
+                        <div class="small text-muted">{{__('db.Paid')}}: USD {{number_format((float)$purchase_data->paid_amount, $general_setting->decimal, '.', ',')}}</div>
+                        <div class="small text-muted">{{__('db.Tax')}}: USD {{number_format((float)$purchase_data->tax, $general_setting->decimal, '.', ',')}}</div>
+                        <div class="small text-muted">{{__('db.Discount')}}: USD {{number_format((float)$purchase_data->discount, $general_setting->decimal, '.', ',')}}</div>
                     </div>
                 </div>
             </div>
@@ -756,12 +763,12 @@
                     <div class="card-body text-center">
                         <span class="report-icon icon-sale"><i class="fa fa-shopping-cart"></i></span>
                         <div class="report-metric-label">Sales</div>
-                        <div class="report-metric-value">{{number_format((float)$sale_data->grand_total, $general_setting->decimal, '.', '')}}</div>
+                        <div class="report-metric-value">USD {{number_format((float)$sale_data->grand_total, $general_setting->decimal, '.', ',')}}</div>
                         <div class="small text-muted mt-2">{{__('db.Sale')}}: {{$total_sale}}</div>
-                        <div class="small text-muted">{{__('db.Paid')}}: {{number_format((float)$sale_data->paid_amount, $general_setting->decimal, '.', '')}}</div>
-                        <div class="small text-muted">{{__('db.Tax')}}: {{number_format((float)$sale_data->tax, $general_setting->decimal, '.', '')}}</div>
-                        <div class="small text-muted">{{__('db.Discount')}}: {{number_format((float)$sale_data->discount, $general_setting->decimal, '.', '')}}</div>
-                        <div class="small text-muted">{{__('db.Shipping Cost')}}: {{number_format((float)$sale_data->shipping_cost, $general_setting->decimal, '.', '')}}</div>
+                        <div class="small text-muted">{{__('db.Paid')}}: USD {{number_format((float)$sale_data->paid_amount, $general_setting->decimal, '.', ',')}}</div>
+                        <div class="small text-muted">{{__('db.Tax')}}: USD {{number_format((float)$sale_data->tax, $general_setting->decimal, '.', ',')}}</div>
+                        <div class="small text-muted">{{__('db.Discount')}}: USD {{number_format((float)$sale_data->discount, $general_setting->decimal, '.', ',')}}</div>
+                        <div class="small text-muted">{{__('db.Shipping Cost')}}: USD {{number_format((float)$sale_data->shipping_cost, $general_setting->decimal, '.', ',')}}</div>
                     </div>
                 </div>
             </div>
@@ -770,9 +777,9 @@
                     <div class="card-body text-center">
                         <span class="report-icon icon-sale-return"><i class="fa fa-undo"></i></span>
                         <div class="report-metric-label">Returned Sales</div>
-                        <div class="report-metric-value">{{number_format((float)$return_data->grand_total, $general_setting->decimal, '.', '')}}</div>
+                        <div class="report-metric-value">USD {{number_format((float)$return_data->grand_total, $general_setting->decimal, '.', ',')}}</div>
                         <div class="small text-muted mt-2">Returns: {{$total_return}}</div>
-                        <div class="small text-muted">{{__('db.Tax')}}: {{number_format((float)$return_data->tax, $general_setting->decimal, '.', '')}}</div>
+                        <div class="small text-muted">{{__('db.Tax')}}: USD {{number_format((float)$return_data->tax, $general_setting->decimal, '.', ',')}}</div>
                     </div>
                 </div>
             </div>
@@ -781,9 +788,9 @@
                     <div class="card-body text-center">
                         <span class="report-icon icon-purchase-return"><i class="fa fa-undo-alt dripicons-media-loop"></i></span>
                         <div class="report-metric-label">Returned Stock</div>
-                        <div class="report-metric-value">{{number_format((float)$purchase_return_data->grand_total, $general_setting->decimal, '.', '')}}</div>
+                        <div class="report-metric-value">USD {{number_format((float)$purchase_return_data->grand_total, $general_setting->decimal, '.', ',')}}</div>
                         <div class="small text-muted mt-2">Returns: {{$total_purchase_return}}</div>
-                        <div class="small text-muted">{{__('db.Tax')}}: {{number_format((float)$purchase_return_data->tax, $general_setting->decimal, '.', '')}}</div>
+                        <div class="small text-muted">{{__('db.Tax')}}: USD {{number_format((float)$purchase_return_data->tax, $general_setting->decimal, '.', ',')}}</div>
                     </div>
                 </div>
             </div>
@@ -794,11 +801,11 @@
                     <div class="card-body text-center">
                         <span class="report-icon icon-profit"><i class="fa fa-money-bill-wave fa-dollar"></i></span>
                         <div class="report-metric-label">Net Profit / Loss</div>
-                        <div class="report-metric-value {{(($sale_data->grand_total-$sale_data->shipping_cost-$sale_data->tax) - ($product_cost-$product_tax) - ($return_data->grand_total-$return_data->tax) + ($purchase_return_data->grand_total-$purchase_return_data->tax) - $expense + $income) >= 0 ? 'net-profit' : 'net-loss'}}">
-                            {{number_format((float)(($sale_data->grand_total-$sale_data->shipping_cost-$sale_data->tax) - ($product_cost-$product_tax) - ($return_data->grand_total-$return_data->tax) + ($purchase_return_data->grand_total-$purchase_return_data->tax) - $expense + $income), $general_setting->decimal, '.', '')}}
+                        <div class="report-metric-value {{$net_profit_loss >= 0 ? 'net-profit' : 'net-loss'}}">
+                            USD {{number_format((float)$net_profit_loss, $general_setting->decimal, '.', ',')}}
                         </div>
                         <div class="small text-muted mt-2">
-                            ({{__('db.Sale')}} {{number_format((float)($sale_data->grand_total), $general_setting->decimal, '.', '')}} - {{__('db.Shipping Cost')}} {{number_format((float)($sale_data->shipping_cost), $general_setting->decimal, '.', '')}}) - {{__('db.Tax')}} {{number_format((float)($sale_data->tax), $general_setting->decimal, '.', '')}}) - ({{__('db.Product Cost')}} {{number_format((float)($product_cost), $general_setting->decimal, '.', '')}} - {{__('db.Tax')}} {{number_format((float)($product_tax), $general_setting->decimal, '.', '')}}) - ("Returns" {{number_format((float)($return_data->grand_total), $general_setting->decimal, '.', '')}} - {{__('db.Tax')}} {{number_format((float)($return_data->tax), $general_setting->decimal, '.', '')}}) + ({{__('db.Purchase Return')}} {{number_format((float)($purchase_return_data->grand_total), $general_setting->decimal, '.', '')}} - {{__('db.Tax')}} {{number_format((float)($purchase_return_data->tax), $general_setting->decimal, '.', '')}}) - ({{__('db.Expense')}} {{number_format((float)($expense), $general_setting->decimal, '.', '')}}) + ({{__('db.Income')}} {{number_format((float)($income), $general_setting->decimal, '.', '')}})
+                            ({{__('db.Sale')}} USD {{number_format((float)($sale_data->grand_total), $general_setting->decimal, '.', ',')}} - {{__('db.Sale')}} Returns USD {{number_format((float)($return_data->grand_total), $general_setting->decimal, '.', ',')}} + {{__('db.Income')}} USD {{number_format((float)($income), $general_setting->decimal, '.', ',')}}) - ({{__('db.Product Cost')}} USD {{number_format((float)($product_cost), $general_setting->decimal, '.', ',')}} - {{__('db.Purchase Return')}} USD {{number_format((float)($purchase_return_data->grand_total), $general_setting->decimal, '.', ',')}} + {{__('db.Expense')}} USD {{number_format((float)($expense), $general_setting->decimal, '.', ',')}} + {{__('db.Payroll')}} USD {{number_format((float)($payroll), $general_setting->decimal, '.', ',')}})
                         </div>
                     </div>
                 </div>
@@ -810,7 +817,7 @@
                     <div class="card-body text-center">
                         <span class="report-icon icon-expense"><i class="fa fa-arrow-circle-down"></i></span>
                         <div class="report-metric-label">Expenses</div>
-                        <div class="report-metric-value">{{number_format((float)$expense, $general_setting->decimal, '.', '')}}</div>
+                        <div class="report-metric-value">USD {{number_format((float)$expense, $general_setting->decimal, '.', ',')}}</div>
                         <div class="small text-muted mt-2">{{__('db.Expense')}}: {{$total_expense}}</div>
                     </div>
                 </div>
@@ -820,7 +827,7 @@
                     <div class="card-body text-center">
                         <span class="report-icon icon-income"><i class="fa fa-arrow-circle-up"></i></span>
                         <div class="report-metric-label">Income</div>
-                        <div class="report-metric-value">{{number_format((float)$income, $general_setting->decimal, '.', '')}}</div>
+                        <div class="report-metric-value">USD {{number_format((float)$income, $general_setting->decimal, '.', ',')}}</div>
                         <div class="small text-muted mt-2">{{__('db.Income')}}: {{$total_income}}</div>
                     </div>
                 </div>
@@ -830,7 +837,7 @@
                     <div class="card-body text-center">
                         <span class="report-icon icon-payroll"><i class="fa fa-users"></i></span>
                         <div class="report-metric-label">Payroll</div>
-                        <div class="report-metric-value">{{number_format((float)$payroll, $general_setting->decimal, '.', '')}}</div>
+                        <div class="report-metric-value">USD {{number_format((float)$payroll, $general_setting->decimal, '.', ',')}}</div>
                         <div class="small text-muted mt-2">{{__('db.Payroll')}}: {{$total_payroll}}</div>
                     </div>
                 </div>
