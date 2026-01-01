@@ -1533,6 +1533,9 @@
         font-size: 16px;
         color: #A2A3A7;
     }
+    .pos-search-input {
+        position: relative;
+    }
     .pos-search-input input {
         flex: 1;
         border: none;
@@ -1542,6 +1545,79 @@
         font-weight: 400;
         color: #A2A3A7;
         letter-spacing: -0.14px;
+    }
+    .product-search-results {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 8px;
+        margin-top: 4px;
+        max-height: 400px;
+        overflow-y: auto;
+        z-index: 1000;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        display: none;
+    }
+    .product-search-results.show {
+        display: block;
+    }
+    .product-search-item {
+        padding: 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        border-bottom: 1px solid #F3F4F6;
+    }
+    .product-search-item:last-child {
+        border-bottom: none;
+    }
+    .product-search-item:hover {
+        background: #F9FAFB;
+    }
+    .product-search-item img {
+        width: 40px;
+        height: 40px;
+        object-fit: cover;
+        border-radius: 4px;
+    }
+    .product-search-item-info {
+        flex: 1;
+    }
+    .product-search-item-name {
+        font-size: 14px;
+        font-weight: 500;
+        color: #030712;
+        margin-bottom: 2px;
+    }
+    .product-search-item-code {
+        font-size: 12px;
+        color: #6B7280;
+    }
+    .product-search-item.no-products {
+        cursor: default;
+        padding: 16px;
+        text-align: center;
+        color: #6B7280;
+        font-size: 14px;
+        pointer-events: none;
+    }
+    .product-search-item.no-products:hover {
+        background: #FFFFFF;
+    }
+    .product-search-item.error-message {
+        cursor: default;
+        padding: 16px;
+        text-align: center;
+        color: #EF4444;
+        font-size: 14px;
+        pointer-events: none;
+    }
+    .product-search-item.error-message:hover {
+        background: #FFFFFF;
     }
     .pos-tabs-container {
         padding: 0 16px 12px 16px;
@@ -4479,6 +4555,7 @@ body, html {
                         <div class="pos-search-input">
                             <i class="dripicons-search"></i>
                             <input type="text" id="product-search" placeholder="Search by name or ID" autocomplete="off">
+                            <div id="product-search-results" class="product-search-results"></div>
                 </div>
                         </div>
                     <div class="pos-tabs-container">
@@ -12139,10 +12216,101 @@ $(document).ready(function() {
     });
     
     // ========== Product Search ==========
-    $('#product-search').on('keyup', function() {
-        var searchTerm = $(this).val();
-        // Trigger existing product search
-        $('#lims_productcodeSearch').val(searchTerm).trigger('keyup');
+    var searchTimeout;
+    
+    function getCurrentWarehouseId() {
+        // Try hidden input first, then select element
+        var hiddenWarehouse = $('#warehouse_id[type="hidden"]').val();
+        var selectWarehouse = $('select[name="warehouse_id"]').val() || $('#warehouse_id.selectpicker').val();
+        return hiddenWarehouse || selectWarehouse || null;
+    }
+    
+    $('#product-search').on('input', function() {
+        var searchTerm = $(this).val().trim();
+        var $results = $('#product-search-results');
+        
+        // Clear previous timeout
+        clearTimeout(searchTimeout);
+        
+        if (searchTerm.length < 2) {
+            $results.removeClass('show').empty();
+            return;
+        }
+        
+        // Debounce search
+        searchTimeout = setTimeout(function() {
+            var currentWarehouseId = getCurrentWarehouseId();
+            $.ajax({
+                url: '{{ url("sales/search-products") }}',
+                method: 'GET',
+                data: {
+                    term: searchTerm,
+                    warehouse_id: currentWarehouseId
+                },
+                success: function(products) {
+                    $results.empty();
+                    
+                    if (products.length === 0) {
+                        $results.html('<div class="product-search-item no-products">No products found matching "' + searchTerm + '"</div>');
+                        $results.addClass('show');
+                    } else {
+                        products.forEach(function(product) {
+                            var imageUrl = product.image ? '{{ url("/images/product") }}/' + product.image : '{{ url("/images/product/zummxd2hpmkgts2w87y.jpg") }}';
+                            var item = $('<div class="product-search-item" data-value="' + product.value + '">' +
+                                '<img src="' + imageUrl + '" alt="' + product.name + '" onerror="this.src=\'{{ url("/images/product/zummxd2hpmkgts2w87y.jpg") }}\'">' +
+                                '<div class="product-search-item-info">' +
+                                '<div class="product-search-item-name">' + product.name + '</div>' +
+                                '<div class="product-search-item-code">Code: ' + product.code + '</div>' +
+                                '</div>' +
+                                '</div>');
+                            
+                            item.on('click', function() {
+                                var productValue = $(this).data('value');
+                                // Use the existing productSearch function
+                                if (typeof productSearch === 'function') {
+                                    productSearch(productValue);
+                                } else {
+                                    // Fallback: try to trigger the lims_productcodeSearch if it exists
+                                    var $limsSearch = $('#lims_productcodeSearch');
+                                    if ($limsSearch.length) {
+                                        $limsSearch.val(product.code).trigger('keyup');
+                                    }
+                                }
+                                $('#product-search').val('');
+                                $results.removeClass('show').empty();
+                            });
+                            
+                            $results.append(item);
+                        });
+                    }
+                    
+                    $results.addClass('show');
+                },
+                error: function() {
+                    $results.empty();
+                    $results.html('<div class="product-search-item error-message">Error searching products. Please try again.</div>');
+                    $results.addClass('show');
+                }
+            });
+        }, 300);
+    });
+    
+    // Close search results when clicking outside
+    $(document).on('click', function(e) {
+        if (!$(e.target).closest('.pos-search-input').length) {
+            $('#product-search-results').removeClass('show');
+        }
+    });
+    
+    // Handle Enter key to select first result
+    $('#product-search').on('keydown', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            var $firstItem = $('#product-search-results .product-search-item').first();
+            if ($firstItem.length && !$firstItem.hasClass('no-products')) {
+                $firstItem.click();
+            }
+        }
     });
     
     // ========== Sync Totals ==========

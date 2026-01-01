@@ -354,6 +354,7 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
                 Route::get('sales/recent-draft', 'recentDraft');
                 Route::get('sales/lims_sale_search', 'limsSaleSearch')->name('sale.search');
                 Route::get('sales/lims_product_search', 'limsProductSearch')->name('product_sale.search');
+                Route::get('sales/search-products', 'searchProducts')->name('sales.search_products');
                 Route::get('sales/getcustomergroup/{id}', 'getCustomerGroup')->name('sale.getcustomergroup');
 
                 Route::get('sales/getproduct/{id}', 'getProduct')->name('sale.getproduct');

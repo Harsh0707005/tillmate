@@ -2253,6 +2253,170 @@ class SaleController extends Controller
         return json_encode($gift_card);
     }
 
+    public function searchProducts(Request $request)
+    {
+        $searchTerm = $request->input('term', '');
+        $warehouse_id = $request->input('warehouse_id');
+        
+        if (empty($searchTerm) || strlen($searchTerm) < 2) {
+            return response()->json([]);
+        }
+
+        // Build base query for products
+        $query = Product::where('products.is_active', true)
+            ->where(function($q) use ($searchTerm) {
+                $q->where('products.name', 'LIKE', "%{$searchTerm}%")
+                  ->orWhere('products.code', 'LIKE', "%{$searchTerm}%");
+            });
+
+        // If warehouse_id is provided, filter by warehouse
+        if ($warehouse_id) {
+            $query->join('product_warehouse', 'products.id', '=', 'product_warehouse.product_id')
+                  ->where('product_warehouse.warehouse_id', $warehouse_id);
+            
+            if(config('without_stock') == 'no') {
+                $query->where('product_warehouse.qty', '>', 0);
+            }
+            
+            $query->groupBy('products.id');
+        }
+
+        $products = $query->select('products.id', 'products.name', 'products.code', 'products.image', 'products.is_variant')
+            ->limit(50)
+            ->get();
+
+        $results = [];
+        $seenCodes = [];
+        
+        foreach ($products as $product) {
+            if ($product->is_variant) {
+                // Get all variants for this product
+                $variants = DB::table('product_variants')
+                    ->join('variants', 'product_variants.variant_id', '=', 'variants.id')
+                    ->where('product_variants.product_id', $product->id)
+                    ->select('product_variants.item_code', 'product_variants.variant_id', 'variants.name as variant_name')
+                    ->get();
+                
+                foreach ($variants as $variant) {
+                    $itemCode = $variant->item_code ?? $product->code;
+                    
+                    // Skip if already added
+                    if (in_array($itemCode, $seenCodes)) {
+                        continue;
+                    }
+                    
+                    // Check warehouse availability for variants if warehouse_id is provided
+                    if ($warehouse_id) {
+                        $warehouseCheck = DB::table('product_warehouse')
+                            ->where('product_id', $product->id)
+                            ->where('warehouse_id', $warehouse_id)
+                            ->first();
+                        
+                        if (!$warehouseCheck) {
+                            continue;
+                        }
+                        
+                        if(config('without_stock') == 'no' && $warehouseCheck->qty <= 0) {
+                            continue;
+                        }
+                    }
+                    
+                    $variantName = $variant->variant_name ?? '';
+                    $images = $product->image ? explode(',', $product->image) : [];
+                    
+                    $results[] = [
+                        'id' => $product->id,
+                        'name' => $product->name . ($variantName ? ' [' . $variantName . ']' : ''),
+                        'code' => $itemCode,
+                        'image' => !empty($images) ? $images[0] : '',
+                        'is_variant' => true,
+                        'variant_id' => $variant->variant_id,
+                        'item_code' => $itemCode,
+                        'value' => $itemCode . '|' . $product->name . ($variantName ? ' [' . $variantName . ']' : '') . '|' . $itemCode
+                    ];
+                    
+                    $seenCodes[] = $itemCode;
+                    
+                    if (count($results) >= 20) {
+                        break 2;
+                    }
+                }
+            } else {
+                // Skip if already added
+                if (in_array($product->code, $seenCodes)) {
+                    continue;
+                }
+                
+                $images = $product->image ? explode(',', $product->image) : [];
+                $results[] = [
+                    'id' => $product->id,
+                    'name' => $product->name,
+                    'code' => $product->code,
+                    'image' => !empty($images) ? $images[0] : '',
+                    'is_variant' => false,
+                    'value' => $product->code . '|' . $product->name . '|' . $product->code
+                ];
+                
+                $seenCodes[] = $product->code;
+                
+                if (count($results) >= 20) {
+                    break;
+                }
+            }
+        }
+
+        // Also search by variant item_code if not enough results
+        if (count($results) < 20) {
+            $variantQuery = DB::table('products')
+                ->join('product_variants', 'products.id', '=', 'product_variants.product_id')
+                ->join('variants', 'product_variants.variant_id', '=', 'variants.id')
+                ->where('products.is_active', true)
+                ->where('product_variants.item_code', 'LIKE', "%{$searchTerm}%")
+                ->select('products.id', 'products.name', 'products.code', 'products.image', 'products.is_variant', 
+                         'product_variants.item_code', 'product_variants.variant_id', 'variants.name as variant_name');
+
+            if ($warehouse_id) {
+                $variantQuery->join('product_warehouse', 'products.id', '=', 'product_warehouse.product_id')
+                            ->where('product_warehouse.warehouse_id', $warehouse_id);
+                
+                if(config('without_stock') == 'no') {
+                    $variantQuery->where('product_warehouse.qty', '>', 0);
+                }
+            }
+
+            $variantProducts = $variantQuery->limit(20 - count($results))->get();
+
+            foreach ($variantProducts as $variantProduct) {
+                $itemCode = $variantProduct->item_code ?? $variantProduct->code;
+                
+                // Skip if already added
+                if (in_array($itemCode, $seenCodes)) {
+                    continue;
+                }
+                
+                $images = $variantProduct->image ? explode(',', $variantProduct->image) : [];
+                $results[] = [
+                    'id' => $variantProduct->id,
+                    'name' => $variantProduct->name . ' [' . $variantProduct->variant_name . ']',
+                    'code' => $itemCode,
+                    'image' => !empty($images) ? $images[0] : '',
+                    'is_variant' => true,
+                    'variant_id' => $variantProduct->variant_id,
+                    'item_code' => $itemCode,
+                    'value' => $itemCode . '|' . $variantProduct->name . ' [' . $variantProduct->variant_name . ']' . '|' . $itemCode
+                ];
+                
+                $seenCodes[] = $itemCode;
+                
+                if (count($results) >= 20) {
+                    break;
+                }
+            }
+        }
+
+        return response()->json($results);
+    }
+
     public function productSaleData($id)
     {
         $lims_product_sale_data = Product_Sale::where('sale_id', $id)->get();
