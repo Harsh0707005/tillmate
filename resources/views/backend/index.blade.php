@@ -696,6 +696,17 @@
         width: 100% !important;
         height: 100% !important;
     }
+
+    /* Mobile: Stack welcome section elements vertically and full width */
+    .welcome-section-container {
+        flex-direction: column !important;
+    }
+
+    .welcome-text-section,
+    .filter-dropdown {
+        width: 100% !important;
+        flex: 1 1 100% !important;
+    }
 }
 
 /* Glassmorphism Effect */
