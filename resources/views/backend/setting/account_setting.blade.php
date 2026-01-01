@@ -594,7 +594,7 @@
                     </div>
                     
                     <!-- Logo Upload Section -->
-                    <div style="display: flex; width: 547px; padding: 16px 24px 16px 16px; align-items: center; gap: 16px; border-radius: 16px; border: 1px solid #E5E7EB; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); max-width: 100%;">
+                    <div style="display: flex; width: 547px; padding: 16px 24px 16px 16px; align-items: center; gap: 16px; border-radius: 16px; border: 1px solid #E5E7EB; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); max-width: 100%; flex-wrap: wrap;">
                         <div id="logo-preview-container" data-background="None" data-image="None" data-type="Empty" style="display: flex; width: 64px; padding: @if($lims_general_setting_data && $lims_general_setting_data->site_logo)0@else 19.2px @endif; justify-content: center; align-items: center; align-self: stretch; aspect-ratio: 1/1; border-radius: 100px; background: #F3F4F6; position: relative; overflow: hidden; flex-shrink: 0;">
                             @if($lims_general_setting_data && $lims_general_setting_data->site_logo)
                                 <img id="logo-preview" src="{{ url('logo/' . $lims_general_setting_data->site_logo) }}" alt="Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 100px; position: absolute; top: 0; left: 0;" onerror="handleLogoError(this);">
@@ -697,9 +697,9 @@
                     </div>
                     
                     <!-- Time Zone and Date Format Row -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: inline-flex">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex; flex-wrap: wrap;">
                         <!-- Time Zone -->
-                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                        <div style="flex: 1 1 300px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex; min-width: 0;">
                             <div style="align-self: stretch; color: #030712; font-size: 14px; font-family: Inter, sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word">Time Zone</div>
                             <div style="position: relative; width: 100%;">
                                 @if($lims_general_setting_data)
@@ -708,8 +708,8 @@
                                 @else
                                 <input type="hidden" name="timezone" id="timezone-input" value="{{env('APP_TIMEZONE', 'UTC')}}">
                                 @endif
-                                <div id="timezone-trigger" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); cursor: pointer; justify-content: space-between;">
-                                    <span id="timezone-display" style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px;">
+                                <div id="timezone-trigger" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); cursor: pointer; justify-content: space-between; overflow: hidden;">
+                                    <span id="timezone-display" style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                                         @php
                                             $currentTimezone = env('APP_TIMEZONE', 'UTC');
                                             $displayText = $currentTimezone;
@@ -722,7 +722,7 @@
                                             echo $displayText;
                                         @endphp
                                     </span>
-                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;">
                                         <path d="M5 7.5L10 12.5L15 7.5" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                     </svg>
                                 </div>
@@ -737,7 +737,7 @@
                                             <div style="width: 10px; height: 10px; left: 5px; top: 5px; position: absolute; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.07); border-radius: 9999px"></div>
                                             @endif
                                         </div>
-                                        <div style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px; word-wrap: break-word">{{$zone['diff_from_GMT'] . ' - ' . $zone['zone']}}</div>
+                                        <div style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px; word-wrap: break-word; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{$zone['diff_from_GMT'] . ' - ' . $zone['zone']}}</div>
                                     </div>
                                     @endforeach
                                 </div>
@@ -745,7 +745,7 @@
                         </div>
                         
                         <!-- Date Format -->
-                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                        <div style="flex: 1 1 200px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex; min-width: 0;">
                             <div style="align-self: stretch; display: flex; flex-direction: row; align-items: center; gap: 0;">
                                 <span style="color: #030712; font-size: 14px; font-family: Inter, sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word">Date Format </span>
                                 <span style="color: var(--Red-500, #F14437); font-size: 14px; font-family: Inter, sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word">*</span>
@@ -757,12 +757,12 @@
                                 @else
                                 <input type="hidden" name="date_format" id="date-format-input" value="d-m-Y">
                                 @endif
-                                <div id="date-format-trigger" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); cursor: pointer; justify-content: space-between;">
-                                    <span id="date-format-display" style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px;">@if($lims_general_setting_data)@php
+                                <div id="date-format-trigger" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); cursor: pointer; justify-content: space-between; overflow: hidden;">
+                                    <span id="date-format-display" style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">@if($lims_general_setting_data)@php
                                         $formats = ['d-m-Y' => 'dd-mm-yyyy', 'd/m/Y' => 'dd/mm/yyyy', 'd.m.Y' => 'dd.mm.yyyy', 'm-d-Y' => 'mm-dd-yyyy', 'm/d/Y' => 'mm/dd/yyyy', 'm.d.Y' => 'mm.dd.yyyy', 'Y-m-d' => 'yyyy-mm-dd', 'Y/m/d' => 'yyyy/mm/dd', 'Y.m.d' => 'yyyy.mm.dd'];
                                         echo $formats[$lims_general_setting_data->date_format] ?? 'dd-mm-yyyy';
                                     @endphp@else dd-mm-yyyy @endif</span>
-                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;">
                                         <path d="M5 7.5L10 12.5L15 7.5" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                     </svg>
                                 </div>
@@ -788,7 +788,7 @@
                                             <div style="width: 10px; height: 10px; left: 5px; top: 5px; position: absolute; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.07); border-radius: 9999px"></div>
                                             @endif
                                         </div>
-                                        <div style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px; word-wrap: break-word">{{$label}}</div>
+                                        <div style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px; word-wrap: break-word; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{$label}}</div>
                                     </div>
                                     @endforeach
                                 </div>
@@ -832,9 +832,9 @@
                     </div>
                     
                     <!-- First Row: Digits after decimal point and Default Tax Rate -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: inline-flex">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex; flex-wrap: wrap;">
                         <!-- Digits after decimal point -->
-                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                        <div style="flex: 1 1 300px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex; min-width: 0;">
                             <div style="align-self: stretch; height: 21px; justify-content: flex-start; align-items: center; display: flex; flex-direction: row; gap: 0;">
                                 <span style="color: #030712; font-size: 14px; font-family: Public Sans, sans-serif; font-weight: 500; word-wrap: break-word">Digits after decimal point </span>
                                 <span style="color: var(--Red-500, #F14437); font-size: 14px; font-family: Public Sans, sans-serif; font-weight: 500; word-wrap: break-word">*</span>
@@ -845,14 +845,14 @@
                         </div>
                         
                         <!-- Default Tax Rate -->
-                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                        <div style="flex: 1 1 300px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex; min-width: 0;">
                             <div style="align-self: stretch; height: 21px; justify-content: center; display: flex; flex-direction: column; color: #030712; font-size: 14px; font-family: Public Sans, sans-serif; font-weight: 500; word-wrap: break-word">Default Tax Rate (%)</div>
                             <div style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);">
                                 <input type="number" step="0.01" name="default_tax_rate" id="default_tax_rate" class="form-control" value="{{ $lims_general_setting_data->default_tax_rate ?? '' }}" placeholder="Enter your default tax" style="flex: 1 1 0; border: none; outline: none; color: @if($lims_general_setting_data && $lims_general_setting_data->default_tax_rate) #030712 @else #6A7282 @endif; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; background: transparent; padding: 0;" />
                             </div>
                             <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex">
                                 <div style="flex: 1 1 0; justify-content: flex-start; align-items: center; gap: 6px; display: flex">
-                                    <div style="width: 16px; height: 16px; position: relative; overflow: hidden">
+                                    <div style="width: 16px; height: 16px; position: relative; overflow: hidden; flex-shrink: 0;">
                                         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <circle cx="8" cy="8" r="6.67" fill="#4A5565"/>
                                         </svg>
@@ -864,15 +864,15 @@
                     </div>
                     
                     <!-- Second Row: Expiry Duration Type and Expiry Value -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: inline-flex">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex; flex-wrap: wrap;">
                         <!-- Expiry Duration Type -->
-                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                        <div style="flex: 1 1 300px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex; min-width: 0;">
                             <div style="align-self: stretch; color: #030712; font-size: 14px; font-family: Inter, sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word">Expiry Duration Type</div>
                             <div style="position: relative; width: 100%;">
                                 <input type="hidden" name="expiry_type" id="expiry-type-input" value="{{ $lims_general_setting_data->expiry_type ?? 'days' }}">
-                                <div id="expiry-type-trigger" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); cursor: pointer; justify-content: space-between;">
-                                    <span id="expiry-type-display" style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px;">{{ ucfirst($lims_general_setting_data->expiry_type ?? 'days') }}</span>
-                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <div id="expiry-type-trigger" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); cursor: pointer; justify-content: space-between; overflow: hidden;">
+                                    <span id="expiry-type-display" style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ ucfirst($lims_general_setting_data->expiry_type ?? 'days') }}</span>
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;">
                                         <path d="M5 7.5L10 12.5L15 7.5" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                     </svg>
                                 </div>
@@ -888,7 +888,7 @@
                                             <div style="width: 10px; height: 10px; left: 5px; top: 5px; position: absolute; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.07); border-radius: 9999px"></div>
                                             @endif
                                         </div>
-                                        <div style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px; word-wrap: break-word">{{$label}}</div>
+                                        <div style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px; word-wrap: break-word; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{$label}}</div>
                                     </div>
                                     @endforeach
                                 </div>
@@ -896,7 +896,7 @@
                         </div>
                         
                         <!-- Expiry Value -->
-                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                        <div style="flex: 1 1 300px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex; min-width: 0;">
                             <div style="align-self: stretch; height: 21px; justify-content: center; display: flex; flex-direction: column; color: #030712; font-size: 14px; font-family: Inter, sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word">Expiry Value</div>
                             <div style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);">
                                 <input type="number" name="expiry_value" id="expiry_value" class="form-control" value="{{ $lims_general_setting_data->expiry_value ?? '0' }}" placeholder="Enter expiry value" style="flex: 1 1 0; border: none; outline: none; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; background: transparent; padding: 0;" />
@@ -905,15 +905,15 @@
                     </div>
                     
                     <!-- Third Row: Default Discount Type and Default Discount Value -->
-                    <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: inline-flex">
+                    <div style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex; flex-wrap: wrap;">
                         <!-- Default Discount Type -->
-                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                        <div style="flex: 1 1 300px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex; min-width: 0;">
                             <div style="align-self: stretch; color: #030712; font-size: 14px; font-family: Inter, sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word">Default Discount Type</div>
                             <div style="position: relative; width:100%;">
                                 <input type="hidden" name="default_discount_type" id="default-discount-type-input" value="{{ $lims_general_setting_data->default_discount_type ?? 'Flat' }}">
-                                <div id="default-discount-type-trigger" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); cursor: pointer; justify-content: space-between;">
-                                    <span id="default-discount-type-display" style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px;">{{ $lims_general_setting_data->default_discount_type ?? 'Flat' }}</span>
-                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <div id="default-discount-type-trigger" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); cursor: pointer; justify-content: space-between; overflow: hidden;">
+                                    <span id="default-discount-type-display" style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ $lims_general_setting_data->default_discount_type ?? 'Flat' }}</span>
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;">
                                         <path d="M5 7.5L10 12.5L15 7.5" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                     </svg>
                                 </div>
@@ -929,7 +929,7 @@
                                             <div style="width: 10px; height: 10px; left: 5px; top: 5px; position: absolute; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.07); border-radius: 9999px"></div>
                                             @endif
                                         </div>
-                                        <div style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px; word-wrap: break-word">{{$label}}</div>
+                                        <div style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px; word-wrap: break-word; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{$label}}</div>
                                     </div>
                                     @endforeach
                                 </div>
@@ -937,7 +937,7 @@
                         </div>
                         
                         <!-- Default Discount Value -->
-                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                        <div style="flex: 1 1 300px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex; min-width: 0;">
                             <div style="align-self: stretch; height: 21px; justify-content: center; display: flex; flex-direction: column; color: #030712; font-size: 14px; font-family: Public Sans, sans-serif; font-weight: 500; word-wrap: break-word">Default Discount (%)</div>
                             <div style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);">
                                 <input type="number" step="0.01" name="default_discount_value" id="default_discount_value" class="form-control" value="{{ $lims_general_setting_data->default_discount_value ?? '0' }}" placeholder="Enter your default discount" style="flex: 1 1 0; border: none; outline: none; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; background: transparent; padding: 0;" />
@@ -947,13 +947,13 @@
                 </div>
                 
                 <!-- Staff Access Section -->
-                <div style="width: 100%; padding-left: 16px; padding-right: 16px; padding-top: 24px; padding-bottom: 24px; background: white; border-radius: 8px; outline: 1px #EFEFEF solid; outline-offset: -1px; justify-content: flex-start; align-items: center; gap: 16px; display: inline-flex; margin-bottom: 20px;">
-                    <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: inline-flex">
+                <div style="width: 100%; padding-left: 16px; padding-right: 16px; padding-top: 24px; padding-bottom: 24px; background: white; border-radius: 8px; outline: 1px #EFEFEF solid; outline-offset: -1px; justify-content: flex-start; align-items: center; gap: 16px; display: flex; flex-wrap: wrap; margin-bottom: 20px;">
+                    <div style="flex: 1 1 300px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: inline-flex; min-width: 0;">
                         <div style="align-self: stretch; color: var(--Text-Black-(900), black); font-size: 20px; font-family: Geist, sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word">Staff Access</div>
                         <div style="align-self: stretch; color: var(--Text-Black-(900), black); font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 21px; word-wrap: break-word">Control staff permissions and data access</div>
                     </div>
-                    <div style="flex: 1 1 0; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
-                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                    <div style="flex: 1 1 300px; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex; min-width: 0;">
+                        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex; min-width: 0;">
                             <div style="align-self: stretch; display: flex; flex-direction: row; align-items: center; gap: 0;">
                                 <span style="color: #030712; font-size: 14px; font-family: Inter, sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word">Staff Access </span>
                                 <span style="color: var(--Red-500, #F14437); font-size: 14px; font-family: Inter, sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word">*</span>
@@ -965,8 +965,8 @@
                                 @else
                                 <input type="hidden" name="staff_access" id="staff-access-input" value="all">
                                 @endif
-                                <div id="staff-access-trigger" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); cursor: pointer; justify-content: space-between;">
-                                    <span id="staff-access-display" style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px;">
+                                <div id="staff-access-trigger" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03); cursor: pointer; justify-content: space-between; overflow: hidden;">
+                                    <span id="staff-access-display" style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                                         @if($lims_general_setting_data)
                                             @if($lims_general_setting_data->staff_access == 'all')
                                                 {{__('db.All Records')}}
@@ -979,7 +979,7 @@
                                             {{__('db.All Records')}}
                                         @endif
                                     </span>
-                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;">
                                         <path d="M5 7.5L10 12.5L15 7.5" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                     </svg>
                                 </div>
@@ -999,7 +999,7 @@
                                             <div style="width: 10px; height: 10px; left: 5px; top: 5px; position: absolute; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.07); border-radius: 9999px"></div>
                                             @endif
                                         </div>
-                                        <div style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px; word-wrap: break-word">{{$label}}</div>
+                                        <div style="flex: 1 1 0; color: #030712; font-size: 16px; font-family: Geist, sans-serif; font-weight: 400; line-height: 24px; word-wrap: break-word; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{$label}}</div>
                                     </div>
                                     @endforeach
                                 </div>
