@@ -1619,6 +1619,28 @@
     .product-search-item.error-message:hover {
         background: #FFFFFF;
     }
+
+    /* Mobile Scanner Improvements */
+    @media (max-width: 768px) {
+        .pos-scan-btn {
+            padding: 0px !important;
+        }
+
+        #closeScannerBtn {
+            position: relative !important;
+            z-index: 10000 !important;
+            margin-bottom: 10px !important;
+            width: 100% !important;
+            height: 40px !important;
+            font-size: 16px !important;
+            border-radius: 8px !important;
+        }
+
+        #reader {
+            border-radius: 8px !important;
+            overflow: hidden !important;
+        }
+    }
     .pos-tabs-container {
         padding: 0 16px 12px 16px;
         display: flex;
@@ -6978,7 +7000,7 @@ body, html {
 </section>
 <section id="print-layout" class="">
 </section>
-<div style="width:100%;max-width:350px;position:fixed;top:5%;left:50%;transform:translateX(-50%);z-index:999">
+<div style="width:100%;max-width:350px;position:fixed;top:5%;left:50%;transform:translateX(-50%);z-index:9999">
     <button type="button" class="btn btn-danger" id="closeScannerBtn" style="display:none"><i class="fa fa-close"></i></button>
     <div id="reader" style="width:100%;"></div>
 </div>
