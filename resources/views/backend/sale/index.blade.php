@@ -7223,6 +7223,7 @@
         formData.append('coupon_active', 0);
         formData.append('coupon_id', '');
         formData.append('coupon_discount', 0);
+        formData.append('is_recurring', 0); // Default to one-time payment, will be updated if user selects recurring in send invoice modal
         
         // Store sale data for send invoice modal
         lastCreatedSaleData = {
@@ -7433,7 +7434,7 @@
             data: {
                 sale_id: lastCreatedSaleId,
                 email: email || '', // Send empty string if no email provided
-                subscription: isSubscription ? 1 : 0,
+                subscription: isSubscription ? 1 : 0, // Send as integer: 1 for recurring, 0 for one-time
                 _token: '{{csrf_token()}}'
             },
             success: function(response) {

@@ -598,14 +598,23 @@ class SaleController extends Controller
 
             $data['user_id'] = Auth::id();
 
-            $cash_register_data = CashRegister::where([
-                ['user_id', $data['user_id']],
-                ['warehouse_id', $data['warehouse_id']],
-                ['status', true]
-            ])->first();
+            // Only set cash_register_id for POS sales (not for Add Sale page)
+            // POS sales are identified by $data['pos'] = true
+            if(isset($data['pos']) && $data['pos']) {
+                $cash_register_data = CashRegister::where([
+                    ['user_id', $data['user_id']],
+                    ['warehouse_id', $data['warehouse_id']],
+                    ['status', true]
+                ])->first();
 
-            if($cash_register_data)
-                $data['cash_register_id'] = $cash_register_data->id;
+                if($cash_register_data)
+                    $data['cash_register_id'] = $cash_register_data->id;
+            }
+
+            // Set is_recurring field (default to 0 if not provided)
+            if(!isset($data['is_recurring'])) {
+                $data['is_recurring'] = 0;
+            }
 
             if(isset($data['created_at']))
                 $data['created_at'] = date("Y-m-d", strtotime(str_replace("/", "-", $data['created_at']))) . ' '. date("H:i:s");
@@ -1281,9 +1290,19 @@ class SaleController extends Controller
         $mail_data['grand_total'] = $lims_sale_data->grand_total;
         $mail_data['paid_amount'] = $lims_sale_data->paid_amount;
         
-        // Handle subscription if provided
-        if(isset($data['subscription']) && $data['subscription'] == 1) {
+        // Handle subscription if provided - update sale record
+        // Check for both string "1" and integer 1 to handle different input types
+        $isSubscription = isset($data['subscription']) && ($data['subscription'] == 1 || $data['subscription'] === '1' || $data['subscription'] === true);
+        
+        if($isSubscription) {
             $mail_data['subscription'] = true;
+            // Update sale to mark as recurring
+            $lims_sale_data->is_recurring = 1;
+            $lims_sale_data->save();
+        } else {
+            // If not subscription, ensure it's marked as one-time (default)
+            $lims_sale_data->is_recurring = 0;
+            $lims_sale_data->save();
         }
 
         foreach ($lims_product_sale_data as $key => $product_sale_data) {

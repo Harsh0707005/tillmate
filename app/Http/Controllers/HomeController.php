@@ -28,6 +28,7 @@ use App\Models\landlord\Package;
 use Cache;
 use DB;
 use Auth;
+use Illuminate\Support\Facades\Schema;
 use Printing;
 use Rawilk\Printing\Contracts\Printer;
 use Spatie\Permission\Models\Role;
@@ -427,11 +428,68 @@ class HomeController extends Controller
             }
         }
         
-        // Invoice Payments - keep at 0 for now
+        // Invoice Payments (One-time payments) - all non-POS sales with is_recurring = 0
+        // Subscription Sales (Recurring payments) - all non-POS sales with is_recurring = 1
+        // Non-POS sales are identified by cash_register_id IS NULL
         $invoice_payments = 0;
-        
-        // Subscription - keep at 0 for now
         $subscription_sales = 0;
+
+        try {
+            // Check if column exists
+            if (Schema::hasColumn('sales', 'is_recurring')) {
+                // One-time payments: non-POS sales with is_recurring = 0
+                if(Auth::user()->role_id > 2 && cache()->get('general_setting')->staff_access == 'own') {
+                    $invoice_payments = Sale::whereNull('cash_register_id')
+                        ->where('is_recurring', 0)
+                        ->whereDate('created_at', '>=', $sales_channel_start_date)
+                        ->whereDate('created_at', '<=', $sales_channel_end_date)
+                        ->where('user_id', Auth::id())
+                        ->sum(DB::raw('grand_total - shipping_cost'));
+                } else {
+                    $invoice_payments = Sale::whereNull('cash_register_id')
+                        ->where('is_recurring', 0)
+                        ->whereDate('created_at', '>=', $sales_channel_start_date)
+                        ->whereDate('created_at', '<=', $sales_channel_end_date)
+                        ->sum(DB::raw('grand_total - shipping_cost'));
+                }
+
+                // Subscription Sales (Recurring payments) - non-POS sales with is_recurring = 1
+                if(Auth::user()->role_id > 2 && cache()->get('general_setting')->staff_access == 'own') {
+                    $subscription_sales = Sale::whereNull('cash_register_id')
+                        ->where('is_recurring', 1)
+                        ->whereDate('created_at', '>=', $sales_channel_start_date)
+                        ->whereDate('created_at', '<=', $sales_channel_end_date)
+                        ->where('user_id', Auth::id())
+                        ->sum(DB::raw('grand_total - shipping_cost'));
+                } else {
+                    $subscription_sales = Sale::whereNull('cash_register_id')
+                        ->where('is_recurring', 1)
+                        ->whereDate('created_at', '>=', $sales_channel_start_date)
+                        ->whereDate('created_at', '<=', $sales_channel_end_date)
+                        ->sum(DB::raw('grand_total - shipping_cost'));
+                }
+            } else {
+                // Column doesn't exist yet - all non-POS sales are considered one-time payments
+                if(Auth::user()->role_id > 2 && cache()->get('general_setting')->staff_access == 'own') {
+                    $invoice_payments = Sale::whereNull('cash_register_id')
+                        ->whereDate('created_at', '>=', $sales_channel_start_date)
+                        ->whereDate('created_at', '<=', $sales_channel_end_date)
+                        ->where('user_id', Auth::id())
+                        ->sum(DB::raw('grand_total - shipping_cost'));
+                } else {
+                    $invoice_payments = Sale::whereNull('cash_register_id')
+                        ->whereDate('created_at', '>=', $sales_channel_start_date)
+                        ->whereDate('created_at', '<=', $sales_channel_end_date)
+                        ->sum(DB::raw('grand_total - shipping_cost'));
+                }
+            }
+        } catch (\Exception $e) {
+            // If there's an error, log it and default to 0
+            \Log::error('Error calculating invoice_payments/subscription_sales: ' . $e->getMessage());
+            \Log::error('Stack trace: ' . $e->getTraceAsString());
+            $invoice_payments = 0;
+            $subscription_sales = 0;
+        }
         
         // Payment Methods breakdown (using timeframe)
         $payment_methods_start_date = $timeframe_start_date;
