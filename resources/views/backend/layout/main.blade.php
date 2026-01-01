@@ -1244,7 +1244,7 @@
             </a>
           </li>
           @if(\Auth::user()->role_id <= 2)
-          <li class="nav-item">
+          <li class="nav-item d-none d-lg-block">
             <a href="{{route('cashRegister.index') }}" data-toggle="tooltip" title="{{ __('Cash Register List') }}">
               <i class="dripicons-archive"></i>
             </a>
