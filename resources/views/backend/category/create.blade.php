@@ -256,7 +256,7 @@
                 </div>
                 @endforeach
             </div>
-            <div class="table-responsive">
+            <div class="table-responsive" style="position: relative;">
                 <table id="category-table" class="table category-list modern-table" style="width: 100%">
                     <thead>
                         <tr>
@@ -270,6 +270,17 @@
                         </tr>
                     </thead>
                 </table>
+
+                <!-- Loading Overlay -->
+                <div id="category-loading-overlay" class="category-loading-overlay" style="display: none;">
+                    <div class="category-loading-spinner">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <circle cx="20" cy="20" r="18" stroke="#E5E7EB" stroke-width="4"/>
+                            <path d="M38 20C38 29.9411 29.9411 38 20 38C10.0589 38 2 29.9411 2 20C2 10.0589 10.0589 2 20 2" stroke="#2D71F8" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                        <p class="category-loading-text">Loading categories...</p>
+                    </div>
+                </div>
             </div>
             
             <!-- Pagination Container -->
@@ -763,13 +774,17 @@
         'pageLength': 10,
         'pagingType': 'simple_numbers',
         dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f><"d-none"B>>rt',
-        drawCallback: function () {
-            var api = this.api();
+        drawCallback: function (settings) {
+            var api = new $.fn.dataTable.Api(settings);
             updateCustomPagination(api);
+            // Hide loading overlay when data is loaded
+            $('#category-loading-overlay').fadeOut(200);
         },
-        initComplete: function() {
-            var api = this.api();
+        initComplete: function(settings) {
+            var api = new $.fn.dataTable.Api(settings);
             updateCustomPagination(api);
+            // Hide loading overlay on initial load
+            $('#category-loading-overlay').fadeOut(200);
         },
         buttons: [
             {
@@ -847,17 +862,23 @@
         ],
     } );
 
+    // Show loading overlay when DataTable starts processing
+    categoryTable.on('preXhr.dt', function(e, settings, data) {
+        $('#category-loading-overlay').fadeIn(200);
+    });
+
     // Search functionality
     var searchTimeout;
     $('#category-search-input').on('keyup', function() {
         var value = $(this).val();
         var table = $('#category-table').DataTable();
-        
+
         // Clear previous timeout
         clearTimeout(searchTimeout);
-        
+
         // Add delay for better performance (debounce)
         searchTimeout = setTimeout(function() {
+            $('#category-loading-overlay').fadeIn(200);
             table.search(value).draw();
         }, 300);
     });
@@ -1120,13 +1141,13 @@
     });
 
     // Pagination functionality
-    categoryTable.on('draw', function() {
-        var api = this.api();
+    categoryTable.on('draw', function(e, settings) {
+        var api = new $.fn.dataTable.Api(settings);
         updateCustomPagination(api);
     });
 
-    categoryTable.on('init', function() {
-        var api = this.api();
+    categoryTable.on('init', function(e, settings) {
+        var api = new $.fn.dataTable.Api(settings);
         updateCustomPagination(api);
     });
 
@@ -1243,20 +1264,23 @@
     $(document).on('click', '.category-pagination-page', function() {
         var page = parseInt($(this).data('page')) - 1; // DataTables is 0-indexed
         var table = $('#category-table').DataTable();
-        table.page(page).draw('page');
+        $('#category-loading-overlay').fadeIn(200);
+        table.page(page).draw(false);
     });
 
     $(document).on('click', '.category-pagination-prev', function() {
         if (!$(this).prop('disabled')) {
             var table = $('#category-table').DataTable();
-            table.page('previous').draw('page');
+            $('#category-loading-overlay').fadeIn(200);
+            table.page('previous').draw(false);
         }
     });
 
     $(document).on('click', '.category-pagination-next', function() {
         if (!$(this).prop('disabled')) {
             var table = $('#category-table').DataTable();
-            table.page('next').draw('page');
+            $('#category-loading-overlay').fadeIn(200);
+            table.page('next').draw(false);
         }
     });
 
@@ -1304,6 +1328,7 @@
         $dropdown.on('click', '.category-pagination-rows-option', function(e) {
             e.stopPropagation();
             var value = $(this).data('value');
+            $('#category-loading-overlay').fadeIn(200);
             table.page.len(value).draw();
             $dropdown.remove();
         });
@@ -2641,6 +2666,49 @@
 
     .mobile-action-btn-secondary:active, .mobile-action-btn-danger:active {
         transform: scale(0.98);
+    }
+
+    /* Loading Overlay Styles */
+    .category-loading-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 255, 255, 0.9);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        border-radius: 8px;
+    }
+
+    .category-loading-spinner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .category-loading-spinner svg {
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    .category-loading-text {
+        color: var(--Greyscale-600, #4B5563);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        margin: 0;
     }
 </style>
 @endpush
