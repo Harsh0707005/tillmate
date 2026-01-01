@@ -257,7 +257,7 @@
                                 </svg>
                                 <input type="text" placeholder="Search by name or ID" style="border: none; outline: none; font-size: 14px; color: #99A1AF; background: transparent; min-width: 220px; font-family: Geist, 'Inter', sans-serif !important;">
                             </div>
-                            <button type="button" style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1.5px 0.5px rgba(255,255,255,0.3) inset; cursor: pointer;">
+                            <button type="button" id="financial-export-print-btn" style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0 1.5px 0.5px rgba(255,255,255,0.3) inset; cursor: pointer;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px;">
                                     <path d="M10 14.1667V2.5" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                     <path d="M16.6667 17.5007H3.33337" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1262,18 +1262,18 @@
             });
         });
 
-        // Export/Print functionality
+        // Export/Print functionality for Store Informations
         var exportDropdownVisible = false;
         $('#export-print-btn').on('click', function(e) {
             e.stopPropagation();
-            
+
             // Remove existing dropdown if any
             if (exportDropdownVisible) {
                 $('.export-dropdown').remove();
                 exportDropdownVisible = false;
                 return;
             }
-            
+
             // Create a dropdown menu for export options
             var dropdown = $('<div class="export-dropdown" style="position: absolute; background: white; border: 1px solid #E5E7EB; border-radius: 6px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); z-index: 1000; min-width: 180px; padding: 4px 0;"></div>');
             dropdown.append('<button type="button" class="export-option" data-type="pdf" style="display: block; width: 100%; padding: 8px 16px; text-align: left; color: #030712; text-decoration: none; border: none; background: none; cursor: pointer; font-size: 14px; font-family: \'Public Sans\', sans-serif;">Export as PDF</button>');
@@ -1281,7 +1281,7 @@
             dropdown.append('<button type="button" class="export-option" data-type="csv" style="display: block; width: 100%; padding: 8px 16px; text-align: left; color: #030712; text-decoration: none; border: none; background: none; cursor: pointer; font-size: 14px; font-family: \'Public Sans\', sans-serif;">Export as CSV</button>');
             dropdown.append('<div style="border-top: 1px solid #E5E7EB; margin: 4px 0;"></div>');
             dropdown.append('<button type="button" class="export-option" data-type="print" style="display: block; width: 100%; padding: 8px 16px; text-align: left; color: #030712; text-decoration: none; border: none; background: none; cursor: pointer; font-size: 14px; font-family: \'Public Sans\', sans-serif;">Print</button>');
-            
+
             // Position and show dropdown
             var btnOffset = $(this).offset();
             var btnHeight = $(this).outerHeight();
@@ -1292,22 +1292,29 @@
             });
             $('body').append(dropdown);
             exportDropdownVisible = true;
-            
+
             // Handle export options
             $(document).off('click.export').on('click.export', '.export-option', function(e) {
                 e.stopPropagation();
                 var exportType = $(this).data('type');
+
+                // Create table data for export
+                var tableData = createWarehouseExportData();
+
                 if (exportType === 'print') {
-                    window.print();
-                } else {
-                    // For other export types, you can implement the export functionality
-                    // This would typically involve creating a table and exporting it
-                    alert('Export as ' + exportType.toUpperCase() + ' functionality will be implemented');
+                    printWarehouseData(tableData);
+                } else if (exportType === 'pdf') {
+                    exportWarehouseAsPDF(tableData);
+                } else if (exportType === 'excel') {
+                    exportWarehouseAsExcel(tableData);
+                } else if (exportType === 'csv') {
+                    exportWarehouseAsCSV(tableData);
                 }
+
                 $('.export-dropdown').remove();
                 exportDropdownVisible = false;
             });
-            
+
             // Close dropdown when clicking outside
             $(document).off('click.exportClose').on('click.exportClose', function(e) {
                 if (!$(e.target).closest('#export-print-btn, .export-dropdown').length) {
@@ -1316,6 +1323,399 @@
                 }
             });
         });
+
+        // Export/Print functionality for Financial Settings
+        var financialExportDropdownVisible = false;
+        $('#financial-export-print-btn').on('click', function(e) {
+            e.stopPropagation();
+
+            // Remove existing dropdown if any
+            if (financialExportDropdownVisible) {
+                $('.financial-export-dropdown').remove();
+                financialExportDropdownVisible = false;
+                return;
+            }
+
+            // Create a dropdown menu for export options
+            var dropdown = $('<div class="financial-export-dropdown" style="position: absolute; background: white; border: 1px solid #E5E7EB; border-radius: 6px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); z-index: 1000; min-width: 180px; padding: 4px 0;"></div>');
+            dropdown.append('<button type="button" class="financial-export-option" data-type="pdf" style="display: block; width: 100%; padding: 8px 16px; text-align: left; color: #030712; text-decoration: none; border: none; background: none; cursor: pointer; font-size: 14px; font-family: \'Public Sans\', sans-serif;">Export as PDF</button>');
+            dropdown.append('<button type="button" class="financial-export-option" data-type="excel" style="display: block; width: 100%; padding: 8px 16px; text-align: left; color: #030712; text-decoration: none; border: none; background: none; cursor: pointer; font-size: 14px; font-family: \'Public Sans\', sans-serif;">Export as Excel</button>');
+            dropdown.append('<button type="button" class="financial-export-option" data-type="csv" style="display: block; width: 100%; padding: 8px 16px; text-align: left; color: #030712; text-decoration: none; border: none; background: none; cursor: pointer; font-size: 14px; font-family: \'Public Sans\', sans-serif;">Export as CSV</button>');
+            dropdown.append('<div style="border-top: 1px solid #E5E7EB; margin: 4px 0;"></div>');
+            dropdown.append('<button type="button" class="financial-export-option" data-type="print" style="display: block; width: 100%; padding: 8px 16px; text-align: left; color: #030712; text-decoration: none; border: none; background: none; cursor: pointer; font-size: 14px; font-family: \'Public Sans\', sans-serif;">Print</button>');
+
+            // Position and show dropdown
+            var btnOffset = $(this).offset();
+            var btnHeight = $(this).outerHeight();
+            dropdown.css({
+                'position': 'absolute',
+                'top': btnOffset.top + btnHeight + 4,
+                'left': btnOffset.left
+            });
+            $('body').append(dropdown);
+            financialExportDropdownVisible = true;
+
+            // Handle export options
+            $(document).off('click.financialExport').on('click.financialExport', '.financial-export-option', function(e) {
+                e.stopPropagation();
+                var exportType = $(this).data('type');
+
+                // Create financial data for export
+                var financialData = createFinancialExportData();
+
+                if (exportType === 'print') {
+                    printFinancialData(financialData);
+                } else if (exportType === 'pdf') {
+                    exportFinancialAsPDF(financialData);
+                } else if (exportType === 'excel') {
+                    exportFinancialAsExcel(financialData);
+                } else if (exportType === 'csv') {
+                    exportFinancialAsCSV(financialData);
+                }
+
+                $('.financial-export-dropdown').remove();
+                financialExportDropdownVisible = false;
+            });
+
+            // Close dropdown when clicking outside
+            $(document).off('click.financialExportClose').on('click.financialExportClose', function(e) {
+                if (!$(e.target).closest('#financial-export-print-btn, .financial-export-dropdown').length) {
+                    $('.financial-export-dropdown').remove();
+                    financialExportDropdownVisible = false;
+                }
+            });
+        });
+
+        // Function to create warehouse data for export
+        function createWarehouseExportData() {
+            var data = [];
+            $('.warehouse-card').each(function() {
+                var card = $(this);
+                var warehouseData = {
+                    id: card.data('id'),
+                    name: card.find('.warehouse-name').text().trim(),
+                    address: card.find('.warehouse-card-body .warehouse-card-detail-value').eq(0).text().trim(),
+                    phone: card.find('.warehouse-card-body .warehouse-card-detail-value').eq(1).text().trim(),
+                    products: card.find('.warehouse-card-body .warehouse-card-detail-value').eq(2).text().trim(),
+                    stock: card.find('.warehouse-card-body .warehouse-card-detail-value').eq(3).text().trim()
+                };
+                data.push(warehouseData);
+            });
+            return data;
+        }
+
+        // Print functionality
+        function printWarehouseData(data) {
+            var printContent = '<html><head><title>Warehouse List</title><style>table {width: 100%; border-collapse: collapse;} th, td {border: 1px solid #ddd; padding: 8px; text-align: left;} th {background-color: #f2f2f2;}</style></head><body>';
+            printContent += '<h2>Warehouse List</h2>';
+            printContent += '<table><thead><tr><th>ID</th><th>Name</th><th>Address</th><th>Phone</th><th>Products</th><th>Stock</th></tr></thead><tbody>';
+
+            data.forEach(function(item) {
+                printContent += '<tr>';
+                printContent += '<td>' + item.id + '</td>';
+                printContent += '<td>' + item.name + '</td>';
+                printContent += '<td>' + item.address + '</td>';
+                printContent += '<td>' + item.phone + '</td>';
+                printContent += '<td>' + item.products + '</td>';
+                printContent += '<td>' + item.stock + '</td>';
+                printContent += '</tr>';
+            });
+
+            printContent += '</tbody></table></body></html>';
+
+            var printWindow = window.open('', '_blank');
+            printWindow.document.open();
+            printWindow.document.write(printContent);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // PDF Export functionality
+        function exportWarehouseAsPDF(data) {
+            // Create a hidden table for PDF export
+            var tableHtml = '<table border="1" style="border-collapse: collapse; width: 100%;"><thead><tr>';
+            tableHtml += '<th style="padding: 8px; background-color: #f5f5f5;">ID</th>';
+            tableHtml += '<th style="padding: 8px; background-color: #f5f5f5;">Name</th>';
+            tableHtml += '<th style="padding: 8px; background-color: #f5f5f5;">Address</th>';
+            tableHtml += '<th style="padding: 8px; background-color: #f5f5f5;">Phone</th>';
+            tableHtml += '<th style="padding: 8px; background-color: #f5f5f5;">Products</th>';
+            tableHtml += '<th style="padding: 8px; background-color: #f5f5f5;">Stock</th>';
+            tableHtml += '</tr></thead><tbody>';
+
+            data.forEach(function(item) {
+                tableHtml += '<tr>';
+                tableHtml += '<td style="padding: 8px;">' + item.id + '</td>';
+                tableHtml += '<td style="padding: 8px;">' + item.name + '</td>';
+                tableHtml += '<td style="padding: 8px;">' + item.address + '</td>';
+                tableHtml += '<td style="padding: 8px;">' + item.phone + '</td>';
+                tableHtml += '<td style="padding: 8px;">' + item.products + '</td>';
+                tableHtml += '<td style="padding: 8px;">' + item.stock + '</td>';
+                tableHtml += '</tr>';
+            });
+
+            tableHtml += '</tbody></table>';
+
+            // Create PDF content
+            var pdfContent = '<html><head><title>Warehouse List</title></head><body>';
+            pdfContent += '<h2 style="text-align: center;">Warehouse List</h2>';
+            pdfContent += '<p style="text-align: center;">Generated on ' + new Date().toLocaleDateString() + '</p>';
+            pdfContent += tableHtml;
+            pdfContent += '</body></html>';
+
+            // Open print dialog (basic PDF-like functionality)
+            var printWindow = window.open('', '_blank');
+            printWindow.document.open();
+            printWindow.document.write(pdfContent);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // Excel Export functionality
+        function exportWarehouseAsExcel(data) {
+            var csvContent = 'ID,Name,Address,Phone,Products,Stock\n';
+            data.forEach(function(item) {
+                // Escape quotes and wrap fields containing commas or quotes
+                var escapeField = function(field) {
+                    if (field.indexOf(',') !== -1 || field.indexOf('"') !== -1 || field.indexOf('\n') !== -1) {
+                        return '"' + field.replace(/"/g, '""') + '"';
+                    }
+                    return field;
+                };
+                csvContent += escapeField(item.id.toString()) + ',' +
+                             escapeField(item.name) + ',' +
+                             escapeField(item.address) + ',' +
+                             escapeField(item.phone) + ',' +
+                             escapeField(item.products) + ',' +
+                             escapeField(item.stock) + '\n';
+            });
+
+            // Create and download Excel file (CSV format that Excel can open)
+            var blob = new Blob([csvContent], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+            var link = document.createElement('a');
+            var url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'warehouse_list.xls');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // CSV Export functionality
+        function exportWarehouseAsCSV(data) {
+            var csvContent = 'ID,Name,Address,Phone,Products,Stock\n';
+            data.forEach(function(item) {
+                csvContent += item.id + ',' + '"' + item.name + '"' + ',' + '"' + item.address + '"' + ',' + item.phone + ',' + item.products + ',' + item.stock + '\n';
+            });
+
+            var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            var link = document.createElement('a');
+            var url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'warehouse_list.csv');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Financial Data Export Functions
+        // Function to create financial data for export
+        function createFinancialExportData() {
+            var data = { currencies: [], taxes: [] };
+
+            // Extract currencies data
+            $('.currency-card').each(function() {
+                var card = $(this);
+                var currencyData = {
+                    id: card.data('id'),
+                    name: card.find('.currency-card div').eq(0).text().split(' / ')[0],
+                    code: card.find('.currency-card div').eq(0).text().split(' / ')[1],
+                    exchangeRate: card.find('.currency-card div').eq(1).text().replace('Exchange Rate 1:', '').trim(),
+                    isDefault: card.find('.currency-card span:contains("Default")').length > 0
+                };
+                data.currencies.push(currencyData);
+            });
+
+            // Extract taxes data
+            $('.tax-card, [style*="display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid #E5E7EB"]').each(function() {
+                var card = $(this);
+                if (card.find('div:contains("Rate:")').length > 0) {
+                    var taxData = {
+                        name: card.find('div').eq(0).text().trim(),
+                        rate: card.find('div').eq(1).text().replace('Rate: ', '').replace('%', '').trim()
+                    };
+                    data.taxes.push(taxData);
+                }
+            });
+
+            return data;
+        }
+
+        // Print functionality for financial data
+        function printFinancialData(data) {
+            var printContent = '<html><head><title>Financial Settings</title><style>table {width: 100%; border-collapse: collapse; margin-bottom: 20px;} th, td {border: 1px solid #ddd; padding: 8px; text-align: left;} th {background-color: #f5f5f5;} h2 {margin-top: 30px;}</style></head><body>';
+            printContent += '<h2>Financial Settings</h2>';
+            printContent += '<p style="text-align: center;">Generated on ' + new Date().toLocaleDateString() + '</p>';
+
+            // Currencies table
+            if (data.currencies.length > 0) {
+                printContent += '<h3>Currencies</h3>';
+                printContent += '<table><thead><tr><th>ID</th><th>Name</th><th>Code</th><th>Exchange Rate</th><th>Default</th></tr></thead><tbody>';
+                data.currencies.forEach(function(item) {
+                    printContent += '<tr>';
+                    printContent += '<td>' + item.id + '</td>';
+                    printContent += '<td>' + item.name + '</td>';
+                    printContent += '<td>' + item.code + '</td>';
+                    printContent += '<td>' + item.exchangeRate + '</td>';
+                    printContent += '<td>' + (item.isDefault ? 'Yes' : 'No') + '</td>';
+                    printContent += '</tr>';
+                });
+                printContent += '</tbody></table>';
+            }
+
+            // Taxes table
+            if (data.taxes.length > 0) {
+                printContent += '<h3>Tax Rates</h3>';
+                printContent += '<table><thead><tr><th>Name</th><th>Rate (%)</th></tr></thead><tbody>';
+                data.taxes.forEach(function(item) {
+                    printContent += '<tr>';
+                    printContent += '<td>' + item.name + '</td>';
+                    printContent += '<td>' + item.rate + '</td>';
+                    printContent += '</tr>';
+                });
+                printContent += '</tbody></table>';
+            }
+
+            printContent += '</body></html>';
+
+            var printWindow = window.open('', '_blank');
+            printWindow.document.open();
+            printWindow.document.write(printContent);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // PDF Export functionality for financial data
+        function exportFinancialAsPDF(data) {
+            var pdfContent = '<html><head><title>Financial Settings</title></head><body>';
+            pdfContent += '<h2 style="text-align: center;">Financial Settings</h2>';
+            pdfContent += '<p style="text-align: center;">Generated on ' + new Date().toLocaleDateString() + '</p>';
+
+            // Currencies table
+            if (data.currencies.length > 0) {
+                pdfContent += '<h3>Currencies</h3>';
+                pdfContent += '<table border="1" style="border-collapse: collapse; width: 100%; margin-bottom: 20px;"><thead><tr>';
+                pdfContent += '<th style="padding: 8px; background-color: #f5f5f5;">Name</th>';
+                pdfContent += '<th style="padding: 8px; background-color: #f5f5f5;">Code</th>';
+                pdfContent += '<th style="padding: 8px; background-color: #f5f5f5;">Exchange Rate</th>';
+                pdfContent += '<th style="padding: 8px; background-color: #f5f5f5;">Default</th>';
+                pdfContent += '</tr></thead><tbody>';
+                data.currencies.forEach(function(item) {
+                    pdfContent += '<tr>';
+                    pdfContent += '<td style="padding: 8px;">' + item.name + '</td>';
+                    pdfContent += '<td style="padding: 8px;">' + item.code + '</td>';
+                    pdfContent += '<td style="padding: 8px;">' + item.exchangeRate + '</td>';
+                    pdfContent += '<td style="padding: 8px;">' + (item.isDefault ? 'Yes' : 'No') + '</td>';
+                    pdfContent += '</tr>';
+                });
+                pdfContent += '</tbody></table>';
+            }
+
+            // Taxes table
+            if (data.taxes.length > 0) {
+                pdfContent += '<h3>Tax Rates</h3>';
+                pdfContent += '<table border="1" style="border-collapse: collapse; width: 100%;"><thead><tr>';
+                pdfContent += '<th style="padding: 8px; background-color: #f5f5f5;">Name</th>';
+                pdfContent += '<th style="padding: 8px; background-color: #f5f5f5;">Rate (%)</th>';
+                pdfContent += '</tr></thead><tbody>';
+                data.taxes.forEach(function(item) {
+                    pdfContent += '<tr>';
+                    pdfContent += '<td style="padding: 8px;">' + item.name + '</td>';
+                    pdfContent += '<td style="padding: 8px;">' + item.rate + '</td>';
+                    pdfContent += '</tr>';
+                });
+                pdfContent += '</tbody></table>';
+            }
+
+            pdfContent += '</body></html>';
+
+            // Open print dialog (basic PDF-like functionality)
+            var printWindow = window.open('', '_blank');
+            printWindow.document.open();
+            printWindow.document.write(pdfContent);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // Excel Export functionality for financial data
+        function exportFinancialAsExcel(data) {
+            var csvContent = '';
+
+            // Currencies section
+            if (data.currencies.length > 0) {
+                csvContent += 'Currencies\n';
+                csvContent += 'ID,Name,Code,Exchange Rate,Default\n';
+                data.currencies.forEach(function(item) {
+                    csvContent += item.id + ',' + '"' + item.name + '"' + ',' + item.code + ',' + item.exchangeRate + ',' + (item.isDefault ? 'Yes' : 'No') + '\n';
+                });
+                csvContent += '\n';
+            }
+
+            // Taxes section
+            if (data.taxes.length > 0) {
+                csvContent += 'Tax Rates\n';
+                csvContent += 'Name,Rate (%)\n';
+                data.taxes.forEach(function(item) {
+                    csvContent += '"' + item.name + '"' + ',' + item.rate + '\n';
+                });
+            }
+
+            // Create and download Excel file
+            var blob = new Blob([csvContent], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+            var link = document.createElement('a');
+            var url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'financial_settings.xls');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // CSV Export functionality for financial data
+        function exportFinancialAsCSV(data) {
+            var csvContent = '';
+
+            // Currencies section
+            if (data.currencies.length > 0) {
+                csvContent += 'Currencies\n';
+                csvContent += 'ID,Name,Code,Exchange Rate,Default\n';
+                data.currencies.forEach(function(item) {
+                    csvContent += item.id + ',' + '"' + item.name + '"' + ',' + item.code + ',' + item.exchangeRate + ',' + (item.isDefault ? 'Yes' : 'No') + '\n';
+                });
+                csvContent += '\n';
+            }
+
+            // Taxes section
+            if (data.taxes.length > 0) {
+                csvContent += 'Tax Rates\n';
+                csvContent += 'Name,Rate (%)\n';
+                data.taxes.forEach(function(item) {
+                    csvContent += '"' + item.name + '"' + ',' + item.rate + '\n';
+                });
+            }
+
+            var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            var link = document.createElement('a');
+            var url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'financial_settings.csv');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
 
         @if(config('database.connections.saleprosaas_landlord') && isset($general_setting->package_id))
             numberOfWarehouse = <?php echo json_encode(count($lims_warehouse_all))?>;
