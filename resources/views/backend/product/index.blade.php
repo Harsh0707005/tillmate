@@ -1161,7 +1161,12 @@
                         <label class="add-product-label">Daily Sale Objective</label>
                         <input type="number" name="daily_sale_objective" class="add-product-input" step="any">
                     </div>
-                    
+
+                    <div class="add-product-form-group">
+                        <label class="add-product-label">{{ __('db.Quantity') }}</label>
+                        <input type="number" name="qty" class="add-product-input" step="any" value="0" min="0">
+                    </div>
+
                     <div class="add-product-form-group">
                         <label class="add-product-toggle-label">
                             <input type="checkbox" name="is_diffPrice" id="is-diffPrice-modal" value="1" class="add-product-toggle">

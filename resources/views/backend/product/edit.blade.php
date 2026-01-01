@@ -218,8 +218,11 @@
                                         <input type="number" name="price" value="{{$lims_product_data->price}}" required class="form-control" step="any">
                                         <span class="validation-msg"></span>
                                     </div>
+                                </div>
+                                <div class="col-md-4">
                                     <div class="form-group">
-                                        <input type="hidden" name="qty" value="{{ $lims_product_data->qty }}" class="form-control">
+                                        <label>{{__('db.Quantity')}} </label>
+                                        <input type="number" name="qty" value="{{ $lims_product_data->qty }}" class="form-control" step="any" min="0">
                                     </div>
                                 </div>
                                 <div class="col-md-4">
