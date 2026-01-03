@@ -12438,10 +12438,25 @@ $(document).ready(function() {
                 },
                 success: function(products) {
                     $results.empty();
-                    
+
                     if (products.length === 0) {
                         $results.html('<div class="product-search-item no-products">No products found matching "' + searchTerm + '"</div>');
                         $results.addClass('show');
+                    } else if (products.length === 1) {
+                        // Auto-add single product to cart
+                        var product = products[0];
+                        if (typeof productSearch === 'function') {
+                            productSearch(product.value);
+                        } else {
+                            // Fallback: try to trigger the lims_productcodeSearch if it exists
+                            var $limsSearch = $('#lims_productcodeSearch');
+                            if ($limsSearch.length) {
+                                $limsSearch.val(product.code).trigger('keyup');
+                            }
+                        }
+                        $('#product-search').val('');
+                        $results.removeClass('show').empty();
+                        // Don't show dropdown for single result - already added to cart
                     } else {
                         products.forEach(function(product) {
                             var imageUrl = product.image ? '{{ url("/images/product") }}/' + product.image : '{{ url("/images/product/zummxd2hpmkgts2w87y.jpg") }}';
@@ -12452,7 +12467,7 @@ $(document).ready(function() {
                                 '<div class="product-search-item-code">Code: ' + product.code + '</div>' +
                                 '</div>' +
                                 '</div>');
-                            
+
                             item.on('click', function() {
                                 var productValue = $(this).data('value');
                                 // Use the existing productSearch function
@@ -12468,12 +12483,11 @@ $(document).ready(function() {
                                 $('#product-search').val('');
                                 $results.removeClass('show').empty();
                             });
-                            
+
                             $results.append(item);
                         });
+                        $results.addClass('show');
                     }
-                    
-                    $results.addClass('show');
                 },
                 error: function() {
                     $results.empty();
