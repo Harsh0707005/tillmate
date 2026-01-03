@@ -282,7 +282,7 @@
       <div class="modal-content">
         {!! Form::open(['route' => 'customer.import', 'method' => 'post', 'files' => true]) !!}
         <div class="modal-header customer-import-modal-header">
-          <h5 id="exampleModalLabel" class="modal-title customer-import-modal-title">{{__('db.Import Customers')}}</h5>
+          <h5 id="exampleModalLabel" class="modal-title customer-import-modal-title">Import Customers</h5>
           <button type="button" data-dismiss="modal" aria-label="Close" class="close customer-import-close-btn">
             <span aria-hidden="true">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
