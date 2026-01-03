@@ -485,6 +485,10 @@
                             <i class="dripicons-arrow-up-down" style="margin-left: 4px;"></i>
                         </th>
                         <th>
+                            Product/Item
+                            <i class="dripicons-arrow-up-down" style="margin-left: 4px;"></i>
+                        </th>
+                        <th>
                             Amount
                             <i class="dripicons-arrow-up-down" style="margin-left: 4px;"></i>
                         </th>
@@ -507,6 +511,22 @@
                     <tr>
                         <td>{{ $transaction->reference ?? '#ORD-' . $transaction->id }}</td>
                         <td>{{ $transaction->created_at->format('d M Y H:i') }}</td>
+                        <td>
+                            @if(isset($transaction->ppn_details) && $transaction->ppn_details)
+                                <div style="font-weight: 500;">{{ $transaction->ppn_details->product_name }}</div>
+                                <div style="font-size: 12px; color: #6b7280;">
+                                    {{ $transaction->ppn_details->ppn_type }}
+                                    @if($transaction->ppn_details->product_code)
+                                        &middot; {{ $transaction->ppn_details->product_code }}
+                                    @endif
+                                </div>
+                            @else
+                                <div style="font-weight: 500;">{{ $transaction->description ?? 'Wallet Top-up' }}</div>
+                                @if($transaction->type)
+                                    <div style="font-size: 12px; color: #6b7280;">{{ ucfirst($transaction->type) }}</div>
+                                @endif
+                            @endif
+                        </td>
                         <td>{{ $transaction->currency }} {{ number_format((float) abs($transaction->amount), 2) }}</td>
                         <td>
                             <span class="status-badge {{ strtolower($transaction->status) }}">
@@ -531,7 +551,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="6" style="text-align: center; padding: 40px; color: #6b7280;">
+                        <td colspan="7" style="text-align: center; padding: 40px; color: #6b7280;">
                             No transactions found
                         </td>
                     </tr>

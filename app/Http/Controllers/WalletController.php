@@ -287,6 +287,23 @@ class WalletController extends Controller
 		// Get paginated transactions
 		$transactions = $query->orderBy('created_at', 'desc')->paginate($perPage);
 
+		// Load PPN transaction details for each wallet transaction
+		// We'll try to match by checking if there's a sale_id in meta or by matching timestamps
+		$transactions->each(function ($transaction) use ($tenantId) {
+			$ppnTransaction = null;
+
+			// Check if meta contains sale_id or reference
+			if ($transaction->meta && is_array($transaction->meta)) {
+				if (isset($transaction->meta['sale_id'])) {
+					$ppnTransaction = \App\Models\PpnTransaction::where('sale_id', $transaction->meta['sale_id'])
+						->where('merchant_id', $tenantId)
+						->first();
+				}
+			}
+
+			$transaction->ppn_details = $ppnTransaction;
+		});
+
 		// Calculate summary statistics
 		$totalTransactions = WalletTransaction::where('tenant_id', $tenantId)
 			->where('wallet_id', $wallet->id)
