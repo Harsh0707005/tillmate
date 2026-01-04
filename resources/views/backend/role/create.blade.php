@@ -886,9 +886,7 @@
     /* Action Menu Dropdown */
     .role-action-menu-dropdown {
         display: none;
-        position: absolute;
-        top: calc(100% + 4px);
-        right: 0;
+        position: fixed;
         width: 180px;
         padding: 4px;
         flex-direction: column;
@@ -896,7 +894,7 @@
         border: 1px solid var(--Greyscale-100, #E5E7EB);
         background: var(--Greyscale-0, #FFF);
         box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
-        z-index: 1000;
+        z-index: 1100;
     }
 
     .role-action-menu-dropdown.show {
@@ -1687,14 +1685,36 @@
         $(document).on('click', '.role-action-menu-btn', function(e) {
             e.stopPropagation();
             var $menu = $(this).siblings('.role-action-menu-dropdown');
-            $('.role-action-menu-dropdown').not($menu).removeClass('show');
-            $menu.toggleClass('show');
+            $('.role-action-menu-dropdown').not($menu).removeClass('show').css({
+                'top': '',
+                'left': ''
+            });
+
+            if ($menu.hasClass('show')) {
+                $menu.removeClass('show');
+            } else {
+                // Position the dropdown relative to the button
+                var $btn = $(this);
+                var btnOffset = $btn.offset();
+                var btnHeight = $btn.outerHeight();
+                var btnWidth = $btn.outerWidth();
+
+                $menu.css({
+                    'top': (btnOffset.top + btnHeight + 4) + 'px',
+                    'left': (btnOffset.left + btnWidth - $menu.outerWidth()) + 'px'
+                });
+
+                $menu.addClass('show');
+            }
         });
 
         // Close action menu when clicking outside
         $(document).on('click', function(e) {
             if (!$(e.target).closest('.role-action-menu-container').length) {
-                $('.role-action-menu-dropdown').removeClass('show');
+                $('.role-action-menu-dropdown').removeClass('show').css({
+                    'top': '',
+                    'left': ''
+                });
             }
         });
 
@@ -1715,7 +1735,10 @@
                 $("#editModal input[name='role_id']").val(data['id']);
                 
                 // Close action menu
-                $('.role-action-menu-dropdown').removeClass('show');
+                $('.role-action-menu-dropdown').removeClass('show').css({
+                    'top': '',
+                    'left': ''
+                });
                 
                 // Open modal
                 $('#editModal').modal('show');
@@ -1761,7 +1784,10 @@
             $('.permission-modal-footer').hide();
 
             // Close action menu
-            $('.role-action-menu-dropdown').removeClass('show');
+            $('.role-action-menu-dropdown').removeClass('show').css({
+                'top': '',
+                'left': ''
+            });
 
             // Open modal
             $('#permissionModal').modal('show');
@@ -1786,10 +1812,17 @@
                 // Handle form submission via AJAX (from footer button or form submit)
                 function submitPermissionForm() {
                     var form = $('#permission-form');
+                    var submitBtn = $('#permission-submit-btn');
+
                     if (form.length === 0) {
                         alert('Form not found');
                         return;
                     }
+
+                    // Disable button and show loading state
+                    submitBtn.prop('disabled', true);
+                    var originalText = submitBtn.html();
+                    submitBtn.html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Saving...');
 
                     var formData = form.serialize();
 
@@ -1809,6 +1842,11 @@
                                 errorMsg = xhr.responseJSON.message;
                             }
                             alert(errorMsg);
+                        },
+                        complete: function() {
+                            // Re-enable button and restore original text
+                            submitBtn.prop('disabled', false);
+                            submitBtn.html(originalText);
                         }
                     });
                 }
