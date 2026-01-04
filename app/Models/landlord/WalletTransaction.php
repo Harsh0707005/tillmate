@@ -24,6 +24,8 @@ class WalletTransaction extends Model
         'description',
         'meta',
         'initiated_by',
+        'payer_name',
+        'payer_email',
     ];
 
     protected $casts = [

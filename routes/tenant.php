@@ -123,6 +123,9 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
         // Public Powertranz status update endpoint (no auth required)
         Route::post('powertranz-transaction-update', [HomeController::class, 'updatePowertranzTransactionStatus'])->name('powertranz.update');
 
+        // Public funding link routes (no auth required)
+        Route::get('wallet/fund/{tenantId}', [WalletController::class, 'fundLink'])->name('wallet.fundLink');
+        Route::post('wallet/fund/{tenantId}/create-payment-intent', [WalletController::class, 'createFundLinkPaymentIntent'])->name('wallet.fundLink.createPaymentIntent');
 
         Route::group(['middleware' => 'auth'], function() {
             Route::controller(HomeController::class)->group(function () {

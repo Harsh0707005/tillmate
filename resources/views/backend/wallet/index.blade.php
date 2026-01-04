@@ -2282,6 +2282,10 @@
                             Status
                             <i class="dripicons-arrow-up-down" style="margin-left: 4px;"></i>
                         </th>
+                        <th>
+                            Payer
+                            <i class="dripicons-arrow-up-down" style="margin-left: 4px;"></i>
+                        </th>
                         <th style="width: 48px;"></th>
                     </tr>
                 </thead>
@@ -2304,12 +2308,26 @@
                             </span>
                         </td>
                         <td>
+                            @if($request->payer_name || $request->payer_email)
+                                <div style="font-size: 13px;">
+                                    @if($request->payer_name)
+                                        <div style="font-weight: 500; color: #030712;">{{ $request->payer_name }}</div>
+                                    @endif
+                                    @if($request->payer_email)
+                                        <div style="color: #6b7280; font-size: 12px;">{{ $request->payer_email }}</div>
+                                    @endif
+                                </div>
+                            @else
+                                <span style="color: #9ca3af; font-size: 13px;">-</span>
+                            @endif
+                        </td>
+                        <td>
                             <i class="dripicons-dots-3" style="cursor: pointer;"></i>
 									</td>
 								</tr>
 							@empty
 								<tr>
-                        <td colspan="5" style="text-align: center; padding: 40px; color: #6b7280;">
+                        <td colspan="6" style="text-align: center; padding: 40px; color: #6b7280;">
                             No funding requests found
                         </td>
 								</tr>
@@ -2327,7 +2345,9 @@
                      data-request-date="{{ $request->created_at->format('d M Y H:i') }}"
                      data-request-amount="{{ number_format((float) abs($request->amount), 2) }}"
                      data-request-currency="{{ $request->currency }}"
-                     data-request-status="{{ $request->status }}">
+                     data-request-status="{{ $request->status }}"
+                     data-request-payer-name="{{ $request->payer_name ?? '' }}"
+                     data-request-payer-email="{{ $request->payer_email ?? '' }}">
                     <div class="funding-card-header" onclick="toggleFundingCard(this)">
                         <span class="funding-card-id">{{ $request->reference ?? '#ORD-' . $request->id }}</span>
                         <svg class="funding-card-arrow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -2358,6 +2378,19 @@
                                 </span>
                             </span>
                         </div>
+                        @if($request->payer_name || $request->payer_email)
+                        <div class="funding-card-data-row">
+                            <span class="funding-card-label">Payer</span>
+                            <span class="funding-card-data">
+                                @if($request->payer_name)
+                                    <div style="font-weight: 500;">{{ $request->payer_name }}</div>
+                                @endif
+                                @if($request->payer_email)
+                                    <div style="font-size: 12px; color: #6b7280;">{{ $request->payer_email }}</div>
+                                @endif
+                            </span>
+                        </div>
+                        @endif
                         <div class="funding-card-actions-row">
                             <button type="button" class="funding-card-action-btn" onclick="event.stopPropagation(); toggleFundingCardActions(this)">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -2708,6 +2741,10 @@
                         <span class="funding-details-label">Status</span>
                         <span class="funding-details-value" id="detail-status">-</span>
                     </div>
+                    <div class="funding-details-row" id="detail-payer-row" style="display: none;">
+                        <span class="funding-details-label">Payer</span>
+                        <span class="funding-details-value" id="detail-payer">-</span>
+                    </div>
                 </div>
             </div>
             <div class="modal-footer">
@@ -2747,6 +2784,10 @@
                 <div class="funding-details-row">
                     <span class="funding-details-label">Status</span>
                     <span class="funding-details-value" id="detail-status-mobile">-</span>
+                </div>
+                <div class="funding-details-row" id="detail-payer-row-mobile" style="display: none;">
+                    <span class="funding-details-label">Payer</span>
+                    <span class="funding-details-value" id="detail-payer-mobile">-</span>
                 </div>
             </div>
         </div>
@@ -2869,6 +2910,8 @@ function viewFundingRequestDetails(linkElement) {
     const amount = card.getAttribute('data-request-amount');
     const currency = card.getAttribute('data-request-currency');
     const status = card.getAttribute('data-request-status');
+    const payerName = card.getAttribute('data-request-payer-name');
+    const payerEmail = card.getAttribute('data-request-payer-email');
     
     // Get status badge HTML
     let statusBadgeHtml = '';
@@ -2882,6 +2925,18 @@ function viewFundingRequestDetails(linkElement) {
         statusBadgeHtml = '<span class="status-badge">' + status.charAt(0).toUpperCase() + status.slice(1) + '</span>';
     }
     
+    // Get payer info HTML
+    let payerHtml = '';
+    if (payerName || payerEmail) {
+        payerHtml = '';
+        if (payerName) {
+            payerHtml += '<div style="font-weight: 500; margin-bottom: 4px;">' + payerName + '</div>';
+        }
+        if (payerEmail) {
+            payerHtml += '<div style="font-size: 13px; color: #6b7280;">' + payerEmail + '</div>';
+        }
+    }
+    
     // Check if mobile or desktop
     if (isMobile()) {
         // Populate mobile modal
@@ -2889,6 +2944,14 @@ function viewFundingRequestDetails(linkElement) {
         document.getElementById('detail-date-mobile').textContent = date;
         document.getElementById('detail-amount-mobile').textContent = currency + ' ' + amount;
         document.getElementById('detail-status-mobile').innerHTML = statusBadgeHtml;
+        
+        // Populate payer info
+        if (payerHtml) {
+            document.getElementById('detail-payer-mobile').innerHTML = payerHtml;
+            document.getElementById('detail-payer-row-mobile').style.display = 'flex';
+        } else {
+            document.getElementById('detail-payer-row-mobile').style.display = 'none';
+        }
         
         // Store request ID for download
         // document.getElementById('btn-download-receipt-mobile').setAttribute('data-request-id', requestId);
@@ -2901,6 +2964,14 @@ function viewFundingRequestDetails(linkElement) {
         document.getElementById('detail-date').textContent = date;
         document.getElementById('detail-amount').textContent = currency + ' ' + amount;
         document.getElementById('detail-status').innerHTML = statusBadgeHtml;
+        
+        // Populate payer info
+        if (payerHtml) {
+            document.getElementById('detail-payer').innerHTML = payerHtml;
+            document.getElementById('detail-payer-row').style.display = 'flex';
+        } else {
+            document.getElementById('detail-payer-row').style.display = 'none';
+        }
         
         // Store request ID for download
         // document.getElementById('btn-download-receipt-modal').setAttribute('data-request-id', requestId);
@@ -3172,20 +3243,45 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Handle copy link functionality
     $(document).on('click', '.btn-copy-link', function(){
-        // Generate a sample funding request link (you can customize this)
-        const amount = $(this).closest('.modal-content, .mobile-bottom-sheet-content').find('.form-input-fund').val() || '0';
+        const container = $(this).closest('.modal-content, .mobile-bottom-sheet-content');
+        
+        // Check which tab is active
+        const activeTab = container.find('.tab-button.active').data('tab');
+        const amountInput = container.find('.form-input-fund');
+        const amount = amountInput.val();
+        
+        // Get tenant ID from PHP
+        const tenantId = '{{ tenant()->id ?? "" }}';
+        if (!tenantId) {
+            alert('Unable to generate link: Tenant not found');
+            return;
+        }
+        
         const baseUrl = window.location.origin;
-        const fundingLink = `${baseUrl}/wallet/fund-request?amount=${amount}`;
+        let fundingLink;
+        
+        if (activeTab === 'fixed') {
+            // Fixed amount: require amount to be entered
+            if (!amount || parseFloat(amount) < 0.5) {
+                alert('Please enter a valid amount (minimum 0.50) before copying the link.');
+                amountInput.focus();
+                return;
+            }
+            fundingLink = `${baseUrl}/wallet/fund/${tenantId}?amount=${amount}`;
+        } else {
+            // Free input: no amount in URL, user will enter it on the page
+            fundingLink = `${baseUrl}/wallet/fund/${tenantId}`;
+        }
 
         // Copy to clipboard
+        const btn = $(this);
+        const originalText = btn.html();
+        
         navigator.clipboard.writeText(fundingLink).then(function() {
-            // Show success feedback (you can customize this)
-            const btn = $(this).find('.btn-copy-link');
-            const originalText = btn.text();
-            btn.text('Copied!').prop('disabled', true);
-
+            // Show success feedback
+            btn.html('Copied!').prop('disabled', true);
             setTimeout(function() {
-                btn.text(originalText).prop('disabled', false);
+                btn.html(originalText).prop('disabled', false);
             }, 2000);
         }.bind(this)).catch(function(err) {
             console.error('Failed to copy: ', err);
@@ -3198,12 +3294,9 @@ document.addEventListener('DOMContentLoaded', function() {
             document.body.removeChild(textArea);
 
             // Show success feedback
-            const btn = $(this).find('.btn-copy-link');
-            const originalText = btn.text();
-            btn.text('Copied!').prop('disabled', true);
-
+            btn.html('Copied!').prop('disabled', true);
             setTimeout(function() {
-                btn.text(originalText).prop('disabled', false);
+                btn.html(originalText).prop('disabled', false);
             }, 2000);
         }.bind(this));
     });
