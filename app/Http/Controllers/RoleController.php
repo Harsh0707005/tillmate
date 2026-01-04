@@ -65,7 +65,7 @@ class RoleController extends Controller
         return redirect('role')->with('message', __('db.Data updated successfully'));
     }
 
-    public function permission($id)
+    public function permission(Request $request, $id)
     {
         if(Auth::user()->role_id <= 2) {
             $lims_role_data = Roles::find($id);
@@ -74,6 +74,12 @@ class RoleController extends Controller
                 $all_permission[] = $permission->name;
             if(empty($all_permission))
                 $all_permission[] = 'dummy text';
+
+            // If it's an AJAX request, return only the form content
+            if($request->ajax() || $request->wantsJson()) {
+                return view('backend.role.permission_content', compact('lims_role_data', 'all_permission'));
+            }
+
             return view('backend.role.permission', compact('lims_role_data', 'all_permission'));
         }
         else

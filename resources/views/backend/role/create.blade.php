@@ -207,14 +207,12 @@
                                     </svg>
                                     <span>{{__('db.edit')}}</span>
                                 </div>
-                                <div class="role-action-menu-option">
-                                    <a href="{{ route('role.permission', ['id' => $role->id]) }}" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: inherit;">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                            <path d="M8 2C6.34315 2 5 3.34315 5 5C5 6.65685 6.34315 8 8 8C9.65685 8 11 6.65685 11 5C11 3.34315 9.65685 2 8 2Z" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
-                                            <path d="M3 14C3 11.7909 5.23858 10 8 10C10.7614 10 13 11.7909 13 14" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
-                                        </svg>
-                                        <span>{{__('db.Change Permission')}}</span>
-                                    </a>
+                                <div class="role-action-menu-option role-action-permission" data-role-id="{{$role->id}}" data-role-name="{{$role->name}}">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M8 2C6.34315 2 5 3.34315 5 5C5 6.65685 6.34315 8 8 8C9.65685 8 11 6.65685 11 5C11 3.34315 9.65685 2 8 2Z" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M3 14C3 11.7909 5.23858 10 8 10C10.7614 10 13 11.7909 13 14" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <span>{{__('db.Change Permission')}}</span>
                                 </div>
                                 @if($role->id > 2 && $role->id != 5)
                                 <div class="role-action-menu-option role-action-delete" data-role-id="{{$role->id}}" data-href="{{route('role.destroy', $role->id)}}" data-role-name="{{$role->name}}">
@@ -373,6 +371,37 @@
 		    </div>
 		  </div>
 	</div>
+</div>
+
+<!-- Permission Modal -->
+<div id="permissionModal" tabindex="-1" role="dialog" aria-labelledby="permissionModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="permissionModalLabel" class="modal-title">{{__('db.Group Permission')}}</h5>
+                <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                    <span aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+            <div class="modal-body" id="permission-modal-content">
+                <div class="text-center">
+                    <div class="spinner-border" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer permission-modal-footer">
+                <button type="button" id="permission-submit-btn" class="btn btn-primary permission-submit-btn">
+                    Submit
+                </button>
+            </div>
+        </div>
+    </div>
 </div>
 
 @endsection
@@ -1359,6 +1388,145 @@
         outline: none;
         box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
     }
+
+    /* Permission Modal Styles */
+    #permissionModal .modal-dialog {
+        max-width: 90%;
+        margin: 1.75rem auto;
+        display: flex;
+        flex-direction: column;
+        max-height: calc(100vh - 3.5rem);
+    }
+
+    #permissionModal .modal-content {
+        display: flex;
+        flex-direction: column;
+        max-height: 100%;
+        overflow: hidden;
+    }
+
+    #permissionModal .modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    #permissionModal .modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    #permissionModal .modal-header .close {
+        width: 20px;
+        height: 20px;
+        aspect-ratio: 1/1;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        opacity: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #permissionModal .permission-table {
+        margin-bottom: 0;
+    }
+
+    #permissionModal .permission-table th {
+        background-color: #f8f9fa;
+        font-weight: 600;
+        padding: 12px;
+    }
+
+    #permissionModal .permission-table td {
+        padding: 10px 12px;
+        vertical-align: middle;
+    }
+
+    #permissionModal .checkbox {
+        display: inline-block;
+        margin: 0;
+    }
+
+    #permissionModal .form-group {
+        margin-top: 20px;
+        padding: 0 15px;
+    }
+
+    /* Permission Modal Footer */
+    #permissionModal .permission-modal-footer {
+        display: flex;
+        padding: 24px;
+        justify-content: center;
+        align-items: center;
+        align-self: stretch;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        position: sticky;
+        bottom: 0;
+        z-index: 10;
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    #permissionModal .permission-submit-btn {
+        display: flex;
+        width: 100%;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 12px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    #permissionModal .permission-submit-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    #permissionModal .permission-submit-btn:active {
+        background: #1a5bc4;
+        box-shadow: 0 0 0 1px #164fa0, 0 0 0 2px #0c4088, 0 3px 1px 0 rgba(16, 24, 40, 0.1);
+    }
+
+    #permissionModal .permission-submit-btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
+    }
+
+    /* Permission Modal Body - Add padding bottom to account for sticky footer */
+    #permissionModal .modal-body {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        padding: 24px;
+        padding-bottom: 20px;
+    }
 </style>
 @endpush
 
@@ -1576,6 +1744,91 @@
                 $('body').append(form);
                 form.submit();
             }
+        });
+
+        // Change Permission Handler
+        $(document).on('click', '.role-action-permission', function() {
+            var roleId = $(this).data('role-id');
+            var roleName = $(this).data('role-name');
+
+            // Update modal title
+            $('#permissionModalLabel').text(roleName + ' ' + '{{__("db.Group Permission")}}');
+
+            // Show loading spinner
+            $('#permission-modal-content').html('<div class="text-center"><div class="spinner-border" role="status"><span class="sr-only">Loading...</span></div></div>');
+
+            // Hide footer button while loading
+            $('.permission-modal-footer').hide();
+
+            // Close action menu
+            $('.role-action-menu-dropdown').removeClass('show');
+
+            // Open modal
+            $('#permissionModal').modal('show');
+
+            // Load permissions via AJAX
+            $.get("role/permission/" + roleId, function(data) {
+                $('#permission-modal-content').html(data);
+
+                // Show footer button after content is loaded
+                $('.permission-modal-footer').show();
+
+                // Reinitialize select all checkbox
+                $("#select_all").on("change", function() {
+                    if ($(this).is(':checked')) {
+                        $("#permission-modal-content tbody input[type='checkbox']").prop('checked', true);
+                    }
+                    else {
+                        $("#permission-modal-content tbody input[type='checkbox']").prop('checked', false);
+                    }
+                });
+
+                // Handle form submission via AJAX (from footer button or form submit)
+                function submitPermissionForm() {
+                    var form = $('#permission-form');
+                    if (form.length === 0) {
+                        alert('Form not found');
+                        return;
+                    }
+
+                    var formData = form.serialize();
+
+                    $.ajax({
+                        url: form.attr('action'),
+                        method: 'POST',
+                        data: formData,
+                        success: function(response) {
+                            $('#permissionModal').modal('hide');
+                            if(response.success) {
+                                alert(response.message || 'Permissions updated successfully');
+                            }
+                        },
+                        error: function(xhr) {
+                            var errorMsg = 'Failed to update permissions';
+                            if(xhr.responseJSON && xhr.responseJSON.message) {
+                                errorMsg = xhr.responseJSON.message;
+                            }
+                            alert(errorMsg);
+                        }
+                    });
+                }
+
+                // Handle form submission from form itself
+                $('#permission-form').on('submit', function(e) {
+                    e.preventDefault();
+                    submitPermissionForm();
+                });
+
+                // Handle footer button click
+                $('#permission-submit-btn').off('click').on('click', function(e) {
+                    e.preventDefault();
+                    submitPermissionForm();
+                });
+            }).fail(function() {
+                $('#permission-modal-content').html('<div class="alert alert-danger">Failed to load permissions. Please try again.</div>');
+                // Hide footer button on error
+                $('.permission-modal-footer').hide();
+            });
         });
 
         $.ajaxSetup({
