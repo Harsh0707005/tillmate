@@ -81,6 +81,261 @@
         background: #e5e7eb;
         color: #000;
     }
+
+    /* Fund My Business Modal Styles */
+    .fund-business-modal .modal-dialog {
+        max-width: 656px;
+        margin: 1.75rem auto;
+    }
+
+    .fund-business-modal .modal-content {
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .fund-business-modal .modal-header {
+        border-bottom: 1px solid #e5e7eb;
+        padding: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+    }
+
+    .fund-business-modal .modal-title {
+        flex: 1 0 0;
+        color: #030712;
+        font-family: Geist;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    .fund-business-modal .close {
+        width: 20px;
+        height: 20px;
+        padding: 0;
+        margin: 0;
+        background: none;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #030712;
+    }
+
+    .fund-business-modal .close:hover {
+        opacity: 0.7;
+    }
+
+    .fund-business-modal .modal-body {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        align-self: stretch;
+    }
+
+    .fund-business-modal .modal-footer {
+        border-top: 1px solid #e5e7eb;
+        padding: 24px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        align-self: stretch;
+    }
+
+    .tab-selector {
+        display: flex;
+        padding: 4px;
+        align-items: center;
+        gap: 4px;
+        align-self: stretch;
+        border-radius: 8px;
+        background: #f3f4f6;
+    }
+
+    .tab-button {
+        display: flex;
+        padding: 8px 12px;
+        justify-content: center;
+        align-items: center;
+        gap: 2px;
+        flex: 1 0 0;
+        border-radius: 6px;
+        border: 1px solid #f5f5f5;
+        opacity: 0.8;
+        background: #f3f3f3;
+        color: #030712;
+        font-family: Geist;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .tab-button.active {
+        opacity: 1;
+        border-color: #f5f5f5;
+        background: #fff;
+        color: #030712;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.10);
+    }
+
+    .tab-button:hover:not(.active) {
+        opacity: 1;
+        background: #f9fafb;
+    }
+
+    .info-banner-fund {
+        display: flex;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 4px;
+        background: #f3f3f3;
+        flex: 1 0 0;
+        color: #434343;
+        font-family: Geist;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.14px;
+    }
+
+    .form-group-fund {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        align-self: stretch;
+    }
+
+    .form-label-fund {
+        display: flex;
+        height: 21px;
+        flex-direction: column;
+        justify-content: center;
+        align-self: stretch;
+        color: #030712;
+        font-family: "Public Sans";
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.14px;
+        margin: 0;
+    }
+
+    .form-input-fund {
+        display: flex;
+        height: 48px;
+        padding: 8px 12px;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-radius: 10px;
+        border: 1px solid #e5e7eb;
+        background: #fff;
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+        color: #6a7282;
+        font-family: Geist;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        width: 100%;
+    }
+
+    .form-input-fund:focus {
+        outline: none;
+        border-color: #2563eb;
+    }
+
+    .form-input-fund::placeholder {
+        color: #6a7282;
+    }
+
+    .btn-share-via {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+        border-radius: 12px;
+        border: 1px solid #e5e7eb;
+        background: #fff;
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        color: #030712;
+        text-align: center;
+        font-family: Geist;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .btn-share-via:hover {
+        background: #f9fafb;
+    }
+
+    .btn-copy-link {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+        border-radius: 12px;
+        border: none;
+        background: #2d71f8;
+        color: #fff;
+        text-align: center;
+        font-family: Geist;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .btn-copy-link:hover:not(:disabled) {
+        background: #2563eb;
+    }
+
+    .btn-copy-link:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .btn-icon {
+        display: flex;
+        width: 20px;
+        height: 20px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
     
     .btn-add-balance {
         background: #2563eb;
@@ -1707,6 +1962,53 @@
             width: 100%;
             box-sizing: border-box;
         }
+
+        /* Fund My Business Modal Mobile Styles */
+        .fund-business-modal .modal-dialog,
+        .fund-business-modal .modal-content {
+            max-width: 95%;
+            margin: 10px auto;
+        }
+
+        .fund-business-modal .modal-header,
+        .fund-business-modal .modal-body,
+        .fund-business-modal .modal-footer {
+            padding: 16px;
+        }
+
+        .fund-business-modal .modal-footer {
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .fund-business-modal .btn-share-via,
+        .fund-business-modal .btn-copy-link {
+            width: 100%;
+        }
+
+        .mobile-bottom-sheet .tab-selector {
+            margin-bottom: 16px;
+        }
+
+        .mobile-bottom-sheet .info-banner-fund {
+            margin-bottom: 16px;
+        }
+
+        .mobile-bottom-sheet .form-group-fund {
+            margin-bottom: 16px;
+        }
+
+        .mobile-bottom-sheet .mobile-bottom-sheet-footer {
+            gap: 8px;
+        }
+
+        .mobile-bottom-sheet .mobile-bottom-sheet-btn-secondary,
+        .mobile-bottom-sheet .mobile-bottom-sheet-btn-primary {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
     }
     
     @media (max-width: 480px) {
@@ -1761,7 +2063,7 @@
     <span style="color: #6a7282;">›</span>
     <a href="{{ route('wallet.index') }}">DIGITAL WALLET</a>
     <span style="color: #6a7282;">›</span>
-    <span class="active">WALLET OVERVIEW</span>
+    <span class="active">Wallet Overview</span>
 </div>
 
 <div class="container-fluid">
@@ -2274,6 +2576,110 @@
     </div>
 </div>
 
+<!-- Fund My Business Modal - Desktop -->
+<div id="fund-business-modal" tabindex="-1" role="dialog" aria-labelledby="fundBusinessLabel" aria-hidden="true" class="modal fade fund-business-modal text-left">
+    <div role="document" class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="fundBusinessLabel" class="modal-title">Fund My Business</h5>
+                <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Tab Selector -->
+                <div class="tab-selector">
+                    <button type="button" class="tab-button active" data-tab="fixed">Fixed Amounts</button>
+                    <button type="button" class="tab-button" data-tab="free">Free Inputs</button>
+                </div>
+
+                <!-- Info Banner -->
+                <div class="info-banner-fund">
+                    Funds will be converted to Store Credit and cannot be withdrawn.
+                </div>
+
+                <!-- Amount Input -->
+                <div class="form-group-fund">
+                    <label class="form-label-fund">Amount</label>
+                    <input
+                        type="number"
+                        class="form-input-fund"
+                        placeholder="Specify the amount you would like to request to your store credits"
+                        min="0.01"
+                        step="0.01"
+                    >
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-share-via">
+                    Share via ...
+                </button>
+                <button type="button" class="btn-copy-link">
+                    <div class="btn-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M9.11046 10.826C8.79843 10.5536 8.32464 10.5857 8.05222 10.8977C7.77981 11.2098 7.81192 11.6835 8.12396 11.956L8.61721 11.391L9.11046 10.826ZM14.1665 11.391L14.6597 11.956C14.6725 11.9448 14.6848 11.9333 14.6968 11.9213L14.1665 11.391ZM9.47917 3.91917C9.18319 4.20894 9.17816 4.68379 9.46793 4.97977C9.75771 5.27575 10.2326 5.28078 10.5285 4.991L10.0039 4.45509L9.47917 3.91917ZM10.8972 9.18263C11.2093 9.45505 11.6831 9.42293 11.9555 9.1109C12.2279 8.79887 12.1958 8.32509 11.8837 8.05267L11.3905 8.61765L10.8972 9.18263ZM5.84124 8.61765L5.34799 8.05267C5.33524 8.0638 5.32287 8.07536 5.3109 8.08733L5.84124 8.61765ZM10.5285 16.0895C10.8245 15.7997 10.8295 15.3249 10.5398 15.0289C10.25 14.7329 9.77514 14.7279 9.47917 15.0177L10.0039 15.5536L10.5285 16.0895ZM8.61721 11.391L8.12396 11.956C9.99601 13.5903 12.7877 13.5903 14.6597 11.956L14.1665 11.391L13.6732 10.826C12.3663 11.967 10.4174 11.967 9.11046 10.826L8.61721 11.391ZM14.1665 11.391L14.6968 11.9213L16.0834 10.5347L15.5531 10.0043L15.0228 9.47401L13.6361 10.8607L14.1665 11.391ZM15.5531 10.0043L16.089 10.529C17.8814 8.69823 17.8659 5.76569 16.0542 3.95398L15.5239 4.48431L14.9935 5.01464C16.2239 6.24495 16.2344 8.23639 15.0172 9.47965L15.5531 10.0043ZM15.5239 4.48431L16.0542 3.95398C14.2425 2.14227 11.31 2.12675 9.47917 3.91917L10.0039 4.45509L10.5285 4.991C11.7718 3.77379 13.7632 3.78434 14.9935 5.01464L15.5239 4.48431ZM11.3905 8.61765L11.8837 8.05267C10.0117 6.41829 7.22005 6.41829 5.34799 8.05267L5.84124 8.61765L6.33449 9.18263C7.64142 8.04164 9.59032 8.04164 10.8972 9.18263L11.3905 8.61765ZM5.84124 8.61765L5.3109 8.08733L3.92426 9.47402L4.4546 10.0043L4.98494 10.5347L6.37158 9.14797L5.84124 8.61765ZM4.4546 10.0043L3.91868 9.47965C2.12626 11.3104 2.14179 14.243 3.9535 16.0547L4.48383 15.5244L5.01416 14.994C3.78385 13.7637 3.77331 11.7723 4.99051 10.529L4.4546 10.0043ZM4.48383 15.5244L3.9535 16.0547C5.7652 17.8664 8.69774 17.8819 10.5285 16.0895L10.0039 15.5536L9.47917 15.0177C8.2359 16.2349 6.24446 16.2243 5.01416 14.994L4.48383 15.5244Z" fill="white"/>
+                        </svg>
+                    </div>
+                    Copy Link
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Fund My Business Modal - Mobile Bottom Sheet -->
+<div class="mobile-bottom-sheet" id="fund-business-mobile">
+    <div class="mobile-bottom-sheet-overlay"></div>
+    <div class="mobile-bottom-sheet-content">
+        <div class="mobile-bottom-sheet-header">
+            <h3 class="mobile-bottom-sheet-title">Fund My Business</h3>
+            <button type="button" class="mobile-bottom-sheet-close" aria-label="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-bottom-sheet-body">
+            <!-- Tab Selector -->
+            <div class="tab-selector">
+                <button type="button" class="tab-button active" data-tab="fixed">Fixed Amounts</button>
+                <button type="button" class="tab-button" data-tab="free">Free Inputs</button>
+            </div>
+
+            <!-- Info Banner -->
+            <div class="info-banner-fund">
+                Funds will be converted to Store Credit and cannot be withdrawn.
+            </div>
+
+            <!-- Amount Input -->
+            <div class="form-group-fund">
+                <label class="form-label-fund">Amount</label>
+                <input
+                    type="number"
+                    class="form-input-fund"
+                    placeholder="Specify the amount you would like to request to your store credits"
+                    min="0.01"
+                    step="0.01"
+                >
+            </div>
+        </div>
+        <div class="mobile-bottom-sheet-footer">
+            <button type="button" class="mobile-bottom-sheet-btn-secondary">Share via ...</button>
+            <button type="button" class="mobile-bottom-sheet-btn-primary">
+                <div class="btn-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M9.11046 10.826C8.79843 10.5536 8.32464 10.5857 8.05222 10.8977C7.77981 11.2098 7.81192 11.6835 8.12396 11.956L8.61721 11.391L9.11046 10.826ZM14.1665 11.391L14.6597 11.956C14.6725 11.9448 14.6848 11.9333 14.6968 11.9213L14.1665 11.391ZM9.47917 3.91917C9.18319 4.20894 9.17816 4.68379 9.46793 4.97977C9.75771 5.27575 10.2326 5.28078 10.5285 4.991L10.0039 4.45509L9.47917 3.91917ZM10.8972 9.18263C11.2093 9.45505 11.6831 9.42293 11.9555 9.1109C12.2279 8.79887 12.1958 8.32509 11.8837 8.05267L11.3905 8.61765L10.8972 9.18263ZM5.84124 8.61765L5.34799 8.05267C5.33524 8.0638 5.32287 8.07536 5.3109 8.08733L5.84124 8.61765ZM10.5285 16.0895C10.8245 15.7997 10.8295 15.3249 10.5398 15.0289C10.25 14.7329 9.77514 14.7279 9.47917 15.0177L10.0039 15.5536L10.5285 16.0895ZM8.61721 11.391L8.12396 11.956C9.99601 13.5903 12.7877 13.5903 14.6597 11.956L14.1665 11.391L13.6732 10.826C12.3663 11.967 10.4174 11.967 9.11046 10.826L8.61721 11.391ZM14.1665 11.391L14.6968 11.9213L16.0834 10.5347L15.5531 10.0043L15.0228 9.47401L13.6361 10.8607L14.1665 11.391ZM15.5531 10.0043L16.089 10.529C17.8814 8.69823 17.8659 5.76569 16.0542 3.95398L15.5239 4.48431L14.9935 5.01464C16.2239 6.24495 16.2344 8.23639 15.0172 9.47965L15.5531 10.0043ZM15.5239 4.48431L16.0542 3.95398C14.2425 2.14227 11.31 2.12675 9.47917 3.91917L10.0039 4.45509L10.5285 4.991C11.7718 3.77379 13.7632 3.78434 14.9935 5.01464L15.5239 4.48431ZM11.3905 8.61765L11.8837 8.05267C10.0117 6.41829 7.22005 6.41829 5.34799 8.05267L5.84124 8.61765L6.33449 9.18263C7.64142 8.04164 9.59032 8.04164 10.8972 9.18263L11.3905 8.61765ZM5.84124 8.61765L5.3109 8.08733L3.92426 9.47402L4.4546 10.0043L4.98494 10.5347L6.37158 9.14797L5.84124 8.61765ZM4.4546 10.0043L3.91868 9.47965C2.12626 11.3104 2.14179 14.243 3.9535 16.0547L4.48383 15.5244L5.01416 14.994C3.78385 13.7637 3.77331 11.7723 4.99051 10.529L4.4546 10.0043ZM4.48383 15.5244L3.9535 16.0547C5.7652 17.8664 8.69774 17.8819 10.5285 16.0895L10.0039 15.5536L9.47917 15.0177C8.2359 16.2349 6.24446 16.2243 5.01416 14.994L4.48383 15.5244Z" fill="white"/>
+                    </svg>
+                </div>
+                Copy Link
+            </button>
+        </div>
+    </div>
+</div>
+
 <!-- Funding Request Details Modal - Desktop -->
 <div id="funding-request-details-modal" tabindex="-1" role="dialog" aria-labelledby="fundingRequestDetailsLabel" aria-hidden="true" class="modal fade wallet-modal text-left funding-details-modal-desktop">
     <div role="document" class="modal-dialog">
@@ -2738,6 +3144,74 @@ document.addEventListener('DOMContentLoaded', function() {
         e.preventDefault();
         resetWalletTopupForm();
         closeMobileBottomSheet('wallet-topup-mobile');
+    });
+
+    // Handle Fund My Business button
+    $(document).on('click', '.btn-fund-business', function(e){
+        e.preventDefault();
+
+        // Check if mobile
+        if (window.innerWidth <= 768) {
+            openMobileBottomSheet('fund-business-mobile');
+        } else {
+            $('#fund-business-modal').modal('show');
+        }
+    });
+
+    // Handle tab switching in fund business modal
+    $(document).on('click', '.tab-button', function(){
+        const tab = $(this).data('tab');
+
+        // Update active tab
+        $(this).siblings('.tab-button').removeClass('active');
+        $(this).addClass('active');
+
+        // For now, just log the tab change - can be extended for different functionality
+        console.log('Switched to tab:', tab);
+    });
+
+    // Handle copy link functionality
+    $(document).on('click', '.btn-copy-link', function(){
+        // Generate a sample funding request link (you can customize this)
+        const amount = $(this).closest('.modal-content, .mobile-bottom-sheet-content').find('.form-input-fund').val() || '0';
+        const baseUrl = window.location.origin;
+        const fundingLink = `${baseUrl}/wallet/fund-request?amount=${amount}`;
+
+        // Copy to clipboard
+        navigator.clipboard.writeText(fundingLink).then(function() {
+            // Show success feedback (you can customize this)
+            const btn = $(this).find('.btn-copy-link');
+            const originalText = btn.text();
+            btn.text('Copied!').prop('disabled', true);
+
+            setTimeout(function() {
+                btn.text(originalText).prop('disabled', false);
+            }, 2000);
+        }.bind(this)).catch(function(err) {
+            console.error('Failed to copy: ', err);
+            // Fallback for older browsers
+            const textArea = document.createElement('textarea');
+            textArea.value = fundingLink;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+
+            // Show success feedback
+            const btn = $(this).find('.btn-copy-link');
+            const originalText = btn.text();
+            btn.text('Copied!').prop('disabled', true);
+
+            setTimeout(function() {
+                btn.text(originalText).prop('disabled', false);
+            }, 2000);
+        }.bind(this));
+    });
+
+    // Handle share via functionality (placeholder)
+    $(document).on('click', '.btn-share-via, .mobile-bottom-sheet-btn-secondary', function(){
+        // Placeholder for share functionality - you can implement actual sharing here
+        alert('Share functionality will be implemented here');
     });
 
     // Unified payment handler for both desktop and mobile
