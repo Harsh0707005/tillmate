@@ -82,11 +82,48 @@ class RoleController extends Controller
 
     public function setPermission(Request $request)
     {
-        // return dd($request->all());
-        if(!env('USER_VERIFIED'))
-            return redirect()->back()->with('not_permitted', __('db.This feature is disable for demo!'));
+        // Debug: log the request data
+        \Log::info('setPermission request data:', $request->all());
 
-        $role = Role::firstOrCreate(['id' => $request['role_id']]);
+        if(!env('USER_VERIFIED')) {
+            \Log::warning('Permission update blocked - USER_VERIFIED is false');
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => __('db.This feature is disable for demo!')
+                ], 403);
+            }
+            return redirect()->back()->with('not_permitted', __('db.This feature is disable for demo!'));
+        }
+
+        // Get the role data from Roles model and find corresponding Spatie role
+        $lims_role_data = Roles::find($request['role_id']);
+        if (!$lims_role_data) {
+            \Log::error('Role not found with ID: ' . $request['role_id']);
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => __('db.Role not found')
+                ], 404);
+            }
+            return redirect()->back()->with('not_permitted', __('db.Role not found'));
+        }
+
+        \Log::info('Found role:', ['id' => $lims_role_data->id, 'name' => $lims_role_data->name]);
+
+        // Find the Spatie role by name
+        try {
+            $role = Role::findByName($lims_role_data->name);
+        } catch (\Exception $e) {
+            \Log::error('Spatie role not found with name: ' . $lims_role_data->name . ' - Error: ' . $e->getMessage());
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Role not found in permission system'
+                ], 404);
+            }
+            return redirect()->back()->with('not_permitted', 'Role not found in permission system');
+        }
 
         if($request->has('revenue_profit_summary')){
             $permission = Permission::firstOrCreate(['name' => 'revenue_profit_summary']);
@@ -1316,6 +1353,16 @@ class RoleController extends Controller
         }
 
         cache()->forget('permissions');
+
+        \Log::info('Permissions updated successfully for role: ' . $lims_role_data->name);
+
+        // Check if this is an AJAX request
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => __('db.Data updated successfully')
+            ]);
+        }
 
         return redirect('role')->with('message', __('db.Permission updated successfully'));
     }
