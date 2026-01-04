@@ -296,6 +296,10 @@
         background: #f9fafb;
     }
 
+    .share-option:hover {
+        background: #f9fafb !important;
+    }
+
     .btn-copy-link {
         display: flex;
         height: 48px;
@@ -2634,22 +2638,52 @@
                     Funds will be converted to Store Credit and cannot be withdrawn.
                 </div>
 
-                <!-- Amount Input -->
-                <div class="form-group-fund">
+                <!-- Amount Input (only shown for Fixed Amounts tab) -->
+                <div class="form-group-fund" id="amount-input-group">
                     <label class="form-label-fund">Amount</label>
                     <input
                         type="number"
                         class="form-input-fund"
+                        id="fund-amount-input"
                         placeholder="Specify the amount you would like to request to your store credits"
                         min="0.01"
                         step="0.01"
                     >
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-share-via">
-                    Share via ...
-                </button>
+            <div class="modal-footer" style="position: relative;">
+                <div style="position: relative;">
+                    <button type="button" class="btn-share-via" id="btn-share-via-desktop">
+                        Share via ...
+                    </button>
+                    <div id="share-menu-desktop" style="display: none; position: absolute; bottom: 100%; left: 0; margin-bottom: 8px; background: white; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); z-index: 1000; min-width: 200px; padding: 8px;">
+                        <a href="#" class="share-option" data-platform="email" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #030712; text-decoration: none; border-bottom: 1px solid #e5e7eb; transition: background 0.2s;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M2.5 6.66667L9.0755 11.0504C9.63533 11.4236 10.3647 11.4236 10.9245 11.0504L17.5 6.66667M4.16667 15H15.8333C16.7538 15 17.5 14.2538 17.5 13.3333V6.66667C17.5 5.74619 16.7538 5 15.8333 5H4.16667C3.24619 5 2.5 5.74619 2.5 6.66667V13.3333C2.5 14.2538 3.24619 15 4.16667 15Z" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Email</span>
+                        </a>
+                        <a href="#" class="share-option" data-platform="whatsapp" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #030712; text-decoration: none; border-bottom: 1px solid #e5e7eb; transition: background 0.2s;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M16.25 3.75L3.75 16.25L7.5 20L16.25 11.25M16.25 3.75L13.75 1.25M16.25 3.75L18.75 6.25" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>WhatsApp</span>
+                        </a>
+                        <a href="#" class="share-option" data-platform="facebook" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #030712; text-decoration: none; border-bottom: 1px solid #e5e7eb; transition: background 0.2s;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 18.3333C14.6024 18.3333 18.3333 14.6024 18.3333 10C18.3333 5.39763 14.6024 1.66667 10 1.66667C5.39763 1.66667 1.66667 5.39763 1.66667 10C1.66667 14.6024 5.39763 18.3333 10 18.3333Z" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M10 6.66667V13.3333M6.66667 10H13.3333" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Facebook</span>
+                        </a>
+                        <a href="#" class="share-option" data-platform="twitter" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #030712; text-decoration: none; transition: background 0.2s;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M18.3333 2.5L11.6667 9.16667M18.3333 2.5L12.5 18.3333L9.16667 11.6667L1.66667 18.3333L3.33333 10.8333L10.8333 3.33333L18.3333 2.5Z" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Twitter</span>
+                        </a>
+                    </div>
+                </div>
                 <button type="button" class="btn-copy-link">
                     <div class="btn-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -2687,20 +2721,50 @@
                 Funds will be converted to Store Credit and cannot be withdrawn.
             </div>
 
-            <!-- Amount Input -->
-            <div class="form-group-fund">
+            <!-- Amount Input (only shown for Fixed Amounts tab) -->
+            <div class="form-group-fund" id="amount-input-group-mobile">
                 <label class="form-label-fund">Amount</label>
                 <input
                     type="number"
                     class="form-input-fund"
+                    id="fund-amount-input-mobile"
                     placeholder="Specify the amount you would like to request to your store credits"
                     min="0.01"
                     step="0.01"
                 >
             </div>
         </div>
-        <div class="mobile-bottom-sheet-footer">
-            <button type="button" class="mobile-bottom-sheet-btn-secondary">Share via ...</button>
+        <div class="mobile-bottom-sheet-footer" style="position: relative;">
+            <div style="position: relative; flex: 1;">
+                <button type="button" class="mobile-bottom-sheet-btn-secondary" id="btn-share-via-mobile">Share via ...</button>
+                <div id="share-menu-mobile" style="display: none; position: absolute; bottom: 100%; left: 0; margin-bottom: 8px; background: white; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); z-index: 1000; min-width: 200px; padding: 8px; width: 100%;">
+                    <a href="#" class="share-option" data-platform="email" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #030712; text-decoration: none; border-bottom: 1px solid #e5e7eb; transition: background 0.2s;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M2.5 6.66667L9.0755 11.0504C9.63533 11.4236 10.3647 11.4236 10.9245 11.0504L17.5 6.66667M4.16667 15H15.8333C16.7538 15 17.5 14.2538 17.5 13.3333V6.66667C17.5 5.74619 16.7538 5 15.8333 5H4.16667C3.24619 5 2.5 5.74619 2.5 6.66667V13.3333C2.5 14.2538 3.24619 15 4.16667 15Z" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Email</span>
+                    </a>
+                    <a href="#" class="share-option" data-platform="whatsapp" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #030712; text-decoration: none; border-bottom: 1px solid #e5e7eb; transition: background 0.2s;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M16.25 3.75L3.75 16.25L7.5 20L16.25 11.25M16.25 3.75L13.75 1.25M16.25 3.75L18.75 6.25" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>WhatsApp</span>
+                    </a>
+                    <a href="#" class="share-option" data-platform="facebook" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #030712; text-decoration: none; border-bottom: 1px solid #e5e7eb; transition: background 0.2s;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 18.3333C14.6024 18.3333 18.3333 14.6024 18.3333 10C18.3333 5.39763 14.6024 1.66667 10 1.66667C5.39763 1.66667 1.66667 5.39763 1.66667 10C1.66667 14.6024 5.39763 18.3333 10 18.3333Z" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M10 6.66667V13.3333M6.66667 10H13.3333" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Facebook</span>
+                    </a>
+                    <a href="#" class="share-option" data-platform="twitter" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #030712; text-decoration: none; transition: background 0.2s;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M18.3333 2.5L11.6667 9.16667M18.3333 2.5L12.5 18.3333L9.16667 11.6667L1.66667 18.3333L3.33333 10.8333L10.8333 3.33333L18.3333 2.5Z" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Twitter</span>
+                    </a>
+                </div>
+            </div>
             <button type="button" class="mobile-bottom-sheet-btn-primary">
                 <div class="btn-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -3229,32 +3293,65 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    // Initialize modal state when opened
+    $(document).on('shown.bs.modal', '#fund-business-modal', function(){
+        const container = $(this);
+        const activeTab = container.find('.tab-button.active').data('tab');
+        const amountGroup = container.find('#amount-input-group');
+        if (activeTab === 'free') {
+            amountGroup.hide();
+        } else {
+            amountGroup.show();
+        }
+    });
+
+    // Initialize mobile modal state when opened
+    $(document).on('click', '.btn-fund-business', function(){
+        setTimeout(function(){
+            const mobileModal = $('#fund-business-mobile');
+            if (mobileModal.hasClass('show')) {
+                const activeTab = mobileModal.find('.tab-button.active').data('tab');
+                const amountGroup = mobileModal.find('#amount-input-group-mobile');
+                if (activeTab === 'free') {
+                    amountGroup.hide();
+                } else {
+                    amountGroup.show();
+                }
+            }
+        }, 100);
+    });
+
     // Handle tab switching in fund business modal
     $(document).on('click', '.tab-button', function(){
         const tab = $(this).data('tab');
+        const container = $(this).closest('.modal-content, .mobile-bottom-sheet-content');
 
         // Update active tab
         $(this).siblings('.tab-button').removeClass('active');
         $(this).addClass('active');
 
-        // For now, just log the tab change - can be extended for different functionality
-        console.log('Switched to tab:', tab);
+        // Show/hide amount input based on tab
+        const amountGroup = container.find('#amount-input-group, #amount-input-group-mobile');
+        if (tab === 'free') {
+            // Hide amount input for free input tab
+            amountGroup.hide();
+        } else {
+            // Show amount input for fixed amount tab
+            amountGroup.show();
+        }
     });
 
-    // Handle copy link functionality
-    $(document).on('click', '.btn-copy-link', function(){
-        const container = $(this).closest('.modal-content, .mobile-bottom-sheet-content');
-        
-        // Check which tab is active
+    // Helper function to generate funding link
+    function generateFundingLink(container) {
         const activeTab = container.find('.tab-button.active').data('tab');
-        const amountInput = container.find('.form-input-fund');
+        const amountInput = container.find('#fund-amount-input, #fund-amount-input-mobile');
         const amount = amountInput.val();
         
         // Get tenant ID from PHP
         const tenantId = '{{ tenant()->id ?? "" }}';
         if (!tenantId) {
             alert('Unable to generate link: Tenant not found');
-            return;
+            return null;
         }
         
         const baseUrl = window.location.origin;
@@ -3265,12 +3362,24 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!amount || parseFloat(amount) < 0.5) {
                 alert('Please enter a valid amount (minimum 0.50) before copying the link.');
                 amountInput.focus();
-                return;
+                return null;
             }
             fundingLink = `${baseUrl}/wallet/fund/${tenantId}?amount=${amount}`;
         } else {
             // Free input: no amount in URL, user will enter it on the page
             fundingLink = `${baseUrl}/wallet/fund/${tenantId}`;
+        }
+        
+        return fundingLink;
+    }
+
+    // Handle copy link functionality
+    $(document).on('click', '.btn-copy-link', function(){
+        const container = $(this).closest('.modal-content, .mobile-bottom-sheet-content');
+        const fundingLink = generateFundingLink(container);
+        
+        if (!fundingLink) {
+            return;
         }
 
         // Copy to clipboard
@@ -3301,10 +3410,72 @@ document.addEventListener('DOMContentLoaded', function() {
         }.bind(this));
     });
 
-    // Handle share via functionality (placeholder)
-    $(document).on('click', '.btn-share-via, .mobile-bottom-sheet-btn-secondary', function(){
-        // Placeholder for share functionality - you can implement actual sharing here
-        alert('Share functionality will be implemented here');
+    // Handle share via button click
+    $(document).on('click', '#btn-share-via-desktop, #btn-share-via-mobile', function(e){
+        e.stopPropagation();
+        const container = $(this).closest('.modal-content, .mobile-bottom-sheet-content');
+        const isMobile = $(this).attr('id') === 'btn-share-via-mobile';
+        const menuId = isMobile ? '#share-menu-mobile' : '#share-menu-desktop';
+        const menu = $(menuId);
+        
+        // Toggle menu visibility
+        const isVisible = menu.is(':visible');
+        
+        // Close all share menus
+        $('.share-menu').hide();
+        
+        if (!isVisible) {
+            menu.show();
+        }
+    });
+
+    // Close share menu when clicking outside
+    $(document).on('click', function(e) {
+        if (!$(e.target).closest('#btn-share-via-desktop, #btn-share-via-mobile, #share-menu-desktop, #share-menu-mobile').length) {
+            $('#share-menu-desktop, #share-menu-mobile').hide();
+        }
+    });
+
+    // Handle share option clicks
+    $(document).on('click', '.share-option', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        
+        const platform = $(this).data('platform');
+        const container = $(this).closest('.modal-content, .mobile-bottom-sheet-content');
+        const fundingLink = generateFundingLink(container);
+        
+        if (!fundingLink) {
+            return;
+        }
+        
+        // Get business name for share text
+        const businessName = '{{ $businessName ?? "Business" }}';
+        const shareText = `Support ${businessName} by adding funds to their wallet!`;
+        
+        let shareUrl = '';
+        
+        switch(platform) {
+            case 'email':
+                shareUrl = `mailto:?subject=Support ${businessName}&body=${encodeURIComponent(shareText + '\n\n' + fundingLink)}`;
+                window.location.href = shareUrl;
+                break;
+            case 'whatsapp':
+                shareUrl = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + fundingLink)}`;
+                window.open(shareUrl, '_blank');
+                break;
+            case 'facebook':
+                shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(fundingLink)}`;
+                window.open(shareUrl, '_blank', 'width=600,height=400');
+                break;
+            case 'twitter':
+                shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(fundingLink)}`;
+                window.open(shareUrl, '_blank', 'width=600,height=400');
+                break;
+        }
+        
+        // Close menu
+        $('#share-menu-desktop, #share-menu-mobile').hide();
     });
 
     // Unified payment handler for both desktop and mobile

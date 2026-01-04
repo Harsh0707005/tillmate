@@ -137,6 +137,10 @@ class WalletController extends Controller
 		$recentTransactions = $recentTransactionsQuery->latest('created_at')->take(3)->get();
 
         $stripePublicKey = env('STRIPE_PUBLIC_KEY');
+        
+        // Get business info for share functionality
+        $generalSetting = GeneralSetting::first();
+        $businessName = $generalSetting->company_name ?? 'Business';
 
 		return view('backend.wallet.index', [
 			'wallet' => $wallet,
@@ -159,6 +163,7 @@ class WalletController extends Controller
 			'recentTransactions' => $recentTransactions,
 			'search' => $search,
 			'status' => $status,
+			'businessName' => $businessName,
 		]);
 	}
 
