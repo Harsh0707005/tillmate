@@ -702,6 +702,7 @@
                     @if($mail_setting_permission_active)
                     <li id="mail-setting-menu"><a href="{{route('setting.mail')}}">Mail Settings</a></li>
                     @endif
+                    <li id="role-menu"><a href="{{route('role.index')}}">Role Permission</a></li>
                     @if($backup_database_permission_active)
                     <li><a href="{{route('setting.backup')}}">Backup Database</a></li>
                     @endif
