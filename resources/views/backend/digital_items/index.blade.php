@@ -3506,28 +3506,43 @@ document.addEventListener('DOMContentLoaded', function() {
     let currentCardData = null;
     let currentTopupProduct = null;
     let currentTopupSku = null;
-    
+
+    // Helper function to format balance with commas (consistent with dashboard/wallet)
+    function formatBalance(amount, currency) {
+        const balance = parseFloat(amount);
+        const formattedBalance = balance.toLocaleString('en-US', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+        return currency + ' ' + formattedBalance;
+    }
+
     // Load wallet balance
     function loadWalletBalance() {
         fetch('{{ route("digital-items.wallet-balance") }}')
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    const balanceText = data.currency + ' ' + parseFloat(data.balance).toFixed(2);
+                    const balanceText = formatBalance(data.balance, data.currency);
                     document.getElementById('wallet-balance-amount').innerHTML = balanceText;
                     // Also update modal wallet balance
                     const modalBalanceEl = document.getElementById('topup-wallet-balance');
                     if (modalBalanceEl) {
                         modalBalanceEl.textContent = balanceText;
                     }
+                    // Also update gift card modal balance
+                    const giftcardBalanceEl = document.getElementById('giftcard-wallet-balance');
+                    if (giftcardBalanceEl) {
+                        giftcardBalanceEl.textContent = balanceText;
+                    }
                 } else {
-                    document.getElementById('wallet-balance-amount').innerHTML = 
+                    document.getElementById('wallet-balance-amount').innerHTML =
                         '<span class="text-danger">Error loading balance</span>';
                 }
             })
             .catch(error => {
                 console.error('Failed to load wallet balance:', error);
-                document.getElementById('wallet-balance-amount').innerHTML = 
+                document.getElementById('wallet-balance-amount').innerHTML =
                     '<span class="text-danger">N/A</span>';
             });
     }
@@ -3541,7 +3556,7 @@ document.addEventListener('DOMContentLoaded', function() {
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    const balanceText = data.currency + ' ' + parseFloat(data.balance).toFixed(2);
+                    const balanceText = formatBalance(data.balance, data.currency);
                     const balanceEl = document.getElementById('giftcard-wallet-balance');
                     if (balanceEl) {
                         balanceEl.textContent = balanceText;
@@ -3759,7 +3774,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         if (typeof toastr !== 'undefined') {
                             toastr.success('Gift card sent successfully to ' + formData.recipientEmail);
                         } else {
-                            alert('Gift card sent successfully to ' + formData.recipientEmail + '!\nNew balance: $' + (data.data.new_balance || 0).toFixed(2));
+                            const newBalanceText = formatBalance(data.data.new_balance || 0, data.currency || 'USD');
+                            alert('Gift card sent successfully to ' + formData.recipientEmail + '!\nNew balance: ' + newBalanceText);
                         }
                         
                         // Reset for next use
@@ -4339,7 +4355,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     if (typeof toastr !== 'undefined') {
                         toastr.success('Gift card sent successfully to ' + formData.recipientEmail);
                     } else {
-                        alert('Gift card sent successfully to ' + formData.recipientEmail + '!\nNew balance: ' + (data.data.new_balance || 0).toFixed(2));
+                        const newBalanceText = formatBalance(data.data.new_balance || 0, data.currency || 'USD');
+                        alert('Gift card sent successfully to ' + formData.recipientEmail + '!\nNew balance: ' + newBalanceText);
                     }
                     
                     // Reset for next use
