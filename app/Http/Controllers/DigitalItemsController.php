@@ -7,6 +7,8 @@ use App\Services\PpnApiClient;
 use App\Services\MobileTopupService;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use App\Models\Customer;
+use App\Models\CustomerGroup;
 
 class DigitalItemsController extends Controller
 {
@@ -133,6 +135,10 @@ class DigitalItemsController extends Controller
             $error = 'Unable to load digital items. Please try again later.';
         }
 
+        // Load customers for recipient autocomplete (same as POS)
+        $lims_customer_list = Customer::where('is_active', true)->get();
+        $lims_customer_group_all = \App\Models\CustomerGroup::where('is_active', true)->get();
+
         return view('backend.digital_items.index', [
             'activeTab' => $activeTab,
             'giftCards' => $giftCards,
@@ -145,6 +151,8 @@ class DigitalItemsController extends Controller
             'search' => $search,
             'countryCode' => $countryCode,
             'error' => $error,
+            'lims_customer_list' => $lims_customer_list,
+            'lims_customer_group_all' => $lims_customer_group_all,
         ]);
     }
 

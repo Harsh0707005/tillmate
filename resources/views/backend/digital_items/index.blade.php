@@ -1578,6 +1578,442 @@ body {
     }
 }
 
+/* Customer Modal Modern UI - Matching Category Modal */
+#addRecipientCustomer .modal-dialog {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100% - 1rem);
+    margin: 0.5rem auto;
+}
+
+#addRecipientCustomer .modal-content {
+    display: flex;
+    width: fit-content;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-shrink: 0;
+    border-radius: 12px;
+    border: 1px solid var(--Greyscale-100, #E5E7EB);
+    background: var(--Greyscale-0, #FFF);
+    box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+}
+
+#addRecipientCustomer {
+    z-index: 12000 !important;
+}
+
+#addRecipientCustomer .modal-dialog {
+    z-index: 12001 !important;
+}
+
+#addRecipientCustomer .modal-backdrop {
+    z-index: 11999 !important;
+}
+
+#addRecipientCustomer.show {
+    z-index: 12000 !important;
+}
+
+#addRecipientCustomer.show .modal-backdrop {
+    z-index: 11999 !important;
+}
+
+#addRecipientCustomer .modal-header {
+    display: flex;
+    padding: 24px;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+    border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+}
+
+#addRecipientCustomer .modal-title {
+    color: var(--Greyscale-900, #030712);
+    font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 120%;
+    letter-spacing: -0.36px;
+    margin: 0;
+}
+
+#addRecipientCustomer .close {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    opacity: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#addRecipientCustomer .close:hover {
+    opacity: 0.7;
+}
+
+#addRecipientCustomer .close svg {
+    width: 20px;
+    height: 20px;
+}
+
+#addRecipientCustomer .modal-body {
+    padding: 24px;
+    width: 100%;
+}
+
+#addRecipientCustomer .edit-modal-form-row {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    width: 100%;
+}
+
+#addRecipientCustomer .edit-modal-form-row:last-of-type {
+    margin-bottom: 0;
+}
+
+#addRecipientCustomer .edit-modal-form-row .form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    flex: 1 0 0;
+    margin-bottom: 0;
+}
+
+#addRecipientCustomer .category-modal-label {
+    display: flex;
+    height: 21px;
+    flex-direction: column;
+    justify-content: center;
+    align-self: stretch;
+    color: var(--Greyscale-900, #030712);
+    font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.14px;
+}
+
+#addRecipientCustomer .category-modal-input {
+    display: flex;
+    height: 48px;
+    padding: 8px 12px;
+    align-items: center;
+    gap: 12px;
+    align-self: stretch;
+    border-radius: 10px;
+    border: 1px solid var(--Greyscale-100, #E5E7EB);
+    background: var(--Greyscale-0, #FFF);
+    box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    color: var(--Greyscale-900, #030712);
+    font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    letter-spacing: -0.16px;
+    width: 100%;
+}
+
+#addRecipientCustomer .category-modal-input:focus {
+    outline: none;
+    border-color: var(--Greyscale-200, #D1D5DB);
+    box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03), 0 0 0 3px rgba(45, 113, 248, 0.1);
+}
+
+#addRecipientCustomer .category-modal-select {
+    display: flex;
+    height: 48px;
+    padding: 8px 12px;
+    align-items: center;
+    gap: 12px;
+    align-self: stretch;
+    border-radius: 10px;
+    border: 1px solid var(--Greyscale-100, #E5E7EB);
+    background: var(--Greyscale-0, #FFF);
+    box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+}
+
+#addRecipientCustomer .category-submit-btn-container {
+    display: flex;
+    padding: 24px 0 0 0;
+    align-items: flex-start;
+    gap: 16px;
+    align-self: stretch;
+}
+
+#addRecipientCustomer .category-submit-btn {
+    display: flex;
+    height: 48px;
+    padding: 0 24px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex: 1 0 0;
+    border-radius: 12px;
+    border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+    background: var(--Primary-500---Base, #2D71F8);
+    box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+    color: var(--Greyscale-0, #FFF);
+    text-align: center;
+    font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.16px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#addRecipientCustomer .category-submit-btn:hover {
+    background: #1e5fd8;
+    box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+}
+
+#addRecipientCustomer .category-submit-btn:active {
+    background: #1a5bc4;
+    box-shadow: 0 0 0 1px #164fa0, 0 0 0 2px #0c4088, 0 3px 1px 0 rgba(16, 24, 40, 0.1);
+}
+
+#addRecipientCustomer .category-submit-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
+}
+
+/* Autocomplete styling - Clean white design matching modal */
+.ui-autocomplete {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20) !important;
+    max-height: 300px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 99999 !important;
+    padding: 8px !important;
+    margin-top: 4px;
+    width: auto !important;
+    min-width: 200px;
+    max-width: 400px;
+}
+
+/* Override any dark theme styles */
+.ui-autocomplete * {
+    color: #030712 !important;
+}
+
+.ui-autocomplete .ui-menu-item-wrapper * {
+    color: #030712 !important;
+}
+
+/* POS Form Input Wrapper Styles */
+.pos-form-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    position: relative;
+}
+
+.pos-form-input {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    border: 1px solid #e8e8e9;
+    border-radius: 10px;
+    height: 48px;
+    padding: 8px 12px;
+    box-sizing: border-box;
+    min-width: 0;
+    transition: all 0.2s ease;
+}
+
+.pos-form-input:focus-within {
+    border-color: #2d71f8;
+    box-shadow: 0 0 0 3px rgba(45, 113, 248, 0.1);
+}
+
+.pos-form-input svg {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+}
+
+.pos-form-input input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    font-weight: 400;
+    color: #030712;
+    background: transparent;
+    padding: 0;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.pos-form-input input::placeholder {
+    color: #6a7282;
+    font-size: 16px;
+}
+
+.pos-form-add-btn {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: #fff;
+    border: 1px solid #e8e8e9;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: inset 0px 1px 0.333px 0px rgba(255,255,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.pos-form-add-btn:hover {
+    background: #f8f9fa;
+    border-color: #d1d5db;
+}
+
+.pos-form-add-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Hide browser autocomplete dropdown - Safari specific */
+input#giftcard-recipient-name::-webkit-contacts-auto-fill-button,
+input#giftcard-recipient-name::-webkit-credentials-auto-fill-button {
+    visibility: hidden !important;
+    display: none !important;
+    pointer-events: none !important;
+    height: 0 !important;
+    width: 0 !important;
+    margin: 0 !important;
+    opacity: 0 !important;
+}
+
+/* Prevent Safari autocomplete dropdown from appearing */
+input#giftcard-recipient-name::-webkit-autofill-preview {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Hide Safari's autocomplete suggestions */
+input#giftcard-recipient-name::-webkit-list-button {
+    display: none !important;
+}
+
+/* Prevent browser autocomplete styling */
+input#giftcard-recipient-name:-webkit-autofill,
+input#giftcard-recipient-name:-webkit-autofill:hover,
+input#giftcard-recipient-name:-webkit-autofill:focus,
+input#giftcard-recipient-name:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px white inset !important;
+    box-shadow: 0 0 0 30px white inset !important;
+    -webkit-text-fill-color: #030712 !important;
+    background-color: #FFFFFF !important;
+}
+
+/* Additional Safari autocomplete prevention */
+input#giftcard-recipient-name[autocomplete="off"],
+input#giftcard-recipient-name[autocomplete="new-password"] {
+    -webkit-appearance: none !important;
+}
+
+/* Recipient Search Results Styling - Similar to Product Search */
+.recipient-search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    margin-top: 4px;
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 10001 !important;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    display: none;
+}
+
+.recipient-search-results.show {
+    display: block;
+}
+
+.recipient-search-item {
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #F3F4F6;
+}
+
+.recipient-search-item:last-child {
+    border-bottom: none;
+}
+
+.recipient-search-item:hover {
+    background: #F9FAFB;
+}
+
+.recipient-search-item.no-customers {
+    cursor: default;
+    padding: 16px;
+    text-align: center;
+    color: #6B7280;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.recipient-search-item.no-customers:hover {
+    background: #FFFFFF;
+}
+
+.recipient-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+}
+
+.recipient-item-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #030712;
+    line-height: 1.4;
+}
+
+.recipient-item-phone {
+    font-size: 12px;
+    color: #6A7282;
+    line-height: 1.3;
+}
+
+.recipient-item-email {
+    font-size: 12px;
+    color: #6A7282;
+    line-height: 1.3;
+}
+
 /* Mobile View Styles - Navbar */
 @media (max-width: 768px) {
     /* Main Navbar - Mobile Fixes - Single Row */
@@ -2260,13 +2696,32 @@ body {
                     <div class="figma-giftcard-form-fields">
                         <div class="figma-topup-input-group">
                             <label class="figma-topup-label">Recipient Name</label>
-                            <div class="figma-topup-input-wrapper">
-                                <i class="fa fa-user figma-topup-input-icon"></i>
-                                <input type="text" 
-                                       class="figma-topup-input" 
-                                       id="giftcard-recipient-name" 
-                                       placeholder="Enter recipient name" 
-                                       required>
+                            <div class="pos-form-input-wrapper">
+                                <div class="pos-form-input">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20.008px; height: 20.008px; flex-shrink: 0;">
+                                        <circle cx="10.0043" cy="10.0041" r="7.50312" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M13.3389 13.3388C13.2419 13.0949 13.0915 12.8758 12.8987 12.6977V12.6977C12.5738 12.3958 12.1468 12.2278 11.7032 12.2275H8.30595C7.86215 12.2278 7.43484 12.3958 7.10962 12.6977V12.6977C6.91724 12.8762 6.76689 13.0952 6.66943 13.3388" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <circle cx="10.0042" cy="8.54521" r="1.87578" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <input type="text"
+                                           id="giftcard-recipient-name"
+                                           placeholder="Enter recipient name"
+                                           value=""
+                                           autocomplete="off"
+                                           data-1p-ignore="true"
+                                           data-lpignore="true"
+                                           data-form-type="other"
+                                           name="recipient-search"
+                                           spellcheck="false"
+                                           required>
+                                    <div id="recipient-search-results" class="recipient-search-results"></div>
+                                </div>
+                                <button type="button" class="pos-form-add-btn" data-toggle="modal" data-target="#addRecipientCustomer">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px; flex-shrink: 0;">
+                                        <path d="M4.16675 10H15.8334" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M10 4.1665V15.8332" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
                             </div>
                         </div>
                         <div class="figma-topup-input-group">
@@ -2478,6 +2933,84 @@ body {
     </div>
 </div>
 
+<!-- Hidden customer select for autocomplete (same as POS pattern) -->
+<div style="display: none;">
+    <select id="customer_id" name="customer_id">
+        @if(isset($lims_customer_list) && $lims_customer_list)
+            @foreach($lims_customer_list as $customer)
+                <option value="{{$customer->id}}">{{$customer->name}} @if($customer->phone_number)({{$customer->phone_number}})@endif</option>
+            @endforeach
+        @endif
+    </select>
+</div>
+
+<!-- Add Recipient Customer Modal -->
+<div id="addRecipientCustomer" tabindex="-1" role="dialog" aria-labelledby="recipientModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog">
+        <div class="modal-content">
+            {!! Form::open(['route' => 'customer.store', 'method' => 'post', 'files' => true, 'id' => 'recipient-customer-form']) !!}
+            <div class="modal-header">
+                <h5 id="recipientModalLabel" class="modal-title">Add Customer</h5>
+                <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                    <span aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="edit-modal-form-row">
+                    <div class="col-md-12 form-group">
+                        <label class="category-modal-label">Customer Group *</label>
+                        <select required class="form-control selectpicker category-modal-select" name="customer_group_id">
+                        @if(isset($lims_customer_group_all) && $lims_customer_group_all->count() > 0)
+                            @foreach($lims_customer_group_all as $customer_group)
+                                <option value="{{$customer_group->id}}">{{$customer_group->name}}</option>
+                            @endforeach
+                        @else
+                            <option value="1">Default</option>
+                        @endif
+                        </select>
+                    </div>
+                </div>
+                <div class="edit-modal-form-row">
+                    <div class="col-md-12 form-group">
+                        <label class="category-modal-label">Name *</label>
+                        <input type="text" name="customer_name" required class="form-control category-modal-input" placeholder="Enter customer name">
+                    </div>
+                </div>
+                <div class="edit-modal-form-row">
+                    <div class="col-md-6 form-group">
+                        <label class="category-modal-label">Email</label>
+                        <input type="text" name="email" placeholder="example@example.com" class="form-control category-modal-input">
+                    </div>
+                    <div class="col-md-6 form-group">
+                        <label class="category-modal-label">Phone Number *</label>
+                        <input type="text" name="phone_number" required class="form-control category-modal-input" placeholder="Enter phone number">
+                    </div>
+                </div>
+                <div class="edit-modal-form-row">
+                    <div class="col-md-6 form-group">
+                        <label class="category-modal-label">Address</label>
+                        <input type="text" name="address" class="form-control category-modal-input" placeholder="Enter address">
+                    </div>
+                    <div class="col-md-6 form-group">
+                        <label class="category-modal-label">City</label>
+                        <input type="text" name="city" class="form-control category-modal-input" placeholder="Enter city">
+                    </div>
+                </div>
+                <input type="hidden" name="pos" value="1">
+                <div class="category-submit-btn-container">
+                    <button type="button" class="category-submit-btn recipient-customer-submit-btn">Add Customer</button>
+                </div>
+            </div>
+            {!! Form::close() !!}
+        </div>
+    </div>
+</div>
+
 <style>
 .gift-card-item {
     transition: transform 0.2s, box-shadow 0.2s;
@@ -2521,6 +3054,354 @@ body {
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+    // ========== Recipient Customer Name Autocomplete ==========
+    // Aggressively prevent Safari autocomplete
+    var preventRecipientAutocomplete = function() {
+        var $input = $('#giftcard-recipient-name');
+        // Set multiple autocomplete attributes
+        $input.attr('autocomplete', 'off');
+        $input.attr('autocomplete', 'new-password');
+        $input.attr('autocomplete', 'chrome-off');
+        $input.attr('data-1p-ignore', 'true');
+        $input.attr('data-lpignore', 'true');
+        $input.attr('data-form-type', 'other');
+        $input.attr('readonly', false);
+
+        // Remove readonly after a brief moment to prevent autocomplete
+        setTimeout(function() {
+            $input.attr('readonly', false);
+        }, 100);
+    }
+
+    // Apply autocomplete prevention
+    preventRecipientAutocomplete();
+
+    // Recipient customer search with AJAX (similar to product search)
+    var recipientSearchTimeout;
+    
+    $('#giftcard-recipient-name').on('input', function() {
+        var searchTerm = $(this).val().trim();
+        var $results = $('#recipient-search-results');
+        
+        // Clear previous timeout
+        clearTimeout(recipientSearchTimeout);
+        
+        if (searchTerm.length < 2) {
+            $results.removeClass('show').empty();
+            return;
+        }
+        
+        // Debounce search
+        recipientSearchTimeout = setTimeout(function() {
+            // Use local search from customer select (same as POS pattern)
+            performLocalCustomerSearch(searchTerm);
+        }, 300); // 300ms debounce
+        
+        function displayCustomerResults(customers, searchTerm) {
+            var $results = $('#recipient-search-results');
+            $results.empty();
+
+            if (!customers || customers.length === 0) {
+                $results.html('<div class="recipient-search-item no-customers">No customers found matching "' + searchTerm + '"</div>');
+                $results.addClass('show');
+            } else {
+                customers.forEach(function(customer) {
+                    var $item = $('<div class="recipient-search-item"></div>');
+                    var itemHtml = '<div class="recipient-item-info">';
+                    itemHtml += '<div class="recipient-item-name">' + (customer.name || customer.customer_name || 'N/A') + '</div>';
+                    if (customer.phone_number) {
+                        itemHtml += '<div class="recipient-item-phone">' + customer.phone_number + '</div>';
+                    }
+                    if (customer.email) {
+                        itemHtml += '<div class="recipient-item-email">' + customer.email + '</div>';
+                    }
+                    itemHtml += '</div>';
+                    $item.html(itemHtml);
+
+                    $item.on('click', function() {
+                        var customerName = customer.name || customer.customer_name || '';
+                        $('#giftcard-recipient-name').val(customerName);
+                        $results.removeClass('show').empty();
+                        // Store customer data for later use if needed
+                        $('#giftcard-recipient-name').data('selected-customer', customer);
+                    });
+
+                    $results.append($item);
+                });
+                $results.addClass('show');
+            }
+        }
+        
+        function performLocalCustomerSearch(searchTerm) {
+            var $results = $('#recipient-search-results');
+            $results.empty();
+            
+            var matches = [];
+            var $customerSelect = $('#customer_id');
+            
+            if ($customerSelect.length && $customerSelect.find('option').length > 0) {
+                var searchLower = searchTerm.toLowerCase();
+                $customerSelect.find('option').each(function() {
+                    var customerText = $(this).text();
+                    var customerId = $(this).val();
+                    var customerName = customerText.split('(')[0].trim(); // Extract name before phone
+                    var phoneNumber = '';
+                    
+                    // Extract phone number if present
+                    var phoneMatch = customerText.match(/\(([^)]+)\)/);
+                    if (phoneMatch) {
+                        phoneNumber = phoneMatch[1];
+                    }
+                    
+                    // Search in name or phone
+                    if (customerId && customerId !== '' && 
+                        (customerName.toLowerCase().indexOf(searchLower) !== -1 || 
+                         phoneNumber.toLowerCase().indexOf(searchLower) !== -1)) {
+                        matches.push({
+                            id: customerId,
+                            name: customerName,
+                            customer_name: customerName,
+                            phone_number: phoneNumber
+                        });
+                    }
+                });
+            }
+            
+            displayCustomerResults(matches, searchTerm);
+        }
+    });
+
+    // Close search results when clicking outside
+    $(document).on('click', function(e) {
+        if (!$(e.target).closest('.pos-form-input-wrapper').length) {
+            $('#recipient-search-results').removeClass('show');
+        }
+    });
+
+    // Handle Enter key to select first result
+    $('#giftcard-recipient-name').on('keydown', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            var $firstItem = $('#recipient-search-results .recipient-search-item').not('.no-customers').first();
+            if ($firstItem.length) {
+                $firstItem.click();
+            }
+        }
+
+        // Handle Escape key to close dropdown
+        if (e.key === 'Escape') {
+            $('#recipient-search-results').removeClass('show').empty();
+        }
+    });
+
+    // Handle recipient customer creation form submission
+    $(document).off('click', '.recipient-customer-submit-btn').on("click", '.recipient-customer-submit-btn', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $btn = $(this);
+
+        // Prevent double submission
+        if ($btn.data('submitting')) {
+            return false;
+        }
+        $btn.data('submitting', true);
+        $btn.prop('disabled', true);
+
+        // Get form values
+        var customerGroupId = $('#recipient-customer-form select[name="customer_group_id"]').val();
+        var customerName = $('#recipient-customer-form input[name="customer_name"]').val().trim();
+        var phoneNumber = $('#recipient-customer-form input[name="phone_number"]').val().trim();
+        var email = $('#recipient-customer-form input[name="email"]').val().trim();
+
+        // Client-side validation
+        if (!customerGroupId) {
+            if (typeof toastr !== 'undefined') {
+                toastr.error('Please select a customer group');
+            } else {
+                alert('Please select a customer group');
+            }
+            $('#recipient-customer-form select[name="customer_group_id"]').focus();
+            $btn.data('submitting', false);
+            $btn.prop('disabled', false);
+            return false;
+        }
+
+        if (!customerName) {
+            if (typeof toastr !== 'undefined') {
+                toastr.error('Please enter customer name');
+            } else {
+                alert('Please enter customer name');
+            }
+            $('#recipient-customer-form input[name="customer_name"]').focus();
+            $btn.data('submitting', false);
+            $btn.prop('disabled', false);
+            return false;
+        }
+
+        if (!phoneNumber) {
+            if (typeof toastr !== 'undefined') {
+                toastr.error('Please enter phone number');
+            } else {
+                alert('Please enter phone number');
+            }
+            $('#recipient-customer-form input[name="phone_number"]').focus();
+            $btn.data('submitting', false);
+            $btn.prop('disabled', false);
+            return false;
+        }
+
+        // Basic phone number validation (digits only)
+        if (!/^[0-9+\-\s()]+$/.test(phoneNumber)) {
+            if (typeof toastr !== 'undefined') {
+                toastr.error('Please enter a valid phone number (digits only)');
+            } else {
+                alert('Please enter a valid phone number (digits only)');
+            }
+            $('#recipient-customer-form input[name="phone_number"]').focus();
+            $btn.data('submitting', false);
+            $btn.prop('disabled', false);
+            return false;
+        }
+
+        // Basic email validation if provided
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            if (typeof toastr !== 'undefined') {
+                toastr.error('Please enter a valid email address');
+            } else {
+                alert('Please enter a valid email address');
+            }
+            $('#recipient-customer-form input[name="email"]').focus();
+            $btn.data('submitting', false);
+            $btn.prop('disabled', false);
+            return false;
+        }
+
+        // Build form data
+        var formData = {
+            customer_group_id: customerGroupId,
+            customer_name: customerName,
+            phone_number: phoneNumber,
+            email: $('#recipient-customer-form input[name="email"]').val().trim(),
+            address: $('#recipient-customer-form input[name="address"]').val().trim(),
+            city: $('#recipient-customer-form input[name="city"]').val().trim(),
+            pos: 1,
+            _token: $('meta[name="csrf-token"]').attr('content')
+        };
+
+        // Send AJAX request to create customer
+        $.ajax({
+            url: '{{ route("customer.store") }}',
+            type: 'POST',
+            data: formData,
+            dataType: 'json',
+            success: function(response) {
+                // Handle case where response might be a string (shouldn't happen with pos: 1, but just in case)
+                if (typeof response === 'string') {
+                    try {
+                        response = JSON.parse(response);
+                    } catch (e) {
+                        console.error('Failed to parse response:', response);
+                        if (typeof toastr !== 'undefined') {
+                            toastr.error('Unexpected response format. Customer may have been created.');
+                        } else {
+                            alert('Unexpected response format. Customer may have been created.');
+                        }
+                        // Close modal anyway since customer might be created
+                        $("#addRecipientCustomer").modal('hide');
+                        return;
+                    }
+                }
+
+                // Debug: log response to see what we're getting
+                console.log('Customer creation response:', response);
+
+                // When pos: 1, controller returns customer data directly (not wrapped in success)
+                // Response format: { id: X, name: "...", phone_number: "..." }
+                // Check for either response.success OR response.id/customer_id
+                var isSuccess = response.success || response.id || response.customer_id;
+                
+                if (isSuccess) {
+                    // Success - add to dropdown and set in input
+                    var newCustomerName = customerName;
+                    var newCustomerId = response.customer_id || response.id;
+
+                    // Add to hidden customer select for future searches
+                    if (newCustomerId) {
+                        var optionText = newCustomerName;
+                        if (phoneNumber) {
+                            optionText += ' (' + phoneNumber + ')';
+                        }
+                        $('#customer_id').append('<option value="' + newCustomerId + '">' + optionText + '</option>');
+                    }
+
+                    // Don't pre-populate recipient name - let user type or search for it
+                    // Store customer data for reference if needed
+                    var customerData = {
+                        id: newCustomerId || 'new',
+                        name: customerName,
+                        phone_number: phoneNumber,
+                        email: $('#recipient-customer-form input[name="email"]').val().trim()
+                    };
+                    // Store in data attribute but don't set the input value
+                    $('#giftcard-recipient-name').data('selected-customer', customerData);
+
+                    // Close any open search results
+                    $('#recipient-search-results').removeClass('show').empty();
+
+                    // Reset customer form
+                    $("#recipient-customer-form")[0].reset();
+                    $('.selectpicker').selectpicker('refresh');
+
+                    // Close modal
+                    $("#addRecipientCustomer").modal('hide');
+
+                    // Show success message
+                    if (typeof toastr !== 'undefined') {
+                        toastr.success('Customer created successfully');
+                    } else {
+                        alert('Customer created successfully');
+                    }
+                } else {
+                    // Show error message
+                    var errorMsg = response.message || response.error || 'Failed to create customer. Please try again.';
+                    if (typeof toastr !== 'undefined') {
+                        toastr.error(errorMsg);
+                    } else {
+                        alert(errorMsg);
+                    }
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('Customer creation error:', xhr.responseText);
+                var errorMsg = 'Failed to create customer. Please try again.';
+
+                // Try to parse validation errors from response
+                if (xhr.status === 422 && xhr.responseJSON) {
+                    var errors = xhr.responseJSON.errors;
+                    if (errors) {
+                        var errorMessages = [];
+                        for (var field in errors) {
+                            errorMessages.push(errors[field].join(', '));
+                        }
+                        errorMsg = errorMessages.join('. ');
+                    } else if (xhr.responseJSON.message) {
+                        errorMsg = xhr.responseJSON.message;
+                    }
+                }
+
+                if (typeof toastr !== 'undefined') {
+                    toastr.error(errorMsg);
+                } else {
+                    alert(errorMsg);
+                }
+            },
+            complete: function() {
+                // Re-enable button
+                $btn.data('submitting', false);
+                $btn.prop('disabled', false);
+            }
+        });
+    });
     // Helper function to get local image path based on gift card name
     function getGiftCardImagePathJS(productName) {
         if (!productName) {
