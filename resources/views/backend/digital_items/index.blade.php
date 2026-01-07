@@ -2802,7 +2802,7 @@ input#giftcard-recipient-name[autocomplete="new-password"] {
 <div class="figma-topup-modal-overlay" id="sendTopupModal">
     <div class="figma-topup-modal">
         <div class="figma-topup-modal-header">
-            <h3 class="figma-topup-modal-title">Send Mobile Top Up</h3>
+            <h3 class="figma-topup-modal-title">d</h3>
             <button type="button" class="figma-topup-modal-close" id="closeTopupModal">
                 <i class="fa fa-times"></i>
             </button>
@@ -2866,7 +2866,15 @@ input#giftcard-recipient-name[autocomplete="new-password"] {
                     <!-- Amount Input (shown when min !== max) -->
                     <div class="figma-topup-amount-input-wrapper" id="topup-amount-input-wrapper">
                         <div class="figma-topup-input-wrapper">
-                            <i class="fa fa-dollar-sign figma-topup-input-icon"></i>
+                            <div style="display: flex; width: 20px; height: 20px; justify-content: center; align-items: center; width: 20px; height: 20px; flex-shrink: 0;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M4.01172 14.49C5.38339 16.3117 7.55589 17.5 9.99839 17.5C14.1234 17.5 17.4984 14.125 17.4984 10C17.4984 5.875 14.1234 2.5 9.99839 2.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M4.01333 14.49C3.06833 13.235 2.5 11.6825 2.5 10C2.5 5.875 5.875 2.5 10 2.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M9.79167 5.8335V6.87516" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M9.79167 14.1667V13.125" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11.8629 8.33333C11.8087 7.52 11.1379 6.875 10.3112 6.875H9.16953C8.3612 6.875 7.70703 7.53 7.70703 8.3375C7.70703 9.00833 8.1637 9.59333 8.8137 9.75667L10.7662 10.2467C11.417 10.41 11.8729 10.995 11.8729 11.6658C11.8729 12.4742 11.2179 13.1283 10.4104 13.1283H9.2687C8.44036 13.1283 7.76953 12.4817 7.7162 11.6667" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
                             <input type="number"
                                    class="figma-topup-input"
                                    id="topup-amount"
