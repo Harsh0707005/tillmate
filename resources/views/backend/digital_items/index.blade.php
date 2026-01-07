@@ -100,8 +100,7 @@ body {
     background: #fff;
     border: 1px solid #e8e8e9;
     border-radius: 9px;
-    height: 24px;
-    padding: 0 10.667px;
+    padding: 5px;
     font-size: 8px;
     font-weight: 500;
     color: #030712;
