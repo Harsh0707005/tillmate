@@ -1590,7 +1590,7 @@
             <!-- Modal Header -->
             <div class="modal-header" style="border-bottom: 1px solid #E5E7EB; padding: 24px;">
                 <h5 class="modal-title" id="powertranzInfoModalLabel" style="font-family: 'Geist', 'Geist Sans Variable', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 500; font-size: 18px; color: #030712; margin: 0;">
-                    Powertranz (Payment Gateway) — quick intro for customers
+                    Powertranz (Payment Gateway) — quick intro for merchants
                 </h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="border: none; background: none; font-size: 20px; color: #6B7280; padding: 0; margin: 0; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;">
                     <span aria-hidden="true" style="font-size: 24px; line-height: 1;">×</span>
