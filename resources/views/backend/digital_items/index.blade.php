@@ -2391,7 +2391,7 @@ input#giftcard-recipient-name[autocomplete="new-password"] {
                                     <select name="countryCode" onchange="this.form.submit()" style="padding-left: 44px !important; padding-right: 40px !important;">
                                         <option value="">All Countries</option>
                                         @foreach($countries as $country)
-                                        <option value="{{ $country['code'] }}" {{ $countryCode === $country['code'] ? 'selected' : '' }}>
+                                        <option value="{{ $country['code'] }}" {{ ($countryCode === $country['code'] || ($countryCode === '' && $country['code'] === 'JM' && $activeTab === 'topups')) ? 'selected' : '' }}>
                                             {{ $country['name'] }}
                                         </option>
                                         @endforeach

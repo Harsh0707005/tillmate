@@ -31,6 +31,11 @@ class DigitalItemsController extends Controller
         $search = $request->get('search') ?? '';
         $countryCode = $request->get('countryCode') ?? '';
 
+        // Set Jamaica as default country for mobile topups
+        if ($activeTab === 'topups' && empty($countryCode)) {
+            $countryCode = 'JM';
+        }
+
         // Initialize data
         $giftCards = [];
         $countries = [];
