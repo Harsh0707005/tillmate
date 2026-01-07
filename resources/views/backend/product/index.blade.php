@@ -1365,7 +1365,7 @@
 
 <!-- Brand Create Modal -->
 <div id="addBrand" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
-    <div role="document" class="modal-dialog">
+    <div role="document" class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <form id="brand-form">
         <div class="modal-header">
@@ -1398,9 +1398,9 @@
                 </div>
             </div>
             @endif
-            <div class="form-group">
+            <div class="brand-submit-btn-container">
                 <input type="hidden" name="ajax" value="1">
-                <button type="button" class="btn btn-primary brand-submit-btn">{{__('db.submit')}}</button>
+                <button type="button" class="brand-submit-btn">Submit</button>
             </div>
         </div>
         </form>
@@ -1429,7 +1429,7 @@
                         {{Form::number('rate',null,array('required' => 'required', 'class' => 'form-control', 'step' => 'any'))}}
                     </div>
                     <input type="hidden" name="ajax" value="1">
-                    <button type="button" class="btn btn-primary tax-submit-btn">{{__('db.submit')}}</button>
+                    <button type="button" class="btn btn-primary tax-submit-btn">Submit</button>
                 </form>
             </div>
             {{ Form::close() }}
@@ -7689,6 +7689,120 @@
         box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
     }
 
+    /* Brand Modal Modern UI */
+    #addBrand .modal-dialog {
+        max-width: 519px;
+        width: 519px;
+        margin: 1.75rem auto;
+    }
+
+    #addBrand .modal-content {
+        display: flex;
+        width: 519px;
+        flex-direction: column;
+        align-items: flex-start;
+        flex-shrink: 0;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    #addBrand .modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    #addBrand .modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    #addBrand .close {
+        width: 20px;
+        height: 20px;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        opacity: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #addBrand .close:hover {
+        opacity: 0.7;
+    }
+
+    #addBrand .close svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    #addBrand .modal-body {
+        padding: 24px;
+        width: 100%;
+    }
+
+    #addBrand .brand-submit-btn-container {
+        display: flex;
+        padding: 24px 0 0 0;
+        align-items: flex-start;
+        gap: 16px;
+        align-self: stretch;
+    }
+
+    #addBrand .brand-submit-btn {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+        border-radius: 12px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    #addBrand .brand-submit-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    #addBrand .brand-submit-btn:active {
+        background: #1a5bc4;
+        box-shadow: 0 0 0 1px #164fa0, 0 0 0 2px #0c4088, 0 3px 1px 0 rgba(16, 24, 40, 0.1);
+    }
+
+    #addBrand .brand-submit-btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
+    }
+
     /* Product Details Modal Styles */
     .product-details-modal-dialog {
         max-width: 656px;
@@ -8999,7 +9113,7 @@
 
     #addBrand .modal-content {
         display: flex;
-        width: 519px;
+        width: fit-content;
         flex-direction: column;
         align-items: flex-start;
         flex-shrink: 0;
