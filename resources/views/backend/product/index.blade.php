@@ -6246,7 +6246,8 @@
         align-self: stretch;
         background: var(--Primary-50, #EFF5FF);
         gap: 32px;
-        overflow-x: auto;
+        overflow-x: hidden;
+        overflow-y: hidden;
     }
 
     .add-product-step-item {
