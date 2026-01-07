@@ -1979,7 +1979,8 @@ body {
                                 'Bass Pro Shops',
                                 'Bata',
                                 'Bed Bath & Beyond',
-                                'Burger King'
+                                'Burger King',
+                                'Prepaid Virtual MasterCard Europe'
                             ];
                             
                             // Count excluded items on page 1
