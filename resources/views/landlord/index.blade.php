@@ -3154,9 +3154,48 @@
                         </div>
                 </div>
                     <div style="margin-top: 110px; width: 100%; max-width: 1128px; flex-shrink: 0; border-radius: 12.441px; border: 10px solid rgba(255, 255, 255, 0.14); background: #FFF; box-shadow: 0 21.772px 45.618px -41.471px rgba(63, 70, 75, 0.50), 0 26.956px 31.103px -23.846px rgba(39, 44, 48, 0.10), 0 14.515px 41.471px 0 rgba(39, 44, 48, 0.05), 0 0 0 1.037px rgba(39, 44, 48, 0.10), 0 4.147px 9.331px 0 rgba(39, 44, 48, 0.07);">
-                            <div style="display: flex; width: 100%; height: 100%; padding: 8px; justify-content: center; align-items: center; flex-shrink: 0; background: rgba(123, 142, 149, 0.06); overflow: hidden;">
-                                <img src="/landlord/images/landing_page_hero_dashboard_screenshot.png" alt="Tillmate Dashboard" style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-                        </div>
+                            <div id="hero-video-wrapper" style="display: flex; width: 100%; height: 100%; padding: 8px; justify-content: center; align-items: center; flex-shrink: 0; background: rgba(123, 142, 149, 0.06); overflow: hidden; position: relative; cursor: pointer;">
+                                <div id="hero-thumbnail-container" style="position: relative; width: 100%; height: auto; transition: all 0.3s ease;">
+                                    <img src="/landlord/images/landing_page_hero_dashboard_screenshot.png" alt="Tillmate Dashboard" style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: block;">
+                                    <div id="hero-play-button" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.9); width: 80px; height: 80px; background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 50%; display: flex; align-items: center; justify-content: center; opacity: 0; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); border: 1px solid rgba(255, 255, 255, 0.5);">
+                                        <svg width="24" height="28" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-left: 4px;">
+                                            <path d="M22.5 12.134C23.8333 12.9038 23.8333 14.8282 22.5 15.5981L3 26.8564C1.66667 27.6262 0 26.664 0 25.1253L0 2.60705C0 1.06837 1.66667 0.106122 3 0.875932L22.5 12.134Z" fill="#0064EB"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div id="hero-iframe-container" style="display: none; width: 100%; aspect-ratio: 16/9;"></div>
+                            </div>
+                            <script>
+                                (function() {
+                                    const wrapper = document.getElementById('hero-video-wrapper');
+                                    const playBtn = document.getElementById('hero-play-button');
+                                    const thumbContainer = document.getElementById('hero-thumbnail-container');
+                                    const videoContainer = document.getElementById('hero-iframe-container');
+
+                                    wrapper.addEventListener('mouseenter', () => {
+                                        if (videoContainer.style.display === 'none') {
+                                            playBtn.style.opacity = '1';
+                                            playBtn.style.transform = 'translate(-50%, -50%) scale(1)';
+                                        }
+                                    });
+
+                                    wrapper.addEventListener('mouseleave', () => {
+                                        if (videoContainer.style.display === 'none') {
+                                            playBtn.style.opacity = '0';
+                                            playBtn.style.transform = 'translate(-50%, -50%) scale(0.9)';
+                                        }
+                                    });
+
+                                    wrapper.addEventListener('click', () => {
+                                        if (videoContainer.style.display === 'none') {
+                                            thumbContainer.style.display = 'none';
+                                            videoContainer.style.display = 'block';
+                                            videoContainer.innerHTML = '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/qQfab0B90e0?si=P8w_hZn9AWTE8PfV&controls=0&autoplay=1&rel=0&modestbranding=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="border-radius: 8px;"></iframe>';
+                                            wrapper.style.cursor = 'default';
+                                        }
+                                    });
+                                })();
+                            </script>
                     </div>
                 </div>
             </div>
