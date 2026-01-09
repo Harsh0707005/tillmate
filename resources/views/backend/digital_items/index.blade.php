@@ -2738,6 +2738,55 @@ input#giftcard-recipient-name[autocomplete="new-password"] {
     </div>
 </div>
 
+<!-- Payment Method Modal -->
+<div class="modal fade" id="payment-method-modal" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 500px;">
+        <div class="modal-content" style="border-radius: 24px; padding: 32px; border: none; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+            <h3 class="modal-title" style="font-weight: 700; margin-bottom: 24px; color: #111827; text-align: center;">Select Payment Method</h3>
+            
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+                <!-- Offline / Cash -->
+                <button type="button" id="btn-pay-offline" class="btn btn-outline-secondary payment-method-btn-hover" style="height: auto; padding: 20px; text-align: left; display: flex; align-items: center; border-radius: 16px; border: 2px solid #E5E7EB;">
+                    <div style="background: #F3F4F6; padding: 12px; border-radius: 12px; margin-right: 16px;">
+                        <i class="fa fa-money" style="font-size: 24px; color: #374151;"></i>
+                    </div>
+                    <div>
+                        <div style="font-weight: 600; font-size: 18px; color: #111827;">Offline / Cash</div>
+                        <div style="color: #6B7280; font-size: 14px;">Process directly without online payment</div>
+                    </div>
+                </button>
+
+                <!-- In-wallet / Stripe -->
+                <button type="button" id="btn-pay-stripe" class="btn btn-outline-primary payment-method-btn-hover" style="height: auto; padding: 20px; text-align: left; display: flex; align-items: center; border-radius: 16px; border: 2px solid #2D71F8;">
+                    <div style="background: #EFF6FF; padding: 12px; border-radius: 12px; margin-right: 16px;">
+                        <i class="fa fa-qrcode" style="font-size: 24px; color: #2D71F8;"></i>
+                    </div>
+                    <div>
+                        <div style="font-weight: 600; font-size: 18px; color: #111827;">In-wallet (Stripe)</div>
+                        <div style="color: #6B7280; font-size: 14px;">Scan QR code to pay & fund wallet</div>
+                    </div>
+                </button>
+            </div>
+            <style>
+                .payment-method-btn-hover:hover {
+                    background-color: #F9FAFB !important; /* Very light gray */
+                    color: initial !important;
+                }
+                #btn-pay-stripe:hover {
+                    background-color: #F0F9FF !important; /* Very light blue */
+                    border-color: #2D71F8 !important;
+                }
+                 #btn-pay-offline:hover {
+                    background-color: #F9FAFB !important; /* Very light gray */
+                    border-color: #E5E7EB !important;
+                }
+            </style>
+            
+            <button type="button" class="btn btn-link" data-dismiss="modal" style="display: block; width: 100%; margin-top: 24px; color: #6B7280; font-weight: 500;">Cancel</button>
+        </div>
+    </div>
+</div>
+
 <!-- Send Gift Card Modal - Right Side Slide-in -->
 <div class="figma-topup-modal-overlay" id="sendGiftCardSlideModal">
     <div class="figma-topup-modal">
@@ -3806,8 +3855,9 @@ document.addEventListener('DOMContentLoaded', function() {
             // Close gift card modal
             $('#sendGiftCardModal').modal('hide');
             
-            // Initiate QR Payment Flow
-            initiateQrPayment('giftcard', formData, formData.amount);
+            // Ask for Payment Method
+            showPaymentMethodModal('giftcard', formData, formData.amount);
+            // initiateQrPayment('giftcard', formData, formData.amount);
         } else {
             form.reportValidity();
         }
@@ -4322,8 +4372,8 @@ document.addEventListener('DOMContentLoaded', function() {
         // Close gift card slide modal
         closeGiftCardSlideModal();
             
-        // Initiate QR Payment Flow
-        initiateQrPayment('giftcard', formData, formData.amount);
+        // Ask for Payment Method (similar to topup)
+        showPaymentMethodModal('giftcard', formData, formData.amount);
     });
     
 
@@ -4720,8 +4770,9 @@ document.addEventListener('DOMContentLoaded', function() {
         // Close topup modal
         closeTopupModal();
 
-        // Initiate QR Payment Flow
-        initiateQrPayment('topup', payload, payload.amount);
+        // Ask for Payment Method
+        showPaymentMethodModal('topup', payload, payload.amount);
+        // initiateQrPayment('topup', payload, payload.amount);
     });
     // QR Payment Variables
     let qrCountdownTimer = null;
@@ -4731,6 +4782,40 @@ document.addEventListener('DOMContentLoaded', function() {
     let lastQrOrderId = null;
     let currentTransactionType = null;
     let currentTransactionData = null;
+    let pendingPaymentData = null;
+
+    // --- Payment Method Selection Helper ---
+    function showPaymentMethodModal(type, payload, amount) {
+        pendingPaymentData = { type, payload, amount };
+        $('#payment-method-modal').modal('show');
+    }
+
+    // Handle Payment Method Selection
+    $('#btn-pay-offline').on('click', function() {
+        if (!pendingPaymentData) return;
+        $('#payment-method-modal').modal('hide');
+        processOfflinePayment(pendingPaymentData.type, pendingPaymentData.payload);
+    });
+
+    $('#btn-pay-stripe').on('click', function() {
+        if (!pendingPaymentData) return;
+        $('#payment-method-modal').modal('hide');
+        initiateQrPayment(pendingPaymentData.type, pendingPaymentData.payload, pendingPaymentData.amount);
+    });
+
+    function processOfflinePayment(type, payload) {
+        // Direct processing skipping QR flow
+        showGlobalProcessing('Processing your digital item...');
+
+        // Slight delay to allow UI to render overlay
+        setTimeout(function() {
+            if (type === 'giftcard') {
+                processGiftCardPurchase(payload);
+            } else if (type === 'topup') {
+                processTopupPurchase(payload);
+            }
+        }, 500);
+    }
 
     // Helper: Format seconds to MM:SS
     function formatTime(sec) {
@@ -4788,6 +4873,8 @@ document.addEventListener('DOMContentLoaded', function() {
         currentTransactionData = data;
         
         var orderId = 'POS-' + Date.now();
+        // Store order_id in transaction data for later use
+        currentTransactionData.stripe_order_id = orderId;
         var subdomain = '{{ $subdomain ?? "" }}';
         
         // Show QR modal
@@ -4807,7 +4894,9 @@ document.addEventListener('DOMContentLoaded', function() {
             data: { 
                 order_id: orderId, 
                 amount: amount, 
-                currency: data.currency || 'USD' 
+                currency: data.currency || 'USD',
+                transaction_type: type, // 'giftcard' or 'topup'
+                transaction_data: data // Pass the full transaction data
             },
             success: function(response) {
                 if (response.success) {
@@ -4839,6 +4928,11 @@ document.addEventListener('DOMContentLoaded', function() {
         var orderId = 'POS-' + Date.now();
         var currency = currentTransactionData?.currency || 'USD';
         
+        // Update order_id in transaction data
+        if (currentTransactionData) {
+            currentTransactionData.stripe_order_id = orderId;
+        }
+        
         clearQrTimers();
         $('#qr-payment-img').attr('src', '');
         $('#qr-order-id').text('Order: ' + orderId);
@@ -4853,7 +4947,9 @@ document.addEventListener('DOMContentLoaded', function() {
             data: { 
                 order_id: orderId, 
                 amount: amount, 
-                currency: currency 
+                currency: currency,
+                transaction_type: currentTransactionType, // 'giftcard' or 'topup'
+                transaction_data: currentTransactionData // Pass the full transaction data
             },
             success: function(response) {
                 if (response.success) {

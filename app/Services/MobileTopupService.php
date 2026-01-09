@@ -7,12 +7,14 @@ use App\Models\landlord\WalletTransaction;
 use App\Models\landlord\TillmateToPpnTransaction;
 use App\Models\PpnTransaction;
 use App\Models\MailSetting;
+use App\Models\TenantStripeTransaction;
 use App\Mail\TopupReceipt as TopupReceiptMail;
 use App\Traits\MailInfo;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 
 class MobileTopupService
 {
@@ -232,6 +234,9 @@ class MobileTopupService
                 'ppn_response' => $result['ppn_response'] ?? [],
             ]);
 
+            // After email is sent, check if this was an inwallet payment and credit merchant's wallet
+            $this->creditMerchantWalletForInwalletPayment($data, $amount, $currency);
+
             return [
                 'success' => true,
                 'message' => 'Topup sent successfully!',
@@ -312,6 +317,107 @@ class MobileTopupService
             Log::error('Failed to send topup confirmation email', [
                 'error' => $e->getMessage(),
                 'data' => $data,
+            ]);
+        }
+    }
+
+    /**
+     * Credit merchant's wallet for inwallet payment after topup email is sent.
+     */
+    protected function creditMerchantWalletForInwalletPayment(array $data, float $amount, string $currency): void
+    {
+        try {
+            $orderId = $data['stripe_order_id'] ?? null;
+            if (!$orderId) {
+                // Not an inwallet payment, skip
+                return;
+            }
+
+            $tenantId = tenant()->id;
+            
+            // Find the Stripe transaction
+            $stripeTransaction = TenantStripeTransaction::where('order_id', $orderId)->first();
+            if (!$stripeTransaction || $stripeTransaction->status !== 'completed') {
+                Log::info('Stripe transaction not found or not completed for inwallet payment', [
+                    'order_id' => $orderId,
+                    'tenant_id' => $tenantId,
+                ]);
+                return;
+            }
+
+            // Check if wallet has already been credited for this payment
+            $paymentIntentId = $stripeTransaction->payment_intent_id;
+            if ($paymentIntentId) {
+                $existingCredit = WalletTransaction::on('saleprosaas_landlord')
+                    ->where('tenant_id', $tenantId)
+                    ->where('meta->payment_intent_id', $paymentIntentId)
+                    ->where('type', 'credit')
+                    ->where('meta->source', 'inwallet_digital_item')
+                    ->exists();
+
+                if ($existingCredit) {
+                    Log::info('Wallet already credited for this inwallet payment', [
+                        'payment_intent_id' => $paymentIntentId,
+                        'order_id' => $orderId,
+                    ]);
+                    return;
+                }
+            }
+
+            // Get or create wallet
+            $wallet = Wallet::on('saleprosaas_landlord')->firstOrCreate([
+                'tenant_id' => $tenantId,
+            ], [
+                'balance' => 0,
+                'currency' => $currency,
+            ]);
+
+            // Credit the wallet
+            DB::connection('saleprosaas_landlord')->transaction(function () use ($tenantId, $wallet, $amount, $currency, $paymentIntentId, $orderId) {
+                $walletLocked = Wallet::on('saleprosaas_landlord')
+                    ->where('id', $wallet->id)
+                    ->lockForUpdate()
+                    ->first();
+
+                // Create credit wallet transaction
+                $reference = 'INWALLET-TOPUP-' . Str::upper(Str::random(10));
+                $walletTx = WalletTransaction::on('saleprosaas_landlord')->create([
+                    'tenant_id' => $tenantId,
+                    'wallet_id' => $walletLocked->id,
+                    'amount' => $amount,
+                    'currency' => $currency,
+                    'status' => 'completed',
+                    'type' => 'credit',
+                    'reference' => $reference,
+                    'description' => 'Inwallet Payment - Mobile Topup',
+                    'initiated_by' => Auth::id(),
+                    'meta' => [
+                        'payment_intent_id' => $paymentIntentId,
+                        'stripe_order_id' => $orderId,
+                        'source' => 'inwallet_digital_item',
+                        'transaction_type' => 'topup',
+                    ],
+                ]);
+
+                // Credit the wallet balance
+                $walletLocked->balance = (float) $walletLocked->balance + $amount;
+                $walletLocked->save();
+
+                Log::info('Merchant wallet credited for inwallet topup payment', [
+                    'tenant_id' => $tenantId,
+                    'amount' => $amount,
+                    'currency' => $currency,
+                    'order_id' => $orderId,
+                    'payment_intent_id' => $paymentIntentId,
+                ]);
+            });
+
+        } catch (\Exception $e) {
+            // Log error but don't fail the transaction
+            Log::error('Failed to credit merchant wallet for inwallet payment', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+                'order_id' => $data['stripe_order_id'] ?? null,
             ]);
         }
     }

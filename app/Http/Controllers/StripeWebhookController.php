@@ -15,6 +15,7 @@ use App\Mail\FundingThankYou;
 use App\Mail\FundingReceived;
 use App\Traits\MailInfo;
 use Stancl\Tenancy\Facades\Tenancy;
+use App\Models\TenantStripeTransaction;
 
 class StripeWebhookController extends Controller
 {
@@ -182,12 +183,63 @@ class StripeWebhookController extends Controller
                     }
                 }
             } else if (!$tx) {
-                Log::warning('Stripe webhook could not match transaction', [
-                    'pi' => $piId,
-                    'wallet_transaction_id' => $walletTransactionId,
-                    'wallet_id' => $walletId,
-                    'tenant_id' => $tenantId,
-                ]);
+                // Check if this is an inwallet payment for digital items
+                $isInwalletDigitalItem = isset($metadata->is_inwallet_digital_item) && $metadata->is_inwallet_digital_item === 'true';
+                $orderId = $metadata->order_id ?? null;
+                $webhookTenantId = $metadata->tenant_id ?? null;
+                
+                if ($isInwalletDigitalItem && $orderId && $webhookTenantId) {
+                    // Find the TenantStripeTransaction by order_id
+                    $tenant = LandlordTenant::on('saleprosaas_landlord')->find($webhookTenantId);
+                    if ($tenant) {
+                        try {
+                            tenancy()->initialize($tenant);
+                            
+                            $stripeTransaction = TenantStripeTransaction::where('order_id', $orderId)->first();
+                            if ($stripeTransaction && !$stripeTransaction->payment_intent_id) {
+                                // Update the transaction with payment intent ID
+                                $stripeTransaction->payment_intent_id = $piId;
+                                $stripeTransaction->status = 'completed';
+                                
+                                // Update metadata to include payment intent info
+                                $txMetadata = is_array($stripeTransaction->metadata) ? $stripeTransaction->metadata : [];
+                                $txMetadata['payment_intent_id'] = $piId;
+                                $txMetadata['webhook_received_at'] = now()->toDateTimeString();
+                                $stripeTransaction->metadata = $txMetadata;
+                                $stripeTransaction->save();
+                                
+                                Log::info('Inwallet digital item payment marked as completed', [
+                                    'order_id' => $orderId,
+                                    'payment_intent_id' => $piId,
+                                    'tenant_id' => $webhookTenantId,
+                                    'transaction_type' => $txMetadata['transaction_type'] ?? null,
+                                ]);
+                            }
+                            
+                            tenancy()->end();
+                        } catch (\Exception $e) {
+                            Log::error('Failed to process inwallet digital item webhook', [
+                                'error' => $e->getMessage(),
+                                'trace' => $e->getTraceAsString(),
+                                'order_id' => $orderId,
+                                'tenant_id' => $webhookTenantId,
+                            ]);
+                            
+                            try {
+                                tenancy()->end();
+                            } catch (\Exception $endError) {
+                                Log::error('Failed to end tenancy', ['error' => $endError->getMessage()]);
+                            }
+                        }
+                    }
+                } else {
+                    Log::warning('Stripe webhook could not match transaction', [
+                        'pi' => $piId,
+                        'wallet_transaction_id' => $walletTransactionId,
+                        'wallet_id' => $walletId,
+                        'tenant_id' => $tenantId,
+                    ]);
+                }
             }
         }
 

@@ -562,6 +562,7 @@ class DigitalItemsController extends Controller
             'minValue' => $validated['minValue'] ?? null,
             'maxValue' => $validated['maxValue'] ?? null,
             'currency' => $validated['currency'] ?? 'USD',
+            'stripe_order_id' => $request->input('stripe_order_id'), // For inwallet payments
         ]);
 
         if ($result['success']) {
@@ -613,6 +614,7 @@ class DigitalItemsController extends Controller
             'maxValue' => $validated['maxValue'],
             'allowDecimal' => $validated['allowDecimal'],
             'currency' => $validated['currency'] ?? 'USD',
+            'stripe_order_id' => $request->input('stripe_order_id'), // For inwallet payments
         ]);
 
         if ($result['success']) {

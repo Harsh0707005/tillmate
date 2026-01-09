@@ -1626,6 +1626,8 @@ class HomeController extends Controller
             $orderId = $request->input('order_id');
             $amount = (float) $request->input('amount');
             $currency = $request->input('currency', 'USD'); // Default to USD
+            $transactionType = $request->input('transaction_type'); // 'giftcard' or 'topup' for inwallet payments
+            $transactionData = $request->input('transaction_data'); // Additional data for the purchase
 
             if (!$orderId || !$amount) {
                 return response()->json(['success' => false, 'message' => 'Missing order_id or amount'], 400);
@@ -1641,12 +1643,23 @@ class HomeController extends Controller
                 ]);
             }
 
+            // Prepare metadata
+            $metadata = [];
+            if ($transactionType) {
+                $metadata['transaction_type'] = $transactionType;
+                $metadata['is_inwallet_digital_item'] = true;
+                if ($transactionData) {
+                    $metadata['transaction_data'] = $transactionData;
+                }
+            }
+
             // Create new transaction locally
             $transaction = \App\Models\TenantStripeTransaction::create([
                 'order_id' => $orderId,
                 'amount' => $amount,
                 'currency' => $currency,
-                'status' => 'pending'
+                'status' => 'pending',
+                'metadata' => $metadata
             ]);
 
             return response()->json([
@@ -1691,10 +1704,21 @@ class HomeController extends Controller
             // Create PaymentIntent if not exists
             if (!$transaction->payment_intent_id) {
                 \Stripe\Stripe::setApiKey($stripe_secret_key);
+                
+                // Prepare metadata for PaymentIntent
+                $metadata = ['order_id' => $order_id];
+                $txMetadata = is_array($transaction->metadata) ? $transaction->metadata : [];
+                if (isset($txMetadata['is_inwallet_digital_item']) && $txMetadata['is_inwallet_digital_item']) {
+                    $metadata['is_inwallet_digital_item'] = 'true';
+                    $metadata['transaction_type'] = $txMetadata['transaction_type'] ?? null;
+                    $tenantId = tenant()->id;
+                    $metadata['tenant_id'] = $tenantId;
+                }
+                
                 $intent = \Stripe\PaymentIntent::create([
                     'amount' => (int)($transaction->amount * 100), // Amount in cents
                     'currency' => $transaction->currency,
-                    'metadata' => ['order_id' => $order_id],
+                    'metadata' => $metadata,
                     'automatic_payment_methods' => ['enabled' => true],
                 ]);
                 
@@ -1756,6 +1780,10 @@ class HomeController extends Controller
                     if ($intent->status == 'succeeded') {
                         $transaction->status = 'completed';
                         $transaction->save();
+                        
+                        // CREDIT THE WALLET HERE
+                        $this->creditWalletForTransaction($transaction, $transaction->payment_intent_id);
+
                     } else if ($intent->status == 'canceled') {
                             $transaction->status = 'failed';
                             $transaction->save();
@@ -1769,10 +1797,79 @@ class HomeController extends Controller
             ]);
 
         } catch (\Exception $e) {
+            \Log::error('Stripe Transaction Status Error', ['error' => $e->getMessage(), 'trace' => $e->getTraceAsString()]);
             return response()->json([
                 'success' => false,
                 'error' => $e->getMessage()
             ], 500);
+        }
+    }
+
+    private function creditWalletForTransaction($transaction, $paymentIntentId) {
+         try {
+            $tenantId = tenant()->id;
+            
+            // Check if this payment intent has already credited a wallet transaction
+            $existingCredit = \App\Models\landlord\WalletTransaction::on('saleprosaas_landlord')
+                ->where('tenant_id', $tenantId)
+                ->where('meta->payment_intent_id', $paymentIntentId)
+                ->where('type', 'credit')
+                 ->exists();
+
+            if ($existingCredit) {
+                return;
+            }
+
+            $wallet = \App\Models\landlord\Wallet::on('saleprosaas_landlord')->firstOrCreate([
+                'tenant_id' => $tenantId,
+            ], [
+                'balance' => 0,
+                'currency' => 'USD',
+            ]);
+            
+            $reference = 'STRIPE-QR-' . Str::upper(Str::random(10));
+            $amount = $transaction->amount;
+            
+            \DB::connection('saleprosaas_landlord')->transaction(function () use ($tenantId, $wallet, $amount, $reference, $paymentIntentId, $transaction) {
+               
+                $walletLocked = \App\Models\landlord\Wallet::on('saleprosaas_landlord')
+                    ->where('id', $wallet->id)
+                    ->lockForUpdate()
+                    ->first();
+
+                // Create Wallet Transaction
+                $walletTx = \App\Models\landlord\WalletTransaction::on('saleprosaas_landlord')->create([
+                    'tenant_id' => $tenantId,
+                    'wallet_id' => $walletLocked->id,
+                    'amount' => $amount,
+                    'currency' => $transaction->currency ?? 'USD',
+                    'status' => 'pending', // Will be completed by funding service
+                    'type' => 'credit',
+                    'reference' => $reference,
+                    'description' => 'Wallet Funding via Stripe QR',
+                    'initiated_by' => \Auth::id(),
+                    'meta' => [
+                        'payment_intent_id' => $paymentIntentId,
+                        'stripe_transaction_order_id' => $transaction->order_id,
+                        'source' => 'stripe_qr'
+                    ],
+                ]);
+
+                // Call Funding Service logic to add funds and handle hold logic
+                $fundingService = new \App\Services\WalletFundingService();
+                $fundingService->addFunds($tenantId, $walletLocked->id, $amount, $transaction->currency ?? 'USD');
+                
+                // Credit the wallet balance explicitly as well since addFunds handles the HOLD calculation logic but we want to show the balance
+                $walletLocked->balance = $walletLocked->balance + $amount;
+                $walletLocked->save();
+                
+                // Mark transaction as completed
+                $walletTx->status = 'completed';
+                $walletTx->save();
+            });
+
+        } catch (\Exception $e) {
+            \Log::error('Failed to credit wallet from Stripe QR', ['order_id' => $transaction->order_id, 'error' => $e->getMessage()]);
         }
     }
 }
