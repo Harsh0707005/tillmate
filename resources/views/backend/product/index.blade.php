@@ -1113,25 +1113,33 @@
                         </div>
                     </div>
                     
-                    <div class="add-product-form-group">
+                    <div class="add-product-form-group" id="unit-id-section-modal">
                         <label class="add-product-label">Product Unit*</label>
-                        <select name="unit_id" required class="add-product-select form-control selectpicker" title="Select Product Unit...">
-                            <option value="" disabled selected>Select Product Unit...</option>
-                            @foreach($lims_unit_list as $unit)
-                                @if($unit->base_unit==null)
-                                    <option value="{{$unit->id}}">{{$unit->unit_name}}</option>
-                                @endif
-                            @endforeach
-                        </select>
+                        <div class="add-product-select-wrapper">
+                            <select name="unit_id" required class="add-product-select form-control selectpicker" title="Select Product Unit...">
+                                <option value="" disabled selected>Select Product Unit...</option>
+                                @foreach($lims_unit_list as $unit)
+                                    @if($unit->base_unit==null)
+                                        <option value="{{$unit->id}}">{{$unit->unit_name}}</option>
+                                    @endif
+                                @endforeach
+                            </select>
+                            <button type="button" class="add-product-add-btn" data-toggle="modal" data-target="#add-unit-modal">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M8 2V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M14 8H2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                     
-                    <div class="add-product-form-group" style="display: none;">
+                    <div class="add-product-form-group" id="sale-unit-section-modal" style="display: none;">
                         <label class="add-product-label">Sale Unit</label>
                         <select name="sale_unit_id" class="add-product-select form-control selectpicker" title="Select Sale Unit...">
                         </select>
                     </div>
 
-                    <div class="add-product-form-group" style="display: none;">
+                    <div class="add-product-form-group" id="purchase-unit-section-modal" style="display: none;">
                         <label class="add-product-label">Purchase Unit</label>
                         <select name="purchase_unit_id" class="add-product-select form-control selectpicker" title="Select Purchase Unit...">
                         </select>
@@ -1142,7 +1150,7 @@
             <!-- Step 3: Price And Tax -->
             <div class="add-product-step-content" id="step-3" style="display: none;">
                 <form class="add-product-form">
-                    <div class="add-product-form-group">
+                    <div class="add-product-form-group" id="cost-section-modal">
                         <label class="add-product-label">Product Cost*</label>
                         <input type="number" name="cost" class="add-product-input" step="any" required>
                     </div>
@@ -1162,9 +1170,14 @@
                         <input type="number" name="daily_sale_objective" class="add-product-input" step="any">
                     </div>
 
-                    <div class="add-product-form-group">
+                    <div class="add-product-form-group" id="qty-section-modal">
                         <label class="add-product-label">{{ __('db.Quantity') }}</label>
                         <input type="number" name="qty" class="add-product-input" step="any" value="0" min="0">
+                    </div>
+
+                    <div class="add-product-form-group" id="alert-qty-section-modal">
+                        <label class="add-product-label">Alert Quantity</label>
+                        <input type="number" name="alert_quantity" class="add-product-input" step="any">
                     </div>
 
                     <div class="add-product-form-group">
@@ -1437,6 +1450,72 @@
     </div>
 </div>
 
+<!-- Add Unit Modal -->
+<div id="add-unit-modal" tabindex="-1" role="dialog" aria-labelledby="addUnitModalLabel" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form id="unit-form" style="width: 100%;">
+                <div class="modal-header">
+                    <h5 id="addUnitModalLabel" class="modal-title">{{__('db.Add Unit')}}</h5>
+                    <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                        <span aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p class="italic" style="color: #6A7282; font-size: 12px; margin-bottom: 20px;">
+                        {{__('db.The field labels marked with * are required input fields')}}.
+                    </p>
+                    <div class="form-group mb-3" style="width: 100%;">
+                        <label class="add-unit-label" style="font-weight: 500; font-size: 14px; color: #030712; margin-bottom: 8px; display: block;">{{__('db.Code')}} *</label>
+                        <input type="text" name="unit_code" class="form-control" placeholder="Type unit code" required style="border-radius: 8px; border: 1px solid #E5E7EB; padding: 10px 14px; width:100%;">
+                    </div>
+                    <div class="form-group mb-3" style="width: 100%;">
+                        <label class="add-unit-label" style="font-weight: 500; font-size: 14px; color: #030712; margin-bottom: 8px; display: block;">{{__('db.name')}} *</label>
+                        <input type="text" name="unit_name" class="form-control" placeholder="Type unit name" required style="border-radius: 8px; border: 1px solid #E5E7EB; padding: 10px 14px; width:100%;">
+                    </div>
+                    <div class="form-group mb-3" style="width: 100%;">
+                        <label class="add-unit-label" style="font-weight: 500; font-size: 14px; color: #030712; margin-bottom: 8px; display: block;">{{__('db.Base Unit')}}</label>
+                        <select class="form-control selectpicker" name="base_unit" id="base_unit_ajax" title="Select Base Unit..." style="width: 100%;">
+                            <option value="">No Base Unit</option>
+                            @foreach($lims_unit_list as $unit)
+                                @if($unit->base_unit==null)
+                                    <option value="{{$unit->id}}">{{$unit->unit_name}}</option>
+                                @endif
+                            @endforeach
+                        </select>
+                    </div>
+                    <div id="operator-section-ajax" style="display: none; width: 100%;">
+                        <div class="form-group mb-3" style="width: 100%;">
+                            <label class="add-unit-label" style="font-weight: 500; font-size: 14px; color: #030712; margin-bottom: 8px; display: block;">{{__('db.Operator')}}</label>
+                            <select name="operator" class="form-control selectpicker" style="width: 100%;">
+                                <option value="*">*</option>
+                                <option value="/">/</option>
+                            </select>
+                        </div>
+                        <div class="form-group mb-3" style="width: 100%;">
+                            <label class="add-unit-label" style="font-weight: 500; font-size: 14px; color: #030712; margin-bottom: 8px; display: block;">{{__('db.Operation Value')}}</label>
+                            <input type="number" name="operation_value" class="form-control" placeholder="Type operation value" step="any" style="border-radius: 8px; border: 1px solid #E5E7EB; padding: 10px 14px; width:100%;">
+                        </div>
+                        <div class="conversion-examples" style="background: #F9FAFB; border-radius: 8px; padding: 12px; margin-top: 16px; border: 1px dashed #D1D5DB;">
+                            <p style="font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 8px;">Example conversions:</p>
+                            <p style="font-size: 12px; color: #6B7280; margin-bottom: 4px;">1 Dozen = 1*12 Piece</p>
+                            <p style="font-size: 12px; color: #6B7280; margin: 0;">1 Gram = 1/1000 KG</p>
+                        </div>
+                    </div>
+                    <div class="unit-submit-btn-container" style="margin-top: 24px;">
+                        <button type="button" class="unit-submit-btn" style="width: 100%; height: 44px; background: #2D71F8; color: #fff; border: none; border-radius: 8px; font-weight: 500; transition: background 0.2s;">{{__('db.submit')}}</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 @endsection
 @push('scripts')
 <script>
@@ -1601,13 +1680,25 @@
                     // Style selects - wrap in select-wrapper if needed
                     $group.find('select').each(function() {
                         var $select = $(this);
+                        var name = $select.attr('name');
                         if (!$select.hasClass('add-product-select')) {
                             $select.addClass('add-product-select');
                         }
                         // If select doesn't have a wrapper, add one
-                        if (!$select.parent().hasClass('add-product-select-wrapper')) {
-                            var $wrapper = $('<div>').addClass('add-product-select-wrapper');
+                        var $wrapper = $select.parent().hasClass('add-product-select-wrapper') ? $select.parent() : null;
+                        if (!$wrapper) {
+                            $wrapper = $('<div>').addClass('add-product-select-wrapper');
                             $select.wrap($wrapper);
+                            $wrapper = $select.parent();
+                        }
+                        
+                        // Add + buttons if missing for Category, Brand, and Unit
+                        if (name === 'category_id' && $wrapper.find('.add-product-add-btn').length === 0) {
+                            $wrapper.append('<button type="button" class="add-product-add-btn" data-toggle="modal" data-target="#category-modal"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14 8H2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>');
+                        } else if (name === 'brand_id' && $wrapper.find('.add-product-add-btn').length === 0) {
+                            $wrapper.append('<button type="button" class="add-product-add-btn" data-toggle="modal" data-target="#addBrand"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14 8H2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>');
+                        } else if (name === 'unit_id' && $wrapper.find('.add-product-add-btn').length === 0) {
+                            $wrapper.append('<button type="button" class="add-product-add-btn" data-toggle="modal" data-target="#add-unit-modal"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14 8H2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>');
                         }
                     });
                     
@@ -1630,11 +1721,9 @@
                         }
                     }
                     
-                    // Step 2: Product Groupings (category, brand, unit - but not sale_unit or purchase_unit)
-                    // Skip sale_unit and purchase_unit fields entirely
                     if (inputName.includes('sale_unit') || inputName.includes('purchase_unit') || 
                         label.includes('sale unit') || label.includes('purchase unit')) {
-                        return 0; // Return 0 to skip these fields
+                        return 2; 
                     }
                     
                     var step2Patterns = ['category', 'brand'];
@@ -1651,7 +1740,7 @@
                     
                     // Step 3: Price And Tax (cost, price, wholesale, daily_sale, diff_price, promotion, tax)
                     var step3Patterns = ['cost', 'price', 'daily_sale', 'diff_price', 'promotion', 'tax', 'warehouse', 
-                                        'starting_date', 'ending_date', 'discount', 'shipping', 'wholesale'];
+                                        'starting_date', 'ending_date', 'discount', 'shipping', 'wholesale', 'alert'];
                     for (var i = 0; i < step3Patterns.length; i++) {
                         if (inputName.includes(step3Patterns[i]) || label.includes(step3Patterns[i]) || allText.includes(step3Patterns[i])) {
                             return 3;
@@ -1938,9 +2027,7 @@
 
                 // Apply styling to all fields in the modal and make them full width
                 setTimeout(function() {
-                    // Remove sale_unit and purchase_unit fields
-                    $('#edit-product-modal input[name*="sale_unit"], #edit-product-modal input[name*="purchase_unit"]').closest('.add-product-form-group').remove();
-                    $('#edit-product-modal select[name*="sale_unit"], #edit-product-modal select[name*="purchase_unit"]').closest('.add-product-form-group').remove();
+                    // Styling applied
                     
                     // Style all form groups and make them full width
                     $('#edit-product-modal .form-group, #edit-product-modal .add-product-form-group').each(function() {
@@ -1962,12 +2049,7 @@
                         // Style selects
                         $group.find('select').each(function() {
                             var $select = $(this);
-                            // Skip sale/purchase unit selects
-                            var name = $select.attr('name') || '';
-                            if (name.includes('sale_unit') || name.includes('purchase_unit')) {
-                                $select.closest('.add-product-form-group').remove();
-                                return;
-                            }
+                            // Style select
                             if (!$select.hasClass('add-product-select')) {
                                 $select.addClass('add-product-select');
                             }
@@ -1982,12 +2064,6 @@
                     // Also style fields that might not be in .form-group
                     $('#edit-product-modal input[type="text"], #edit-product-modal input[type="number"]').not('.add-product-input').each(function() {
                         var $input = $(this);
-                        var name = $input.attr('name') || '';
-                        // Skip sale/purchase unit fields
-                        if (name.includes('sale_unit') || name.includes('purchase_unit')) {
-                            $input.closest('.add-product-form-group').remove();
-                            return;
-                        }
                         if (!$input.closest('.add-product-form-group').length) {
                             var $group = $('<div>').addClass('add-product-form-group full-width');
                             $input.wrap($group);
@@ -2099,10 +2175,7 @@
                                     var type = $field.attr('type');
                                     var value = $field.val();
                                     
-                                    // Skip sale_unit and purchase_unit fields
-                                    if (name && (name.includes('sale_unit') || name.includes('purchase_unit'))) {
-                                        return;
-                                    }
+                                    // Process all fields
                                     
                                     if (name && type !== 'button' && type !== 'submit' && type !== 'hidden') {
                                         // Check if field already exists in main form
@@ -2176,10 +2249,7 @@
                                     var name = $field.attr('name');
                                     var type = $field.attr('type') || '';
                                     
-                                    // Skip sale_unit and purchase_unit fields
-                                    if (name && (name.includes('sale_unit') || name.includes('purchase_unit'))) {
-                                        return;
-                                    }
+                                    // Process all fields
                                     
                                     if (name && type !== 'button' && type !== 'submit') {
                                         if (type === 'file') {
@@ -3389,6 +3459,10 @@
                             purchase_unit.append('<option value="' + key + '">' + value + '</option>');
                         });
 
+                        // Show the sections
+                        $('#sale-unit-section-modal').show();
+                        $('#purchase-unit-section-modal').show();
+
                         // Reinitialize selectpicker
                         sale_unit.selectpicker({
                             liveSearch: false,
@@ -3425,6 +3499,41 @@
                     style: 'btn-default',
                     width: '100%'
                 });
+
+                // Hide the sections
+                $('#sale-unit-section-modal').hide();
+                $('#purchase-unit-section-modal').hide();
+            }
+        });
+
+        // Product type change handler
+        $(document).on('change', '#add-product-modal select[name="type"]', function() {
+            var type = $(this).val();
+            if (type === 'standard') {
+                $('#unit-id-section-modal').show(300);
+                $('#cost-section-modal').show(300);
+                $('#qty-section-modal').show(300);
+                $('#alert-qty-section-modal').show(300);
+                if ($('#add-product-modal select[name="unit_id"]').val()) {
+                    $('#sale-unit-section-modal').show(300);
+                    $('#purchase-unit-section-modal').show(300);
+                }
+            } else if (type === 'digital' || type === 'service') {
+                $('#unit-id-section-modal').hide(300);
+                $('#cost-section-modal').hide(300);
+                $('#qty-section-modal').hide(300);
+                $('#alert-qty-section-modal').hide(300);
+                $('#sale-unit-section-modal').hide(300);
+                $('#purchase-unit-section-modal').hide(300);
+            } else if (type === 'combo') {
+                $('#unit-id-section-modal').show(300);
+                $('#cost-section-modal').hide(300);
+                $('#qty-section-modal').hide(300);
+                $('#alert-qty-section-modal').show(300);
+                if ($('#add-product-modal select[name="unit_id"]').val()) {
+                    $('#sale-unit-section-modal').show(300);
+                    $('#purchase-unit-section-modal').show(300);
+                }
             }
         });
 
@@ -3464,6 +3573,76 @@
                     $("#brand-form")[0].reset();
                 }
             });
+        });
+
+        // Unit create ajax
+        $('#base_unit_ajax').on('change', function() {
+            if($(this).val()) {
+                $('#operator-section-ajax').show();
+            } else {
+                $('#operator-section-ajax').hide();
+            }
+            // Manually close the dropdown menu
+            $(this).closest('.dropdown').removeClass('show');
+            $(this).closest('.dropdown').find('.dropdown-menu').removeClass('show');
+        });
+
+        $('.unit-submit-btn').on("click", function() {
+            $.ajax({
+                type:'POST',
+                url:'{{route('unit.store')}}',
+                data: $("#unit-form").serialize(),
+                success:function(response) {
+                    key = response['id'];
+                    value = response['unit_name'];
+                    
+                    // If it's a base unit (base_unit is null), append to Product Unit selects
+                    if(!response['base_unit']) {
+                        $('select[name="unit_id"]').each(function() {
+                            $(this).append('<option value="'+ key +'">'+ value +'</option>');
+                            // Only set the value if this select is inside an active modal
+                            if ($(this).closest('.modal.show').length > 0) {
+                                $(this).val(key);
+                            }
+                        });
+                        
+                        // Also update base_unit dropdown in the add unit modal for future use
+                        $('#base_unit_ajax').append('<option value="'+ key +'">'+ value +'</option>');
+                    }
+                    
+                    $('.selectpicker').selectpicker('refresh');
+                    
+                    $("#add-unit-modal").modal('hide');
+                    $("#unit-form")[0].reset();
+                    $('#operator-section-ajax').hide();
+                    
+                    alert('Unit created successfully!');
+                },
+                error: function(response) {
+                    alert('Failed to create unit. Please check duplicates or input values.');
+                }
+            });
+        });
+
+        // Ensure Unit modal appears above Add Product modal
+        $('#add-unit-modal').on('show.bs.modal', function() {
+            $(this).css('z-index', '100000');
+            setTimeout(function() {
+                $('.modal-backdrop').last().css('z-index', '99999');
+            }, 10);
+        });
+
+        // When Unit modal closes, remove its backdrop and ensure Add Product modal is still visible
+        $('#add-unit-modal').on('hidden.bs.modal', function() {
+            // Remove extra backdrops
+            if ($('.modal.show').length) {
+                $('.modal-backdrop').slice(1).remove();
+                $('body').addClass('modal-open');
+            }
+
+            if ($('#add-product-modal').hasClass('show')) {
+                $('#add-product-modal').css('z-index', '99999');
+            }
         });
 
         // Ensure Brand modal appears above Add Product modal
@@ -7474,6 +7653,107 @@
 
     .add-product-warranty-type {
         flex: 1 0 0;
+    }
+
+    /* Unit Modal Modern UI */
+    #add-unit-modal .modal-dialog {
+        max-width: 519px;
+        width: 519px;
+        margin: 1.75rem auto;
+    }
+
+    #add-unit-modal .modal-content {
+        display: flex;
+        width: 519px;
+        flex-direction: column;
+        align-items: flex-start;
+        flex-shrink: 0;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    #add-unit-modal .modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    #add-unit-modal .modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    #add-unit-modal .close {
+        width: 20px;
+        height: 20px;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        opacity: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #add-unit-modal .modal-body {
+        display: flex;
+        padding: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        align-self: stretch;
+    }
+
+    #add-unit-modal .unit-submit-btn {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+        border-radius: 12px;
+        border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30));
+        background: var(--Primary-500---Base, #2D71F8);
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05);
+        color: var(--Greyscale-0, #FFF);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        width: 100%;
+    }
+
+    #add-unit-modal .unit-submit-btn:hover {
+        background: #1e5fd8;
+        box-shadow: 0 0 0 1px #1a5bc4, 0 0 0 2px #0d4ba0, 0 5px 2px 0 rgba(16, 24, 40, 0.08);
+    }
+
+    #add-unit-modal .unit-submit-btn:active {
+        background: #1a5bc4;
+        box-shadow: 0 0 0 1px #164fa0, 0 0 0 2px #0c4088, 0 3px 1px 0 rgba(16, 24, 40, 0.1);
+    }
+
+    #add-unit-modal .unit-submit-btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05), 0 0 0 3px rgba(45, 113, 248, 0.2);
     }
 
     /* Category Modal Modern UI */

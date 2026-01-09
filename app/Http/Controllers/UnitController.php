@@ -46,8 +46,11 @@ class UnitController extends Controller
             $input['operator'] = '*';
             $input['operation_value'] = 1;
         }
-        Unit::create($input);
-        return redirect('unit');
+        $unit = Unit::create($input);
+        if($request->ajax())
+            return response()->json($unit);
+        else
+            return redirect('unit');
     }
 
     public function limsUnitSearch()
