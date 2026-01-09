@@ -1617,4 +1617,162 @@ class HomeController extends Controller
             ], 500);
         }
     }
+
+    // Stripe QR Payment Methods
+
+    public function createStripeTransaction(Request $request)
+    {
+        try {
+            $orderId = $request->input('order_id');
+            $amount = (float) $request->input('amount');
+            $currency = $request->input('currency', 'USD'); // Default to USD
+
+            if (!$orderId || !$amount) {
+                return response()->json(['success' => false, 'message' => 'Missing order_id or amount'], 400);
+            }
+
+            // Check if transaction already exists
+            $existingTransaction = \App\Models\TenantStripeTransaction::where('order_id', $orderId)->first();
+            if ($existingTransaction) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Transaction already exists',
+                    'transaction' => $existingTransaction
+                ]);
+            }
+
+            // Create new transaction locally
+            $transaction = \App\Models\TenantStripeTransaction::create([
+                'order_id' => $orderId,
+                'amount' => $amount,
+                'currency' => $currency,
+                'status' => 'pending'
+            ]);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Stripe transaction created successfully',
+                'transaction' => $transaction
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function qrStripePaymentPage($order_id)
+    {
+        try {
+            $transaction = \App\Models\TenantStripeTransaction::where('order_id', $order_id)->first();
+            if (!$transaction) {
+                abort(404, 'Transaction not found');
+            }
+
+            if ($transaction->status == 'completed') {
+                return "<div style='display:flex;justify-content:center;align-items:center;height:100vh;flex-direction:column;font-family:sans-serif;'>
+                        <h1 style='color:green;'>Payment Successful!</h1>
+                        <p>You can close this window now.</p>
+                        </div>";
+                // Or redirect to a nice success page
+            }
+
+            // Get Stripe Keys
+            // Get Stripe Keys
+            // Always use .env keys as requested
+            $stripe_public_key = env('STRIPE_PUBLIC_KEY');
+            $stripe_secret_key = env('STRIPE_SECRET_KEY');
+
+            if (!$stripe_public_key || !$stripe_secret_key) {
+                 return response()->make('Stripe configuration (STRIPE_PUBLIC_KEY, STRIPE_SECRET_KEY) not found in .env.', 500);
+            }
+
+            // Create PaymentIntent if not exists
+            if (!$transaction->payment_intent_id) {
+                \Stripe\Stripe::setApiKey($stripe_secret_key);
+                $intent = \Stripe\PaymentIntent::create([
+                    'amount' => (int)($transaction->amount * 100), // Amount in cents
+                    'currency' => $transaction->currency,
+                    'metadata' => ['order_id' => $order_id],
+                    'automatic_payment_methods' => ['enabled' => true],
+                ]);
+                
+                $transaction->payment_intent_id = $intent->id;
+                $transaction->save();
+                $client_secret = $intent->client_secret;
+            } else {
+                \Stripe\Stripe::setApiKey($stripe_secret_key);
+                $intent = \Stripe\PaymentIntent::retrieve($transaction->payment_intent_id);
+                $client_secret = $intent->client_secret;
+            }
+
+            // If we have an existing intent but it's succeeded, update status
+            if ($intent->status == 'succeeded') {
+                 $transaction->status = 'completed';
+                 $transaction->save();
+                 return "<div style='display:flex;justify-content:center;align-items:center;height:100vh;flex-direction:column;font-family:sans-serif;'>
+                        <h1 style='color:green;'>Payment Successful!</h1>
+                        <p>You can close this window now.</p>
+                        </div>";
+            }
+
+            return view('payment.qr_stripe', compact('transaction', 'client_secret', 'stripe_public_key'));
+
+        } catch (\Exception $e) {
+            \Log::error('Stripe QR Page Error: ' . $e->getMessage());
+            \Log::error($e->getTraceAsString());
+            return response()->make('Error loading payment page: ' . $e->getMessage(), 500);
+            // abort(500, 'Error loading payment page: ' . $e->getMessage());
+
+        }
+    }
+    
+    // Stub for createQrStripePaymentIntent if needed, but we handle it in page load above.
+    public function createQrStripePaymentIntent(Request $request) {
+        // Not used currently as we do it on page load
+        return response()->json(['success'=>false, 'message'=>'Use page load injection']);
+    }
+
+    public function getStripeTransactionStatus($order_id)
+    {
+        try {
+            $transaction = \App\Models\TenantStripeTransaction::where('order_id', $order_id)->first();
+            if (!$transaction) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Transaction not found',
+                ], 404);
+            }
+
+            // If pending, sync with Stripe
+            if ($transaction->status != 'completed') {
+                $stripe_secret_key = env('STRIPE_SECRET_KEY');
+                
+                if ($stripe_secret_key && $transaction->payment_intent_id) {
+                    \Stripe\Stripe::setApiKey($stripe_secret_key);
+                    $intent = \Stripe\PaymentIntent::retrieve($transaction->payment_intent_id);
+                    
+                    if ($intent->status == 'succeeded') {
+                        $transaction->status = 'completed';
+                        $transaction->save();
+                    } else if ($intent->status == 'canceled') {
+                            $transaction->status = 'failed';
+                            $transaction->save();
+                    }
+                }
+            }
+
+            return response()->json([
+                'success' => true,
+                'transaction' => $transaction
+            ]);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
 }

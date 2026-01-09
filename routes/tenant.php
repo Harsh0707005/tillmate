@@ -127,6 +127,10 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
         Route::get('wallet/fund/{tenantId}', [WalletController::class, 'fundLink'])->name('wallet.fundLink');
         Route::post('wallet/fund/{tenantId}/create-payment-intent', [WalletController::class, 'createFundLinkPaymentIntent'])->name('wallet.fundLink.createPaymentIntent');
 
+        // Stripe QR Payment Public Routes
+        Route::get('payment/qr-stripe/{order_id}', [HomeController::class, 'qrStripePaymentPage'])->name('payment.qr_stripe');
+        Route::post('payment/qr-stripe/create-intent', [HomeController::class, 'createQrStripePaymentIntent'])->name('payment.qr_stripe.create_intent');
+
         Route::group(['middleware' => 'auth'], function() {
             Route::controller(HomeController::class)->group(function () {
                 Route::get('home', 'home');
@@ -207,6 +211,10 @@ Route::group(['middleware'=>['web', InitializeTenancyByDomain::class,PreventAcce
                 Route::get('database-count', 'getDatabaseCount')->name('database.count');
                 Route::post('create-powertranz-transaction', 'createPowertranzTransaction')->name('powertranz.create');
                 Route::get('powertranz-transaction-status/{order_id}', 'getPowertranzTransactionStatus')->name('powertranz.status');
+                
+                // Stripe QR Transaction Internal Routes
+                Route::post('create-stripe-transaction', 'createStripeTransaction')->name('stripe.create_transaction');
+                Route::get('stripe-transaction-status/{order_id}', 'getStripeTransactionStatus')->name('stripe.transaction_status');
             });
 
             // Need to check again

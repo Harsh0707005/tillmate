@@ -2672,6 +2672,72 @@ input#giftcard-recipient-name[autocomplete="new-password"] {
     </div>
 </div>
 
+<!-- QR Payment Modal -->
+<div id="qr-payment-modal" tabindex="-1" role="dialog" aria-labelledby="qrPaymentLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false" class="modal fade text-left">
+    <div role="document" class="modal-dialog" style="max-width: 519px;">
+        <div class="modal-content" style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0; border-radius: 16px; background: #FFF;">
+            <!-- Header -->
+            <div class="modal-header align-items-center" style="display: flex; padding: 24px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid #E5E7EB;">
+                <h5 id="qrPaymentLabel" class="modal-title" style="color: #030712; font-family: Inter, sans-serif; font-size: 18px; font-weight: 500; margin: 0;">
+                    Complete Payment - QR
+                </h5>
+                <button type="button" data-dismiss="modal" aria-label="Close" class="close" style="width: 20px; height: 20px; background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body" style="display: flex; padding: 24px; flex-direction: column; justify-content: center; align-items: center; gap: 16px; align-self: stretch; border-bottom: 1px solid #E5E7EB;">
+                
+                <!-- QR display section -->
+                <div id="qr-display-section" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px;">
+                    <!-- Waiting for Payment -->
+                    <span style="align-self: stretch; color: #364153; text-align: center; font-family: Inter, sans-serif; font-size: 28px; font-weight: 600;">
+                        Waiting for Payment
+                    </span>
+
+                    <!-- QR Code Image -->
+                    <div style="display: flex; justify-content: center; align-items: center; min-height: 200px;">
+                        <img id="qr-payment-img" src="" alt="QR Payment" style="max-width: 100%; height: auto; display: block;"/>
+                    </div>
+
+                    <!-- Supported by Powertranz -->
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 4px;">
+                        <span style="color: #364153; text-align: center; font-family: Inter, sans-serif; font-size: 14px; font-weight: 500;">
+                            Supported by Stripe
+                        </span>
+                    </div>
+
+                    <!-- Timer -->
+                    <div id="qr-timer" style="align-self: stretch; color: #2D71F8; text-align: center; font-family: Inter, sans-serif; font-size: 36px; font-weight: 600;">
+                        02:00
+                    </div>
+
+                    <!-- Scan instruction -->
+                    <p style="width: 362px; max-width: 100%; color: #364153; text-align: center; font-family: Inter, sans-serif; font-size: 16px; margin: 0;">
+                        Scan or share this QR Code to complete payment
+                    </p>
+
+                    <!-- Status -->
+                    <div id="qr-status" style="display: none; text-align: center; font-size: 16px; margin-top: 10px;"></div>
+                    <p id="qr-order-id" style="font-size: 12px; color: #6A7282; margin-top: 5px;"></p>
+                    <button type="button" id="qr-retry-btn" class="btn btn-warning" style="display:none;"><i class="fa fa-refresh mr-1"></i> Retry</button>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer" style="display: flex; padding: 24px; justify-content: space-between; align-items: center; align-self: stretch; border-radius: 8px; border: 1px solid #EFEFEF; background: #F5F5F5; margin: 0; border-top: none;">
+                <span style="color: #707070; font-family: Inter, sans-serif; font-size: 16px; font-weight: 500;">
+                    TOTAL TO PAY
+                </span>
+                <span id="qr-payment-amount" style="color: #000; font-family: Inter, sans-serif; font-size: 20px; font-weight: 500;">
+                    $0.00
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Send Gift Card Modal - Right Side Slide-in -->
 <div class="figma-topup-modal-overlay" id="sendGiftCardSlideModal">
     <div class="figma-topup-modal">
@@ -3698,7 +3764,6 @@ document.addEventListener('DOMContentLoaded', function() {
         const recipientName = document.getElementById('recipient-name').value.trim();
         const recipientEmail = document.getElementById('recipient-email').value.trim();
         const errorDiv = document.getElementById('modal-amount-error');
-        const confirmBtn = document.getElementById('btn-confirm-send');
         
         // Reset error
         errorDiv.style.display = 'none';
@@ -3738,71 +3803,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 currency: currentCardData?.min?.faceValueCurrency || 'USD',
             };
             
-            // Disable button and show loading
-            confirmBtn.disabled = true;
-            const originalText = confirmBtn.innerHTML;
-            confirmBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Processing...';
+            // Close gift card modal
+            $('#sendGiftCardModal').modal('hide');
             
-            // Send purchase request
-            fetch('{{ route("digital-items.purchase-gift-card") }}', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                },
-                body: JSON.stringify(formData)
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    // Success!
-                    errorDiv.className = 'alert alert-success';
-                    errorDiv.innerHTML = '<i class="fa fa-check-circle"></i> ' + data.message;
-                    errorDiv.style.display = 'block';
-                    
-                    // Clear form
-                    form.reset();
-                    
-                    // Show success for 2 seconds then close
-                    setTimeout(function() {
-                        $('#sendGiftCardModal').modal('hide');
-                        
-                        // Reload wallet balance
-                        loadWalletBalance();
-                        
-                        // Show success notification on main page
-                        if (typeof toastr !== 'undefined') {
-                            toastr.success('Gift card sent successfully to ' + formData.recipientEmail);
-                        } else {
-                            const newBalanceText = formatBalance(data.data.new_balance || 0, data.currency || 'USD');
-                            alert('Gift card sent successfully to ' + formData.recipientEmail + '!\nNew balance: ' + newBalanceText);
-                        }
-                        
-                        // Reset for next use
-                        errorDiv.className = 'alert alert-danger';
-                        errorDiv.style.display = 'none';
-                    }, 2000);
-                } else {
-                    // Error from server
-                    errorDiv.className = 'alert alert-danger';
-                    errorDiv.textContent = data.error || 'Failed to purchase gift card. Please try again.';
-                    errorDiv.style.display = 'block';
-                    
-                    // Re-enable button
-                    confirmBtn.disabled = false;
-                    confirmBtn.innerHTML = originalText;
-                }
-            })
-            .catch(error => {
-                console.error('Purchase error:', error);
-                errorDiv.className = 'alert alert-danger';
-                errorDiv.textContent = 'Network error. Please check your connection and try again.';
-                errorDiv.style.display = 'block';
-                
-                // Re-enable button
-                confirmBtn.disabled = false;
-                confirmBtn.innerHTML = originalText;
-            });
+            // Initiate QR Payment Flow
+            initiateQrPayment('giftcard', formData, formData.amount);
         } else {
             form.reportValidity();
         }
@@ -4314,76 +4319,11 @@ document.addEventListener('DOMContentLoaded', function() {
             currency: currency,
         };
         
-        // Disable button and show loading
-        confirmBtn.disabled = true;
-        const originalText = confirmBtn.innerHTML;
-        confirmBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Processing...';
-        
-        // Send purchase request
-        fetch('{{ route("digital-items.purchase-gift-card") }}', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': '{{ csrf_token() }}',
-            },
-            body: JSON.stringify(formData)
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                // Success!
-                errorDiv.className = 'alert alert-success';
-                errorDiv.innerHTML = '<i class="fa fa-check-circle"></i> ' + data.message;
-                errorDiv.style.display = 'block';
-                
-                // Clear form
-                document.getElementById('giftcard-recipient-name').value = '';
-                document.getElementById('giftcard-recipient-email').value = '';
-                document.querySelectorAll('.figma-giftcard-denomination-item').forEach(el => {
-                    el.classList.remove('selected');
-                });
-                selectedGiftCardSku = null;
-                
-                // Show success for 2 seconds then close
-                setTimeout(function() {
-                    closeGiftCardSlideModal();
-                    
-                    // Reload wallet balance
-                    loadWalletBalance();
-                    
-                    // Show success notification
-                    if (typeof toastr !== 'undefined') {
-                        toastr.success('Gift card sent successfully to ' + formData.recipientEmail);
-                    } else {
-                        const newBalanceText = formatBalance(data.data.new_balance || 0, data.currency || 'USD');
-                        alert('Gift card sent successfully to ' + formData.recipientEmail + '!\nNew balance: ' + newBalanceText);
-                    }
-                    
-                    // Reset for next use
-                    errorDiv.className = 'alert alert-danger';
-                    errorDiv.style.display = 'none';
-                }, 2000);
-            } else {
-                // Error from server
-                errorDiv.className = 'alert alert-danger';
-                errorDiv.textContent = data.error || 'Failed to purchase gift card. Please try again.';
-                errorDiv.style.display = 'block';
-                
-                // Re-enable button
-                confirmBtn.disabled = false;
-                confirmBtn.innerHTML = originalText;
-            }
-        })
-        .catch(error => {
-            console.error('Purchase error:', error);
-            errorDiv.className = 'alert alert-danger';
-            errorDiv.textContent = 'Network error. Please check your connection and try again.';
-            errorDiv.style.display = 'block';
+        // Close gift card slide modal
+        closeGiftCardSlideModal();
             
-            // Re-enable button
-            confirmBtn.disabled = false;
-            confirmBtn.innerHTML = originalText;
-        });
+        // Initiate QR Payment Flow
+        initiateQrPayment('giftcard', formData, formData.amount);
     });
     
 
@@ -4747,7 +4687,6 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('btn-confirm-topup').addEventListener('click', function() {
         const errorDiv = document.getElementById('topup-error');
         const successDiv = document.getElementById('topup-success');
-        const confirmBtn = document.getElementById('btn-confirm-topup');
 
         errorDiv.style.display = 'none';
         successDiv.style.display = 'none';
@@ -4778,10 +4717,252 @@ document.addEventListener('DOMContentLoaded', function() {
         // Set SKU id hidden for completeness
         document.getElementById('topup-sku-id').value = payload.skuId;
 
-        confirmBtn.disabled = true;
-        const originalText = confirmBtn.innerHTML;
-        confirmBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Processing...';
+        // Close topup modal
+        closeTopupModal();
 
+        // Initiate QR Payment Flow
+        initiateQrPayment('topup', payload, payload.amount);
+    });
+    // QR Payment Variables
+    let qrCountdownTimer = null;
+    let qrPollInterval = null;
+    let qrPollStopTimer = null;
+    let qrTimeLeft = 120; // 2 minutes
+    let lastQrOrderId = null;
+    let currentTransactionType = null;
+    let currentTransactionData = null;
+
+    // Helper: Format seconds to MM:SS
+    function formatTime(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? '0' + m : '' + m) + ':' + (s < 10 ? '0' + s : '' + s);
+    }
+
+    // Start QR Countdown
+    function startQrCountdown(onExpire) {
+        if (qrCountdownTimer) {
+            clearInterval(qrCountdownTimer);
+        }
+        
+        qrTimeLeft = 120;
+        $('#qr-timer').text(formatTime(qrTimeLeft));
+        
+        qrCountdownTimer = setInterval(function() {
+            qrTimeLeft -= 1;
+            if (qrTimeLeft <= 0) {
+                clearInterval(qrCountdownTimer);
+                qrCountdownTimer = null;
+                $('#qr-timer').text('00:00');
+                if (typeof onExpire === 'function') onExpire();
+                return;
+            }
+            $('#qr-timer').text(formatTime(qrTimeLeft));
+        }, 1000);
+    }
+    
+    // Clear QR Timers
+    function clearQrTimers() {
+        if (qrCountdownTimer) {
+            clearInterval(qrCountdownTimer);
+            qrCountdownTimer = null;
+        }
+        clearPollingTimers();
+    }
+    
+    // Clear Polling Timers
+    function clearPollingTimers() {
+        if (qrPollInterval) {
+            clearInterval(qrPollInterval);
+            qrPollInterval = null;
+        }
+        if (qrPollStopTimer) {
+            clearTimeout(qrPollStopTimer);
+            qrPollStopTimer = null;
+        }
+    }
+    
+    // Initiate QR Payment
+    function initiateQrPayment(type, data, amount) {
+        currentTransactionType = type;
+        currentTransactionData = data;
+        
+        var orderId = 'POS-' + Date.now();
+        var subdomain = '{{ $subdomain ?? "" }}';
+        
+        // Show QR modal
+        $('#qr-payment-modal').modal('show');
+        $('#qr-payment-amount').text('$' + amount.toFixed(2));
+        $('#qr-payment-img').attr('src', '');
+        $('#qr-order-id').text('Order: ' + orderId);
+        $('#qr-status').html('<span class="text-info"><i class="fa fa-spinner fa-spin mr-1"></i> Awaiting Payment...</span>').show();
+        $('#qr-retry-btn').hide();
+        $('#qr-timer').text('02:00');
+        
+        // Create Transaction
+        $.ajax({
+            url: '/create-stripe-transaction',
+            type: 'POST',
+            headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+            data: { 
+                order_id: orderId, 
+                amount: amount, 
+                currency: data.currency || 'USD' 
+            },
+            success: function(response) {
+                if (response.success) {
+                    var paymentUrl = "{{ route('payment.qr_stripe', '') }}/" + orderId;
+                    var qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=" + encodeURIComponent(paymentUrl);
+                    
+                    $('#qr-payment-img').attr('src', qrUrl);
+                    startQrCountdown(function() { regenerateQr(amount); });
+                    startPolling(orderId);
+                } else {
+                    $('#qr-status').html('<span class="text-danger">Error: ' + (response.error || 'Failed to create transaction') + '</span>');
+                    $('#qr-retry-btn').show();
+                }
+            },
+            error: function(xhr) {
+                $('#qr-status').html('<span class="text-danger">Network Error</span>');
+                $('#qr-retry-btn').show();
+            }
+        });
+        
+        // Bind retry button to regeneration
+        $('#qr-retry-btn').off('click').on('click', function() {
+            regenerateQr(amount);
+        });
+    }
+    
+    // Regenerate QR
+    function regenerateQr(amount) {
+        var orderId = 'POS-' + Date.now();
+        var currency = currentTransactionData?.currency || 'USD';
+        
+        clearQrTimers();
+        $('#qr-payment-img').attr('src', '');
+        $('#qr-order-id').text('Order: ' + orderId);
+        $('#qr-status').html('<span class="text-info"><i class="fa fa-spinner fa-spin mr-1"></i> Awaiting Payment...</span>').show();
+        $('#qr-retry-btn').hide();
+        $('#qr-timer').text('02:00');
+        
+        $.ajax({
+            url: '/create-stripe-transaction',
+            type: 'POST',
+            headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+            data: { 
+                order_id: orderId, 
+                amount: amount, 
+                currency: currency 
+            },
+            success: function(response) {
+                if (response.success) {
+                    var paymentUrl = "{{ route('payment.qr_stripe', '') }}/" + orderId;
+                    var qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=" + encodeURIComponent(paymentUrl);
+                    
+                    $('#qr-payment-img').attr('src', qrUrl);
+                    startQrCountdown(function() { regenerateQr(amount); });
+                    startPolling(orderId);
+                } else {
+                    $('#qr-status').html('<span class="text-danger">Error: ' + (response.error || 'Refresh Failed') + '</span>');
+                    $('#qr-retry-btn').show();
+                }
+            },
+            error: function() {
+                $('#qr-status').html('<span class="text-danger">Network Error</span>');
+                $('#qr-retry-btn').show();
+            }
+        });
+    }
+    
+    // Poll for status
+    function startPolling(orderId) {
+        clearPollingTimers();
+        lastQrOrderId = orderId;
+        
+        qrPollInterval = setInterval(function() {
+            $.ajax({
+                url: '/stripe-transaction-status/' + orderId,
+                type: 'GET',
+                success: function(statusResponse) {
+                    if (statusResponse.success) {
+                        var status = statusResponse.transaction.status;
+                        var $status = $('#qr-status');
+                        
+                        if (status === 'completed') {
+                            $status.html('<span class="text-success"><i class="fa fa-check-circle mr-1"></i> Payment Completed</span>');
+                            $('#qr-retry-btn').hide();
+                            clearPollingTimers();
+                            
+                            // Close QR Modal and Show Global Loading
+                            $('#qr-payment-modal').modal('hide');
+                            showGlobalProcessing('Processing your digital item...');
+                            
+                            // Proceed with purchase logic
+                            processPurchase();
+                            
+                        } else if (status === 'failed' || status === 'declined' || status === 'error') {
+                            $status.html('<span class="text-danger"><i class="fa fa-times-circle mr-1"></i> Payment Failed</span>');
+                            $('#qr-retry-btn').show();
+                        } else {
+                            // Pending
+                        }
+                    }
+                }
+            });
+        }, 2000);
+        
+        // Stop polling after 3 minutes (matches user request "waits for payment for 3 minutes")
+        qrPollStopTimer = setTimeout(function() {
+            if (qrPollInterval) { clearInterval(qrPollInterval); qrPollInterval = null; }
+            $('#qr-status').html('<span class="text-danger">Timeout: Payment not received</span>');
+            $('#qr-retry-btn').show();
+        }, 180000); // 3 minutes
+    }
+
+    // Process Purchase Logic
+    function processPurchase() {
+        if (!currentTransactionType || !currentTransactionData) return;
+        
+        if (currentTransactionType === 'giftcard') {
+            processGiftCardPurchase(currentTransactionData);
+        } else if (currentTransactionType === 'topup') {
+            processTopupPurchase(currentTransactionData);
+        }
+    }
+    
+    function processGiftCardPurchase(formData) {
+        updateGlobalProcessingText('Sending Gift Card to ' + formData.recipientEmail);
+
+        fetch('{{ route("digital-items.purchase-gift-card") }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+            },
+            body: JSON.stringify(formData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            hideGlobalProcessing();
+            if (data.success) {
+                loadWalletBalance();
+                showSuccessModal('Gift Card Sent', 'Gift card sent successfully to ' + formData.recipientEmail);
+                if (typeof toastr !== 'undefined') toastr.success('Gift card sent successfully');
+            } else {
+                showErrorModal('Failed', data.error || 'Failed to purchase gift card.');
+            }
+        })
+        .catch(error => {
+            hideGlobalProcessing();
+            console.error('Purchase error:', error);
+            showErrorModal('Error', 'Network or Server Error occurred.');
+        });
+    }
+
+    function processTopupPurchase(payload) {
+        updateGlobalProcessingText('Sending Topup...');
+        
         fetch('{{ route("digital-items.topups-send") }}', {
             method: 'POST',
             headers: {
@@ -4792,32 +4973,95 @@ document.addEventListener('DOMContentLoaded', function() {
         })
         .then(response => response.json())
         .then(data => {
+            hideGlobalProcessing();
             if (data.success) {
-                successDiv.textContent = data.message || 'Topup sent successfully!';
-                successDiv.style.display = 'block';
-
-                // Refresh wallet balance
                 loadWalletBalance();
-
-                setTimeout(function() {
-                    closeTopupModal();
-                    successDiv.style.display = 'none';
-                }, 2000);
+                showSuccessModal('Topup Sent', data.message || 'Topup sent successfully!');
+                if (typeof toastr !== 'undefined') toastr.success(data.message || 'Topup sent successfully!');
             } else {
-                errorDiv.textContent = data.error || 'Failed to send topup. Please try again.';
-                errorDiv.style.display = 'block';
+                showErrorModal('Failed', data.error || 'Failed to send topup.');
             }
         })
         .catch(function(error) {
+            hideGlobalProcessing();
             console.error('Topup send error:', error);
-            errorDiv.textContent = 'Network error. Please check your connection and try again.';
-            errorDiv.style.display = 'block';
-        })
-        .finally(function() {
-            confirmBtn.innerHTML = originalText;
-            updateTopupButtonState();
+            showErrorModal('Error', 'Network or Server Error occurred.');
         });
+    }
+
+    // --- Modern Full Screen Loading Helpers ---
+    function showGlobalProcessing(text) {
+        if ($('#global-processing-overlay').length === 0) {
+            $('body').append(
+                '<div id="global-processing-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; ' +
+                'background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(5px); z-index: 9999; display: flex; ' +
+                'flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.3s ease;">' +
+                '<div class="spinner-border text-primary" role="status" style="width: 4rem; height: 4rem; margin-bottom: 24px;">' +
+                '<span class="sr-only">Loading...</span></div>' +
+                '<h3 id="global-processing-text" style="color: var(--Greyscale-900, #030712); font-weight: 600;">Processing...</h3>' +
+                '</div>'
+            );
+        }
+        $('#global-processing-text').text(text);
+        $('#global-processing-overlay').fadeIn(300);
+    }
+    
+    function updateGlobalProcessingText(text) {
+        $('#global-processing-text').text(text);
+    }
+
+    function hideGlobalProcessing() {
+        $('#global-processing-overlay').fadeOut(300);
+    }
+
+    // --- Modern Success Modal Helper ---
+    function showSuccessModal(title, message) {
+        if ($('#modern-success-modal').length === 0) {
+            $('body').append(
+                '<div class="modal fade" id="modern-success-modal" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">' +
+                '<div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 400px;">' +
+                '<div class="modal-content" style="border-radius: 24px; padding: 32px; text-align: center; border: none; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">' +
+                '<div style="font-size: 64px; color: #22C55E; margin-bottom: 16px;"><i class="fa fa-check-circle"></i></div>' +
+                '<h3 class="modal-title" style="font-weight: 700; margin-bottom: 12px; color: #111827;">Success</h3>' +
+                '<p class="modal-message" style="color: #6B7280; font-size: 16px; margin-bottom: 24px;">Action completed successfully.</p>' +
+                '<button type="button" class="btn product-add-btn btn-block" data-dismiss="modal" style="justify-content: center;">Close</button>' +
+                '</div></div></div>'
+            );
+        }
+        $('#modern-success-modal .modal-title').text(title);
+        $('#modern-success-modal .modal-message').text(message);
+        $('#modern-success-modal').modal('show');
+    }
+
+    function showErrorModal(title, message) {
+        // Reuse similar structure or create dedicated error modal
+        // For simplicity, using a basic alert wrapper or similar logic could work, but let's make it nice.
+        if ($('#modern-error-modal').length === 0) {
+            $('body').append(
+                '<div class="modal fade" id="modern-error-modal" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">' +
+                '<div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 400px;">' +
+                '<div class="modal-content" style="border-radius: 24px; padding: 32px; text-align: center; border: none; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">' +
+                '<div style="font-size: 64px; color: #EF4444; margin-bottom: 16px;"><i class="fa fa-times-circle"></i></div>' +
+                '<h3 class="modal-title" style="font-weight: 700; margin-bottom: 12px; color: #111827;">Error</h3>' +
+                '<p class="modal-message" style="color: #6B7280; font-size: 16px; margin-bottom: 24px;">Something went wrong.</p>' +
+                '<button type="button" class="btn btn-secondary btn-block" data-dismiss="modal">Close</button>' +
+                '</div></div></div>'
+            );
+        }
+        $('#modern-error-modal .modal-title').text(title);
+        $('#modern-error-modal .modal-message').text(message);
+        $('#modern-error-modal').modal('show');
+    }
+
+    // Modal close event cleanup
+    $('#qr-payment-modal').off('hidden.bs.modal').on('hidden.bs.modal', function() {
+        clearQrTimers();
+        $('#qr-payment-img').attr('src', '');
+        $('#qr-order-id').text('');
+        $('#qr-status').html('');
+        $('#qr-timer').text('02:00');
     });
+
 });
 </script>
 @endsection
