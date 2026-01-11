@@ -16,6 +16,7 @@ use App\Mail\TenantCreate;
 use App\Models\MailSetting;
 use Mail;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Log;
 use Database\Seeders\Tenant\TenantDatabaseSeeder;
 use Modules\Ecommerce\Database\Seeders\EcommerceDatabaseSeeder;
 
@@ -321,10 +322,33 @@ trait TenantInfo
         // check PaymentController@tenantCheckout function
         $message = 'Client created successfully.';
 
-        //sending welcome message to tenant
-        $mail_setting = MailSetting::latest()->first();
+        //sending welcome message to tenant using superadmin mail settings
+        // Explicitly use landlord database connection to get superadmin mail settings
+        $mail_setting = DB::connection('saleprosaas_landlord')
+            ->table('mail_settings')
+            ->latest()
+            ->first();
+            
         if ($mail_setting) {
-            $this->setMailInfo($mail_setting);
+            // Convert stdClass to array for setMailInfo
+            $mail_setting_array = [
+                'driver' => $mail_setting->driver,
+                'host' => $mail_setting->host,
+                'port' => $mail_setting->port,
+                'from_address' => $mail_setting->from_address,
+                'from_name' => $mail_setting->from_name,
+                'username' => $mail_setting->username,
+                'password' => $mail_setting->password,
+                'encryption' => $mail_setting->encryption,
+            ];
+            
+            // Create a temporary MailSetting object for setMailInfo
+            $mailSettingObj = new MailSetting();
+            foreach ($mail_setting_array as $key => $value) {
+                $mailSettingObj->$key = $value;
+            }
+            
+            $this->setMailInfo($mailSettingObj);
             $mail_data['email'] = $request->email;
             $mail_data['company_name'] = $request->company_name;
             $mail_data['superadmin_company_name'] = $general_setting->site_title;
@@ -332,11 +356,28 @@ trait TenantInfo
             $mail_data['name'] = $request->name;
             $mail_data['password'] = $request->password;
             $mail_data['superadmin_email'] = $general_setting->email;
+            $mail_data['login_url'] = 'http://' . $request->tenant . '.' . env('CENTRAL_DOMAIN');
+            
             try {
                 Mail::to($mail_data['email'])->send(new TenantCreate($mail_data));
+                \Log::info('Welcome email sent to new merchant', [
+                    'email' => $mail_data['email'],
+                    'subdomain' => $request->tenant,
+                    'company_name' => $request->company_name
+                ]);
             } catch (\Exception $e) {
+                \Log::error('Failed to send welcome email to merchant', [
+                    'email' => $mail_data['email'],
+                    'subdomain' => $request->tenant,
+                    'error' => $e->getMessage()
+                ]);
                 $message = 'Client created successfully. Please setup your <a href="mail_setting">mail setting</a> to send mail.';
             }
+        } else {
+            \Log::warning('Welcome email not sent: Superadmin mail settings not configured', [
+                'email' => $request->email,
+                'subdomain' => $request->tenant
+            ]);
         }
     }
 
