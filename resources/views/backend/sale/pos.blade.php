@@ -7338,6 +7338,8 @@ function updateMobileCheckoutSummary() {
 }
 
 $(document).ready(function(){
+    // Set POS context flag for digital items integration
+    localStorage.setItem('pos_context', 'true');
     // ========================================
     // INITIALIZE MOBILE POS
     // ========================================
@@ -8419,7 +8421,7 @@ $(document).ready(function(){
         });
     }
 
-    // Handle PPN form submissions
+    // Handle PPN form submissions - Store in cart instead of calling API immediately
     $(document).on('submit', '.ppn-section form', function(e) {
         e.preventDefault();
         var $form = $(this);
@@ -8428,56 +8430,72 @@ $(document).ready(function(){
 
         $btn.prop('disabled', true).text(translations['Processing'] + '...');
 
-        $.ajax({
-            url: $form.attr('action'),
-            method: $form.attr('method'),
-            data: $form.serialize(),
-            success: function(response) {
-                console.log('PPN Response (Success):', response);
-                
-                if (response.success) {
-                    // Add PPN item to cart instead of processing immediately
-                    addPpnItemToCart(response.ppn_resp, $form);
-                    
-                    // Show success popup with PPN response details
-                    showPpnResultModal(translations['Success'], response.message, response.ppn_resp);
-                    
-                    // Reload PPN content to show updated data
-                    loadPpnContent();
-                    // Reset form
-                    $form[0].reset();
-                } else {
-                    // Handle unexpected response format
-                    alert(translations['Unexpected response format']);
-                }
-                
-                $btn.prop('disabled', false).text(originalText);
-            },
-            error: function(xhr) {
-                console.log('PPN Response (Error):', xhr.responseText);
-                console.log('PPN Error Status:', xhr.status);
-                console.log('PPN Error ResponseJSON:', xhr.responseJSON);
-                
-                var errorMessage = 'An error occurred';
-                if (xhr.responseJSON && xhr.responseJSON.errors) {
-                    errorMessage = Object.values(xhr.responseJSON.errors).join('\n');
-                } else if (xhr.responseText) {
-                    try {
-                        var parsed = JSON.parse(xhr.responseText);
-                        if (parsed.errors) {
-                            errorMessage = Object.values(parsed.errors).join('\n');
-                        } else if (parsed.message) {
-                            errorMessage = parsed.message;
-                        }
-                    } catch (e) {
-                        errorMessage = 'Server error occurred';
-                    }
-                }
-                
-                alert(translations['Error'] + ': ' + errorMessage);
-                $btn.prop('disabled', false).text(originalText);
-            }
+        // Get form data
+        var formData = $form.serializeArray();
+        var formObj = {};
+        formData.forEach(function(item) {
+            formObj[item.name] = item.value;
         });
+        
+        // Determine item type from form action or form data
+        var formAction = $form.attr('action') || '';
+        var itemType = 'PPN';
+        var productName = translations['PPN Service'];
+        var amount = parseFloat(formObj.amount || formObj.faceValue || 0);
+        
+        if (formAction.includes('giftcard') || formObj.recipientEmail) {
+            itemType = translations['Gift Card'];
+            productName = translations['Gift Card'] + ' - ' + (formObj.productName || translations['Digital Gift Card']);
+        } else if (formAction.includes('topup') || formObj.mobile) {
+            itemType = translations['Mobile Topup'];
+            productName = translations['Mobile Topup'] + ' - ' + (formObj.productName || translations['Mobile Recharge']);
+        } else if (formAction.includes('sim')) {
+            itemType = translations['SIM Service'];
+            productName = translations['SIM Service'] + ' - ' + (formObj.productName || translations['SIM Activation']);
+        }
+        
+        // Create cart item with form data (not API response)
+        var ppnItem = {
+            type: itemType,
+            name: productName,
+            code: 'PPN-PENDING-' + Date.now(),
+            amount: amount,
+            transactionId: null,
+            transactionDate: null,
+            productDetails: {
+                productId: formObj.productId,
+                productName: formObj.productName,
+                skuId: formObj.skuId
+            },
+            giftCardDetails: formObj.recipientEmail ? {
+                recipientEmail: formObj.recipientEmail,
+                recipientName: formObj.recipientName,
+                skuId: formObj.skuId,
+                amount: amount
+            } : null,
+            topupDetails: formObj.mobile ? {
+                mobile: formObj.mobile,
+                email: formObj.email,
+                skuId: formObj.skuId,
+                productId: formObj.productId,
+                amount: amount,
+                countryCode: formObj.countryCode
+            } : null,
+            formData: formObj,
+            isPendingPpnItem: true, // Flag to indicate this needs to be processed after payment
+            formAction: formAction,
+            formMethod: $form.attr('method') || 'POST'
+        };
+        
+        // Add to cart
+        addPpnProductToCart(ppnItem);
+        
+        // Show success message
+        showCartNotification(itemType + ' ' + translations['added to cart successfully'] + '!');
+        
+        // Reset form
+        $form[0].reset();
+        $btn.prop('disabled', false).text(originalText);
     });
 
     // Function to show PPN result modal
@@ -8662,6 +8680,248 @@ $(document).ready(function(){
                 notification.remove();
             });
         }, 3000);
+    }
+
+    // Function to add digital item to cart (called from digital items page)
+    window.addDigitalItemToCart = function(cartItem) {
+        // Convert digital item to PPN cart item format
+        var ppnItem = {
+            type: cartItem.type === 'giftcard' ? translations['Gift Card'] : translations['Mobile Topup'],
+            name: (cartItem.type === 'giftcard' ? translations['Gift Card'] : translations['Mobile Topup']) + ' - ' + (cartItem.payload.productName || 'Digital Item'),
+            code: 'DIGITAL-' + Date.now(),
+            amount: cartItem.amount,
+            transactionId: null,
+            transactionDate: null,
+            productDetails: cartItem.payload,
+            giftCardDetails: cartItem.type === 'giftcard' ? cartItem.payload : null,
+            topupDetails: cartItem.type === 'topup' ? cartItem.payload : null,
+            formData: cartItem.payload,
+            isDigitalItem: true,
+            digitalItemType: cartItem.type,
+            digitalItemPayload: cartItem.payload
+        };
+        
+        addPpnProductToCart(ppnItem);
+    };
+
+    // Function to process digital items after payment is completed
+    function processDigitalItemsAfterPayment(saleId) {
+        // Get digital items from localStorage
+        var digitalItems = JSON.parse(localStorage.getItem('pos_digital_items') || '[]');
+        
+        // Check cart for digital items (items added via addDigitalItemToCart or PPN forms)
+        var cartDigitalItems = [];
+        var cartPpnItems = [];
+        
+        $('table.order-list tbody tr').each(function() {
+            var $row = $(this);
+            var $ppnResponse = $row.find('.ppn-response');
+            if ($ppnResponse.length) {
+                try {
+                    var ppnItem = JSON.parse(decodeURIComponent($ppnResponse.val()));
+                    
+                    // Check if it's a digital item from digital items page
+                    if (ppnItem.isDigitalItem && ppnItem.digitalItemType) {
+                        cartDigitalItems.push({
+                            type: ppnItem.digitalItemType,
+                            payload: ppnItem.digitalItemPayload,
+                            amount: ppnItem.amount
+                        });
+                    }
+                    // Check if it's a pending PPN item (from PPN forms in POS)
+                    else if (ppnItem.isPendingPpnItem && ppnItem.formData) {
+                        cartPpnItems.push({
+                            type: ppnItem.type.toLowerCase().includes('gift') ? 'giftcard' : 
+                                  (ppnItem.type.toLowerCase().includes('topup') ? 'topup' : 'ppn'),
+                            formData: ppnItem.formData,
+                            formAction: ppnItem.formAction,
+                            formMethod: ppnItem.formMethod,
+                            amount: ppnItem.amount
+                        });
+                    }
+                } catch (e) {
+                    console.error('Error parsing PPN response:', e);
+                }
+            }
+        });
+        
+        // Combine all sources
+        var allDigitalItems = digitalItems.concat(cartDigitalItems).concat(cartPpnItems);
+        
+        if (allDigitalItems.length === 0) {
+            return; // No digital items to process
+        }
+        
+        // Show processing message
+        var processingMessage = 'Processing ' + allDigitalItems.length + ' digital item(s)...';
+        if (typeof toastr !== 'undefined') {
+            toastr.info(processingMessage);
+        }
+        
+        // Process each digital item
+        var processedCount = 0;
+        var successCount = 0;
+        var errorCount = 0;
+        var errorMessages = [];
+        
+        function processNextItem() {
+            if (processedCount >= allDigitalItems.length) {
+                // All items processed
+                localStorage.removeItem('pos_digital_items'); // Clear localStorage
+                
+                var resultMessage = '';
+                if (successCount > 0 && errorCount === 0) {
+                    resultMessage = 'All ' + successCount + ' digital item(s) sent successfully! Confirmation emails have been sent to recipients.';
+                    if (typeof toastr !== 'undefined') {
+                        toastr.success(resultMessage, 'Success', {timeOut: 5000});
+                    }
+                } else if (successCount > 0 && errorCount > 0) {
+                    resultMessage = successCount + ' item(s) sent successfully with emails sent, ' + errorCount + ' failed.';
+                    if (typeof toastr !== 'undefined') {
+                        toastr.warning(resultMessage, 'Partial Success', {timeOut: 5000});
+                        if (errorMessages.length > 0) {
+                            console.error('Digital item errors:', errorMessages);
+                        }
+                    }
+                } else {
+                    resultMessage = 'Failed to send ' + errorCount + ' digital item(s).';
+                    if (typeof toastr !== 'undefined') {
+                        toastr.error(resultMessage, 'Error', {timeOut: 5000});
+                    }
+                    if (errorMessages.length > 0) {
+                        console.error('Digital item errors:', errorMessages);
+                    }
+                }
+                
+                return;
+            }
+            
+            var item = allDigitalItems[processedCount];
+            processedCount++;
+            
+            // Determine endpoint and payload based on item type
+            var endpoint, payload, method, itemType;
+            
+            if (item.formAction && item.formData) {
+                // PPN form item - convert to DigitalItemsController format to ensure emails are sent
+                var formData = item.formData;
+                
+                if (item.formAction.includes('giftcard')) {
+                    // Convert PPN gift card form to digital items format
+                    itemType = 'giftcard';
+                    endpoint = '{{ route("digital-items.purchase-gift-card") }}';
+                    method = 'POST';
+                    
+                    // Extract recipient email and name from form data
+                    // PPN forms use 'recipient' field for email
+                    var recipientEmail = formData.recipient || formData.recipientEmail || '';
+                    var recipientName = (formData.firstName || '') + ' ' + (formData.lastName || '');
+                    recipientName = recipientName.trim() || (formData.recipientName || 'Customer');
+                    
+                    // Get product name from cart item if available
+                    var productName = item.productName || formData.productName || 'Digital Gift Card';
+                    
+                    payload = {
+                        skuId: parseInt(formData.skuId || 0),
+                        skuName: productName,
+                        amount: parseFloat(formData.amount || item.amount || 0),
+                        recipientName: recipientName,
+                        recipientEmail: recipientEmail,
+                        minValue: parseFloat(formData.minValue || 0),
+                        maxValue: parseFloat(formData.maxValue || 0),
+                        allowDecimal: true,
+                        currency: formData.transactionCurrencyCode || 'USD'
+                    };
+                } else if (item.formAction.includes('topup')) {
+                    // Convert PPN topup form to digital items format
+                    itemType = 'topup';
+                    endpoint = '{{ route("digital-items.topups-send") }}';
+                    method = 'POST';
+                    
+                    // PPN topup forms use 'recipient' field for email
+                    var recipientEmail = formData.recipient || formData.email || formData.recipientEmail || '';
+                    
+                    // Get product name from cart item if available
+                    var productName = item.productName || formData.productName || 'Mobile Topup';
+                    
+                    payload = {
+                        skuId: parseInt(formData.skuId || 0),
+                        productId: parseInt(formData.productId || 0),
+                        productName: productName,
+                        mobile: formData.mobile || '',
+                        email: recipientEmail,
+                        amount: parseFloat(formData.amount || item.amount || 0),
+                        countryCode: formData.countryCode || null,
+                        minValue: parseFloat(formData.minValue || 0) || null,
+                        maxValue: parseFloat(formData.maxValue || 0) || null,
+                        currency: formData.transactionCurrencyCode || 'USD'
+                    };
+                } else {
+                    // Unknown PPN form type, skip
+                    processNextItem();
+                    return;
+                }
+            } else if (item.type === 'giftcard') {
+                // Digital items page gift card
+                itemType = 'giftcard';
+                endpoint = '{{ route("digital-items.purchase-gift-card") }}';
+                method = 'POST';
+                payload = item.payload;
+            } else if (item.type === 'topup') {
+                // Digital items page topup
+                itemType = 'topup';
+                endpoint = '{{ route("digital-items.topups-send") }}';
+                method = 'POST';
+                payload = item.payload;
+            } else {
+                // Unknown type, skip
+                processNextItem();
+                return;
+            }
+            
+            // Send to backend to process (this will automatically send emails)
+            $.ajax({
+                url: endpoint,
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: JSON.stringify(payload),
+                success: function(response) {
+                    if (response.success) {
+                        successCount++;
+                        // Log that email was sent (services automatically send emails)
+                        var emailSent = itemType === 'giftcard' 
+                            ? (payload.recipientEmail || 'recipient')
+                            : (payload.email || 'recipient');
+                        console.log(itemType + ' processed successfully. Email sent to: ' + emailSent);
+                    } else {
+                        errorCount++;
+                        errorMessages.push(itemType + ': ' + (response.error || response.message || 'Unknown error'));
+                    }
+                    processNextItem();
+                },
+                error: function(xhr, status, error) {
+                    errorCount++;
+                    var errorMsg = 'Network error';
+                    if (xhr.responseJSON) {
+                        if (xhr.responseJSON.error) {
+                            errorMsg = xhr.responseJSON.error;
+                        } else if (xhr.responseJSON.message) {
+                            errorMsg = xhr.responseJSON.message;
+                        } else if (xhr.responseJSON.errors) {
+                            errorMsg = Object.values(xhr.responseJSON.errors).join(', ');
+                        }
+                    }
+                    errorMessages.push(itemType + ': ' + errorMsg);
+                    processNextItem();
+                }
+            });
+        }
+        
+        // Start processing
+        processNextItem();
     }
 
     // Function to format PPN API response for display
@@ -11735,6 +11995,9 @@ $(document).ready(function(){
                     $('#add-payment').modal('hide');
                     $('#card-qr-modal').modal('hide');
                     $('#qr-payment-modal').modal('hide');
+                    
+                    // Process digital items from cart after payment success
+                    processDigitalItemsAfterPayment(saleId);
                     
                     // Show success modal
                     setTimeout(function() {

@@ -4784,9 +4784,75 @@ document.addEventListener('DOMContentLoaded', function() {
     let currentTransactionData = null;
     let pendingPaymentData = null;
 
+    // Check if we're in POS context (opened from POS or on POS page)
+    function isInPosContext() {
+        // Check if opened from POS window
+        if (window.opener && window.opener.location && window.opener.location.href.includes('pos')) {
+            return true;
+        }
+        // Check if we're on POS page
+        if (window.location.href.includes('pos')) {
+            return true;
+        }
+        // Check localStorage for POS context flag
+        if (localStorage.getItem('pos_context') === 'true') {
+            return true;
+        }
+        return false;
+    }
+
+    // Add digital item to POS cart
+    function addDigitalItemToPosCart(type, payload, amount) {
+        // Store in localStorage for POS to pick up
+        var digitalItems = JSON.parse(localStorage.getItem('pos_digital_items') || '[]');
+        
+        var cartItem = {
+            type: type, // 'giftcard' or 'topup'
+            payload: payload,
+            amount: amount,
+            timestamp: Date.now()
+        };
+        
+        digitalItems.push(cartItem);
+        localStorage.setItem('pos_digital_items', JSON.stringify(digitalItems));
+        
+        // Try to communicate with POS window if opened from POS
+        if (window.opener && typeof window.opener.addDigitalItemToCart === 'function') {
+            window.opener.addDigitalItemToCart(cartItem);
+        }
+        
+        // Show success message
+        if (typeof toastr !== 'undefined') {
+            toastr.success('Item added to POS cart. Complete payment in POS to send.');
+        } else {
+            alert('Item added to POS cart. Complete payment in POS to send.');
+        }
+        
+        // Close modals
+        $('#payment-method-modal').modal('hide');
+        
+        // Optionally redirect to POS or close window
+        if (window.opener) {
+            // Focus on POS window
+            window.opener.focus();
+            // Optionally close this window
+            // window.close();
+        } else {
+            // Redirect to POS if not opened from POS
+            window.location.href = '{{ route("pos.index") }}';
+        }
+    }
+
     // --- Payment Method Selection Helper ---
     function showPaymentMethodModal(type, payload, amount) {
         pendingPaymentData = { type, payload, amount };
+        
+        // If in POS context, add to cart instead of showing payment modal
+        if (isInPosContext()) {
+            addDigitalItemToPosCart(type, payload, amount);
+            return;
+        }
+        
         $('#payment-method-modal').modal('show');
     }
 
@@ -4794,12 +4860,26 @@ document.addEventListener('DOMContentLoaded', function() {
     $('#btn-pay-offline').on('click', function() {
         if (!pendingPaymentData) return;
         $('#payment-method-modal').modal('hide');
+        
+        // If in POS context, add to cart
+        if (isInPosContext()) {
+            addDigitalItemToPosCart(pendingPaymentData.type, pendingPaymentData.payload, pendingPaymentData.amount);
+            return;
+        }
+        
         processOfflinePayment(pendingPaymentData.type, pendingPaymentData.payload);
     });
 
     $('#btn-pay-stripe').on('click', function() {
         if (!pendingPaymentData) return;
         $('#payment-method-modal').modal('hide');
+        
+        // If in POS context, add to cart
+        if (isInPosContext()) {
+            addDigitalItemToPosCart(pendingPaymentData.type, pendingPaymentData.payload, pendingPaymentData.amount);
+            return;
+        }
+        
         initiateQrPayment(pendingPaymentData.type, pendingPaymentData.payload, pendingPaymentData.amount);
     });
 
