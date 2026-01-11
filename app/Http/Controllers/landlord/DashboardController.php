@@ -12,6 +12,8 @@ use App\Traits\ENVFilePutContent;
 use Exception;
 use ZipArchive;
 use Illuminate\Support\Facades\File;
+use Stancl\Tenancy\Exceptions\TenantDatabaseDoesNotExistException;
+use Illuminate\Support\Facades\Log;
 
 class DashboardController extends Controller
 {
@@ -80,63 +82,82 @@ class DashboardController extends Controller
         // Exclude the 'mainul' system tenant from sales calculations
         $tenantsForSales = $tenants->where('id', '!=', 'mainul');
 
-        tenancy()->runForMultiple($tenantsForSales->pluck('id')->toArray(), function ($tenant) use (&$totalSalesToday, &$totalTransactionsToday, &$tenantSalesThisWeek, &$topCategories, &$topBrands, &$salesTrend) {
-            $today = now()->toDateString();
-            $startOfWeek = now()->startOfWeek();
+        // Process each tenant individually to gracefully handle missing databases
+        foreach ($tenantsForSales as $tenantModel) {
+            try {
+                tenancy()->run($tenantModel->id, function ($tenant) use (&$totalSalesToday, &$totalTransactionsToday, &$tenantSalesThisWeek, &$topCategories, &$topBrands, &$salesTrend) {
+                    $today = now()->toDateString();
+                    $startOfWeek = now()->startOfWeek();
 
-            $totalSalesToday += DB::table('sales')->whereDate('created_at', $today)->sum('grand_total');
-            $totalTransactionsToday += DB::table('sales')->whereDate('created_at', $today)->count();
+                    $totalSalesToday += DB::table('sales')->whereDate('created_at', $today)->sum('grand_total');
+                    $totalTransactionsToday += DB::table('sales')->whereDate('created_at', $today)->count();
 
-            $salesThisWeek = DB::table('sales')->where('created_at', '>=', $startOfWeek)->sum('grand_total');
-            $tenantSalesThisWeek[] = ['name' => $tenant->id, 'total_sales' => $salesThisWeek];
+                    $salesThisWeek = DB::table('sales')->where('created_at', '>=', $startOfWeek)->sum('grand_total');
+                    $tenantSalesThisWeek[] = ['name' => $tenant->id, 'total_sales' => $salesThisWeek];
 
-            // Top Product Categories
-            $categoriesData = DB::table('product_sales')
-                ->join('products', 'product_sales.product_id', '=', 'products.id')
-                ->join('categories', 'products.category_id', '=', 'categories.id')
-                ->select('categories.name', DB::raw('SUM(product_sales.total) as total_revenue'))
-                ->groupBy('categories.name')
-                ->get();
+                    // Top Product Categories
+                    $categoriesData = DB::table('product_sales')
+                        ->join('products', 'product_sales.product_id', '=', 'products.id')
+                        ->join('categories', 'products.category_id', '=', 'categories.id')
+                        ->select('categories.name', DB::raw('SUM(product_sales.total) as total_revenue'))
+                        ->groupBy('categories.name')
+                        ->get();
 
-            foreach ($categoriesData as $data) {
-                if (isset($topCategories[$data->name])) {
-                    $topCategories[$data->name] += $data->total_revenue;
-                } else {
-                    $topCategories[$data->name] = $data->total_revenue;
-                }
+                    foreach ($categoriesData as $data) {
+                        if (isset($topCategories[$data->name])) {
+                            $topCategories[$data->name] += $data->total_revenue;
+                        } else {
+                            $topCategories[$data->name] = $data->total_revenue;
+                        }
+                    }
+
+                    // Top Brands
+                    $brandsData = DB::table('product_sales')
+                        ->join('products', 'product_sales.product_id', '=', 'products.id')
+                        ->join('brands', 'products.brand_id', '=', 'brands.id')
+                        ->select('brands.title', DB::raw('SUM(product_sales.total) as total_revenue'))
+                        ->groupBy('brands.title')
+                        ->get();
+
+                    foreach ($brandsData as $data) {
+                        if (isset($topBrands[$data->title])) {
+                            $topBrands[$data->title] += $data->total_revenue;
+                        } else {
+                            $topBrands[$data->title] = $data->total_revenue;
+                        }
+                    }
+
+                    // Sales Trend Data
+                    $dailySales = DB::table('sales')
+                        ->select(DB::raw('DATE(created_at) as date'), DB::raw('SUM(grand_total) as total_sales'))
+                        ->where('created_at', '>=', now()->copy()->subDays(6))
+                        ->groupBy('date')
+                        ->get();
+
+                    foreach ($dailySales as $sale) {
+                        if (isset($salesTrend[$sale->date])) {
+                            $salesTrend[$sale->date] += $sale->total_sales;
+                        } else {
+                            $salesTrend[$sale->date] = $sale->total_sales;
+                        }
+                    }
+                });
+            } catch (TenantDatabaseDoesNotExistException $e) {
+                // Log the missing database but continue processing other tenants
+                Log::warning("Tenant database does not exist, skipping: {$tenantModel->id}", [
+                    'tenant_id' => $tenantModel->id,
+                    'exception' => $e->getMessage()
+                ]);
+                continue;
+            } catch (Exception $e) {
+                // Log other exceptions but continue processing other tenants
+                Log::error("Error processing tenant: {$tenantModel->id}", [
+                    'tenant_id' => $tenantModel->id,
+                    'exception' => $e->getMessage()
+                ]);
+                continue;
             }
-
-            // Top Brands
-            $brandsData = DB::table('product_sales')
-                ->join('products', 'product_sales.product_id', '=', 'products.id')
-                ->join('brands', 'products.brand_id', '=', 'brands.id')
-                ->select('brands.title', DB::raw('SUM(product_sales.total) as total_revenue'))
-                ->groupBy('brands.title')
-                ->get();
-
-            foreach ($brandsData as $data) {
-                if (isset($topBrands[$data->title])) {
-                    $topBrands[$data->title] += $data->total_revenue;
-                } else {
-                    $topBrands[$data->title] = $data->total_revenue;
-                }
-            }
-
-            // Sales Trend Data
-            $dailySales = DB::table('sales')
-                ->select(DB::raw('DATE(created_at) as date'), DB::raw('SUM(grand_total) as total_sales'))
-                ->where('created_at', '>=', now()->copy()->subDays(6))
-                ->groupBy('date')
-                ->get();
-
-            foreach ($dailySales as $sale) {
-                if (isset($salesTrend[$sale->date])) {
-                    $salesTrend[$sale->date] += $sale->total_sales;
-                } else {
-                    $salesTrend[$sale->date] = $sale->total_sales;
-                }
-            }
-        });
+        }
 
         $averageSalePerTenantThisWeek = count($tenantSalesThisWeek) > 0 ? array_sum(array_column($tenantSalesThisWeek, 'total_sales')) / count($tenantSalesThisWeek) : 0;
 
