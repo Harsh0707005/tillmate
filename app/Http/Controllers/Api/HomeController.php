@@ -40,24 +40,39 @@ class HomeController extends Controller
         if (!$user) {
             return response()->json([
                 'success' => false,
-                'message' => 'Unauthenticated'
+                'message' => 'Unauthenticated',
+                'invalid_token' => true
             ], 401);
         }
 
         $role = Role::find($user->role_id);
         $general_setting = GeneralSetting::latest()->first();
         
+        // User data matching the app's expected format
         $userData = [
             'id' => $user->id,
             'name' => $user->name,
-            'email' => $user->email,
-            'phone' => $user->phone,
+            'email' => $user->email ?? '',
+            'phone' => $user->phone ?? '',
+            'company_name' => $user->company_name ?? ($general_setting->company_name ?? ''),
             'role_id' => $user->role_id,
             'role_name' => $role ? $role->name : null,
             'biller_id' => $user->biller_id,
             'warehouse_id' => $user->warehouse_id,
             'is_active' => $user->is_active,
-            'permissions' => $role ? $role->permissions->pluck('name') : [],
+        ];
+
+        // Drawer menu items - basic navigation structure
+        // This can be expanded based on user permissions
+        $drawer = [
+            ['title' => 'Dashboard', 'url' => '/dashboard', 'icon' => 'home'],
+            ['title' => 'Sales', 'url' => '/sales', 'icon' => 'shopping-cart'],
+            ['title' => 'Purchases', 'url' => '/purchases', 'icon' => 'shopping-bag'],
+            ['title' => 'Products', 'url' => '/products', 'icon' => 'cube'],
+            ['title' => 'Customers', 'url' => '/customers', 'icon' => 'users'],
+            ['title' => 'Suppliers', 'url' => '/suppliers', 'icon' => 'truck'],
+            ['title' => 'Reports', 'url' => '/reports', 'icon' => 'chart-bar'],
+            ['title' => 'Settings', 'url' => '/settings', 'icon' => 'cog'],
         ];
 
         $commonData = [
@@ -78,6 +93,7 @@ class HomeController extends Controller
         return response()->json([
             'success' => true,
             'user' => $userData,
+            'drawer' => $drawer,
             ...$commonData
         ]);
     }

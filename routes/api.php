@@ -86,11 +86,29 @@ Route::group(['middleware' => $middleware], function () {
         Route::post('/register', [RegisterController::class, 'register']);
         Route::post('/login', [LoginController::class, 'login']);
     
-        
+        Route::controller(HomeController::class)->middleware('auth:sanctum')->group(function () {
+            Route::get('/get-user', 'getUser');
+            Route::get('/dashboard', 'dashboard');
+        });
+    });
+
+    Route::controller(HomeController::class)->middleware('auth:sanctum')->group(function () {
+        Route::get('/get-user', 'getUser');
+        Route::get('/dashboard', 'dashboard');
+        Route::get('/yearly-best-selling-price', 'yearlyBestSellingPrice');
+        Route::get('/yearly-best-selling-qty', 'yearlyBestSellingQty');
+        Route::get('/monthly-best-selling-qty', 'monthlyBestSellingQty');
+        Route::get('/recent-sale', 'recentSale');
+        Route::get('/recent-purchase', 'recentPurchase');
+        Route::get('/recent-quotation', 'recentQuotation');
+        Route::get('/recent-payment', 'recentPayment');
+        Route::get('switch-theme/{theme}', 'switchTheme')->name('switchTheme');
+        Route::get('/dashboard-filter/{start_date}/{end_date}/{warehouse_id}', 'dashboardFilter');
+        Route::get('addon-list', 'addonList');
+        Route::get('my-transactions/{year}/{month}', 'myTransaction');
+    });
     
-        Route::group(['middleware'=>['auth:sanctum','common','validate_mobile_token']],function () {
-            Route::get('/get-user', [HomeController::class, 'getUser']);
-            Route::get('/dashboard', [HomeController::class, 'dashboard']);
+    Route::group(['middleware'=>['auth:sanctum','common','validate_mobile_token']],function () {
             Route::get('/yearly-best-selling-price', [HomeController::class, 'yearlyBestSellingPrice']);
             Route::get('/yearly-best-selling-qty', [HomeController::class, 'yearlyBestSellingQty']);
             Route::get('/monthly-best-selling-qty', [HomeController::class, 'monthlyBestSellingQty']);
