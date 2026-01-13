@@ -1,0 +1,424 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\Sale;
+use App\Models\Returns;
+use App\Models\ReturnPurchase;
+use App\Models\ProductPurchase;
+use App\Models\Purchase;
+use App\Models\Expense;
+use App\Models\Income;
+use App\Models\Payroll;
+use App\Models\Quotation;
+use App\Models\Payment;
+use App\Models\Product_Sale;
+use App\Models\Customer;
+use App\Models\Product;
+use App\Models\Product_Warehouse;
+use App\Models\GeneralSetting;
+use App\Models\Roles;
+use App\Models\Biller;
+use App\Models\Warehouse;
+use App\Models\CustomerGroup;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cache;
+use Spatie\Permission\Models\Role;
+
+class HomeController extends Controller
+{
+    /**
+     * Get authenticated user data
+     */
+    public function getUser(Request $request)
+    {
+        $user = Auth::user();
+        
+        if (!$user) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unauthenticated'
+            ], 401);
+        }
+
+        $role = Role::find($user->role_id);
+        $general_setting = GeneralSetting::latest()->first();
+        
+        $userData = [
+            'id' => $user->id,
+            'name' => $user->name,
+            'email' => $user->email,
+            'phone' => $user->phone,
+            'role_id' => $user->role_id,
+            'role_name' => $role ? $role->name : null,
+            'biller_id' => $user->biller_id,
+            'warehouse_id' => $user->warehouse_id,
+            'is_active' => $user->is_active,
+            'permissions' => $role ? $role->permissions->pluck('name') : [],
+        ];
+
+        $commonData = [
+            'roles' => Roles::where('is_active', true)->get(['id', 'name']),
+            'customer_groups' => CustomerGroup::where('is_active', true)->get(['id', 'name']),
+            'billers' => Biller::where('is_active', true)->get(['id', 'name']),
+            'warehouses' => Warehouse::where('is_active', true)->get(['id', 'name']),
+            'general_settings' => $general_setting ? [
+                'site_title' => $general_setting->site_title,
+                'company_name' => $general_setting->company_name,
+                'currency' => $general_setting->currency,
+                'currency_position' => $general_setting->currency_position,
+                'date_format' => $general_setting->date_format,
+                'theme' => $general_setting->theme,
+            ] : null,
+        ];
+
+        return response()->json([
+            'success' => true,
+            'user' => $userData,
+            ...$commonData
+        ]);
+    }
+
+    /**
+     * Get dashboard data
+     */
+    public function dashboard(Request $request)
+    {
+        $user = Auth::user();
+        $general_setting = Cache::get('general_setting') ?? GeneralSetting::latest()->first();
+        
+        $today_date = date('Y-m-d');
+        $start_date = date("Y").'-'.date("m").'-'.'01';
+        $end_date = date('Y-m-d');
+
+        // Check if user has limited access
+        $isLimitedAccess = $user->role_id > 2 && $general_setting->staff_access == 'own';
+
+        // Today's Sales
+        if ($isLimitedAccess) {
+            $todays_sales = Sale::whereDate('created_at', $today_date)
+                ->where('user_id', $user->id)
+                ->sum(DB::raw('grand_total - shipping_cost'));
+        } else {
+            $todays_sales = Sale::whereDate('created_at', $today_date)
+                ->sum(DB::raw('grand_total - shipping_cost'));
+        }
+
+        // MTD Sales
+        if ($isLimitedAccess) {
+            $mtd_sales = Sale::whereDate('created_at', '>=', $start_date)
+                ->whereDate('created_at', '<=', $end_date)
+                ->where('user_id', $user->id)
+                ->sum(DB::raw('grand_total - shipping_cost'));
+        } else {
+            $mtd_sales = Sale::whereDate('created_at', '>=', $start_date)
+                ->whereDate('created_at', '<=', $end_date)
+                ->sum(DB::raw('grand_total - shipping_cost'));
+        }
+
+        // Expenses
+        if ($isLimitedAccess) {
+            $expense = Expense::whereDate('created_at', '>=', $start_date)
+                ->whereDate('created_at', '<=', $end_date)
+                ->where('user_id', $user->id)
+                ->sum('amount');
+        } else {
+            $expense = Expense::whereDate('created_at', '>=', $start_date)
+                ->whereDate('created_at', '<=', $end_date)
+                ->sum('amount');
+        }
+
+        // Stock Value
+        $stock_value = DB::table('product_warehouse')
+            ->join('products', 'product_warehouse.product_id', '=', 'products.id')
+            ->where('products.is_active', true)
+            ->sum(DB::raw('product_warehouse.qty * products.cost'));
+
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'todays_sales' => (float) $todays_sales,
+                'mtd_sales' => (float) $mtd_sales,
+                'expense' => (float) $expense,
+                'stock_value' => (float) $stock_value,
+            ]
+        ]);
+    }
+
+    /**
+     * Get yearly best selling products by price
+     */
+    public function yearlyBestSellingPrice()
+    {
+        config()->set('database.connections.mysql.strict', false);
+        DB::reconnect();
+        
+        $yearly_best_selling_price = Product_Sale::join('products', 'products.id', '=', 'product_sales.product_id')
+            ->select(DB::raw('products.name as product_name, products.code as product_code, products.image as product_images, sum(total) as total_price'))
+            ->whereDate('product_sales.created_at', '>=', date("Y").'-01-01')
+            ->whereDate('product_sales.created_at', '<=', date("Y").'-12-31')
+            ->groupBy('products.code')
+            ->orderBy('total_price', 'desc')
+            ->take(5)
+            ->get();
+
+        config()->set('database.connections.mysql.strict', true);
+        DB::reconnect();
+
+        return response()->json([
+            'success' => true,
+            'data' => $yearly_best_selling_price
+        ]);
+    }
+
+    /**
+     * Get yearly best selling products by quantity
+     */
+    public function yearlyBestSellingQty()
+    {
+        config()->set('database.connections.mysql.strict', false);
+        DB::reconnect();
+        
+        $yearly_best_selling_qty = Product_Sale::join('products', 'products.id', '=', 'product_sales.product_id')
+            ->select(DB::raw('products.name as product_name, products.code as product_code, products.image as product_images, sum(product_sales.qty) as sold_qty'))
+            ->whereDate('product_sales.created_at', '>=', date("Y").'-01-01')
+            ->whereDate('product_sales.created_at', '<=', date("Y").'-12-31')
+            ->groupBy('products.code')
+            ->orderBy('sold_qty', 'desc')
+            ->take(5)
+            ->get();
+
+        config()->set('database.connections.mysql.strict', true);
+        DB::reconnect();
+
+        return response()->json([
+            'success' => true,
+            'data' => $yearly_best_selling_qty
+        ]);
+    }
+
+    /**
+     * Get monthly best selling products by quantity
+     */
+    public function monthlyBestSellingQty()
+    {
+        config()->set('database.connections.mysql.strict', false);
+        DB::reconnect();
+        
+        $start_date = date("Y").'-'.date("m").'-'.'01';
+        $end_date = date("Y").'-'.date("m").'-'.date('t', mktime(0, 0, 0, date("m"), 1, date("Y")));
+        
+        $best_selling_qty = Product_Sale::join('products', 'products.id', '=', 'product_sales.product_id')
+            ->select(DB::raw('products.name as product_name, products.code as product_code, products.image as product_images, sum(product_sales.qty) as sold_qty'))
+            ->whereDate('product_sales.created_at', '>=', $start_date)
+            ->whereDate('product_sales.created_at', '<=', $end_date)
+            ->groupBy('products.code')
+            ->orderBy('sold_qty', 'desc')
+            ->take(5)
+            ->get();
+
+        config()->set('database.connections.mysql.strict', true);
+        DB::reconnect();
+
+        return response()->json([
+            'success' => true,
+            'data' => $best_selling_qty
+        ]);
+    }
+
+    /**
+     * Get recent sales
+     */
+    public function recentSale()
+    {
+        $user = Auth::user();
+        $general_setting = Cache::get('general_setting') ?? GeneralSetting::latest()->first();
+        $isLimitedAccess = $user->role_id > 2 && $general_setting->staff_access == 'own';
+
+        if ($isLimitedAccess) {
+            $recent_sale = Sale::join('customers', 'customers.id', '=', 'sales.customer_id')
+                ->select('sales.id', 'sales.reference_no', 'sales.sale_status', 'sales.created_at', 'sales.grand_total', 'sales.user_id', 'customers.name')
+                ->where('sales.user_id', $user->id)
+                ->orderBy('sales.id', 'desc')
+                ->take(5)
+                ->get();
+        } else {
+            $recent_sale = Sale::join('customers', 'customers.id', '=', 'sales.customer_id')
+                ->select('sales.id', 'sales.reference_no', 'sales.sale_status', 'sales.created_at', 'sales.grand_total', 'customers.name')
+                ->orderBy('sales.id', 'desc')
+                ->take(5)
+                ->get();
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => $recent_sale
+        ]);
+    }
+
+    /**
+     * Get recent purchases
+     */
+    public function recentPurchase()
+    {
+        $user = Auth::user();
+        $general_setting = Cache::get('general_setting') ?? GeneralSetting::latest()->first();
+        $isLimitedAccess = $user->role_id > 2 && $general_setting->staff_access == 'own';
+
+        if ($isLimitedAccess) {
+            $recent_purchase = Purchase::leftJoin('suppliers', 'suppliers.id', '=', 'purchases.supplier_id')
+                ->select('purchases.id', 'purchases.reference_no', 'purchases.status', 'purchases.created_at', 'purchases.grand_total', 'purchases.user_id', 'suppliers.name')
+                ->where('purchases.user_id', $user->id)
+                ->orderBy('purchases.id', 'desc')
+                ->take(5)
+                ->get();
+        } else {
+            $recent_purchase = Purchase::leftJoin('suppliers', 'suppliers.id', '=', 'purchases.supplier_id')
+                ->select('purchases.id', 'purchases.reference_no', 'purchases.status', 'purchases.created_at', 'purchases.grand_total', 'suppliers.name')
+                ->orderBy('purchases.id', 'desc')
+                ->take(5)
+                ->get();
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => $recent_purchase
+        ]);
+    }
+
+    /**
+     * Get recent quotations
+     */
+    public function recentQuotation()
+    {
+        $user = Auth::user();
+        $general_setting = Cache::get('general_setting') ?? GeneralSetting::latest()->first();
+        $isLimitedAccess = $user->role_id > 2 && $general_setting->staff_access == 'own';
+
+        if ($isLimitedAccess) {
+            $recent_quotation = Quotation::join('customers', 'customers.id', '=', 'quotations.customer_id')
+                ->select('quotations.id', 'quotations.reference_no', 'quotations.quotation_status', 'quotations.created_at', 'quotations.grand_total', 'quotations.user_id', 'customers.name')
+                ->where('quotations.user_id', $user->id)
+                ->orderBy('quotations.id', 'desc')
+                ->take(5)
+                ->get();
+        } else {
+            $recent_quotation = Quotation::join('customers', 'customers.id', '=', 'quotations.customer_id')
+                ->select('quotations.id', 'quotations.reference_no', 'quotations.quotation_status', 'quotations.created_at', 'quotations.grand_total', 'customers.name')
+                ->orderBy('quotations.id', 'desc')
+                ->take(5)
+                ->get();
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => $recent_quotation
+        ]);
+    }
+
+    /**
+     * Get recent payments
+     */
+    public function recentPayment()
+    {
+        $user = Auth::user();
+        $general_setting = Cache::get('general_setting') ?? GeneralSetting::latest()->first();
+        $isLimitedAccess = $user->role_id > 2 && $general_setting->staff_access == 'own';
+
+        if ($isLimitedAccess) {
+            $recent_payment = Payment::select('id', 'payment_reference', 'amount', 'paying_method', 'created_at', 'user_id')
+                ->where('user_id', $user->id)
+                ->orderBy('id', 'desc')
+                ->take(5)
+                ->get();
+        } else {
+            $recent_payment = Payment::select('id', 'payment_reference', 'amount', 'paying_method', 'created_at')
+                ->orderBy('id', 'desc')
+                ->take(5)
+                ->get();
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => $recent_payment
+        ]);
+    }
+
+    /**
+     * Switch theme
+     */
+    public function switchTheme($theme)
+    {
+        $user = Auth::user();
+        $user->theme = $theme;
+        $user->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Theme switched successfully',
+            'theme' => $theme
+        ]);
+    }
+
+    /**
+     * Dashboard filter
+     */
+    public function dashboardFilter($start_date, $end_date, $warehouse_id)
+    {
+        $user = Auth::user();
+        $general_setting = Cache::get('general_setting') ?? GeneralSetting::latest()->first();
+        $isLimitedAccess = $user->role_id > 2 && $general_setting->staff_access == 'own';
+
+        // Simplified dashboard filter response
+        // You can expand this based on your needs
+        return response()->json([
+            'success' => true,
+            'message' => 'Filter applied',
+            'start_date' => $start_date,
+            'end_date' => $end_date,
+            'warehouse_id' => $warehouse_id
+        ]);
+    }
+
+    /**
+     * Get addon list
+     */
+    public function addonList()
+    {
+        // Return empty array for now, can be expanded later
+        return response()->json([
+            'success' => true,
+            'data' => []
+        ]);
+    }
+
+    /**
+     * Get my transactions
+     */
+    public function myTransaction($year, $month)
+    {
+        $user = Auth::user();
+        $start_date = $year . '-' . str_pad($month, 2, '0', STR_PAD_LEFT) . '-01';
+        $end_date = date("Y-m-t", strtotime($start_date));
+
+        $transactions = [
+            'sales' => Sale::where('user_id', $user->id)
+                ->whereDate('created_at', '>=', $start_date)
+                ->whereDate('created_at', '<=', $end_date)
+                ->get(['id', 'reference_no', 'grand_total', 'created_at']),
+            'purchases' => Purchase::where('user_id', $user->id)
+                ->whereDate('created_at', '>=', $start_date)
+                ->whereDate('created_at', '<=', $end_date)
+                ->get(['id', 'reference_no', 'grand_total', 'created_at']),
+        ];
+
+        return response()->json([
+            'success' => true,
+            'data' => $transactions
+        ]);
+    }
+}
+
