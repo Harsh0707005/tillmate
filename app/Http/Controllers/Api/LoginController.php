@@ -34,14 +34,18 @@ class LoginController extends Controller
 
         $general_setting = GeneralSetting::latest()->first();
         
-        if (!$general_setting || !$general_setting->app_key) {
-            return response()->json([
-                'success' => false,
-                'message' => 'App key not configured'
-            ], 400);
+        // Use default app key "000000" if not configured
+        $app_key = '000000';
+        if ($general_setting && $general_setting->app_key) {
+            $app_key = $general_setting->app_key;
+        } elseif ($general_setting) {
+            // Set default app key if general_setting exists but app_key is empty
+            $general_setting->app_key = $app_key;
+            $general_setting->save();
         }
 
-        if ($general_setting->app_key !== $request->app_key) {
+        // Validate app key
+        if ($app_key !== $request->app_key) {
             return response()->json([
                 'success' => false,
                 'message' => 'Invalid app key'
