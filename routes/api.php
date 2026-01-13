@@ -336,6 +336,4 @@ Route::group(['middleware' => $middleware], function () {
             });
             Route::resource('users', UserController::class);
         });
-    });
-
 });
