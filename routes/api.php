@@ -125,6 +125,11 @@ Route::group(['middleware' => $middleware], function () {
             Route::apiResource('brands', BrandController::class);
             Route::apiResource('categories', CategoryController::class);
             Route::apiResource('units', UnitController::class);
+            // Product routes - use API controller which delegates to web controller
+            Route::controller(\App\Http\Controllers\Api\ProductController::class)->group(function () {
+                Route::get('products/product-data', 'productData');
+                Route::post('products/product-data', 'productData');
+            });
             Route::apiResource('products', ProductController::class);
             Route::apiResource('suppliers', SupplierController::class);
             Route::apiResource('currencies', CurrencyController::class);

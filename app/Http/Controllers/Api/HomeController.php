@@ -137,7 +137,7 @@ class HomeController extends Controller
                 'icon' => 'product',
                 'icon_type' => 'heroicon',
                 'group' => false,
-                'api_url' => '/products'
+                'api_url' => '/products/product-data'
             ],
             [
                 'title' => 'Customers',
