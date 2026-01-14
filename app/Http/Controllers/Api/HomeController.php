@@ -121,7 +121,7 @@ class HomeController extends Controller
                 'icon' => 'sale',
                 'icon_type' => 'heroicon',
                 'group' => false,
-                'api_url' => '/sales'
+                'api_url' => '/sales/sale-data'
             ],
             [
                 'title' => 'Purchases',
@@ -129,7 +129,7 @@ class HomeController extends Controller
                 'icon' => 'purchase',
                 'icon_type' => 'heroicon',
                 'group' => false,
-                'api_url' => '/purchases'
+                'api_url' => '/purchases/purchase-data'
             ],
             [
                 'title' => 'Products',

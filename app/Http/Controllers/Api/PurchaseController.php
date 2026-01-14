@@ -212,71 +212,29 @@ class PurchaseController extends Controller
             // Parse the DataTables response
             $jsonData = json_decode($output, true);
             
-            // Transform DataTables format to Flutter app format
-            if ($jsonData && isset($jsonData['data']) && is_array($jsonData['data']) && !empty($jsonData['data'])) {
-                // Extract columns from first data row
-                $firstRow = $jsonData['data'][0];
-                $columns = [];
-                foreach (array_keys($firstRow) as $key) {
-                    // Skip internal keys
-                    if (!in_array($key, ['sale', 'purchase', 'return', 'options'])) {
-                        $columns[] = [
-                            'name' => $key,
-                            'label' => ucfirst(str_replace('_', ' ', $key)),
-                            'type' => 'text'
-                        ];
-                    }
-                }
-                
-                // Transform data rows - remove HTML and clean up
-                $rows = [];
-                foreach ($jsonData['data'] as $row) {
-                    $cleanRow = [];
-                    foreach ($row as $key => $value) {
-                        // Skip internal keys
-                        if (!in_array($key, ['sale', 'purchase', 'return', 'options'])) {
-                            // Remove HTML tags
-                            $cleanValue = strip_tags($value);
-                            // Decode HTML entities
-                            $cleanValue = html_entity_decode($cleanValue, ENT_QUOTES, 'UTF-8');
-                            $cleanRow[$key] = $cleanValue;
-                        }
-                    }
-                    $rows[] = $cleanRow;
-                }
-                
-                // Build response in Flutter app format
-                $transformedData = [
-                    'title' => 'Purchases',
-                    'rows' => $rows,
-                    'columns' => $columns,
-                    'draw' => $jsonData['draw'] ?? 1,
-                    'recordsTotal' => $jsonData['recordsTotal'] ?? count($rows),
-                    'recordsFiltered' => $jsonData['recordsFiltered'] ?? count($rows),
-                ];
-                
-                \Log::info('[API] PurchaseController: Response transformed (purchaseData)', [
-                    'rows_count' => count($rows),
-                    'columns_count' => count($columns),
-                    'column_names' => array_column($columns, 'name')
+            // Return raw DataTables format (same as web page) so mobile app can use it directly
+            if ($jsonData && isset($jsonData['data'])) {
+                \Log::info('[API] PurchaseController: Returning raw DataTables format (purchaseData)', [
+                    'data_count' => is_array($jsonData['data']) ? count($jsonData['data']) : 0,
+                    'recordsTotal' => $jsonData['recordsTotal'] ?? 0,
+                    'recordsFiltered' => $jsonData['recordsFiltered'] ?? 0,
                 ]);
                 
-                return response()->json($transformedData)
+                // Return the raw DataTables format - same as web page uses
+                return response()->json($jsonData)
                     ->header('X-API-Version', '2.0')
                     ->header('X-Debug-Source', 'Api\PurchaseController@purchaseData');
             }
             
-            // If no data or invalid format, return empty structure
+            // If no data or invalid format, return empty DataTables structure
             $emptyData = [
-                'title' => 'Purchases',
-                'rows' => [],
-                'columns' => [],
-                'draw' => isset($jsonData['draw']) ? (int)$jsonData['draw'] : 1,
+                'draw' => isset($jsonData['draw']) ? (int)$jsonData['draw'] : intval($request->input('draw', 1)),
                 'recordsTotal' => 0,
                 'recordsFiltered' => 0,
+                'data' => [],
             ];
             
-            \Log::info('[API] PurchaseController: No data found, returning empty structure (purchaseData)');
+            \Log::info('[API] PurchaseController: No data found, returning empty DataTables structure (purchaseData)');
             return response()->json($emptyData)
                 ->header('X-API-Version', '2.0')
                 ->header('X-Debug-Source', 'Api\PurchaseController@purchaseData');

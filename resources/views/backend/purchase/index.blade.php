@@ -1256,22 +1256,96 @@
 
     // Populate Mobile Cards from DataTable data
     function populatePurchaseMobileCards(data) {
+        console.log('[Purchase Mobile Cards] populatePurchaseMobileCards called');
+        console.log('[Purchase Mobile Cards] Data type:', typeof data);
+        console.log('[Purchase Mobile Cards] Data length:', data ? data.length : 'N/A');
+        console.log('[Purchase Mobile Cards] Full data:', JSON.stringify(data, null, 2));
+        
         var container = $('#purchase-cards-mobile');
         container.empty();
         
         if (!data || data.length === 0) {
+            console.log('[Purchase Mobile Cards] No data found');
             container.html('<div style="padding: 20px; text-align: center; color: #6A7282;">No purchases found</div>');
             return;
         }
         
+        console.log('[Purchase Mobile Cards] Processing', data.length, 'rows');
+        
         $.each(data, function(index, row) {
-            var purchase = row.purchase || [];
-            var purchaseId = purchase[13] || '';
+            console.log('[Purchase Mobile Cards] Row', index, ':', row);
+            console.log('[Purchase Mobile Cards] Row keys:', Object.keys(row));
+            console.log('[Purchase Mobile Cards] row.purchase:', row.purchase);
+            console.log('[Purchase Mobile Cards] row.purchase type:', typeof row.purchase);
+            console.log('[Purchase Mobile Cards] row.purchase isArray:', Array.isArray(row.purchase));
+            
+            // Parse purchase data - backend returns: array( '[ "date", "ref", "status", "id", ...]' )
+            // When JSON encoded, this becomes: ["[ \"date\", \"ref\", ...]"]
+            // DataTables might parse it automatically, or we need to parse the string
+            var purchaseRaw = row.purchase || [];
+            var purchase = [];
+            var purchaseId = '';
+            
+            if (purchaseRaw && purchaseRaw.length > 0) {
+                // Check if first element is a string (needs parsing) or already parsed array
+                if (typeof purchaseRaw[0] === 'string') {
+                    // Array with string element - parse the JSON string
+                    try {
+                        var purchaseString = purchaseRaw[0];
+                        console.log('[Purchase Mobile Cards] Parsing purchase string:', purchaseString.substring(0, 100) + '...');
+                        purchase = JSON.parse(purchaseString);
+                        console.log('[Purchase Mobile Cards] Successfully parsed purchase array, length:', purchase.length);
+                    } catch (e) {
+                        console.error('[Purchase Mobile Cards] Failed to parse purchase string:', purchaseString, e);
+                        purchase = [];
+                    }
+                } else if (Array.isArray(purchaseRaw[0])) {
+                    // Already parsed nested array (shouldn't happen but handle it)
+                    purchase = purchaseRaw[0];
+                } else {
+                    // Already an array of values (DataTables parsed it)
+                    purchase = purchaseRaw;
+                }
+                
+                // Get purchase ID from index 3 (as per purchaseDetails function and backend structure)
+                // Backend structure: [date, reference_no, purchase_status, id, ...]
+                purchaseId = purchase[3] || '';
+                console.log('[Purchase Mobile Cards] Purchase ID (index 3):', purchaseId);
+                console.log('[Purchase Mobile Cards] Purchase array sample:', purchase.slice(0, 5));
+            } else {
+                console.warn('[Purchase Mobile Cards] No purchase data found in row');
+            }
+            
+            // Extract data from row, handling HTML content
             var reference = row.reference_no || '';
             var date = row.date || '';
             var supplier = row.supplier || '';
+            
+            console.log('[Purchase Mobile Cards] Extracted fields:', {
+                reference: reference,
+                date: date,
+                supplier: supplier,
+                purchaseStatus: row.purchase_status,
+                paymentStatus: row.payment_status,
+                grandTotal: row.grand_total,
+                returnedAmount: row.returned_amount,
+                paidAmount: row.paid_amount,
+                due: row.due
+            });
+            
+            // Extract text from HTML if needed
             var purchaseStatus = row.purchase_status || '';
+            if (purchaseStatus && purchaseStatus.indexOf('<') !== -1) {
+                var tempDiv = $('<div>').html(purchaseStatus);
+                purchaseStatus = tempDiv.text().trim() || purchaseStatus;
+            }
+            
             var paymentStatus = row.payment_status || '';
+            if (paymentStatus && paymentStatus.indexOf('<') !== -1) {
+                var tempDiv2 = $('<div>').html(paymentStatus);
+                paymentStatus = tempDiv2.text().trim() || paymentStatus;
+            }
+            
             var grandTotal = row.grand_total || '';
             var returnedAmount = row.returned_amount || '';
             var paidAmount = row.paid_amount || '';
@@ -1302,7 +1376,25 @@
             cardHtml += '<div class="purchase-card-data-row"><span class="purchase-card-label">{{__("db.Paid")}}</span><span class="purchase-card-data">' + paidAmount + '</span></div>';
             cardHtml += '<div class="purchase-card-data-row"><span class="purchase-card-label">{{__("db.Due")}}</span><span class="purchase-card-data">' + due + '</span></div>';
             cardHtml += '<div class="purchase-card-actions-row">';
-            cardHtml += '<button type="button" class="purchase-card-action-btn purchase-card-view-btn" onclick="purchaseDetails([' + (purchase.map(p => typeof p === 'string' ? JSON.stringify(p) : p).join(',')) + '])">';
+            
+            // Build purchase array for purchaseDetails function
+            // purchaseDetails expects an array, so we need to pass it correctly
+            var purchaseArrayStr = '';
+            if (purchase && purchase.length > 0) {
+                // Map each element, ensuring strings are properly quoted
+                purchaseArrayStr = purchase.map(function(p) {
+                    if (typeof p === 'string') {
+                        // Remove surrounding quotes if already quoted, then re-quote properly
+                        var cleaned = p.replace(/^["']|["']$/g, '');
+                        return JSON.stringify(cleaned);
+                    }
+                    return JSON.stringify(p);
+                }).join(',');
+            } else {
+                console.warn('[Purchase Mobile Cards] Purchase array is empty, cannot create view button');
+            }
+            
+            cardHtml += '<button type="button" class="purchase-card-action-btn purchase-card-view-btn" onclick="purchaseDetails([' + purchaseArrayStr + '])">';
             cardHtml += '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 3.33334C4.66667 3.33334 2 8 2 8C2 8 4.66667 12.6667 8 12.6667C11.3333 12.6667 14 8 14 8C14 8 11.3333 3.33334 8 3.33334Z" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10C9.10457 10 10 9.10457 10 8C10 6.89543 9.10457 6 8 6C6.89543 6 6 6.89543 6 8C6 9.10457 6.89543 10 8 10Z" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
             cardHtml += '{{__("db.View")}}';
             cardHtml += '</button>';
@@ -1329,7 +1421,7 @@
     $(document).on('click', '.purchase-mobile-prev', function() {
         if (!$(this).prop('disabled')) {
             $('#purchase-table').DataTable().page('previous').draw(false);
-        }
+    }
     });
 
     $(document).on('click', '.purchase-mobile-next', function() {
@@ -2038,9 +2130,21 @@
             datatable_sum(api, false);
             updateCustomPagination(api);
             
+            console.log('[Purchase DataTable] drawCallback - Mobile view check');
+            console.log('[Purchase DataTable] Window width:', window.innerWidth);
+            console.log('[Purchase DataTable] Total records:', api.rows().count());
+            console.log('[Purchase DataTable] Current page records:', api.rows({ page: 'current' }).count());
+            
             // Populate mobile cards and update mobile pagination
             if (window.innerWidth <= 767) {
                 var data = api.rows({ page: 'current' }).data().toArray();
+                console.log('[Purchase DataTable] drawCallback - Mobile view');
+                console.log('[Purchase DataTable] Data array:', data);
+                console.log('[Purchase DataTable] Data array length:', data.length);
+                if (data.length > 0) {
+                    console.log('[Purchase DataTable] First row sample:', data[0]);
+                    console.log('[Purchase DataTable] First row keys:', Object.keys(data[0]));
+                }
                 populatePurchaseMobileCards(data);
                 updateMobilePagination(api);
             }
@@ -2049,9 +2153,20 @@
             var api = this.api();
             updateCustomPagination(api);
             
+            console.log('[Purchase DataTable] initComplete called');
+            console.log('[Purchase DataTable] Window width:', window.innerWidth);
+            console.log('[Purchase DataTable] Total records:', api.rows().count());
+            console.log('[Purchase DataTable] Current page records:', api.rows({ page: 'current' }).count());
+            
             // Populate mobile cards and update mobile pagination
             if (window.innerWidth <= 767) {
                 var data = api.rows({ page: 'current' }).data().toArray();
+                console.log('[Purchase DataTable] initComplete - Mobile view');
+                console.log('[Purchase DataTable] Data array:', data);
+                console.log('[Purchase DataTable] Data array length:', data.length);
+                if (data.length > 0) {
+                    console.log('[Purchase DataTable] First row sample:', data[0]);
+                }
                 populatePurchaseMobileCards(data);
                 updateMobilePagination(api);
             }
@@ -4720,7 +4835,7 @@
 
     /* Mobile Responsive Styles */
     @media screen and (max-width: 767px) {
-        .purchase-cards-mobile { 
+        .purchase-cards-mobile {
             display: block !important; 
             margin-left: -15px;
             margin-right: -15px;
@@ -4728,7 +4843,7 @@
             max-width: none;
             margin-top: 16px;
         }
-        
+
         #purchase-table_wrapper { display: none !important; }
         .purchase-content-section .table-responsive { display: none !important; }
         .purchase-pagination-container { display: none !important; }
