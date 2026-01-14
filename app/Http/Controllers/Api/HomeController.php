@@ -102,72 +102,73 @@ class HomeController extends Controller
             'is_active' => $user->is_active,
         ];
 
-        // Drawer menu items - basic navigation structure matching app's NavLink format
-        // This can be expanded based on user permissions
+        // Drawer menu items - matching Flutter app's NavLink format
+        // The app uses 'type' and 'api_url' to generate dynamic screens
+        // Icons must match the keys in the Flutter app's icons map
         $drawer = [
             [
                 'title' => 'Dashboard',
-                'path' => '/dashboard',
-                'icon' => 'home',
-                'icon_type' => 'materialicon',
+                'type' => 'custom',
+                'icon' => 'dashboard',
+                'icon_type' => 'fontawesome',
                 'group' => false,
-                'api_url' => '/dashboard'
+                'api_url' => '/api/dashboard'
             ],
             [
                 'title' => 'Sales',
-                'path' => '/sales',
-                'icon' => 'shopping_cart',
-                'icon_type' => 'materialicon',
+                'type' => 'datatable',
+                'icon' => 'sale',
+                'icon_type' => 'heroicon',
                 'group' => false,
-                'api_url' => '/sales'
+                'api_url' => '/api/sales'
             ],
             [
                 'title' => 'Purchases',
-                'path' => '/purchases',
-                'icon' => 'shopping_bag',
-                'icon_type' => 'materialicon',
+                'type' => 'datatable',
+                'icon' => 'purchase',
+                'icon_type' => 'heroicon',
                 'group' => false,
-                'api_url' => '/purchases'
+                'api_url' => '/api/purchases'
             ],
             [
                 'title' => 'Products',
-                'path' => '/products',
-                'icon' => 'inventory',
-                'icon_type' => 'materialicon',
+                'type' => 'datatable',
+                'icon' => 'product',
+                'icon_type' => 'heroicon',
                 'group' => false,
-                'api_url' => '/products'
+                'api_url' => '/api/products'
             ],
             [
                 'title' => 'Customers',
-                'path' => '/customers',
+                'type' => 'datatable',
                 'icon' => 'people',
-                'icon_type' => 'materialicon',
+                'icon_type' => 'heroicon',
                 'group' => false,
-                'api_url' => '/customers'
+                'api_url' => '/api/customers'
             ],
             [
                 'title' => 'Suppliers',
-                'path' => '/suppliers',
-                'icon' => 'local_shipping',
-                'icon_type' => 'materialicon',
+                'type' => 'datatable',
+                'icon' => 'people',
+                'icon_type' => 'heroicon',
                 'group' => false,
-                'api_url' => '/suppliers'
+                'api_url' => '/api/suppliers'
             ],
             [
                 'title' => 'Reports',
-                'path' => '/reports',
-                'icon' => 'assessment',
-                'icon_type' => 'materialicon',
+                'type' => 'custom',
+                'icon' => 'reports',
+                'icon_type' => 'fontawesome',
                 'group' => false,
-                'api_url' => '/reports'
+                'api_url' => '/api/report'
             ],
             [
                 'title' => 'Settings',
-                'path' => '/settings',
+                'type' => 'custom',
                 'icon' => 'settings',
-                'icon_type' => 'materialicon',
+                'icon_type' => 'heroicon',
                 'group' => false,
-                'api_url' => '/settings'
+                'api_url' => '/api/setting'
             ],
         ];
 
