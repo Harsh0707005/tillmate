@@ -36,6 +36,9 @@ class Common
         // Log sales/purchases API requests specifically
         $path = $request->path();
         if ($isApiRequest && (str_contains($path, 'api/sales') || str_contains($path, 'api/purchases'))) {
+            // Safely get query parameters - use all() which includes query params
+            $queryParams = $request->all();
+            
             Log::info('[MIDDLEWARE] Common: Sales/Purchases API request', [
                 'path' => $path,
                 'url' => $request->fullUrl(),
@@ -44,7 +47,7 @@ class Common
                 'user_id' => Auth::check() ? Auth::id() : null,
                 'has_auth_header' => $request->hasHeader('Authorization'),
                 'auth_header_preview' => $request->hasHeader('Authorization') ? substr($request->header('Authorization'), 0, 30) . '...' : 'no',
-                'query_params' => $request->query()->all()
+                'query_params' => $queryParams
             ]);
         }
         
