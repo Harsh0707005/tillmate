@@ -44,7 +44,8 @@ class PurchaseController extends Controller
             if (Auth::check() && Auth::user()->role_id) {
                 $role = Role::find(Auth::user()->role_id);
                 if ($role) {
-                    $permissions = Role::findByName($role->name)->permissions;
+                    // Get permissions directly from the role model
+                    $permissions = $role->permissions;
                     foreach ($permissions as $permission) {
                         $all_permission[] = $permission->name;
                     }
