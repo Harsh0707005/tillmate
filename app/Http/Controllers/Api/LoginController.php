@@ -175,10 +175,15 @@ class LoginController extends Controller
         // Create Sanctum token
         $token = $user->createToken('mobile-app')->plainTextToken;
 
+        // Verify token was created and stored
+        $accessToken = \Laravel\Sanctum\PersonalAccessToken::findToken($token);
         Log::info('[API] login: Success - Token created', [
             'user_id' => $user->id,
             'user_name' => $user->name,
             'token_preview' => substr($token, 0, 20) . '...',
+            'token_stored' => $accessToken ? 'yes' : 'no',
+            'token_id' => $accessToken ? $accessToken->id : null,
+            'tokenable_id' => $accessToken ? $accessToken->tokenable_id : null,
         ]);
 
         return response()->json([
