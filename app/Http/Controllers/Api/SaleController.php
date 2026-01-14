@@ -61,6 +61,78 @@ class SaleController extends Controller
     }
     
     /**
+     * Transform DataTables format to Flutter app format
+     */
+    private function transformToFlutterFormat($datatablesResponse)
+    {
+        // Parse the JSON response if it's a string
+        if (is_string($datatablesResponse)) {
+            $data = json_decode($datatablesResponse, true);
+        } else {
+            $data = $datatablesResponse;
+        }
+        
+        if (!isset($data['data']) || !is_array($data['data'])) {
+            return [
+                'rows' => [],
+                'columns' => [],
+                'title' => 'Sales'
+            ];
+        }
+        
+        $rows = $data['data'];
+        
+        // Generate columns from the first row's keys
+        $columns = [];
+        if (!empty($rows)) {
+            $firstRow = $rows[0];
+            foreach ($firstRow as $key => $value) {
+                // Skip internal fields that shouldn't be displayed
+                if (in_array($key, ['key', 'sale', 'options'])) {
+                    continue;
+                }
+                
+                // Determine column type
+                $type = 'text';
+                if (in_array($key, ['grand_total', 'returned_amount', 'paid_amount', 'due'])) {
+                    $type = 'number';
+                } elseif (in_array($key, ['date', 'created_at', 'updated_at'])) {
+                    $type = 'date';
+                }
+                
+                // Generate label from key
+                $label = ucwords(str_replace(['_', '-'], ' ', $key));
+                
+                $columns[] = [
+                    'label' => $label,
+                    'field' => $key,
+                    'type' => $type
+                ];
+            }
+        }
+        
+        // Clean up HTML from rows for mobile display
+        foreach ($rows as &$row) {
+            foreach ($row as $key => &$value) {
+                if (is_string($value)) {
+                    // Remove HTML tags but keep text content
+                    $value = strip_tags($value);
+                    // Clean up extra whitespace
+                    $value = preg_replace('/\s+/', ' ', trim($value));
+                }
+            }
+        }
+        
+        return [
+            'rows' => $rows,
+            'columns' => $columns,
+            'title' => 'Sales',
+            'recordsTotal' => $data['recordsTotal'] ?? count($rows),
+            'recordsFiltered' => $data['recordsFiltered'] ?? count($rows)
+        ];
+    }
+    
+    /**
      * Display a listing of sales (DataTables format)
      * Uses the same method as web to ensure consistency
      */
@@ -68,9 +140,16 @@ class SaleController extends Controller
     {
         $request = $this->prepareRequest($request);
         
-        // Use Laravel's service container to resolve the web controller with its dependencies
+        // Use output buffering to capture the web controller's echo output
+        ob_start();
         $webController = app(WebSaleController::class);
-        return $webController->saleData($request);
+        $webController->saleData($request);
+        $output = ob_get_clean();
+        
+        // Transform DataTables format to Flutter format
+        $transformed = $this->transformToFlutterFormat($output);
+        
+        return response()->json($transformed);
     }
     
     /**
@@ -81,9 +160,16 @@ class SaleController extends Controller
     {
         $request = $this->prepareRequest($request);
         
-        // Use Laravel's service container to resolve the web controller with its dependencies
+        // Use output buffering to capture the web controller's echo output
+        ob_start();
         $webController = app(WebSaleController::class);
-        return $webController->saleData($request);
+        $webController->saleData($request);
+        $output = ob_get_clean();
+        
+        // Transform DataTables format to Flutter format
+        $transformed = $this->transformToFlutterFormat($output);
+        
+        return response()->json($transformed);
     }
 
     public function store(Request $request)
