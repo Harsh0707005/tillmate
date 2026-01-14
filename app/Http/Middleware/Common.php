@@ -19,43 +19,30 @@ class Common
 
     public function handle(Request $request, Closure $next)
     {
-        // Log API requests to sales/purchases endpoints
-        $path = $request->path();
-        if (str_contains($path, 'api/sales') || str_contains($path, 'api/purchases')) {
-            \Log::info('[MIDDLEWARE] Common: API request detected', [
-                'path' => $path,
-                'method' => $request->method(),
-                'url' => $request->fullUrl(),
-                'has_auth_header' => $request->hasHeader('Authorization'),
-                'auth_header_preview' => $request->hasHeader('Authorization') ? substr($request->header('Authorization'), 0, 30) . '...' : 'no'
-            ]);
-        }
         // Skip view sharing for API requests
         $isApiRequest = $request->is('api/*') || $request->expectsJson();
         
-        // Log sales/purchases API requests specifically
-        $path = $request->path();
-        if ($isApiRequest && (str_contains($path, 'api/sales') || str_contains($path, 'api/purchases'))) {
-            Log::info('[MIDDLEWARE] Common: Sales/Purchases API request', [
+        // Log API requests for debugging
+        if ($isApiRequest) {
+            $path = $request->path();
+            $logData = [
                 'path' => $path,
                 'url' => $request->fullUrl(),
                 'method' => $request->method(),
                 'user_authenticated' => Auth::check() ? 'yes' : 'no',
                 'user_id' => Auth::check() ? Auth::id() : null,
                 'has_auth_header' => $request->hasHeader('Authorization'),
-                'auth_header_preview' => $request->hasHeader('Authorization') ? substr($request->header('Authorization'), 0, 30) . '...' : 'no',
-                'query_params' => $request->query()->all()
-            ]);
-        }
-        
-        if ($isApiRequest) {
-            Log::info('[MIDDLEWARE] Common: API request detected', [
-                'path' => $request->path(),
-                'url' => $request->fullUrl(),
-                'method' => $request->method(),
-                'user_authenticated' => Auth::check() ? 'yes' : 'no',
-                'user_id' => Auth::check() ? Auth::id() : null,
-            ]);
+            ];
+
+            // Add extra info for sales/purchases
+            if (str_contains($path, 'api/sales') || str_contains($path, 'api/purchases')) {
+                $logData['query_params'] = $request->query();
+                if ($request->hasHeader('Authorization')) {
+                    $logData['auth_header_preview'] = substr($request->header('Authorization'), 0, 30) . '...';
+                }
+            }
+
+            Log::info('[MIDDLEWARE] Common: API request detected', $logData);
         }
         
         if (!env('USER_VERIFIED') && session()->has('database')) {
