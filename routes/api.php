@@ -142,10 +142,13 @@ Route::group(['middleware' => $middleware], function () {
             Route::apiResource('customergroups', CustomerGroupController::class);
             
             // Sale routes - use same endpoints as web
+            // Allow both GET and POST for mobile app compatibility
             Route::controller(\App\Http\Controllers\SaleController::class)->group(function () {
-                Route::post('sales/sale-data', 'saleData');
+                Route::match(['get', 'post'], 'sales/sale-data', 'saleData');
             });
-            Route::apiResource('sales', SaleController::class);
+            // API wrapper for GET /api/sales - delegates to same web controller
+            Route::get('sales', [\App\Http\Controllers\Api\SaleController::class, 'index']);
+            Route::apiResource('sales', SaleController::class)->except(['index']);
             Route::get('generate-code',[ProductController::class,'generateCode']);
             Route::post('pos-setting', [SettingController::class,'posSettingStore'])->name('setting.posStore');
             Route::post('general-setting', [SettingController::class,'generalSettingStore'])->name('setting.generalStore');

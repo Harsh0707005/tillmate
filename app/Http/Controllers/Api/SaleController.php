@@ -192,11 +192,15 @@ class SaleController extends Controller
      * Display a listing of sales (DataTables format)
      * Uses the same method as web to ensure consistency
      */
+    /**
+     * Display a listing of sales (GET /api/sales)
+     * Delegates to web controller's saleData method (same as website)
+     */
     public function index(Request $request)
     {
         $request = $this->prepareRequest($request);
         
-        \Log::info('[API] SaleController: index called', [
+        \Log::info('[API] SaleController: index called - using same web controller method as website', [
             'method' => $request->method(),
             'has_starting_date' => $request->has('starting_date'),
             'has_ending_date' => $request->has('ending_date'),
@@ -204,17 +208,12 @@ class SaleController extends Controller
             'ending_date' => $request->input('ending_date')
         ]);
         
-        // Convert GET request to POST for web controller
-        // The web controller's saleData method expects POST with DataTables parameters
-        $postRequest = Request::create('/sales/sale-data', 'POST', $request->all());
-        $postRequest->headers->replace($request->headers->all());
-        $postRequest->setMethod('POST');
-        
         // Use output buffering to capture the web controller's echo output
         ob_start();
         try {
+            // Call the SAME method that the website uses: SaleController@saleData
             $webController = app(WebSaleController::class);
-            $webController->saleData($postRequest);
+            $webController->saleData($request);
             $output = ob_get_clean();
             
             \Log::info('[API] SaleController: Web controller output captured', [
