@@ -41,8 +41,7 @@ class SaleController extends Controller
 
         // Build base query
         $q = Sale::with('biller', 'customer', 'warehouse', 'user')
-            ->whereDate('created_at', '>=', $starting_date)
-            ->whereDate('created_at', '<=', $ending_date);
+            ->whereBetween(DB::raw('DATE(created_at)'), [$starting_date, $ending_date]);
 
         // Apply staff access restrictions
         if(Auth::user()->role_id > 2 && config('staff_access') == 'own')
@@ -97,8 +96,7 @@ class SaleController extends Controller
             $q = Sale::join('customers', 'sales.customer_id', '=', 'customers.id')
                 ->join('billers', 'sales.biller_id', '=', 'billers.id')
                 ->leftJoin('product_sales', 'sales.id', '=', 'product_sales.sale_id')
-                ->whereDate('sales.created_at', '>=', $starting_date)
-                ->whereDate('sales.created_at', '<=', $ending_date)
+                ->whereBetween(DB::raw('DATE(sales.created_at)'), [$starting_date, $ending_date])
                 ->select('sales.*')
                 ->with('biller', 'customer', 'warehouse', 'user');
 

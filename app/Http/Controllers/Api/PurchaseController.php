@@ -38,8 +38,7 @@ class PurchaseController extends Controller
 
         // Build base query
         $q = Purchase::with('supplier', 'warehouse')
-            ->whereDate('created_at', '>=', $starting_date)
-            ->whereDate('created_at', '<=', $ending_date);
+            ->whereBetween(DB::raw('DATE(created_at)'), [$starting_date, $ending_date]);
 
         // Apply staff access restrictions
         if(Auth::user()->role_id > 2 && config('staff_access') == 'own')
