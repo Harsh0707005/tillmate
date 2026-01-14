@@ -25,25 +25,37 @@ class Cors
             $foundIn = null;
             $authValue = null;
             
-            if (isset($_SERVER['HTTP_AUTHORIZATION'])) {
+            // Try multiple methods to get Authorization header
+            // Method 1: Check $_SERVER['HTTP_AUTHORIZATION'] (standard)
+            if (isset($_SERVER['HTTP_AUTHORIZATION']) && !empty($_SERVER['HTTP_AUTHORIZATION'])) {
                 $authValue = $_SERVER['HTTP_AUTHORIZATION'];
                 $foundIn = 'HTTP_AUTHORIZATION';
-                $request->headers->set('Authorization', $authValue);
-            } elseif (isset($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])) {
+            }
+            // Method 2: Check $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] (Apache redirect)
+            elseif (isset($_SERVER['REDIRECT_HTTP_AUTHORIZATION']) && !empty($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])) {
                 $authValue = $_SERVER['REDIRECT_HTTP_AUTHORIZATION'];
                 $foundIn = 'REDIRECT_HTTP_AUTHORIZATION';
-                $request->headers->set('Authorization', $authValue);
-            } elseif (function_exists('apache_request_headers')) {
+            }
+            // Method 3: Check environment variable set by .htaccess RewriteRule
+            elseif (isset($_ENV['HTTP_AUTHORIZATION']) && !empty($_ENV['HTTP_AUTHORIZATION'])) {
+                $authValue = $_ENV['HTTP_AUTHORIZATION'];
+                $foundIn = 'ENV[HTTP_AUTHORIZATION]';
+            }
+            // Method 4: Use apache_request_headers() if available
+            elseif (function_exists('apache_request_headers')) {
                 $apacheHeaders = apache_request_headers();
-                if (isset($apacheHeaders['Authorization'])) {
+                if (isset($apacheHeaders['Authorization']) && !empty($apacheHeaders['Authorization'])) {
                     $authValue = $apacheHeaders['Authorization'];
                     $foundIn = 'apache_request_headers[Authorization]';
-                    $request->headers->set('Authorization', $authValue);
-                } elseif (isset($apacheHeaders['authorization'])) {
+                } elseif (isset($apacheHeaders['authorization']) && !empty($apacheHeaders['authorization'])) {
                     $authValue = $apacheHeaders['authorization'];
                     $foundIn = 'apache_request_headers[authorization]';
-                    $request->headers->set('Authorization', $authValue);
                 }
+            }
+            
+            // If found, set it on the request
+            if ($authValue) {
+                $request->headers->set('Authorization', $authValue);
             }
             
             if ($authValue) {
