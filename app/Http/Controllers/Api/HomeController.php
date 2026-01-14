@@ -105,6 +105,7 @@ class HomeController extends Controller
         // Drawer menu items - matching Flutter app's NavLink format
         // The app uses 'type' and 'api_url' to generate dynamic screens
         // Icons must match the keys in the Flutter app's icons map
+        // NOTE: api_url should NOT include '/api' prefix - the Flutter app's base URL already includes it
         $drawer = [
             [
                 'title' => 'Dashboard',
@@ -112,7 +113,7 @@ class HomeController extends Controller
                 'icon' => 'dashboard',
                 'icon_type' => 'fontawesome',
                 'group' => false,
-                'api_url' => '/api/dashboard'
+                'api_url' => '/dashboard'
             ],
             [
                 'title' => 'Sales',
@@ -120,7 +121,7 @@ class HomeController extends Controller
                 'icon' => 'sale',
                 'icon_type' => 'heroicon',
                 'group' => false,
-                'api_url' => '/api/sales'
+                'api_url' => '/sales'
             ],
             [
                 'title' => 'Purchases',
@@ -128,7 +129,7 @@ class HomeController extends Controller
                 'icon' => 'purchase',
                 'icon_type' => 'heroicon',
                 'group' => false,
-                'api_url' => '/api/purchases'
+                'api_url' => '/purchases'
             ],
             [
                 'title' => 'Products',
@@ -136,7 +137,7 @@ class HomeController extends Controller
                 'icon' => 'product',
                 'icon_type' => 'heroicon',
                 'group' => false,
-                'api_url' => '/api/products'
+                'api_url' => '/products'
             ],
             [
                 'title' => 'Customers',
@@ -144,7 +145,7 @@ class HomeController extends Controller
                 'icon' => 'people',
                 'icon_type' => 'heroicon',
                 'group' => false,
-                'api_url' => '/api/customers'
+                'api_url' => '/customers'
             ],
             [
                 'title' => 'Suppliers',
@@ -152,7 +153,7 @@ class HomeController extends Controller
                 'icon' => 'people',
                 'icon_type' => 'heroicon',
                 'group' => false,
-                'api_url' => '/api/suppliers'
+                'api_url' => '/suppliers'
             ],
             [
                 'title' => 'Reports',
@@ -160,7 +161,7 @@ class HomeController extends Controller
                 'icon' => 'reports',
                 'icon_type' => 'fontawesome',
                 'group' => false,
-                'api_url' => '/api/report'
+                'api_url' => '/report'
             ],
             [
                 'title' => 'Settings',
@@ -168,7 +169,7 @@ class HomeController extends Controller
                 'icon' => 'settings',
                 'icon_type' => 'heroicon',
                 'group' => false,
-                'api_url' => '/api/setting'
+                'api_url' => '/setting'
             ],
         ];
 
