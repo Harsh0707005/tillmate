@@ -26,6 +26,7 @@ use App\Models\CustomerGroup;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 use Spatie\Permission\Models\Role;
 
 class HomeController extends Controller
@@ -35,9 +36,48 @@ class HomeController extends Controller
      */
     public function getUser(Request $request)
     {
+        Log::info('[API] getUser called', [
+            'ip' => $request->ip(),
+            'user_agent' => $request->userAgent(),
+            'url' => $request->fullUrl(),
+            'mobile_token_present' => $request->query('token') ? 'yes' : 'no',
+            'auth_header_present' => $request->header('Authorization') ? 'yes' : 'no',
+            'auth_header_preview' => $request->header('Authorization') ? substr($request->header('Authorization'), 0, 30) . '...' : 'none',
+        ]);
+
+        // Check Sanctum token
+        $bearerToken = $request->bearerToken();
+        Log::info('[API] getUser: Bearer token check', [
+            'bearer_token_present' => $bearerToken ? 'yes' : 'no',
+            'bearer_token_preview' => $bearerToken ? substr($bearerToken, 0, 20) . '...' : 'none',
+        ]);
+
         $user = Auth::user();
         
+        Log::info('[API] getUser: Auth check', [
+            'user_authenticated' => $user ? 'yes' : 'no',
+            'user_id' => $user ? $user->id : null,
+            'user_name' => $user ? $user->name : null,
+            'guard' => Auth::getDefaultDriver(),
+        ]);
+
         if (!$user) {
+            // Try to get token details for debugging
+            if ($bearerToken) {
+                $token = \Laravel\Sanctum\PersonalAccessToken::findToken($bearerToken);
+                Log::warning('[API] getUser: Token validation failed', [
+                    'token_found' => $token ? 'yes' : 'no',
+                    'token_id' => $token ? $token->id : null,
+                    'tokenable_type' => $token ? $token->tokenable_type : null,
+                    'tokenable_id' => $token ? $token->tokenable_id : null,
+                ]);
+            }
+            
+            Log::error('[API] getUser: Unauthenticated request', [
+                'bearer_token_present' => $bearerToken ? 'yes' : 'no',
+                'all_headers' => $request->headers->all(),
+            ]);
+
             return response()->json([
                 'success' => false,
                 'message' => 'Unauthenticated',
@@ -145,6 +185,12 @@ class HomeController extends Controller
                 'theme' => $general_setting->theme,
             ] : null,
         ];
+
+        Log::info('[API] getUser: Success', [
+            'user_id' => $user->id,
+            'user_name' => $user->name,
+            'drawer_items_count' => count($drawer),
+        ]);
 
         return response()->json([
             'success' => true,

@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Schema;
 use Auth;
 use App\Models\Language;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 use Carbon\Carbon;
 
 class Common
@@ -20,6 +21,16 @@ class Common
     {
         // Skip view sharing for API requests
         $isApiRequest = $request->is('api/*') || $request->expectsJson();
+        
+        if ($isApiRequest) {
+            Log::info('[MIDDLEWARE] Common: API request detected', [
+                'path' => $request->path(),
+                'url' => $request->fullUrl(),
+                'method' => $request->method(),
+                'user_authenticated' => Auth::check() ? 'yes' : 'no',
+                'user_id' => Auth::check() ? Auth::id() : null,
+            ]);
+        }
         
         if (!env('USER_VERIFIED') && session()->has('database')) {
             \Config::set('database.connections.mysql.database', session('database'));
