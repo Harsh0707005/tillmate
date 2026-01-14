@@ -154,7 +154,9 @@ class SaleController extends Controller
                     'column_names' => array_column($columns, 'name')
                 ]);
                 
-                return response()->json($transformedData);
+                return response()->json($transformedData)
+                    ->header('X-API-Version', '2.0')
+                    ->header('X-Debug-Source', 'Api\SaleController');
             }
             
             // If no data or invalid format, return empty structure
@@ -162,13 +164,15 @@ class SaleController extends Controller
                 'title' => 'Sales',
                 'rows' => [],
                 'columns' => [],
-                'draw' => $jsonData['draw'] ?? 1,
+                'draw' => isset($jsonData['draw']) ? (int)$jsonData['draw'] : 1,
                 'recordsTotal' => 0,
                 'recordsFiltered' => 0,
             ];
             
             \Log::info('[API] SaleController: No data found, returning empty structure');
-            return response()->json($emptyData);
+            return response()->json($emptyData)
+                ->header('X-API-Version', '2.0')
+                ->header('X-Debug-Source', 'Api\SaleController');
         } catch (\Exception $e) {
             ob_end_clean();
             \Log::error('[API] SaleController: Error calling web controller', [
@@ -269,7 +273,9 @@ class SaleController extends Controller
                     'column_names' => array_column($columns, 'name')
                 ]);
                 
-                return response()->json($transformedData);
+                return response()->json($transformedData)
+                    ->header('X-API-Version', '2.0')
+                    ->header('X-Debug-Source', 'Api\SaleController@saleData');
             }
             
             // If no data or invalid format, return empty structure
@@ -277,13 +283,15 @@ class SaleController extends Controller
                 'title' => 'Sales',
                 'rows' => [],
                 'columns' => [],
-                'draw' => $jsonData['draw'] ?? 1,
+                'draw' => isset($jsonData['draw']) ? (int)$jsonData['draw'] : 1,
                 'recordsTotal' => 0,
                 'recordsFiltered' => 0,
             ];
             
             \Log::info('[API] SaleController: No data found, returning empty structure (saleData)');
-            return response()->json($emptyData);
+            return response()->json($emptyData)
+                ->header('X-API-Version', '2.0')
+                ->header('X-Debug-Source', 'Api\SaleController@saleData');
         } catch (\Exception $e) {
             ob_end_clean();
             \Log::error('[API] SaleController: Error calling web controller (saleData)', [
