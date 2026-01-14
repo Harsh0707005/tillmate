@@ -38,7 +38,8 @@ class PurchaseController extends Controller
 
         // Build base query
         $q = Purchase::with('supplier', 'warehouse')
-            ->whereBetween(DB::raw('DATE(created_at)'), [$starting_date, $ending_date]);
+            ->where(DB::raw('DATE(created_at)'), '>=', $starting_date)
+            ->where(DB::raw('DATE(created_at)'), '<=', $ending_date);
 
         // Apply staff access restrictions
         if(Auth::user()->role_id > 2 && config('staff_access') == 'own')
@@ -61,7 +62,8 @@ class PurchaseController extends Controller
         $limit = $request->input('length') != -1 ? $request->input('length') : $totalData;
         $start = $request->input('start') ?? 0;
         $orderColumnIndex = $request->input('order.0.column') ?? 1;
-        $order = 'purchases.' . ($columns[$orderColumnIndex] ?? 'created_at');
+        $orderColumn = $columns[$orderColumnIndex] ?? 'created_at';
+        $order = $orderColumn; // Use column name directly since we're querying purchases table
         $dir = $request->input('order.0.dir') ?? 'desc';
 
         // Fetch custom fields
@@ -88,7 +90,8 @@ class PurchaseController extends Controller
                 ->leftJoin('suppliers', 'purchases.supplier_id', '=', 'suppliers.id')
                 ->leftJoin('products', 'product_purchases.product_id', '=', 'products.id')
                 ->whereNull('purchases.deleted_at')
-                ->whereBetween(DB::raw('DATE(purchases.created_at)'), [$starting_date, $ending_date])
+                ->where(DB::raw('DATE(purchases.created_at)'), '>=', $starting_date)
+                ->where(DB::raw('DATE(purchases.created_at)'), '<=', $ending_date)
                 ->select('purchases.*');
 
             // Apply filters
@@ -120,10 +123,13 @@ class PurchaseController extends Controller
 
             $totalFiltered = $q->distinct('purchases.id')->count('purchases.id');
             
+            // Fix order column to use purchases prefix when we have joins
+            $orderWithPrefix = 'purchases.' . $orderColumn;
+            
             $purchases = $q->groupBy('purchases.id')
                 ->offset($start)
                 ->limit($limit)
-                ->orderBy($order, $dir)
+                ->orderBy($orderWithPrefix, $dir)
                 ->get();
         }
 

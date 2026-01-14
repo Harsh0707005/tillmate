@@ -41,7 +41,8 @@ class SaleController extends Controller
 
         // Build base query
         $q = Sale::with('biller', 'customer', 'warehouse', 'user')
-            ->whereBetween(DB::raw('DATE(created_at)'), [$starting_date, $ending_date]);
+            ->where(DB::raw('DATE(created_at)'), '>=', $starting_date)
+            ->where(DB::raw('DATE(created_at)'), '<=', $ending_date);
 
         // Apply staff access restrictions
         if(Auth::user()->role_id > 2 && config('staff_access') == 'own')
@@ -70,7 +71,8 @@ class SaleController extends Controller
         $limit = $request->input('length') != -1 ? $request->input('length') : $totalData;
         $start = $request->input('start') ?? 0;
         $orderColumnIndex = $request->input('order.0.column') ?? 1;
-        $order = 'sales.' . ($columns[$orderColumnIndex] ?? 'created_at');
+        $orderColumn = $columns[$orderColumnIndex] ?? 'created_at';
+        $order = $orderColumn; // Use column name directly since we're querying sales table
         $dir = $request->input('order.0.dir') ?? 'desc';
 
         // Fetch custom fields
@@ -96,7 +98,8 @@ class SaleController extends Controller
             $q = Sale::join('customers', 'sales.customer_id', '=', 'customers.id')
                 ->join('billers', 'sales.biller_id', '=', 'billers.id')
                 ->leftJoin('product_sales', 'sales.id', '=', 'product_sales.sale_id')
-                ->whereBetween(DB::raw('DATE(sales.created_at)'), [$starting_date, $ending_date])
+                ->where(DB::raw('DATE(sales.created_at)'), '>=', $starting_date)
+                ->where(DB::raw('DATE(sales.created_at)'), '<=', $ending_date)
                 ->select('sales.*')
                 ->with('biller', 'customer', 'warehouse', 'user');
 
@@ -132,10 +135,13 @@ class SaleController extends Controller
 
             $totalFiltered = $q->distinct('sales.id')->count('sales.id');
             
+            // Fix order column to use sales prefix when we have joins
+            $orderWithPrefix = 'sales.' . $orderColumn;
+            
             $sales = $q->groupBy('sales.id')
                 ->offset($start)
                 ->limit($limit)
-                ->orderBy($order, $dir)
+                ->orderBy($orderWithPrefix, $dir)
                 ->get();
         }
 
