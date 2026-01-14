@@ -5,14 +5,15 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Http\Controllers\PurchaseController as WebPurchaseController;
+use Illuminate\Support\Facades\Auth;
+use Spatie\Permission\Models\Role;
 
 class PurchaseController extends Controller
 {
     /**
-     * Display a listing of purchases (DataTables format)
-     * Uses the same method as web to ensure consistency
+     * Prepare request with required data for web controller
      */
-    public function index(Request $request)
+    private function prepareRequest(Request $request)
     {
         // Convert GET request to POST format expected by purchaseData
         if ($request->isMethod('get')) {
@@ -37,6 +38,35 @@ class PurchaseController extends Controller
             }
         }
         
+        // Add all_permission array if not present (required by web controller)
+        if (!$request->has('all_permission') || !is_array($request->input('all_permission'))) {
+            $all_permission = [];
+            if (Auth::check() && Auth::user()->role_id) {
+                $role = Role::find(Auth::user()->role_id);
+                if ($role) {
+                    $permissions = Role::findByName($role->name)->permissions;
+                    foreach ($permissions as $permission) {
+                        $all_permission[] = $permission->name;
+                    }
+                }
+            }
+            if (empty($all_permission)) {
+                $all_permission[] = 'dummy text';
+            }
+            $request->merge(['all_permission' => $all_permission]);
+        }
+        
+        return $request;
+    }
+    
+    /**
+     * Display a listing of purchases (DataTables format)
+     * Uses the same method as web to ensure consistency
+     */
+    public function index(Request $request)
+    {
+        $request = $this->prepareRequest($request);
+        
         // Use Laravel's service container to resolve the web controller with its dependencies
         $webController = app(WebPurchaseController::class);
         return $webController->purchaseData($request);
@@ -48,6 +78,8 @@ class PurchaseController extends Controller
      */
     public function purchaseData(Request $request)
     {
+        $request = $this->prepareRequest($request);
+        
         // Use Laravel's service container to resolve the web controller with its dependencies
         $webController = app(WebPurchaseController::class);
         return $webController->purchaseData($request);
