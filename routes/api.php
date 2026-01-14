@@ -131,8 +131,9 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('get-all-units',[UnitController::class,'getAllUnit']);
             Route::apiResource('warehouses', WarehouseController::class);
             Route::apiResource('taxes', TaxController::class);
-            // Purchase routes - use same endpoints as web
-            Route::controller(\App\Http\Controllers\PurchaseController::class)->group(function () {
+            // Purchase routes - use API controller which delegates to web controller
+            Route::controller(\App\Http\Controllers\Api\PurchaseController::class)->group(function () {
+                Route::get('purchases/purchase-data', 'purchaseData');
                 Route::post('purchases/purchase-data', 'purchaseData');
             });
             Route::apiResource('purchases', PurchaseController::class);
@@ -141,14 +142,12 @@ Route::group(['middleware' => $middleware], function () {
             Route::apiResource('billers', BillerController::class);
             Route::apiResource('customergroups', CustomerGroupController::class);
             
-            // Sale routes - use same endpoints as web
-            // Allow both GET and POST for mobile app compatibility
-            Route::controller(\App\Http\Controllers\SaleController::class)->group(function () {
-                Route::match(['get', 'post'], 'sales/sale-data', 'saleData');
+            // Sale routes - use API controller which delegates to web controller
+            Route::controller(\App\Http\Controllers\Api\SaleController::class)->group(function () {
+                Route::get('sales/sale-data', 'saleData');
+                Route::post('sales/sale-data', 'saleData');
             });
-            // API wrapper for GET /api/sales - delegates to same web controller
-            Route::get('sales', [\App\Http\Controllers\Api\SaleController::class, 'index']);
-            Route::apiResource('sales', SaleController::class)->except(['index']);
+            Route::apiResource('sales', SaleController::class);
             Route::get('generate-code',[ProductController::class,'generateCode']);
             Route::post('pos-setting', [SettingController::class,'posSettingStore'])->name('setting.posStore');
             Route::post('general-setting', [SettingController::class,'generalSettingStore'])->name('setting.generalStore');
