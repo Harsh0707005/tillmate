@@ -131,10 +131,20 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('get-all-units',[UnitController::class,'getAllUnit']);
             Route::apiResource('warehouses', WarehouseController::class);
             Route::apiResource('taxes', TaxController::class);
+            // Purchase routes - use same endpoints as web
+            Route::controller(\App\Http\Controllers\PurchaseController::class)->group(function () {
+                Route::post('purchases/purchase-data', 'purchaseData');
+            });
             Route::apiResource('purchases', PurchaseController::class);
+            
             Route::apiResource('customers', CustomerController::class);
             Route::apiResource('billers', BillerController::class);
             Route::apiResource('customergroups', CustomerGroupController::class);
+            
+            // Sale routes - use same endpoints as web
+            Route::controller(\App\Http\Controllers\SaleController::class)->group(function () {
+                Route::post('sales/sale-data', 'saleData');
+            });
             Route::apiResource('sales', SaleController::class);
             Route::get('generate-code',[ProductController::class,'generateCode']);
             Route::post('pos-setting', [SettingController::class,'posSettingStore'])->name('setting.posStore');
