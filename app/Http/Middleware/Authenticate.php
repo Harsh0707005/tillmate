@@ -34,13 +34,25 @@ class Authenticate extends Middleware
         // Log authentication failure for API requests
         if ($request->is('api/*') || $request->expectsJson()) {
             $bearerToken = $request->bearerToken();
+            
+            // Check for Authorization header in various ways
+            $authHeader1 = $request->header('Authorization');
+            $authHeader2 = $request->header('authorization');
+            $authHeader3 = $_SERVER['HTTP_AUTHORIZATION'] ?? null;
+            $allHeaders = getallheaders();
+            
             Log::error('[MIDDLEWARE] Authenticate: Unauthenticated API request', [
                 'path' => $request->path(),
                 'url' => $request->fullUrl(),
                 'bearer_token_present' => $bearerToken ? 'yes' : 'no',
                 'bearer_token_preview' => $bearerToken ? substr($bearerToken, 0, 20) . '...' : 'none',
+                'auth_header_Authorization' => $authHeader1 ? substr($authHeader1, 0, 30) . '...' : 'none',
+                'auth_header_authorization' => $authHeader2 ? substr($authHeader2, 0, 30) . '...' : 'none',
+                'auth_header_SERVER' => $authHeader3 ? substr($authHeader3, 0, 30) . '...' : 'none',
+                'all_headers_keys' => $allHeaders ? array_keys($allHeaders) : [],
                 'guards' => $guards,
                 'headers' => $request->headers->all(),
+                'server_headers' => $_SERVER,
             ]);
 
             // Try to find the token for debugging

@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class Cors
 {
@@ -16,6 +17,54 @@ class Cors
      */
     public function handle(Request $request, Closure $next)
     {
+        // Workaround: If Authorization header is missing from request but exists in $_SERVER, add it
+        // This handles cases where nginx/proxy strips the header
+        $hadAuthHeader = $request->hasHeader('Authorization') || $request->hasHeader('authorization');
+        
+        if (!$hadAuthHeader && $request->is('api/*')) {
+            $foundIn = null;
+            $authValue = null;
+            
+            if (isset($_SERVER['HTTP_AUTHORIZATION'])) {
+                $authValue = $_SERVER['HTTP_AUTHORIZATION'];
+                $foundIn = 'HTTP_AUTHORIZATION';
+                $request->headers->set('Authorization', $authValue);
+            } elseif (isset($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])) {
+                $authValue = $_SERVER['REDIRECT_HTTP_AUTHORIZATION'];
+                $foundIn = 'REDIRECT_HTTP_AUTHORIZATION';
+                $request->headers->set('Authorization', $authValue);
+            } elseif (function_exists('apache_request_headers')) {
+                $apacheHeaders = apache_request_headers();
+                if (isset($apacheHeaders['Authorization'])) {
+                    $authValue = $apacheHeaders['Authorization'];
+                    $foundIn = 'apache_request_headers[Authorization]';
+                    $request->headers->set('Authorization', $authValue);
+                } elseif (isset($apacheHeaders['authorization'])) {
+                    $authValue = $apacheHeaders['authorization'];
+                    $foundIn = 'apache_request_headers[authorization]';
+                    $request->headers->set('Authorization', $authValue);
+                }
+            }
+            
+            if ($authValue) {
+                Log::info('[MIDDLEWARE] Cors: Found Authorization header in $_SERVER', [
+                    'path' => $request->path(),
+                    'found_in' => $foundIn,
+                    'header_preview' => substr($authValue, 0, 30) . '...',
+                ]);
+            } else {
+                Log::warning('[MIDDLEWARE] Cors: Authorization header not found anywhere', [
+                    'path' => $request->path(),
+                    'url' => $request->fullUrl(),
+                    'has_header_Authorization' => $request->hasHeader('Authorization'),
+                    'has_header_authorization' => $request->hasHeader('authorization'),
+                    'server_keys' => array_keys(array_filter($_SERVER, function($key) {
+                        return stripos($key, 'AUTH') !== false;
+                    }, ARRAY_FILTER_USE_KEY)),
+                ]);
+            }
+        }
+
         $headers = [
             'Access-Control-Allow-Origin'      => '*',
             'Access-Control-Allow-Methods'     => 'POST, GET, OPTIONS, PUT, DELETE',
