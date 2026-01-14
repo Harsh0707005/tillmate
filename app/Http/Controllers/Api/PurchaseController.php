@@ -66,6 +66,15 @@ class PurchaseController extends Controller
      */
     public function index(Request $request)
     {
+        \Log::info('[API] PurchaseController: index called', [
+            'method' => $request->method(),
+            'url' => $request->fullUrl(),
+            'has_starting_date' => $request->has('starting_date'),
+            'has_ending_date' => $request->has('ending_date'),
+            'starting_date' => $request->input('starting_date'),
+            'ending_date' => $request->input('ending_date')
+        ]);
+        
         $request = $this->prepareRequest($request);
         
         // Use output buffering to capture the web controller's echo output
@@ -75,6 +84,12 @@ class PurchaseController extends Controller
             $webController->purchaseData($request);
             $output = ob_get_clean();
             
+            \Log::info('[API] PurchaseController: Web controller output captured', [
+                'output_length' => strlen($output),
+                'output_preview' => substr($output, 0, 200),
+                'is_json' => json_decode($output) !== null
+            ]);
+            
             // Return the captured output as JSON response
             return response($output, 200)->header('Content-Type', 'application/json');
         } catch (\Exception $e) {
@@ -82,7 +97,8 @@ class PurchaseController extends Controller
             \Log::error('[API] PurchaseController: Error calling web controller', [
                 'error' => $e->getMessage(),
                 'file' => $e->getFile(),
-                'line' => $e->getLine()
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString()
             ]);
             return response()->json([
                 'draw' => intval($request->input('draw', 1)),
@@ -100,6 +116,15 @@ class PurchaseController extends Controller
      */
     public function purchaseData(Request $request)
     {
+        \Log::info('[API] PurchaseController: purchaseData called', [
+            'method' => $request->method(),
+            'url' => $request->fullUrl(),
+            'has_starting_date' => $request->has('starting_date'),
+            'has_ending_date' => $request->has('ending_date'),
+            'starting_date' => $request->input('starting_date'),
+            'ending_date' => $request->input('ending_date')
+        ]);
+        
         $request = $this->prepareRequest($request);
         
         // Use output buffering to capture the web controller's echo output
@@ -109,6 +134,12 @@ class PurchaseController extends Controller
             $webController->purchaseData($request);
             $output = ob_get_clean();
             
+            \Log::info('[API] PurchaseController: Web controller output captured (purchaseData)', [
+                'output_length' => strlen($output),
+                'output_preview' => substr($output, 0, 200),
+                'is_json' => json_decode($output) !== null
+            ]);
+            
             // Return the captured output as JSON response
             return response($output, 200)->header('Content-Type', 'application/json');
         } catch (\Exception $e) {
@@ -116,7 +147,8 @@ class PurchaseController extends Controller
             \Log::error('[API] PurchaseController: Error calling web controller (purchaseData)', [
                 'error' => $e->getMessage(),
                 'file' => $e->getFile(),
-                'line' => $e->getLine()
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString()
             ]);
             return response()->json([
                 'draw' => intval($request->input('draw', 1)),
