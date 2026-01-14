@@ -18,6 +18,9 @@ class Common
 
     public function handle(Request $request, Closure $next)
     {
+        // Skip view sharing for API requests
+        $isApiRequest = $request->is('api/*') || $request->expectsJson();
+        
         if (!env('USER_VERIFIED') && session()->has('database')) {
             \Config::set('database.connections.mysql.database', session('database'));
             DB::purge('mysql');
@@ -39,6 +42,13 @@ class Common
                     $tenantExpiryDate = date("Y-m-d", strtotime($tenant->expiry_date));
                     if ($todayDate > $tenantExpiryDate) {
                         // Trial/subscription expired - block access
+                        if ($isApiRequest) {
+                            return response()->json([
+                                'success' => false,
+                                'message' => 'Subscription expired',
+                                'invalid_token' => true
+                            ], 403);
+                        }
                         auth()->logout();
                         return redirect('https://'.env('CENTRAL_DOMAIN').'/contact-for-renewal?id='.$subdomain);
                     }
@@ -46,92 +56,133 @@ class Common
             }
             
             // Also check general_settings expiry_date (legacy check)
-            if($general_setting->expiry_date) {
+            if($general_setting && $general_setting->expiry_date) {
                 $expiry_date = date("Y-m-d", strtotime($general_setting->expiry_date));
                 if($todayDate > $expiry_date) {
+                    if ($isApiRequest) {
+                        return response()->json([
+                            'success' => false,
+                            'message' => 'Subscription expired',
+                            'invalid_token' => true
+                        ], 403);
+                    }
                     auth()->logout();
                     return redirect('https://'.env('CENTRAL_DOMAIN').'/contact-for-renewal?id='.$subdomain);
                 }
             }
-            View::share('subdomain', $subdomain);
+            if (!$isApiRequest) {
+                View::share('subdomain', $subdomain);
+            }
         }
-        //setting language
-        View::composer(['backend.layout.0main_rtl', 'backend.layout.main'], function ($view) {
-            $languages = Cache::rememberForever('languages_list', function () {
-                if (Schema::hasTable('languages')) {
-                    return Language::select('id', 'name')->orderBy('name')->get();
-                }
-                else {
-                    return collect();
-                }
+        
+        // Only do view sharing for web requests
+        if (!$isApiRequest) {
+            //setting language
+            View::composer(['backend.layout.0main_rtl', 'backend.layout.main'], function ($view) {
+                $languages = Cache::rememberForever('languages_list', function () {
+                    if (Schema::hasTable('languages')) {
+                        return Language::select('id', 'name')->orderBy('name')->get();
+                    }
+                    else {
+                        return collect();
+                    }
+                });
+
+                $view->with('languages', $languages);
             });
 
-            $view->with('languages', $languages);
-        });
-
-        //setting theme
-        if(isset($_COOKIE['theme'])) {
-            View::share('theme', $_COOKIE['theme']);
-        }
-        else {
-            View::share('theme', 'light');
-        }
-        $currency = Cache::remember('currency', 60*60*24*365, function () {
-            $settingData = DB::table('general_settings')->select('currency')->latest()->first();
-            if ($settingData && $settingData->currency) {
-            return \App\Models\Currency::find($settingData->currency);
+            //setting theme
+            if(isset($_COOKIE['theme'])) {
+                View::share('theme', $_COOKIE['theme']);
             }
-            return null;
-        });
+            else {
+                View::share('theme', 'light');
+            }
+            $currency = Cache::remember('currency', 60*60*24*365, function () {
+                $settingData = DB::table('general_settings')->select('currency')->latest()->first();
+                if ($settingData && $settingData->currency) {
+                return \App\Models\Currency::find($settingData->currency);
+                }
+                return null;
+            });
 
-        View::share('general_setting', $general_setting);
-        View::share('currency', $currency);
-        
-        // Build config array with null checks
-        $configArray = [
-            'staff_access' => $general_setting->staff_access ?? null,
-            'is_packing_slip' => $general_setting->is_packing_slip ?? null,
-            'date_format' => $general_setting->date_format ?? null,
-            'currency' => $currency->code ?? ($general_setting->currency ?? 'USD'),
-            'currency_position' => $general_setting->currency_position ?? null,
-            'decimal' => $general_setting->decimal ?? null,
-            'is_zatca' => $general_setting->is_zatca ?? null,
-            'company_name' => $general_setting->company_name ?? null,
-            'vat_registration_number' => $general_setting->vat_registration_number ?? null,
-            'without_stock' => $general_setting->without_stock ?? null,
-            'addons' => $general_setting->modules ?? null
-        ];
-        config($configArray);
+            View::share('general_setting', $general_setting);
+            View::share('currency', $currency);
+            
+            // Build config array with null checks
+            $configArray = [
+                'staff_access' => $general_setting->staff_access ?? null,
+                'is_packing_slip' => $general_setting->is_packing_slip ?? null,
+                'date_format' => $general_setting->date_format ?? null,
+                'currency' => $currency->code ?? ($general_setting->currency ?? 'USD'),
+                'currency_position' => $general_setting->currency_position ?? null,
+                'decimal' => $general_setting->decimal ?? null,
+                'is_zatca' => $general_setting->is_zatca ?? null,
+                'company_name' => $general_setting->company_name ?? null,
+                'vat_registration_number' => $general_setting->vat_registration_number ?? null,
+                'without_stock' => $general_setting->without_stock ?? null,
+                'addons' => $general_setting->modules ?? null
+            ];
+            config($configArray);
 
-        $alert_product = DB::table('products')->where('is_active', true)->whereColumn('alert_quantity', '>', 'qty')->count();
-        $dso_alert_product = DB::table('dso_alerts')->select('number_of_products')->whereDate('created_at', date("Y-m-d"))->first();
-        if($dso_alert_product)
-            $dso_alert_product_no = $dso_alert_product->number_of_products;
-        else
-            $dso_alert_product_no = 0;
-        View::share(['alert_product' => $alert_product, 'dso_alert_product_no' => $dso_alert_product_no]);
-        $role = Cache::remember('user_role', 60*60*24*365, function () {
-            return DB::table('roles')->find(Auth::user()->role_id);
-        });
-        View::share('role', $role);
-        $permission_list = Cache::remember('permissions', 60*60*24*365, function () {
-            return DB::table('permissions')->get();
-        });
-        View::share('permission_list', $permission_list);
-        $role_has_permissions = Cache::remember('role_has_permissions', 60*60*24*365, function () {
-            return DB::table('role_has_permissions')->where('role_id', Auth::user()->role_id)->get();
-        });
-        View::share('role_has_permissions', $role_has_permissions);
+            $alert_product = DB::table('products')->where('is_active', true)->whereColumn('alert_quantity', '>', 'qty')->count();
+            $dso_alert_product = DB::table('dso_alerts')->select('number_of_products')->whereDate('created_at', date("Y-m-d"))->first();
+            if($dso_alert_product)
+                $dso_alert_product_no = $dso_alert_product->number_of_products;
+            else
+                $dso_alert_product_no = 0;
+            View::share(['alert_product' => $alert_product, 'dso_alert_product_no' => $dso_alert_product_no]);
+            
+            // Only access user data if user is authenticated (works for both session and Sanctum)
+            if (Auth::check()) {
+                $role = Cache::remember('user_role', 60*60*24*365, function () {
+                    return DB::table('roles')->find(Auth::user()->role_id);
+                });
+                View::share('role', $role);
+                $permission_list = Cache::remember('permissions', 60*60*24*365, function () {
+                    return DB::table('permissions')->get();
+                });
+                View::share('permission_list', $permission_list);
+                $role_has_permissions = Cache::remember('role_has_permissions', 60*60*24*365, function () {
+                    return DB::table('role_has_permissions')->where('role_id', Auth::user()->role_id)->get();
+                });
+                View::share('role_has_permissions', $role_has_permissions);
 
-        $role_has_permissions_list = Cache::remember('role_has_permissions_list'.Auth::user()->role_id, 60*60*24*365, function () {
-            return DB::table('permissions')->join('role_has_permissions', 'permissions.id', '=', 'role_has_permissions.permission_id')->where('role_id', Auth::user()->role_id)->select('permissions.name')->get();
-        });
-        View::share('role_has_permissions_list', $role_has_permissions_list);
+                $role_has_permissions_list = Cache::remember('role_has_permissions_list'.Auth::user()->role_id, 60*60*24*365, function () {
+                    return DB::table('permissions')->join('role_has_permissions', 'permissions.id', '=', 'role_has_permissions.permission_id')->where('role_id', Auth::user()->role_id)->select('permissions.name')->get();
+                });
+                View::share('role_has_permissions_list', $role_has_permissions_list);
+            }
 
-        $categories_list = Cache::remember('category_list', 60*60*24*365, function () {
-            return DB::table('categories')->where('is_active', true)->get();
-        });
-        View::share('categories_list', $categories_list);
+            $categories_list = Cache::remember('category_list', 60*60*24*365, function () {
+                return DB::table('categories')->where('is_active', true)->get();
+            });
+            View::share('categories_list', $categories_list);
+        } else {
+            // For API requests, just set config values
+            $currency = Cache::remember('currency', 60*60*24*365, function () {
+                $settingData = DB::table('general_settings')->select('currency')->latest()->first();
+                if ($settingData && $settingData->currency) {
+                    return \App\Models\Currency::find($settingData->currency);
+                }
+                return null;
+            });
+            
+            $configArray = [
+                'staff_access' => $general_setting->staff_access ?? null,
+                'is_packing_slip' => $general_setting->is_packing_slip ?? null,
+                'date_format' => $general_setting->date_format ?? null,
+                'currency' => $currency->code ?? ($general_setting->currency ?? 'USD'),
+                'currency_position' => $general_setting->currency_position ?? null,
+                'decimal' => $general_setting->decimal ?? null,
+                'is_zatca' => $general_setting->is_zatca ?? null,
+                'company_name' => $general_setting->company_name ?? null,
+                'vat_registration_number' => $general_setting->vat_registration_number ?? null,
+                'without_stock' => $general_setting->without_stock ?? null,
+                'addons' => $general_setting->modules ?? null
+            ];
+            config($configArray);
+        }
 
         // Share trial information for banner display
         $trialDaysRemaining = null;

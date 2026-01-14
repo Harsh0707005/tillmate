@@ -62,17 +62,73 @@ class HomeController extends Controller
             'is_active' => $user->is_active,
         ];
 
-        // Drawer menu items - basic navigation structure
+        // Drawer menu items - basic navigation structure matching app's NavLink format
         // This can be expanded based on user permissions
         $drawer = [
-            ['title' => 'Dashboard', 'url' => '/dashboard', 'icon' => 'home'],
-            ['title' => 'Sales', 'url' => '/sales', 'icon' => 'shopping-cart'],
-            ['title' => 'Purchases', 'url' => '/purchases', 'icon' => 'shopping-bag'],
-            ['title' => 'Products', 'url' => '/products', 'icon' => 'cube'],
-            ['title' => 'Customers', 'url' => '/customers', 'icon' => 'users'],
-            ['title' => 'Suppliers', 'url' => '/suppliers', 'icon' => 'truck'],
-            ['title' => 'Reports', 'url' => '/reports', 'icon' => 'chart-bar'],
-            ['title' => 'Settings', 'url' => '/settings', 'icon' => 'cog'],
+            [
+                'title' => 'Dashboard',
+                'path' => '/dashboard',
+                'icon' => 'home',
+                'icon_type' => 'materialicon',
+                'group' => false,
+                'api_url' => '/dashboard'
+            ],
+            [
+                'title' => 'Sales',
+                'path' => '/sales',
+                'icon' => 'shopping_cart',
+                'icon_type' => 'materialicon',
+                'group' => false,
+                'api_url' => '/sales'
+            ],
+            [
+                'title' => 'Purchases',
+                'path' => '/purchases',
+                'icon' => 'shopping_bag',
+                'icon_type' => 'materialicon',
+                'group' => false,
+                'api_url' => '/purchases'
+            ],
+            [
+                'title' => 'Products',
+                'path' => '/products',
+                'icon' => 'inventory',
+                'icon_type' => 'materialicon',
+                'group' => false,
+                'api_url' => '/products'
+            ],
+            [
+                'title' => 'Customers',
+                'path' => '/customers',
+                'icon' => 'people',
+                'icon_type' => 'materialicon',
+                'group' => false,
+                'api_url' => '/customers'
+            ],
+            [
+                'title' => 'Suppliers',
+                'path' => '/suppliers',
+                'icon' => 'local_shipping',
+                'icon_type' => 'materialicon',
+                'group' => false,
+                'api_url' => '/suppliers'
+            ],
+            [
+                'title' => 'Reports',
+                'path' => '/reports',
+                'icon' => 'assessment',
+                'icon_type' => 'materialicon',
+                'group' => false,
+                'api_url' => '/reports'
+            ],
+            [
+                'title' => 'Settings',
+                'path' => '/settings',
+                'icon' => 'settings',
+                'icon_type' => 'materialicon',
+                'group' => false,
+                'api_url' => '/settings'
+            ],
         ];
 
         $commonData = [
