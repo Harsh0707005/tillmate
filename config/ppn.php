@@ -6,7 +6,7 @@ return [
     'development' => [
         'username' => env('DEV_PPN_API_USERNAME', ''),
         'password' => env('DEV_PPN_API_PASSWORD', ''),
-        'base_url' => env('PPN_API_BASE_URL', 'https://sandbox.valuetopup.com/api/v2'),
+        'base_url' => env('PPN_API_BASE_URL', default: 'https://sandbox.valuetopup.com/api/v2'),
         'endpoints' => [
             'skus' => env('PPN_ENDPOINT_SKUS', '/catalog/skus'),
             'giftcard_skus' => env('PPN_ENDPOINT_GIFTCARD_SKUS', '/catalog/skus/giftcards'),

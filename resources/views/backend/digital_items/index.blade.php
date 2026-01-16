@@ -4786,16 +4786,17 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Check if we're in POS context (opened from POS or on POS page)
     function isInPosContext() {
-        // Check if opened from POS window
+        // Check if opened from POS window (most reliable check)
         if (window.opener && window.opener.location && window.opener.location.href.includes('pos')) {
             return true;
         }
-        // Check if we're on POS page
-        if (window.location.href.includes('pos')) {
+        // Check if we're on POS page itself
+        if (window.location.href.includes('/pos')) {
             return true;
         }
-        // Check localStorage for POS context flag
-        if (localStorage.getItem('pos_context') === 'true') {
+        // Don't rely on localStorage alone as it can persist across sessions
+        // Only use it if we also have window.opener (opened from POS)
+        if (window.opener && localStorage.getItem('pos_context') === 'true') {
             return true;
         }
         return false;
@@ -4838,8 +4839,12 @@ document.addEventListener('DOMContentLoaded', function() {
             // Optionally close this window
             // window.close();
         } else {
-            // Redirect to POS if not opened from POS
-            window.location.href = '{{ route("pos.index") }}';
+            // Only redirect to POS if we're actually in POS context
+            // Otherwise, stay on digital items page (user can complete payment here)
+            if (isInPosContext()) {
+                window.location.href = '{{ route("sale.pos") }}';
+            }
+            // If not in POS context, don't redirect - let user complete payment on this page
         }
     }
 
