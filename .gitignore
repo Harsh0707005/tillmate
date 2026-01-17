@@ -12,3 +12,4 @@ yarn-error.log
 *.sql
 *.csv
 tillmate\ marketplace/
+cloud-function/
