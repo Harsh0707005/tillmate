@@ -108,16 +108,21 @@ class DigitalItemsController extends Controller
                 // Apply image URL transformation (same as web)
                 $transformedImageUrl = $this->transformGiftCardImageUrl($productName, $originalImageUrl);
                 
+                // Transform variants to match mobile app structure
+                $transformedVariants = array_map(function ($variant) {
+                    return $this->transformGiftCardVariant($variant);
+                }, $variants);
+                
                 $giftCardGroups[] = [
                     'productName' => $productName,
                     'imageUrl' => $transformedImageUrl,
                     'countryCode' => $variants[0]['countryCode'] ?? null,
                     'subCategory' => $variants[0]['subCategory'] ?? null,
-                    'variants' => $variants,
+                    'variants' => $transformedVariants,
                 ];
             }
 
-            // Sort gift cards by priority order
+            // Sort gift cards by priority order (same as web)
             $giftCardGroups = $this->sortGiftCardsByPriority($giftCardGroups);
 
                 // Pagination
@@ -241,16 +246,21 @@ class DigitalItemsController extends Controller
                 // Apply image URL transformation (same as web)
                 $transformedImageUrl = $this->transformGiftCardImageUrl($productName, $originalImageUrl);
                 
+                // Transform variants to match mobile app structure
+                $transformedVariants = array_map(function ($variant) {
+                    return $this->transformGiftCardVariant($variant);
+                }, $variants);
+                
                 $giftCardGroups[] = [
                     'productName' => $productName,
                     'imageUrl' => $transformedImageUrl,
                     'countryCode' => $variants[0]['countryCode'] ?? null,
                     'subCategory' => $variants[0]['subCategory'] ?? null,
-                    'variants' => $variants,
+                    'variants' => $transformedVariants,
                 ];
             }
 
-            // Sort gift cards by priority order
+            // Sort gift cards by priority order (same as web)
             $giftCardGroups = $this->sortGiftCardsByPriority($giftCardGroups);
 
             // Paginate
@@ -1006,6 +1016,86 @@ class DigitalItemsController extends Controller
         }
 
         return true;
+    }
+
+    /**
+     * Transform gift card variant from PPN API structure to mobile app structure.
+     * PPN API has: { skuId, min: {faceValue, faceValueCurrency}, max: {faceValue}, allowDecimal }
+     * Mobile app expects: { skuId, minFaceValue, maxFaceValue, faceValue, currencyCode, ... }
+     *
+     * @param array $variant Raw variant from PPN API
+     * @return array Transformed variant for mobile app
+     */
+    protected function transformGiftCardVariant(array $variant): array
+    {
+        // Extract min/max face values
+        $minFaceValue = isset($variant['min']['faceValue']) ? (float) $variant['min']['faceValue'] : null;
+        $maxFaceValue = isset($variant['max']['faceValue']) ? (float) $variant['max']['faceValue'] : null;
+        
+        // If min/max are not set, try alternative paths
+        if ($minFaceValue === null && isset($variant['minFaceValue'])) {
+            $minFaceValue = (float) $variant['minFaceValue'];
+        }
+        if ($maxFaceValue === null && isset($variant['maxFaceValue'])) {
+            $maxFaceValue = (float) $variant['maxFaceValue'];
+        }
+        
+        // Default to 0 if still null
+        $minFaceValue = $minFaceValue ?? 0;
+        $maxFaceValue = $maxFaceValue ?? $minFaceValue;
+        
+        // Extract currency
+        $currencyCode = $variant['min']['faceValueCurrency'] ?? 
+                      $variant['max']['faceValueCurrency'] ?? 
+                      $variant['currencyCode'] ?? 
+                      'USD';
+        
+        // Calculate faceValue: if min === max, use that value; otherwise null (indicates range)
+        $faceValue = ($minFaceValue === $maxFaceValue) ? $minFaceValue : null;
+        
+        // Extract other fields
+        $skuId = $variant['skuId'] ?? $variant['sku_id'] ?? null;
+        $productName = $variant['productName'] ?? null;
+        $countryCode = $variant['countryCode'] ?? $variant['country_code'] ?? null;
+        $imageUrl = $variant['imageUrl'] ?? $variant['image_url'] ?? null;
+        $allowDecimal = $variant['allowDecimal'] ?? $variant['allow_decimal'] ?? true;
+        
+        // Build transformed variant
+        $transformed = [
+            'skuId' => $skuId,
+            'productName' => $productName,
+            'minFaceValue' => $minFaceValue,
+            'maxFaceValue' => $maxFaceValue,
+            'currencyCode' => $currencyCode,
+            'countryCode' => $countryCode,
+            'imageUrl' => $imageUrl,
+            'isFixedDenomination' => $minFaceValue === $maxFaceValue,
+        ];
+        
+        // Only include faceValue if it's a fixed denomination
+        if ($faceValue !== null) {
+            $transformed['faceValue'] = $faceValue;
+        }
+        
+        // Include allowDecimal for validation
+        $transformed['allowDecimal'] = $allowDecimal;
+        
+        // Also include original min/max objects for backward compatibility if needed
+        if (isset($variant['min']) || isset($variant['max'])) {
+            $transformed['min'] = $variant['min'] ?? null;
+            $transformed['max'] = $variant['max'] ?? null;
+        }
+        
+        Log::debug('[DigitalItems] Transformed variant', [
+            'skuId' => $skuId,
+            'productName' => $productName,
+            'minFaceValue' => $minFaceValue,
+            'maxFaceValue' => $maxFaceValue,
+            'faceValue' => $faceValue,
+            'currencyCode' => $currencyCode,
+        ]);
+        
+        return $transformed;
     }
 }
 
