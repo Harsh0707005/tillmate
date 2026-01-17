@@ -588,6 +588,26 @@ class HomeController extends Controller
                 'recurring_payments' => (float) $subscription_sales,
             ],
             'payment_methods' => [
+                'retail' => [
+                    'total' => (float) $total_payment_methods_amount,
+                    'transactions' => (int) $total_payment_methods_transactions,
+                    'cash' => (float) $cash_amount,
+                    'cards' => (float) $cards_amount,
+                    'qr' => (float) $qr_amount,
+                    'credit_iou' => (float) $credit_iou_amount,
+                    'wallet' => (float) $wallet_amount,
+                    'others' => (float) $others_amount,
+                ],
+                'digital' => [
+                    'total' => (float) $digital_items_sales,
+                    'transactions' => (int) $digital_transactions_count,
+                    'cash' => 0.0,
+                    'cards' => 0.0,
+                    'qr' => 0.0,
+                    'credit_iou' => 0.0,
+                    'wallet' => (float) $digital_items_sales,
+                    'others' => 0.0,
+                ],
                 'combined' => [
                     'total' => (float) $combined_payment_methods_amount,
                     'transactions' => (int) ($total_payment_methods_transactions + $digital_transactions_count),
