@@ -27,6 +27,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Schema;
 use Spatie\Permission\Models\Role;
 
 class HomeController extends Controller
@@ -251,6 +252,75 @@ class HomeController extends Controller
                 ->sum('amount');
         }
 
+        // Income
+        if ($isLimitedAccess) {
+            $income = Income::whereDate('created_at', '>=', $start_date)
+                ->whereDate('created_at', '<=', $end_date)
+                ->where('user_id', $user->id)
+                ->sum('amount');
+        } else {
+            $income = Income::whereDate('created_at', '>=', $start_date)
+                ->whereDate('created_at', '<=', $end_date)
+                ->sum('amount');
+        }
+
+        // Revenue (MTD Sales minus returns)
+        $revenue = $mtd_sales;
+        if ($isLimitedAccess) {
+            $return = Returns::whereDate('created_at', '>=', $start_date)
+                ->whereDate('created_at', '<=', $end_date)
+                ->where('user_id', $user->id)
+                ->sum('grand_total');
+        } else {
+            $return = Returns::whereDate('created_at', '>=', $start_date)
+                ->whereDate('created_at', '<=', $end_date)
+                ->sum('grand_total');
+        }
+        $revenue = $revenue - $return;
+
+        // Product Cost (simplified - using average cost from product_sales)
+        if ($isLimitedAccess) {
+            $product_cost = Product_Sale::join('sales', 'product_sales.sale_id', '=', 'sales.id')
+                ->whereDate('sales.created_at', '>=', $start_date)
+                ->whereDate('sales.created_at', '<=', $end_date)
+                ->where('sales.user_id', $user->id)
+                ->sum(DB::raw('product_sales.qty * product_sales.net_unit_cost'));
+        } else {
+            $product_cost = Product_Sale::join('sales', 'product_sales.sale_id', '=', 'sales.id')
+                ->whereDate('sales.created_at', '>=', $start_date)
+                ->whereDate('sales.created_at', '<=', $end_date)
+                ->sum(DB::raw('product_sales.qty * product_sales.net_unit_cost'));
+        }
+
+        // Payroll
+        if ($isLimitedAccess) {
+            $payroll = Payroll::whereDate('created_at', '>=', $start_date)
+                ->whereDate('created_at', '<=', $end_date)
+                ->where('user_id', $user->id)
+                ->sum('amount');
+        } else {
+            $payroll = Payroll::whereDate('created_at', '>=', $start_date)
+                ->whereDate('created_at', '<=', $end_date)
+                ->sum('amount');
+        }
+
+        // Net Profit = Revenue + Income - Product Cost - Expenses - Payroll
+        $profit = $revenue + $income - $product_cost - $expense - $payroll;
+
+        // Wallet Balance
+        $wallet_balance = 0;
+        if (config('database.connections.saleprosaas_landlord')) {
+            $tenantId = tenant()->id ?? null;
+            if ($tenantId) {
+                $wallet = \App\Models\landlord\Wallet::on('saleprosaas_landlord')
+                    ->where('tenant_id', $tenantId)
+                    ->first();
+                if ($wallet) {
+                    $wallet_balance = (float) $wallet->balance;
+                }
+            }
+        }
+
         // Stock Value
         $stock_value = DB::table('product_warehouse')
             ->join('products', 'product_warehouse.product_id', '=', 'products.id')
@@ -259,12 +329,17 @@ class HomeController extends Controller
 
         return response()->json([
             'success' => true,
+            'view_type' => 'dashboard',
             'data' => [
                 'todays_sales' => (float) $todays_sales,
                 'mtd_sales' => (float) $mtd_sales,
+                'wallet_balance' => (float) $wallet_balance,
                 'expense' => (float) $expense,
+                'profit' => (float) $profit,
                 'stock_value' => (float) $stock_value,
-            ]
+            ],
+            'currency' => $general_setting->currency ?? '$',
+            'decimal' => $general_setting->decimal ?? 2,
         ]);
     }
 
