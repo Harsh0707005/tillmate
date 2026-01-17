@@ -278,19 +278,31 @@ class HomeController extends Controller
         }
         $revenue = $revenue - $return;
 
-        // Product Cost (simplified - using average cost from product_sales)
+        // Product Cost - use same method as web controller
+        config()->set('database.connections.mysql.strict', false);
+        DB::reconnect();
+        
         if ($isLimitedAccess) {
-            $product_cost = Product_Sale::join('sales', 'product_sales.sale_id', '=', 'sales.id')
-                ->whereDate('sales.created_at', '>=', $start_date)
-                ->whereDate('sales.created_at', '<=', $end_date)
+            $product_sale_data = Sale::join('product_sales', 'sales.id', '=', 'product_sales.sale_id')
+                ->select(DB::raw('product_sales.product_id, product_sales.product_batch_id, product_sales.sale_unit_id, sum(product_sales.qty) as sold_qty, sum(product_sales.return_qty) as return_qty, sum(product_sales.total) as sold_amount'))
                 ->where('sales.user_id', $user->id)
-                ->sum(DB::raw('product_sales.qty * product_sales.net_unit_cost'));
-        } else {
-            $product_cost = Product_Sale::join('sales', 'product_sales.sale_id', '=', 'sales.id')
                 ->whereDate('sales.created_at', '>=', $start_date)
                 ->whereDate('sales.created_at', '<=', $end_date)
-                ->sum(DB::raw('product_sales.qty * product_sales.net_unit_cost'));
+                ->groupBy('product_sales.product_id', 'product_sales.product_batch_id')
+                ->get();
+        } else {
+            $product_sale_data = Product_Sale::join('sales', 'product_sales.sale_id', '=', 'sales.id')
+                ->select(DB::raw('product_sales.product_id, product_sales.product_batch_id, product_sales.sale_unit_id, sum(product_sales.qty) as sold_qty, sum(product_sales.return_qty) as return_qty, sum(product_sales.total) as sold_total'))
+                ->whereDate('sales.created_at', '>=', $start_date)
+                ->whereDate('sales.created_at', '<=', $end_date)
+                ->groupBy('product_sales.product_id', 'product_sales.product_batch_id', 'product_sales.sale_unit_id')
+                ->get();
         }
+        
+        $product_cost = $this->calculateAverageCOGS($product_sale_data);
+        
+        config()->set('database.connections.mysql.strict', true);
+        DB::reconnect();
 
         // Payroll
         if ($isLimitedAccess) {
@@ -611,6 +623,44 @@ class HomeController extends Controller
             'decimal' => $general_setting->decimal ?? 2,
             'timeframe' => $timeframe_days,
         ]);
+    }
+
+    /**
+     * Calculate Average COGS (Cost of Goods Sold) - same as web controller
+     */
+    private function calculateAverageCOGS($product_sale_data)
+    {
+        $product_cost = 0;
+        foreach ($product_sale_data as $product_sale) {
+            $sold_qty = $product_sale->sold_qty - $product_sale->return_qty;
+            if ($sold_qty > 0) {
+                $product_purchases = ProductPurchase::where('product_id', $product_sale->product_id)
+                    ->orderBy('created_at', 'asc')
+                    ->get();
+
+                $cost_for_sold_qty = 0;
+                $remaining_sold_qty = $sold_qty;
+
+                foreach ($product_purchases as $purchase) {
+                    if ($remaining_sold_qty <= 0) {
+                        break;
+                    }
+
+                    $purchased_qty = $purchase->qty;
+                    $net_unit_cost = $purchase->net_unit_cost;
+
+                    if ($remaining_sold_qty >= $purchased_qty) {
+                        $cost_for_sold_qty += $purchased_qty * $net_unit_cost;
+                        $remaining_sold_qty -= $purchased_qty;
+                    } else {
+                        $cost_for_sold_qty += $remaining_sold_qty * $net_unit_cost;
+                        $remaining_sold_qty = 0;
+                    }
+                }
+                $product_cost += $cost_for_sold_qty;
+            }
+        }
+        return $product_cost;
     }
 
     /**
