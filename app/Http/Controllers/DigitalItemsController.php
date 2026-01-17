@@ -13,6 +13,7 @@ use App\Models\CustomerGroup;
 class DigitalItemsController extends Controller
 {
     protected $ppnClient;
+    protected $mobileTopupService;
 
     public function __construct(PpnApiClient $ppnClient, MobileTopupService $mobileTopupService)
     {
@@ -68,7 +69,7 @@ class DigitalItemsController extends Controller
                     $allGiftCards = array_filter($allGiftCards, function ($card) use ($search) {
                         $searchLower = strtolower($search);
                         return stripos(strtolower($card['productName'] ?? ''), $searchLower) !== false ||
-                               stripos(strtolower($card['subCategory'] ?? ''), $searchLower) !== false;
+                            stripos(strtolower($card['subCategory'] ?? ''), $searchLower) !== false;
                     });
                     $allGiftCards = array_values($allGiftCards);
                 }
@@ -99,7 +100,7 @@ class DigitalItemsController extends Controller
                     }
                     $groupedCards[$productName][] = $card;
                 }
-                
+
                 // Convert to array of groups (each group has productName and variants)
                 $giftCardGroups = [];
                 foreach ($groupedCards as $productName => $variants) {
@@ -111,10 +112,10 @@ class DigitalItemsController extends Controller
                         'variants' => $variants,
                     ];
                 }
-                
+
                 // Sort gift cards by priority order
                 $giftCardGroups = $this->sortGiftCardsByPriority($giftCardGroups);
-                
+
                 // Pagination
                 $totalCards = count($giftCardGroups);
                 $start = ($page - 1) * $limit;
@@ -126,11 +127,11 @@ class DigitalItemsController extends Controller
             } elseif ($activeTab === 'topups') {
                 // Load mobile topup products (similar to Node /api/topups/products)
                 $topupProducts = $this->loadTopupProductsFromPpn($search, $countryCode);
-                
+
                 // Load countries from PPN for topups as well
                 $countries = $this->loadCountriesFromPpn();
             }
-            
+
             // Create country code to name mapping for topup products
             foreach ($countries as $country) {
                 $countryNameMap[strtoupper($country['code'])] = $country['name'];
@@ -189,7 +190,7 @@ class DigitalItemsController extends Controller
                 $allGiftCards = array_filter($allGiftCards, function ($card) use ($search) {
                     $searchLower = strtolower($search);
                     return stripos(strtolower($card['productName'] ?? ''), $searchLower) !== false ||
-                           stripos(strtolower($card['subCategory'] ?? ''), $searchLower) !== false;
+                        stripos(strtolower($card['subCategory'] ?? ''), $searchLower) !== false;
                 });
                 $allGiftCards = array_values($allGiftCards);
             }
@@ -204,9 +205,9 @@ class DigitalItemsController extends Controller
             // Filter out Visa and MasterCard giftcards
             $allGiftCards = array_filter($allGiftCards, function ($card) {
                 $productName = strtolower($card['productName'] ?? '');
-                return stripos($productName, 'visa') === false && 
-                       stripos($productName, 'mastercard') === false &&
-                       stripos($productName, 'master card') === false;
+                return stripos($productName, 'visa') === false &&
+                    stripos($productName, 'mastercard') === false &&
+                    stripos($productName, 'master card') === false;
             });
             $allGiftCards = array_values($allGiftCards);
 
@@ -219,7 +220,7 @@ class DigitalItemsController extends Controller
                 }
                 $groupedCards[$productName][] = $card;
             }
-            
+
             // Convert to array of groups (each group has productName and variants)
             $giftCardGroups = [];
             foreach ($groupedCards as $productName => $variants) {
@@ -231,10 +232,10 @@ class DigitalItemsController extends Controller
                     'variants' => $variants,
                 ];
             }
-            
+
             // Sort gift cards by priority order
             $giftCardGroups = $this->sortGiftCardsByPriority($giftCardGroups);
-            
+
             // Paginate
             $totalCards = count($giftCardGroups);
             $start = ($page - 1) * $limit;
@@ -277,6 +278,30 @@ class DigitalItemsController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to load countries',
+            ], 500);
+        }
+    }
+
+    /**
+     * Get topup products as JSON for mobile app.
+     */
+    public function getTopupProducts(Request $request)
+    {
+        $search = $request->get('search', '');
+        $countryCode = $request->get('countryCode', 'JM'); // Default to Jamaica
+
+        try {
+            $topupProducts = $this->loadTopupProductsFromPpn($search, $countryCode);
+
+            return response()->json([
+                'success' => true,
+                'topupProducts' => $topupProducts,
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Failed to get topup products', ['error' => $e->getMessage()]);
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to load topup products',
             ], 500);
         }
     }
@@ -352,7 +377,7 @@ class DigitalItemsController extends Controller
         // Normalize parameters
         $search = $search ?? '';
         $countryCode = $countryCode ?? '';
-        
+
         // Build cache key based on countryCode (since API supports it)
         $cacheKey = 'ppn_topup_products_' . ($countryCode ?: 'all');
 
@@ -421,7 +446,7 @@ class DigitalItemsController extends Controller
         $maxEnrichment = 100;
         $enrichedProducts = [];
         $enrichmentCount = 0;
-        
+
         foreach ($products as $product) {
             if (!is_array($product) || empty($product['productId'])) {
                 $enrichedProducts[] = $product;
@@ -430,20 +455,20 @@ class DigitalItemsController extends Controller
 
             $productId = (int) $product['productId'];
             $shouldEnrich = $enrichmentCount < $maxEnrichment;
-            
+
             if ($shouldEnrich) {
                 // Try to get SKU data from cache first
                 $cacheKey = 'ppn_topup_sku_' . $productId;
                 $skuData = Cache::remember($cacheKey, 3600, function () use ($productId) {
                     try {
                         $response = $this->ppnClient->listSkusByProduct($productId);
-                        
+
                         if (($response['status'] ?? 0) !== 200) {
                             return null;
                         }
 
                         $payLoad = $response['data']['payLoad'] ?? [];
-                        
+
                         // Return first SKU if available
                         return is_array($payLoad) && !empty($payLoad) ? $payLoad[0] : null;
                     } catch (\Throwable $e) {
@@ -481,7 +506,7 @@ class DigitalItemsController extends Controller
                         $product['maxAmount'] = $maxPrice;
                     }
                 }
-                
+
                 $enrichmentCount++;
             }
 
@@ -710,28 +735,30 @@ class DigitalItemsController extends Controller
         $getPriority = function ($productName, $countryCode = null) use ($priorityMap) {
             $nameLower = strtolower(trim($productName));
             $countryCodeUpper = $countryCode ? strtoupper(trim($countryCode)) : null;
-            
+
             // Special case: Amazon (US) - check for exact match or US country code
             if (stripos($nameLower, 'amazon') !== false) {
-                if (stripos($nameLower, '(us)') !== false || 
+                if (
+                    stripos($nameLower, '(us)') !== false ||
                     stripos($nameLower, ' us') !== false ||
-                    $countryCodeUpper === 'US') {
+                    $countryCodeUpper === 'US'
+                ) {
                     return 1; // Amazon (US)
                 }
             }
-            
+
             // Check each priority entry in order (priority 1, 2, 3...)
             foreach ($priorityMap as $entry) {
                 $keywords = $entry['keywords'];
                 $priority = $entry['priority'];
                 $exclude = $entry['exclude'] ?? [];
-                
+
                 // Sort keywords by length (longer/more specific first) within this entry
                 $sortedKeywords = $keywords;
                 usort($sortedKeywords, function ($a, $b) {
                     return strlen($b) <=> strlen($a);
                 });
-                
+
                 // Check if product name matches any keyword (check longer keywords first)
                 foreach ($sortedKeywords as $keyword) {
                     if (stripos($nameLower, $keyword) !== false) {
@@ -745,14 +772,14 @@ class DigitalItemsController extends Controller
                                 }
                             }
                         }
-                        
+
                         if (!$shouldExclude) {
                             return $priority;
                         }
                     }
                 }
             }
-            
+
             // No match - assign high priority number (appears after all prioritized items)
             return 999;
         };
@@ -761,12 +788,12 @@ class DigitalItemsController extends Controller
         usort($giftCardGroups, function ($a, $b) use ($getPriority) {
             $priorityA = $getPriority($a['productName'] ?? '', $a['countryCode'] ?? null);
             $priorityB = $getPriority($b['productName'] ?? '', $b['countryCode'] ?? null);
-            
+
             // If same priority, sort alphabetically
             if ($priorityA === $priorityB) {
                 return strcasecmp($a['productName'] ?? '', $b['productName'] ?? '');
             }
-            
+
             return $priorityA <=> $priorityB;
         });
 

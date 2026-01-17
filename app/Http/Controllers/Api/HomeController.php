@@ -56,7 +56,7 @@ class HomeController extends Controller
         ]);
 
         $user = Auth::user();
-        
+
         Log::info('[API] getUser: Auth check', [
             'user_authenticated' => $user ? 'yes' : 'no',
             'user_id' => $user ? $user->id : null,
@@ -75,7 +75,7 @@ class HomeController extends Controller
                     'tokenable_id' => $token ? $token->tokenable_id : null,
                 ]);
             }
-            
+
             Log::error('[API] getUser: Unauthenticated request', [
                 'bearer_token_present' => $bearerToken ? 'yes' : 'no',
                 'all_headers' => $request->headers->all(),
@@ -90,7 +90,7 @@ class HomeController extends Controller
 
         $role = Role::find($user->role_id);
         $general_setting = GeneralSetting::latest()->first();
-        
+
         // User data matching the app's expected format
         $userData = [
             'id' => $user->id,
@@ -159,6 +159,14 @@ class HomeController extends Controller
                 'api_url' => '/suppliers'
             ],
             [
+                'title' => 'Digital Items',
+                'type' => 'digital_items',
+                'icon' => 'gift',
+                'icon_type' => 'heroicon',
+                'group' => false,
+                'api_url' => '/digital-items'
+            ],
+            [
                 'title' => 'Reports',
                 'type' => 'custom',
                 'icon' => 'reports',
@@ -212,9 +220,9 @@ class HomeController extends Controller
     {
         $user = Auth::user();
         $general_setting = Cache::get('general_setting') ?? GeneralSetting::latest()->first();
-        
+
         $today_date = date('Y-m-d');
-        $start_date = date("Y").'-'.date("m").'-'.'01';
+        $start_date = date("Y") . '-' . date("m") . '-' . '01';
         $end_date = date('Y-m-d');
 
         // Check if user has limited access
@@ -283,7 +291,7 @@ class HomeController extends Controller
         // Product Cost - use same method as web controller
         config()->set('database.connections.mysql.strict', false);
         DB::reconnect();
-        
+
         if ($isLimitedAccess) {
             $product_sale_data = Sale::join('product_sales', 'sales.id', '=', 'product_sales.sale_id')
                 ->select(DB::raw('product_sales.product_id, product_sales.product_batch_id, sale_unit_id, sum(product_sales.qty) as sold_qty, sum(product_sales.total) as sold_amount'))
@@ -304,9 +312,9 @@ class HomeController extends Controller
                 ->groupBy('product_sales.product_id', 'product_sales.product_batch_id', 'product_sales.sale_unit_id')
                 ->get();
         }
-        
+
         $product_cost = $this->calculateAverageCOGS($product_sale_data);
-        
+
         config()->set('database.connections.mysql.strict', true);
         DB::reconnect();
 
@@ -351,7 +359,7 @@ class HomeController extends Controller
             $timeframe_start_date = '2000-01-01';
             $timeframe_end_date = date('Y-m-d');
         } else {
-            $timeframe_days = (int)$timeframe_days;
+            $timeframe_days = (int) $timeframe_days;
             $timeframe_start_date = date('Y-m-d', strtotime("-{$timeframe_days} days"));
             $timeframe_end_date = date('Y-m-d');
         }
@@ -359,7 +367,7 @@ class HomeController extends Controller
         // Sales Channel Data (Last 7 days by default)
         $sales_channel_start_date = $timeframe_start_date;
         $sales_channel_end_date = $timeframe_end_date;
-        
+
         // POS (Retail) Sales
         if ($isLimitedAccess) {
             $pos_sales = Sale::whereNotNull('cash_register_id')
@@ -385,11 +393,11 @@ class HomeController extends Controller
                     ->where('status', 'completed')
                     ->whereDate('created_at', '>=', $sales_channel_start_date)
                     ->whereDate('created_at', '<=', $sales_channel_end_date)
-                    ->where(function($query) {
+                    ->where(function ($query) {
                         $query->where('description', 'like', '%Gift Card%')
-                              ->orWhere('description', 'like', '%Mobile Topup%')
-                              ->orWhere('description', 'like', '%gift card%')
-                              ->orWhere('description', 'like', '%mobile topup%');
+                            ->orWhere('description', 'like', '%Mobile Topup%')
+                            ->orWhere('description', 'like', '%gift card%')
+                            ->orWhere('description', 'like', '%mobile topup%');
                     })
                     ->sum('amount');
             }
@@ -446,8 +454,8 @@ class HomeController extends Controller
         // Payment Methods Data
         $payment_methods_start_date = $timeframe_start_date;
         $payment_methods_end_date = $timeframe_end_date;
-        
-        $base_payment_query = function() use ($payment_methods_start_date, $payment_methods_end_date, $isLimitedAccess, $user) {
+
+        $base_payment_query = function () use ($payment_methods_start_date, $payment_methods_end_date, $isLimitedAccess, $user) {
             $query = DB::table('payments')
                 ->join('sales', 'payments.sale_id', '=', 'sales.id')
                 ->whereDate('payments.created_at', '>=', $payment_methods_start_date)
@@ -465,7 +473,7 @@ class HomeController extends Controller
         $credit_iou_amount = $base_payment_query()->where('payments.paying_method', 'Credit/IOU')->sum('payments.amount');
         $wallet_amount = $base_payment_query()->where('payments.paying_method', 'Wallet')->sum('payments.amount');
         $others_amount = $base_payment_query()->whereNotIn('payments.paying_method', ['Cash', 'Cards', 'QR', 'Credit/IOU', 'Wallet'])->sum('payments.amount');
-        
+
         $total_payment_methods_amount = $cash_amount + $cards_amount + $qr_amount + $credit_iou_amount + $wallet_amount + $others_amount;
         $total_payment_methods_transactions = $base_payment_query()->count();
 
@@ -481,7 +489,7 @@ class HomeController extends Controller
         // Sales Summary Data
         $sales_summary_start_date = $timeframe_start_date;
         $sales_summary_end_date = $timeframe_end_date;
-        
+
         $pos_sales_summary_query = Sale::whereNotNull('cash_register_id')
             ->whereDate('created_at', '>=', $sales_summary_start_date)
             ->whereDate('created_at', '<=', $sales_summary_end_date);
@@ -503,11 +511,11 @@ class HomeController extends Controller
                     ->where('status', 'completed')
                     ->whereDate('created_at', '>=', $sales_summary_start_date)
                     ->whereDate('created_at', '<=', $sales_summary_end_date)
-                    ->where(function($query) {
+                    ->where(function ($query) {
                         $query->where('description', 'like', '%Gift Card%')
-                              ->orWhere('description', 'like', '%Mobile Topup%')
-                              ->orWhere('description', 'like', '%gift card%')
-                              ->orWhere('description', 'like', '%mobile topup%');
+                            ->orWhere('description', 'like', '%Mobile Topup%')
+                            ->orWhere('description', 'like', '%gift card%')
+                            ->orWhere('description', 'like', '%mobile topup%');
                     })
                     ->get();
                 $digital_transactions_count = $digital_transactions->count();
@@ -516,14 +524,14 @@ class HomeController extends Controller
 
         $combined_sales_summary = $pos_sales_summary + $digital_sales_summary;
         $combined_transactions_count = $pos_transactions_count + $digital_transactions_count;
-        
+
         // Margin calculation (5% placeholder)
         $pos_margin = $pos_sales_summary * 0.05;
         $digital_margin = $digital_sales_summary * 0.05;
         $combined_margin = $combined_sales_summary * 0.05;
 
         // Cashflow Chart Data (last 7 days)
-        $chart_days = min((int)$timeframe_days, 30);
+        $chart_days = min((int) $timeframe_days, 30);
         $cashflow_chart_dates = [];
         $cashflow_chart_sales = [];
         $cashflow_chart_purchases = [];
@@ -533,7 +541,7 @@ class HomeController extends Controller
         for ($i = $chart_days - 1; $i >= 0; $i--) {
             $date = date('Y-m-d', strtotime("-$i days"));
             $cashflow_chart_dates[] = date('d/m', strtotime("-$i days"));
-            
+
             if ($isLimitedAccess) {
                 $day_sales = Sale::whereDate('created_at', $date)
                     ->where('user_id', $user->id)
@@ -552,11 +560,11 @@ class HomeController extends Controller
                 $day_expenses = Expense::whereDate('created_at', $date)
                     ->sum('amount');
             }
-            
-            $cashflow_chart_sales[] = (float)$day_sales;
-            $cashflow_chart_purchases[] = (float)$day_purchases;
-            $cashflow_chart_expenses[] = (float)$day_expenses;
-            
+
+            $cashflow_chart_sales[] = (float) $day_sales;
+            $cashflow_chart_purchases[] = (float) $day_purchases;
+            $cashflow_chart_expenses[] = (float) $day_expenses;
+
             $day_max = max($day_sales, $day_purchases, $day_expenses);
             if ($day_max > $cashflow_chart_max_value) {
                 $cashflow_chart_max_value = $day_max;
@@ -578,11 +586,11 @@ class HomeController extends Controller
         $profit_chart_expenses = [];
         $profit_chart_profits = [];
         $profit_chart_max_abs_value = 0;
-        
+
         for ($i = $chart_days - 1; $i >= 0; $i--) {
             $date = date('Y-m-d', strtotime("-$i days"));
             $profit_chart_dates[] = date('d/m', strtotime("-$i days"));
-            
+
             if ($isLimitedAccess) {
                 $day_sales = Sale::whereDate('created_at', $date)
                     ->where('user_id', $user->id)
@@ -596,19 +604,19 @@ class HomeController extends Controller
                 $day_expenses = Expense::whereDate('created_at', $date)
                     ->sum('amount');
             }
-            
+
             $day_profit = $day_sales - $day_expenses;
-            
-            $profit_chart_sales[] = (float)$day_sales;
-            $profit_chart_expenses[] = (float)$day_expenses;
-            $profit_chart_profits[] = (float)$day_profit;
-            
+
+            $profit_chart_sales[] = (float) $day_sales;
+            $profit_chart_expenses[] = (float) $day_expenses;
+            $profit_chart_profits[] = (float) $day_profit;
+
             $day_max_abs = max(abs($day_sales), abs($day_expenses), abs($day_profit));
             if ($day_max_abs > $profit_chart_max_abs_value) {
                 $profit_chart_max_abs_value = $day_max_abs;
             }
         }
-        
+
         if ($profit_chart_max_abs_value > 0) {
             $profit_chart_max_abs_value = ceil($profit_chart_max_abs_value / 25000) * 25000;
             if ($profit_chart_max_abs_value < 25000) {
@@ -621,8 +629,8 @@ class HomeController extends Controller
         // Top Physical Products (using timeframe)
         $top_products_start_date = $timeframe_start_date;
         $top_products_end_date = $timeframe_end_date;
-        
-        $base_physical_query = function() use ($top_products_start_date, $top_products_end_date, $isLimitedAccess, $user) {
+
+        $base_physical_query = function () use ($top_products_start_date, $top_products_end_date, $isLimitedAccess, $user) {
             $query = Product_Sale::join('products', 'product_sales.product_id', '=', 'products.id')
                 ->join('sales', 'product_sales.sale_id', '=', 'sales.id')
                 ->select(
@@ -636,40 +644,40 @@ class HomeController extends Controller
                 ->whereDate('product_sales.created_at', '>=', $top_products_start_date)
                 ->whereDate('product_sales.created_at', '<=', $top_products_end_date)
                 ->where('products.is_active', true);
-                
+
             try {
-                $query->where(function($q) {
+                $query->where(function ($q) {
                     $q->whereNull('products.type')
-                      ->orWhere('products.type', '!=', 'digital')
-                      ->orWhere('products.type', '=', 'standard');
+                        ->orWhere('products.type', '!=', 'digital')
+                        ->orWhere('products.type', '=', 'standard');
                 });
             } catch (\Exception $e) {
                 // If type column doesn't exist, just continue
             }
-            
+
             if ($isLimitedAccess) {
                 $query->where('sales.user_id', $user->id);
             }
-            
+
             return $query;
         };
-        
+
         $top_physical_products = $base_physical_query()
             ->groupBy('products.id', 'products.name', 'products.code', 'products.image')
             ->orderBy('items_sold', 'desc')
             ->take(5)
             ->get()
-            ->map(function($product) {
+            ->map(function ($product) {
                 return [
                     'id' => $product->id,
                     'name' => $product->name,
                     'code' => $product->code,
                     'image' => $product->image,
-                    'items_sold' => (int)$product->items_sold,
-                    'revenue' => (float)$product->revenue,
+                    'items_sold' => (int) $product->items_sold,
+                    'revenue' => (float) $product->revenue,
                 ];
             });
-        
+
         // Top Digital Products
         $top_digital_products = collect();
         if (config('database.connections.saleprosaas_landlord')) {
@@ -681,31 +689,31 @@ class HomeController extends Controller
                     ->where('status', 'completed')
                     ->whereDate('created_at', '>=', $top_products_start_date)
                     ->whereDate('created_at', '<=', $top_products_end_date)
-                    ->where(function($query) {
+                    ->where(function ($query) {
                         $query->where('description', 'like', '%Gift Card%')
-                              ->orWhere('description', 'like', '%Mobile Topup%')
-                              ->orWhere('description', 'like', '%gift card%')
-                              ->orWhere('description', 'like', '%mobile topup%');
+                            ->orWhere('description', 'like', '%Mobile Topup%')
+                            ->orWhere('description', 'like', '%gift card%')
+                            ->orWhere('description', 'like', '%mobile topup%');
                     })
                     ->select('description', DB::raw('COUNT(*) as items_sold'), DB::raw('SUM(amount) as revenue'))
                     ->groupBy('description')
                     ->orderBy('items_sold', 'desc')
                     ->take(5)
                     ->get()
-                    ->map(function($item) {
+                    ->map(function ($item) {
                         return [
                             'id' => null,
                             'name' => $item->description,
                             'code' => '',
                             'image' => null,
-                            'items_sold' => (int)$item->items_sold,
-                            'revenue' => (float)$item->revenue,
+                            'items_sold' => (int) $item->items_sold,
+                            'revenue' => (float) $item->revenue,
                         ];
                     });
                 $top_digital_products = $digital_transactions;
             }
         }
-        
+
         try {
             $digital_products_from_sales = Product_Sale::join('products', 'product_sales.product_id', '=', 'products.id')
                 ->join('sales', 'product_sales.sale_id', '=', 'sales.id')
@@ -721,27 +729,27 @@ class HomeController extends Controller
                 ->whereDate('product_sales.created_at', '<=', $top_products_end_date)
                 ->where('products.type', '=', 'digital')
                 ->where('products.is_active', true);
-                
+
             if ($isLimitedAccess) {
                 $digital_products_from_sales->where('sales.user_id', $user->id);
             }
-            
+
             $digital_from_sales = $digital_products_from_sales
                 ->groupBy('products.id', 'products.name', 'products.code', 'products.image')
                 ->orderBy('items_sold', 'desc')
                 ->take(5)
                 ->get()
-                ->map(function($product) {
+                ->map(function ($product) {
                     return [
                         'id' => $product->id,
                         'name' => $product->name,
                         'code' => $product->code,
                         'image' => $product->image,
-                        'items_sold' => (int)$product->items_sold,
-                        'revenue' => (float)$product->revenue,
+                        'items_sold' => (int) $product->items_sold,
+                        'revenue' => (float) $product->revenue,
                     ];
                 });
-                
+
             if ($digital_from_sales->count() > 0) {
                 $top_digital_products = $digital_from_sales;
             }
@@ -758,11 +766,11 @@ class HomeController extends Controller
             ->where('products.is_active', true)
             ->groupBy('products.id')
             ->havingRaw('SUM(product_sales.qty) < 5');
-            
+
         if ($isLimitedAccess) {
             $slow_moving_query->where('sales.user_id', $user->id);
         }
-        
+
         $slow_moving_count = (clone $slow_moving_query)->count();
         $products_with_sales = (clone $slow_moving_query)->pluck('products.id');
         $products_no_sales = Product::where('is_active', true)
@@ -773,9 +781,9 @@ class HomeController extends Controller
         // Low Stock SKUs
         $low_stock_count = Product_Warehouse::join('products', 'product_warehouse.product_id', '=', 'products.id')
             ->where('products.is_active', true)
-            ->where(function($query) {
+            ->where(function ($query) {
                 $query->whereColumn('product_warehouse.qty', '<', 'products.alert_quantity')
-                      ->orWhere('product_warehouse.qty', '<', 10);
+                    ->orWhere('product_warehouse.qty', '<', 10);
             })
             ->where('product_warehouse.qty', '>', 0)
             ->distinct('products.id')
@@ -789,9 +797,9 @@ class HomeController extends Controller
             ->count('products.id');
 
         // Open Purchase Orders
-        $open_purchase_orders = Purchase::where(function($query) {
+        $open_purchase_orders = Purchase::where(function ($query) {
             $query->where('status', '!=', 3)
-                  ->orWhere('payment_status', '!=', 2);
+                ->orWhere('payment_status', '!=', 2);
         })->count();
 
         // Pending Refunds
@@ -807,23 +815,23 @@ class HomeController extends Controller
         // Customer Insights
         $customer_insights_start_date = $timeframe_start_date;
         $customer_insights_end_date = $timeframe_end_date;
-        
+
         $total_customers = Customer::count();
         $new_customers = Customer::whereDate('created_at', '>=', $customer_insights_start_date)
             ->whereDate('created_at', '<=', $customer_insights_end_date)
             ->count();
-        
+
         $customers_with_sales = Sale::whereDate('created_at', '>=', $customer_insights_start_date)
             ->whereDate('created_at', '<=', $customer_insights_end_date);
         if ($isLimitedAccess) {
             $customers_with_sales->where('user_id', $user->id);
         }
         $customers_with_sales_ids = (clone $customers_with_sales)->distinct()->pluck('customer_id');
-        
+
         $returning_customers = Customer::whereIn('id', $customers_with_sales_ids)
             ->whereDate('created_at', '<', $customer_insights_start_date)
             ->count();
-        
+
         $outstanding_credit_customers = Customer::whereRaw('COALESCE(expense, 0) > COALESCE(deposit, 0)')->count();
         $outstanding_credit_amount = Customer::whereRaw('COALESCE(expense, 0) > COALESCE(deposit, 0)')
             ->selectRaw('SUM(COALESCE(expense, 0) - COALESCE(deposit, 0)) as total_credit')
@@ -842,11 +850,11 @@ class HomeController extends Controller
             ->orderBy('total_spent', 'desc')
             ->take(5)
             ->get()
-            ->map(function($spender) {
+            ->map(function ($spender) {
                 return [
                     'id' => $spender->id,
                     'name' => $spender->name,
-                    'total_spent' => (float)$spender->total_spent,
+                    'total_spent' => (float) $spender->total_spent,
                 ];
             });
 
@@ -1001,11 +1009,11 @@ class HomeController extends Controller
     {
         config()->set('database.connections.mysql.strict', false);
         DB::reconnect();
-        
+
         $yearly_best_selling_price = Product_Sale::join('products', 'products.id', '=', 'product_sales.product_id')
             ->select(DB::raw('products.name as product_name, products.code as product_code, products.image as product_images, sum(total) as total_price'))
-            ->whereDate('product_sales.created_at', '>=', date("Y").'-01-01')
-            ->whereDate('product_sales.created_at', '<=', date("Y").'-12-31')
+            ->whereDate('product_sales.created_at', '>=', date("Y") . '-01-01')
+            ->whereDate('product_sales.created_at', '<=', date("Y") . '-12-31')
             ->groupBy('products.code')
             ->orderBy('total_price', 'desc')
             ->take(5)
@@ -1027,11 +1035,11 @@ class HomeController extends Controller
     {
         config()->set('database.connections.mysql.strict', false);
         DB::reconnect();
-        
+
         $yearly_best_selling_qty = Product_Sale::join('products', 'products.id', '=', 'product_sales.product_id')
             ->select(DB::raw('products.name as product_name, products.code as product_code, products.image as product_images, sum(product_sales.qty) as sold_qty'))
-            ->whereDate('product_sales.created_at', '>=', date("Y").'-01-01')
-            ->whereDate('product_sales.created_at', '<=', date("Y").'-12-31')
+            ->whereDate('product_sales.created_at', '>=', date("Y") . '-01-01')
+            ->whereDate('product_sales.created_at', '<=', date("Y") . '-12-31')
             ->groupBy('products.code')
             ->orderBy('sold_qty', 'desc')
             ->take(5)
@@ -1053,10 +1061,10 @@ class HomeController extends Controller
     {
         config()->set('database.connections.mysql.strict', false);
         DB::reconnect();
-        
-        $start_date = date("Y").'-'.date("m").'-'.'01';
-        $end_date = date("Y").'-'.date("m").'-'.date('t', mktime(0, 0, 0, date("m"), 1, date("Y")));
-        
+
+        $start_date = date("Y") . '-' . date("m") . '-' . '01';
+        $end_date = date("Y") . '-' . date("m") . '-' . date('t', mktime(0, 0, 0, date("m"), 1, date("Y")));
+
         $best_selling_qty = Product_Sale::join('products', 'products.id', '=', 'product_sales.product_id')
             ->select(DB::raw('products.name as product_name, products.code as product_code, products.image as product_images, sum(product_sales.qty) as sold_qty'))
             ->whereDate('product_sales.created_at', '>=', $start_date)
