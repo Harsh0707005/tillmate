@@ -327,6 +327,233 @@ class HomeController extends Controller
             ->where('products.is_active', true)
             ->sum(DB::raw('product_warehouse.qty * products.cost'));
 
+        // Get timeframe from request (default to 7 days for mobile)
+        $timeframe_days = $request->input('timeframe', 7);
+        if ($timeframe_days === 'all') {
+            $timeframe_start_date = '2000-01-01';
+            $timeframe_end_date = date('Y-m-d');
+        } else {
+            $timeframe_days = (int)$timeframe_days;
+            $timeframe_start_date = date('Y-m-d', strtotime("-{$timeframe_days} days"));
+            $timeframe_end_date = date('Y-m-d');
+        }
+
+        // Sales Channel Data (Last 7 days by default)
+        $sales_channel_start_date = $timeframe_start_date;
+        $sales_channel_end_date = $timeframe_end_date;
+        
+        // POS (Retail) Sales
+        if ($isLimitedAccess) {
+            $pos_sales = Sale::whereNotNull('cash_register_id')
+                ->whereDate('created_at', '>=', $sales_channel_start_date)
+                ->whereDate('created_at', '<=', $sales_channel_end_date)
+                ->where('user_id', $user->id)
+                ->sum(DB::raw('grand_total - shipping_cost'));
+        } else {
+            $pos_sales = Sale::whereNotNull('cash_register_id')
+                ->whereDate('created_at', '>=', $sales_channel_start_date)
+                ->whereDate('created_at', '<=', $sales_channel_end_date)
+                ->sum(DB::raw('grand_total - shipping_cost'));
+        }
+
+        // Digital Items Sales
+        $digital_items_sales = 0;
+        if (config('database.connections.saleprosaas_landlord')) {
+            $tenantId = tenant()->id ?? null;
+            if ($tenantId) {
+                $digital_items_sales = \App\Models\landlord\WalletTransaction::on('saleprosaas_landlord')
+                    ->where('tenant_id', $tenantId)
+                    ->where('type', 'debit')
+                    ->where('status', 'completed')
+                    ->whereDate('created_at', '>=', $sales_channel_start_date)
+                    ->whereDate('created_at', '<=', $sales_channel_end_date)
+                    ->where(function($query) {
+                        $query->where('description', 'like', '%Gift Card%')
+                              ->orWhere('description', 'like', '%Mobile Topup%')
+                              ->orWhere('description', 'like', '%gift card%')
+                              ->orWhere('description', 'like', '%mobile topup%');
+                    })
+                    ->sum('amount');
+            }
+        }
+
+        // Invoice Payments (One-time) and Subscription Sales
+        $invoice_payments = 0;
+        $subscription_sales = 0;
+        try {
+            if (Schema::hasColumn('sales', 'is_recurring')) {
+                if ($isLimitedAccess) {
+                    $invoice_payments = Sale::whereNull('cash_register_id')
+                        ->where('is_recurring', 0)
+                        ->whereDate('created_at', '>=', $sales_channel_start_date)
+                        ->whereDate('created_at', '<=', $sales_channel_end_date)
+                        ->where('user_id', $user->id)
+                        ->sum(DB::raw('grand_total - shipping_cost'));
+                    $subscription_sales = Sale::whereNull('cash_register_id')
+                        ->where('is_recurring', 1)
+                        ->whereDate('created_at', '>=', $sales_channel_start_date)
+                        ->whereDate('created_at', '<=', $sales_channel_end_date)
+                        ->where('user_id', $user->id)
+                        ->sum(DB::raw('grand_total - shipping_cost'));
+                } else {
+                    $invoice_payments = Sale::whereNull('cash_register_id')
+                        ->where('is_recurring', 0)
+                        ->whereDate('created_at', '>=', $sales_channel_start_date)
+                        ->whereDate('created_at', '<=', $sales_channel_end_date)
+                        ->sum(DB::raw('grand_total - shipping_cost'));
+                    $subscription_sales = Sale::whereNull('cash_register_id')
+                        ->where('is_recurring', 1)
+                        ->whereDate('created_at', '>=', $sales_channel_start_date)
+                        ->whereDate('created_at', '<=', $sales_channel_end_date)
+                        ->sum(DB::raw('grand_total - shipping_cost'));
+                }
+            } else {
+                if ($isLimitedAccess) {
+                    $invoice_payments = Sale::whereNull('cash_register_id')
+                        ->whereDate('created_at', '>=', $sales_channel_start_date)
+                        ->whereDate('created_at', '<=', $sales_channel_end_date)
+                        ->where('user_id', $user->id)
+                        ->sum(DB::raw('grand_total - shipping_cost'));
+                } else {
+                    $invoice_payments = Sale::whereNull('cash_register_id')
+                        ->whereDate('created_at', '>=', $sales_channel_start_date)
+                        ->whereDate('created_at', '<=', $sales_channel_end_date)
+                        ->sum(DB::raw('grand_total - shipping_cost'));
+                }
+            }
+        } catch (\Exception $e) {
+            Log::error('Error calculating invoice_payments/subscription_sales: ' . $e->getMessage());
+        }
+
+        // Payment Methods Data
+        $payment_methods_start_date = $timeframe_start_date;
+        $payment_methods_end_date = $timeframe_end_date;
+        
+        $base_payment_query = function() use ($payment_methods_start_date, $payment_methods_end_date, $isLimitedAccess, $user) {
+            $query = DB::table('payments')
+                ->join('sales', 'payments.sale_id', '=', 'sales.id')
+                ->whereDate('payments.created_at', '>=', $payment_methods_start_date)
+                ->whereDate('payments.created_at', '<=', $payment_methods_end_date)
+                ->whereNotNull('payments.sale_id');
+            if ($isLimitedAccess) {
+                $query->where('sales.user_id', $user->id);
+            }
+            return $query;
+        };
+
+        $cash_amount = $base_payment_query()->where('payments.paying_method', 'Cash')->sum('payments.amount');
+        $cards_amount = $base_payment_query()->where('payments.paying_method', 'Cards')->sum('payments.amount');
+        $qr_amount = $base_payment_query()->where('payments.paying_method', 'QR')->sum('payments.amount');
+        $credit_iou_amount = $base_payment_query()->where('payments.paying_method', 'Credit/IOU')->sum('payments.amount');
+        $wallet_amount = $base_payment_query()->where('payments.paying_method', 'Wallet')->sum('payments.amount');
+        $others_amount = $base_payment_query()->whereNotIn('payments.paying_method', ['Cash', 'Cards', 'QR', 'Credit/IOU', 'Wallet'])->sum('payments.amount');
+        
+        $total_payment_methods_amount = $cash_amount + $cards_amount + $qr_amount + $credit_iou_amount + $wallet_amount + $others_amount;
+        $total_payment_methods_transactions = $base_payment_query()->count();
+
+        // Combined payment methods (including digital items as wallet)
+        $combined_cash_amount = $cash_amount;
+        $combined_cards_amount = $cards_amount;
+        $combined_qr_amount = $qr_amount;
+        $combined_credit_iou_amount = $credit_iou_amount;
+        $combined_wallet_amount = $wallet_amount + $digital_items_sales;
+        $combined_others_amount = $others_amount;
+        $combined_payment_methods_amount = $combined_cash_amount + $combined_cards_amount + $combined_qr_amount + $combined_credit_iou_amount + $combined_wallet_amount + $combined_others_amount;
+
+        // Sales Summary Data
+        $sales_summary_start_date = $timeframe_start_date;
+        $sales_summary_end_date = $timeframe_end_date;
+        
+        $pos_sales_summary_query = Sale::whereNotNull('cash_register_id')
+            ->whereDate('created_at', '>=', $sales_summary_start_date)
+            ->whereDate('created_at', '<=', $sales_summary_end_date);
+        if ($isLimitedAccess) {
+            $pos_sales_summary_query->where('user_id', $user->id);
+        }
+        $pos_sales_summary = $pos_sales_summary_query->sum(DB::raw('grand_total - shipping_cost'));
+        $pos_transactions_count = (clone $pos_sales_summary_query)->count();
+
+        // Digital Sales Summary
+        $digital_sales_summary = $digital_items_sales;
+        $digital_transactions_count = 0;
+        if (config('database.connections.saleprosaas_landlord')) {
+            $tenantId = tenant()->id ?? null;
+            if ($tenantId) {
+                $digital_transactions = \App\Models\landlord\WalletTransaction::on('saleprosaas_landlord')
+                    ->where('tenant_id', $tenantId)
+                    ->where('type', 'debit')
+                    ->where('status', 'completed')
+                    ->whereDate('created_at', '>=', $sales_summary_start_date)
+                    ->whereDate('created_at', '<=', $sales_summary_end_date)
+                    ->where(function($query) {
+                        $query->where('description', 'like', '%Gift Card%')
+                              ->orWhere('description', 'like', '%Mobile Topup%')
+                              ->orWhere('description', 'like', '%gift card%')
+                              ->orWhere('description', 'like', '%mobile topup%');
+                    })
+                    ->get();
+                $digital_transactions_count = $digital_transactions->count();
+            }
+        }
+
+        $combined_sales_summary = $pos_sales_summary + $digital_sales_summary;
+        $combined_transactions_count = $pos_transactions_count + $digital_transactions_count;
+        
+        // Margin calculation (5% placeholder)
+        $pos_margin = $pos_sales_summary * 0.05;
+        $digital_margin = $digital_sales_summary * 0.05;
+        $combined_margin = $combined_sales_summary * 0.05;
+
+        // Cashflow Chart Data (last 7 days)
+        $chart_days = min((int)$timeframe_days, 30);
+        $cashflow_chart_dates = [];
+        $cashflow_chart_sales = [];
+        $cashflow_chart_purchases = [];
+        $cashflow_chart_expenses = [];
+        $cashflow_chart_max_value = 0;
+
+        for ($i = $chart_days - 1; $i >= 0; $i--) {
+            $date = date('Y-m-d', strtotime("-$i days"));
+            $cashflow_chart_dates[] = date('d/m', strtotime("-$i days"));
+            
+            if ($isLimitedAccess) {
+                $day_sales = Sale::whereDate('created_at', $date)
+                    ->where('user_id', $user->id)
+                    ->sum(DB::raw('grand_total - shipping_cost'));
+                $day_purchases = Purchase::whereDate('created_at', $date)
+                    ->where('user_id', $user->id)
+                    ->sum('grand_total');
+                $day_expenses = Expense::whereDate('created_at', $date)
+                    ->where('user_id', $user->id)
+                    ->sum('amount');
+            } else {
+                $day_sales = Sale::whereDate('created_at', $date)
+                    ->sum(DB::raw('grand_total - shipping_cost'));
+                $day_purchases = Purchase::whereDate('created_at', $date)
+                    ->sum('grand_total');
+                $day_expenses = Expense::whereDate('created_at', $date)
+                    ->sum('amount');
+            }
+            
+            $cashflow_chart_sales[] = (float)$day_sales;
+            $cashflow_chart_purchases[] = (float)$day_purchases;
+            $cashflow_chart_expenses[] = (float)$day_expenses;
+            
+            $day_max = max($day_sales, $day_purchases, $day_expenses);
+            if ($day_max > $cashflow_chart_max_value) {
+                $cashflow_chart_max_value = $day_max;
+            }
+        }
+
+        if ($cashflow_chart_max_value > 0) {
+            $cashflow_chart_max_value = ceil($cashflow_chart_max_value / 50000) * 50000;
+            if ($cashflow_chart_max_value < 50000) {
+                $cashflow_chart_max_value = 50000;
+            }
+        } else {
+            $cashflow_chart_max_value = 200000;
+        }
+
         return response()->json([
             'success' => true,
             'view_type' => 'dashboard',
@@ -338,8 +565,51 @@ class HomeController extends Controller
                 'profit' => (float) $profit,
                 'stock_value' => (float) $stock_value,
             ],
+            'sales_channel' => [
+                'retail' => (float) $pos_sales,
+                'digital_items' => (float) $digital_items_sales,
+                'one_time_payments' => (float) $invoice_payments,
+                'recurring_payments' => (float) $subscription_sales,
+            ],
+            'payment_methods' => [
+                'combined' => [
+                    'total' => (float) $combined_payment_methods_amount,
+                    'transactions' => (int) ($total_payment_methods_transactions + $digital_transactions_count),
+                    'cash' => (float) $combined_cash_amount,
+                    'cards' => (float) $combined_cards_amount,
+                    'qr' => (float) $combined_qr_amount,
+                    'credit_iou' => (float) $combined_credit_iou_amount,
+                    'wallet' => (float) $combined_wallet_amount,
+                    'others' => (float) $combined_others_amount,
+                ],
+            ],
+            'sales_summary' => [
+                'retail' => [
+                    'sales' => (float) $pos_sales_summary,
+                    'transactions' => (int) $pos_transactions_count,
+                    'margin' => (float) $pos_margin,
+                ],
+                'digital' => [
+                    'sales' => (float) $digital_sales_summary,
+                    'transactions' => (int) $digital_transactions_count,
+                    'margin' => (float) $digital_margin,
+                ],
+                'combined' => [
+                    'sales' => (float) $combined_sales_summary,
+                    'transactions' => (int) $combined_transactions_count,
+                    'margin' => (float) $combined_margin,
+                ],
+            ],
+            'cashflow_chart' => [
+                'dates' => $cashflow_chart_dates,
+                'sales' => $cashflow_chart_sales,
+                'purchases' => $cashflow_chart_purchases,
+                'expenses' => $cashflow_chart_expenses,
+                'max_value' => (float) $cashflow_chart_max_value,
+            ],
             'currency' => $general_setting->currency ?? '$',
             'decimal' => $general_setting->decimal ?? 2,
+            'timeframe' => $timeframe_days,
         ]);
     }
 
