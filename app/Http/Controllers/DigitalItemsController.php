@@ -82,13 +82,13 @@ class DigitalItemsController extends Controller
                     $allGiftCards = array_values($allGiftCards);
                 }
 
-                // // Filter out Visa and MasterCard giftcards
-                // $allGiftCards = array_filter($allGiftCards, function ($card) {
-                //     $productName = strtolower($card['productName'] ?? '');
-                //     return stripos($productName, 'visa') === false && 
-                //            stripos($productName, 'mastercard') === false &&
-                //            stripos($productName, 'master card') === false;
-                // });
+                // Filter out Visa and MasterCard giftcards (same as API)
+                $allGiftCards = array_filter($allGiftCards, function ($card) {
+                    $productName = strtolower($card['productName'] ?? '');
+                    return stripos($productName, 'visa') === false &&
+                        stripos($productName, 'mastercard') === false &&
+                        stripos($productName, 'master card') === false;
+                });
                 $allGiftCards = array_values($allGiftCards);
 
                 // Group by productName
@@ -101,20 +101,24 @@ class DigitalItemsController extends Controller
                     $groupedCards[$productName][] = $card;
                 }
 
-                // Convert to array of groups (each group has productName and variants)
-                $giftCardGroups = [];
-                foreach ($groupedCards as $productName => $variants) {
-                    $giftCardGroups[] = [
-                        'productName' => $productName,
-                        'imageUrl' => $variants[0]['imageUrl'] ?? null,
-                        'countryCode' => $variants[0]['countryCode'] ?? null,
-                        'subCategory' => $variants[0]['subCategory'] ?? null,
-                        'variants' => $variants,
-                    ];
-                }
+            // Convert to array of groups (each group has productName and variants)
+            $giftCardGroups = [];
+            foreach ($groupedCards as $productName => $variants) {
+                $originalImageUrl = $variants[0]['imageUrl'] ?? null;
+                // Apply image URL transformation (same as web)
+                $transformedImageUrl = $this->transformGiftCardImageUrl($productName, $originalImageUrl);
+                
+                $giftCardGroups[] = [
+                    'productName' => $productName,
+                    'imageUrl' => $transformedImageUrl,
+                    'countryCode' => $variants[0]['countryCode'] ?? null,
+                    'subCategory' => $variants[0]['subCategory'] ?? null,
+                    'variants' => $variants,
+                ];
+            }
 
-                // Sort gift cards by priority order
-                $giftCardGroups = $this->sortGiftCardsByPriority($giftCardGroups);
+            // Sort gift cards by priority order
+            $giftCardGroups = $this->sortGiftCardsByPriority($giftCardGroups);
 
                 // Pagination
                 $totalCards = count($giftCardGroups);
@@ -233,9 +237,13 @@ class DigitalItemsController extends Controller
             // Convert to array of groups (each group has productName and variants)
             $giftCardGroups = [];
             foreach ($groupedCards as $productName => $variants) {
+                $originalImageUrl = $variants[0]['imageUrl'] ?? null;
+                // Apply image URL transformation (same as web)
+                $transformedImageUrl = $this->transformGiftCardImageUrl($productName, $originalImageUrl);
+                
                 $giftCardGroups[] = [
                     'productName' => $productName,
-                    'imageUrl' => $variants[0]['imageUrl'] ?? null,
+                    'imageUrl' => $transformedImageUrl,
                     'countryCode' => $variants[0]['countryCode'] ?? null,
                     'subCategory' => $variants[0]['subCategory'] ?? null,
                     'variants' => $variants,
@@ -852,6 +860,152 @@ class DigitalItemsController extends Controller
         });
 
         return $giftCardGroups;
+    }
+
+    /**
+     * Transform gift card image URL based on product name (same logic as web).
+     * Uses local images from /landlord/images/digital items images/ if available,
+     * otherwise falls back to API imageUrl if it's valid.
+     *
+     * @param string $productName
+     * @param string|null $originalImageUrl
+     * @return string|null
+     */
+    protected function transformGiftCardImageUrl(string $productName, ?string $originalImageUrl): ?string
+    {
+        // First, try to get local image path based on product name
+        $localImagePath = $this->getGiftCardImagePath($productName);
+        if ($localImagePath) {
+            // Convert to full URL
+            $transformedUrl = url($localImagePath);
+            Log::debug('[DigitalItems] Image transformed to local path', [
+                'productName' => $productName,
+                'localPath' => $localImagePath,
+                'fullUrl' => $transformedUrl,
+            ]);
+            return $transformedUrl;
+        }
+
+        // If no local image, check if original imageUrl is valid
+        if ($this->isValidImageUrl($originalImageUrl)) {
+            Log::debug('[DigitalItems] Using original imageUrl', [
+                'productName' => $productName,
+                'imageUrl' => $originalImageUrl,
+            ]);
+            return $originalImageUrl;
+        }
+
+        // Return null if no valid image
+        Log::debug('[DigitalItems] No valid image found', [
+            'productName' => $productName,
+            'originalImageUrl' => $originalImageUrl,
+        ]);
+        return null;
+    }
+
+    /**
+     * Get local image path based on gift card product name (same logic as web).
+     *
+     * @param string $productName
+     * @return string|null
+     */
+    protected function getGiftCardImagePath(string $productName): ?string
+    {
+        if (empty($productName)) {
+            return null;
+        }
+
+        $name = strtolower(trim($productName));
+        $imageMap = [
+            // Longer/more specific matches first
+            'amazon prime' => 'prime_image.png',
+            'app store' => 'apple_image.png',
+            'disney+' => 'disney_image.png',
+            'disney plus' => 'disney_image.png',
+            'google play' => 'google_play_image.png',
+            'play station' => 'playstation_image.png',
+            'uber eats' => 'uber_image.png',
+            'playerunknown' => 'pubg_image.png',
+            // Then shorter matches
+            'amazon' => 'amazon_image.png',
+            'apple' => 'apple_image.png',
+            'itunes' => 'apple_image.png',
+            'binance' => 'binance_image.png',
+            'disney' => 'disney_image.png',
+            'fortnite' => 'fortnite_image.png',
+            'google' => 'google_play_image.png',
+            'hotels' => 'hotels_image.png',
+            'hulu' => 'hulu_image.png',
+            'mastercard' => 'mastercard_image.png',
+            'minecraft' => 'minecraft_image.png',
+            'netflix' => 'netflix_image.png',
+            'nintendo' => 'ninetendo_image.png',
+            'ninetendo' => 'ninetendo_image.png',
+            'playstation' => 'playstation_image.png',
+            'psn' => 'playstation_image.png',
+            'prime' => 'prime_image.png',
+            'pubg' => 'pubg_image.png',
+            'roblox' => 'roblox_image.png',
+            'sephora' => 'sephora_image.png',
+            'spotify' => 'spotify_image.png',
+            'uber' => 'uber_image.png',
+            'visa' => 'visa_image.png',
+            'walmart' => 'wallmart_image.png',
+            'wallmart' => 'wallmart_image.png',
+            'xbox' => 'xbox_image.png',
+            'microsoft' => 'xbox_image.png',
+        ];
+
+        // Sort by key length (longest first) to match more specific terms first
+        uksort($imageMap, function ($a, $b) {
+            return strlen($b) - strlen($a);
+        });
+
+        // Try to find a match - check if key appears in the product name
+        foreach ($imageMap as $key => $image) {
+            // Use word boundary or check if key is at word boundary
+            // This ensures "xbox" matches "xbox us" but "uber" doesn't match "uber eats" when we want "uber eats"
+            if (preg_match('/\b' . preg_quote($key, '/') . '\b/i', $name) ||
+                strpos($name, $key) !== false) {
+                return '/landlord/images/digital items images/' . $image;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Check if imageUrl is valid (not ending with /index/ without additional IDs).
+     * Same logic as web implementation.
+     *
+     * @param string|null $imageUrl
+     * @return bool
+     */
+    protected function isValidImageUrl(?string $imageUrl): bool
+    {
+        if (empty($imageUrl)) {
+            return false;
+        }
+
+        // Check if URL ends with /index/ or /index (without additional path segments or query params that indicate a valid image)
+        $url = trim($imageUrl);
+
+        // Remove query parameters and fragments for checking
+        $parsedUrl = parse_url($url);
+        $path = $parsedUrl['path'] ?? '';
+
+        // Check if path ends with /index/ or /index
+        if (preg_match('#/index/?$#', $path)) {
+            // If it ends with /index/ or /index, it's likely invalid
+            return false;
+        }
+
+        // Also check if the full URL (without query) ends with /index/
+        if (preg_match('#/index/?$#', rtrim($url, '/?&'))) {
+            return false;
+        }
+
+        return true;
     }
 }
 
