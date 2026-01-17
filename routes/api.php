@@ -37,6 +37,7 @@ use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\SmsTemplateController;
+use App\Http\Controllers\DigitalItemsController;
 
 use Illuminate\Support\Facades\Route;
 
@@ -352,5 +353,16 @@ Route::group(['middleware' => $middleware], function () {
                 Route::get('user/all', 'allUsers')->name('user.all');
             });
             Route::resource('users', UserController::class);
+            
+            // Digital Items routes for mobile app
+            Route::controller(DigitalItemsController::class)->group(function () {
+                Route::get('digital-items/gift-cards', 'getGiftCards');
+                Route::get('digital-items/countries', 'getCountries');
+                Route::get('digital-items/wallet-balance', 'getWalletBalance');
+                Route::get('digital-items/topups', 'getTopupProducts');
+                Route::get('digital-items/topups/skus', 'getTopupSkus');
+                Route::post('digital-items/purchase-gift-card', 'purchaseGiftCard');
+                Route::post('digital-items/topups/send', 'sendTopup');
+            });
         });
 });

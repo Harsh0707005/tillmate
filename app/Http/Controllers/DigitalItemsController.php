@@ -172,6 +172,15 @@ class DigitalItemsController extends Controller
         $search = $request->get('search', '');
         $countryCode = $request->get('countryCode', '');
 
+        Log::info('[DigitalItems] getGiftCards called', [
+            'page' => $page,
+            'search' => $search,
+            'countryCode' => $countryCode,
+            'url' => $request->fullUrl(),
+            'method' => $request->method(),
+            'has_auth' => $request->hasHeader('Authorization'),
+        ]);
+
         try {
             // Get cached gift cards
             $cacheKey = 'ppn_giftcards_all';
@@ -242,6 +251,12 @@ class DigitalItemsController extends Controller
             $giftCards = array_slice($giftCardGroups, $start, $limit);
             $hasNextPage = ($start + $limit) < $totalCards;
 
+            Log::info('[DigitalItems] getGiftCards success', [
+                'count' => count($giftCards),
+                'totalCards' => $totalCards,
+                'hasNextPage' => $hasNextPage,
+            ]);
+
             return response()->json([
                 'success' => true,
                 'giftCards' => $giftCards,
@@ -253,10 +268,14 @@ class DigitalItemsController extends Controller
                 ],
             ]);
         } catch (\Exception $e) {
-            Log::error('Failed to get gift cards', ['error' => $e->getMessage()]);
+            Log::error('[DigitalItems] Failed to get gift cards', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to load gift cards',
+                'error' => $e->getMessage(),
             ], 500);
         }
     }
@@ -266,18 +285,28 @@ class DigitalItemsController extends Controller
      */
     public function getCountries()
     {
+        Log::info('[DigitalItems] getCountries called');
+        
         try {
             $countries = $this->loadCountriesFromPpn();
+
+            Log::info('[DigitalItems] getCountries success', [
+                'count' => count($countries),
+            ]);
 
             return response()->json([
                 'success' => true,
                 'countries' => $countries,
             ]);
         } catch (\Exception $e) {
-            Log::error('Failed to get countries', ['error' => $e->getMessage()]);
+            Log::error('[DigitalItems] Failed to get countries', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to load countries',
+                'error' => $e->getMessage(),
             ], 500);
         }
     }
@@ -290,18 +319,34 @@ class DigitalItemsController extends Controller
         $search = $request->get('search', '');
         $countryCode = $request->get('countryCode', 'JM'); // Default to Jamaica
 
+        Log::info('[DigitalItems] getTopupProducts called', [
+            'search' => $search,
+            'countryCode' => $countryCode,
+            'url' => $request->fullUrl(),
+            'method' => $request->method(),
+            'has_auth' => $request->hasHeader('Authorization'),
+        ]);
+
         try {
             $topupProducts = $this->loadTopupProductsFromPpn($search, $countryCode);
+
+            Log::info('[DigitalItems] getTopupProducts success', [
+                'count' => count($topupProducts),
+            ]);
 
             return response()->json([
                 'success' => true,
                 'topupProducts' => $topupProducts,
             ]);
         } catch (\Exception $e) {
-            Log::error('Failed to get topup products', ['error' => $e->getMessage()]);
+            Log::error('[DigitalItems] Failed to get topup products', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to load topup products',
+                'error' => $e->getMessage(),
             ], 500);
         }
     }
@@ -667,16 +712,25 @@ class DigitalItemsController extends Controller
      */
     public function getWalletBalance()
     {
+        Log::info('[DigitalItems] getWalletBalance called');
+        
         $purchaseService = app(\App\Services\GiftCardPurchaseService::class);
         $result = $purchaseService->getWalletBalance();
 
         if ($result['success']) {
+            Log::info('[DigitalItems] getWalletBalance success', [
+                'balance' => $result['balance'],
+                'currency' => $result['currency'],
+            ]);
             return response()->json([
                 'success' => true,
                 'balance' => $result['balance'],
                 'currency' => $result['currency'],
             ]);
         } else {
+            Log::error('[DigitalItems] getWalletBalance failed', [
+                'error' => $result['error'] ?? 'Unknown error',
+            ]);
             return response()->json([
                 'success' => false,
                 'error' => $result['error'],
