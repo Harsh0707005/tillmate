@@ -23,6 +23,8 @@ use App\Models\Roles;
 use App\Models\Biller;
 use App\Models\Warehouse;
 use App\Models\CustomerGroup;
+use App\Models\CashRegister;
+use App\Models\landlord\WalletTransaction;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Cache;
@@ -570,6 +572,284 @@ class HomeController extends Controller
             $cashflow_chart_max_value = 200000;
         }
 
+        // Profit Overview Chart Data (using timeframe)
+        $profit_chart_dates = [];
+        $profit_chart_sales = [];
+        $profit_chart_expenses = [];
+        $profit_chart_profits = [];
+        $profit_chart_max_abs_value = 0;
+        
+        for ($i = $chart_days - 1; $i >= 0; $i--) {
+            $date = date('Y-m-d', strtotime("-$i days"));
+            $profit_chart_dates[] = date('d/m', strtotime("-$i days"));
+            
+            if ($isLimitedAccess) {
+                $day_sales = Sale::whereDate('created_at', $date)
+                    ->where('user_id', $user->id)
+                    ->sum(DB::raw('grand_total - shipping_cost'));
+                $day_expenses = Expense::whereDate('created_at', $date)
+                    ->where('user_id', $user->id)
+                    ->sum('amount');
+            } else {
+                $day_sales = Sale::whereDate('created_at', $date)
+                    ->sum(DB::raw('grand_total - shipping_cost'));
+                $day_expenses = Expense::whereDate('created_at', $date)
+                    ->sum('amount');
+            }
+            
+            $day_profit = $day_sales - $day_expenses;
+            
+            $profit_chart_sales[] = (float)$day_sales;
+            $profit_chart_expenses[] = (float)$day_expenses;
+            $profit_chart_profits[] = (float)$day_profit;
+            
+            $day_max_abs = max(abs($day_sales), abs($day_expenses), abs($day_profit));
+            if ($day_max_abs > $profit_chart_max_abs_value) {
+                $profit_chart_max_abs_value = $day_max_abs;
+            }
+        }
+        
+        if ($profit_chart_max_abs_value > 0) {
+            $profit_chart_max_abs_value = ceil($profit_chart_max_abs_value / 25000) * 25000;
+            if ($profit_chart_max_abs_value < 25000) {
+                $profit_chart_max_abs_value = 25000;
+            }
+        } else {
+            $profit_chart_max_abs_value = 25000;
+        }
+
+        // Top Physical Products (using timeframe)
+        $top_products_start_date = $timeframe_start_date;
+        $top_products_end_date = $timeframe_end_date;
+        
+        $base_physical_query = function() use ($top_products_start_date, $top_products_end_date, $isLimitedAccess, $user) {
+            $query = Product_Sale::join('products', 'product_sales.product_id', '=', 'products.id')
+                ->join('sales', 'product_sales.sale_id', '=', 'sales.id')
+                ->select(
+                    'products.id',
+                    'products.name',
+                    'products.code',
+                    'products.image',
+                    DB::raw('SUM(product_sales.qty) as items_sold'),
+                    DB::raw('SUM(product_sales.total) as revenue')
+                )
+                ->whereDate('product_sales.created_at', '>=', $top_products_start_date)
+                ->whereDate('product_sales.created_at', '<=', $top_products_end_date)
+                ->where('products.is_active', true);
+                
+            try {
+                $query->where(function($q) {
+                    $q->whereNull('products.type')
+                      ->orWhere('products.type', '!=', 'digital')
+                      ->orWhere('products.type', '=', 'standard');
+                });
+            } catch (\Exception $e) {
+                // If type column doesn't exist, just continue
+            }
+            
+            if ($isLimitedAccess) {
+                $query->where('sales.user_id', $user->id);
+            }
+            
+            return $query;
+        };
+        
+        $top_physical_products = $base_physical_query()
+            ->groupBy('products.id', 'products.name', 'products.code', 'products.image')
+            ->orderBy('items_sold', 'desc')
+            ->take(5)
+            ->get()
+            ->map(function($product) {
+                return [
+                    'id' => $product->id,
+                    'name' => $product->name,
+                    'code' => $product->code,
+                    'image' => $product->image,
+                    'items_sold' => (int)$product->items_sold,
+                    'revenue' => (float)$product->revenue,
+                ];
+            });
+        
+        // Top Digital Products
+        $top_digital_products = collect();
+        if (config('database.connections.saleprosaas_landlord')) {
+            $tenantId = tenant()->id ?? null;
+            if ($tenantId) {
+                $digital_transactions = WalletTransaction::on('saleprosaas_landlord')
+                    ->where('tenant_id', $tenantId)
+                    ->where('type', 'debit')
+                    ->where('status', 'completed')
+                    ->whereDate('created_at', '>=', $top_products_start_date)
+                    ->whereDate('created_at', '<=', $top_products_end_date)
+                    ->where(function($query) {
+                        $query->where('description', 'like', '%Gift Card%')
+                              ->orWhere('description', 'like', '%Mobile Topup%')
+                              ->orWhere('description', 'like', '%gift card%')
+                              ->orWhere('description', 'like', '%mobile topup%');
+                    })
+                    ->select('description', DB::raw('COUNT(*) as items_sold'), DB::raw('SUM(amount) as revenue'))
+                    ->groupBy('description')
+                    ->orderBy('items_sold', 'desc')
+                    ->take(5)
+                    ->get()
+                    ->map(function($item) {
+                        return [
+                            'id' => null,
+                            'name' => $item->description,
+                            'code' => '',
+                            'image' => null,
+                            'items_sold' => (int)$item->items_sold,
+                            'revenue' => (float)$item->revenue,
+                        ];
+                    });
+                $top_digital_products = $digital_transactions;
+            }
+        }
+        
+        try {
+            $digital_products_from_sales = Product_Sale::join('products', 'product_sales.product_id', '=', 'products.id')
+                ->join('sales', 'product_sales.sale_id', '=', 'sales.id')
+                ->select(
+                    'products.id',
+                    'products.name',
+                    'products.code',
+                    'products.image',
+                    DB::raw('SUM(product_sales.qty) as items_sold'),
+                    DB::raw('SUM(product_sales.total) as revenue')
+                )
+                ->whereDate('product_sales.created_at', '>=', $top_products_start_date)
+                ->whereDate('product_sales.created_at', '<=', $top_products_end_date)
+                ->where('products.type', '=', 'digital')
+                ->where('products.is_active', true);
+                
+            if ($isLimitedAccess) {
+                $digital_products_from_sales->where('sales.user_id', $user->id);
+            }
+            
+            $digital_from_sales = $digital_products_from_sales
+                ->groupBy('products.id', 'products.name', 'products.code', 'products.image')
+                ->orderBy('items_sold', 'desc')
+                ->take(5)
+                ->get()
+                ->map(function($product) {
+                    return [
+                        'id' => $product->id,
+                        'name' => $product->name,
+                        'code' => $product->code,
+                        'image' => $product->image,
+                        'items_sold' => (int)$product->items_sold,
+                        'revenue' => (float)$product->revenue,
+                    ];
+                });
+                
+            if ($digital_from_sales->count() > 0) {
+                $top_digital_products = $digital_from_sales;
+            }
+        } catch (\Exception $e) {
+            // If type column doesn't exist, use wallet transactions only
+        }
+
+        // Slow Moving Items (products with low sales in last 30 days)
+        $slow_moving_start_date = date('Y-m-d', strtotime('-30 days'));
+        $slow_moving_query = Product_Sale::join('products', 'product_sales.product_id', '=', 'products.id')
+            ->join('sales', 'product_sales.sale_id', '=', 'sales.id')
+            ->select('products.id', DB::raw('SUM(product_sales.qty) as total_sold'))
+            ->whereDate('product_sales.created_at', '>=', $slow_moving_start_date)
+            ->where('products.is_active', true)
+            ->groupBy('products.id')
+            ->havingRaw('SUM(product_sales.qty) < 5');
+            
+        if ($isLimitedAccess) {
+            $slow_moving_query->where('sales.user_id', $user->id);
+        }
+        
+        $slow_moving_count = (clone $slow_moving_query)->count();
+        $products_with_sales = (clone $slow_moving_query)->pluck('products.id');
+        $products_no_sales = Product::where('is_active', true)
+            ->whereNotIn('id', $products_with_sales)
+            ->count();
+        $slow_moving_count = $slow_moving_count + $products_no_sales;
+
+        // Low Stock SKUs
+        $low_stock_count = Product_Warehouse::join('products', 'product_warehouse.product_id', '=', 'products.id')
+            ->where('products.is_active', true)
+            ->where(function($query) {
+                $query->whereColumn('product_warehouse.qty', '<', 'products.alert_quantity')
+                      ->orWhere('product_warehouse.qty', '<', 10);
+            })
+            ->where('product_warehouse.qty', '>', 0)
+            ->distinct('products.id')
+            ->count('products.id');
+
+        // Out of Stock SKUs
+        $out_of_stock_count = Product_Warehouse::join('products', 'product_warehouse.product_id', '=', 'products.id')
+            ->where('products.is_active', true)
+            ->where('product_warehouse.qty', '<=', 0)
+            ->distinct('products.id')
+            ->count('products.id');
+
+        // Open Purchase Orders
+        $open_purchase_orders = Purchase::where(function($query) {
+            $query->where('status', '!=', 3)
+                  ->orWhere('payment_status', '!=', 2);
+        })->count();
+
+        // Pending Refunds
+        $pending_refunds = Returns::count();
+
+        // Unpaid Invoices
+        $unpaid_invoices = Quotation::where('quotation_status', 2)->count();
+
+        // Register Status
+        $register_status = CashRegister::where('status', 1)->exists();
+        $register_status_text = $register_status ? 'Register Open' : 'Register Closed';
+
+        // Customer Insights
+        $customer_insights_start_date = $timeframe_start_date;
+        $customer_insights_end_date = $timeframe_end_date;
+        
+        $total_customers = Customer::count();
+        $new_customers = Customer::whereDate('created_at', '>=', $customer_insights_start_date)
+            ->whereDate('created_at', '<=', $customer_insights_end_date)
+            ->count();
+        
+        $customers_with_sales = Sale::whereDate('created_at', '>=', $customer_insights_start_date)
+            ->whereDate('created_at', '<=', $customer_insights_end_date);
+        if ($isLimitedAccess) {
+            $customers_with_sales->where('user_id', $user->id);
+        }
+        $customers_with_sales_ids = (clone $customers_with_sales)->distinct()->pluck('customer_id');
+        
+        $returning_customers = Customer::whereIn('id', $customers_with_sales_ids)
+            ->whereDate('created_at', '<', $customer_insights_start_date)
+            ->count();
+        
+        $outstanding_credit_customers = Customer::whereRaw('COALESCE(expense, 0) > COALESCE(deposit, 0)')->count();
+        $outstanding_credit_amount = Customer::whereRaw('COALESCE(expense, 0) > COALESCE(deposit, 0)')
+            ->selectRaw('SUM(COALESCE(expense, 0) - COALESCE(deposit, 0)) as total_credit')
+            ->value('total_credit') ?? 0;
+
+        // Top Spenders
+        $top_spenders = Sale::join('customers', 'sales.customer_id', '=', 'customers.id')
+            ->select('customers.id', 'customers.name', DB::raw('SUM(sales.grand_total - sales.shipping_cost) as total_spent'))
+            ->whereDate('sales.created_at', '>=', $customer_insights_start_date)
+            ->whereDate('sales.created_at', '<=', $customer_insights_end_date);
+        if ($isLimitedAccess) {
+            $top_spenders->where('sales.user_id', $user->id);
+        }
+        $top_spenders = $top_spenders
+            ->groupBy('customers.id', 'customers.name')
+            ->orderBy('total_spent', 'desc')
+            ->take(5)
+            ->get()
+            ->map(function($spender) {
+                return [
+                    'id' => $spender->id,
+                    'name' => $spender->name,
+                    'total_spent' => (float)$spender->total_spent,
+                ];
+            });
+
         return response()->json([
             'success' => true,
             'view_type' => 'dashboard',
@@ -643,6 +923,33 @@ class HomeController extends Controller
                 'expenses' => $cashflow_chart_expenses,
                 'max_value' => (float) $cashflow_chart_max_value,
             ],
+            'profit_chart' => [
+                'dates' => $profit_chart_dates,
+                'sales' => $profit_chart_sales,
+                'expenses' => $profit_chart_expenses,
+                'profits' => $profit_chart_profits,
+                'max_abs_value' => (float) $profit_chart_max_abs_value,
+            ],
+            'top_physical_products' => $top_physical_products,
+            'top_digital_products' => $top_digital_products,
+            'slow_moving_count' => (int) $slow_moving_count,
+            'low_stock_count' => (int) $low_stock_count,
+            'out_of_stock_count' => (int) $out_of_stock_count,
+            'open_purchase_orders' => (int) $open_purchase_orders,
+            'pending_refunds' => (int) $pending_refunds,
+            'unpaid_invoices' => (int) $unpaid_invoices,
+            'register_status' => [
+                'is_open' => $register_status,
+                'text' => $register_status_text,
+            ],
+            'customer_insights' => [
+                'total_customers' => (int) $total_customers,
+                'new_customers' => (int) $new_customers,
+                'returning_customers' => (int) $returning_customers,
+                'outstanding_credit_customers' => (int) $outstanding_credit_customers,
+                'outstanding_credit_amount' => (float) $outstanding_credit_amount,
+            ],
+            'top_spenders' => $top_spenders,
             'currency' => $general_setting->currency ?? '$',
             'decimal' => $general_setting->decimal ?? 2,
             'timeframe' => $timeframe_days,
