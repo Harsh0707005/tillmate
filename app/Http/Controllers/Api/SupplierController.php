@@ -65,6 +65,7 @@ class SupplierController extends Controller
         foreach($suppliers as $key => $supplier) {
             $nestedData['id'] = $supplier->id;
             $nestedData['key'] = $key;
+            $nestedData['image'] = $supplier->image ?? null; // Include image field
             $nestedData['name'] = $supplier->name;
             $nestedData['company_name'] = $supplier->company_name ?? '';
             $nestedData['email'] = $supplier->email ?? '';
