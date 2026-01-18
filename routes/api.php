@@ -366,7 +366,8 @@ Route::group(['middleware' => $middleware], function () {
                 // Customer-related routes for mobile app
                 Route::get('digital-items/customers/search', 'searchCustomers');
                 Route::get('digital-items/customer-groups', 'getCustomerGroups');
-                Route::post('digital-items/customers', 'createCustomer');
+                Route::post('digital-items/customers/create', 'createCustomer');
+                Route::post('digital-items/customers', 'createCustomer'); // Alias for compatibility
             });
         });
 });
