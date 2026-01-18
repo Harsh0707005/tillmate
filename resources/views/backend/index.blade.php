@@ -475,12 +475,18 @@
 
 /* Desktop View: Filter Toggle Styles */
 @media (min-width: 769px) {
+    .welcome-section-container {
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+    }
+
     .filter-toggle {
         flex-direction: row !important;
         justify-content: flex-end !important;
         align-items: center !important;
         gap: 12px !important;
-        width: 100% !important;
+        width: auto !important;
+        flex-shrink: 0 !important;
     }
 
     .filter-dropdown {
@@ -700,12 +706,165 @@
     /* Mobile: Stack welcome section elements vertically and full width */
     .welcome-section-container {
         flex-direction: column !important;
+        align-items: flex-start !important;
     }
 
-    .welcome-text-section,
-    .filter-dropdown {
+    .welcome-text-section {
         width: 100% !important;
         flex: 1 1 100% !important;
+    }
+
+    /* Book Setup Button Mobile Styles */
+    .book-setup-button-container {
+        width: 100% !important;
+        justify-content: flex-start !important;
+        margin-top: 12px !important;
+    }
+
+    #bookSetupBtn {
+        width: 100% !important;
+        justify-content: center !important;
+    }
+
+    /* Filter Toggle Mobile Styles */
+    .filter-toggle {
+        flex-direction: column !important;
+        width: 100% !important;
+        margin-top: 12px !important;
+    }
+
+    .filter-dropdown {
+        width: 100% !important;
+        min-width: 100% !important;
+    }
+
+    #warehouse-selector,
+    #date-range-selector {
+        width: 100% !important;
+    }
+
+    .custom-dropdown-menu {
+        width: 100% !important;
+        min-width: 100% !important;
+    }
+}
+
+/* Desktop: Book Setup Button Styles */
+@media (min-width: 769px) {
+    .book-setup-button-container {
+        flex-shrink: 0;
+    }
+
+    #bookSetupBtn:hover {
+        background: #1d5fd6 !important;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(45, 113, 248, 0.3);
+    }
+}
+
+/* Calendly Modal Mobile Optimization */
+@media (max-width: 768px) {
+    /* Full screen modal on mobile */
+    .calendly-modal-dialog {
+        margin: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        height: 100vh !important;
+        max-height: 100vh !important;
+    }
+
+    .calendly-modal-content {
+        border-radius: 0 !important;
+        height: 100vh !important;
+        max-height: 100vh !important;
+        display: flex !important;
+        flex-direction: column !important;
+        margin: 0 !important;
+    }
+
+    .calendly-modal-header {
+        padding: 15px 15px 0 15px !important;
+        flex-shrink: 0 !important;
+        position: relative !important;
+    }
+
+    .calendly-close-btn {
+        right: 10px !important;
+        top: 10px !important;
+        font-size: 2rem !important;
+        padding: 0.5rem !important;
+        opacity: 0.9 !important;
+        z-index: 1051 !important;
+        width: 44px !important;
+        height: 44px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: rgba(255, 255, 255, 0.9) !important;
+        border-radius: 50% !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .calendly-close-btn:hover,
+    .calendly-close-btn:focus {
+        opacity: 1 !important;
+        background: rgba(255, 255, 255, 1) !important;
+    }
+
+    .calendly-modal-body {
+        padding: 5px !important;
+        flex: 1 1 auto !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+        min-height: 0 !important;
+    }
+
+    .calendly-inline-widget {
+        min-width: 100% !important;
+        width: 100% !important;
+        height: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+    }
+
+    /* Ensure Calendly iframe is responsive */
+    .calendly-inline-widget iframe {
+        height: 100% !important;
+        width: 100% !important;
+        min-height: 500px !important;
+    }
+
+    /* Prevent body scroll when modal is open */
+    body.modal-open {
+        overflow: hidden !important;
+        position: fixed !important;
+        width: 100% !important;
+    }
+
+    /* Modal backdrop optimization */
+    .modal-backdrop {
+        background-color: rgba(0, 0, 0, 0.5) !important;
+    }
+}
+
+/* Desktop Calendly Modal Styles */
+@media (min-width: 769px) {
+    .calendly-modal-dialog {
+        max-width: 900px !important;
+    }
+
+    .calendly-modal-content {
+        max-height: 90vh !important;
+    }
+
+    .calendly-modal-body {
+        max-height: calc(90vh - 80px) !important;
+        overflow-y: auto !important;
+    }
+
+    .calendly-inline-widget {
+        height: 700px !important;
     }
 }
 
@@ -1161,8 +1320,8 @@ nav.navbar .badge.notification-number {
           @endif
           
           <div class="col-md-12" id="welcomeSection" @if(isset($showQuickSetup) && $showQuickSetup && !isset($_COOKIE['quickSetupHidden'])) style="display: none;" @endif>
-            <div class="welcome-section-container" style="display: flex; flex-direction: row; gap: 20px; padding: 20px; align-items: flex-start; justify-content: center;">
-              <div class="welcome-text-section" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; width: 100%;">
+            <div class="welcome-section-container" style="display: flex; flex-direction: row; gap: 20px; padding: 20px; align-items: center; justify-content: flex-start; flex-wrap: wrap;">
+              <div class="welcome-text-section" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; flex: 1 1 0; min-width: 200px;">
                 <h3 class="welcome-heading" style="color: #030712; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 28px; font-weight: 500; line-height: 1.2; letter-spacing: -0.56px; margin: 0; text-transform: capitalize;">
                   Welcome back, {{ explode(' ', Auth::user()->name)[0] }}!
                 </h3>
@@ -1171,15 +1330,22 @@ nav.navbar .badge.notification-number {
                 </div>
               </div>
               
+              <!-- Book a Setup Button -->
+              <div class="book-setup-button-container" style="display: flex; align-items: center; flex-shrink: 0;">
+                <div id="bookSetupBtn" style="padding-left: 24px; padding-right: 24px; padding-top: 12px; padding-bottom: 12px; background: #2D71F8; border-radius: 10px; border: none; justify-content: center; align-items: center; gap: 8px; display: inline-flex; cursor: pointer; transition: all 0.2s ease; white-space: nowrap;">
+                  <div style="color: white; font-size: 14px; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-weight: 500; line-height: 20px; word-wrap: break-word;">Book a Setup</div>
+                </div>
+              </div>
+              
               @php
                 $revenue_profit_summary = $role_has_permissions_list->where('name', 'revenue_profit_summary')->first();
               @endphp
               @if($revenue_profit_summary)
-              <div class="filter-toggle" style="display: flex; flex-direction: column; gap: 6px; align-self: stretch; width: 100%; background: transparent; border-radius: 0px !important;">
+              <div class="filter-toggle" style="display: flex; flex-direction: row; gap: 12px; align-items: center; background: transparent; border-radius: 0px !important; flex-shrink: 0;">
               @if (\Auth::user()->role_id <= 2)
               <!-- Custom Warehouse Selector -->
-              <div class="dropdown filter-dropdown" style="width: 100%;">
-                <div id="warehouse-selector" data-toggle="dropdown" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0px 1px 1.5px 0px rgba(44, 54, 53, 0.03); cursor: pointer; width: 100%;">
+              <div class="dropdown filter-dropdown" style="width: auto; min-width: 200px;">
+                <div id="warehouse-selector" data-toggle="dropdown" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0px 1px 1.5px 0px rgba(44, 54, 53, 0.03); cursor: pointer; white-space: nowrap;">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
@@ -1191,7 +1357,7 @@ nav.navbar .badge.notification-number {
                     <path d="M8 10L12 14L16 10" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </div>
-                <div class="dropdown-menu custom-dropdown-menu" style="border-radius: 12px; border: 1px solid #E5E7EB; box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.08); padding: 8px; width: 100%; margin-top: 8px;">
+                <div class="dropdown-menu custom-dropdown-menu" style="border-radius: 12px; border: 1px solid #E5E7EB; box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.08); padding: 8px; width: auto; min-width: 200px; margin-top: 8px;">
                   <button class="dropdown-item warehouse-option active" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 14px; font-weight: 500; background-color: #F3F4F6; color: #2D71F8; transition: all 0.2s;" data-value="0">
                     {{__('db.All Warehouse')}}
                   </button>
@@ -1206,8 +1372,8 @@ nav.navbar .badge.notification-number {
               @endif
 
               <!-- Custom Date Range Selector -->
-              <div class="dropdown filter-dropdown" style="width: 100%;">
-                <div id="date-range-selector" data-toggle="dropdown" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0px 1px 1.5px 0px rgba(44, 54, 53, 0.03); cursor: pointer; width: 100%;">
+              <div class="dropdown filter-dropdown" style="width: auto; min-width: 200px;">
+                <div id="date-range-selector" data-toggle="dropdown" style="display: flex; height: 48px; padding: 8px 12px; align-items: center; gap: 8px; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFF; box-shadow: 0px 1px 1.5px 0px rgba(44, 54, 53, 0.03); cursor: pointer; white-space: nowrap;">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                     <path d="M6.25278 2.50098V5.00202" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                     <path d="M13.7567 2.50098V5.00202" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1221,7 +1387,7 @@ nav.navbar .badge.notification-number {
                     <path d="M8 10L12 14L16 10" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </div>
-                <div class="dropdown-menu custom-dropdown-menu" style="border-radius: 12px; border: 1px solid #E5E7EB; box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.08); padding: 8px; width: 100%; margin-top: 8px;">
+                <div class="dropdown-menu custom-dropdown-menu" style="border-radius: 12px; border: 1px solid #E5E7EB; box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.08); padding: 8px; width: auto; min-width: 200px; margin-top: 8px;">
                   <button class="dropdown-item date-btn" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 14px; font-weight: 400; color: #030712; transition: all 0.2s;" data-start_date="{{date('Y-m-d')}}" data-end_date="{{date('Y-m-d')}}">
                     {{__('db.Today')}}
                   </button>
@@ -2202,6 +2368,26 @@ nav.navbar .badge.notification-number {
       </section>
       @endif {{-- End trial expired check - closes @else from trial expired message --}}
 
+      <!-- Calendly Meeting Modal -->
+      <div id="calendlyModal" class="modal fade" tabindex="-1" aria-labelledby="calendlyModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-lg modal-dialog-centered calendly-modal-dialog">
+              <div class="modal-content calendly-modal-content" style="border-radius: 16px; border: none;">
+                  <div class="modal-header calendly-modal-header" style="border-bottom: none; padding: 20px 20px 0 20px;">
+                      <button type="button" class="close position-absolute calendly-close-btn" data-bs-dismiss="modal" data-dismiss="modal" aria-label="Close" style="right: 20px; top: 20px; z-index: 10; font-size: 2rem; line-height: 1; padding: 0 0.5rem; opacity: 0.6; background: none; border: none;">
+                          <span aria-hidden="true">&times;</span>
+                      </button>
+                  </div>
+                  <div class="modal-body calendly-modal-body" style="padding: 20px;">
+                      <!-- Calendly inline widget begin -->
+                      <div class="calendly-inline-widget" data-url="https://calendly.com/hello-usetillmate" style="min-width:320px;height:700px;"></div>
+                      <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+                      <!-- Calendly inline widget end -->
+                  </div>
+              </div>
+          </div>
+      </div>
+      <!-- end Calendly Meeting Modal -->
+
 @endsection
 
 @push('scripts')
@@ -2849,6 +3035,52 @@ nav.navbar .badge.notification-number {
         if (banner && localStorage.getItem('trialBannerDismissed') === 'true') {
             banner.style.display = 'none';
         }
+    });
+
+    // Book a Setup button click handler
+    $(document).ready(function() {
+        const bookSetupBtn = document.getElementById('bookSetupBtn');
+        if (bookSetupBtn) {
+            bookSetupBtn.addEventListener('click', function() {
+                $('#calendlyModal').modal('show');
+            });
+        }
+
+        // Mobile modal optimization - prevent body scroll when modal is open
+        $('#calendlyModal').on('show.bs.modal', function() {
+            if (window.innerWidth <= 768) {
+                $('body').addClass('modal-open-mobile');
+                // Store current scroll position
+                var scrollY = window.scrollY;
+                document.body.style.position = 'fixed';
+                document.body.style.top = `-${scrollY}px`;
+                document.body.style.width = '100%';
+            }
+        });
+
+        $('#calendlyModal').on('hidden.bs.modal', function() {
+            if (window.innerWidth <= 768) {
+                $('body').removeClass('modal-open-mobile');
+                // Restore scroll position
+                var scrollY = document.body.style.top;
+                document.body.style.position = '';
+                document.body.style.top = '';
+                document.body.style.width = '';
+                if (scrollY) {
+                    window.scrollTo(0, parseInt(scrollY || '0') * -1);
+                }
+            }
+        });
+
+        // Handle window resize
+        $(window).on('resize', function() {
+            if (window.innerWidth > 768) {
+                $('body').removeClass('modal-open-mobile');
+                document.body.style.position = '';
+                document.body.style.top = '';
+                document.body.style.width = '';
+            }
+        });
     });
 </script>
 @endpush
