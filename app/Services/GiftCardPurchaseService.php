@@ -168,6 +168,7 @@ class GiftCardPurchaseService
                         'recipient_email' => $data['recipientEmail'] ?? null,
                         'recipient_name' => $data['recipientName'] ?? null,
                         'correlation_id' => $correlationId,
+                        'customer_id' => $data['customer_id'] ?? null, // Link to customer for sales tracking
                     ],
                     'status' => 'completed',
                     'transaction_date' => now(),

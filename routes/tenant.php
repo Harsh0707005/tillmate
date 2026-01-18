@@ -163,6 +163,10 @@ Route::group(['middleware' => ['web', InitializeTenancyByDomain::class, PreventA
         Route::get('digital-items/topups', [\App\Http\Controllers\DigitalItemsController::class, 'getTopupProducts'])->name('digital-items.topups');
         Route::get('digital-items/topups/skus', [\App\Http\Controllers\DigitalItemsController::class, 'getTopupSkus'])->name('digital-items.topups-skus');
         Route::post('digital-items/topups/send', [\App\Http\Controllers\DigitalItemsController::class, 'sendTopup'])->name('digital-items.topups-send');
+        // Customer management for digital items (mobile app)
+        Route::get('digital-items/customers/search', [\App\Http\Controllers\DigitalItemsController::class, 'searchCustomers'])->name('digital-items.customers-search');
+        Route::get('digital-items/customer-groups', [\App\Http\Controllers\DigitalItemsController::class, 'getCustomerGroups'])->name('digital-items.customer-groups');
+        Route::post('digital-items/customers/create', [\App\Http\Controllers\DigitalItemsController::class, 'createCustomer'])->name('digital-items.customers-create');
 
         // Wholesale (physical marketplace) routes
         Route::get('wholesale', [\App\Http\Controllers\WholesaleController::class, 'index'])->name('wholesale.index');

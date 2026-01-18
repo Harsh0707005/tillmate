@@ -688,6 +688,7 @@ class DigitalItemsController extends Controller
             'maxValue' => 'required|numeric',
             'allowDecimal' => 'required|boolean',
             'currency' => 'nullable|string|max:10',
+            'customer_id' => 'nullable|integer|exists:customers,id',
         ]);
 
         $purchaseService = app(\App\Services\GiftCardPurchaseService::class);
@@ -703,6 +704,7 @@ class DigitalItemsController extends Controller
             'allowDecimal' => $validated['allowDecimal'],
             'currency' => $validated['currency'] ?? 'USD',
             'stripe_order_id' => $request->input('stripe_order_id'), // For inwallet payments
+            'customer_id' => $validated['customer_id'] ?? null, // Link to customer for sales tracking
         ]);
 
         if ($result['success']) {
@@ -714,6 +716,7 @@ class DigitalItemsController extends Controller
                     'new_balance' => $result['new_balance'],
                     'amount' => $result['amount'],
                     'recipient_email' => $result['recipient_email'],
+                    'customer_id' => $validated['customer_id'] ?? null,
                 ],
             ]);
         } else {
@@ -1094,8 +1097,140 @@ class DigitalItemsController extends Controller
             'faceValue' => $faceValue,
             'currencyCode' => $currencyCode,
         ]);
-        
+
         return $transformed;
+    }
+
+    /**
+     * Search customers by name or phone number (for mobile app autocomplete)
+     */
+    public function searchCustomers(Request $request)
+    {
+        $search = $request->get('search', '');
+
+        Log::info('[DigitalItems] searchCustomers', ['search' => $search]);
+
+        if (strlen($search) < 2) {
+            return response()->json([
+                'success' => true,
+                'customers' => [],
+            ]);
+        }
+
+        try {
+            $customers = Customer::where('is_active', true)
+                ->where(function ($query) use ($search) {
+                    $query->where('name', 'LIKE', "%{$search}%")
+                        ->orWhere('phone_number', 'LIKE', "%{$search}%")
+                        ->orWhere('email', 'LIKE', "%{$search}%");
+                })
+                ->limit(10)
+                ->get(['id', 'name', 'email', 'phone_number', 'customer_group_id']);
+
+            return response()->json([
+                'success' => true,
+                'customers' => $customers,
+            ]);
+        } catch (\Exception $e) {
+            Log::error('[DigitalItems] searchCustomers error', ['error' => $e->getMessage()]);
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to search customers',
+                'customers' => [],
+            ], 500);
+        }
+    }
+
+    /**
+     * Get customer groups (for mobile app customer creation)
+     */
+    public function getCustomerGroups(Request $request)
+    {
+        Log::info('[DigitalItems] getCustomerGroups');
+
+        try {
+            $groups = CustomerGroup::where('is_active', true)
+                ->get(['id', 'name']);
+
+            return response()->json([
+                'success' => true,
+                'customerGroups' => $groups,
+            ]);
+        } catch (\Exception $e) {
+            Log::error('[DigitalItems] getCustomerGroups error', ['error' => $e->getMessage()]);
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to load customer groups',
+                'customerGroups' => [],
+            ], 500);
+        }
+    }
+
+    /**
+     * Create a new customer (for mobile app)
+     */
+    public function createCustomer(Request $request)
+    {
+        Log::info('[DigitalItems] createCustomer', $request->all());
+
+        try {
+            // Validate request
+            $request->validate([
+                'customer_name' => 'required|string|max:255',
+                'phone_number' => 'required|string|max:255',
+                'customer_group_id' => 'required|integer|exists:customer_groups,id',
+                'email' => 'nullable|email|max:255',
+                'address' => 'nullable|string|max:500',
+                'city' => 'nullable|string|max:255',
+            ]);
+
+            // Check if phone number already exists
+            $existingCustomer = Customer::where('phone_number', $request->phone_number)
+                ->where('is_active', true)
+                ->first();
+
+            if ($existingCustomer) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'A customer with this phone number already exists',
+                ], 422);
+            }
+
+            // Create customer
+            $customer = Customer::create([
+                'name' => $request->customer_name,
+                'phone_number' => $request->phone_number,
+                'customer_group_id' => $request->customer_group_id,
+                'email' => $request->email,
+                'address' => $request->address,
+                'city' => $request->city,
+                'is_active' => true,
+            ]);
+
+            Log::info('[DigitalItems] Customer created', ['id' => $customer->id, 'name' => $customer->name]);
+
+            return response()->json([
+                'success' => true,
+                'id' => $customer->id,
+                'customer_id' => $customer->id,
+                'name' => $customer->name,
+                'email' => $customer->email,
+                'phone_number' => $customer->phone_number,
+                'customer_group_id' => $customer->customer_group_id,
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Validation failed',
+                'errors' => $e->errors(),
+            ], 422);
+        } catch (\Exception $e) {
+            Log::error('[DigitalItems] createCustomer error', ['error' => $e->getMessage()]);
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to create customer: ' . $e->getMessage(),
+            ], 500);
+        }
     }
 }
 
