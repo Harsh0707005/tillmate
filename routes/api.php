@@ -363,6 +363,10 @@ Route::group(['middleware' => $middleware], function () {
                 Route::get('digital-items/topups/skus', 'getTopupSkus');
                 Route::post('digital-items/purchase-gift-card', 'purchaseGiftCard');
                 Route::post('digital-items/topups/send', 'sendTopup');
+                // Customer-related routes for mobile app
+                Route::get('digital-items/customers/search', 'searchCustomers');
+                Route::get('digital-items/customer-groups', 'getCustomerGroups');
+                Route::post('digital-items/customers', 'createCustomer');
             });
         });
 });
