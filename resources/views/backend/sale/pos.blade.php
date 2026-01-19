@@ -1,3 +1,4 @@
+
 @extends('backend.layout.top-head')
 
 @push('css')
@@ -13884,35 +13885,166 @@ $(document).ready(function() {
         checkActionButtonsVisibility();
     });
     
+    // Helper function to find row by cart item
+    function findRowByCartItem($cartItem) {
+        // Method 1: Match by position/index (cart items and table rows should be in same order)
+        // Get all cart items from the container
+        var $cartContainer = $('#pos-cart-items');
+        var $allCartItems = $cartContainer.find('.pos-cart-item-modern, .pos-cart-item');
+        var itemIndex = $allCartItems.index($cartItem);
+        
+        if (itemIndex >= 0) {
+            var $rows = $('#tbody-id tr');
+            if (itemIndex < $rows.length) {
+                var $row = $rows.eq(itemIndex);
+                if ($row.length > 0) {
+                    return $row;
+                }
+            }
+        }
+        
+        // Method 2: Match by product name (fallback)
+        var productName = $cartItem.find('.pos-cart-item-name').text().trim();
+        if (productName) {
+            var $rows = $('#tbody-id tr');
+            var $matchedRow = null;
+            
+            $rows.each(function() {
+                var $row = $(this);
+                var rowProductName = $row.find('.product-title strong').first().text().trim() || 
+                                    $row.find('.product-title').text().trim() || 
+                                    $row.find('td:first').text().trim();
+                // Use includes for partial match in case of whitespace differences
+                if (rowProductName && (rowProductName === productName || rowProductName.includes(productName) || productName.includes(rowProductName))) {
+                    $matchedRow = $row;
+                    return false; // break
+                }
+            });
+            
+            if ($matchedRow) {
+                return $matchedRow;
+            }
+        }
+        
+        return null;
+    }
+    
     // ========== Quantity Controls ==========
     $(document).on('click', '.pos-qty-btn.minus-btn', function(e) {
         e.preventDefault();
         e.stopPropagation();
-        var rowIndex = parseInt($(this).data('row'), 10);
-        var $row = $('#tbody-id tr').eq(rowIndex);
-        if ($row.length === 0) {
-            // Fallback: try with table.order-list selector
-            $row = $('table.order-list tbody tr').eq(rowIndex);
+        
+        // Find the cart item container
+        var $cartItem = $(this).closest('.pos-cart-item-modern, .pos-cart-item');
+        var $row = null;
+        
+        // Try to find row by cart item first (more reliable)
+        if ($cartItem.length > 0) {
+            $row = findRowByCartItem($cartItem);
         }
-        if ($row.length === 0) return;
+        
+        // Fallback to index-based lookup
+        if (!$row || $row.length === 0) {
+            var rowIndex = parseInt($(this).data('row'), 10);
+            $row = $('#tbody-id tr').eq(rowIndex);
+            if ($row.length === 0) {
+                $row = $('table.order-list tbody tr').eq(rowIndex);
+            }
+        }
+        
+        if (!$row || $row.length === 0) return;
         
         // Check current quantity
         var $qtyInput = $row.find('.qty');
         if ($qtyInput.length === 0) return;
         var currentQty = parseFloat($qtyInput.val()) || 1;
         
-        // If quantity is 1, remove the item from cart
+        // If quantity is 1 or less, remove the item from cart
         if (currentQty <= 1) {
+            // Try to find and click the .ibtnDel button first (preferred method)
             var $deleteBtn = $row.find('.ibtnDel');
-            if ($deleteBtn.length) {
-                $deleteBtn.trigger('click');
-            } else {
-                // Fallback: remove the row directly
-                $row.remove();
-                if (typeof calculateTotal === 'function') {
-                    calculateTotal();
+            if ($deleteBtn.length > 0) {
+                // Use both native click and jQuery trigger to ensure it works
+                try {
+                    $deleteBtn[0].click();
+                } catch(err) {
+                    $deleteBtn.trigger('click');
                 }
+                setTimeout(updateModernCartDisplay, 200);
+                return;
             }
+            
+            // Fallback: manually perform deletion if button not found
+            var actualRowIndex = $row.index();
+            
+            // Play audio if available
+            try {
+                var audio = $("#mysoundclip2")[0];
+                if (audio) audio.play();
+            } catch(e) {}
+            
+            // Get quantity before removal
+            var qty = $row.find('.qty').val();
+            
+            // Call checkDiscount if function exists
+            if (typeof checkDiscount === 'function') {
+                checkDiscount(qty, false);
+            }
+            
+            // Clean up arrays (same logic as .ibtnDel handler)
+            if (typeof product_price !== 'undefined') {
+                product_price.splice(actualRowIndex, 1);
+            }
+            if (typeof wholesale_price !== 'undefined') {
+                wholesale_price.splice(actualRowIndex, 1);
+            }
+            if (typeof product_discount !== 'undefined') {
+                product_discount.splice(actualRowIndex, 1);
+            }
+            if (typeof tax_rate !== 'undefined') {
+                tax_rate.splice(actualRowIndex, 1);
+            }
+            if (typeof tax_name !== 'undefined') {
+                tax_name.splice(actualRowIndex, 1);
+            }
+            if (typeof tax_method !== 'undefined') {
+                tax_method.splice(actualRowIndex, 1);
+            }
+            if (typeof unit_name !== 'undefined') {
+                unit_name.splice(actualRowIndex, 1);
+            }
+            if (typeof unit_operator !== 'undefined') {
+                unit_operator.splice(actualRowIndex, 1);
+            }
+            if (typeof unit_operation_value !== 'undefined') {
+                unit_operation_value.splice(actualRowIndex, 1);
+            }
+            if (typeof is_imei !== 'undefined') {
+                is_imei.splice(actualRowIndex, 1);
+            }
+            if (typeof is_variant !== 'undefined') {
+                is_variant.splice(actualRowIndex, 1);
+            }
+            if (typeof gift_card_amount !== 'undefined') {
+                gift_card_amount.splice(actualRowIndex, 1);
+            }
+            if (typeof gift_card_expense !== 'undefined') {
+                gift_card_expense.splice(actualRowIndex, 1);
+            }
+            
+            // Update global rowindex variable if it exists
+            if (typeof rowindex !== 'undefined') {
+                rowindex = actualRowIndex;
+            }
+            
+            // Remove the row
+            $row.remove();
+            
+            // Recalculate totals
+            if (typeof calculateTotal === 'function') {
+                calculateTotal();
+            }
+            
             setTimeout(updateModernCartDisplay, 200);
             return;
         }
@@ -13932,13 +14064,26 @@ $(document).ready(function() {
     $(document).on('click', '.pos-qty-btn.plus-btn', function(e) {
         e.preventDefault();
         e.stopPropagation();
-        var rowIndex = parseInt($(this).data('row'), 10);
-        var $row = $('#tbody-id tr').eq(rowIndex);
-        if ($row.length === 0) {
-            // Fallback: try with table.order-list selector
-            $row = $('table.order-list tbody tr').eq(rowIndex);
+        
+        // Find the cart item container
+        var $cartItem = $(this).closest('.pos-cart-item-modern, .pos-cart-item');
+        var $row = null;
+        
+        // Try to find row by cart item first (more reliable)
+        if ($cartItem.length > 0) {
+            $row = findRowByCartItem($cartItem);
         }
-        if ($row.length === 0) return;
+        
+        // Fallback to index-based lookup
+        if (!$row || $row.length === 0) {
+            var rowIndex = parseInt($(this).data('row'), 10);
+            $row = $('#tbody-id tr').eq(rowIndex);
+            if ($row.length === 0) {
+                $row = $('table.order-list tbody tr').eq(rowIndex);
+            }
+        }
+        
+        if (!$row || $row.length === 0) return;
         
         // Trigger the existing plus button to ensure all logic runs (variants, discounts, etc.)
         var $plusBtn = $row.find('.plus');
@@ -13956,30 +14101,106 @@ $(document).ready(function() {
     });
     
     // ========== Remove Item ==========
-    $(document).on('click', '.pos-cart-item-remove.remove-btn', function(e) {
+    $(document).on('click', '.pos-cart-item-remove, .remove-btn', function(e) {
         e.preventDefault();
         e.stopPropagation();
-        var rowIndex = parseInt($(this).data('row'), 10);
-        var $row = $('#tbody-id tr').eq(rowIndex);
-        if ($row.length === 0) {
-            // Fallback: try with table.order-list selector
-            $row = $('table.order-list tbody tr').eq(rowIndex);
-        }
-        if ($row.length === 0) return;
         
-        var $deleteBtn = $row.find('.ibtnDel');
-        if ($deleteBtn.length) {
-            $deleteBtn.trigger('click');
-            // Update the modern cart display after removal
-            setTimeout(updateModernCartDisplay, 200);
-        } else {
-            // Fallback: remove the row directly
-            $row.remove();
-            if (typeof calculateTotal === 'function') {
-                calculateTotal();
-            }
-            setTimeout(updateModernCartDisplay, 100);
+        // Find the cart item container (same approach as minus button)
+        var $cartItem = $(this).closest('.pos-cart-item-modern, .pos-cart-item');
+        var $row = null;
+        
+        // Try to find row by cart item first (more reliable)
+        if ($cartItem.length > 0) {
+            $row = findRowByCartItem($cartItem);
         }
+        
+        // Fallback to index-based lookup
+        if (!$row || $row.length === 0) {
+            var rowIndex = parseInt($(this).data('row'), 10);
+            $row = $('#tbody-id tr').eq(rowIndex);
+            if ($row.length === 0) {
+                $row = $('table.order-list tbody tr').eq(rowIndex);
+            }
+        }
+        
+        if (!$row || $row.length === 0) return;
+        
+        // Get the actual row index for array operations
+        var actualRowIndex = $row.index();
+        
+        // Directly perform deletion (same approach as minus button when qty <= 1)
+        // This is more reliable than trying to trigger the .ibtnDel button click
+        
+        // Play audio if available
+        try {
+            var audio = $("#mysoundclip2")[0];
+            if (audio) audio.play();
+        } catch(e) {}
+        
+        // Get quantity before removal
+        var qty = $row.find('.qty').val();
+        
+        // Call checkDiscount if function exists
+        if (typeof checkDiscount === 'function') {
+            checkDiscount(qty, false);
+        }
+        
+        // Clean up arrays (same logic as .ibtnDel handler)
+        if (typeof product_price !== 'undefined') {
+            product_price.splice(actualRowIndex, 1);
+        }
+        if (typeof wholesale_price !== 'undefined') {
+            wholesale_price.splice(actualRowIndex, 1);
+        }
+        if (typeof product_discount !== 'undefined') {
+            product_discount.splice(actualRowIndex, 1);
+        }
+        if (typeof tax_rate !== 'undefined') {
+            tax_rate.splice(actualRowIndex, 1);
+        }
+        if (typeof tax_name !== 'undefined') {
+            tax_name.splice(actualRowIndex, 1);
+        }
+        if (typeof tax_method !== 'undefined') {
+            tax_method.splice(actualRowIndex, 1);
+        }
+        if (typeof unit_name !== 'undefined') {
+            unit_name.splice(actualRowIndex, 1);
+        }
+        if (typeof unit_operator !== 'undefined') {
+            unit_operator.splice(actualRowIndex, 1);
+        }
+        if (typeof unit_operation_value !== 'undefined') {
+            unit_operation_value.splice(actualRowIndex, 1);
+        }
+        if (typeof is_imei !== 'undefined') {
+            is_imei.splice(actualRowIndex, 1);
+        }
+        if (typeof is_variant !== 'undefined') {
+            is_variant.splice(actualRowIndex, 1);
+        }
+        if (typeof gift_card_amount !== 'undefined') {
+            gift_card_amount.splice(actualRowIndex, 1);
+        }
+        if (typeof gift_card_expense !== 'undefined') {
+            gift_card_expense.splice(actualRowIndex, 1);
+        }
+        
+        // Update global rowindex variable if it exists
+        if (typeof rowindex !== 'undefined') {
+            rowindex = actualRowIndex;
+        }
+        
+        // Remove the row
+        $row.remove();
+        
+        // Recalculate totals
+        if (typeof calculateTotal === 'function') {
+            calculateTotal();
+        }
+        
+        // Update the modern cart display after removal
+        setTimeout(updateModernCartDisplay, 200);
     });
     
     // ========== Order Number Update ==========
