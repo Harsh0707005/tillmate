@@ -85,31 +85,14 @@
                                 <h4 class="sale-filter-section-title">Filter by Location</h4>
                             </div>
                             <div class="sale-filter-location-wrapper">
-                                <div class="sale-filter-location-badges" id="sale-filter-location-badges">
-                                    @if($warehouse_id == 0)
-                                        <span class="sale-filter-location-badge" data-value="0">
-                                            <span class="sale-filter-badge-text">{{__('db.All Warehouse')}}</span>
-                                            <span class="sale-filter-badge-close">×</span>
-                                        </span>
-                                    @else
-                                        @foreach($lims_warehouse_list as $warehouse)
-                                            @if($warehouse->id == $warehouse_id)
-                                                <span class="sale-filter-location-badge" data-value="{{$warehouse->id}}">
-                                                    <span class="sale-filter-badge-text">{{$warehouse->name}}</span>
-                                                    <span class="sale-filter-badge-close">×</span>
-                                                </span>
-                                        @endif
-                                        @endforeach
-                                    @endif
-                                </div>
-                                <select id="sale-filter-warehouse-id" name="warehouse_id" class="selectpicker form-control sale-filter-warehouse-select" data-live-search="true" data-live-search-style="begins" style="display: none;">
+                                <select id="sale-filter-warehouse-id" name="warehouse_id" class="form-control sale-filter-warehouse-select">
                                     <option value="0" @if($warehouse_id == 0) selected @endif>{{__('db.All Warehouse')}}</option>
-                                @foreach($lims_warehouse_list as $warehouse)
+                                    @foreach($lims_warehouse_list as $warehouse)
                                         <option value="{{$warehouse->id}}" @if($warehouse->id == $warehouse_id) selected @endif>{{$warehouse->name}}</option>
-                                @endforeach
-                            </select>
+                                    @endforeach
+                                </select>
+                            </div>
                         </div>
-                    </div>
 
                         <!-- Filter by Status Section -->
                         <div class="sale-filter-section">
@@ -1841,60 +1824,23 @@
         width: 100%;
     }
 
-    /* Filter Location Badges Container */
-    .sale-filter-location-badges {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        width: 100%;
-        min-height: 40px;
-        padding: 8px 12px;
-        border-radius: 10px;
-        border: 1px solid var(--Greyscale-100, #E5E7EB);
-        background: var(--Greyscale-0, #FFF);
-        cursor: pointer;
-        align-self: stretch;
-    }
-
-    /* Filter Location Badge */
-    .sale-filter-location-badge {
-        display: flex;
-        padding: 4px 8px;
-        align-items: center;
-        gap: 8px;
-        border-radius: 6px;
-        border: 1px solid var(--Greyscale-50, #F3F4F6);
-        background: var(--Greyscale-0, #FFF);
-        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
-    }
-
-    .sale-filter-badge-text {
-        color: var(--Greyscale-900, #030712);
-        text-align: center;
-        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 12px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: 150%;
-        letter-spacing: -0.12px;
-    }
-
-    .sale-filter-badge-close {
-        color: var(--Greyscale-600, #4B5563);
-        cursor: pointer;
-        font-size: 16px;
-        line-height: 1;
-        padding-left: 4px;
-        transition: color 0.2s ease;
-    }
-
-    .sale-filter-badge-close:hover {
-        color: var(--Greyscale-900, #030712);
-    }
-
-    /* Filter Warehouse Select - Hidden */
+    /* Filter Warehouse Select */
     .sale-filter-warehouse-select {
-        display: none !important;
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid #E5E7EB;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: Geist, sans-serif;
+        color: #030712;
+        background: #FFF;
+        cursor: pointer;
+    }
+    
+    .sale-filter-warehouse-select:focus {
+        outline: none;
+        border-color: #2D71F8;
+        box-shadow: 0 0 0 3px rgba(45, 113, 248, 0.1);
     }
 
     /* Filter Status Wrapper */
@@ -5063,6 +5009,12 @@
         });
     }
 
+    // Initialize warehouse selectpicker in filter dropdown
+    $('#sale-filter-warehouse-id').selectpicker({
+        liveSearch: true,
+        liveSearchStyle: 'begins'
+    });
+
     // Sale Navigation Dropdown Functionality
     $(document).on('click', '#sale-filter-btn', function(e) {
         e.stopPropagation();
@@ -5086,6 +5038,12 @@
     });
 
     $(document).on('click', function(e) {
+        // Don't close if clicking inside filter container
+        if ($(e.target).closest('.sale-filter-container').length) {
+            return;
+        }
+        
+        // Close dropdowns when clicking outside
         if (!$(e.target).closest('.sale-filter-container').length) {
             $('.sale-filter-dropdown').removeClass('show');
         }
@@ -5094,44 +5052,6 @@
         }
         if (!$(e.target).closest('.sale-export-container').length) {
             $('.sale-export-dropdown').removeClass('show');
-        }
-    });
-
-    // Filter Badge Close Functionality
-    $(document).on('click', '.sale-filter-badge-close', function(e) {
-        e.stopPropagation();
-        
-        var badge = $(this).closest('.sale-filter-location-badge');
-        var value = badge.data('value');
-
-        // Update the select to "All Warehouse"
-        $('#sale-filter-warehouse-id').val('0');
-        $('#sale-filter-warehouse-id').selectpicker('refresh');
-
-        // Update badges
-        $('.sale-filter-location-badges').empty();
-        $('.sale-filter-location-badges').append('<span class="sale-filter-location-badge" data-value="0"><span class="sale-filter-badge-text">All Warehouse</span><span class="sale-filter-badge-close">×</span></span>');
-    });
-
-    // Click on badges container to show warehouse dropdown
-    $(document).on('click', '.sale-filter-location-badges', function(e) {
-        if (!$(e.target).hasClass('sale-filter-badge-close') && !$(e.target).closest('.sale-filter-badge-close').length) {
-            $('#sale-filter-warehouse-id').selectpicker('toggle');
-        }
-    });
-
-    // Warehouse Select Change
-    $(document).on('change', '#sale-filter-warehouse-id', function() {
-        var selectedValue = $(this).val();
-        var badgesContainer = $('.sale-filter-location-badges');
-
-        badgesContainer.empty();
-
-        if (selectedValue && selectedValue != '0') {
-            var optionText = $('#sale-filter-warehouse-id option[value="' + selectedValue + '"]').text();
-            badgesContainer.append('<span class="sale-filter-location-badge" data-value="' + selectedValue + '"><span class="sale-filter-badge-text">' + optionText + '</span><span class="sale-filter-badge-close">×</span></span>');
-        } else {
-            badgesContainer.append('<span class="sale-filter-location-badge" data-value="0"><span class="sale-filter-badge-text">All Warehouse</span><span class="sale-filter-badge-close">×</span></span>');
         }
     });
 
@@ -6138,8 +6058,7 @@
             }
         },
         initComplete: function() {
-            // Initialize select pickers for filter dropdown
-            $('#sale-filter-warehouse-id').selectpicker();
+            // Initialize select pickers for filter dropdown (warehouse already initialized above)
             $('#sale-status').selectpicker();
             $('#payment-status').selectpicker();
             $('#payment-method').selectpicker();
@@ -6158,17 +6077,6 @@
 
             // Refresh all select pickers
             $('.selectpicker').selectpicker('refresh');
-
-            // Initialize warehouse badges based on current warehouse_id
-            var badgesContainer = $('.sale-filter-location-badges');
-            badgesContainer.empty();
-            
-            if (warehouse_id && warehouse_id != 0) {
-                var optionText = $('#sale-filter-warehouse-id option[value="' + warehouse_id + '"]').text();
-                badgesContainer.append('<span class="sale-filter-location-badge" data-value="' + warehouse_id + '"><span class="sale-filter-badge-text">' + optionText + '</span><span class="sale-filter-badge-close">×</span></span>');
-            } else {
-                badgesContainer.append('<span class="sale-filter-location-badge" data-value="0"><span class="sale-filter-badge-text">All Warehouse</span><span class="sale-filter-badge-close">×</span></span>');
-            }
 
             // Initialize show row options and sync with DataTables column visibility
             var table = $('#sale-table').DataTable();
