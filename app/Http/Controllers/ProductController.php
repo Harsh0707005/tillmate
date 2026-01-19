@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use DB;
 use Auth;
 use File;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Schema;
+use App\Models\Language;
 use DNS1D;
 use Exception;
 use Keygen\Keygen;
@@ -1164,14 +1167,76 @@ class ProductController extends Controller
             $noOfVariantValue = 0;
             $custom_fields = CustomField::where('belongs_to', 'product')->get();
 
-            $general_setting = DB::table('general_settings')->select('modules')->first();
+            $general_setting = DB::table('general_settings')->first();
+            $theme = isset($_COOKIE['theme']) ? $_COOKIE['theme'] : 'light';
+            
+            // Get subdomain (normally shared by middleware)
+            $subdomain = config('database.connections.saleprosaas_landlord') ? $this->getTenantId() : null;
+            
+            // Get role_has_permissions_list for sidebar (normally shared by middleware)
+            $role_has_permissions_list = Cache::remember('role_has_permissions_list'.Auth::user()->role_id, 60*60*24*365, function () {
+                return DB::table('permissions')->join('role_has_permissions', 'permissions.id', '=', 'role_has_permissions.permission_id')->where('role_id', Auth::user()->role_id)->select('permissions.name')->get();
+            });
+            
+            // Get alert_product and dso_alert_product_no (normally shared by middleware)
+            $alert_product = DB::table('products')->where('is_active', true)->whereColumn('alert_quantity', '>', 'qty')->count();
+            $dso_alert_product = DB::table('dso_alerts')->select('number_of_products')->whereDate('created_at', date("Y-m-d"))->first();
+            $dso_alert_product_no = $dso_alert_product ? $dso_alert_product->number_of_products : 0;
+            
+            // Get currency (normally shared by middleware)
+            $currency = Cache::remember('currency', 60*60*24*365, function () {
+                $settingData = DB::table('general_settings')->select('currency')->latest()->first();
+                if ($settingData && $settingData->currency) {
+                    $foundCurrency = \App\Models\Currency::find($settingData->currency);
+                    if ($foundCurrency) {
+                        return $foundCurrency;
+                    }
+                }
+                // Default to JMD if no currency is found
+                $jmdCurrency = \App\Models\Currency::where('code', 'JMD')->first();
+                if ($jmdCurrency) {
+                    return $jmdCurrency;
+                }
+                // If JMD doesn't exist, create a default JMD currency
+                return \App\Models\Currency::create([
+                    'name' => 'Jamaican Dollar',
+                    'code' => 'JMD',
+                    'exchange_rate' => 1.0,
+                    'is_active' => 1,
+                ]);
+            });
+            
+            // Get user role and permissions (normally shared by middleware)
+            $role = Cache::remember('user_role', 60*60*24*365, function () {
+                return DB::table('roles')->find(Auth::user()->role_id);
+            });
+            $permission_list = Cache::remember('permissions', 60*60*24*365, function () {
+                return DB::table('permissions')->get();
+            });
+            $role_has_permissions = Cache::remember('role_has_permissions', 60*60*24*365, function () {
+                return DB::table('role_has_permissions')->where('role_id', Auth::user()->role_id)->get();
+            });
+            
+            // Get categories_list (normally shared by middleware)
+            $categories_list = Cache::remember('category_list', 60*60*24*365, function () {
+                return DB::table('categories')->where('is_active', true)->get();
+            });
+            
+            // Get languages (normally shared by middleware via View::composer)
+            $languages = Cache::rememberForever('languages_list', function () {
+                if (Schema::hasTable('languages')) {
+                    return Language::select('id', 'name')->orderBy('name')->get();
+                } else {
+                    return collect();
+                }
+            });
+            
             if(in_array('ecommerce', explode(',',$general_setting->modules))) {
                 $product_arr = $lims_product_data->related_products ? explode(',',$lims_product_data->related_products) : [];
                 $related_products = !empty($product_arr) ? DB::table('products')->whereIn('id',$product_arr)->get() : collect();
-                return view('backend.product.edit',compact('related_products','lims_product_list_without_variant', 'lims_product_list_with_variant', 'lims_brand_list', 'lims_category_list', 'lims_unit_list', 'lims_tax_list', 'lims_product_data', 'lims_product_variant_data', 'lims_warehouse_list', 'noOfVariantValue', 'custom_fields'));
+                return view('backend.product.edit',compact('general_setting', 'theme', 'subdomain', 'currency', 'role', 'permission_list', 'role_has_permissions', 'role_has_permissions_list', 'alert_product', 'dso_alert_product_no', 'categories_list', 'languages', 'related_products','lims_product_list_without_variant', 'lims_product_list_with_variant', 'lims_brand_list', 'lims_category_list', 'lims_unit_list', 'lims_tax_list', 'lims_product_data', 'lims_product_variant_data', 'lims_warehouse_list', 'noOfVariantValue', 'custom_fields'));
             }
 
-            $general_setting = DB::table('general_settings')->select('modules')->first();
             if(in_array('restaurant',explode(',',$general_setting->modules))){
                 $kitchen_list = DB::table('kitchens')->where('is_active',1)->get();
                 $menu_type_list = DB::table('menu_type')->where('is_active',1)->get();
@@ -1182,9 +1247,9 @@ class ProductController extends Controller
                 $extra_arr = explode(',',$lims_product_data->extras);
                 $extras = DB::table('products')->whereIn('id',$extra_arr)->get();
 
-                return view('backend.product.edit',compact('kitchen_list','menu_type_list','related_products','extras','lims_product_list_without_variant', 'lims_product_list_with_variant', 'lims_brand_list', 'lims_category_list', 'lims_unit_list', 'lims_tax_list', 'lims_product_data', 'lims_product_variant_data', 'lims_warehouse_list', 'noOfVariantValue', 'custom_fields'));
+                return view('backend.product.edit',compact('general_setting', 'theme', 'subdomain', 'currency', 'role', 'permission_list', 'role_has_permissions', 'role_has_permissions_list', 'alert_product', 'dso_alert_product_no', 'categories_list', 'languages', 'kitchen_list','menu_type_list','related_products','extras','lims_product_list_without_variant', 'lims_product_list_with_variant', 'lims_brand_list', 'lims_category_list', 'lims_unit_list', 'lims_tax_list', 'lims_product_data', 'lims_product_variant_data', 'lims_warehouse_list', 'noOfVariantValue', 'custom_fields'));
             }
-            return view('backend.product.edit',compact('lims_product_list_without_variant', 'lims_product_list_with_variant', 'lims_brand_list', 'lims_category_list', 'lims_unit_list', 'lims_tax_list', 'lims_product_data', 'lims_product_variant_data', 'lims_warehouse_list', 'noOfVariantValue', 'custom_fields'));
+            return view('backend.product.edit',compact('general_setting', 'theme', 'subdomain', 'currency', 'role', 'permission_list', 'role_has_permissions', 'role_has_permissions_list', 'alert_product', 'dso_alert_product_no', 'categories_list', 'languages', 'lims_product_list_without_variant', 'lims_product_list_with_variant', 'lims_brand_list', 'lims_category_list', 'lims_unit_list', 'lims_tax_list', 'lims_product_data', 'lims_product_variant_data', 'lims_warehouse_list', 'noOfVariantValue', 'custom_fields'));
         }
         else
             return redirect()->back()->with('not_permitted', __('db.Sorry! You are not allowed to access this module'));
