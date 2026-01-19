@@ -6676,10 +6676,10 @@ body, html {
 
                 <!-- Order Success Modal -->
                 <div id="order-success-modal" tabindex="-1" role="dialog" aria-labelledby="orderSuccessLabel" aria-hidden="true" class="modal fade text-left">
-                    <div role="document" class="modal-dialog" style="max-width: 620px;">
-                        <div class="modal-content" style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0; border-radius: 16px; background: var(--Greyscale-0, #FFF);">
+                    <div role="document" class="modal-dialog" style="max-width: 500px; margin: 1rem auto;">
+                        <div class="modal-content" style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0; border-radius: 12px; background: var(--Greyscale-0, #FFF); max-height: calc(100vh - 2rem); overflow: hidden;">
                             <!-- Header -->
-                            <div class="modal-header" style="display: flex; padding: 24px; justify-content: flex-end; align-items: center; gap: 10px; align-self: stretch;">
+                            <div class="modal-header" style="display: flex; padding: 16px 20px 12px 20px; justify-content: flex-end; align-items: center; gap: 10px; align-self: stretch; flex-shrink: 0;">
                                 <button type="button" data-dismiss="modal" aria-label="Close" class="close" style="width: 20px; height: 20px; aspect-ratio: 1/1; background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; opacity: 1;">
                                     <span aria-hidden="true">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -6691,59 +6691,59 @@ body, html {
                             </div>
 
                             <!-- Main Content -->
-                            <div class="modal-body" style="display: flex; padding: 0 48px 40px 48px; flex-direction: column; justify-content: center; align-items: center; gap: 32px; align-self: stretch;">
+                            <div class="modal-body" style="display: flex; padding: 0 32px 20px 32px; flex-direction: column; justify-content: center; align-items: center; gap: 16px; align-self: stretch; flex-shrink: 1; overflow-y: auto;">
                                 <!-- Success Icon -->
-                                <div style="display: flex; width: 80px; height: 80px; aspect-ratio: 1/1; justify-content: center; align-items: center;">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                                <div style="display: flex; width: 60px; height: 60px; aspect-ratio: 1/1; justify-content: center; align-items: center; flex-shrink: 0;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 80 80" fill="none">
                                         <path d="M39.9995 4.42676C43.5321 4.42676 46.1477 6.97033 48.2651 9.00488L49.187 9.87695C49.4912 10.1589 49.792 10.4287 50.0884 10.6758C50.6863 11.1743 51.2293 11.5493 51.7036 11.7451H51.7046C52.1301 11.9221 52.7357 12.0295 53.4771 12.0908C54.2104 12.1514 55.0242 12.1642 55.8491 12.1768C58.8472 12.2228 62.5606 12.2495 65.1558 14.8447C67.7509 17.4399 67.7777 21.1533 67.8237 24.1514C67.8363 24.9763 67.8491 25.7901 67.9097 26.5234C67.9633 27.1721 68.052 27.7168 68.1919 28.1279L68.2554 28.2959V28.2979C68.4512 28.7734 68.8263 29.3157 69.3247 29.9131C69.8188 30.5053 70.4025 31.1155 70.9946 31.7344C73.0288 33.8545 75.5737 36.4678 75.5737 40.001C75.5737 43.5336 73.0292 46.1482 70.9946 48.2656L70.9956 48.2666C70.4034 48.8855 69.8191 49.4969 69.3247 50.0898C68.8262 50.6877 68.4512 51.2307 68.2554 51.7051V51.7061C68.0784 52.1316 67.971 52.7371 67.9097 53.4785C67.8491 54.2119 67.8363 55.0256 67.8237 55.8506C67.7777 58.8486 67.7509 62.562 65.1558 65.1572C62.5606 67.7524 58.8472 67.7791 55.8491 67.8252C55.0242 67.8378 54.2104 67.8505 53.4771 67.9111C52.7357 67.9724 52.1301 68.0799 51.7046 68.2568H51.7026C51.2271 68.4527 50.6848 68.8278 50.0874 69.3262C49.495 69.8204 48.8841 70.4038 48.2651 70.9961C46.1451 73.0303 43.5326 75.5752 39.9995 75.5752C36.4669 75.5752 33.8513 73.0316 31.7339 70.9971L30.812 70.125C30.5079 69.8431 30.207 69.5733 29.9106 69.3262C29.3127 68.8277 28.7697 68.4527 28.2954 68.2568H28.2944C27.8689 68.0799 27.2633 67.9724 26.522 67.9111C25.7886 67.8505 24.9749 67.8378 24.1499 67.8252C21.1519 67.7791 17.4384 67.7524 14.8433 65.1572C12.2481 62.562 12.2214 58.8486 12.1753 55.8506C12.1627 55.0256 12.15 54.2119 12.0894 53.4785C12.0281 52.7371 11.9206 52.1316 11.7437 51.7061V51.7041C11.5478 51.2285 11.1727 50.6863 10.6743 50.0889C10.18 49.4963 9.59587 48.8858 9.00342 48.2666C6.96932 46.1466 4.42529 43.5338 4.42529 40.001C4.42529 36.4678 6.9697 33.8519 9.00439 31.7344C9.59629 31.1158 10.1802 30.5047 10.6743 29.9121C11.1728 29.3142 11.5478 28.7712 11.7437 28.2969V28.2959C11.9206 27.8704 12.0281 27.2648 12.0894 26.5234C12.15 25.7901 12.1627 24.9763 12.1753 24.1514V24.1484C12.2366 21.1561 12.248 17.44 14.8433 14.8447C17.4384 12.2495 21.1519 12.2228 24.1499 12.1768C24.9748 12.1642 25.7898 12.1514 26.5239 12.0908C27.2666 12.0295 27.8718 11.9225 28.2935 11.7461L28.2964 11.7451C28.7719 11.5493 29.3142 11.1742 29.9116 10.6758C30.504 10.1816 31.1139 9.59718 31.7329 9.00488C33.853 6.9707 36.4664 4.42676 39.9995 4.42676ZM52.4995 30.5742C52.2465 30.5742 51.996 30.6239 51.7622 30.7207C51.5284 30.8175 51.3161 30.9598 51.1372 31.1387L35.4058 46.873L34.9995 47.2793L34.5933 46.873L28.8618 41.1387C28.5005 40.7773 28.0105 40.5742 27.4995 40.5742C26.9885 40.5742 26.4986 40.7773 26.1372 41.1387C25.7759 41.5 25.5728 41.99 25.5728 42.501C25.5728 43.012 25.7759 43.5019 26.1372 43.8633L33.6372 51.3633L33.7778 51.4912C33.9238 51.6111 34.0871 51.7086 34.2622 51.7812C34.4959 51.8781 34.7465 51.9287 34.9995 51.9287C35.2525 51.9287 35.5031 51.8781 35.7368 51.7812C35.9705 51.6844 36.183 51.5423 36.3618 51.3633L53.8618 33.8633C54.0407 33.6844 54.183 33.4721 54.2798 33.2383C54.3766 33.0045 54.4263 32.754 54.4263 32.501C54.4263 32.248 54.3766 31.9974 54.2798 31.7637C54.183 31.5299 54.0407 31.3176 53.8618 31.1387C53.6829 30.9598 53.4706 30.8175 53.2368 30.7207C53.0031 30.6239 52.7525 30.5742 52.4995 30.5742Z" fill="#2D71F8" stroke="white" stroke-width="1.14914"/>
                                     </svg>
                                 </div>
 
                                 <!-- Title -->
-                                <h3 style="width: 342px; max-width: 100%; color: var(--Greyscale-900, #030712); text-align: center; font-family: Geist, sans-serif; font-size: 28px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.56px; margin: 0;">
+                                <h3 style="width: 100%; max-width: 100%; color: var(--Greyscale-900, #030712); text-align: center; font-family: Geist, sans-serif; font-size: 22px; font-style: normal; font-weight: 600; line-height: 120%; letter-spacing: -0.44px; margin: 0; flex-shrink: 0;">
                                     Order success
                                 </h3>
 
                                 <!-- Description -->
-                                <p style="width: 362px; max-width: 100%; color: var(--Greyscale-600, #364153); text-align: center; font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.16px; margin: 0;">
+                                <p style="width: 100%; max-width: 100%; color: var(--Greyscale-600, #364153); text-align: center; font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 400; line-height: 140%; letter-spacing: -0.14px; margin: 0; flex-shrink: 0;">
                                     The order has been successfully processed.
                                 </p>
 
                                 <!-- Summary Section -->
-                                <div style="display: flex; padding: 24px 0; flex-direction: column; align-items: flex-start; gap: 20px; align-self: stretch; border-top: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                <div style="display: flex; padding: 16px 0; flex-direction: column; align-items: flex-start; gap: 12px; align-self: stretch; border-top: 1px solid var(--Greyscale-100, #E5E7EB); flex-shrink: 0;">
                                     <!-- Order ID -->
                                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
-                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">
                                             Order ID
                                         </span>
-                                        <span id="success-order-id" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.18px;">
+                                        <span id="success-order-id" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 15px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.15px;">
                                             -
                                         </span>
                                     </div>
                                     <!-- Payment Method -->
                                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
-                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">
                                             Payment Method
                                         </span>
-                                        <span id="success-payment-method" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.18px;">
+                                        <span id="success-payment-method" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 15px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.15px;">
                                             -
                                         </span>
                                     </div>
                                     <!-- Payment Time -->
                                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
-                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">
                                             Payment Time
                                         </span>
-                                        <span id="success-payment-time" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.18px;">
+                                        <span id="success-payment-time" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 15px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.15px;">
                                             -
                                         </span>
                                     </div>
                                     <!-- Change (if applicable) -->
                                     <div id="success-change-row" style="display: none; justify-content: space-between; align-items: center; align-self: stretch;">
-                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                        <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">
                                             Change
                                         </span>
-                                        <span id="success-change" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.18px;">
+                                        <span id="success-change" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 15px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.15px;">
                                             $0.00
                                         </span>
                                     </div>
@@ -6751,9 +6751,9 @@ body, html {
                             </div>
 
                             <!-- Footer Buttons -->
-                            <div class="modal-footer" style="display: flex; padding: 24px; flex-direction: column; align-items: flex-start; gap: 12px; align-self: stretch;">
-                                <button type="button" id="print-receipt-btn" class="btn" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; align-self: stretch; border-radius: 12px; border-top: 1px solid var(--Stoke-Button, rgba(255, 255, 255, 0.30)); background: var(--Primary-500---Base, #2D71F8); box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05); cursor: pointer;">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20.008px; height: 20.008px; flex-shrink: 0;">
+                            <div class="modal-footer" style="display: flex; padding: 16px 20px; flex-direction: column; align-items: flex-start; gap: 10px; align-self: stretch; flex-shrink: 0; border-top: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                <button type="button" id="print-receipt-btn" class="btn" style="display: flex; height: 44px; padding: 0 20px; justify-content: center; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: none; background: var(--Primary-500---Base, #2D71F8); box-shadow: 0 0 0 1px #1F75F6, 0 0 0 2px #105AC9, 0 5px 2px 0 rgba(16, 24, 40, 0.05); cursor: pointer;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none" style="width: 18px; height: 18px; flex-shrink: 0;">
                                         <path d="M5.83545 6.66938V3.33466C5.83545 2.87423 6.2087 2.50098 6.66913 2.50098H13.3386C13.799 2.50098 14.1723 2.87423 14.1723 3.33466V6.66938" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                                         <path d="M5.8357 14.1721H4.16834C3.24748 14.1721 2.50098 13.4256 2.50098 12.5047V8.33631C2.50098 7.41545 3.24748 6.66895 4.16834 6.66895H15.8399C16.7607 6.66895 17.5072 7.41545 17.5072 8.33631V9.16999" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                                         <path d="M5.83545 9.17075H6.66913" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
@@ -6762,12 +6762,12 @@ body, html {
                                         <path d="M13.5054 13.5174H15.5896" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                                         <path d="M13.5029 15.661H15.5871" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                                     </svg>
-                                    <span style="color: var(--Greyscale-0, #FFF); text-align: center; font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                    <span style="color: var(--Greyscale-0, #FFF); text-align: center; font-family: Geist, sans-serif; font-size: 15px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.15px;">
                                         Print Receipt
                                     </span>
                                 </button>
-                                <button type="button" id="new-order-btn" class="btn" style="display: flex; height: 48px; padding: 0 24px; justify-content: center; align-items: center; gap: 8px; align-self: stretch; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset; cursor: pointer;">
-                                    <span style="color: var(--Greyscale-900, #030712); text-align: center; font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
+                                <button type="button" id="new-order-btn" class="btn" style="display: flex; height: 44px; padding: 0 20px; justify-content: center; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset; cursor: pointer;">
+                                    <span style="color: var(--Greyscale-900, #030712); text-align: center; font-family: Geist, sans-serif; font-size: 15px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.15px;">
                                         New Order
                                     </span>
                                 </button>
