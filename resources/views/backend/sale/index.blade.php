@@ -33,14 +33,14 @@
             </div>
             <div class="sale-nav-right">
                 <!-- Search Input -->
-                <div class="sale-nav-search">
+                <div class="sale-nav-search" style="overflow: hidden;">
                     <span class="sale-nav-search-icon">
                         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <circle cx="7.37593" cy="7.37593" r="4.70796" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             <path d="M13.3415 13.339L10.707 10.7046" stroke="black" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </span>
-                    <input type="text" class="sale-nav-search-input" placeholder="Search by reference or customer">
+                    <input type="text" class="sale-nav-search-input" placeholder="Search by reference or customer" style="overflow: hidden;">
                 </div>
 
                 <!-- Filter Button -->
