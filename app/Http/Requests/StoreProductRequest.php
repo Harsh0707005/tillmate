@@ -16,11 +16,9 @@ class StoreProductRequest extends BaseFormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required','string','max:255',Rule::unique('products')->ignore($this->route('product'))->where(function ($query) {
-                    $query->where('is_active', 1);
-                }),],
+            'name' => 'required|string|max:255',
             'code' => ['required','string','max:255',Rule::unique('products')->ignore($this->route('product'))->where(function ($query) {
-                    $query->where('is_active', 1);
+                    $query->where('is_active', true);
                 }),],
             'type' => 'required|string|in:standard,digital,combo,service',
             'barcode_symbology' => 'required|string|max:50',
@@ -37,7 +35,6 @@ class StoreProductRequest extends BaseFormRequest
     {
         return [
             'name.required' => 'The product name is required.',
-            'name.unique' => 'The product name must be unique.',
             'code.required' => 'The product code is required.',
             'code.unique' => 'The product code must be unique.',
             'type.required' => 'The product type is required.',

@@ -393,15 +393,10 @@ class ProductController extends Controller
             'code' => [
                 'max:255',
                     Rule::unique('products')->where(function ($query) {
-                    return $query->where('is_active', 1);
+                    return $query->where('is_active', true);
                 }),
             ],
-            'name' => [
-                'max:255',
-                    Rule::unique('products')->where(function ($query) {
-                    return $query->where('is_active', 1);
-                }),
-            ]
+            'name' => 'max:255',
         ]);
 
         $data = $request->except('image', 'file');
@@ -1204,17 +1199,12 @@ class ProductController extends Controller
         DB::beginTransaction();
         try {
             $this->validate($request, [
-                'name' => [
-                    'max:255',
-                    Rule::unique('products')->ignore($request->input('id'))->where(function ($query) {
-                        return $query->where('is_active', 1);
-                    }),
-                ],
+                'name' => 'max:255',
 
                 'code' => [
                     'max:255',
                     Rule::unique('products')->ignore($request->input('id'))->where(function ($query) {
-                        return $query->where('is_active', 1);
+                        return $query->where('is_active', true);
                     }),
                 ]
             ]);
