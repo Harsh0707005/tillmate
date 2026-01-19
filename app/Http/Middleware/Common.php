@@ -141,9 +141,23 @@ class Common
             $currency = Cache::remember('currency', 60*60*24*365, function () {
                 $settingData = DB::table('general_settings')->select('currency')->latest()->first();
                 if ($settingData && $settingData->currency) {
-                return \App\Models\Currency::find($settingData->currency);
+                    $foundCurrency = \App\Models\Currency::find($settingData->currency);
+                    if ($foundCurrency) {
+                        return $foundCurrency;
+                    }
                 }
-                return null;
+                // Default to JMD if no currency is found
+                $jmdCurrency = \App\Models\Currency::where('code', 'JMD')->first();
+                if ($jmdCurrency) {
+                    return $jmdCurrency;
+                }
+                // If JMD doesn't exist, create a default JMD currency
+                return \App\Models\Currency::create([
+                    'name' => 'Jamaican Dollar',
+                    'code' => 'JMD',
+                    'exchange_rate' => 1.0,
+                    'is_active' => 1,
+                ]);
             });
 
             View::share('general_setting', $general_setting);
@@ -203,9 +217,23 @@ class Common
             $currency = Cache::remember('currency', 60*60*24*365, function () {
                 $settingData = DB::table('general_settings')->select('currency')->latest()->first();
                 if ($settingData && $settingData->currency) {
-                    return \App\Models\Currency::find($settingData->currency);
+                    $foundCurrency = \App\Models\Currency::find($settingData->currency);
+                    if ($foundCurrency) {
+                        return $foundCurrency;
+                    }
                 }
-                return null;
+                // Default to JMD if no currency is found
+                $jmdCurrency = \App\Models\Currency::where('code', 'JMD')->first();
+                if ($jmdCurrency) {
+                    return $jmdCurrency;
+                }
+                // If JMD doesn't exist, create a default JMD currency
+                return \App\Models\Currency::create([
+                    'name' => 'Jamaican Dollar',
+                    'code' => 'JMD',
+                    'exchange_rate' => 1.0,
+                    'is_active' => 1,
+                ]);
             });
             
             $configArray = [

@@ -8030,6 +8030,15 @@ $(document).ready(function(){
     var without_stock = <?php echo json_encode($general_setting->without_stock) ?>;
     var alert_product = <?php echo json_encode($alert_product) ?>;
     var currency = <?php echo json_encode($currency) ?>;
+    // Default to JMD if currency is null
+    if (!currency || currency === null) {
+        currency = {
+            id: 1,
+            code: 'JMD',
+            name: 'Jamaican Dollar',
+            exchange_rate: 1.0
+        };
+    }
     var valid;
     var authUser = <?php echo json_encode($authUser) ?>;
     // array data depend on warehouse
@@ -8078,7 +8087,15 @@ $(document).ready(function(){
     var role_id = <?php echo json_encode(\Auth::user()->role_id) ?>;
     var warehouse_id = $('#warehouse_id').val();
     var coupon_list = <?php echo json_encode($lims_coupon_list) ?>;
-    var currency = <?php echo json_encode($currency) ?>;
+    // Currency is already defined above, ensure it's not null
+    if (!currency || currency === null) {
+        currency = {
+            id: 1,
+            code: 'JMD',
+            name: 'Jamaican Dollar',
+            exchange_rate: 1.0
+        };
+    }
     var currencyChange = false;
     var all_permission = '<?php echo json_encode($all_permission) ?>';
     var next_page_url;
@@ -9257,11 +9274,21 @@ $(document).ready(function(){
                         var qty = data[15];
                         $('table.order-list tbody tr:nth-child(' + (rowindex + 1) + ') .qty').val(qty);
                         pos = product_code.indexOf(data[1]);
+                        // Ensure currency is not null, default to JMD
+                        if (!currency || currency === null || !currency['exchange_rate']) {
+                            currency = {
+                                id: 1,
+                                code: 'JMD',
+                                name: 'Jamaican Dollar',
+                                exchange_rate: 1.0
+                            };
+                        }
+                        var exchangeRate = currency['exchange_rate'] || 1.0;
                         if(!data[11] && product_warehouse_price[pos]) {
-                            product_price[rowindex] = parseFloat(product_warehouse_price[pos] * currency['exchange_rate']) + parseFloat(product_warehouse_price[pos] * currency['exchange_rate'] * customer_group_rate);
+                            product_price[rowindex] = parseFloat(product_warehouse_price[pos] * exchangeRate) + parseFloat(product_warehouse_price[pos] * exchangeRate * customer_group_rate);
                         }
                         else{
-                            product_price[rowindex] = parseFloat(data[2] * currency['exchange_rate']) + parseFloat(data[2] * currency['exchange_rate'] * customer_group_rate);
+                            product_price[rowindex] = parseFloat(data[2] * exchangeRate) + parseFloat(data[2] * exchangeRate * customer_group_rate);
                         }
                         checkDiscount(String(qty), true);
                         flag = 0;
@@ -9353,17 +9380,28 @@ $(document).ready(function(){
 
         rowindex = newRow.index();
 
+        // Ensure currency is not null, default to JMD
+        if (!currency || currency === null || !currency['exchange_rate']) {
+            currency = {
+                id: 1,
+                code: 'JMD',
+                name: 'Jamaican Dollar',
+                exchange_rate: 1.0
+            };
+        }
+        var exchangeRate = currency['exchange_rate'] || 1.0;
+
         if(!data[11] && product_warehouse_price[pos]) {
-            product_price.splice(rowindex, 0, parseFloat(product_warehouse_price[pos] * currency['exchange_rate']) + parseFloat(product_warehouse_price[pos] * currency['exchange_rate'] * customer_group_rate));
+            product_price.splice(rowindex, 0, parseFloat(product_warehouse_price[pos] * exchangeRate) + parseFloat(product_warehouse_price[pos] * exchangeRate * customer_group_rate));
         }
         else {
-            product_price.splice(rowindex, 0, parseFloat(data[2] * currency['exchange_rate']) + parseFloat(data[2] * currency['exchange_rate'] * customer_group_rate));
+            product_price.splice(rowindex, 0, parseFloat(data[2] * exchangeRate) + parseFloat(data[2] * exchangeRate * customer_group_rate));
         }
         if(data[16])
-            wholesale_price.splice(rowindex, 0, parseFloat(data[16] * currency['exchange_rate']) + parseFloat(data[16] * currency['exchange_rate'] * customer_group_rate));
+            wholesale_price.splice(rowindex, 0, parseFloat(data[16] * exchangeRate) + parseFloat(data[16] * exchangeRate * customer_group_rate));
         else
             wholesale_price.splice(rowindex, 0, '{{number_format(0, $general_setting->decimal, '.', '')}}');
-        cost.splice(rowindex, 0, parseFloat(data[17] * currency['exchange_rate']));
+        cost.splice(rowindex, 0, parseFloat(data[17] * exchangeRate));
         product_discount.splice(rowindex, 0, '{{number_format(0, $general_setting->decimal, '.', '')}}');
         tax_rate.splice(rowindex, 0, parseFloat(data[3]));
         tax_name.splice(rowindex, 0, data[4]);
@@ -11531,7 +11569,17 @@ $(document).ready(function(){
                 url: '{{url("/")}}/sales/check-discount?qty='+qty+'&customer_id='+customer_id+'&product_id='+product_id+'&warehouse_id='+warehouse_id,
                 success: function(data) {
                     pos = product_code.indexOf($('table.order-list tbody tr:nth-child(' + (rowindex + 1) + ') .product-code').val());
-                    product_price[rowindex] = parseFloat(product_price[rowindex] * currency['exchange_rate']) + parseFloat(product_price[rowindex] * currency['exchange_rate'] * customer_group_rate);
+                    // Ensure currency is not null, default to JMD
+                    if (!currency || currency === null || !currency['exchange_rate']) {
+                        currency = {
+                            id: 1,
+                            code: 'JMD',
+                            name: 'Jamaican Dollar',
+                            exchange_rate: 1.0
+                        };
+                    }
+                    var exchangeRate = currency['exchange_rate'] || 1.0;
+                    product_price[rowindex] = parseFloat(product_price[rowindex] * exchangeRate) + parseFloat(product_price[rowindex] * exchangeRate * customer_group_rate);
 
                     var productDiscount = parseFloat($('#discount').text().replace('$', ''));
 
