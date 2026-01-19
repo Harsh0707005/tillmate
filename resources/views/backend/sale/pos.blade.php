@@ -4888,7 +4888,7 @@ body, html {
                                                 @endforeach
                                             </select>
                                         </div>
-                                        <input class="form-control" type="text" id="exchange_rate" name="exchange_rate" value="{{$currency->exchange_rate}}">
+                                        <input class="form-control" type="text" id="exchange_rate" name="exchange_rate" value="{{$currency ? $currency->exchange_rate : '1.00'}}">
                                         <div class="input-group-append">
                                             <span class="input-group-text" data-toggle="tooltip" title="" data-original-title="currency exchange rate">i</span>
                                         </div>
