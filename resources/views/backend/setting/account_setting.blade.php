@@ -2304,9 +2304,25 @@
     
     // Initialize Stripe Elements for subscription card
     function initializeSubscriptionCardElement() {
+        // Initialize Stripe if not already initialized
         if (!window.stripe) {
-            alert('Stripe is not initialized. Please refresh the page.');
-            return;
+            // Get Stripe publishable key
+            var stripePublishableKey = '{{ $lims_general_setting_data->stripe_public_key ?? env("STRIPE_PUBLIC_KEY") }}';
+            
+            if (!stripePublishableKey) {
+                alert('Stripe configuration error. Please contact support.');
+                return;
+            }
+            
+            // Initialize Stripe
+            try {
+                window.stripe = Stripe(stripePublishableKey);
+                console.log('Stripe initialized in subscription modal');
+            } catch (error) {
+                console.error('Error initializing Stripe:', error);
+                alert('Failed to initialize Stripe. Please refresh the page.');
+                return;
+            }
         }
         
         // Clear any existing element
