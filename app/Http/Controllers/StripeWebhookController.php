@@ -48,6 +48,93 @@ class StripeWebhookController extends Controller
         // Log event summary
         Log::info('Stripe webhook received', [ 'type' => $event->type ?? null, 'id' => $event->id ?? null ]);
 
+        // Check if this is a subscription-related event and forward to subscription handler
+        $subscriptionEventTypes = [
+            'payment_intent.succeeded',
+            'payment_intent.payment_failed',
+            'payment_intent.requires_action',
+            'customer.subscription.created',
+            'customer.subscription.updated',
+            'customer.subscription.deleted',
+            'invoice.created',
+            'invoice.payment_succeeded',
+            'invoice.payment_failed',
+            'setup_intent.succeeded',
+        ];
+
+        if (in_array($event->type ?? '', $subscriptionEventTypes)) {
+            // Check if this is a subscription payment intent
+            if ($event->type === 'payment_intent.succeeded' || 
+                $event->type === 'payment_intent.payment_failed' || 
+                $event->type === 'payment_intent.requires_action') {
+                $object = $event->data->object ?? null;
+                if (!$object) {
+                    Log::warning('Payment intent object missing in webhook', ['event_type' => $event->type]);
+                    return response()->json(['received' => true]);
+                }
+                
+                // Access metadata correctly (can be object or array)
+                $metadata = $object->metadata ?? (object) [];
+                $purpose = is_object($metadata) ? ($metadata->purpose ?? null) : ($metadata['purpose'] ?? null);
+                $tenantId = is_object($metadata) ? ($metadata->tenant_id ?? null) : ($metadata['tenant_id'] ?? null);
+                
+                Log::info('Checking payment intent metadata', [
+                    'payment_intent_id' => $object->id ?? null,
+                    'purpose' => $purpose,
+                    'tenant_id' => $tenantId,
+                    'metadata_type' => is_object($metadata) ? 'object' : 'array',
+                ]);
+                
+                // If this is a subscription initial payment, forward to subscription handler
+                if ($purpose === 'subscription_initial_payment') {
+                    Log::info('✅ Forwarding subscription payment intent to subscription webhook handler', [
+                        'event_type' => $event->type,
+                        'payment_intent_id' => $object->id ?? null,
+                        'tenant_id' => $tenantId,
+                        'purpose' => $purpose,
+                    ]);
+                    
+                    // Forward to subscription webhook handler (it will verify signature again)
+                    try {
+                        $subscriptionController = new \App\Http\Controllers\StripeSubscriptionController();
+                        $result = $subscriptionController->webhookHandler($request);
+                        Log::info('Subscription webhook handler processed successfully', [
+                            'payment_intent_id' => $object->id ?? null,
+                        ]);
+                        return $result;
+                    } catch (\Exception $e) {
+                        Log::error('Failed to forward to subscription webhook handler', [
+                            'error' => $e->getMessage(),
+                            'trace' => $e->getTraceAsString(),
+                            'payment_intent_id' => $object->id ?? null,
+                        ]);
+                        // Don't return error - let wallet handler try to process it
+                    }
+                } else {
+                    Log::info('Payment intent is not for subscription, continuing with wallet processing', [
+                        'payment_intent_id' => $object->id ?? null,
+                        'purpose' => $purpose,
+                    ]);
+                }
+            } else {
+                // All other subscription events should go to subscription handler
+                Log::info('Forwarding subscription event to subscription webhook handler', [
+                    'event_type' => $event->type,
+                ]);
+                
+                try {
+                    $subscriptionController = new \App\Http\Controllers\StripeSubscriptionController();
+                    return $subscriptionController->webhookHandler($request);
+                } catch (\Exception $e) {
+                    Log::error('Failed to forward subscription event', [
+                        'error' => $e->getMessage(),
+                        'event_type' => $event->type,
+                    ]);
+                    return response()->json(['received' => true]);
+                }
+            }
+        }
+
         // Only handle payment_intent.succeeded to finalize wallet top-ups
         if (($event->type ?? '') === 'payment_intent.succeeded') {
             $object = $event->data->object ?? null; // PaymentIntent

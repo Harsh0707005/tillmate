@@ -192,17 +192,30 @@ class StripeSubscriptionController extends Controller
     {
         $payload = $request->getContent();
         $sigHeader = $request->header('Stripe-Signature');
-        $webhookSecret = env('STRIPE_WEBHOOK_SECRET');
+        // Use same webhook secret logic as main webhook handler
+        $webhookSecret = env('STRIPE_TEST_WEBHOOK_SECRET', env('STRIPE_WEBHOOK_SECRET'));
 
         try {
             $event = \Stripe\Webhook::constructEvent(
                 $payload, $sigHeader, $webhookSecret
             );
+            
+            \Log::info('Subscription webhook event constructed', [
+                'event_type' => $event->type ?? null,
+                'event_id' => $event->id ?? null,
+            ]);
         } catch (\Exception $e) {
+            \Log::error('Subscription webhook signature verification failed', [
+                'error' => $e->getMessage(),
+            ]);
             return response()->json(['error' => 'Invalid signature'], 400);
         }
 
         // Handle different event types
+        \Log::info('Processing subscription webhook event', [
+            'event_type' => $event->type ?? null,
+        ]);
+        
         switch ($event->type) {
             case 'customer.subscription.created':
             case 'customer.subscription.updated':
@@ -235,10 +248,34 @@ class StripeSubscriptionController extends Controller
                 $this->handlePaymentFailed($invoice);
                 break;
 
+            case 'payment_intent.succeeded':
+                $paymentIntent = $event->data->object;
+                \Log::info('Calling handlePaymentIntentSucceeded', [
+                    'payment_intent_id' => $paymentIntent->id ?? null,
+                ]);
+                $this->handlePaymentIntentSucceeded($paymentIntent);
+                break;
+
+            case 'payment_intent.requires_action':
+                $paymentIntent = $event->data->object;
+                $this->handlePaymentIntentRequiresAction($paymentIntent);
+                break;
+
+            case 'payment_intent.payment_failed':
+                $paymentIntent = $event->data->object;
+                $this->handlePaymentIntentFailed($paymentIntent);
+                break;
+
             default:
-                \Log::info('Unhandled Stripe webhook event: ' . $event->type);
+                \Log::info('Unhandled Stripe webhook event in subscription handler', [
+                    'event_type' => $event->type ?? 'unknown',
+                ]);
         }
 
+        \Log::info('Subscription webhook handler completed', [
+            'event_type' => $event->type ?? null,
+        ]);
+        
         return response()->json(['status' => 'success']);
     }
 
@@ -350,10 +387,23 @@ class StripeSubscriptionController extends Controller
             ->orWhere('stripe_subscription_id', $subscription->id)
             ->first();
 
+        \Log::info('Looking for tenant in handleSubscriptionUpdate', [
+            'subscription_id' => $subscription->id,
+            'customer_id' => $subscription->customer,
+            'tenant_found' => $tenant ? $tenant->id : null,
+        ]);
+
         if ($tenant) {
             // Get package info from subscription metadata
-            $packageId = $subscription->metadata->package_id ?? null;
-            $subscriptionType = $subscription->metadata->subscription_type ?? null;
+            $subscriptionMetadata = $subscription->metadata ?? (object) [];
+            $packageId = is_object($subscriptionMetadata) ? ($subscriptionMetadata->package_id ?? null) : ($subscriptionMetadata['package_id'] ?? null);
+            $subscriptionType = is_object($subscriptionMetadata) ? ($subscriptionMetadata->subscription_type ?? null) : ($subscriptionMetadata['subscription_type'] ?? null);
+            
+            \Log::info('Extracted package info from subscription metadata', [
+                'subscription_id' => $subscription->id,
+                'package_id' => $packageId,
+                'subscription_type' => $subscriptionType,
+            ]);
             
             $updateData = [
                 'stripe_subscription_id' => $subscription->id,
@@ -371,10 +421,48 @@ class StripeSubscriptionController extends Controller
             
             $tenant->update($updateData);
             
+            \Log::info('Tenant updated with subscription info', [
+                'tenant_id' => $tenant->id,
+                'subscription_id' => $subscription->id,
+                'package_id' => $packageId,
+                'subscription_type' => $subscriptionType,
+                'expiry_date' => $updateData['expiry_date'],
+            ]);
+            
             // Update tenant permissions and modules if package changed
             if ($packageId && $subscriptionType && ($tenant->package_id != $packageId || $tenant->subscription_type != $subscriptionType)) {
                 $this->updateTenantPackage($tenant, $packageId, $subscriptionType);
+                
+                \Log::info('Tenant package permissions updated', [
+                    'tenant_id' => $tenant->id,
+                    'package_id' => $packageId,
+                    'subscription_type' => $subscriptionType,
+                ]);
             }
+            
+            // Also update general_settings expiry_date in tenant database
+            try {
+                tenancy()->initialize($tenant);
+                $generalSetting = \App\Models\GeneralSetting::latest()->first();
+                if ($generalSetting) {
+                    $generalSetting->update(['expiry_date' => $updateData['expiry_date']]);
+                    \Log::info('Updated tenant general settings expiry date', [
+                        'tenant_id' => $tenant->id,
+                        'expiry_date' => $updateData['expiry_date'],
+                    ]);
+                }
+                tenancy()->end();
+            } catch (\Exception $e) {
+                \Log::error('Failed to update tenant general settings in handleSubscriptionUpdate', [
+                    'tenant_id' => $tenant->id,
+                    'error' => $e->getMessage(),
+                ]);
+            }
+        } else {
+            \Log::warning('Tenant not found for subscription', [
+                'subscription_id' => $subscription->id,
+                'customer_id' => $subscription->customer,
+            ]);
         }
 
         \Log::info('Subscription updated', ['subscription_id' => $subscription->id]);
@@ -553,22 +641,46 @@ class StripeSubscriptionController extends Controller
                     ];
                     
                     // Update package info from subscription metadata if available
+                    $packageId = null;
+                    $subscriptionType = null;
+                    
                     if (!empty($subscription->metadata->package_id)) {
-                        $updateData['package_id'] = $subscription->metadata->package_id;
+                        $packageId = $subscription->metadata->package_id;
+                        $updateData['package_id'] = $packageId;
                     }
                     if (!empty($subscription->metadata->subscription_type)) {
-                        $updateData['subscription_type'] = $subscription->metadata->subscription_type;
+                        $subscriptionType = $subscription->metadata->subscription_type;
+                        $updateData['subscription_type'] = $subscriptionType;
                     }
                     
                     $tenant->update($updateData);
-                    
-                    // Also update general_settings expiry_date in tenant database
-                    $tenant->run(function () use ($expiryDate) {
-                        $generalSetting = \App\Models\GeneralSetting::latest()->first();
-                        if ($generalSetting) {
-                            $generalSetting->update(['expiry_date' => $expiryDate]);
-                        }
-                    });
+                
+                // Also update general_settings expiry_date in tenant database
+                try {
+                    tenancy()->initialize($tenant);
+                    $generalSetting = \App\Models\GeneralSetting::latest()->first();
+                    if ($generalSetting) {
+                        $generalSetting->update(['expiry_date' => $expiryDate]);
+                    }
+                    tenancy()->end();
+                } catch (\Exception $e) {
+                    \Log::error('Failed to update tenant general settings in handlePaymentSucceeded', [
+                        'tenant_id' => $tenant->id,
+                        'error' => $e->getMessage(),
+                    ]);
+                }
+                
+                // Update tenant package permissions and modules after successful payment
+                    if ($packageId && $subscriptionType) {
+                        $this->updateTenantPackage($tenant, $packageId, $subscriptionType);
+                        
+                        \Log::info('Tenant subscription activated with permissions', [
+                            'tenant_id' => $tenant->id,
+                            'package_id' => $packageId,
+                            'subscription_type' => $subscriptionType,
+                            'expiry_date' => $expiryDate,
+                        ]);
+                    }
                     
                     \Log::info('Tenant subscription renewed via auto-payment', [
                         'tenant_id' => $tenant->id,
@@ -849,6 +961,392 @@ class StripeSubscriptionController extends Controller
         }
     }
     
+    /**
+     * Handle payment_intent.succeeded webhook
+     * This fires when a payment is successfully confirmed
+     * PAYMENT-FIRST FLOW: Create subscription AFTER payment succeeds
+     */
+    private function handlePaymentIntentSucceeded($paymentIntent)
+    {
+        try {
+            \Stripe\Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
+            
+            // Access metadata safely
+            $metadataObj = $paymentIntent->metadata ?? (object) [];
+            $metadataArray = is_object($metadataObj) ? (array) $metadataObj : $metadataObj;
+            
+            \Log::info('Payment intent succeeded - handler called', [
+                'payment_intent_id' => $paymentIntent->id,
+                'amount' => $paymentIntent->amount,
+                'customer' => $paymentIntent->customer ?? 'none',
+                'invoice' => $paymentIntent->invoice ?? 'none',
+                'status' => $paymentIntent->status,
+                'metadata' => $metadataArray,
+                'purpose' => $metadataArray['purpose'] ?? ($metadataObj->purpose ?? null),
+            ]);
+
+            // Check if this is a subscription initial payment
+            $purpose = is_object($metadataObj) ? ($metadataObj->purpose ?? null) : ($metadataArray['purpose'] ?? null);
+            
+            \Log::info('Checking payment intent purpose', [
+                'payment_intent_id' => $paymentIntent->id,
+                'purpose' => $purpose,
+                'is_subscription' => ($purpose === 'subscription_initial_payment'),
+            ]);
+            
+            if ($purpose === 'subscription_initial_payment') {
+                
+                // Find tenant
+                $tenantId = is_object($metadataObj) ? ($metadataObj->tenant_id ?? null) : ($metadataArray['tenant_id'] ?? null);
+                
+                \Log::info('Extracted tenant ID from metadata', [
+                    'payment_intent_id' => $paymentIntent->id,
+                    'tenant_id' => $tenantId,
+                ]);
+                
+                if (!$tenantId) {
+                    \Log::warning('No tenant_id in payment intent metadata', [
+                        'payment_intent_id' => $paymentIntent->id,
+                        'metadata' => $metadataArray,
+                    ]);
+                    return;
+                }
+
+                $tenant = Tenant::find($tenantId);
+                if (!$tenant) {
+                    \Log::warning('Tenant not found', ['tenant_id' => $tenantId]);
+                    return;
+                }
+
+                // IDEMPOTENCY CHECK: If subscription already exists for this payment intent, skip
+                $subscriptionCreated = is_object($metadataObj) ? ($metadataObj->subscription_created ?? null) : ($metadataArray['subscription_created'] ?? null);
+                
+                \Log::info('Checking idempotency', [
+                    'payment_intent_id' => $paymentIntent->id,
+                    'subscription_created' => $subscriptionCreated,
+                ]);
+                
+                if (!empty($subscriptionCreated)) {
+                    \Log::info('Subscription already created for this payment intent (idempotency)', [
+                        'payment_intent_id' => $paymentIntent->id,
+                        'tenant_id' => $tenantId,
+                    ]);
+                    return;
+                }
+
+                // Check if tenant already has an active subscription for this package
+                if ($tenant->stripe_subscription_id) {
+                    try {
+                        $existingSubscription = \Stripe\Subscription::retrieve($tenant->stripe_subscription_id);
+                        if ($existingSubscription->status === 'active' && 
+                            isset($existingSubscription->metadata->initial_payment_intent) &&
+                            $existingSubscription->metadata->initial_payment_intent === $paymentIntent->id) {
+                            \Log::info('Subscription already exists and is active (idempotency)', [
+                                'payment_intent_id' => $paymentIntent->id,
+                                'subscription_id' => $tenant->stripe_subscription_id,
+                                'tenant_id' => $tenantId,
+                            ]);
+                            return;
+                        }
+                    } catch (\Exception $e) {
+                        // Subscription might not exist, continue with creation
+                        \Log::info('Could not retrieve existing subscription, proceeding with creation', [
+                            'error' => $e->getMessage(),
+                        ]);
+                    }
+                }
+
+                // STEP 2: Set payment method as default on customer
+                if (!empty($paymentIntent->payment_method) && !empty($paymentIntent->customer)) {
+                    \Stripe\Customer::update($paymentIntent->customer, [
+                        'invoice_settings' => [
+                            'default_payment_method' => $paymentIntent->payment_method,
+                        ],
+                    ]);
+
+                    \Log::info('Set default payment method on customer', [
+                        'customer_id' => $paymentIntent->customer,
+                        'payment_method_id' => $paymentIntent->payment_method,
+                    ]);
+                }
+
+                // STEP 3: Create subscription (will be ACTIVE immediately)
+                // Access metadata correctly (Stripe metadata can be object or array)
+                $packageId = is_object($metadataObj) ? ($metadataObj->package_id ?? null) : ($metadataArray['package_id'] ?? null);
+                $subscriptionType = is_object($metadataObj) ? ($metadataObj->subscription_type ?? null) : ($metadataArray['subscription_type'] ?? null);
+                $priceId = is_object($metadataObj) ? ($metadataObj->price_id ?? null) : ($metadataArray['price_id'] ?? null);
+                
+                \Log::info('Extracted subscription details from metadata', [
+                    'payment_intent_id' => $paymentIntent->id,
+                    'package_id' => $packageId,
+                    'subscription_type' => $subscriptionType,
+                    'price_id' => $priceId,
+                ]);
+
+                // Use price_id from metadata if available (preferred), otherwise get from package
+                if (empty($priceId)) {
+                    if (!$packageId || !$subscriptionType) {
+                        \Log::error('Missing package info in payment intent metadata', [
+                            'payment_intent_id' => $paymentIntent->id,
+                            'metadata' => (array) $metadata,
+                        ]);
+                        return;
+                    }
+
+                    $package = \App\Models\landlord\Package::on('saleprosaas_landlord')->find($packageId);
+                    if (!$package) {
+                        \Log::error('Package not found', [
+                            'package_id' => $packageId,
+                            'payment_intent_id' => $paymentIntent->id,
+                        ]);
+                        return;
+                    }
+
+                    // Get Stripe price ID from package as fallback
+                    switch ($subscriptionType) {
+                        case 'weekly':
+                            $priceId = $package->stripe_weekly_price_id;
+                            break;
+                        case 'monthly':
+                            $priceId = $package->stripe_monthly_price_id;
+                            break;
+                        case 'yearly':
+                            $priceId = $package->stripe_yearly_price_id;
+                            break;
+                    }
+                }
+
+                if (empty($priceId)) {
+                    \Log::error('Stripe price ID not configured', [
+                        'package_id' => $packageId,
+                        'subscription_type' => $subscriptionType,
+                        'payment_intent_id' => $paymentIntent->id,
+                    ]);
+                    return;
+                }
+
+                // Get package name for metadata (load package if not already loaded)
+                $packageName = is_object($metadataObj) ? ($metadataObj->package_name ?? 'Unknown') : ($metadataArray['package_name'] ?? 'Unknown');
+                if ($packageName === 'Unknown' && $packageId) {
+                    $package = \App\Models\landlord\Package::on('saleprosaas_landlord')->find($packageId);
+                    if ($package) {
+                        $packageName = $package->name;
+                    }
+                }
+                
+                \Log::info('About to create Stripe subscription', [
+                    'payment_intent_id' => $paymentIntent->id,
+                    'customer_id' => $paymentIntent->customer,
+                    'price_id' => $priceId,
+                    'package_id' => $packageId,
+                    'subscription_type' => $subscriptionType,
+                ]);
+
+                // Create subscription with payment method already charged
+                // Collection method: charge_automatically ensures future renewals work
+                $subscription = \Stripe\Subscription::create([
+                    'customer' => $paymentIntent->customer,
+                    'items' => [[
+                        'price' => $priceId,
+                    ]],
+                    'default_payment_method' => $paymentIntent->payment_method,
+                    'collection_method' => 'charge_automatically', // Auto-charge on renewal
+                    'metadata' => [
+                        'package_id' => $packageId,
+                        'package_name' => $packageName,
+                        'subscription_type' => $subscriptionType,
+                        'tenant_id' => $tenantId,
+                        'initial_payment_intent' => $paymentIntent->id,
+                    ],
+                ]);
+
+                // Mark payment intent metadata to prevent duplicate processing
+                // Build clean metadata from values we already extracted
+                $cleanMetadata = [
+                    'tenant_id' => $tenantId,
+                    'package_id' => $packageId,
+                    'package_name' => $packageName,
+                    'subscription_type' => $subscriptionType,
+                    'price_id' => $priceId,
+                    'purpose' => 'subscription_initial_payment',
+                ];
+                
+                \Stripe\PaymentIntent::update($paymentIntent->id, [
+                    'metadata' => array_merge($cleanMetadata, [
+                        'subscription_created' => 'true',
+                        'subscription_id' => $subscription->id,
+                    ]),
+                ]);
+                
+                \Log::info('Updated payment intent metadata with subscription info', [
+                    'payment_intent_id' => $paymentIntent->id,
+                    'subscription_id' => $subscription->id,
+                ]);
+
+                \Log::info('Subscription created after payment success', [
+                    'subscription_id' => $subscription->id,
+                    'status' => $subscription->status,
+                    'tenant_id' => $tenantId,
+                    'package_id' => $packageId,
+                ]);
+
+                // Update tenant with subscription info and activate
+                $expiryDate = date('Y-m-d', $subscription->current_period_end);
+                $tenant->update([
+                    'stripe_subscription_id' => $subscription->id,
+                    'stripe_status' => $subscription->status,
+                    'package_id' => $packageId,
+                    'subscription_type' => $subscriptionType,
+                    'expiry_date' => $expiryDate,
+                ]);
+
+                // Update tenant general settings expiry_date
+                try {
+                    tenancy()->initialize($tenant);
+                    $generalSetting = \App\Models\GeneralSetting::latest()->first();
+                    if ($generalSetting) {
+                        $generalSetting->update(['expiry_date' => $expiryDate]);
+                    }
+                    tenancy()->end();
+                } catch (\Exception $e) {
+                    \Log::error('Failed to update tenant general settings', [
+                        'tenant_id' => $tenantId,
+                        'error' => $e->getMessage(),
+                    ]);
+                }
+
+                // Grant permissions and modules
+                $this->updateTenantPackage($tenant, $packageId, $subscriptionType);
+
+                \Log::info('Tenant subscription fully activated', [
+                    'tenant_id' => $tenantId,
+                    'subscription_id' => $subscription->id,
+                    'package_id' => $packageId,
+                    'subscription_type' => $subscriptionType,
+                    'expiry_date' => $expiryDate,
+                    'status' => $subscription->status,
+                ]);
+            } else {
+                \Log::info('Payment intent is not for subscription initial payment', [
+                    'payment_intent_id' => $paymentIntent->id ?? 'unknown',
+                    'purpose' => $purpose,
+                ]);
+            }
+            
+        } catch (\Exception $e) {
+            \Log::error('Failed to handle payment intent succeeded', [
+                'payment_intent_id' => $paymentIntent->id ?? 'unknown',
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+            ]);
+        }
+    }
+
+    /**
+     * Handle payment_intent.requires_action webhook
+     * This fires when payment requires additional authentication (3DS/SCA)
+     */
+    private function handlePaymentIntentRequiresAction($paymentIntent)
+    {
+        try {
+            \Log::info('Payment intent requires action (3DS/SCA)', [
+                'payment_intent_id' => $paymentIntent->id,
+                'amount' => $paymentIntent->amount,
+                'customer' => $paymentIntent->customer ?? 'none',
+                'invoice' => $paymentIntent->invoice ?? 'none',
+                'status' => $paymentIntent->status,
+                'next_action' => $paymentIntent->next_action->type ?? 'unknown',
+            ]);
+
+            // Find tenant by customer ID
+            if (!empty($paymentIntent->customer)) {
+                $tenant = Tenant::where('stripe_customer_id', $paymentIntent->customer)->first();
+                
+                if ($tenant) {
+                    \Log::info('Payment requires customer action', [
+                        'tenant_id' => $tenant->id,
+                        'payment_intent_id' => $paymentIntent->id,
+                        'next_action' => $paymentIntent->next_action->type ?? 'unknown',
+                    ]);
+                    
+                    // TODO: You could send an email notification here to remind the customer
+                    // to complete the payment authentication
+                }
+            }
+            
+        } catch (\Exception $e) {
+            \Log::error('Failed to handle payment intent requires action', [
+                'payment_intent_id' => $paymentIntent->id ?? 'unknown',
+                'error' => $e->getMessage(),
+            ]);
+        }
+    }
+
+    /**
+     * Handle payment_intent.payment_failed webhook
+     * This fires when a payment attempt fails
+     */
+    private function handlePaymentIntentFailed($paymentIntent)
+    {
+        try {
+            \Log::warning('Payment intent failed', [
+                'payment_intent_id' => $paymentIntent->id,
+                'amount' => $paymentIntent->amount,
+                'customer' => $paymentIntent->customer ?? 'none',
+                'invoice' => $paymentIntent->invoice ?? 'none',
+                'last_payment_error' => $paymentIntent->last_payment_error->message ?? 'unknown',
+                'decline_code' => $paymentIntent->last_payment_error->decline_code ?? null,
+                'status' => $paymentIntent->status,
+                'last_payment_error' => $paymentIntent->last_payment_error->message ?? 'unknown',
+            ]);
+
+            // Check if this is a subscription initial payment
+            if (isset($paymentIntent->metadata->purpose) && $paymentIntent->metadata->purpose === 'subscription_initial_payment') {
+                $tenantId = $paymentIntent->metadata->tenant_id ?? null;
+                if ($tenantId) {
+                    $tenant = Tenant::find($tenantId);
+                    
+                    if ($tenant) {
+                        \Log::warning('Subscription payment failed - tenant stays on trial', [
+                            'tenant_id' => $tenant->id,
+                            'payment_intent_id' => $paymentIntent->id,
+                            'error_message' => $paymentIntent->last_payment_error->message ?? 'unknown',
+                            'error_code' => $paymentIntent->last_payment_error->code ?? 'unknown',
+                            'decline_code' => $paymentIntent->last_payment_error->decline_code ?? null,
+                        ]);
+                        
+                        // CRITICAL: Keep tenant on trial - do NOT upgrade
+                        // Tenant remains on trial, can retry payment
+                        // TODO: Send notification email to tenant about payment failure
+                        // You can add email notification logic here
+                    }
+                }
+            } else {
+                // Find tenant by customer ID for other payment types
+                if (!empty($paymentIntent->customer)) {
+                    $tenant = Tenant::where('stripe_customer_id', $paymentIntent->customer)->first();
+                    
+                    if ($tenant) {
+                        \Log::warning('Tenant payment failed', [
+                            'tenant_id' => $tenant->id,
+                            'payment_intent_id' => $paymentIntent->id,
+                            'error_message' => $paymentIntent->last_payment_error->message ?? 'unknown',
+                            'error_code' => $paymentIntent->last_payment_error->code ?? 'unknown',
+                        ]);
+                    }
+                }
+            }
+            
+        } catch (\Exception $e) {
+            \Log::error('Failed to handle payment intent failed', [
+                'payment_intent_id' => $paymentIntent->id ?? 'unknown',
+                'error' => $e->getMessage(),
+            ]);
+        }
+    }
+    
     private function updateTenantPackage($tenant, $packageId, $subscriptionType)
     {
         try {
@@ -924,7 +1422,7 @@ class StripeSubscriptionController extends Controller
 
     /**
      * Create a paid subscription for a tenant currently on trial (or wanting to upgrade early).
-     * Uses an existing payment method (default or provided) and starts billing immediately.
+     * PAYMENT-FIRST APPROACH: Charge the card first, then create subscription.
      */
     public function createFromTrial(Request $request)
     {
@@ -933,7 +1431,7 @@ class StripeSubscriptionController extends Controller
             $validated = $request->validate([
                 'package_id' => 'required',
                 'subscription_type' => 'required|in:weekly,monthly,yearly',
-                'payment_method_id' => 'nullable|string', // optional: will fallback to customer's default
+                'payment_method_id' => 'required|string',
             ]);
 
             if (!config('database.connections.saleprosaas_landlord') || !function_exists('tenant') || !tenant()) {
@@ -945,16 +1443,47 @@ class StripeSubscriptionController extends Controller
             \Stripe\Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
 
             $tenant = tenant();
-            $userEmail = auth()->check() ? auth()->user()->email : ($tenant->email ?? null);
 
-            // Ensure we have a Stripe customer
+            // Stripe payments are always in USD regardless of tenant currency
+            $currency = 'usd';
+
+            // Ensure we have a Stripe customer - create if doesn't exist
             if (!$tenant->stripe_customer_id) {
+                // Get user email from authenticated user or tenant (robust lookup)
+                $userEmail = null;
+                if (auth()->check()) {
+                    $userEmail = auth()->user()->email;
+                }
+                
+                // If no email from auth, try tenant email
+                if (!$userEmail && $tenant->email) {
+                    $userEmail = $tenant->email;
+                }
+                
+                // If still no email, try to get from tenant's first user
+                if (!$userEmail) {
+                    try {
+                        tenancy()->initialize($tenant);
+                        $firstUser = \DB::table('users')->orderBy('id', 'asc')->first();
+                        if ($firstUser && !empty($firstUser->email)) {
+                            $userEmail = $firstUser->email;
+                        }
+                        tenancy()->end();
+                    } catch (\Exception $e) {
+                        \Log::warning('Could not get email from tenant database', [
+                            'tenant_id' => $tenant->id,
+                            'error' => $e->getMessage(),
+                        ]);
+                    }
+                }
+
                 if (!$userEmail) {
                     return response()->json([
-                        'error' => 'No email found to create Stripe customer'
+                        'error' => 'Unable to create Stripe customer: No email found for this tenant'
                     ], 400);
                 }
 
+                // Create Stripe customer
                 $customer = \Stripe\Customer::create([
                     'email' => $userEmail,
                     'metadata' => [
@@ -962,57 +1491,111 @@ class StripeSubscriptionController extends Controller
                     ],
                 ]);
 
+                // Save customer ID to tenant
                 $tenant->update([
                     'stripe_customer_id' => $customer->id,
                 ]);
+                
+                // Refresh tenant object to get updated stripe_customer_id
+                $tenant->refresh();
+                
+                \Log::info('Created new Stripe customer for tenant', [
+                    'tenant_id' => $tenant->id,
+                    'customer_id' => $customer->id,
+                    'email' => $userEmail,
+                ]);
             } else {
-                $customer = \Stripe\Customer::retrieve($tenant->stripe_customer_id);
+                // Retrieve existing customer
+                try {
+                    $customer = \Stripe\Customer::retrieve($tenant->stripe_customer_id);
+                } catch (\Stripe\Exception\InvalidRequestException $e) {
+                    // Customer might have been deleted in Stripe, create a new one
+                    \Log::warning('Stripe customer not found, creating new one', [
+                        'tenant_id' => $tenant->id,
+                        'old_customer_id' => $tenant->stripe_customer_id,
+                        'error' => $e->getMessage(),
+                    ]);
+                    
+                    // Get email for new customer
+                    $userEmail = null;
+                    if (auth()->check()) {
+                        $userEmail = auth()->user()->email;
+                    }
+                    if (!$userEmail && $tenant->email) {
+                        $userEmail = $tenant->email;
+                    }
+                    if (!$userEmail) {
+                        try {
+                            tenancy()->initialize($tenant);
+                            $firstUser = \DB::table('users')->orderBy('id', 'asc')->first();
+                            if ($firstUser && !empty($firstUser->email)) {
+                                $userEmail = $firstUser->email;
+                            }
+                            tenancy()->end();
+                        } catch (\Exception $e) {
+                            \Log::warning('Could not get email from tenant database (retry)', [
+                                'tenant_id' => $tenant->id,
+                                'error' => $e->getMessage(),
+                            ]);
+                        }
+                    }
+                    
+                    if (!$userEmail) {
+                        return response()->json([
+                            'error' => 'Unable to create Stripe customer: No email found for this tenant'
+                        ], 400);
+                    }
+                    
+                    $customer = \Stripe\Customer::create([
+                        'email' => $userEmail,
+                        'metadata' => [
+                            'tenant_id' => $tenant->id,
+                        ],
+                    ]);
+                    
+                    $tenant->update([
+                        'stripe_customer_id' => $customer->id,
+                    ]);
+                    $tenant->refresh();
+                }
             }
 
-            // Resolve price ID from package + subscription_type
+            // Get package details
             $package = \App\Models\landlord\Package::on('saleprosaas_landlord')->findOrFail($validated['package_id']);
+            
+            // Determine Stripe price ID and amount
             $priceId = null;
+            $amount = 0;
             switch ($validated['subscription_type']) {
                 case 'weekly':
                     $priceId = $package->stripe_weekly_price_id;
+                    $amount = $package->weekly_fee * 100; // Convert to cents
                     break;
                 case 'monthly':
                     $priceId = $package->stripe_monthly_price_id;
+                    $amount = $package->monthly_fee * 100;
                     break;
                 case 'yearly':
                     $priceId = $package->stripe_yearly_price_id;
+                    $amount = $package->yearly_fee * 100;
                     break;
+            }
+
+            if ($amount <= 0) {
+                return response()->json([
+                    'error' => 'Invalid package price'
+                ], 400);
             }
 
             if (empty($priceId)) {
                 return response()->json([
-                    'error' => 'Stripe price ID not configured for this package'
+                    'error' => 'Stripe price ID not configured for this package and subscription type'
                 ], 400);
             }
 
-            // Determine payment method to use
-            $defaultPaymentMethodId = $validated['payment_method_id'] ?? ($customer->invoice_settings->default_payment_method ?? null);
-
-            if (!$defaultPaymentMethodId) {
-                // Try to pick first available card
-                $paymentMethods = \Stripe\PaymentMethod::all([
-                    'customer' => $customer->id,
-                    'type' => 'card',
-                ]);
-                if (!empty($paymentMethods->data)) {
-                    $defaultPaymentMethodId = $paymentMethods->data[0]->id;
-                }
-            }
-
-            if (!$defaultPaymentMethodId) {
-                return response()->json([
-                    'error' => 'No payment method found. Please add a card first.'
-                ], 400);
-            }
-
-            // Ensure the payment method is attached to this customer
+            // Attach payment method to customer if not already attached
             try {
-                $pm = \Stripe\PaymentMethod::retrieve($defaultPaymentMethodId);
+                $pm = \Stripe\PaymentMethod::retrieve($validated['payment_method_id']);
                 if (empty($pm->customer) || $pm->customer !== $customer->id) {
                     $pm->attach(['customer' => $customer->id]);
                 }
@@ -1022,76 +1605,51 @@ class StripeSubscriptionController extends Controller
                 ], 400);
             }
 
-            // Create subscription that starts billing immediately (trial ends now)
-            $subscription = \Stripe\Subscription::create([
+            // STEP 1: Create PaymentIntent to charge the card FIRST
+            // This follows the PAY → CONFIRM → SUBSCRIBE → ACTIVATE pattern
+            $paymentIntent = \Stripe\PaymentIntent::create([
+                'amount' => $amount,
+                'currency' => $currency,
                 'customer' => $customer->id,
-                'items' => [[
-                    'price' => $priceId,
-                ]],
-                'default_payment_method' => $defaultPaymentMethodId,
-                'payment_behavior' => 'default_incomplete',
-                'collection_method' => 'charge_automatically',
-                'trial_end' => 'now', // end trial immediately and start paid
-                'expand' => ['latest_invoice.payment_intent'],
+                'payment_method' => $validated['payment_method_id'],
+                'setup_future_usage' => 'off_session', // Save payment method for future renewals
+                'automatic_payment_methods' => [
+                    'enabled' => true, // Enable automatic payment methods (cards, etc.)
+                ],
                 'metadata' => [
+                    'tenant_id' => $tenant->id,
                     'package_id' => $package->id,
                     'package_name' => $package->name,
                     'subscription_type' => $validated['subscription_type'],
-                    'tenant_id' => $tenant->id,
+                    'price_id' => $priceId, // CRITICAL: Stripe price ID for subscription creation
+                    'purpose' => 'subscription_initial_payment',
                 ],
             ]);
 
-            // If payment intent requires confirmation, attempt to confirm
-            if (isset($subscription->latest_invoice->payment_intent)) {
-                $pi = $subscription->latest_invoice->payment_intent;
-                if ($pi->status === 'requires_confirmation') {
-                    try {
-                        $piObj = \Stripe\PaymentIntent::retrieve($pi->id);
-                        $piObj->confirm([
-                            'payment_method' => $defaultPaymentMethodId,
-                        ]);
-                    } catch (\Stripe\Exception\ApiErrorException $e) {
-                        // If confirmation fails, surface error but return subscription info
-                        return response()->json([
-                            'error' => 'Payment requires additional action: ' . $e->getMessage(),
-                            'subscription_id' => $subscription->id,
-                            'client_secret' => $pi->client_secret,
-                            'status' => $pi->status,
-                        ], 402);
-                    }
-                }
-            }
-
-            // Refresh subscription to get updated status/period end
-            $subscription = \Stripe\Subscription::retrieve($subscription->id);
-
-            // Update tenant with subscription info and expiry
-            $expiryDate = date('Y-m-d', $subscription->current_period_end);
+            // Store payment intent info temporarily (will be used by webhook)
             $tenant->update([
-                'stripe_subscription_id' => $subscription->id,
-                'stripe_status' => $subscription->status,
-                'package_id' => $package->id,
-                'subscription_type' => $validated['subscription_type'],
-                'expiry_date' => $expiryDate,
+                'stripe_customer_id' => $customer->id,
             ]);
 
-            // Update tenant general settings expiry_date
-            $tenant->run(function () use ($expiryDate) {
-                $generalSetting = \App\Models\GeneralSetting::latest()->first();
-                if ($generalSetting) {
-                    $generalSetting->update(['expiry_date' => $expiryDate]);
-                }
-            });
+            \Log::info('Payment intent created for subscription', [
+                'payment_intent_id' => $paymentIntent->id,
+                'amount' => $amount,
+                'tenant_id' => $tenant->id,
+                'package_id' => $package->id,
+                'subscription_type' => $validated['subscription_type'],
+                'status' => $paymentIntent->status,
+            ]);
 
+            // Return client_secret for frontend confirmation
             return response()->json([
                 'success' => true,
-                'message' => 'Subscription created successfully',
-                'subscription_id' => $subscription->id,
-                'status' => $subscription->status,
-                'current_period_end' => $expiryDate,
-                'client_secret' => isset($subscription->latest_invoice->payment_intent->client_secret)
-                    ? $subscription->latest_invoice->payment_intent->client_secret
-                    : null,
+                'message' => 'Please confirm your payment to activate your subscription.',
+                'payment_intent_id' => $paymentIntent->id,
+                'client_secret' => $paymentIntent->client_secret,
+                'status' => $paymentIntent->status,
+                'package_name' => $package->name,
+                'subscription_type' => $validated['subscription_type'],
+                'amount' => $amount / 100,
             ]);
 
         } catch (\Stripe\Exception\ApiErrorException $e) {

@@ -912,6 +912,52 @@ class SettingController extends Controller
         ));
     }
 
+    /**
+     * Check subscription status - used for polling after payment
+     */
+    public function checkSubscriptionStatus(Request $request)
+    {
+        try {
+            if (!config('database.connections.saleprosaas_landlord') || !function_exists('tenant') || !tenant()) {
+                return response()->json([
+                    'hasActiveSubscription' => false,
+                    'isOnTrial' => false,
+                    'stripe_status' => null,
+                ]);
+            }
+
+            $tenant = tenant();
+            
+            $hasActiveSubscription = false;
+            $isOnTrial = false;
+            
+            // Check if has active Stripe subscription
+            if ($tenant->stripe_subscription_id && in_array($tenant->stripe_status, ['active', 'trialing'])) {
+                $hasActiveSubscription = true;
+                if ($tenant->stripe_status === 'trialing') {
+                    $isOnTrial = true;
+                }
+            }
+
+            return response()->json([
+                'hasActiveSubscription' => $hasActiveSubscription,
+                'isOnTrial' => $isOnTrial,
+                'stripe_status' => $tenant->stripe_status,
+                'stripe_subscription_id' => $tenant->stripe_subscription_id,
+                'package_id' => $tenant->package_id,
+                'subscription_type' => $tenant->subscription_type,
+            ]);
+        } catch (\Exception $e) {
+            \Log::error('Error checking subscription status: ' . $e->getMessage());
+            return response()->json([
+                'hasActiveSubscription' => false,
+                'isOnTrial' => false,
+                'stripe_status' => null,
+                'error' => $e->getMessage(),
+            ], 500);
+        }
+    }
+
     public function businessSettings()
     {
         $lims_warehouse_all = Warehouse::where('is_active', true)->get();
@@ -1109,6 +1155,53 @@ class SettingController extends Controller
                 
                 // Refresh tenant object to get updated stripe_customer_id
                 $tenant->refresh();
+            } else {
+                // Verify existing customer still exists in Stripe
+                try {
+                    \Stripe\Customer::retrieve($tenant->stripe_customer_id);
+                } catch (\Stripe\Exception\InvalidRequestException $e) {
+                    // Customer might have been deleted in Stripe, create a new one
+                    \Log::warning('Stripe customer not found, creating new one', [
+                        'tenant_id' => $tenant->id,
+                        'old_customer_id' => $tenant->stripe_customer_id,
+                        'error' => $e->getMessage(),
+                    ]);
+                    
+                    // Get email for new customer
+                    $userEmail = null;
+                    if (Auth::check()) {
+                        $userEmail = Auth::user()->email;
+                    }
+                    if (!$userEmail && $tenant->email) {
+                        $userEmail = $tenant->email;
+                    }
+                    if (!$userEmail) {
+                        $tenant->run(function () use (&$userEmail) {
+                            $firstUser = DB::table('users')->orderBy('id', 'asc')->first();
+                            if ($firstUser && !empty($firstUser->email)) {
+                                $userEmail = $firstUser->email;
+                            }
+                        });
+                    }
+                    
+                    if (!$userEmail) {
+                        return response()->json([
+                            'error' => 'Unable to create Stripe customer: No email found for this tenant'
+                        ], 400);
+                    }
+                    
+                    $customer = \Stripe\Customer::create([
+                        'email' => $userEmail,
+                        'metadata' => [
+                            'tenant_id' => $tenant->id,
+                        ],
+                    ]);
+                    
+                    $tenant->update([
+                        'stripe_customer_id' => $customer->id,
+                    ]);
+                    $tenant->refresh();
+                }
             }
 
             // Attach payment method to customer

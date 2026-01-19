@@ -632,6 +632,7 @@ Route::group(['middleware' => ['web', InitializeTenancyByDomain::class, PreventA
                 Route::get('pos_setting', 'posSetting')->name('setting.pos');
                 Route::post('pos_setting_store', 'posSettingStore')->name('setting.posStore');
                 Route::get('account_setting', 'accountSetting')->name('setting.account');
+                Route::get('subscription-status', 'checkSubscriptionStatus')->name('setting.subscription.status');
                 Route::get('stripe-card-details', 'getStripeCardDetails')->name('setting.stripeCardDetails');
                 Route::get('payment-methods', 'listPaymentMethods')->name('setting.listPaymentMethods');
                 Route::post('payment-methods/add', 'addPaymentMethod')->name('setting.addPaymentMethod');

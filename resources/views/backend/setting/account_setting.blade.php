@@ -2419,8 +2419,10 @@
                 return;
             }
             
-            // Step 2: Create subscription with payment method
-            var subscriptionResponse = await $.ajax({
+            console.log('Payment method created:', paymentMethod.id);
+            
+            // Step 2: Create payment intent (payment-first approach)
+            var paymentResponse = await $.ajax({
                 url: '{{ route("subscription.createFromTrial") }}',
                 method: 'POST',
                 headers: {
@@ -2434,59 +2436,137 @@
                 })
             });
             
-            if (subscriptionResponse.error) {
-                throw new Error(subscriptionResponse.error);
+            if (paymentResponse.error) {
+                throw new Error(paymentResponse.error);
             }
             
-            // Step 3: If client_secret is returned, confirm payment/setup (SCA required)
-            if (subscriptionResponse.client_secret) {
-                var result;
-                // Determine intent type from client_secret format or response
-                if (subscriptionResponse.client_secret.startsWith('seti_')) {
-                    // Setup intent
-                    result = await window.stripe.confirmCardSetup(subscriptionResponse.client_secret, {
-                        payment_method: paymentMethod.id
-                    });
-                } else {
-                    // Payment intent
-                    result = await window.stripe.confirmCardPayment(subscriptionResponse.client_secret, {
-                        payment_method: paymentMethod.id
-                    });
-                }
+            console.log('Payment intent response:', paymentResponse);
+            console.log('Client secret:', paymentResponse.client_secret);
+            
+            // Step 3: Confirm the payment intent (NON-NEGOTIABLE - handles 3DS/SCA)
+            if (paymentResponse.client_secret) {
+                console.log('Confirming payment intent...');
+                
+                var result = await window.stripe.confirmCardPayment(paymentResponse.client_secret, {
+                    payment_method: paymentMethod.id
+                });
+                
+                console.log('Payment confirmation result:', result);
                 
                 if (result.error) {
-                    $('#subscription-card-errors').text(result.error.message).show();
+                    // Handle payment errors
+                    var errorMessage = result.error.message || 'Payment failed. Please try again.';
+                    
+                    // Provide helpful error messages for common issues
+                    if (result.error.code === 'card_declined') {
+                        errorMessage = 'Your card was declined. Please try a different payment method.';
+                    } else if (result.error.code === 'insufficient_funds') {
+                        errorMessage = 'Insufficient funds. Please use a different card.';
+                    } else if (result.error.code === 'expired_card') {
+                        errorMessage = 'Your card has expired. Please use a different card.';
+                    }
+                    
+                    $('#subscription-card-errors').text(errorMessage).show();
                     submitBtn.prop('disabled', false);
                     submitBtn.find('div').text(originalText);
                     return;
                 }
-            }
-            
-            // Step 4: Set default payment method on subscription
-            if (subscriptionResponse.subscription_id) {
-                try {
-                    await $.ajax({
-                        url: '{{ route("stripe.set.default.payment") }}',
-                        method: 'POST',
-                        headers: {
-                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                            'Content-Type': 'application/json'
-                        },
-                        data: JSON.stringify({
-                            subscription_id: subscriptionResponse.subscription_id,
-                            payment_method_id: paymentMethod.id
-                        })
-                    });
-                } catch (err) {
-                    console.error('Failed to set default payment method:', err);
-                    // Continue anyway - webhook will handle it
+                
+                // Check if payment requires additional action (3DS/SCA)
+                if (result.paymentIntent && result.paymentIntent.status === 'requires_action') {
+                    // This should not happen with confirmCardPayment, but handle it just in case
+                    console.warn('Payment requires additional action after confirmation');
+                    $('#subscription-card-errors').text('Payment requires additional authentication. Please complete the verification.').show();
+                    submitBtn.prop('disabled', false);
+                    submitBtn.find('div').text(originalText);
+                    return;
                 }
+                
+                // Payment succeeded! Webhook will create subscription
+                console.log('Payment succeeded! Subscription will be created by webhook.');
+                console.log('Payment Intent Status:', result.paymentIntent?.status);
+            } else {
+                console.warn('No client_secret returned!');
+                throw new Error('No client_secret received from server');
             }
             
-            // Step 5: Success - reload page
-            alert('Subscription created successfully!');
+            // Step 4: Success - show success message and reload
+            var successMessage = paymentResponse.message || 'Payment successful! Your subscription is being activated...';
+            var packageName = paymentResponse.package_name || selectedSubscriptionData.packageName;
+            var subscriptionType = paymentResponse.subscription_type || selectedSubscriptionData.subscriptionType;
+            
+            // Close the subscription modal
             $('#subscription-card-modal').modal('hide');
-            window.location.reload();
+            
+            // Show success modal
+            var successModal = $(
+                '<div class="modal fade" id="subscription-success-modal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">' +
+                '<div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 500px;">' +
+                '<div class="modal-content" style="border-radius: 16px; border: none; box-shadow: 0 24px 48px 0 rgba(17, 12, 34, 0.12);">' +
+                '<div style="padding: 40px; text-align: center;">' +
+                '<div style="width: 80px; height: 80px; margin: 0 auto 24px; background: #ECFDF5; border-radius: 50%; display: flex; align-items: center; justify-content: center;">' +
+                '<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+                '<path d="M20 32L12 24L14.12 21.88L20 27.76L33.88 13.88L36 16L20 32Z" fill="#10B981"/>' +
+                '</svg>' +
+                '</div>' +
+                '<h4 style="color: #030712; font-family: Geist, sans-serif; font-weight: 600; font-size: 24px; margin-bottom: 12px;">Payment Successful!</h4>' +
+                '<p style="color: #6A7282; font-family: Geist, sans-serif; font-size: 16px; line-height: 24px; margin-bottom: 8px;">' + successMessage + '</p>' +
+                '<p style="color: #030712; font-family: Geist, sans-serif; font-size: 18px; font-weight: 600; margin-top: 16px;">' + packageName + ' (' + subscriptionType.charAt(0).toUpperCase() + subscriptionType.slice(1) + ')</p>' +
+                '<p style="color: #6A7282; font-family: Geist, sans-serif; font-size: 14px; margin-top: 24px;">Your subscription is being activated. Refreshing...</p>' +
+                '</div></div></div></div>'
+            );
+            
+            $('body').append(successModal);
+            $('#subscription-success-modal').modal('show');
+            
+            // Poll for subscription activation instead of fixed delay
+            var pollCount = 0;
+            var maxPolls = 30; // Poll for up to 30 seconds (30 polls * 1 second)
+            var pollInterval = 1000; // Poll every 1 second
+            
+            var pollSubscriptionStatus = setInterval(function() {
+                pollCount++;
+                
+                $.ajax({
+                    url: '{{ route("setting.subscription.status") }}',
+                    method: 'GET',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    success: function(data) {
+                        console.log('Subscription status check:', data);
+                        
+                        // Check if subscription is now active (not on trial anymore)
+                        if (data.hasActiveSubscription && !data.isOnTrial && data.stripe_status === 'active') {
+                            clearInterval(pollSubscriptionStatus);
+                            console.log('Subscription activated! Reloading page...');
+                            $('#subscription-success-modal').find('p').last().text('Subscription activated! Reloading...');
+                            setTimeout(function() {
+                                window.location.reload();
+                            }, 500);
+                        } else if (pollCount >= maxPolls) {
+                            // Timeout - reload anyway (webhook might be delayed)
+                            clearInterval(pollSubscriptionStatus);
+                            console.log('Polling timeout - reloading page anyway');
+                            $('#subscription-success-modal').find('p').last().text('Reloading page...');
+                            setTimeout(function() {
+                                window.location.reload();
+                            }, 500);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error checking subscription status:', error);
+                        // On error, continue polling or reload after max polls
+                        if (pollCount >= maxPolls) {
+                            clearInterval(pollSubscriptionStatus);
+                            $('#subscription-success-modal').find('p').last().text('Reloading page...');
+                            setTimeout(function() {
+                                window.location.reload();
+                            }, 500);
+                        }
+                    }
+                });
+            }, pollInterval);
             
         } catch (error) {
             console.error('Subscription error:', error);
@@ -2495,6 +2575,17 @@
                 errorMsg = error.responseJSON.error;
             } else if (error.message) {
                 errorMsg = error.message;
+            } else if (error.responseText) {
+                try {
+                    var errorData = JSON.parse(error.responseText);
+                    if (errorData.error) {
+                        errorMsg = errorData.error;
+                    } else if (errorData.message) {
+                        errorMsg = errorData.message;
+                    }
+                } catch(e) {
+                    // Keep default message
+                }
             }
             $('#subscription-card-errors').text(errorMsg).show();
             submitBtn.prop('disabled', false);

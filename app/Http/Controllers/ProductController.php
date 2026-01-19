@@ -586,6 +586,7 @@ class ProductController extends Controller
                 $product_variant->save();
             }
         }
+        // Handle different prices per warehouse if set
         if(isset($data['is_diffPrice']) && isset($data['diff_price']) && is_array($data['diff_price'])) {
             foreach ($data['diff_price'] as $key => $diff_price) {
                 if($diff_price) {
@@ -598,25 +599,41 @@ class ProductController extends Controller
                 }
             }
         }
-        elseif(!isset($data['is_initial_stock']) && !isset($data['is_batch']) && config('without_stock') == 'yes') {
+        
+        // Always link products to ALL warehouses so they appear in POS
+        // This ensures products are available in POS even with 0 stock
+        // Only skip if initial stock was set (which already creates warehouse links via autoPurchase)
+        // or if it's a batch product
+        if(!isset($data['is_initial_stock']) && !isset($data['is_batch'])) {
             $warehouse_ids = Warehouse::where('is_active', true)->pluck('id');
             foreach ($warehouse_ids as $warehouse_id) {
-                if(count($variant_ids)) {
-                    foreach ($variant_ids as $variant_id) {
+                // Skip if already linked (e.g., via diffPrice above)
+                $exists = Product_Warehouse::where([
+                    'product_id' => $lims_product_data->id,
+                    'warehouse_id' => $warehouse_id
+                ])
+                ->whereNull('variant_id')
+                ->whereNull('product_batch_id')
+                ->exists();
+                
+                if (!$exists) {
+                    if(count($variant_ids)) {
+                        foreach ($variant_ids as $variant_id) {
+                            Product_Warehouse::firstOrCreate([
+                                "product_id" => $lims_product_data->id,
+                                "variant_id" => $variant_id,
+                                "warehouse_id" => $warehouse_id,
+                                "qty" => 0,
+                            ]);
+                        }
+                    }
+                    else {
                         Product_Warehouse::firstOrCreate([
                             "product_id" => $lims_product_data->id,
-                            "variant_id" => $variant_id,
                             "warehouse_id" => $warehouse_id,
                             "qty" => 0,
                         ]);
                     }
-                }
-                else {
-                    Product_Warehouse::firstOrCreate([
-                        "product_id" => $lims_product_data->id,
-                        "warehouse_id" => $warehouse_id,
-                        "qty" => 0,
-                    ]);
                 }
             }
         }
@@ -1479,6 +1496,26 @@ class ProductController extends Controller
             }
             if(count($custom_field_data))
                 DB::table('products')->where('id', $lims_product_data->id)->update($custom_field_data);
+            
+            // Ensure product is linked to all warehouses if not already linked
+            // This ensures products appear in POS even if they weren't linked during creation
+            $existing_warehouse_links = Product_Warehouse::where('product_id', $lims_product_data->id)
+                ->whereNull('variant_id')
+                ->whereNull('product_batch_id')
+                ->pluck('warehouse_id')
+                ->toArray();
+            
+            if(empty($existing_warehouse_links) && !isset($data['is_batch'])) {
+                $warehouse_ids = Warehouse::where('is_active', true)->pluck('id');
+                foreach ($warehouse_ids as $warehouse_id) {
+                    Product_Warehouse::firstOrCreate([
+                        "product_id" => $lims_product_data->id,
+                        "warehouse_id" => $warehouse_id,
+                        "qty" => 0,
+                    ]);
+                }
+            }
+            
             $this->cacheForget('product_list');
             $this->cacheForget('product_list_with_variant');
 
