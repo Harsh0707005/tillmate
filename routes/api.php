@@ -39,6 +39,7 @@ use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\SmsTemplateController;
 use App\Http\Controllers\Api\EmployeeController;
 use App\Http\Controllers\Api\PayrollController;
+use App\Http\Controllers\Api\CategoryController as ApiCategoryController;
 use App\Http\Controllers\DigitalItemsController;
 
 use Illuminate\Support\Facades\Route;
@@ -371,6 +372,13 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('payroll/payroll-data', 'payrollData');
             Route::post('payroll/payroll-data', 'payrollData');
             Route::get('payroll/{id}', 'show');
+        });
+
+        // Category routes for mobile app
+        Route::controller(ApiCategoryController::class)->group(function () {
+            Route::get('categories/category-data', 'categoryData');
+            Route::post('categories/category-data', 'categoryData');
+            Route::get('categories/{id}', 'show');
         });
 
         // Digital Items routes for mobile app
