@@ -1,0 +1,187 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\Employee;
+use App\Models\Department;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Spatie\Permission\Models\Role;
+
+class EmployeeController extends Controller
+{
+    /**
+     * Get employees data for mobile app data table
+     */
+    public function employeeData(Request $request)
+    {
+        try {
+            $user = Auth::user();
+            $role = Role::find($user->role_id);
+
+            if (!$role->hasPermissionTo('employees-index')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'You are not allowed to access this module'
+                ], 403);
+            }
+
+            // Get pagination parameters
+            $page = (int) $request->input('page', 1);
+            $perPage = (int) $request->input('per_page', 20);
+            $search = $request->input('search', '');
+            $sortBy = $request->input('sort_by', 'id');
+            $sortOrder = $request->input('sort_order', 'desc');
+
+            // Build query
+            $query = Employee::where('is_active', true);
+
+            // Apply search filter
+            if (!empty($search)) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%")
+                        ->orWhere('phone_number', 'like', "%{$search}%")
+                        ->orWhere('staff_id', 'like', "%{$search}%");
+                });
+            }
+
+            // Get total count before pagination
+            $total = $query->count();
+
+            // Apply sorting and pagination
+            $employees = $query->orderBy($sortBy, $sortOrder)
+                ->skip(($page - 1) * $perPage)
+                ->take($perPage)
+                ->get();
+
+            // Load department relationship
+            $employees->load('department');
+
+            // Format data for mobile app
+            $formattedData = $employees->map(function ($employee) {
+                return [
+                    'id' => $employee->id,
+                    'name' => $employee->name,
+                    'email' => $employee->email,
+                    'phone_number' => $employee->phone_number,
+                    'staff_id' => $employee->staff_id,
+                    'department_id' => $employee->department_id,
+                    'department_name' => $employee->department ? $employee->department->name : null,
+                    'address' => $employee->address,
+                    'city' => $employee->city,
+                    'country' => $employee->country,
+                    'image' => $employee->image ? url('images/employee/' . $employee->image) : null,
+                    'user_id' => $employee->user_id,
+                    'is_active' => $employee->is_active,
+                    'created_at' => $employee->created_at ? $employee->created_at->toISOString() : null,
+                ];
+            });
+
+            return response()->json([
+                'success' => true,
+                'data' => $formattedData,
+                'pagination' => [
+                    'current_page' => $page,
+                    'per_page' => $perPage,
+                    'total' => $total,
+                    'last_page' => ceil($total / $perPage),
+                    'from' => ($page - 1) * $perPage + 1,
+                    'to' => min($page * $perPage, $total),
+                ]
+            ]);
+
+        } catch (\Exception $e) {
+            Log::error('Employee data fetch error', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to fetch employees data'
+            ], 500);
+        }
+    }
+
+    /**
+     * Get single employee details
+     */
+    public function show($id)
+    {
+        try {
+            $user = Auth::user();
+            $role = Role::find($user->role_id);
+
+            if (!$role->hasPermissionTo('employees-index')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'You are not allowed to access this module'
+                ], 403);
+            }
+
+            $employee = Employee::with('department')->where('is_active', true)->findOrFail($id);
+
+            return response()->json([
+                'success' => true,
+                'data' => [
+                    'id' => $employee->id,
+                    'name' => $employee->name,
+                    'email' => $employee->email,
+                    'phone_number' => $employee->phone_number,
+                    'staff_id' => $employee->staff_id,
+                    'department_id' => $employee->department_id,
+                    'department_name' => $employee->department ? $employee->department->name : null,
+                    'address' => $employee->address,
+                    'city' => $employee->city,
+                    'country' => $employee->country,
+                    'image' => $employee->image ? url('images/employee/' . $employee->image) : null,
+                    'user_id' => $employee->user_id,
+                    'is_active' => $employee->is_active,
+                    'created_at' => $employee->created_at ? $employee->created_at->toISOString() : null,
+                ]
+            ]);
+
+        } catch (\Exception $e) {
+            Log::error('Employee show error', [
+                'id' => $id,
+                'error' => $e->getMessage()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Employee not found'
+            ], 404);
+        }
+    }
+
+    /**
+     * Get all departments for dropdown
+     */
+    public function getDepartments()
+    {
+        try {
+            $departments = Department::where('is_active', true)
+                ->select('id', 'name')
+                ->orderBy('name')
+                ->get();
+
+            return response()->json([
+                'success' => true,
+                'data' => $departments
+            ]);
+
+        } catch (\Exception $e) {
+            Log::error('Departments fetch error', [
+                'error' => $e->getMessage()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to fetch departments'
+            ], 500);
+        }
+    }
+}
