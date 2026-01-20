@@ -167,6 +167,14 @@ class HomeController extends Controller
                 'api_url' => '/employees/employee-data'
             ],
             [
+                'title' => 'Payroll',
+                'type' => 'datatable',
+                'icon' => 'money',
+                'icon_type' => 'heroicon',
+                'group' => false,
+                'api_url' => '/payroll/payroll-data'
+            ],
+            [
                 'title' => 'Digital Items',
                 'type' => 'digital_items',
                 'icon' => 'gift',

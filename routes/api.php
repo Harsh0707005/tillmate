@@ -38,6 +38,7 @@ use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\SmsTemplateController;
 use App\Http\Controllers\Api\EmployeeController;
+use App\Http\Controllers\Api\PayrollController;
 use App\Http\Controllers\DigitalItemsController;
 
 use Illuminate\Support\Facades\Route;
@@ -363,6 +364,13 @@ Route::group(['middleware' => $middleware], function () {
             Route::post('employees/employee-data', 'employeeData');
             Route::get('employees/departments', 'getDepartments');
             Route::get('employees/{id}', 'show');
+        });
+
+        // Payroll routes for mobile app
+        Route::controller(PayrollController::class)->group(function () {
+            Route::get('payroll/payroll-data', 'payrollData');
+            Route::post('payroll/payroll-data', 'payrollData');
+            Route::get('payroll/{id}', 'show');
         });
 
         // Digital Items routes for mobile app
