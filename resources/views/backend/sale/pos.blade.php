@@ -8100,6 +8100,46 @@ $(document).ready(function(){
     var currencyChange = false;
     var all_permission = '<?php echo json_encode($all_permission) ?>';
     var next_page_url;
+    
+    // Function to convert USD to JMD - simple backend call
+    function convertUsdToJmd(usdAmount, callback) {
+        if (!usdAmount || isNaN(usdAmount) || usdAmount <= 0) {
+            callback(0);
+            return;
+        }
+        
+        $.ajax({
+            url: '{{ route("sales.convert-usd-to-jmd") }}',
+            method: 'GET',
+            data: { usd_amount: usdAmount },
+            dataType: 'json',
+            timeout: 10000,
+            success: function(response) {
+                if (response && response.success && response.jmd_amount) {
+                    var jmdAmount = parseFloat(response.jmd_amount);
+                    callback(jmdAmount);
+                } else {
+                    // Fallback conversion
+                    var fallbackRate = 157.49;
+                    var jmdAmount = parseFloat((usdAmount * fallbackRate).toFixed(2));
+                    callback(jmdAmount);
+                }
+            },
+            error: function(xhr, status, error) {
+                // Fallback conversion
+                var fallbackRate = 157.49;
+                var jmdAmount = parseFloat((usdAmount * fallbackRate).toFixed(2));
+                callback(jmdAmount);
+            }
+        });
+    }
+
+    // Global handler for unhandled promise rejections (for debugging)
+    window.addEventListener('unhandledrejection', function(event) {
+        console.warn('Unhandled promise rejection:', event.reason);
+        // Prevent default browser error logging if needed
+        // event.preventDefault();
+    });
 
     $(window).on('load', async function () {
         console.log('POS page loaded', {initial_warehouse_id: warehouse_id});
@@ -8372,15 +8412,15 @@ $(document).ready(function(){
 
     function cancelPpnRequests() {
         // Cancel any pending AJAX requests
-        if (ppnAjaxRequests.giftcards) {
+        if (ppnAjaxRequests.giftcards && typeof ppnAjaxRequests.giftcards.abort === 'function') {
             ppnAjaxRequests.giftcards.abort();
             ppnAjaxRequests.giftcards = null;
         }
-        if (ppnAjaxRequests.topups) {
+        if (ppnAjaxRequests.topups && typeof ppnAjaxRequests.topups.abort === 'function') {
             ppnAjaxRequests.topups.abort();
             ppnAjaxRequests.topups = null;
         }
-        if (ppnAjaxRequests.sims) {
+        if (ppnAjaxRequests.sims && typeof ppnAjaxRequests.sims.abort === 'function') {
             ppnAjaxRequests.sims.abort();
             ppnAjaxRequests.sims = null;
         }
@@ -8401,8 +8441,13 @@ $(document).ready(function(){
         $('.ppn-topups-content').addClass('d-none');
         $('.ppn-sims-content').addClass('d-none');
 
-        // Load Gift Cards
-        ppnAjaxRequests.giftcards = $.get('{{ route("ppn.giftcards") }}').then(function(response) {
+        // Load Gift Cards - Store XHR object, not promise
+        var giftcardsXhr = $.ajax({
+            url: '{{ route("ppn.giftcards") }}',
+            method: 'GET'
+        });
+        ppnAjaxRequests.giftcards = giftcardsXhr;
+        giftcardsXhr.done(function(response) {
             // Only update if ppn-section is still visible
             if (!$('.ppn-section').hasClass('d-none')) {
                 $('.ppn-giftcards-content').html($(response).find('.ppn-giftcards-content').html() || response);
@@ -8414,8 +8459,13 @@ $(document).ready(function(){
             ppnAjaxRequests.giftcards = null;
         });
 
-        // Load Mobile Topups
-        ppnAjaxRequests.topups = $.get('{{ route("ppn.topups") }}').then(function(response) {
+        // Load Mobile Topups - Store XHR object, not promise
+        var topupsXhr = $.ajax({
+            url: '{{ route("ppn.topups") }}',
+            method: 'GET'
+        });
+        ppnAjaxRequests.topups = topupsXhr;
+        topupsXhr.done(function(response) {
             // Only update if ppn-section is still visible
             if (!$('.ppn-section').hasClass('d-none')) {
                 $('.ppn-topups-content').html($(response).find('.ppn-topups-content').html() || response);
@@ -8426,8 +8476,13 @@ $(document).ready(function(){
             ppnAjaxRequests.topups = null;
         });
 
-        // Load SIM Services
-        ppnAjaxRequests.sims = $.get('{{ route("ppn.sims") }}').then(function(response) {
+        // Load SIM Services - Store XHR object, not promise
+        var simsXhr = $.ajax({
+            url: '{{ route("ppn.sims") }}',
+            method: 'GET'
+        });
+        ppnAjaxRequests.sims = simsXhr;
+        simsXhr.done(function(response) {
             // Only update if ppn-section is still visible
             if (!$('.ppn-section').hasClass('d-none')) {
                 $('.ppn-sims-content').html($(response).find('.ppn-sims-content').html() || response);
@@ -8459,61 +8514,80 @@ $(document).ready(function(){
         var formAction = $form.attr('action') || '';
         var itemType = 'PPN';
         var productName = translations['PPN Service'];
-        var amount = parseFloat(formObj.amount || formObj.faceValue || 0);
+        var usdAmount = parseFloat(formObj.amount || formObj.faceValue || 0);
         
-        if (formAction.includes('giftcard') || formObj.recipientEmail) {
-            itemType = translations['Gift Card'];
-            productName = translations['Gift Card'] + ' - ' + (formObj.productName || translations['Digital Gift Card']);
-        } else if (formAction.includes('topup') || formObj.mobile) {
-            itemType = translations['Mobile Topup'];
-            productName = translations['Mobile Topup'] + ' - ' + (formObj.productName || translations['Mobile Recharge']);
-        } else if (formAction.includes('sim')) {
-            itemType = translations['SIM Service'];
-            productName = translations['SIM Service'] + ' - ' + (formObj.productName || translations['SIM Activation']);
+        // Check if this is a digital item (giftcard or topup) that needs USD to JMD conversion
+        var isDigitalItem = formAction.includes('giftcard') || formAction.includes('topup') || formObj.recipientEmail || formObj.mobile;
+        var originalUsdAmount = usdAmount;
+        
+        // Helper function to add item to cart (defined inside to access closure variables)
+        function addItemToCart(amount) {
+            // Determine item type again (in case it wasn't set)
+            if (formAction.includes('giftcard') || formObj.recipientEmail) {
+                itemType = translations['Gift Card'];
+                productName = translations['Gift Card'] + ' - ' + (formObj.productName || translations['Digital Gift Card']);
+            } else if (formAction.includes('topup') || formObj.mobile) {
+                itemType = translations['Mobile Topup'];
+                productName = translations['Mobile Topup'] + ' - ' + (formObj.productName || translations['Mobile Recharge']);
+            } else if (formAction.includes('sim')) {
+                itemType = translations['SIM Service'];
+                productName = translations['SIM Service'] + ' - ' + (formObj.productName || translations['SIM Activation']);
+            }
+            
+            // Create cart item with form data (not API response)
+            var ppnItem = {
+                type: itemType,
+                name: productName,
+                code: 'PPN-PENDING-' + Date.now(),
+                amount: amount, // Use converted JMD amount for digital items
+                originalUsdAmount: isDigitalItem ? originalUsdAmount : null, // Store original USD amount for digital items
+                transactionId: null,
+                transactionDate: null,
+                productDetails: {
+                    productId: formObj.productId,
+                    productName: formObj.productName,
+                    skuId: formObj.skuId
+                },
+                giftCardDetails: formObj.recipientEmail ? {
+                    recipientEmail: formObj.recipientEmail,
+                    recipientName: formObj.recipientName,
+                    skuId: formObj.skuId,
+                    amount: amount // Use converted JMD amount
+                } : null,
+                topupDetails: formObj.mobile ? {
+                    mobile: formObj.mobile,
+                    email: formObj.email,
+                    skuId: formObj.skuId,
+                    productId: formObj.productId,
+                    amount: amount, // Use converted JMD amount
+                    countryCode: formObj.countryCode
+                } : null,
+                formData: formObj,
+                isPendingPpnItem: true, // Flag to indicate this needs to be processed after payment
+                formAction: formAction,
+                formMethod: $form.attr('method') || 'POST'
+            };
+            
+            // Add to cart
+            addPpnProductToCart(ppnItem);
+            
+            // Show success message
+            showCartNotification(itemType + ' ' + translations['added to cart successfully'] + '!');
+            
+            // Reset form
+            $form[0].reset();
+            $btn.prop('disabled', false).text(originalText);
         }
         
-        // Create cart item with form data (not API response)
-        var ppnItem = {
-            type: itemType,
-            name: productName,
-            code: 'PPN-PENDING-' + Date.now(),
-            amount: amount,
-            transactionId: null,
-            transactionDate: null,
-            productDetails: {
-                productId: formObj.productId,
-                productName: formObj.productName,
-                skuId: formObj.skuId
-            },
-            giftCardDetails: formObj.recipientEmail ? {
-                recipientEmail: formObj.recipientEmail,
-                recipientName: formObj.recipientName,
-                skuId: formObj.skuId,
-                amount: amount
-            } : null,
-            topupDetails: formObj.mobile ? {
-                mobile: formObj.mobile,
-                email: formObj.email,
-                skuId: formObj.skuId,
-                productId: formObj.productId,
-                amount: amount,
-                countryCode: formObj.countryCode
-            } : null,
-            formData: formObj,
-            isPendingPpnItem: true, // Flag to indicate this needs to be processed after payment
-            formAction: formAction,
-            formMethod: $form.attr('method') || 'POST'
-        };
-        
-        // Add to cart
-        addPpnProductToCart(ppnItem);
-        
-        // Show success message
-        showCartNotification(itemType + ' ' + translations['added to cart successfully'] + '!');
-        
-        // Reset form
-        $form[0].reset();
-        $btn.prop('disabled', false).text(originalText);
+        if (isDigitalItem) {
+            // Convert USD to JMD for digital items
+            convertUsdToJmd(usdAmount, function(jmdAmount) {
+                addItemToCart(jmdAmount);
+            });
+        } else {
+            // Not a digital item, proceed normally
+            addItemToCart(usdAmount);
+        }
     });
 
     // Function to show PPN result modal
@@ -8702,24 +8776,31 @@ $(document).ready(function(){
 
     // Function to add digital item to cart (called from digital items page)
     window.addDigitalItemToCart = function(cartItem) {
-        // Convert digital item to PPN cart item format
-        var ppnItem = {
-            type: cartItem.type === 'giftcard' ? translations['Gift Card'] : translations['Mobile Topup'],
-            name: (cartItem.type === 'giftcard' ? translations['Gift Card'] : translations['Mobile Topup']) + ' - ' + (cartItem.payload.productName || 'Digital Item'),
-            code: 'DIGITAL-' + Date.now(),
-            amount: cartItem.amount,
-            transactionId: null,
-            transactionDate: null,
-            productDetails: cartItem.payload,
-            giftCardDetails: cartItem.type === 'giftcard' ? cartItem.payload : null,
-            topupDetails: cartItem.type === 'topup' ? cartItem.payload : null,
-            formData: cartItem.payload,
-            isDigitalItem: true,
-            digitalItemType: cartItem.type,
-            digitalItemPayload: cartItem.payload
-        };
+        // Convert USD amount to JMD for digital items
+        var usdAmount = parseFloat(cartItem.amount) || 0;
+        var originalUsdAmount = usdAmount;
         
-        addPpnProductToCart(ppnItem);
+        convertUsdToJmd(usdAmount, function(jmdAmount) {
+            // Convert digital item to PPN cart item format
+            var ppnItem = {
+                type: cartItem.type === 'giftcard' ? translations['Gift Card'] : translations['Mobile Topup'],
+                name: (cartItem.type === 'giftcard' ? translations['Gift Card'] : translations['Mobile Topup']) + ' - ' + (cartItem.payload.productName || 'Digital Item'),
+                code: 'DIGITAL-' + Date.now(),
+                amount: jmdAmount, // Use converted JMD amount
+                originalUsdAmount: originalUsdAmount, // Store original USD amount
+                transactionId: null,
+                transactionDate: null,
+                productDetails: cartItem.payload,
+                giftCardDetails: cartItem.type === 'giftcard' ? cartItem.payload : null,
+                topupDetails: cartItem.type === 'topup' ? cartItem.payload : null,
+                formData: cartItem.payload,
+                isDigitalItem: true,
+                digitalItemType: cartItem.type,
+                digitalItemPayload: cartItem.payload
+            };
+            
+            addPpnProductToCart(ppnItem);
+        });
     };
 
     // Function to process digital items after payment is completed

@@ -4511,4 +4511,68 @@ class SaleController extends Controller
         return $data;
     }
 
+    /**
+     * Convert USD amount to JMD using external API
+     */
+    public function convertUsdToJmd(Request $request)
+    {
+        try {
+            $usdAmount = $request->input('usd_amount', 0);
+            
+            if (!is_numeric($usdAmount) || $usdAmount <= 0) {
+                return response()->json([
+                    'success' => false,
+                    'error' => 'Invalid USD amount',
+                    'jmd_amount' => 0
+                ], 400);
+            }
+
+            // Fetch exchange rate from API
+            $url = 'https://open.er-api.com/v6/latest/USD';
+            $ch = curl_init($url);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+            $response = curl_exec($ch);
+            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_close($ch);
+
+            $jmdRate = 157.49; // Fallback rate
+            $isFallback = true;
+
+            if ($httpCode === 200 && $response) {
+                $data = json_decode($response, true);
+                if (isset($data['result']) && $data['result'] === 'success' && isset($data['rates']['JMD'])) {
+                    $jmdRate = (float)$data['rates']['JMD'];
+                    $isFallback = false;
+                }
+            }
+
+            // Convert USD to JMD
+            $jmdAmount = round((float)$usdAmount * $jmdRate, 2);
+
+            return response()->json([
+                'success' => true,
+                'usd_amount' => (float)$usdAmount,
+                'jmd_rate' => $jmdRate,
+                'jmd_amount' => $jmdAmount,
+                'fallback' => $isFallback
+            ]);
+        } catch (\Exception $e) {
+            // Return fallback conversion on error
+            $usdAmount = $request->input('usd_amount', 0);
+            $fallbackRate = 157.49;
+            $jmdAmount = round((float)$usdAmount * $fallbackRate, 2);
+            
+            return response()->json([
+                'success' => true,
+                'usd_amount' => (float)$usdAmount,
+                'jmd_rate' => $fallbackRate,
+                'jmd_amount' => $jmdAmount,
+                'fallback' => true,
+                'error' => $e->getMessage()
+            ]);
+        }
+    }
+
 }

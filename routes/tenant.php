@@ -154,6 +154,9 @@ Route::group(['middleware' => ['web', InitializeTenancyByDomain::class, PreventA
         Route::get('ppn/portal/transaction/{id}', [\App\Http\Controllers\PpnPortalController::class, 'show'])->name('ppn.portal.show');
         Route::get('ppn/portal/transactions', [\App\Http\Controllers\PpnPortalController::class, 'getTransactions'])->name('ppn.portal.transactions');
 
+        // Exchange rate conversion route
+        Route::get('sales/convert-usd-to-jmd', [\App\Http\Controllers\SaleController::class, 'convertUsdToJmd'])->name('sales.convert-usd-to-jmd');
+
         // Digital Items routes
         Route::get('digital-items', [\App\Http\Controllers\DigitalItemsController::class, 'index'])->name('digital-items.index');
         Route::get('digital-items/gift-cards', [\App\Http\Controllers\DigitalItemsController::class, 'getGiftCards'])->name('digital-items.gift-cards');
