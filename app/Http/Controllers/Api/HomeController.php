@@ -158,110 +158,7 @@ class HomeController extends Controller
                 'group' => false,
                 'api_url' => '/suppliers'
             ],
-            [
-                'title' => 'Employees',
-                'type' => 'datatable',
-                'icon' => 'people',
-                'icon_type' => 'heroicon',
-                'group' => false,
-                'api_url' => '/employees/employee-data'
-            ],
-            [
-                'title' => 'Payroll',
-                'type' => 'datatable',
-                'icon' => 'money',
-                'icon_type' => 'heroicon',
-                'group' => false,
-                'api_url' => '/payroll/payroll-data'
-            ],
-            [
-                'title' => 'Categories',
-                'type' => 'datatable',
-                'icon' => 'category',
-                'icon_type' => 'fontawesome',
-                'group' => false,
-                'api_url' => '/categories/category-data'
-            ],
-            [
-                'title' => 'Stock Transfer',
-                'type' => 'datatable',
-                'icon' => 'truck',
-                'icon_type' => 'fontawesome',
-                'group' => false,
-                'api_url' => '/transfers/transfer-data'
-            ],
-            [
-                'title' => 'Stock Adjustment',
-                'type' => 'datatable',
-                'icon' => 'sliders',
-                'icon_type' => 'fontawesome',
-                'group' => false,
-                'api_url' => '/adjustments/adjustment-data'
-            ],
-            [
-                'title' => 'Coupons',
-                'type' => 'datatable',
-                'icon' => 'ticket',
-                'icon_type' => 'fontawesome',
-                'group' => false,
-                'api_url' => '/coupons/coupon-data'
-            ],
-            [
-                'title' => 'Sale Refunds',
-                'type' => 'datatable',
-                'icon' => 'undo',
-                'icon_type' => 'fontawesome',
-                'group' => false,
-                'api_url' => '/return-sales/return-sale-data'
-            ],
-            [
-                'title' => 'Purchase Refunds',
-                'type' => 'datatable',
-                'icon' => 'reply',
-                'icon_type' => 'fontawesome',
-                'group' => false,
-                'api_url' => '/return-purchases/return-purchase-data'
-            ],
-            [
-                'title' => 'Income',
-                'type' => 'datatable',
-                'icon' => 'arrow-down',
-                'icon_type' => 'heroicon',
-                'group' => false,
-                'api_url' => '/incomes/income-data'
-            ],
-            [
-                'title' => 'Expense',
-                'type' => 'datatable',
-                'icon' => 'arrow-up',
-                'icon_type' => 'heroicon',
-                'group' => false,
-                'api_url' => '/expenses/expense-data'
-            ],
-            [
-                'title' => 'Money Transfer',
-                'type' => 'datatable',
-                'icon' => 'exchange',
-                'icon_type' => 'fontawesome',
-                'group' => false,
-                'api_url' => '/money-transfers/money-transfer-data'
-            ],
-            [
-                'title' => 'Tax Management',
-                'type' => 'datatable',
-                'icon' => 'percent',
-                'icon_type' => 'fontawesome',
-                'group' => false,
-                'api_url' => '/taxes/tax-data'
-            ],
-            [
-                'title' => 'Accounts',
-                'type' => 'datatable',
-                'icon' => 'book',
-                'icon_type' => 'fontawesome',
-                'group' => false,
-                'api_url' => '/accounts/account-data'
-            ],
+            // Digital Items (standalone)
             [
                 'title' => 'Digital Items',
                 'type' => 'digital_items',
@@ -270,6 +167,228 @@ class HomeController extends Controller
                 'group' => false,
                 'api_url' => '/digital-items'
             ],
+
+            // Core Modules Section Header
+            [
+                'title' => 'Core Modules',
+                'type' => 'header',
+                'group' => false,
+            ],
+
+            // Staff Group
+            [
+                'title' => 'Staff',
+                'type' => 'group',
+                'icon' => 'people',
+                'icon_type' => 'heroicon',
+                'group' => true,
+                'children' => [
+                    [
+                        'title' => 'Employees',
+                        'type' => 'datatable',
+                        'icon' => 'user',
+                        'icon_type' => 'fontawesome',
+                        'api_url' => '/employees/employee-data'
+                    ],
+                    [
+                        'title' => 'Payroll',
+                        'type' => 'datatable',
+                        'icon' => 'money',
+                        'icon_type' => 'heroicon',
+                        'api_url' => '/payroll/payroll-data'
+                    ],
+                ]
+            ],
+
+            // Contacts Group
+            [
+                'title' => 'Contacts',
+                'type' => 'group',
+                'icon' => 'users',
+                'icon_type' => 'fontawesome',
+                'group' => true,
+                'children' => [
+                    [
+                        'title' => 'Customers',
+                        'type' => 'datatable',
+                        'icon' => 'user',
+                        'icon_type' => 'fontawesome',
+                        'api_url' => '/customers/customer-data'
+                    ],
+                    [
+                        'title' => 'Suppliers',
+                        'type' => 'datatable',
+                        'icon' => 'truck',
+                        'icon_type' => 'fontawesome',
+                        'api_url' => '/suppliers/supplier-data'
+                    ],
+                ]
+            ],
+
+            // Products Group
+            [
+                'title' => 'Products',
+                'type' => 'group',
+                'icon' => 'box',
+                'icon_type' => 'fontawesome',
+                'group' => true,
+                'children' => [
+                    [
+                        'title' => 'Product List',
+                        'type' => 'products',
+                        'icon' => 'list',
+                        'icon_type' => 'fontawesome',
+                        'api_url' => '/products'
+                    ],
+                    [
+                        'title' => 'Categories',
+                        'type' => 'datatable',
+                        'icon' => 'category',
+                        'icon_type' => 'fontawesome',
+                        'api_url' => '/categories/category-data'
+                    ],
+                ]
+            ],
+
+            // Inventory Group
+            [
+                'title' => 'Inventory',
+                'type' => 'group',
+                'icon' => 'warehouse',
+                'icon_type' => 'fontawesome',
+                'group' => true,
+                'children' => [
+                    [
+                        'title' => 'Stock Transfer',
+                        'type' => 'datatable',
+                        'icon' => 'truck',
+                        'icon_type' => 'fontawesome',
+                        'api_url' => '/transfers/transfer-data'
+                    ],
+                    [
+                        'title' => 'Stock Adjustment',
+                        'type' => 'datatable',
+                        'icon' => 'sliders',
+                        'icon_type' => 'fontawesome',
+                        'api_url' => '/adjustments/adjustment-data'
+                    ],
+                ]
+            ],
+
+            // Sales Group
+            [
+                'title' => 'Sales',
+                'type' => 'group',
+                'icon' => 'shopping-cart',
+                'icon_type' => 'fontawesome',
+                'group' => true,
+                'children' => [
+                    [
+                        'title' => 'Sale List',
+                        'type' => 'sales',
+                        'icon' => 'list',
+                        'icon_type' => 'fontawesome',
+                        'api_url' => '/sales'
+                    ],
+                    [
+                        'title' => 'Coupons',
+                        'type' => 'datatable',
+                        'icon' => 'ticket',
+                        'icon_type' => 'fontawesome',
+                        'api_url' => '/coupons/coupon-data'
+                    ],
+                    [
+                        'title' => 'Sale Refunds',
+                        'type' => 'datatable',
+                        'icon' => 'undo',
+                        'icon_type' => 'fontawesome',
+                        'api_url' => '/return-sales/return-sale-data'
+                    ],
+                ]
+            ],
+
+            // Purchases Group
+            [
+                'title' => 'Purchases',
+                'type' => 'group',
+                'icon' => 'shopping-bag',
+                'icon_type' => 'fontawesome',
+                'group' => true,
+                'children' => [
+                    [
+                        'title' => 'Purchase List',
+                        'type' => 'purchases',
+                        'icon' => 'list',
+                        'icon_type' => 'fontawesome',
+                        'api_url' => '/purchases'
+                    ],
+                    [
+                        'title' => 'Purchase Refunds',
+                        'type' => 'datatable',
+                        'icon' => 'reply',
+                        'icon_type' => 'fontawesome',
+                        'api_url' => '/return-purchases/return-purchase-data'
+                    ],
+                ]
+            ],
+
+            // Transactions Group
+            [
+                'title' => 'Transactions',
+                'type' => 'group',
+                'icon' => 'exchange',
+                'icon_type' => 'fontawesome',
+                'group' => true,
+                'children' => [
+                    [
+                        'title' => 'Income List',
+                        'type' => 'datatable',
+                        'icon' => 'arrow-down',
+                        'icon_type' => 'heroicon',
+                        'api_url' => '/incomes/income-data'
+                    ],
+                    [
+                        'title' => 'Expense List',
+                        'type' => 'datatable',
+                        'icon' => 'arrow-up',
+                        'icon_type' => 'heroicon',
+                        'api_url' => '/expenses/expense-data'
+                    ],
+                ]
+            ],
+
+            // Finance Group
+            [
+                'title' => 'Finance',
+                'type' => 'group',
+                'icon' => 'dollar',
+                'icon_type' => 'fontawesome',
+                'group' => true,
+                'children' => [
+                    [
+                        'title' => 'Money Transfer',
+                        'type' => 'datatable',
+                        'icon' => 'exchange',
+                        'icon_type' => 'fontawesome',
+                        'api_url' => '/money-transfers/money-transfer-data'
+                    ],
+                    [
+                        'title' => 'Tax Management',
+                        'type' => 'datatable',
+                        'icon' => 'percent',
+                        'icon_type' => 'fontawesome',
+                        'api_url' => '/taxes/tax-data'
+                    ],
+                    [
+                        'title' => 'Accounts',
+                        'type' => 'datatable',
+                        'icon' => 'book',
+                        'icon_type' => 'fontawesome',
+                        'api_url' => '/accounts/account-data'
+                    ],
+                ]
+            ],
+
             [
                 'title' => 'Reports',
                 'type' => 'custom',
