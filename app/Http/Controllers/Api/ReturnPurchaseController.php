@@ -17,7 +17,7 @@ class ReturnPurchaseController extends Controller
             $user = Auth::user();
             $role = Role::find($user->role_id);
 
-            if (!$role->hasPermissionTo('returns-purchase-index')) {
+            if (!$role->hasPermissionTo('returns-index')) {
                 return response()->json([
                     'success' => false,
                     'message' => 'You are not allowed to access this module'
@@ -95,7 +95,7 @@ class ReturnPurchaseController extends Controller
             $user = Auth::user();
             $role = Role::find($user->role_id);
 
-            if (!$role->hasPermissionTo('returns-purchase-index')) {
+            if (!$role->hasPermissionTo('returns-index')) {
                 return response()->json([
                     'success' => false,
                     'message' => 'You are not allowed to access this module'

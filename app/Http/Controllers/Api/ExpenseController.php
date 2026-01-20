@@ -18,7 +18,7 @@ class ExpenseController extends Controller
             $user = Auth::user();
             $role = Role::find($user->role_id);
 
-            if (!$role->hasPermissionTo('expenses')) {
+            if (!$role->hasPermissionTo('expenses-index')) {
                 return response()->json([
                     'success' => false,
                     'message' => 'You are not allowed to access this module'
@@ -90,7 +90,7 @@ class ExpenseController extends Controller
             $user = Auth::user();
             $role = Role::find($user->role_id);
 
-            if (!$role->hasPermissionTo('expenses')) {
+            if (!$role->hasPermissionTo('expenses-index')) {
                 return response()->json([
                     'success' => false,
                     'message' => 'You are not allowed to access this module'

@@ -17,7 +17,7 @@ class CouponController extends Controller
             $user = Auth::user();
             $role = Role::find($user->role_id);
 
-            if (!$role->hasPermissionTo('coupons')) {
+            if (!$role->hasPermissionTo('coupon')) {
                 return response()->json([
                     'success' => false,
                     'message' => 'You are not allowed to access this module'
@@ -93,7 +93,7 @@ class CouponController extends Controller
             $user = Auth::user();
             $role = Role::find($user->role_id);
 
-            if (!$role->hasPermissionTo('coupons')) {
+            if (!$role->hasPermissionTo('coupon')) {
                 return response()->json([
                     'success' => false,
                     'message' => 'You are not allowed to access this module'
