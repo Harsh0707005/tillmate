@@ -118,46 +118,6 @@ class HomeController extends Controller
                 'group' => false,
                 'api_url' => '/dashboard'
             ],
-            [
-                'title' => 'Sales',
-                'type' => 'datatable',
-                'icon' => 'sale',
-                'icon_type' => 'heroicon',
-                'group' => false,
-                'api_url' => '/sales/sale-data'
-            ],
-            [
-                'title' => 'Purchases',
-                'type' => 'datatable',
-                'icon' => 'purchase',
-                'icon_type' => 'heroicon',
-                'group' => false,
-                'api_url' => '/purchases/purchase-data'
-            ],
-            [
-                'title' => 'Products',
-                'type' => 'datatable',
-                'icon' => 'product',
-                'icon_type' => 'heroicon',
-                'group' => false,
-                'api_url' => '/products/product-data'
-            ],
-            [
-                'title' => 'Customers',
-                'type' => 'datatable',
-                'icon' => 'people',
-                'icon_type' => 'heroicon',
-                'group' => false,
-                'api_url' => '/customers'
-            ],
-            [
-                'title' => 'Suppliers',
-                'type' => 'datatable',
-                'icon' => 'people',
-                'icon_type' => 'heroicon',
-                'group' => false,
-                'api_url' => '/suppliers'
-            ],
             // Digital Items (standalone)
             [
                 'title' => 'Digital Items',
@@ -182,7 +142,7 @@ class HomeController extends Controller
                 'icon' => 'people',
                 'icon_type' => 'heroicon',
                 'group' => true,
-                'children' => [
+                'links' => [
                     [
                         'title' => 'Employees',
                         'type' => 'datatable',
@@ -207,7 +167,7 @@ class HomeController extends Controller
                 'icon' => 'users',
                 'icon_type' => 'fontawesome',
                 'group' => true,
-                'children' => [
+                'links' => [
                     [
                         'title' => 'Customers',
                         'type' => 'datatable',
@@ -232,7 +192,7 @@ class HomeController extends Controller
                 'icon' => 'box',
                 'icon_type' => 'fontawesome',
                 'group' => true,
-                'children' => [
+                'links' => [
                     [
                         'title' => 'Product List',
                         'type' => 'products',
@@ -257,7 +217,7 @@ class HomeController extends Controller
                 'icon' => 'warehouse',
                 'icon_type' => 'fontawesome',
                 'group' => true,
-                'children' => [
+                'links' => [
                     [
                         'title' => 'Stock Transfer',
                         'type' => 'datatable',
@@ -282,7 +242,7 @@ class HomeController extends Controller
                 'icon' => 'shopping-cart',
                 'icon_type' => 'fontawesome',
                 'group' => true,
-                'children' => [
+                'links' => [
                     [
                         'title' => 'Sale List',
                         'type' => 'sales',
@@ -314,7 +274,7 @@ class HomeController extends Controller
                 'icon' => 'shopping-bag',
                 'icon_type' => 'fontawesome',
                 'group' => true,
-                'children' => [
+                'links' => [
                     [
                         'title' => 'Purchase List',
                         'type' => 'purchases',
@@ -339,7 +299,7 @@ class HomeController extends Controller
                 'icon' => 'exchange',
                 'icon_type' => 'fontawesome',
                 'group' => true,
-                'children' => [
+                'links' => [
                     [
                         'title' => 'Income List',
                         'type' => 'datatable',
@@ -364,7 +324,7 @@ class HomeController extends Controller
                 'icon' => 'dollar',
                 'icon_type' => 'fontawesome',
                 'group' => true,
-                'children' => [
+                'links' => [
                     [
                         'title' => 'Money Transfer',
                         'type' => 'datatable',
