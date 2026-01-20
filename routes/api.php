@@ -49,7 +49,7 @@ use App\Http\Controllers\Api\IncomeController as ApiIncomeController;
 use App\Http\Controllers\Api\ExpenseController as ApiExpenseController;
 use App\Http\Controllers\Api\MoneyTransferController as ApiMoneyTransferController;
 use App\Http\Controllers\Api\TaxController as ApiTaxController;
-use App\Http\Controllers\Api\BalanceSheetController;
+use App\Http\Controllers\Api\AccountController as ApiAccountController;
 use App\Http\Controllers\DigitalItemsController;
 
 use Illuminate\Support\Facades\Route;
@@ -454,10 +454,11 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('taxes/{id}', 'show');
         });
 
-        // Balance Sheet route for mobile app
-        Route::controller(BalanceSheetController::class)->group(function () {
-            Route::get('balance-sheet', 'balanceSheet');
-            Route::post('balance-sheet', 'balanceSheet');
+        // Account routes for mobile app (Chart of Accounts)
+        Route::controller(ApiAccountController::class)->group(function () {
+            Route::get('accounts/account-data', 'accountData');
+            Route::post('accounts/account-data', 'accountData');
+            Route::get('accounts/{id}', 'show');
         });
 
         // Digital Items routes for mobile app

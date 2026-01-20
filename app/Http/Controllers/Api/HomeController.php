@@ -255,12 +255,12 @@ class HomeController extends Controller
                 'api_url' => '/taxes/tax-data'
             ],
             [
-                'title' => 'Balance Sheet',
-                'type' => 'custom',
-                'icon' => 'scale',
+                'title' => 'Accounts',
+                'type' => 'datatable',
+                'icon' => 'book',
                 'icon_type' => 'fontawesome',
                 'group' => false,
-                'api_url' => '/balance-sheet'
+                'api_url' => '/accounts/account-data'
             ],
             [
                 'title' => 'Digital Items',
