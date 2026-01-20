@@ -47,6 +47,9 @@ use App\Http\Controllers\Api\ReturnSaleController as ApiReturnSaleController;
 use App\Http\Controllers\Api\ReturnPurchaseController as ApiReturnPurchaseController;
 use App\Http\Controllers\Api\IncomeController as ApiIncomeController;
 use App\Http\Controllers\Api\ExpenseController as ApiExpenseController;
+use App\Http\Controllers\Api\MoneyTransferController as ApiMoneyTransferController;
+use App\Http\Controllers\Api\TaxController as ApiTaxController;
+use App\Http\Controllers\Api\BalanceSheetController;
 use App\Http\Controllers\DigitalItemsController;
 
 use Illuminate\Support\Facades\Route;
@@ -435,6 +438,26 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('expenses/expense-data', 'expenseData');
             Route::post('expenses/expense-data', 'expenseData');
             Route::get('expenses/{id}', 'show');
+        });
+
+        // Money Transfer routes for mobile app
+        Route::controller(ApiMoneyTransferController::class)->group(function () {
+            Route::get('money-transfers/money-transfer-data', 'moneyTransferData');
+            Route::post('money-transfers/money-transfer-data', 'moneyTransferData');
+            Route::get('money-transfers/{id}', 'show');
+        });
+
+        // Tax routes for mobile app
+        Route::controller(ApiTaxController::class)->group(function () {
+            Route::get('taxes/tax-data', 'taxData');
+            Route::post('taxes/tax-data', 'taxData');
+            Route::get('taxes/{id}', 'show');
+        });
+
+        // Balance Sheet route for mobile app
+        Route::controller(BalanceSheetController::class)->group(function () {
+            Route::get('balance-sheet', 'balanceSheet');
+            Route::post('balance-sheet', 'balanceSheet');
         });
 
         // Digital Items routes for mobile app

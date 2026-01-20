@@ -239,6 +239,30 @@ class HomeController extends Controller
                 'api_url' => '/expenses/expense-data'
             ],
             [
+                'title' => 'Money Transfer',
+                'type' => 'datatable',
+                'icon' => 'exchange',
+                'icon_type' => 'fontawesome',
+                'group' => false,
+                'api_url' => '/money-transfers/money-transfer-data'
+            ],
+            [
+                'title' => 'Tax Management',
+                'type' => 'datatable',
+                'icon' => 'percent',
+                'icon_type' => 'fontawesome',
+                'group' => false,
+                'api_url' => '/taxes/tax-data'
+            ],
+            [
+                'title' => 'Balance Sheet',
+                'type' => 'custom',
+                'icon' => 'scale',
+                'icon_type' => 'fontawesome',
+                'group' => false,
+                'api_url' => '/balance-sheet'
+            ],
+            [
                 'title' => 'Digital Items',
                 'type' => 'digital_items',
                 'icon' => 'gift',
