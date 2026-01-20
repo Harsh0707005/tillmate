@@ -199,6 +199,46 @@ class HomeController extends Controller
                 'api_url' => '/adjustments/adjustment-data'
             ],
             [
+                'title' => 'Coupons',
+                'type' => 'datatable',
+                'icon' => 'ticket',
+                'icon_type' => 'fontawesome',
+                'group' => false,
+                'api_url' => '/coupons/coupon-data'
+            ],
+            [
+                'title' => 'Sale Refunds',
+                'type' => 'datatable',
+                'icon' => 'undo',
+                'icon_type' => 'fontawesome',
+                'group' => false,
+                'api_url' => '/return-sales/return-sale-data'
+            ],
+            [
+                'title' => 'Purchase Refunds',
+                'type' => 'datatable',
+                'icon' => 'reply',
+                'icon_type' => 'fontawesome',
+                'group' => false,
+                'api_url' => '/return-purchases/return-purchase-data'
+            ],
+            [
+                'title' => 'Income',
+                'type' => 'datatable',
+                'icon' => 'arrow-down',
+                'icon_type' => 'heroicon',
+                'group' => false,
+                'api_url' => '/incomes/income-data'
+            ],
+            [
+                'title' => 'Expense',
+                'type' => 'datatable',
+                'icon' => 'arrow-up',
+                'icon_type' => 'heroicon',
+                'group' => false,
+                'api_url' => '/expenses/expense-data'
+            ],
+            [
                 'title' => 'Digital Items',
                 'type' => 'digital_items',
                 'icon' => 'gift',

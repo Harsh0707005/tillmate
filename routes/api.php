@@ -42,6 +42,11 @@ use App\Http\Controllers\Api\PayrollController;
 use App\Http\Controllers\Api\CategoryController as ApiCategoryController;
 use App\Http\Controllers\Api\TransferController as ApiTransferController;
 use App\Http\Controllers\Api\AdjustmentController as ApiAdjustmentController;
+use App\Http\Controllers\Api\CouponController as ApiCouponController;
+use App\Http\Controllers\Api\ReturnSaleController as ApiReturnSaleController;
+use App\Http\Controllers\Api\ReturnPurchaseController as ApiReturnPurchaseController;
+use App\Http\Controllers\Api\IncomeController as ApiIncomeController;
+use App\Http\Controllers\Api\ExpenseController as ApiExpenseController;
 use App\Http\Controllers\DigitalItemsController;
 
 use Illuminate\Support\Facades\Route;
@@ -395,6 +400,41 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('adjustments/adjustment-data', 'adjustmentData');
             Route::post('adjustments/adjustment-data', 'adjustmentData');
             Route::get('adjustments/{id}', 'show');
+        });
+
+        // Coupon routes for mobile app
+        Route::controller(ApiCouponController::class)->group(function () {
+            Route::get('coupons/coupon-data', 'couponData');
+            Route::post('coupons/coupon-data', 'couponData');
+            Route::get('coupons/{id}', 'show');
+        });
+
+        // Return Sale routes for mobile app
+        Route::controller(ApiReturnSaleController::class)->group(function () {
+            Route::get('return-sales/return-sale-data', 'returnSaleData');
+            Route::post('return-sales/return-sale-data', 'returnSaleData');
+            Route::get('return-sales/{id}', 'show');
+        });
+
+        // Return Purchase routes for mobile app
+        Route::controller(ApiReturnPurchaseController::class)->group(function () {
+            Route::get('return-purchases/return-purchase-data', 'returnPurchaseData');
+            Route::post('return-purchases/return-purchase-data', 'returnPurchaseData');
+            Route::get('return-purchases/{id}', 'show');
+        });
+
+        // Income routes for mobile app
+        Route::controller(ApiIncomeController::class)->group(function () {
+            Route::get('incomes/income-data', 'incomeData');
+            Route::post('incomes/income-data', 'incomeData');
+            Route::get('incomes/{id}', 'show');
+        });
+
+        // Expense routes for mobile app
+        Route::controller(ApiExpenseController::class)->group(function () {
+            Route::get('expenses/expense-data', 'expenseData');
+            Route::post('expenses/expense-data', 'expenseData');
+            Route::get('expenses/{id}', 'show');
         });
 
         // Digital Items routes for mobile app
