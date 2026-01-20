@@ -9,6 +9,25 @@
     #close-register-confirm-modal {
         z-index: 99999 !important;
     }
+    
+    /* Markup Input Modal */
+    #markup-input-modal {
+        z-index: 1050 !important;
+    }
+    #markup-input-modal .modal-dialog {
+        z-index: 1051 !important;
+    }
+    #markup-input-modal input:focus {
+        border-color: #2D71F8 !important;
+        box-shadow: 0 0 0 3px rgba(45, 113, 248, 0.1) !important;
+        outline: none;
+    }
+    #markup-input-modal .modal-footer button:first-child:hover {
+        background: #F3F4F6 !important;
+    }
+    #markup-input-modal .modal-footer button:last-child:hover {
+        background: #1D5FE0 !important;
+    }
     #cash-register-modal .modal-dialog,
     #register-details-modal .modal-dialog-custom,
     #close-register-confirm-modal .modal-dialog {
@@ -2529,6 +2548,28 @@
         line-height: 150%;
         letter-spacing: -0.12px;
         cursor: pointer;
+    }
+    .pos-cart-item-price-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+    }
+    .pos-cart-item-markup {
+        color: var(--Primary-500---Base, #2D71F8);
+        font-family: Geist, sans-serif;
+        font-size: 11px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.11px;
+        cursor: pointer;
+    }
+    .pos-cart-item-markup:hover {
+        text-decoration: underline;
+    }
+    .pos-cart-item-markup.has-markup {
+        color: var(--Success-500, #22C55E);
     }
     .pos-cart-item-subtotal {
         display: flex;
@@ -5270,6 +5311,60 @@ body, html {
                                 <a href="{{ route('setting.general') }}" target="_blank" class="btn btn-primary">
                                     <i class="fa fa-cog"></i> {{__('db.Go to General Settings')}}
                                 </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Markup Input Modal -->
+                <div id="markup-input-modal" tabindex="-1" role="dialog" aria-labelledby="markupModalLabel" aria-hidden="true" class="modal fade text-left">
+                    <div role="document" class="modal-dialog" style="max-width: 450px;">
+                        <div class="modal-content" style="display: flex; flex-direction: column; align-items: flex-start; flex-shrink: 0; border-radius: 16px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); overflow: hidden;">
+                            <!-- Header -->
+                            <div class="modal-header align-items-center" style="display: flex; padding: 24px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                <h5 id="markupModalLabel" class="modal-title" style="flex: 1 0 0; color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.36px; margin: 0;">
+                                    Add Markup
+                                </h5>
+                                <button type="button" data-dismiss="modal" aria-label="Close" class="close" style="width: 20px; height: 20px; background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; opacity: 1;">
+                                    <span aria-hidden="true">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                            <!-- Body -->
+                            <div class="modal-body" style="display: flex; padding: 24px; flex-direction: column; align-items: flex-start; gap: 16px; align-self: stretch;">
+                                <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; align-self: stretch;">
+                                    <label for="markup-product-name" style="color: var(--Greyscale-600, #4B5563); font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.14px;">
+                                        Product
+                                    </label>
+                                    <div id="markup-product-name" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: 150%; letter-spacing: -0.16px;">
+                                        <!-- Product name will be inserted here -->
+                                    </div>
+                                </div>
+                                <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; align-self: stretch;">
+                                    <label for="markup-amount-input" style="color: var(--Greyscale-600, #4B5563); font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.14px;">
+                                        Markup Amount ($)
+                                    </label>
+                                    <input type="number" id="markup-amount-input" step="0.01" min="0" class="form-control" placeholder="0.00" style="width: 100%; padding: 12px 16px; border-radius: 8px; border: 1px solid var(--Greyscale-200, #E5E7EB); background: var(--Greyscale-0, #FFF); font-family: Geist, sans-serif; font-size: 16px; color: var(--Greyscale-900, #030712);">
+                                    <div id="markup-current-info" style="color: var(--Greyscale-500, #6B7280); font-family: Geist, sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px; margin-top: 4px;">
+                                        <!-- Current markup info will be inserted here -->
+                                    </div>
+                                </div>
+                                <div style="color: var(--Greyscale-500, #6B7280); font-family: Geist, sans-serif; font-size: 12px; font-style: normal; font-weight: 400; line-height: 150%; letter-spacing: -0.12px;">
+                                    Enter 0 to remove markup.
+                                </div>
+                            </div>
+                            <!-- Footer -->
+                            <div class="modal-footer" style="display: flex; padding: 16px 24px 24px 24px; justify-content: flex-end; align-items: center; gap: 12px; align-self: stretch; border-top: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal" style="padding: 10px 20px; border-radius: 8px; border: 1px solid var(--Greyscale-200, #E5E7EB); background: var(--Greyscale-0, #FFF); color: var(--Greyscale-700, #374151); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer;">
+                                    Cancel
+                                </button>
+                                <button type="button" id="markup-save-btn" class="btn btn-primary" style="padding: 10px 20px; border-radius: 8px; border: none; background: var(--Primary-500---Base, #2D71F8); color: var(--Greyscale-0, #FFF); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer;">
+                                    Save
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -12916,12 +13011,43 @@ $(document).ready(function() {
         var discountText = $('#discount').text() || '$0.00';
         var taxText = $('#tax').text() || '$0.00';
         var grandTotalText = $('#grand-total').text() || $('#grand-total-m').text() || '$0.00';
-        
+
         // Extract numeric values
         var subtotal = parseFloat(subtotalText.replace(/[$,]/g, '')) || 0;
         var discount = parseFloat(discountText.replace(/[$,]/g, '')) || 0;
         var tax = parseFloat(taxText.replace(/[$,]/g, '')) || 0;
         var grandTotal = parseFloat(grandTotalText.replace(/[$,]/g, '')) || 0;
+
+        // Fallback: If subtotal is 0 but there are items in cart, calculate from cart items
+        var cartItemCount = $('#tbody-id tr').length;
+        if (subtotal === 0 && cartItemCount > 0) {
+            // Calculate subtotal directly from cart item subtotals
+            var calculatedSubtotal = 0;
+            $("table.order-list tbody .sub-total").each(function() {
+                var itemSubtotal = parseFloat($(this).text().replace(/[$,]/g, '')) || 0;
+                calculatedSubtotal += itemSubtotal;
+            });
+
+            // Also try from subtotal-value hidden inputs
+            if (calculatedSubtotal === 0) {
+                $("table.order-list tbody .subtotal-value").each(function() {
+                    var itemSubtotal = parseFloat($(this).val()) || 0;
+                    calculatedSubtotal += itemSubtotal;
+                });
+            }
+
+            if (calculatedSubtotal > 0) {
+                subtotal = calculatedSubtotal;
+                grandTotal = calculatedSubtotal - discount + tax;
+
+                // Update the hidden totals so they're in sync
+                $('#subtotal').text('$' + subtotal.toFixed({{ $general_setting->decimal ?? 2 }}));
+                $('input[name="total_price"]').val(subtotal.toFixed({{ $general_setting->decimal ?? 2 }}));
+                $('#grand-total').text('$' + grandTotal.toFixed({{ $general_setting->decimal ?? 2 }}));
+                $('#grand-total-m').text('$' + grandTotal.toFixed({{ $general_setting->decimal ?? 2 }}));
+                $('input[name="grand_total"]').val(grandTotal.toFixed({{ $general_setting->decimal ?? 2 }}));
+            }
+        }
         
         // Format function (use existing if available, otherwise create simple one)
         var formatPrice = typeof formatPriceWithCommas === 'function' ? formatPriceWithCommas : function(val, dec) {
@@ -12959,26 +13085,6 @@ $(document).ready(function() {
     }
     if (grandTotalEl) {
         totalsObserver.observe(grandTotalEl, { childList: true, characterData: true, subtree: true });
-    }
-    
-    // Also watch for calculateTotal and calculateGrandTotal calls
-    var originalCalculateTotal = window.calculateTotal;
-    var originalCalculateGrandTotal = window.calculateGrandTotal;
-    
-    if (typeof calculateTotal === 'function') {
-        window.calculateTotal = function() {
-            var result = originalCalculateTotal.apply(this, arguments);
-            setTimeout(updateModernTotals, 100);
-            return result;
-        };
-    }
-    
-    if (typeof calculateGrandTotal === 'function') {
-        window.calculateGrandTotal = function() {
-            var result = originalCalculateGrandTotal.apply(this, arguments);
-            setTimeout(updateModernTotals, 100);
-            return result;
-        };
     }
     
     // Initial update
@@ -13859,7 +13965,12 @@ $(document).ready(function() {
                 };
                 return text.replace(/[&<>"']/g, function(m) { return map[m]; });
             };
-            
+
+            // Check if this item has a markup
+            var itemMarkup = (window.item_markups && window.item_markups[rowIndex]) || 0;
+            var markupClass = itemMarkup > 0 ? 'pos-cart-item-markup add-markup-btn has-markup' : 'pos-cart-item-markup add-markup-btn';
+            var markupText = itemMarkup > 0 ? 'Markup: $' + itemMarkup.toFixed(2) : 'Add Markup';
+
             var cartItemHtml = '<div class="pos-cart-item pos-cart-item-modern">' +
                 '<div class="pos-cart-item-info">' +
                     '<div class="pos-cart-item-name">' + escapeHtml(productName) + '</div>' +
@@ -13873,7 +13984,10 @@ $(document).ready(function() {
                     '</div>' +
                 '</div>' +
                 '<div style="display: flex; align-items: center; flex: 0 0 auto;">' +
-                    '<div class="pos-cart-item-price">' + escapeHtml(price) + '</div>' +
+                    '<div class="pos-cart-item-price-wrapper">' +
+                        '<div class="pos-cart-item-price">' + escapeHtml(price) + '</div>' +
+                        '<div class="' + markupClass + '" data-row="' + rowIndex + '">' + markupText + '</div>' +
+                    '</div>' +
                     '<div class="pos-cart-item-qty">' +
                         '<div class="pos-qty-controls">' +
                             '<div class="pos-qty-btn minus-btn" data-row="' + rowIndex + '">' +
@@ -14283,7 +14397,186 @@ $(document).ready(function() {
         // Update the modern cart display after removal
         setTimeout(updateModernCartDisplay, 200);
     });
+
+    // ========== Markup Functionality ==========
+    // Store markup amounts per row
+    window.item_markups = window.item_markups || [];
+
+    // Add Markup button click handler
+    $(document).on('click', '.pos-cart-item-markup, .add-markup-btn', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        // Find the cart item container
+        var $cartItem = $(this).closest('.pos-cart-item-modern, .pos-cart-item');
+        var $row = null;
+
+        // Try to find row by cart item first (more reliable)
+        if ($cartItem.length > 0) {
+            $row = findRowByCartItem($cartItem);
+        }
+
+        // Fallback to index-based lookup
+        if (!$row || $row.length === 0) {
+            var rowIndex = parseInt($(this).data('row'), 10);
+            $row = $('#tbody-id tr').eq(rowIndex);
+            if ($row.length === 0) {
+                $row = $('table.order-list tbody tr').eq(rowIndex);
+            }
+        }
+
+        if (!$row || $row.length === 0) return;
+
+        var actualRowIndex = $row.index();
+        var currentMarkup = window.item_markups[actualRowIndex] || 0;
+        var productName = $row.find('.product-title strong').first().text().trim() ||
+                         $row.find('.product-title').text().trim() ||
+                         'this item';
+
+        // Populate modal with current data
+        $('#markup-product-name').text(productName);
+        $('#markup-amount-input').val(currentMarkup.toFixed(2));
+        $('#markup-current-info').text('Current markup: $' + currentMarkup.toFixed(2));
+        
+        // Store the row index and row element for later use
+        $('#markup-input-modal').data('rowIndex', actualRowIndex);
+        $('#markup-input-modal').data('rowElement', $row);
+        
+        // Show the modal
+        $('#markup-input-modal').modal('show');
+        
+        // Focus on input after modal is shown
+        $('#markup-input-modal').on('shown.bs.modal', function() {
+            $('#markup-amount-input').focus().select();
+        });
+    });
     
+    // Handle markup modal save button
+    $(document).on('click', '#markup-save-btn', function() {
+        var $modal = $('#markup-input-modal');
+        var actualRowIndex = $modal.data('rowIndex');
+        var $row = $modal.data('rowElement');
+        
+        if (actualRowIndex === undefined || !$row || $row.length === 0) {
+            $modal.modal('hide');
+            return;
+        }
+        
+        var markupInput = $('#markup-amount-input').val();
+        var markupAmount = parseFloat(markupInput) || 0;
+        if (markupAmount < 0) markupAmount = 0;
+
+        // Store markup for this row
+        window.item_markups[actualRowIndex] = markupAmount;
+
+        // Update the row's subtotal to include markup
+        applyMarkupToRow($row, actualRowIndex);
+
+        // Recalculate totals with markups
+        recalculateWithMarkups();
+
+        // Update the modern cart display
+        setTimeout(updateModernCartDisplay, 100);
+        
+        // Hide the modal
+        $modal.modal('hide');
+    });
+    
+    // Handle Enter key in markup input
+    $(document).on('keypress', '#markup-amount-input', function(e) {
+        if (e.which === 13) { // Enter key
+            e.preventDefault();
+            $('#markup-save-btn').click();
+        }
+    });
+    
+    // Clear modal data when hidden
+    $(document).on('hidden.bs.modal', '#markup-input-modal', function() {
+        $('#markup-input-modal').removeData('rowIndex');
+        $('#markup-input-modal').removeData('rowElement');
+        $('#markup-amount-input').val('');
+        $('#markup-product-name').text('');
+        $('#markup-current-info').text('');
+    });
+
+    // Function to apply markup to a row's subtotal
+    function applyMarkupToRow($row, rowIndex) {
+        var markup = window.item_markups[rowIndex] || 0;
+        var qty = parseFloat($row.find('.qty').val()) || 1;
+        var decimal = {{ $general_setting->decimal ?? 2 }};
+
+        // Get the subtotal from the display (this is the base subtotal from the product)
+        var $subtotalDisplay = $row.find('.sub-total');
+        var $subtotalInput = $row.find('.subtotal-value');
+
+        // Get or calculate the original subtotal (without any markup)
+        var originalSubtotal = parseFloat($row.attr('data-original-subtotal'));
+
+        // If no original stored yet, calculate from current display minus any previous markup
+        if (isNaN(originalSubtotal)) {
+            // Get current subtotal from display
+            var currentSubtotalText = $subtotalDisplay.text().replace(/[$,]/g, '') || '0';
+            var currentSubtotal = parseFloat(currentSubtotalText) || 0;
+
+            // Get any previous markup that might be included
+            var previousMarkup = parseFloat($row.attr('data-current-markup')) || 0;
+
+            // Original = current - (previous markup * qty)
+            originalSubtotal = currentSubtotal - (previousMarkup * qty);
+            $row.attr('data-original-subtotal', originalSubtotal.toFixed(decimal));
+        }
+
+        // Calculate new subtotal with new markup
+        var totalMarkupForItem = markup * qty;
+        var newSubtotal = originalSubtotal + totalMarkupForItem;
+
+        // Update display and hidden input
+        var formattedSubtotal = '$' + newSubtotal.toFixed(decimal).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        $subtotalDisplay.text(formattedSubtotal);
+        $subtotalInput.val(newSubtotal.toFixed(decimal));
+
+        // Store current markup on row for reference
+        $row.attr('data-current-markup', markup);
+
+        // Store markup in a hidden input on the row for submission
+        var $markupInput = $row.find('.markup-value');
+        if ($markupInput.length === 0) {
+            $row.append('<input type="hidden" class="markup-value" name="markup[]" value="' + markup + '"/>');
+        } else {
+            $markupInput.val(markup);
+        }
+    }
+
+    // Recalculate grand total including markups - call this after markup changes
+    function recalculateWithMarkups() {
+        // Sum all subtotals from display (which now include markups)
+        var total = 0;
+        $("table.order-list tbody .sub-total").each(function() {
+            var text = $(this).text().replace(/[$,]/g, '') || '0';
+            total += parseFloat(text) || 0;
+        });
+
+        // Update the total price input
+        var decimal = {{ $general_setting->decimal ?? 2 }};
+        $('input[name="total_price"]').val(total.toFixed(decimal));
+
+        // Now trigger the grand total calculation
+        if (typeof calculateGrandTotal === 'function') {
+            calculateGrandTotal();
+        }
+
+        // Update modern UI
+        setTimeout(updateModernTotals, 50);
+    }
+
+    // Clean up markups when items are removed
+    $(document).on('click', '.ibtnDel', function() {
+        var rowIndex = $(this).closest('tr').index();
+        if (rowIndex >= 0 && window.item_markups) {
+            window.item_markups.splice(rowIndex, 1);
+        }
+    });
+
     // ========== Order Number Update ==========
     function updateOrderNumber() {
         // Get order number from reference or generate
