@@ -40,6 +40,8 @@ use App\Http\Controllers\Api\SmsTemplateController;
 use App\Http\Controllers\Api\EmployeeController;
 use App\Http\Controllers\Api\PayrollController;
 use App\Http\Controllers\Api\CategoryController as ApiCategoryController;
+use App\Http\Controllers\Api\TransferController as ApiTransferController;
+use App\Http\Controllers\Api\AdjustmentController as ApiAdjustmentController;
 use App\Http\Controllers\DigitalItemsController;
 
 use Illuminate\Support\Facades\Route;
@@ -379,6 +381,20 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('categories/category-data', 'categoryData');
             Route::post('categories/category-data', 'categoryData');
             Route::get('categories/{id}', 'show');
+        });
+
+        // Transfer routes for mobile app
+        Route::controller(ApiTransferController::class)->group(function () {
+            Route::get('transfers/transfer-data', 'transferData');
+            Route::post('transfers/transfer-data', 'transferData');
+            Route::get('transfers/{id}', 'show');
+        });
+
+        // Adjustment routes for mobile app
+        Route::controller(ApiAdjustmentController::class)->group(function () {
+            Route::get('adjustments/adjustment-data', 'adjustmentData');
+            Route::post('adjustments/adjustment-data', 'adjustmentData');
+            Route::get('adjustments/{id}', 'show');
         });
 
         // Digital Items routes for mobile app

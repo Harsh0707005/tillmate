@@ -183,6 +183,22 @@ class HomeController extends Controller
                 'api_url' => '/categories/category-data'
             ],
             [
+                'title' => 'Stock Transfer',
+                'type' => 'datatable',
+                'icon' => 'truck',
+                'icon_type' => 'fontawesome',
+                'group' => false,
+                'api_url' => '/transfers/transfer-data'
+            ],
+            [
+                'title' => 'Stock Adjustment',
+                'type' => 'datatable',
+                'icon' => 'sliders',
+                'icon_type' => 'fontawesome',
+                'group' => false,
+                'api_url' => '/adjustments/adjustment-data'
+            ],
+            [
                 'title' => 'Digital Items',
                 'type' => 'digital_items',
                 'icon' => 'gift',
