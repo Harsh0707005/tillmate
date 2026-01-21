@@ -50,6 +50,7 @@ use App\Http\Controllers\Api\ExpenseController as ApiExpenseController;
 use App\Http\Controllers\Api\MoneyTransferController as ApiMoneyTransferController;
 use App\Http\Controllers\Api\TaxController as ApiTaxController;
 use App\Http\Controllers\Api\AccountController as ApiAccountController;
+use App\Http\Controllers\Api\WalletController as ApiWalletController;
 use App\Http\Controllers\DigitalItemsController;
 
 use Illuminate\Support\Facades\Route;
@@ -459,6 +460,15 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('accounts/account-data', 'accountData');
             Route::post('accounts/account-data', 'accountData');
             Route::get('accounts/{id}', 'show');
+        });
+
+        // Wallet routes for mobile app
+        Route::controller(ApiWalletController::class)->group(function () {
+            Route::get('wallet/overview', 'walletOverview');
+            Route::post('wallet/overview', 'walletOverview');
+            Route::get('wallet/wallet-transaction-data', 'walletTransactionData');
+            Route::post('wallet/wallet-transaction-data', 'walletTransactionData');
+            Route::get('wallet/transactions/{id}', 'show');
         });
 
         // Digital Items routes for mobile app

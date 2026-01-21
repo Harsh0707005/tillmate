@@ -267,6 +267,31 @@ class HomeController extends Controller
                 ]
             ],
 
+            // Digital Wallet Group
+            [
+                'title' => 'Digital Wallet',
+                'type' => 'group',
+                'icon' => 'wallet',
+                'icon_type' => 'fontawesome',
+                'group' => true,
+                'links' => [
+                    [
+                        'title' => 'Wallet Overview',
+                        'type' => 'custom',
+                        'icon' => 'eye',
+                        'icon_type' => 'fontawesome',
+                        'api_url' => '/wallet/overview'
+                    ],
+                    [
+                        'title' => 'Wallet Transactions',
+                        'type' => 'datatable',
+                        'icon' => 'list',
+                        'icon_type' => 'fontawesome',
+                        'api_url' => '/wallet/wallet-transaction-data'
+                    ],
+                ]
+            ],
+
             // Purchases Group
             [
                 'title' => 'Purchases',
