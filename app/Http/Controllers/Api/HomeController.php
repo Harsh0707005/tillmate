@@ -284,10 +284,10 @@ class HomeController extends Controller
                     ],
                     [
                         'title' => 'Wallet Transactions',
-                        'type' => 'datatable',
+                        'type' => 'custom',
                         'icon' => 'list',
                         'icon_type' => 'fontawesome',
-                        'api_url' => '/wallet/wallet-transaction-data'
+                        'screen' => 'WalletTransactionsScreen'
                     ],
                 ]
             ],
