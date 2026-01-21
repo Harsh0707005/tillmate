@@ -195,10 +195,10 @@ class HomeController extends Controller
                 'links' => [
                     [
                         'title' => 'Product List',
-                        'type' => 'products',
+                        'type' => 'datatable',
                         'icon' => 'list',
                         'icon_type' => 'fontawesome',
-                        'api_url' => '/products'
+                        'api_url' => '/products/product-data'
                     ],
                     [
                         'title' => 'Categories',
@@ -245,10 +245,10 @@ class HomeController extends Controller
                 'links' => [
                     [
                         'title' => 'Sale List',
-                        'type' => 'sales',
+                        'type' => 'datatable',
                         'icon' => 'list',
                         'icon_type' => 'fontawesome',
-                        'api_url' => '/sales'
+                        'api_url' => '/sales/sale-data'
                     ],
                     [
                         'title' => 'Coupons',
@@ -277,10 +277,10 @@ class HomeController extends Controller
                 'links' => [
                     [
                         'title' => 'Purchase List',
-                        'type' => 'purchases',
+                        'type' => 'datatable',
                         'icon' => 'list',
                         'icon_type' => 'fontawesome',
-                        'api_url' => '/purchases'
+                        'api_url' => '/purchases/purchase-data'
                     ],
                     [
                         'title' => 'Purchase Refunds',
