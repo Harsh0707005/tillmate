@@ -181,11 +181,17 @@ class ProductController extends Controller
 
         // Format response
         $data = $products->map(function ($product) {
+            $imageUrl = null;
+            if ($product->image) {
+                $imageName = explode(',', $product->image)[0];
+                $imageUrl = url('images/product/' . $imageName);
+            }
+
             return [
                 'id' => $product->id,
                 'name' => $product->name,
                 'code' => $product->code,
-                'image' => $product->image ? explode(',', $product->image)[0] : null,
+                'image' => $imageUrl,
                 'price' => (float) $product->price,
                 'cost' => (float) $product->cost,
                 'category_id' => $product->category_id,
@@ -209,6 +215,100 @@ class ProductController extends Controller
             'last_page' => $products->lastPage(),
             'per_page' => $products->perPage(),
             'total' => $products->total()
+        ]);
+    }
+
+    /**
+     * Search products for POS autocomplete
+     */
+    public function search(Request $request)
+    {
+        $query = $request->input('query', '');
+        $warehouseId = $request->input('warehouse_id');
+
+        if (empty($query)) {
+            return response()->json([
+                'success' => true,
+                'data' => []
+            ]);
+        }
+
+        // Get warehouse_id from POS settings if not provided
+        if (!$warehouseId) {
+            $posSettings = \App\Models\PosSetting::latest()->first();
+            if ($posSettings && $posSettings->warehouse_id) {
+                $warehouseId = $posSettings->warehouse_id;
+            } else {
+                $warehouse = \App\Models\Warehouse::where('is_active', true)->first();
+                if ($warehouse) {
+                    $warehouseId = $warehouse->id;
+                }
+            }
+        }
+
+        if (!$warehouseId) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No warehouse configured',
+                'data' => []
+            ], 400);
+        }
+
+        // Search products
+        $products = \App\Models\Product::query()
+            ->join('product_warehouse', 'products.id', '=', 'product_warehouse.product_id')
+            ->where('products.is_active', true)
+            ->where('product_warehouse.warehouse_id', $warehouseId)
+            ->where(function ($q) use ($query) {
+                $q->where('products.name', 'LIKE', "%{$query}%")
+                    ->orWhere('products.code', 'LIKE', "%{$query}%");
+            });
+
+        // Filter by stock if required
+        if (config('without_stock') == 'no') {
+            $products->where('product_warehouse.qty', '>', 0);
+        }
+
+        $products = $products->select(
+            'products.id',
+            'products.name',
+            'products.code',
+            'products.image',
+            'products.price',
+            'products.cost',
+            'products.category_id',
+            'products.is_variant',
+            'product_warehouse.qty'
+        )
+            ->groupBy('products.id')
+            ->orderBy('products.name', 'asc')
+            ->limit(10)
+            ->get();
+
+        $data = $products->map(function ($product) {
+            $imageUrl = null;
+            if ($product->image) {
+                $imageName = explode(',', $product->image)[0];
+                $imageUrl = url('images/product/' . $imageName);
+            }
+
+            return [
+                'id' => $product->id,
+                'name' => $product->name,
+                'code' => $product->code,
+                'image' => $imageUrl,
+                'price' => (float) $product->price,
+                'cost' => (float) $product->cost,
+                'category_id' => $product->category_id,
+                'is_variant' => (bool) $product->is_variant,
+                'qty' => (float) $product->qty,
+                'stock_status' => $product->qty > 0 ? 'in_stock' : 'out_of_stock',
+            ];
+        });
+
+        return response()->json([
+            'success' => true,
+            'data' => $data
         ]);
     }
 
