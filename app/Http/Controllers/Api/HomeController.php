@@ -374,13 +374,22 @@ class HomeController extends Controller
                 ]
             ],
 
+            // Reports Group
             [
                 'title' => 'Reports',
-                'type' => 'custom',
+                'type' => 'group',
                 'icon' => 'reports',
                 'icon_type' => 'fontawesome',
-                'group' => false,
-                'api_url' => '/report'
+                'group' => true,
+                'links' => [
+                    [
+                        'title' => 'Summary Report',
+                        'type' => 'custom',
+                        'icon' => 'list',
+                        'icon_type' => 'fontawesome',
+                        'screen' => 'SummaryReportScreen'
+                    ],
+                ]
             ],
             [
                 'title' => 'Settings',

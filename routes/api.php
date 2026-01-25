@@ -51,6 +51,7 @@ use App\Http\Controllers\Api\MoneyTransferController as ApiMoneyTransferControll
 use App\Http\Controllers\Api\TaxController as ApiTaxController;
 use App\Http\Controllers\Api\AccountController as ApiAccountController;
 use App\Http\Controllers\Api\WalletController as ApiWalletController;
+use App\Http\Controllers\Api\ReportController as ApiReportController;
 use App\Http\Controllers\DigitalItemsController;
 
 use Illuminate\Support\Facades\Route;
@@ -474,7 +475,16 @@ Route::group(['middleware' => $middleware], function () {
         // Digital Items routes for mobile app
         Route::controller(DigitalItemsController::class)->group(function () {
             Route::get('digital-items/gift-cards', 'getGiftCards');
-            Route::get('digital-items/countries', 'getCountries');
+            Route::post('digital-items/gift-cards', 'getGiftCards');
+        });
+
+        // Report routes for mobile app
+        Route::controller(ApiReportController::class)->group(function () {
+            Route::get('reports/summary', 'summaryReport');
+            Route::post('reports/summary', 'summaryReport');
+        });
+
+        Route::controller(DigitalItemsController::class)->group(function () {
             Route::get('digital-items/wallet-balance', 'getWalletBalance');
             Route::get('digital-items/topups', 'getTopupProducts');
             Route::get('digital-items/topups/skus', 'getTopupSkus');
