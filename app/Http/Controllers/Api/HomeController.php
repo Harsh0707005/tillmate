@@ -118,6 +118,14 @@ class HomeController extends Controller
                 'group' => false,
                 'api_url' => '/dashboard'
             ],
+            [
+                'title' => 'POS',
+                'type' => 'custom',
+                'icon' => 'pos',
+                'icon_type' => 'fontawesome',
+                'group' => false,
+                'screen' => 'POSScreen'
+            ],
             // Digital Items (standalone)
             [
                 'title' => 'Digital Items',
@@ -249,13 +257,6 @@ class HomeController extends Controller
                         'icon' => 'list',
                         'icon_type' => 'fontawesome',
                         'api_url' => '/sales/sale-data'
-                    ],
-                    [
-                        'title' => 'POS',
-                        'type' => 'custom',
-                        'icon' => 'pos',
-                        'icon_type' => 'fontawesome',
-                        'screen' => 'POSScreen'
                     ],
                     [
                         'title' => 'Coupons',
