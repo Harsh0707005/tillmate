@@ -389,6 +389,13 @@ class HomeController extends Controller
                         'icon_type' => 'fontawesome',
                         'screen' => 'SummaryReportScreen'
                     ],
+                    [
+                        'title' => 'Sales Report',
+                        'type' => 'custom',
+                        'icon' => 'shopping-cart',
+                        'icon_type' => 'fontawesome',
+                        'screen' => 'SalesReportScreen'
+                    ],
                 ]
             ],
             [
