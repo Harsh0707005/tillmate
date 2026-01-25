@@ -174,6 +174,15 @@ Route::group(['middleware' => $middleware], function () {
         Route::get('pos-setting', [SettingController::class, 'posSetting']);
         Route::post('pos-setting', [SettingController::class, 'posSettingStore'])->name('setting.posStore');
         Route::post('general-setting', [SettingController::class, 'generalSettingStore'])->name('setting.generalStore');
+
+        // Digital Items routes
+        Route::controller(\App\Http\Controllers\Api\DigitalItemsController::class)->group(function () {
+            Route::get('digital-items/gift-cards', 'getGiftCards');
+            Route::get('digital-items/topup-products', 'getTopupProducts');
+            Route::get('digital-items/countries', 'getCountries');
+            Route::post('digital-items/purchase-gift-card', 'purchaseGiftCard');
+            Route::post('digital-items/purchase-topup', 'purchaseTopup');
+        });
         Route::apiResource('discount-plans', DiscountPlanController::class);
         Route::apiResource('discounts', DiscountController::class);
         Route::get('discounts/product-search/{code}', [DiscountController::class, 'productSearch']);
