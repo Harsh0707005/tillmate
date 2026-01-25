@@ -403,6 +403,13 @@ class HomeController extends Controller
                         'icon_type' => 'fontawesome',
                         'screen' => 'PurchaseReportScreen'
                     ],
+                    [
+                        'title' => 'Payment Report',
+                        'type' => 'custom',
+                        'icon' => 'credit-card', // Using credit-card as icon for payment
+                        'icon_type' => 'fontawesome',
+                        'screen' => 'PaymentReportScreen'
+                    ],
                 ]
             ],
             [

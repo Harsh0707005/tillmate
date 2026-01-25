@@ -415,4 +415,51 @@ class ReportController extends Controller
             ], 500);
         }
     }
+
+    public function paymentReportData(Request $request)
+    {
+        try {
+            $start_date = $request->input('start_date', date('Y-m-d'));
+            $end_date = $request->input('end_date', date('Y-m-d'));
+
+            $payments = \App\Models\Payment::whereDate('created_at', '>=', $start_date)
+                ->whereDate('created_at', '<=', $end_date)
+                ->orderBy('created_at', 'desc')
+                ->get();
+
+            $data = [];
+            foreach ($payments as $payment) {
+                $sale = $payment->sale_id ? DB::table('sales')->find($payment->sale_id) : null;
+                $purchase = $payment->purchase_id ? DB::table('purchases')->find($payment->purchase_id) : null;
+                $user = DB::table('users')->find($payment->user_id);
+
+                $data[] = [
+                    'id' => $payment->id,
+                    'date' => date('d-m-Y H:i:s', strtotime($payment->created_at)),
+                    'payment_reference' => $payment->payment_reference,
+                    'sale_reference' => $sale ? $sale->reference_no : 'N/A',
+                    'purchase_reference' => $purchase ? $purchase->reference_no : 'N/A',
+                    'paid_by' => $payment->paying_method,
+                    'amount' => $payment->amount,
+                    'created_by' => $user ? $user->name . ' (' . $user->email . ')' : 'N/A',
+                ];
+            }
+
+            return response()->json([
+                'success' => true,
+                'data' => $data
+            ]);
+
+        } catch (\Exception $e) {
+            \Log::error('Payment report data error', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to fetch payment report data'
+            ], 500);
+        }
+    }
 }
