@@ -482,6 +482,10 @@ Route::group(['middleware' => $middleware], function () {
         Route::controller(ApiReportController::class)->group(function () {
             Route::get('reports/summary', 'summaryReport');
             Route::post('reports/summary', 'summaryReport');
+            Route::get('report/daily_sale_data', 'dailySaleData');
+            Route::post('report/daily_sale_data', 'dailySaleData');
+            Route::get('report/monthly_sale_data', 'monthlySaleData');
+            Route::post('report/monthly_sale_data', 'monthlySaleData');
         });
 
         Route::controller(DigitalItemsController::class)->group(function () {
