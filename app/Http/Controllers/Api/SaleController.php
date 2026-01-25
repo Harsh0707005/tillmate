@@ -312,10 +312,244 @@ class SaleController extends Controller
 
     public function store(Request $request)
     {
-        return response()->json([
-            'success' => false,
-            'message' => 'Not implemented yet'
-        ], 501);
+        \Log::info('[API] SaleController: store called', [
+            'method' => $request->method(),
+            'url' => $request->fullUrl(),
+            'data' => $request->all(),
+        ]);
+
+        try {
+            // Get authenticated user
+            $user = Auth::user();
+            if (!$user) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Unauthorized'
+                ], 401);
+            }
+
+            // Validate request
+            $validated = $request->validate([
+                'customer_id' => 'required|integer',
+                'warehouse_id' => 'required|integer',
+                'items' => 'required|array|min:1',
+                'items.*.product_id' => 'required|integer',
+                'items.*.qty' => 'required|numeric|min:0.01',
+                'items.*.price' => 'required|numeric|min:0',
+                'items.*.discount' => 'nullable|numeric|min:0',
+                'items.*.tax' => 'nullable|numeric|min:0',
+                'items.*.code' => 'nullable|string',
+                'items.*.unit' => 'nullable|string',
+                'payment_method' => 'required|string',
+                'paid_amount' => 'required|numeric|min:0',
+                'total_amount' => 'required|numeric|min:0',
+                'discount' => 'nullable|numeric|min:0',
+                'tax' => 'nullable|numeric|min:0',
+                'note' => 'nullable|string',
+            ]);
+
+            // Calculate totals
+            $totalQty = 0;
+            $totalPrice = 0;
+            $totalDiscount = $request->input('discount', 0);
+            $totalTax = $request->input('tax', 0);
+
+            foreach ($validated['items'] as $item) {
+                $totalQty += $item['qty'];
+                $itemTotal = $item['qty'] * $item['price'];
+                $itemDiscount = $item['discount'] ?? 0;
+                $itemTax = $item['tax'] ?? 0;
+                $totalPrice += ($itemTotal - $itemDiscount + $itemTax);
+            }
+
+            $grandTotal = $validated['total_amount'];
+            $paidAmount = $validated['paid_amount'];
+
+            // Determine payment status
+            // 1=pending, 2=partial, 3=due, 4=paid
+            if ($paidAmount >= $grandTotal) {
+                $paymentStatus = 4; // Paid
+            } elseif ($paidAmount > 0) {
+                $paymentStatus = 2; // Partial
+            } else {
+                $paymentStatus = 3; // Due
+            }
+
+            // Get cash register if available
+            $cashRegisterId = null;
+            $cashRegister = \App\Models\CashRegister::where([
+                ['user_id', $user->id],
+                ['warehouse_id', $validated['warehouse_id']],
+                ['status', true]
+            ])->first();
+            if ($cashRegister) {
+                $cashRegisterId = $cashRegister->id;
+            }
+
+            // Generate reference number
+            $referenceNo = 'posr-' . date('Ymd') . '-' . date('His') . '-' . rand(100, 999);
+
+            // Get default biller
+            $biller = \App\Models\Biller::where('is_active', true)->first();
+            $billerId = $biller ? $biller->id : 1;
+
+            // Create sale record
+            $saleData = [
+                'reference_no' => $referenceNo,
+                'user_id' => $user->id,
+                'customer_id' => $validated['customer_id'],
+                'warehouse_id' => $validated['warehouse_id'],
+                'biller_id' => $billerId,
+                'cash_register_id' => $cashRegisterId,
+                'item' => count($validated['items']),
+                'total_qty' => $totalQty,
+                'total_discount' => $totalDiscount,
+                'total_tax' => $totalTax,
+                'total_price' => $totalPrice,
+                'grand_total' => $grandTotal,
+                'order_tax_rate' => 0,
+                'order_tax' => $totalTax,
+                'order_discount' => $totalDiscount,
+                'order_discount_type' => 'Flat',
+                'coupon_id' => null,
+                'coupon_discount' => 0,
+                'shipping_cost' => 0,
+                'sale_status' => 1, // Completed
+                'payment_status' => $paymentStatus,
+                'paid_amount' => $paidAmount,
+                'sale_note' => $validated['note'] ?? null,
+                'staff_note' => null,
+                'created_at' => now(),
+            ];
+
+            $sale = \App\Models\Sale::create($saleData);
+
+            \Log::info('[API] SaleController: Sale created', [
+                'sale_id' => $sale->id,
+                'reference_no' => $sale->reference_no,
+            ]);
+
+            // Create product sale records
+            foreach ($validated['items'] as $item) {
+                $product = \App\Models\Product::find($item['product_id']);
+                if (!$product) {
+                    continue;
+                }
+
+                // Get sale unit
+                $unitName = $item['unit'] ?? 'pc';
+                $unit = \App\Models\Unit::where('unit_name', $unitName)->orWhere('unit_code', $unitName)->first();
+                $saleUnitId = $unit ? $unit->id : null;
+
+                $netUnitPrice = $item['price'];
+                $discount = $item['discount'] ?? 0;
+                $taxRate = 0;
+                $tax = $item['tax'] ?? 0;
+                $subtotal = ($item['qty'] * $netUnitPrice) - $discount + $tax;
+
+                $productSaleData = [
+                    'sale_id' => $sale->id,
+                    'product_id' => $item['product_id'],
+                    'product_batch_id' => null,
+                    'variant_id' => null,
+                    'imei_number' => null,
+                    'qty' => $item['qty'],
+                    'sale_unit_id' => $saleUnitId,
+                    'net_unit_price' => $netUnitPrice,
+                    'discount' => $discount,
+                    'tax_rate' => $taxRate,
+                    'tax' => $tax,
+                    'total' => $subtotal,
+                ];
+
+                \App\Models\Product_Sale::create($productSaleData);
+
+                // Update product quantity
+                $product->qty -= $item['qty'];
+                $product->save();
+
+                // Update warehouse quantity
+                $productWarehouse = \App\Models\Product_Warehouse::where([
+                    ['product_id', $item['product_id']],
+                    ['warehouse_id', $validated['warehouse_id']],
+                ])->first();
+
+                if ($productWarehouse) {
+                    $productWarehouse->qty -= $item['qty'];
+                    $productWarehouse->save();
+                }
+            }
+
+            // Create payment record if paid
+            if ($paidAmount > 0) {
+                // Determine paying method
+                $paymentMethod = strtolower($validated['payment_method']);
+                $payingMethod = 'Cash';
+                if (strpos($paymentMethod, 'card') !== false || strpos($paymentMethod, 'credit') !== false) {
+                    $payingMethod = 'Credit Card';
+                } elseif (strpos($paymentMethod, 'wallet') !== false) {
+                    $payingMethod = 'Deposit';
+                }
+
+                // Get default account
+                $account = \App\Models\Account::where('is_default', true)->first();
+                $accountId = $account ? $account->id : 1;
+
+                $paymentData = [
+                    'payment_reference' => 'spr-' . date('Ymd') . '-' . date('His'),
+                    'user_id' => $user->id,
+                    'sale_id' => $sale->id,
+                    'account_id' => $accountId,
+                    'cash_register_id' => $cashRegisterId,
+                    'amount' => $paidAmount,
+                    'change' => max(0, $paidAmount - $grandTotal),
+                    'paying_method' => $payingMethod,
+                    'payment_note' => null,
+                ];
+
+                \App\Models\Payment::create($paymentData);
+
+                \Log::info('[API] SaleController: Payment created', [
+                    'sale_id' => $sale->id,
+                    'amount' => $paidAmount,
+                    'method' => $payingMethod,
+                ]);
+            }
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Sale created successfully',
+                'data' => [
+                    'sale_id' => $sale->id,
+                    'reference_no' => $sale->reference_no,
+                    'grand_total' => $grandTotal,
+                    'paid_amount' => $paidAmount,
+                    'change' => max(0, $paidAmount - $grandTotal),
+                    'payment_status' => $paymentStatus == 4 ? 'Paid' : ($paymentStatus == 2 ? 'Partial' : 'Due'),
+                ],
+            ]);
+
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            \Log::error('[API] SaleController: Validation error', [
+                'errors' => $e->errors(),
+            ]);
+            return response()->json([
+                'success' => false,
+                'message' => 'Validation failed',
+                'errors' => $e->errors(),
+            ], 422);
+        } catch (\Exception $e) {
+            \Log::error('[API] SaleController: Error creating sale', [
+                'error' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to create sale: ' . $e->getMessage(),
+            ], 500);
+        }
     }
 
     public function show($id)
