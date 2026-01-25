@@ -251,6 +251,13 @@ class HomeController extends Controller
                         'api_url' => '/sales/sale-data'
                     ],
                     [
+                        'title' => 'POS',
+                        'type' => 'custom',
+                        'icon' => 'pos',
+                        'icon_type' => 'fontawesome',
+                        'screen' => 'POSScreen'
+                    ],
+                    [
                         'title' => 'Coupons',
                         'type' => 'datatable',
                         'icon' => 'ticket',

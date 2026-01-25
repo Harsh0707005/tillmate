@@ -170,6 +170,7 @@ Route::group(['middleware' => $middleware], function () {
         });
         Route::apiResource('sales', SaleController::class);
         Route::get('generate-code', [ProductController::class, 'generateCode']);
+        Route::get('pos-setting', [SettingController::class, 'posSetting']);
         Route::post('pos-setting', [SettingController::class, 'posSettingStore'])->name('setting.posStore');
         Route::post('general-setting', [SettingController::class, 'generalSettingStore'])->name('setting.generalStore');
         Route::apiResource('discount-plans', DiscountPlanController::class);
