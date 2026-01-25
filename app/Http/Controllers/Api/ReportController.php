@@ -480,7 +480,11 @@ class ReportController extends Controller
         $start = $request->input('start', 0);
         $limit = $request->input('limit', 10);
 
+        \Log::info("Product Report Request: Start=$start_date, End=$end_date, Warehouse=$warehouse_id, Search=$search, Start=$start, Limit=$limit");
+
         if($search) {
+            // ...
+
             $totalData = \App\Models\Product::where([
                 ['name', 'LIKE', "%{$search}%"],
                 ['is_active', true]
@@ -516,7 +520,8 @@ class ReportController extends Controller
                     $variant_id_all = \App\Models\ProductVariant::where('product_id', $product->id)->pluck('variant_id', 'item_code');
                     foreach ($variant_id_all as $item_code => $variant_id) {
                         $variant_data = \App\Models\Variant::select('name')->find($variant_id);
-                        $nestedData = $this->prepareProductData($product, $variant_id, $item_code, $variant_data->name, $start_date, $end_date, 0); // Using 0 as warehouse_id for logic
+                        $variant_name = $variant_data ? $variant_data->name : 'N/A';
+                        $nestedData = $this->prepareProductData($product, $variant_id, $item_code, $variant_name, $start_date, $end_date, 0);
                         $data[] = $nestedData;
                     }
                 }
@@ -537,7 +542,8 @@ class ReportController extends Controller
                         
                         if($product_warehouse) {
                             $variant_data = \App\Models\Variant::select('name')->find($variant_id);
-                            $nestedData = $this->prepareProductData($product, $variant_id, $item_code, $variant_data->name, $start_date, $end_date, $warehouse_id);
+                            $variant_name = $variant_data ? $variant_data->name : 'N/A';
+                            $nestedData = $this->prepareProductData($product, $variant_id, $item_code, $variant_name, $start_date, $end_date, $warehouse_id);
                             $data[] = $nestedData;
                         }
                     }
@@ -566,7 +572,7 @@ class ReportController extends Controller
     private function prepareProductData($product, $variant_id, $code, $variant_name, $start_date, $end_date, $warehouse_id) {
         $nestedData = [];
         $nestedData['name'] = $product->name . ($variant_name ? ' [' . $variant_name . ']' : '') . "\n" . $code;
-        $nestedData['category'] = $product->category->name;
+        $nestedData['category'] = $product->category ? $product->category->name : 'N/A';
         
         $purchased_amount = 0;
         $purchased_qty = 0;
