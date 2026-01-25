@@ -287,4 +287,132 @@ class ReportController extends Controller
             ], 500);
         }
     }
+
+    public function dailyPurchaseData(Request $request)
+    {
+        try {
+            $year = $request->input('year', date('Y'));
+            $month = $request->input('month', date('m'));
+            $warehouse_id = $request->input('warehouse_id', 0);
+
+            $number_of_day = date('t', mktime(0, 0, 0, $month, 1, $year));
+            $order_discount = [];
+            $total_tax = [];
+            $order_tax = [];
+            $grand_total = [];
+
+            for ($start = 1; $start <= $number_of_day; $start++) {
+                $date = sprintf('%s-%s-%02d', $year, $month, $start);
+
+                $query = \App\Models\Purchase::whereDate('created_at', $date);
+
+                if ($warehouse_id > 0) {
+                    $query->where('warehouse_id', $warehouse_id);
+                }
+
+                $purchase_data = $query->selectRaw('
+                    SUM(order_discount) AS order_discount,
+                    SUM(total_tax) AS total_tax,
+                    SUM(order_tax) AS order_tax,
+                    SUM(grand_total) AS grand_total
+                ')->first();
+
+                $order_discount[$start] = $purchase_data->order_discount ? number_format((float) $purchase_data->order_discount, 2, '.', '') : null;
+                $total_tax[$start] = $purchase_data->total_tax ? number_format((float) $purchase_data->total_tax, 2, '.', '') : null;
+                $order_tax[$start] = $purchase_data->order_tax ? number_format((float) $purchase_data->order_tax, 2, '.', '') : null;
+                $grand_total[$start] = $purchase_data->grand_total ? number_format((float) $purchase_data->grand_total, 2, '.', '') : null;
+            }
+
+            $prev_date = strtotime('-1 month', strtotime($year . '-' . $month . '-01'));
+            $next_date = strtotime('+1 month', strtotime($year . '-' . $month . '-01'));
+
+            return response()->json([
+                'success' => true,
+                'data' => [
+                    'number_of_day' => $number_of_day,
+                    'order_discount' => $order_discount,
+                    'total_tax' => $total_tax,
+                    'order_tax' => $order_tax,
+                    'grand_total' => $grand_total,
+                    'year' => $year,
+                    'month' => $month,
+                    'month_name' => date('F', mktime(0, 0, 0, $month, 1, $year)),
+                    'prev_month_name' => date('F', $prev_date),
+                    'next_month_name' => date('F', $next_date),
+                    'today_date' => date('Y-m-d'),
+                ]
+            ]);
+
+        } catch (\Exception $e) {
+            \Log::error('Daily purchase data error', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to fetch daily purchase data'
+            ], 500);
+        }
+    }
+
+    public function monthlyPurchaseData(Request $request)
+    {
+        try {
+            $year = $request->input('year', date('Y'));
+            $warehouse_id = $request->input('warehouse_id', 0);
+
+            $order_discount = [];
+            $total_tax = [];
+            $order_tax = [];
+            $grand_total = [];
+
+            for ($month = 1; $month <= 12; $month++) {
+                $number_of_day = date('t', mktime(0, 0, 0, $month, 1, $year));
+                $start_date = sprintf('%s-%02d-01', $year, $month);
+                $end_date = sprintf('%s-%02d-%s', $year, $month, $number_of_day);
+
+                $query = \App\Models\Purchase::whereDate('created_at', '>=', $start_date)
+                    ->whereDate('created_at', '<=', $end_date);
+
+                if ($warehouse_id > 0) {
+                    $query->where('warehouse_id', $warehouse_id);
+                }
+
+                $temp_order_discount = $query->sum('order_discount');
+                $order_discount[] = $temp_order_discount > 0 ? number_format((float) $temp_order_discount, 2, '.', '') : 0;
+
+                $temp_total_tax = (clone $query)->sum('total_tax');
+                $total_tax[] = $temp_total_tax > 0 ? number_format((float) $temp_total_tax, 2, '.', '') : 0;
+
+                $temp_order_tax = (clone $query)->sum('order_tax');
+                $order_tax[] = $temp_order_tax > 0 ? number_format((float) $temp_order_tax, 2, '.', '') : 0;
+
+                $temp_grand_total = (clone $query)->sum('grand_total');
+                $grand_total[] = $temp_grand_total > 0 ? number_format((float) $temp_grand_total, 2, '.', '') : 0;
+            }
+
+            return response()->json([
+                'success' => true,
+                'data' => [
+                    'order_discount' => $order_discount,
+                    'total_tax' => $total_tax,
+                    'order_tax' => $order_tax,
+                    'grand_total' => $grand_total,
+                    'year' => $year,
+                ]
+            ]);
+
+        } catch (\Exception $e) {
+            \Log::error('Monthly purchase data error', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to fetch monthly purchase data'
+            ], 500);
+        }
+    }
 }

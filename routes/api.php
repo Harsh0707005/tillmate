@@ -486,6 +486,10 @@ Route::group(['middleware' => $middleware], function () {
             Route::post('report/daily_sale_data', 'dailySaleData');
             Route::get('report/monthly_sale_data', 'monthlySaleData');
             Route::post('report/monthly_sale_data', 'monthlySaleData');
+            Route::get('report/daily_purchase_data', 'dailyPurchaseData');
+            Route::post('report/daily_purchase_data', 'dailyPurchaseData');
+            Route::get('report/monthly_purchase_data', 'monthlyPurchaseData');
+            Route::post('report/monthly_purchase_data', 'monthlyPurchaseData');
         });
 
         Route::controller(DigitalItemsController::class)->group(function () {
