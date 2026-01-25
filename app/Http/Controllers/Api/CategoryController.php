@@ -12,6 +12,51 @@ use Spatie\Permission\Models\Role;
 class CategoryController extends Controller
 {
     /**
+     * Display a listing of categories (for POS)
+     */
+    public function index(Request $request)
+    {
+        try {
+            // Check if paginate=false (POS request)
+            if ($request->input('paginate') === 'false') {
+                $categories = Category::where('is_active', true)
+                    ->orderBy('name', 'asc')
+                    ->get();
+
+                $formattedData = $categories->map(function ($category) {
+                    return [
+                        'id' => $category->id,
+                        'name' => $category->name,
+                        'parent_id' => $category->parent_id,
+                        'image' => $category->image ? url('images/category/' . $category->image) : null,
+                        'icon' => $category->icon ? url('images/category/icons/' . $category->icon) : null,
+                        'is_active' => $category->is_active,
+                    ];
+                });
+
+                return response()->json([
+                    'success' => true,
+                    'data' => $formattedData
+                ]);
+            }
+
+            // Otherwise delegate to categoryData for paginated results
+            return $this->categoryData($request);
+
+        } catch (\Exception $e) {
+            Log::error('Category index error', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to fetch categories'
+            ], 500);
+        }
+    }
+
+    /**
      * Get categories data for mobile app data table
      */
     public function categoryData(Request $request)

@@ -33,7 +33,7 @@ class ProductController extends Controller
                 $request->merge(['warehouse_id' => 0]);
             }
         }
-        
+
         // Add all_permission array if not present (required by web controller)
         if (!$request->has('all_permission') || !is_array($request->input('all_permission'))) {
             $all_permission = [];
@@ -52,16 +52,21 @@ class ProductController extends Controller
             }
             $request->merge(['all_permission' => $all_permission]);
         }
-        
+
         return $request;
     }
-    
+
     /**
-     * Display a listing of products (DataTables format)
+     * Display a listing of products (POS format for mobile app)
      */
     public function index(Request $request)
     {
-        // Set default pagination if not provided
+        // Check if this is a POS request (has paginate parameter)
+        if ($request->has('paginate') && $request->input('paginate') === 'true') {
+            return $this->posProductList($request);
+        }
+
+        // Otherwise, use DataTables format for backward compatibility
         if (!$request->has('draw')) {
             $request->merge(['draw' => 1]);
         }
@@ -74,12 +79,114 @@ class ProductController extends Controller
         if (!$request->has('order.0.column')) {
             $request->merge(['order' => [['column' => 2, 'dir' => 'asc']]]);
         }
-        
+
         // Delegate to web controller's productData method
         $webController = new WebProductController();
         return $webController->productData($request);
     }
-    
+
+    /**
+     * Get products for POS (mobile app format)
+     */
+    private function posProductList(Request $request)
+    {
+        $perPage = (int) $request->input('per_page', 20);
+        $page = (int) $request->input('page', 1);
+        $search = $request->input('search');
+        $categoryId = $request->input('category_id');
+        $featured = $request->input('featured');
+
+        // Get warehouse_id from POS settings or use first warehouse
+        $warehouseId = null;
+        $posSettings = \App\Models\PosSetting::latest()->first();
+        if ($posSettings && $posSettings->warehouse_id) {
+            $warehouseId = $posSettings->warehouse_id;
+        } else {
+            $warehouse = \App\Models\Warehouse::where('is_active', true)->first();
+            if ($warehouse) {
+                $warehouseId = $warehouse->id;
+            }
+        }
+
+        if (!$warehouseId) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No warehouse configured',
+                'data' => []
+            ], 400);
+        }
+
+        // Build query
+        $query = \App\Models\Product::query()
+            ->join('product_warehouse', 'products.id', '=', 'product_warehouse.product_id')
+            ->where('products.is_active', true)
+            ->where('product_warehouse.warehouse_id', $warehouseId);
+
+        // Filter by stock if required
+        if (config('without_stock') == 'no') {
+            $query->where('product_warehouse.qty', '>', 0);
+        }
+
+        // Apply filters
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('products.name', 'LIKE', "%{$search}%")
+                    ->orWhere('products.code', 'LIKE', "%{$search}%");
+            });
+        }
+
+        if ($categoryId) {
+            $query->where('products.category_id', $categoryId);
+        }
+
+        if ($featured) {
+            $query->where('products.featured', true);
+        }
+
+        // Select fields and paginate
+        $products = $query->select(
+            'products.id',
+            'products.name',
+            'products.code',
+            'products.image',
+            'products.price',
+            'products.cost',
+            'products.category_id',
+            'products.is_variant',
+            'products.featured',
+            'product_warehouse.qty'
+        )
+            ->groupBy('products.id')
+            ->orderBy('products.name', 'asc')
+            ->paginate($perPage, ['*'], 'page', $page);
+
+        // Format response
+        $data = $products->map(function ($product) {
+            return [
+                'id' => $product->id,
+                'name' => $product->name,
+                'code' => $product->code,
+                'image' => $product->image ? explode(',', $product->image)[0] : null,
+                'price' => (float) $product->price,
+                'cost' => (float) $product->cost,
+                'category_id' => $product->category_id,
+                'is_variant' => (bool) $product->is_variant,
+                'featured' => (bool) $product->featured,
+                'qty' => (float) $product->qty,
+                'stock_status' => $product->qty > 0 ? 'in_stock' : 'out_of_stock'
+            ];
+        });
+
+        return response()->json([
+            'success' => true,
+            'data' => $data,
+            'current_page' => $products->currentPage(),
+            'last_page' => $products->lastPage(),
+            'per_page' => $products->perPage(),
+            'total' => $products->total()
+        ]);
+    }
+
     /**
      * Display a listing of products (DataTables format) - product-data endpoint
      * Uses the same method as web to ensure consistency
@@ -92,25 +199,25 @@ class ProductController extends Controller
             'has_warehouse_id' => $request->has('warehouse_id'),
             'warehouse_id' => $request->input('warehouse_id'),
         ]);
-        
+
         $request = $this->prepareRequest($request);
-        
+
         // Use output buffering to capture the web controller's echo output
         ob_start();
         try {
             $webController = app(WebProductController::class);
             $webController->productData($request);
             $output = ob_get_clean();
-            
+
             \Log::info('[API] ProductController: Web controller output captured', [
                 'output_length' => strlen($output),
                 'output_preview' => substr($output, 0, 200),
                 'is_json' => json_decode($output) !== null
             ]);
-            
+
             // Parse the DataTables response
             $jsonData = json_decode($output, true);
-            
+
             // Return raw DataTables format (same as web page) so mobile app can use it directly
             if ($jsonData && isset($jsonData['data'])) {
                 \Log::info('[API] ProductController: Returning raw DataTables format', [
@@ -118,21 +225,21 @@ class ProductController extends Controller
                     'recordsTotal' => $jsonData['recordsTotal'] ?? 0,
                     'recordsFiltered' => $jsonData['recordsFiltered'] ?? 0,
                 ]);
-                
+
                 // Return the raw DataTables format - same as web page uses
                 return response()->json($jsonData)
                     ->header('X-API-Version', '2.0')
                     ->header('X-Debug-Source', 'Api\ProductController@productData');
             }
-            
+
             // If no data or invalid format, return empty DataTables structure
             $emptyData = [
-                'draw' => isset($jsonData['draw']) ? (int)$jsonData['draw'] : intval($request->input('draw', 1)),
+                'draw' => isset($jsonData['draw']) ? (int) $jsonData['draw'] : intval($request->input('draw', 1)),
                 'recordsTotal' => 0,
                 'recordsFiltered' => 0,
                 'data' => [],
             ];
-            
+
             \Log::info('[API] ProductController: No data found, returning empty DataTables structure');
             return response()->json($emptyData)
                 ->header('X-API-Version', '2.0')
