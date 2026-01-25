@@ -96,6 +96,15 @@ class ProductController extends Controller
         $categoryId = $request->input('category_id');
         $featured = $request->input('featured');
 
+        \Log::info('[POS API] Product list request', [
+            'per_page' => $perPage,
+            'page' => $page,
+            'search' => $search,
+            'category_id' => $categoryId,
+            'featured' => $featured,
+            'has_featured' => $request->has('featured')
+        ]);
+
         // Get warehouse_id from POS settings or use first warehouse
         $warehouseId = null;
         $posSettings = \App\Models\PosSetting::latest()->first();
@@ -109,12 +118,15 @@ class ProductController extends Controller
         }
 
         if (!$warehouseId) {
+            \Log::error('[POS API] No warehouse configured');
             return response()->json([
                 'success' => false,
                 'message' => 'No warehouse configured',
                 'data' => []
             ], 400);
         }
+
+        \Log::info('[POS API] Using warehouse', ['warehouse_id' => $warehouseId]);
 
         // Build query
         $query = \App\Models\Product::query()
@@ -139,8 +151,10 @@ class ProductController extends Controller
             $query->where('products.category_id', $categoryId);
         }
 
-        if ($featured) {
+        // Featured filter - check for any truthy value
+        if ($featured && ($featured === '1' || $featured === 1 || $featured === true || $featured === 'true')) {
             $query->where('products.featured', true);
+            \Log::info('[POS API] Filtering by featured products');
         }
 
         // Select fields and paginate
@@ -160,6 +174,11 @@ class ProductController extends Controller
             ->orderBy('products.name', 'asc')
             ->paginate($perPage, ['*'], 'page', $page);
 
+        \Log::info('[POS API] Query results', [
+            'total_products' => $products->total(),
+            'current_page_count' => $products->count()
+        ]);
+
         // Format response
         $data = $products->map(function ($product) {
             return [
@@ -173,9 +192,15 @@ class ProductController extends Controller
                 'is_variant' => (bool) $product->is_variant,
                 'featured' => (bool) $product->featured,
                 'qty' => (float) $product->qty,
-                'stock_status' => $product->qty > 0 ? 'in_stock' : 'out_of_stock'
+                'stock_status' => $product->qty > 0 ? 'in_stock' : 'out_of_stock',
+                'tax' => 0, // Default tax, can be calculated based on product tax settings
             ];
         });
+
+        \Log::info('[POS API] Returning products', [
+            'count' => $data->count(),
+            'sample' => $data->first()
+        ]);
 
         return response()->json([
             'success' => true,
