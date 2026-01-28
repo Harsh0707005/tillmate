@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Spatie\Permission\Models\Role;
+use App\Models\Warehouse;
+use App\Models\Biller;
 
 class EmployeeController extends Controller
 {
@@ -209,6 +211,62 @@ class EmployeeController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to fetch roles'
+            ], 500);
+        }
+    }
+
+    /**
+     * Get all warehouses for dropdown
+     */
+    public function getWarehouses()
+    {
+        try {
+            $warehouses = Warehouse::where('is_active', true)
+                ->select('id', 'name')
+                ->orderBy('name')
+                ->get();
+
+            return response()->json([
+                'success' => true,
+                'data' => $warehouses
+            ]);
+
+        } catch (\Exception $e) {
+            Log::error('Warehouses fetch error', [
+                'error' => $e->getMessage()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to fetch warehouses'
+            ], 500);
+        }
+    }
+
+    /**
+     * Get all billers for dropdown
+     */
+    public function getBillers()
+    {
+        try {
+            $billers = Biller::where('is_active', true)
+                ->select('id', 'name')
+                ->orderBy('name')
+                ->get();
+
+            return response()->json([
+                'success' => true,
+                'data' => $billers
+            ]);
+
+        } catch (\Exception $e) {
+            Log::error('Billers fetch error', [
+                'error' => $e->getMessage()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to fetch billers'
             ], 500);
         }
     }
