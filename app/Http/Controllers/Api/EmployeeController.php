@@ -184,4 +184,32 @@ class EmployeeController extends Controller
             ], 500);
         }
     }
+
+    /**
+     * Get all roles for dropdown
+     */
+    public function getRoles()
+    {
+        try {
+            $roles = Role::where('is_active', true)
+                ->select('id', 'name')
+                ->orderBy('name')
+                ->get();
+
+            return response()->json([
+                'success' => true,
+                'data' => $roles
+            ]);
+
+        } catch (\Exception $e) {
+            Log::error('Roles fetch error', [
+                'error' => $e->getMessage()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to fetch roles'
+            ], 500);
+        }
+    }
 }
