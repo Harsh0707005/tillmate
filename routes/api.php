@@ -454,6 +454,8 @@ Route::group(['middleware' => $middleware], function () {
         Route::controller(ApiReturnSaleController::class)->group(function () {
             Route::get('return-sales/return-sale-data', 'returnSaleData');
             Route::post('return-sales/return-sale-data', 'returnSaleData');
+            Route::post('return-sales/get-sale', 'getSaleByReference');
+            Route::post('return-sales', 'store');
             Route::get('return-sales/{id}', 'show');
         });
 
