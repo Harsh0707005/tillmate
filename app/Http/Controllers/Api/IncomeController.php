@@ -124,5 +124,71 @@ class IncomeController extends Controller
                 'message' => 'Income not found'
             ], 404);
         }
+    public function store(Request $request)
+    {
+        try {
+            $user = Auth::user();
+            $role = Role::find($user->role_id);
+
+            if (!$role->hasPermissionTo('incomes-add')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'You are not allowed to access this module'
+                ], 403);
+            }
+
+            $request->validate([
+                'income_category_id' => 'required|exists:income_categories,id',
+                'warehouse_id' => 'required|exists:warehouses,id',
+                'account_id' => 'required|exists:accounts,id',
+                'amount' => 'required|numeric|min:0',
+                'note' => 'nullable|string',
+            ]);
+
+            $data = $request->all();
+            if(isset($data['created_at']))
+                $data['created_at'] = date("Y-m-d H:i:s", strtotime($data['created_at']));
+            else
+                $data['created_at'] = date("Y-m-d H:i:s");
+                
+            $data['reference_no'] = 'ir-' . date("Ymd") . '-'. date("his");
+            $data['user_id'] = $user->id;
+
+            // Simplified cash register logic for mobile (or could fetch active register)
+            // For now, mirroring web logic but handling possible nulls
+            $cash_register_data = \App\Models\CashRegister::where([
+                ['user_id', $user->id],
+                ['warehouse_id', $data['warehouse_id']],
+                ['status', true]
+            ])->first();
+
+            if($cash_register_data)
+                $data['cash_register_id'] = $cash_register_data->id;
+
+            $income = Income::create($data);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Income created successfully',
+                'data' => $income
+            ], 201);
+
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Validation failed',
+                'errors' => $e->errors()
+            ], 422);
+        } catch (\Exception $e) {
+            Log::error('Income create error', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to create income: ' . $e->getMessage()
+            ], 500);
+        }
     }
 }

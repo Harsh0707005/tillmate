@@ -469,8 +469,12 @@ Route::group(['middleware' => $middleware], function () {
         Route::controller(ApiIncomeController::class)->group(function () {
             Route::get('incomes/income-data', 'incomeData');
             Route::post('incomes/income-data', 'incomeData');
+            Route::post('incomes', 'store');
             Route::get('incomes/{id}', 'show');
         });
+
+        Route::get('income-categories', [App\Http\Controllers\Api\IncomeCategoryController::class, 'index']);
+        Route::get('accounts-list', [App\Http\Controllers\Api\AccountController::class, 'getAccounts']);
 
         // Expense routes for mobile app
         Route::controller(ApiExpenseController::class)->group(function () {
