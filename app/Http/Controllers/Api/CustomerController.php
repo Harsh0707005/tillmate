@@ -7,6 +7,11 @@ use App\Http\Controllers\CustomerController as WebCustomerController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Spatie\Permission\Models\Role;
+use Illuminate\Validation\Rule;
+use App\Models\User;
+use App\Models\Customer;
+use Illuminate\Support\Facades\Log;
+use App\Models\CustomerGroup;
 
 class CustomerController extends Controller
 {
@@ -30,7 +35,7 @@ class CustomerController extends Controller
                 $request->merge(['order' => [['column' => 0, 'dir' => 'desc']]]);
             }
         }
-        
+
         // Add all_permission array if not present (required by web controller)
         if (!$request->has('all_permission') || !is_array($request->input('all_permission'))) {
             $all_permission = [];
@@ -49,7 +54,7 @@ class CustomerController extends Controller
             }
             $request->merge(['all_permission' => $all_permission]);
         }
-        
+
         return $request;
     }
 
@@ -59,7 +64,7 @@ class CustomerController extends Controller
     public function index(Request $request)
     {
         $request = $this->prepareRequest($request);
-        
+
         // Delegate to web controller's customerData method
         $webController = new WebCustomerController();
         return $webController->customerData($request);
@@ -67,34 +72,97 @@ class CustomerController extends Controller
 
     public function store(Request $request)
     {
-        return response()->json([
-            'success' => false,
-            'message' => 'Not implemented yet'
-        ], 501);
+        $this->validate($request, [
+            'customer_name' => 'required',
+            'customer_group_id' => 'required',
+            'phone_number' => [
+                'required',
+                'max:255',
+                Rule::unique('customers')->where(function ($query) {
+                    return $query->where('is_active', 1);
+                }),
+            ],
+        ], [
+            'phone_number.unique' => 'This phone number is already registered.',
+        ]);
+
+        try {
+            $data = $request->all();
+            $data['is_active'] = true;
+            $data['name'] = $data['customer_name'];
+
+            // Handle user creation if needed (simplified for mobile, assuming mainly customer creation)
+            if (isset($data['user'])) {
+                $this->validate($request, [
+                    'name' => [
+                        'max:255',
+                        Rule::unique('users')->where(function ($query) {
+                            return $query->where('is_deleted', false);
+                        }),
+                    ],
+                    'email' => [
+                        'email',
+                        'max:255',
+                        Rule::unique('users')->where(function ($query) {
+                            return $query->where('is_deleted', false);
+                        }),
+                    ],
+                    'password' => 'required|min:4',
+                ]);
+
+                $data['phone'] = $data['phone_number'];
+                $data['role_id'] = 5; // Customer role
+                $data['is_deleted'] = false;
+                $data['password'] = bcrypt($data['password']);
+                $user = User::create($data);
+                $data['user_id'] = $user->id;
+            }
+
+            $customer = Customer::create($data);
+
+            // Handle custom fields if any (simplified)
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Customer created successfully',
+                'data' => $customer
+            ], 201);
+
+        } catch (\Exception $e) {
+            Log::error('Customer create error', ['error' => $e->getMessage()]);
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to create customer: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function getCustomerGroups()
+    {
+        try {
+            $groups = CustomerGroup::where('is_active', true)
+                ->select('id', 'name')
+                ->get();
+
+            return response()->json([
+                'success' => true,
+                'data' => $groups
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to fetch customer groups'
+            ], 500);
+        }
     }
 
     public function show($id)
     {
-        return response()->json([
-            'success' => false,
-            'message' => 'Not implemented yet'
-        ], 501);
-    }
-
-    public function update(Request $request, $id)
-    {
-        return response()->json([
-            'success' => false,
-            'message' => 'Not implemented yet'
-        ], 501);
-    }
-
-    public function destroy($id)
-    {
-        return response()->json([
-            'success' => false,
-            'message' => 'Not implemented yet'
-        ], 501);
+        $customer = Customer::find($id);
+        if (!$customer) {
+            return response()->json(['success' => false, 'message' => 'Customer not found'], 404);
+        }
+        return response()->json(['success' => true, 'data' => $customer]);
     }
 }
 
