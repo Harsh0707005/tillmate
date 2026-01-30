@@ -117,4 +117,52 @@ class TaxController extends Controller
             ], 404);
         }
     }
+
+    public function store(Request $request)
+    {
+        try {
+            $user = Auth::user();
+            $role = Role::find($user->role_id);
+
+            if (!$role->hasPermissionTo('tax')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'You are not allowed to access this module'
+                ], 403);
+            }
+
+            $request->validate([
+                'name' => 'required|max:255|unique:taxes,name,NULL,id,is_active,1',
+                'rate' => 'required|numeric|min:0|max:100',
+            ]);
+
+            $data = $request->all();
+            $data['is_active'] = true;
+
+            $tax = Tax::create($data);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Tax created successfully',
+                'data' => $tax
+            ], 201);
+
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Validation failed',
+                'errors' => $e->errors()
+            ], 422);
+        } catch (\Exception $e) {
+            Log::error('Tax create error', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to create tax: ' . $e->getMessage()
+            ], 500);
+        }
+    }
 }

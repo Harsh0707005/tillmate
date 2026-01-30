@@ -497,6 +497,7 @@ Route::group(['middleware' => $middleware], function () {
         Route::controller(ApiTaxController::class)->group(function () {
             Route::get('taxes/tax-data', 'taxData');
             Route::post('taxes/tax-data', 'taxData');
+            Route::post('taxes', 'store');
             Route::get('taxes/{id}', 'show');
         });
 
