@@ -56,6 +56,45 @@ class CategoryController extends Controller
         }
     }
 
+    public function store(Request $request)
+    {
+        $this->validate($request, [
+            'name' => [
+                'required',
+                'max:255',
+                \Illuminate\Validation\Rule::unique('categories')->where(function ($query) {
+                    return $query->where('is_active', 1);
+                }),
+            ],
+            'image' => 'image|mimes:jpg,jpeg,png,gif|max:10000',
+        ]);
+
+        try {
+            $data = $request->only('name', 'parent_id');
+            $data['is_active'] = true;
+
+            if ($request->hasFile('image')) {
+                $image = $request->file('image');
+                $ext = $image->getClientOriginalExtension();
+                $imageName = date('Ymdhis') . '.' . $ext;
+                $image->move(public_path('images/category'), $imageName);
+                $data['image'] = $imageName;
+            }
+
+            $category = Category::create($data);
+            return response()->json([
+                'success' => true,
+                'message' => 'Category created successfully',
+                'data' => $category
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to create category: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
     /**
      * Get categories data for mobile app data table
      */
