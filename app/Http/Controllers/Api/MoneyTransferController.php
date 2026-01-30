@@ -128,6 +128,8 @@ class MoneyTransferController extends Controller
                 'message' => 'Money transfer not found'
             ], 404);
         }
+    }
+
     public function store(Request $request)
     {
         try {
@@ -148,7 +150,7 @@ class MoneyTransferController extends Controller
             ]);
 
             $data = $request->all();
-            $data['reference_no'] = 'mtr-' . date("Ymd") . '-'. date("his");
+            $data['reference_no'] = 'mtr-' . date("Ymd") . '-' . date("his");
 
             $transfer = MoneyTransfer::create($data);
 

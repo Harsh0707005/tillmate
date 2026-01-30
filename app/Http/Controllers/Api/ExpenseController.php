@@ -124,6 +124,8 @@ class ExpenseController extends Controller
                 'message' => 'Expense not found'
             ], 404);
         }
+    }
+
     public function store(Request $request)
     {
         try {
@@ -146,12 +148,12 @@ class ExpenseController extends Controller
             ]);
 
             $data = $request->all();
-            if(isset($data['created_at']))
+            if (isset($data['created_at']))
                 $data['created_at'] = date("Y-m-d H:i:s", strtotime($data['created_at']));
             else
                 $data['created_at'] = date("Y-m-d H:i:s");
-                
-            $data['reference_no'] = 'er-' . date("Ymd") . '-'. date("his"); // Changed to er- for expense return or similar, actually standard is er-
+
+            $data['reference_no'] = 'er-' . date("Ymd") . '-' . date("his"); // Changed to er- for expense return or similar, actually standard is er-
             $data['user_id'] = $user->id;
 
             // Simplified cash register logic for mobile
@@ -161,7 +163,7 @@ class ExpenseController extends Controller
                 ['status', true]
             ])->first();
 
-            if($cash_register_data)
+            if ($cash_register_data)
                 $data['cash_register_id'] = $cash_register_data->id;
 
             $expense = Expense::create($data);

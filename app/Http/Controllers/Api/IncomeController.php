@@ -124,6 +124,8 @@ class IncomeController extends Controller
                 'message' => 'Income not found'
             ], 404);
         }
+    }
+
     public function store(Request $request)
     {
         try {
@@ -146,12 +148,12 @@ class IncomeController extends Controller
             ]);
 
             $data = $request->all();
-            if(isset($data['created_at']))
+            if (isset($data['created_at']))
                 $data['created_at'] = date("Y-m-d H:i:s", strtotime($data['created_at']));
             else
                 $data['created_at'] = date("Y-m-d H:i:s");
-                
-            $data['reference_no'] = 'ir-' . date("Ymd") . '-'. date("his");
+
+            $data['reference_no'] = 'ir-' . date("Ymd") . '-' . date("his");
             $data['user_id'] = $user->id;
 
             // Simplified cash register logic for mobile (or could fetch active register)
@@ -162,7 +164,7 @@ class IncomeController extends Controller
                 ['status', true]
             ])->first();
 
-            if($cash_register_data)
+            if ($cash_register_data)
                 $data['cash_register_id'] = $cash_register_data->id;
 
             $income = Income::create($data);
