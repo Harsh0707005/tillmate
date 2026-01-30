@@ -126,6 +126,15 @@ class HomeController extends Controller
                 'group' => false,
                 'screen' => 'POSScreen'
             ],
+            // Wholesale (standalone) - Added above Digital Items
+            [
+                'title' => 'Wholesale',
+                'type' => 'wholesale',
+                'icon' => 'shopping-bag',
+                'icon_type' => 'heroicon',
+                'group' => false,
+                'api_url' => '/wholesale/wholesale-data'
+            ],
             // Digital Items (standalone)
             [
                 'title' => 'Digital Items',
