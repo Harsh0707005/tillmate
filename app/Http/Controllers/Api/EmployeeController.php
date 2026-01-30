@@ -270,4 +270,31 @@ class EmployeeController extends Controller
             ], 500);
         }
     }
+    /**
+     * Get all employees for dropdown
+     */
+    public function getEmployees()
+    {
+        try {
+            $employees = Employee::where('is_active', true)
+                ->select('id', 'name')
+                ->orderBy('name')
+                ->get();
+
+            return response()->json([
+                'success' => true,
+                'data' => $employees
+            ]);
+
+        } catch (\Exception $e) {
+            Log::error('Employees fetch error', [
+                'error' => $e->getMessage()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to fetch employees'
+            ], 500);
+        }
+    }
 }

@@ -128,4 +128,28 @@ class AccountController extends Controller
             ], 404);
         }
     }
+    public function getAccounts()
+    {
+        try {
+            $accounts = Account::where('is_active', true)
+                ->select('id', 'name', 'account_no')
+                ->orderBy('name')
+                ->get();
+
+            return response()->json([
+                'success' => true,
+                'data' => $accounts
+            ]);
+
+        } catch (\Exception $e) {
+            Log::error('Accounts fetch error', [
+                'error' => $e->getMessage()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to fetch accounts'
+            ], 500);
+        }
+    }
 }

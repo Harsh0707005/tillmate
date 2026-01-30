@@ -386,6 +386,7 @@ Route::group(['middleware' => $middleware], function () {
         Route::controller(EmployeeController::class)->group(function () {
             Route::get('employees/employee-data', 'employeeData');
             Route::post('employees/employee-data', 'employeeData');
+            Route::get('employees/get-all', 'getEmployees');
             Route::get('employees/departments', 'getDepartments');
             Route::get('employees/roles', 'getRoles');
             Route::get('employees/warehouses', 'getWarehouses');
@@ -476,6 +477,7 @@ Route::group(['middleware' => $middleware], function () {
         Route::controller(ApiAccountController::class)->group(function () {
             Route::get('accounts/account-data', 'accountData');
             Route::post('accounts/account-data', 'accountData');
+            Route::get('accounts/get-all', 'getAccounts');
             Route::get('accounts/{id}', 'show');
         });
 
