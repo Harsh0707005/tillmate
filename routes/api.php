@@ -430,6 +430,7 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('transfers/transfer-data', 'transferData');
             Route::post('transfers/transfer-data', 'transferData');
             Route::get('transfers/{id}', 'show');
+            Route::post('transfers', 'store');
         });
 
         // Adjustment routes for mobile app
@@ -437,6 +438,7 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('adjustments/adjustment-data', 'adjustmentData');
             Route::post('adjustments/adjustment-data', 'adjustmentData');
             Route::get('adjustments/{id}', 'show');
+            Route::post('adjustments', 'store');
         });
 
         // Coupon routes for mobile app

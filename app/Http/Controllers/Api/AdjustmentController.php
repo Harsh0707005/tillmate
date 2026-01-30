@@ -10,6 +10,14 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Spatie\Permission\Models\Role;
 
+use App\Models\Product;
+use App\Models\ProductVariant;
+use App\Models\Product_Warehouse;
+use App\Models\StockCount;
+use App\Models\ProductAdjustment;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+
 class AdjustmentController extends Controller
 {
     public function adjustmentData(Request $request)
@@ -81,6 +89,105 @@ class AdjustmentController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to fetch adjustment data'
+            ], 500);
+        }
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->except('document');
+        if (isset($data['stock_count_id'])) {
+            $lims_stock_count_data = StockCount::find($data['stock_count_id']);
+            $lims_stock_count_data->is_adjusted = true;
+            $lims_stock_count_data->save();
+        }
+        $data['reference_no'] = 'adr-' . date("Ymd") . '-' . date("his");
+        $data['created_at'] = date("Y-m-d H:i:s");
+
+        $document = $request->document;
+        if ($document) {
+            $v = Validator::make(
+                [
+                    'extension' => strtolower($request->document->getClientOriginalExtension()),
+                ],
+                [
+                    'extension' => 'in:jpg,jpeg,png,gif,pdf,csv,docx,xlsx,txt',
+                ]
+            );
+            if ($v->fails()) {
+                return response()->json(['success' => false, 'message' => $v->errors()->first()], 422);
+            }
+            $documentName = $document->getClientOriginalName();
+            $document->move(public_path('documents/adjustment'), $documentName);
+            $data['document'] = $documentName;
+        }
+
+        try {
+            DB::beginTransaction();
+
+            $lims_adjustment_data = Adjustment::create($data);
+
+            $product_id = $data['product_id'] ?? [];
+            $product_code = $data['product_code'] ?? [];
+            $qty = $data['qty'] ?? [];
+            $unit_cost = $data['unit_cost'] ?? [];
+            $action = $data['action'] ?? [];
+
+            foreach ($product_id as $key => $pro_id) {
+                $lims_product_data = Product::find($pro_id);
+                if ($lims_product_data->is_variant) {
+                    $lims_product_variant_data = ProductVariant::select('id', 'variant_id', 'qty')->FindExactProductWithCode($pro_id, $product_code[$key])->first();
+                    $lims_product_warehouse_data = Product_Warehouse::where([
+                        ['product_id', $pro_id],
+                        ['variant_id', $lims_product_variant_data->variant_id],
+                        ['warehouse_id', $data['warehouse_id']],
+                    ])->first();
+
+                    if ($action[$key] == '-') {
+                        $lims_product_variant_data->qty -= $qty[$key];
+                    } elseif ($action[$key] == '+') {
+                        $lims_product_variant_data->qty += $qty[$key];
+                    }
+                    $lims_product_variant_data->save();
+                    $variant_id = $lims_product_variant_data->variant_id;
+                } else {
+                    $lims_product_warehouse_data = Product_Warehouse::where([
+                        ['product_id', $pro_id],
+                        ['warehouse_id', $data['warehouse_id']],
+                    ])->first();
+                    $variant_id = null;
+                }
+
+                if ($action[$key] == '-') {
+                    $lims_product_data->qty -= $qty[$key];
+                    $lims_product_warehouse_data->qty -= $qty[$key];
+                } elseif ($action[$key] == '+') {
+                    $lims_product_data->qty += $qty[$key];
+                    $lims_product_warehouse_data->qty += $qty[$key];
+                }
+                $lims_product_data->save();
+                $lims_product_warehouse_data->save();
+
+                $product_adjustment['product_id'] = $pro_id;
+                $product_adjustment['variant_id'] = $variant_id;
+                $product_adjustment['adjustment_id'] = $lims_adjustment_data->id;
+                $product_adjustment['qty'] = $qty[$key];
+                $product_adjustment['unit_cost'] = $unit_cost[$key];
+                $product_adjustment['action'] = $action[$key];
+                ProductAdjustment::create($product_adjustment);
+            }
+
+            DB::commit();
+            return response()->json([
+                'success' => true,
+                'message' => 'Adjustment created successfully'
+            ]);
+        } catch (\Exception $e) {
+            DB::rollback();
+            Log::error('Adjustment create error', ['error' => $e->getMessage(), 'trace' => $e->getTraceAsString()]);
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to create adjustment: ' . $e->getMessage()
             ], 500);
         }
     }
