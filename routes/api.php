@@ -479,8 +479,11 @@ Route::group(['middleware' => $middleware], function () {
         Route::controller(ApiExpenseController::class)->group(function () {
             Route::get('expenses/expense-data', 'expenseData');
             Route::post('expenses/expense-data', 'expenseData');
+            Route::post('expenses', 'store');
             Route::get('expenses/{id}', 'show');
         });
+
+        Route::get('expense-categories', [App\Http\Controllers\Api\ExpenseCategoryController::class, 'index']);
 
         // Money Transfer routes for mobile app
         Route::controller(ApiMoneyTransferController::class)->group(function () {
