@@ -139,4 +139,147 @@ class ReturnPurchaseController extends Controller
             ], 404);
         }
     }
+
+    public function store(Request $request)
+    {
+        try {
+            $user = Auth::user();
+            $role = Role::find($user->role_id);
+
+            if (!$role->hasPermissionTo('purchase-return-add')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'You are not allowed to access this module'
+                ], 403);
+            }
+
+            $request->validate([
+                'warehouse_id' => 'required|exists:warehouses,id',
+                'supplier_id' => 'required|exists:suppliers,id',
+                'products' => 'required|array|min:1',
+                'products.*.product_id' => 'required|exists:products,id',
+                'products.*.qty' => 'required|numeric|min:0.01',
+                'products.*.unit_cost' => 'required|numeric|min:0',
+            ]);
+
+            \DB::beginTransaction();
+
+            // Generate reference number
+            $reference_no = 'prr-' . date("Ymd") . '-' . date("his");
+
+            // Calculate totals
+            $total_qty = 0;
+            $total_cost = 0;
+            $total_tax = 0;
+            $total_discount = 0;
+
+            foreach ($request->products as $product) {
+                $qty = $product['qty'];
+                $unit_cost = $product['unit_cost'];
+                $tax = $product['tax'] ?? 0;
+                $discount = $product['discount'] ?? 0;
+
+                $total_qty += $qty;
+                $subtotal = ($qty * $unit_cost);
+                $total_cost += $subtotal;
+                $total_tax += $tax;
+                $total_discount += $discount;
+            }
+
+            $order_tax_rate = $request->order_tax_rate ?? 0;
+            $order_tax = ($total_cost - $total_discount) * ($order_tax_rate / 100);
+            $grand_total = ($total_cost + $total_tax + $order_tax) - $total_discount;
+
+            // Create return purchase
+            $returnPurchase = ReturnPurchase::create([
+                'reference_no' => $reference_no,
+                'user_id' => $user->id,
+                'warehouse_id' => $request->warehouse_id,
+                'supplier_id' => $request->supplier_id,
+                'purchase_id' => $request->purchase_id ?? null,
+                'account_id' => $request->account_id ?? null,
+                'item' => count($request->products),
+                'total_qty' => $total_qty,
+                'total_discount' => $total_discount,
+                'total_tax' => $total_tax,
+                'total_cost' => $total_cost,
+                'order_tax_rate' => $order_tax_rate,
+                'order_tax' => $order_tax,
+                'grand_total' => $grand_total,
+                'return_note' => $request->return_note ?? '',
+                'staff_note' => $request->staff_note ?? '',
+            ]);
+
+            // Add products and update inventory
+            foreach ($request->products as $product) {
+                $productId = $product['product_id'];
+                $qty = $product['qty'];
+                $unit_cost = $product['unit_cost'];
+                $tax = $product['tax'] ?? 0;
+                $tax_rate = $product['tax_rate'] ?? 0;
+                $discount = $product['discount'] ?? 0;
+                $subtotal = ($qty * $unit_cost + $tax) - $discount;
+
+                // Create purchase product return record
+                \DB::table('purchase_product_return')->insert([
+                    'return_id' => $returnPurchase->id,
+                    'product_id' => $productId,
+                    'qty' => $qty,
+                    'purchase_unit_id' => 0,
+                    'net_unit_cost' => $unit_cost,
+                    'discount' => $discount,
+                    'tax_rate' => $tax_rate,
+                    'tax' => $tax,
+                    'total' => $subtotal,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+
+                // Update product quantity (decrease)
+                $productData = \App\Models\Product::find($productId);
+                if ($productData) {
+                    $productData->qty -= $qty;
+                    $productData->save();
+                }
+
+                // Update warehouse product quantity (decrease)
+                $productWarehouse = \App\Models\Product_Warehouse::where([
+                    ['product_id', $productId],
+                    ['warehouse_id', $request->warehouse_id]
+                ])->whereNull('variant_id')->first();
+
+                if ($productWarehouse) {
+                    $productWarehouse->qty -= $qty;
+                    $productWarehouse->save();
+                }
+            }
+
+            \DB::commit();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Purchase return created successfully',
+                'data' => $returnPurchase
+            ]);
+
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            \DB::rollBack();
+            return response()->json([
+                'success' => false,
+                'message' => 'Validation failed',
+                'errors' => $e->errors()
+            ], 422);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            Log::error('Purchase return create error', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to create purchase return: ' . $e->getMessage()
+            ], 500);
+        }
+    }
 }
