@@ -130,4 +130,62 @@ class CouponController extends Controller
             ], 404);
         }
     }
+
+    public function store(Request $request)
+    {
+        try {
+            $user = Auth::user();
+            $role = Role::find($user->role_id);
+
+            if (!$role->hasPermissionTo('coupon')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'You are not allowed to access this module'
+                ], 403);
+            }
+
+            $request->validate([
+                'code' => 'required|unique:coupons,code',
+                'type' => 'required|in:percentage,fixed',
+                'amount' => 'required|numeric|min:0',
+                'minimum_amount' => 'nullable|numeric|min:0',
+                'quantity' => 'required|integer|min:1',
+                'expired_date' => 'required|date',
+            ]);
+
+            $data = $request->only(['code', 'type', 'amount', 'minimum_amount', 'quantity', 'expired_date']);
+            $data['used'] = 0;
+            $data['user_id'] = $user->id;
+            $data['is_active'] = true;
+
+            if ($data['type'] == 'percentage') {
+                $data['minimum_amount'] = 0;
+            }
+
+            $coupon = Coupon::create($data);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Coupon created successfully',
+                'data' => $coupon
+            ]);
+
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Validation failed',
+                'errors' => $e->errors()
+            ], 422);
+        } catch (\Exception $e) {
+            Log::error('Coupon create error', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to create coupon: ' . $e->getMessage()
+            ], 500);
+        }
+    }
 }
