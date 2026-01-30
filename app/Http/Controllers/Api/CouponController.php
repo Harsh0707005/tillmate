@@ -131,6 +131,28 @@ class CouponController extends Controller
         }
     }
 
+    public function generateCode()
+    {
+        try {
+            // Generate a random 10-character alphanumeric code
+            $code = strtoupper(substr(str_shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'), 0, 10));
+
+            return response()->json([
+                'success' => true,
+                'code' => $code
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Coupon code generation error', [
+                'error' => $e->getMessage()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to generate code'
+            ], 500);
+        }
+    }
+
     public function store(Request $request)
     {
         try {

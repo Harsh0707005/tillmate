@@ -445,6 +445,7 @@ Route::group(['middleware' => $middleware], function () {
         Route::controller(ApiCouponController::class)->group(function () {
             Route::get('coupons/coupon-data', 'couponData');
             Route::post('coupons/coupon-data', 'couponData');
+            Route::get('coupons/generate-code', 'generateCode');
             Route::post('coupons', 'store');
             Route::get('coupons/{id}', 'show');
         });
