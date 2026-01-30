@@ -10,6 +10,9 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Role;
+use App\Mail\PayrollDetails;
+use Illuminate\Support\Facades\Mail;
+use App\Models\MailSetting;
 
 class PayrollController extends Controller
 {
@@ -165,6 +168,86 @@ class PayrollController extends Controller
                 'success' => false,
                 'message' => 'Payroll not found'
             ], 404);
+        }
+    }
+
+    use \App\Traits\MailInfo;
+
+    /**
+     * Create new payroll
+     */
+    public function store(Request $request)
+    {
+        try {
+            $user = Auth::user();
+            $role = Role::find($user->role_id);
+            if (!$role->hasPermissionTo('payroll')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'You are not allowed to access this module'
+                ], 403);
+            }
+
+            $data = $request->all();
+
+            // Validate required fields
+            if (!isset($data['employee_id']) || !isset($data['account_id']) || !isset($data['amount']) || !isset($data['paying_method'])) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Missing required fields'
+                ], 400);
+            }
+
+            if (isset($data['created_at']))
+                $data['created_at'] = date("Y-m-d", strtotime(str_replace("/", "-", $data['created_at'])));
+            else
+                $data['created_at'] = date("Y-m-d");
+
+            $data['reference_no'] = 'payroll-' . date("Ymd") . '-' . date("his");
+            $data['user_id'] = $user->id;
+
+            $payroll = Payroll::create($data);
+
+            $message = 'Payroll created successfully';
+
+            try {
+                // collecting mail data
+                $lims_employee_data = Employee::find($data['employee_id']);
+                if ($lims_employee_data && $lims_employee_data->email) {
+                    $mail_data['reference_no'] = $data['reference_no'];
+                    $mail_data['amount'] = $data['amount'];
+                    $mail_data['name'] = $lims_employee_data->name;
+                    $mail_data['email'] = $lims_employee_data->email;
+                    // API might not have config('currency') set correctly for view, but we can try
+                    $mail_data['currency'] = config('currency');
+
+                    $mail_setting = MailSetting::latest()->first();
+                    if ($mail_setting) {
+                        $this->setMailInfo($mail_setting);
+                        Mail::to($mail_data['email'])->send(new PayrollDetails($mail_data));
+                    }
+                }
+            } catch (\Exception $e) {
+                // Ignore mail errors in API to prevent failure of creation
+                Log::error('Payroll mail error: ' . $e->getMessage());
+            }
+
+            return response()->json([
+                'success' => true,
+                'message' => $message,
+                'data' => $payroll
+            ], 201);
+
+        } catch (\Exception $e) {
+            Log::error('Payroll create error', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to create payroll: ' . $e->getMessage()
+            ], 500);
         }
     }
 }

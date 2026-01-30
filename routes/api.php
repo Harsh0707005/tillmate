@@ -400,6 +400,7 @@ Route::group(['middleware' => $middleware], function () {
             Route::post('payroll/payroll-data', 'payrollData');
             Route::get('payroll/{id}', 'show');
         });
+        Route::post('payrolls', [\App\Http\Controllers\Api\PayrollController::class, 'store']);
 
         // Category routes for mobile app
         Route::controller(ApiCategoryController::class)->group(function () {
