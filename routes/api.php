@@ -477,7 +477,7 @@ Route::group(['middleware' => $middleware], function () {
         Route::controller(ApiAccountController::class)->group(function () {
             Route::get('accounts/account-data', 'accountData');
             Route::post('accounts/account-data', 'accountData');
-            Route::get('accounts/get-all', 'getAccounts');
+            Route::get('accounts-list', 'getAccounts');
             Route::get('accounts/{id}', 'show');
         });
 
