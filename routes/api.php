@@ -51,6 +51,7 @@ use App\Http\Controllers\Api\MoneyTransferController as ApiMoneyTransferControll
 use App\Http\Controllers\Api\TaxController as ApiTaxController;
 use App\Http\Controllers\Api\AccountController as ApiAccountController;
 use App\Http\Controllers\Api\WalletController as ApiWalletController;
+use App\Http\Controllers\Api\WholesaleController as ApiWholesaleController;
 use App\Http\Controllers\Api\ReportController as ApiReportController;
 use App\Http\Controllers\DigitalItemsController;
 
@@ -517,6 +518,15 @@ Route::group(['middleware' => $middleware], function () {
             Route::post('wallet/wallet-transaction-data', 'walletTransactionData');
             Route::get('wallet/transactions/{id}', 'show');
         });
+
+        // Wholesale routes for mobile app
+        Route::controller(ApiWholesaleController::class)->group(function () {
+            Route::get('wholesale/wholesale-data', 'wholesaleData');
+            Route::post('wholesale/wholesale-data', 'wholesaleData');
+            Route::get('wholesale/products', 'getProducts');
+            Route::post('wholesale/checkout', 'checkout');
+        });
+
 
         // Digital Items routes for mobile app
         Route::controller(DigitalItemsController::class)->group(function () {
