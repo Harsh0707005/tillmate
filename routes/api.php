@@ -403,6 +403,20 @@ Route::group(['middleware' => $middleware], function () {
         });
         Route::post('payrolls', [\App\Http\Controllers\Api\PayrollController::class, 'store']);
 
+        // Customer routes for mobile app
+        Route::controller(CustomerController::class)->group(function () {
+            Route::get('customers/customer-data', 'index');
+            Route::post('customers/customer-data', 'index');
+            Route::get('customers/{id}', 'show');
+        });
+
+        // Supplier routes for mobile app
+        Route::controller(SupplierController::class)->group(function () {
+            Route::get('suppliers/supplier-data', 'index');
+            Route::post('suppliers/supplier-data', 'index');
+            Route::get('suppliers/{id}', 'show');
+        });
+
         // Category routes for mobile app
         Route::controller(ApiCategoryController::class)->group(function () {
             Route::get('categories/category-data', 'categoryData');
