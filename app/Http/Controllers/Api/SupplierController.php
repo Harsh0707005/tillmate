@@ -26,7 +26,8 @@ class SupplierController extends Controller
         $totalData = Supplier::where('is_active', true)->count();
         $totalFiltered = $totalData;
 
-        $limit = $request->input('length') != -1 ? $request->input('length') : $totalData;
+        $length = $request->input('length');
+        $limit = ($length && $length != -1) ? $length : $totalData;
         $start = $request->input('start') ?? 0;
         $orderColumnIndex = $request->input('order.0.column') ?? 1;
         $orderColumn = $columns[$orderColumnIndex] ?? 'name';
@@ -34,7 +35,12 @@ class SupplierController extends Controller
 
         $search = $request->input('search.value');
 
-        if (empty($search)) {
+        // Handle non-paginated request (e.g. for dropdowns)
+        if ($request->input('paginate') === 'false') {
+            $suppliers = Supplier::where('is_active', true)
+                ->orderBy('name', 'asc')
+                ->get();
+        } else if (empty($search)) {
             $suppliers = Supplier::where('is_active', true)
                 ->offset($start)
                 ->limit($limit)
