@@ -27,12 +27,12 @@ class WholesaleController extends Controller
             $user = Auth::user();
             $role = Role::find($user->role_id);
 
-            if (!$role->hasPermissionTo('wholesale')) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'You are not allowed to access this module'
-                ], 403);
-            }
+            // if (!$role->hasPermissionTo('wholesale')) {
+            //     return response()->json([
+            //         'success' => false,
+            //         'message' => 'You are not allowed to access this module'
+            //     ], 403);
+            // }
 
             $tab = $request->input('tab', 'categories');
             $search = $request->input('search', '');
@@ -127,12 +127,12 @@ class WholesaleController extends Controller
             $user = Auth::user();
             $role = Role::find($user->role_id);
 
-            if (!$role->hasPermissionTo('wholesale')) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'You are not allowed to access this module'
-                ], 403);
-            }
+            // if (!$role->hasPermissionTo('wholesale')) {
+            //     return response()->json([
+            //         'success' => false,
+            //         'message' => 'You are not allowed to access this module'
+            //     ], 403);
+            // }
 
             $type = $request->input('type'); // 'category', 'brand', or 'distributor'
             $id = $request->input('id');
@@ -246,12 +246,12 @@ class WholesaleController extends Controller
             $user = Auth::user();
             $role = Role::find($user->role_id);
 
-            if (!$role->hasPermissionTo('wholesale')) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'You are not allowed to access this module'
-                ], 403);
-            }
+            // if (!$role->hasPermissionTo('wholesale')) {
+            //     return response()->json([
+            //         'success' => false,
+            //         'message' => 'You are not allowed to access this module'
+            //     ], 403);
+            // }
 
             $request->validate([
                 'cart_items' => 'required|array|min:1',
