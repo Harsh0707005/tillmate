@@ -160,6 +160,12 @@ Route::group(['middleware' => $middleware], function () {
         });
         Route::apiResource('purchases', PurchaseController::class);
 
+        // Customer routes for mobile app (data/groups must come before apiResource to avoid ID collision)
+        Route::controller(CustomerController::class)->group(function () {
+            Route::get('customers/customer-data', 'index');
+            Route::post('customers/customer-data', 'index');
+            Route::get('customers/customer-groups', 'getCustomerGroups');
+        });
         Route::apiResource('customers', CustomerController::class);
         Route::apiResource('billers', BillerController::class);
         Route::apiResource('customergroups', CustomerGroupController::class);
@@ -403,13 +409,7 @@ Route::group(['middleware' => $middleware], function () {
         });
         Route::post('payrolls', [\App\Http\Controllers\Api\PayrollController::class, 'store']);
 
-        // Customer routes for mobile app
-        Route::controller(CustomerController::class)->group(function () {
-            Route::get('customers/customer-data', 'index');
-            Route::post('customers/customer-data', 'index');
-            Route::get('customers/customer-groups', 'getCustomerGroups');
-            Route::get('customers/{id}', 'show');
-        });
+
 
         // Supplier routes for mobile app
         Route::controller(SupplierController::class)->group(function () {
