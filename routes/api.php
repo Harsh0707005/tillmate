@@ -489,6 +489,7 @@ Route::group(['middleware' => $middleware], function () {
         Route::controller(ApiMoneyTransferController::class)->group(function () {
             Route::get('money-transfers/money-transfer-data', 'moneyTransferData');
             Route::post('money-transfers/money-transfer-data', 'moneyTransferData');
+            Route::post('money-transfers', 'store');
             Route::get('money-transfers/{id}', 'show');
         });
 

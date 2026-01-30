@@ -128,5 +128,52 @@ class MoneyTransferController extends Controller
                 'message' => 'Money transfer not found'
             ], 404);
         }
+    public function store(Request $request)
+    {
+        try {
+            $user = Auth::user();
+            $role = Role::find($user->role_id);
+
+            if (!$role->hasPermissionTo('money-transfer')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'You are not allowed to access this module'
+                ], 403);
+            }
+
+            $request->validate([
+                'from_account_id' => 'required|exists:accounts,id',
+                'to_account_id' => 'required|exists:accounts,id|different:from_account_id',
+                'amount' => 'required|numeric|min:0',
+            ]);
+
+            $data = $request->all();
+            $data['reference_no'] = 'mtr-' . date("Ymd") . '-'. date("his");
+
+            $transfer = MoneyTransfer::create($data);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Money transferred successfully',
+                'data' => $transfer
+            ], 201);
+
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Validation failed',
+                'errors' => $e->errors()
+            ], 422);
+        } catch (\Exception $e) {
+            Log::error('Money transfer create error', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to transfer money: ' . $e->getMessage()
+            ], 500);
+        }
     }
 }
