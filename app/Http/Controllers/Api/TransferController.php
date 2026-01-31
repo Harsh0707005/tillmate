@@ -160,12 +160,37 @@ class TransferController extends Controller
             $product_transfer = [];
 
             foreach ($product_id as $i => $id) {
-                $lims_purchase_unit_data = Unit::where('unit_name', $purchase_unit[$i])->first();
                 $product_transfer['variant_id'] = null;
                 $product_transfer['product_batch_id'] = null;
 
+                // Resolve purchase unit: by name (case-insensitive), then by id, then from product
+                $lims_purchase_unit_data = Unit::whereRaw('LOWER(unit_name) = ?', [strtolower($purchase_unit[$i])])->first();
+                if (!$lims_purchase_unit_data && is_numeric($purchase_unit[$i])) {
+                    $lims_purchase_unit_data = Unit::find($purchase_unit[$i]);
+                }
+                if (!$lims_purchase_unit_data) {
+                    $productForUnit = Product::select('purchase_unit_id')->find($id);
+                    if ($productForUnit && $productForUnit->purchase_unit_id) {
+                        $lims_purchase_unit_data = Unit::find($productForUnit->purchase_unit_id);
+                    }
+                }
+                if (!$lims_purchase_unit_data) {
+                    DB::rollback();
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Unit not found for product (index ' . $i . '). Expected unit name or id, got: ' . (isset($purchase_unit[$i]) ? $purchase_unit[$i] : 'empty') . '. Please ensure the product has a valid purchase unit.'
+                    ], 422);
+                }
+
                 //get product data
                 $lims_product_data = Product::select('is_variant')->find($id);
+                if (!$lims_product_data) {
+                    DB::rollback();
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Product not found (id: ' . $id . ').'
+                    ], 422);
+                }
                 if ($lims_product_data->is_variant) {
                     $lims_product_variant_data = ProductVariant::select('variant_id')->FindExactProductWithCode($id, $product_code[$i])->first();
                     $lims_product_warehouse_data = Product_Warehouse::FindProductWithVariant($id, $lims_product_variant_data->variant_id, $data['from_warehouse_id'])->first();
