@@ -182,6 +182,12 @@ Route::group(['middleware' => $middleware], function () {
         Route::post('pos-setting', [SettingController::class, 'posSettingStore'])->name('setting.posStore');
         Route::post('general-setting', [SettingController::class, 'generalSettingStore'])->name('setting.generalStore');
 
+        // Powertranz QR Payment routes (for mobile app)
+        Route::controller(\App\Http\Controllers\Api\PowertranzController::class)->group(function () {
+            Route::post('powertranz/create-transaction', 'createTransaction');
+            Route::get('powertranz/transaction-status/{order_id}', 'getStatus');
+        });
+
         // Digital Items routes
         Route::controller(\App\Http\Controllers\Api\DigitalItemsController::class)->group(function () {
             Route::get('digital-items/gift-cards', 'getGiftCards');

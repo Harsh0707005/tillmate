@@ -485,7 +485,9 @@ class SaleController extends Controller
                 // Determine paying method
                 $paymentMethod = strtolower($validated['payment_method']);
                 $payingMethod = 'Cash';
-                if (strpos($paymentMethod, 'card') !== false || strpos($paymentMethod, 'credit') !== false) {
+                if (strpos($paymentMethod, 'qr') !== false) {
+                    $payingMethod = 'QR';
+                } elseif (strpos($paymentMethod, 'card') !== false || strpos($paymentMethod, 'credit') !== false) {
                     $payingMethod = 'Credit Card';
                 } elseif (strpos($paymentMethod, 'wallet') !== false) {
                     $payingMethod = 'Deposit';
