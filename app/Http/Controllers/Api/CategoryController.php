@@ -19,9 +19,25 @@ class CategoryController extends Controller
         try {
             // Check if paginate=false (POS request)
             if ($request->input('paginate') === 'false') {
-                $categories = Category::where('is_active', true)
-                    ->orderBy('name', 'asc')
-                    ->get();
+                // Get warehouse_id from request or use default
+                $warehouseId = $request->input('warehouse_id');
+
+                // Use withCount to efficiently get product counts (like web POS does)
+                $query = Category::where('is_active', true);
+
+                // Add product count - similar to web's SaleController POS logic
+                $query->withCount(['product' => function($q) use ($warehouseId) {
+                    $q->where('products.is_active', true);
+                    if ($warehouseId) {
+                        $q->join('product_warehouse', 'products.id', '=', 'product_warehouse.product_id')
+                          ->where('product_warehouse.warehouse_id', $warehouseId);
+                        if (config('without_stock') == 'no') {
+                            $q->where('product_warehouse.qty', '>', 0);
+                        }
+                    }
+                }]);
+
+                $categories = $query->orderBy('name', 'asc')->get();
 
                 $formattedData = $categories->map(function ($category) {
                     return [
@@ -31,6 +47,7 @@ class CategoryController extends Controller
                         'image' => $category->image ? url('images/category/' . $category->image) : null,
                         'icon' => $category->icon ? url('images/category/icons/' . $category->icon) : null,
                         'is_active' => $category->is_active,
+                        'product_count' => $category->product_count ?? 0, // Added product count
                     ];
                 });
 
