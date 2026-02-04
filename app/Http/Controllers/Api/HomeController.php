@@ -436,13 +436,31 @@ class HomeController extends Controller
                     ],
                 ]
             ],
+
+            // System Section Header (matches web sidebar "System")
+            [
+                'title' => 'System',
+                'type' => 'header',
+                'group' => false,
+            ],
+
+            // Settings Group (matches web sidebar Settings collapse with Account Settings)
             [
                 'title' => 'Settings',
-                'type' => 'custom',
+                'type' => 'group',
                 'icon' => 'settings',
                 'icon_type' => 'heroicon',
-                'group' => false,
-                'api_url' => '/setting'
+                'group' => true,
+                'links' => [
+                    [
+                        'title' => 'Account Settings',
+                        'type' => 'custom',
+                        'icon' => 'user',
+                        'icon_type' => 'fontawesome',
+                        'group' => false,
+                        'screen' => 'AccountSettingsScreen'
+                    ],
+                ]
             ],
         ];
 
