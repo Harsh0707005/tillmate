@@ -449,6 +449,20 @@ class HomeController extends Controller
                         'icon_type' => 'fontawesome',
                         'screen' => 'SupplierReportScreen'
                     ],
+                    [
+                        'title' => 'Location & Stock',
+                        'type' => 'custom',
+                        'icon' => 'warehouse',
+                        'icon_type' => 'fontawesome',
+                        'screen' => 'LocationStockReportScreen'
+                    ],
+                    [
+                        'title' => 'Staff Performance',
+                        'type' => 'custom',
+                        'icon' => 'users',
+                        'icon_type' => 'fontawesome',
+                        'screen' => 'StaffPerformanceReportScreen'
+                    ],
                 ]
             ],
 
