@@ -463,6 +463,13 @@ class HomeController extends Controller
                         'icon_type' => 'fontawesome',
                         'screen' => 'StaffPerformanceReportScreen'
                     ],
+                    [
+                        'title' => 'Daily Objectives',
+                        'type' => 'custom',
+                        'icon' => 'dollar',
+                        'icon_type' => 'fontawesome',
+                        'screen' => 'DailyObjectivesReportScreen'
+                    ],
                 ]
             ],
 
