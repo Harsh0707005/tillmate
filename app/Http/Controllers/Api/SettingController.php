@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\PosSetting;
 use App\Models\GeneralSetting;
+use App\Models\MailSetting;
 use Illuminate\Support\Facades\Cache;
 
 class SettingController extends Controller
@@ -63,5 +64,53 @@ class SettingController extends Controller
     {
         // Implementation for general setting store if needed
         return response()->json(['message' => 'General setting updated successfully']);
+    }
+
+    /**
+     * Store mail settings (for mobile app). Accepts JSON.
+     * When password is empty and record exists, keeps existing password.
+     * Password is required when creating new settings.
+     */
+    public function mailSettingStore(Request $request)
+    {
+        $mail_setting = MailSetting::latest()->first();
+        $isNew = !$mail_setting;
+        if (!$mail_setting) {
+            $mail_setting = new MailSetting;
+        }
+
+        $rules = [
+            'driver' => 'required|string|max:50',
+            'host' => 'required|string|max:255',
+            'port' => 'required|string|max:20',
+            'from_address' => 'required|email',
+            'from_name' => 'required|string|max:255',
+            'username' => 'required|string|max:255',
+            'encryption' => 'required|string|max:50',
+        ];
+        if ($isNew) {
+            $rules['password'] = 'required|string|min:1';
+        }
+        $request->validate($rules);
+
+        $mail_setting->driver = $request->driver;
+        $mail_setting->host = $request->host;
+        $mail_setting->port = $request->port;
+        $mail_setting->from_address = $request->from_address;
+        $mail_setting->from_name = $request->from_name;
+        $mail_setting->username = $request->username;
+        $mail_setting->encryption = $request->encryption;
+
+        $password = $request->input('password');
+        if (!empty(trim((string) $password))) {
+            $mail_setting->password = trim($password);
+        }
+
+        $mail_setting->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Mail settings updated successfully',
+        ]);
     }
 }
