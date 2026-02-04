@@ -32,11 +32,6 @@ class DigitalItemsController extends Controller
         $search = $request->get('search') ?? '';
         $countryCode = $request->get('countryCode') ?? '';
 
-        // Set Jamaica as default country for mobile topups
-        if ($activeTab === 'topups' && empty($countryCode)) {
-            $countryCode = 'JM';
-        }
-
         // Initialize data
         $giftCards = [];
         $countries = [];
@@ -125,11 +120,10 @@ class DigitalItemsController extends Controller
             // Sort gift cards by priority order (same as web)
             $giftCardGroups = $this->sortGiftCardsByPriority($giftCardGroups);
 
-                // Pagination
+                // Return all gift cards (no pagination)
                 $totalCards = count($giftCardGroups);
-                $start = ($page - 1) * $limit;
-                $giftCards = array_slice($giftCardGroups, $start, $limit);
-                $hasNextPage = ($start + $limit) < $totalCards;
+                $giftCards = $giftCardGroups;
+                $hasNextPage = false;
 
                 // Load countries from PPN /catalog/countries (same as Node marketplace)
                 $countries = $this->loadCountriesFromPpn();
@@ -176,13 +170,10 @@ class DigitalItemsController extends Controller
      */
     public function getGiftCards(Request $request)
     {
-        $page = (int) $request->get('page', 1);
-        $limit = 20;
         $search = $request->get('search', '');
         $countryCode = $request->get('countryCode', '');
 
         Log::info('[DigitalItems] getGiftCards called', [
-            'page' => $page,
             'search' => $search,
             'countryCode' => $countryCode,
             'url' => $request->fullUrl(),
@@ -263,26 +254,20 @@ class DigitalItemsController extends Controller
             // Sort gift cards by priority order (same as web)
             $giftCardGroups = $this->sortGiftCardsByPriority($giftCardGroups);
 
-            // Paginate
-            $totalCards = count($giftCardGroups);
-            $start = ($page - 1) * $limit;
-            $giftCards = array_slice($giftCardGroups, $start, $limit);
-            $hasNextPage = ($start + $limit) < $totalCards;
+            // Return all gift cards (no pagination)
+            $giftCards = $giftCardGroups;
+            $totalCards = count($giftCards);
 
             Log::info('[DigitalItems] getGiftCards success', [
-                'count' => count($giftCards),
-                'totalCards' => $totalCards,
-                'hasNextPage' => $hasNextPage,
+                'count' => $totalCards,
             ]);
 
             return response()->json([
                 'success' => true,
                 'giftCards' => $giftCards,
                 'pagination' => [
-                    'page' => $page,
-                    'limit' => $limit,
                     'totalCards' => $totalCards,
-                    'hasNextPage' => $hasNextPage,
+                    'hasNextPage' => false,
                 ],
             ]);
         } catch (\Exception $e) {
@@ -335,7 +320,7 @@ class DigitalItemsController extends Controller
     public function getTopupProducts(Request $request)
     {
         $search = $request->get('search', '');
-        $countryCode = $request->get('countryCode', 'JM'); // Default to Jamaica
+        $countryCode = $request->get('countryCode', ''); // No default - return all countries like web
 
         Log::info('[DigitalItems] getTopupProducts called', [
             'search' => $search,
