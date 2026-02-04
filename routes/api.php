@@ -531,6 +531,8 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('wallet/wallet-transaction-data', 'walletTransactionData');
             Route::post('wallet/wallet-transaction-data', 'walletTransactionData');
             Route::get('wallet/transactions/{id}', 'show');
+            Route::get('wallet/config', 'getConfig');
+            Route::post('wallet/create-payment-intent', 'createPaymentIntent');
         });
 
         // Wholesale routes for mobile app

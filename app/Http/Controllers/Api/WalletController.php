@@ -7,9 +7,11 @@ use App\Models\landlord\Wallet;
 use App\Models\landlord\WalletTransaction;
 use App\Models\landlord\TillmateToPpnTransaction;
 use App\Models\landlord\Batch;
+use App\Services\WalletFundingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use Spatie\Permission\Models\Role;
 
 class WalletController extends Controller
@@ -262,5 +264,107 @@ class WalletController extends Controller
                 'message' => 'Wallet transaction not found'
             ], 404);
         }
+    }
+
+    /**
+     * Get Stripe config (publishable key) for mobile app
+     */
+    public function getConfig(Request $request)
+    {
+        $stripePublicKey = env('STRIPE_PUBLIC_KEY');
+        return response()->json([
+            'stripe_public_key' => $stripePublicKey,
+            'stripePublicKey' => $stripePublicKey,
+        ]);
+    }
+
+    /**
+     * Create payment intent for Add Balance (mobile app)
+     * Mirrors WalletController::createPaymentIntent
+     */
+    public function createPaymentIntent(Request $request, WalletFundingService $fundingService)
+    {
+        $request->validate([
+            'amount' => ['required', 'numeric', 'min:0.5'],
+        ]);
+
+        $tenantId = tenant()->id;
+        $amount = (float) $request->input('amount');
+        $currency = 'usd';
+
+        $wallet = Wallet::firstOrCreate(
+            ['tenant_id' => $tenantId],
+            ['balance' => 0, 'currency' => 'USD']
+        );
+
+        $reference = 'WT-' . Str::upper(Str::random(10));
+
+        $transaction = new WalletTransaction([
+            'tenant_id' => $tenantId,
+            'wallet_id' => $wallet->id,
+            'amount' => $amount,
+            'currency' => strtoupper($currency),
+            'status' => 'pending',
+            'type' => 'credit',
+            'reference' => $reference,
+            'description' => 'Wallet top-up',
+            'initiated_by' => Auth::id(),
+        ]);
+        $transaction->save();
+
+        try {
+            $fundingService->addFunds($tenantId, $wallet->id, $amount, strtoupper($currency));
+        } catch (\Throwable $e) {
+            Log::error('WalletFundingService failed', ['error' => $e->getMessage()]);
+        }
+
+        $amountInCents = (int) round($amount * 100);
+        $cloudFunctionUrl = 'https://us-central1-upercart-fd922.cloudfunctions.net/createPaymentIntentTillmate';
+
+        try {
+            $client = new \GuzzleHttp\Client();
+            $resp = $client->post($cloudFunctionUrl, [
+                'headers' => ['Content-Type' => 'application/json'],
+                'body' => json_encode([
+                    'amount' => $amountInCents,
+                    'currency' => $currency,
+                    'metadata' => [
+                        'tenant_id' => $tenantId,
+                        'wallet_id' => (string) $wallet->id,
+                        'wallet_transaction_id' => (string) $transaction->id,
+                        'reference' => $reference,
+                        'amount' => number_format($amount, 2, '.', ''),
+                        'currency' => strtoupper($currency),
+                    ],
+                ]),
+                'timeout' => 15,
+            ]);
+            $body = json_decode((string) $resp->getBody(), true);
+            $clientSecret = $body['clientSecret'] ?? null;
+            if (!$clientSecret) {
+                return response()->json(['message' => 'Failed to obtain client secret'], 500);
+            }
+            $paymentIntentId = null;
+            if (preg_match('/^(pi_[^_]+)_secret_/i', $clientSecret, $m)) {
+                $paymentIntentId = $m[1];
+            }
+            $txMeta = (array) ($transaction->meta ?? []);
+            if ($paymentIntentId) {
+                $txMeta['payment_intent_id'] = $paymentIntentId;
+            }
+            $transaction->meta = $txMeta;
+            $transaction->save();
+        } catch (\Throwable $e) {
+            Log::error('Wallet createPaymentIntent failed', ['error' => $e->getMessage()]);
+            return response()->json(['message' => 'Payment initialization failed'], 500);
+        }
+
+        return response()->json([
+            'clientSecret' => $clientSecret,
+            'client_secret' => $clientSecret,
+            'txRef' => $reference,
+            'reference' => $reference,
+            'transaction_id' => $transaction->id,
+        ]);
     }
 }
