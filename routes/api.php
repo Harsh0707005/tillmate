@@ -54,6 +54,7 @@ use App\Http\Controllers\Api\WalletController as ApiWalletController;
 use App\Http\Controllers\Api\WholesaleController as ApiWholesaleController;
 use App\Http\Controllers\Api\ReportController as ApiReportController;
 use App\Http\Controllers\Api\HelpCenterController as ApiHelpCenterController;
+use App\Http\Controllers\Api\DepartmentController as ApiDepartmentController;
 use App\Http\Controllers\DigitalItemsController;
 
 use Illuminate\Support\Facades\Route;
@@ -430,6 +431,14 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('employees/{id}', 'show');
         });
         Route::post('employees', [\App\Http\Controllers\EmployeeController::class, 'store']);
+
+        // Department routes for mobile app (CRUD)
+        Route::controller(ApiDepartmentController::class)->group(function () {
+            Route::get('departments', 'index');
+            Route::post('departments', 'store');
+            Route::put('departments/{id}', 'update');
+            Route::delete('departments/{id}', 'destroy');
+        });
 
         // Payroll routes for mobile app
         Route::controller(PayrollController::class)->group(function () {
