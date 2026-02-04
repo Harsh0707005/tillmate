@@ -61,7 +61,7 @@
             </div>
 
             <div class="report-nav-right">
-                <!-- Search Input -->
+                <!-- Search Input (own row on tablet/mobile) -->
                 <div class="report-nav-search">
                     <span class="report-nav-search-icon">
                         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -477,11 +477,14 @@
         border-bottom: none;
         display: flex;
         gap: 0;
+        justify-content: space-evenly;
+        width: 100%;
     }
 
     .customer-report-tabs .nav-item {
-        flex: 1;
+        flex: 1 1 0;
         margin-bottom: 0;
+        min-width: 0;
     }
 
     .customer-report-tabs .nav-link {
@@ -491,9 +494,10 @@
         font-family: 'Inter', sans-serif;
         font-size: 14px;
         font-weight: 500;
-        padding: 10px 24px;
+        padding: 10px 8px;
         text-align: center;
         width: 100%;
+        display: block;
         background: transparent;
         transition: all 0.2s ease;
     }
@@ -541,12 +545,79 @@
     .report-card-label { font-size: 12px; font-weight: 600; color: var(--text-gray); }
     .report-card-data { font-size: 12px; font-weight: 500; color: var(--text-dark); text-align: right; }
 
+    /* Tablet: 500px–800px – full-width form, search and export on new lines, no overlap */
+    @media (max-width: 800px) {
+        .report-nav-container {
+            flex-direction: column;
+            align-items: stretch;
+            width: 100%;
+            gap: 12px;
+        }
+        .report-nav-left {
+            width: 100%;
+            order: 1;
+        }
+        .report-filter-form {
+            width: 100%;
+            max-width: none;
+            box-sizing: border-box;
+        }
+        .report-filter-group {
+            flex-direction: column;
+            align-items: stretch;
+            width: 100%;
+        }
+        .report-nav-date,
+        .report-nav-select {
+            max-width: none;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .report-submit-btn {
+            width: 100%;
+        }
+        .report-nav-right {
+            flex-direction: column;
+            width: 100%;
+            order: 2;
+            gap: 12px;
+        }
+        .report-nav-search {
+            width: 100%;
+            max-width: none;
+        }
+        .report-export-container {
+            width: 100%;
+        }
+        .report-nav-dropdown-btn {
+            width: 100%;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+    }
+
+    /* Mobile: tabs horizontal (scroll if needed), cards for table */
     @media (max-width: 768px) {
         .report-filter-group { flex-direction: column; align-items: stretch; }
-        .report-nav-date, .report-nav-select { max-width: 100%; }
+        .report-nav-date, .report-nav-select { max-width: none; width: 100%; }
         .report-cards-mobile { display: flex; }
         .table-responsive { display: none; }
-        .customer-report-tabs { flex-direction: column; }
+        .customer-report-tabs {
+            flex-direction: row;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+        }
+        .customer-report-tabs .nav-item {
+            flex: 0 0 auto;
+            min-width: 0;
+        }
+        .customer-report-tabs .nav-link {
+            white-space: nowrap;
+            padding: 10px 12px;
+            font-size: 12px;
+        }
         .tab-content { padding: 0 4px; }
     }
 </style>
