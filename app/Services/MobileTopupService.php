@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use App\Models\User;
 
 class MobileTopupService
 {
@@ -37,6 +38,13 @@ class MobileTopupService
     {
         $tenantId = tenant()->id;
         $merchantId = Auth::id();
+
+        // For setup-token/mobile POS flows there may be no authenticated user.
+        // In that case, fall back to the first tenant user so merchant_id
+        // remains non-null in ppn_transactions.
+        if (!$merchantId) {
+            $merchantId = User::query()->orderBy('id')->value('id');
+        }
 
         // Basic validation (additional request-level validation is done in controller)
         $amount = (float) ($data['amount'] ?? 0);

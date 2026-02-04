@@ -8,6 +8,7 @@ use App\Models\landlord\TillmateToPpnTransaction;
 use App\Models\PpnTransaction;
 use App\Models\MailSetting;
 use App\Models\TenantStripeTransaction;
+use App\Models\User;
 use App\Mail\GiftCardPurchase as GiftCardPurchaseMail;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -36,6 +37,14 @@ class GiftCardPurchaseService
     public function purchaseGiftCard(array $data): array
     {
         $tenantId = tenant()->id;
+        $merchantId = Auth::id();
+
+        // When called from mobile/setup-token POS flows there may be no
+        // authenticated user. In that case, fall back to the first tenant user
+        // so that we can still satisfy the non-null merchant_id constraint.
+        if (!$merchantId) {
+            $merchantId = User::query()->orderBy('id')->value('id');
+        }
         
         try {
             // 1. Validate gift card data
@@ -96,7 +105,8 @@ class GiftCardPurchaseService
                 $amount,
                 $ppnPayload,
                 $correlationId,
-                $data
+                $data,
+                $merchantId
             ) {
                 // Lock wallet for update
                 $walletLocked = Wallet::on('saleprosaas_landlord')
@@ -130,7 +140,7 @@ class GiftCardPurchaseService
                         'recipient_email' => $data['recipientEmail'] ?? null,
                         'recipient_name' => $data['recipientName'] ?? null,
                     ],
-                    'initiated_by' => Auth::id(),
+                    'initiated_by' => $merchantId,
                 ]);
 
                 // Call PPN API
@@ -155,7 +165,7 @@ class GiftCardPurchaseService
 
                 // Create PPN transaction record (tenant database)
                 $ppnTx = PpnTransaction::create([
-                    'merchant_id' => Auth::id(),
+                    'merchant_id' => $merchantId,
                     'ppn_type' => 'Gift Card',
                     'transaction_id' => $ppnResponse['data']['transactionId'] ?? $correlationId,
                     'product_name' => $data['productName'] ?? 'Digital Gift Card',
@@ -278,9 +288,15 @@ class GiftCardPurchaseService
             ];
         }
 
-        // Validate decimal if not allowed
+        // Validate decimal if not allowed.
+        // Important nuance:
+        // - PPN may return fixed denominations that include decimals (e.g. 4.51)
+        // - For those, we should still allow the decimal as long as the amount
+        //   exactly matches the configured min/max (i.e. a fixed denomination).
         $allowDecimal = isset($data['allowDecimal']) && $data['allowDecimal'];
-        if (!$allowDecimal && floor($amount) != $amount) {
+        $isFixedDenomination = ($amount === $minValue) || ($amount === $maxValue);
+
+        if (!$allowDecimal && !$isFixedDenomination && floor($amount) != $amount) {
             return [
                 'valid' => false,
                 'error' => 'Decimal values are not allowed for this gift card.',

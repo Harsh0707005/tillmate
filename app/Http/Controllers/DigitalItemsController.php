@@ -654,6 +654,8 @@ class DigitalItemsController extends Controller
         return response()->json([
             'success' => false,
             'error' => $result['error'] ?? 'Failed to send topup',
+            // Provide a generic message field for mobile clients expecting "message"
+            'message' => $result['error'] ?? 'Failed to send topup',
             'error_type' => $result['error_type'] ?? 'unknown',
         ], 400);
     }
@@ -708,6 +710,8 @@ class DigitalItemsController extends Controller
             return response()->json([
                 'success' => false,
                 'error' => $result['error'],
+                // Provide a generic message field for mobile clients expecting "message"
+                'message' => $result['error'] ?? 'Failed to purchase gift card',
                 'error_type' => $result['error_type'] ?? 'unknown',
             ], 400);
         }
