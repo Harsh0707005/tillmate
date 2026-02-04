@@ -36,4 +36,10 @@ return [
         'redirect' => env('GOOGLE_REDIRECT_URI', 'https://usetillmate.com/auth/google/callback'),
     ],
 
+    'zendesk' => [
+        'email' => env('ZENDESK_EMAIL'),
+        'token' => env('ZENDESK_API_TOKEN'),
+        'subdomain' => env('ZENDESK_SUBDOMAIN', 'tillmate'),
+    ],
+
 ];

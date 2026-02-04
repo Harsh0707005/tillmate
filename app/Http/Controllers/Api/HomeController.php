@@ -500,6 +500,25 @@ class HomeController extends Controller
                     ],
                 ]
             ],
+
+            // Help Center (under System, matches web)
+            [
+                'title' => 'Help Center',
+                'type' => 'group',
+                'icon' => 'list',
+                'icon_type' => 'fontawesome',
+                'group' => true,
+                'links' => [
+                    [
+                        'title' => 'Help Center',
+                        'type' => 'custom',
+                        'icon' => 'list',
+                        'icon_type' => 'fontawesome',
+                        'group' => false,
+                        'screen' => 'HelpCenterScreen'
+                    ],
+                ]
+            ],
         ];
 
         $commonData = [

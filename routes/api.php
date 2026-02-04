@@ -53,6 +53,7 @@ use App\Http\Controllers\Api\AccountController as ApiAccountController;
 use App\Http\Controllers\Api\WalletController as ApiWalletController;
 use App\Http\Controllers\Api\WholesaleController as ApiWholesaleController;
 use App\Http\Controllers\Api\ReportController as ApiReportController;
+use App\Http\Controllers\Api\HelpCenterController as ApiHelpCenterController;
 use App\Http\Controllers\DigitalItemsController;
 
 use Illuminate\Support\Facades\Route;
@@ -136,6 +137,16 @@ Route::group(['middleware' => $middleware], function () {
         Route::get('/dashboard-filter/{start_date}/{end_date}/{warehouse_id}', 'dashboardFilter');
         Route::get('addon-list', 'addonList');
         Route::get('my-transactions/{year}/{month}', 'myTransaction');
+    });
+
+    Route::controller(ApiHelpCenterController::class)->middleware('auth:sanctum')->prefix('help-center')->group(function () {
+        Route::get('/', 'index');
+        Route::get('/search', 'search');
+        Route::get('/article/{articleId}', 'article');
+        Route::get('/tickets', 'tickets');
+        Route::get('/ticket/{ticketId}', 'showTicket');
+        Route::post('/ticket', 'store');
+        Route::post('/ticket/{ticketId}/reply', 'reply');
     });
 
     Route::group(['middleware' => ['auth:sanctum', 'common', 'validate_mobile_token']], function () {
