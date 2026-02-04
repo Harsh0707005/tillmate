@@ -26,6 +26,7 @@ use App\Models\Currency;
 use App\Models\Tax;
 use App\Models\InvoiceSetting;
 use App\Models\PosSetting;
+use App\Models\MailSetting;
 use App\Models\CustomerGroup;
 use App\Models\CashRegister;
 use App\Models\landlord\WalletTransaction;
@@ -480,6 +481,14 @@ class HomeController extends Controller
                         'group' => false,
                         'screen' => 'InvoicePosSettingsScreen'
                     ],
+                    [
+                        'title' => 'Mail Settings',
+                        'type' => 'custom',
+                        'icon' => 'list',
+                        'icon_type' => 'fontawesome',
+                        'group' => false,
+                        'screen' => 'MailSettingsScreen'
+                    ],
                 ]
             ],
         ];
@@ -652,6 +661,39 @@ class HomeController extends Controller
             'success' => true,
             'invoice_settings' => $invoiceSettings,
             'pos_setting' => $pos_data,
+        ]);
+    }
+
+    /**
+     * Get mail settings for mobile app (SMTP config; password never returned)
+     */
+    public function getMailSettings(Request $request)
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return response()->json(['success' => false, 'message' => 'Unauthenticated', 'invalid_token' => true], 401);
+        }
+
+        $mail = MailSetting::latest()->first();
+        if (!$mail) {
+            return response()->json([
+                'success' => true,
+                'mail_setting' => null,
+            ]);
+        }
+
+        return response()->json([
+            'success' => true,
+            'mail_setting' => [
+                'driver' => $mail->driver ?? '',
+                'host' => $mail->host ?? '',
+                'port' => $mail->port ?? '',
+                'from_address' => $mail->from_address ?? '',
+                'from_name' => $mail->from_name ?? '',
+                'username' => $mail->username ?? '',
+                'encryption' => $mail->encryption ?? '',
+                'password_set' => !empty(trim((string) $mail->password)),
+            ],
         ]);
     }
 
