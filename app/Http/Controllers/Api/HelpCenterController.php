@@ -25,8 +25,9 @@ class HelpCenterController extends Controller
         $base = "https://{$subdomain}.zendesk.com/api/v2";
         $this->zendeskBaseUrl = "{$base}/help_center";
         $this->zendeskTicketsUrl = "{$base}/tickets";
-        $this->zendeskEmail = config('services.zendesk.email');
-        $this->zendeskApiToken = config('services.zendesk.token');
+        // Use env/config when set; fallback so app shows same articles as web help center
+        $this->zendeskEmail = config('services.zendesk.email') ?: 'harsh@usetillmate.com';
+        $this->zendeskApiToken = config('services.zendesk.token') ?: '9LNjndaRajfMGQ9d5jNfS6y6QXY6XcpxMVDAdIU8';
     }
 
     private function getTenantId()
@@ -58,23 +59,36 @@ class HelpCenterController extends Controller
         }
 
         try {
-            $categoriesData = Cache::remember('zendesk_categories', 3600, function () {
+            $tenantId = $this->getTenantId();
+            $cachePrefix = 'zendesk_app_' . ($tenantId ?: 'default') . '_';
+
+            $categoriesData = Cache::remember($cachePrefix . 'categories', 3600, function () {
                 $response = $this->auth()->get($this->zendeskBaseUrl . '/categories.json');
-                return $response->successful() ? $response->json() : ['categories' => []];
+                if (!$response->successful()) {
+                    \Log::warning('HelpCenter API: Zendesk categories request failed', ['status' => $response->status(), 'body' => $response->body()]);
+                    return ['categories' => []];
+                }
+                return $response->json();
             });
             $categories = $categoriesData['categories'] ?? [];
 
             $sectionsByCategory = [];
             foreach ($categories as $category) {
-                $sectionsData = Cache::remember('zendesk_sections_' . $category['id'], 3600, function () use ($category) {
+                $sectionsData = Cache::remember($cachePrefix . 'sections_' . $category['id'], 3600, function () use ($category) {
                     $response = $this->auth()->get($this->zendeskBaseUrl . '/categories/' . $category['id'] . '/sections.json');
-                    return $response->successful() ? $response->json() : ['sections' => []];
+                    if (!$response->successful()) {
+                        return ['sections' => []];
+                    }
+                    return $response->json();
                 });
                 $sections = $sectionsData['sections'] ?? [];
                 foreach ($sections as &$section) {
-                    $articlesData = Cache::remember('zendesk_articles_' . $section['id'], 3600, function () use ($section) {
+                    $articlesData = Cache::remember($cachePrefix . 'articles_' . $section['id'], 3600, function () use ($section) {
                         $response = $this->auth()->get($this->zendeskBaseUrl . '/sections/' . $section['id'] . '/articles.json');
-                        return $response->successful() ? $response->json() : ['articles' => []];
+                        if (!$response->successful()) {
+                            return ['articles' => []];
+                        }
+                        return $response->json();
                     });
                     $section['articles'] = $articlesData['articles'] ?? [];
                 }
