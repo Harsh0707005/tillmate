@@ -590,9 +590,76 @@ class DigitalItemsController extends Controller
 
             $payLoad = $response['data']['payLoad'] ?? [];
 
+            // Normalize raw PPN SKU payload into a flat structure tailored
+            // for the mobile app (mirrors web logic in ppn/topups.blade.php)
+            $normalizedSkus = [];
+
+            foreach ($payLoad as $rawSku) {
+                if (!is_array($rawSku)) {
+                    continue;
+                }
+
+                $min = isset($rawSku['min']) && is_array($rawSku['min']) ? $rawSku['min'] : [];
+                $max = isset($rawSku['max']) && is_array($rawSku['max']) ? $rawSku['max'] : [];
+
+                // Helper for safe double parsing
+                $toFloat = function ($value) {
+                    if ($value === null) {
+                        return null;
+                    }
+                    if (is_float($value) || is_int($value)) {
+                        return (float) $value;
+                    }
+                    if (is_string($value) && $value !== '') {
+                        return is_numeric($value) ? (float) $value : null;
+                    }
+                    return null;
+                };
+
+                // Prefer wallet currency amounts first (what user pays), then face value
+                $minFace = $toFloat($min['faceValueInWalletCurrency'] ?? $min['faceValue'] ?? null);
+                $maxFace = $toFloat($max['faceValueInWalletCurrency'] ?? $max['faceValue'] ?? null);
+
+                // Determine if this is a fixed amount SKU (min == max > 0)
+                $isFixedAmount = $minFace !== null && $maxFace !== null && $minFace > 0 && $maxFace > 0 && $minFace === $maxFace;
+
+                // Sales tax – web reads it from min / max or top level
+                $salesTax = $toFloat($min['salesTax'] ?? $max['salesTax'] ?? $rawSku['salesTax'] ?? 0);
+
+                // Delivered amount and currency (what the recipient gets)
+                $minDelivered = $toFloat($min['deliveredAmount'] ?? null);
+                $maxDelivered = $toFloat($max['deliveredAmount'] ?? null);
+                $deliveryCurrencyCode = $min['deliveryCurrencyCode']
+                    ?? $max['deliveryCurrencyCode']
+                    ?? $min['faceValueCurrency']
+                    ?? $max['faceValueCurrency']
+                    ?? ($rawSku['deliveryCurrencyCode'] ?? null);
+
+                // Currency charged from wallet
+                $currencyCode = $min['faceValueCurrency']
+                    ?? $max['faceValueCurrency']
+                    ?? ($rawSku['currencyCode'] ?? $rawSku['currency_code'] ?? 'USD');
+
+                $normalizedSkus[] = [
+                    'skuId' => $rawSku['skuId'] ?? $rawSku['sku_id'] ?? null,
+                    // Amounts the wallet is charged (used by app for amount UI)
+                    'minAmount' => $minFace,
+                    'maxAmount' => $maxFace,
+                    // Fixed denomination face value if applicable
+                    'faceValue' => $isFixedAmount ? $minFace : null,
+                    'currencyCode' => $currencyCode,
+                    'isFixedDenomination' => $isFixedAmount,
+                    // Extra pricing details for UI
+                    'salesTax' => $salesTax ?? 0.0,
+                    'minDeliveredAmount' => $minDelivered,
+                    'maxDeliveredAmount' => $maxDelivered,
+                    'deliveryCurrencyCode' => $deliveryCurrencyCode,
+                ];
+            }
+
             return response()->json([
                 'success' => true,
-                'skus' => $payLoad,
+                'skus' => $normalizedSkus,
             ]);
         } catch (\Throwable $e) {
             Log::error('Failed to get topup SKUs', [
