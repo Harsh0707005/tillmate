@@ -31,6 +31,10 @@ class WalletController extends Controller
                         'clearing_amount' => 0,
                         'reserved_balance' => 0,
                         'available_balance' => 0,
+                        'digital_product_spend_limit' => 20000,
+                        'funding_request_total' => 0,
+                        'funding_request_completed' => 0,
+                        'funding_request_pending' => 0,
                         'recent_transactions' => []
                     ]
                 ]);
@@ -82,9 +86,26 @@ class WalletController extends Controller
                         'description' => $transaction->description,
                         'amount' => $transaction->amount,
                         'status' => $transaction->status,
+                        'currency' => $transaction->currency ?? 'USD',
                         'created_at' => $transaction->created_at ? $transaction->created_at->toISOString() : null,
                     ];
                 });
+
+            // Funding request summary (wallet transactions by status) - matches web WalletController
+            $fundingRequestTotal = WalletTransaction::on('saleprosaas_landlord')
+                ->where('tenant_id', $tenantId)
+                ->where('wallet_id', $wallet->id)
+                ->count();
+            $fundingRequestCompleted = WalletTransaction::on('saleprosaas_landlord')
+                ->where('tenant_id', $tenantId)
+                ->where('wallet_id', $wallet->id)
+                ->where('status', 'completed')
+                ->count();
+            $fundingRequestPending = WalletTransaction::on('saleprosaas_landlord')
+                ->where('tenant_id', $tenantId)
+                ->where('wallet_id', $wallet->id)
+                ->where('status', 'pending')
+                ->count();
 
             return response()->json([
                 'success' => true,
@@ -96,6 +117,10 @@ class WalletController extends Controller
                     'clearing_amount' => $clearingAmount,
                     'reserved_balance' => $reservedBalance,
                     'available_balance' => $availableBalance,
+                    'digital_product_spend_limit' => 20000,
+                    'funding_request_total' => $fundingRequestTotal,
+                    'funding_request_completed' => $fundingRequestCompleted,
+                    'funding_request_pending' => $fundingRequestPending,
                     'recent_transactions' => $recentTransactions
                 ]
             ]);
