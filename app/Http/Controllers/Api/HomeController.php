@@ -24,6 +24,8 @@ use App\Models\Biller;
 use App\Models\Warehouse;
 use App\Models\Currency;
 use App\Models\Tax;
+use App\Models\InvoiceSetting;
+use App\Models\PosSetting;
 use App\Models\CustomerGroup;
 use App\Models\CashRegister;
 use App\Models\landlord\WalletTransaction;
@@ -470,6 +472,14 @@ class HomeController extends Controller
                         'group' => false,
                         'screen' => 'BusinessSettingsScreen'
                     ],
+                    [
+                        'title' => 'Invoice & POS Settings',
+                        'type' => 'custom',
+                        'icon' => 'list',
+                        'icon_type' => 'fontawesome',
+                        'group' => false,
+                        'screen' => 'InvoicePosSettingsScreen'
+                    ],
                 ]
             ],
         ];
@@ -571,6 +581,77 @@ class HomeController extends Controller
             'currencies' => $currencies,
             'taxes' => $taxes,
             'default_currency_id' => $default_currency_id,
+        ]);
+    }
+
+    /**
+     * Get invoice & POS settings for mobile app (invoice templates + POS defaults)
+     */
+    public function getInvoicePosSettings(Request $request)
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return response()->json(['success' => false, 'message' => 'Unauthenticated', 'invalid_token' => true], 401);
+        }
+
+        $invoiceSettings = InvoiceSetting::all()->map(function ($inv) {
+            return [
+                'id' => $inv->id,
+                'template_name' => $inv->template_name ?? '',
+                'invoice_name' => $inv->invoice_name ?? '',
+                'size' => $inv->size ?? 'a4',
+                'status' => (int) ($inv->status ?? 0),
+                'is_default' => (int) ($inv->is_default ?? 0),
+                'prefix' => $inv->prefix ?? '',
+                'numbering_type' => $inv->numbering_type ?? 'sequential',
+            ];
+        });
+
+        $posSetting = PosSetting::latest()->first();
+        $customer_id = $posSetting ? (int) $posSetting->customer_id : null;
+        $warehouse_id = $posSetting ? (int) $posSetting->warehouse_id : null;
+        $biller_id = $posSetting ? (int) $posSetting->biller_id : null;
+
+        $default_customer_name = null;
+        $default_warehouse_name = null;
+        $default_biller_name = null;
+        if ($customer_id) {
+            $c = Customer::find($customer_id);
+            $default_customer_name = $c ? $c->name : null;
+        }
+        if ($warehouse_id) {
+            $w = Warehouse::find($warehouse_id);
+            $default_warehouse_name = $w ? $w->name : null;
+        }
+        if ($biller_id) {
+            $b = Biller::find($biller_id);
+            $default_biller_name = $b ? $b->name : null;
+        }
+
+        $payment_options = [];
+        if ($posSetting && !empty($posSetting->payment_options)) {
+            $payment_options = array_values(array_filter(explode(',', $posSetting->payment_options)));
+        }
+
+        $pos_data = [
+            'customer_id' => $customer_id,
+            'warehouse_id' => $warehouse_id,
+            'biller_id' => $biller_id,
+            'default_customer_name' => $default_customer_name,
+            'default_warehouse_name' => $default_warehouse_name,
+            'default_biller_name' => $default_biller_name,
+            'product_number' => $posSetting ? (int) ($posSetting->product_number ?? 0) : 0,
+            'payment_options' => $payment_options,
+            'invoice_option' => $posSetting ? ($posSetting->invoice_option ?? 'A4') : 'A4',
+            'thermal_invoice_size' => $posSetting ? ($posSetting->thermal_invoice_size ?? null) : null,
+            'keybord_active' => $posSetting ? (bool) $posSetting->keybord_active : false,
+            'is_table' => $posSetting ? (bool) $posSetting->is_table : false,
+        ];
+
+        return response()->json([
+            'success' => true,
+            'invoice_settings' => $invoiceSettings,
+            'pos_setting' => $pos_data,
         ]);
     }
 
