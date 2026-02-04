@@ -316,25 +316,33 @@ class DigitalItemsController extends Controller
 
     /**
      * Get topup products as JSON for mobile app.
+     * Supports pagination (page, limit) and search.
      */
     public function getTopupProducts(Request $request)
     {
         $search = $request->get('search', '');
-        $countryCode = $request->get('countryCode', ''); // No default - return all countries like web
+        $countryCode = $request->get('countryCode', '');
+        $page = max(1, (int) $request->get('page', 1));
+        $limit = max(1, min(100, (int) $request->get('limit', 20)));
 
         Log::info('[DigitalItems] getTopupProducts called', [
             'search' => $search,
             'countryCode' => $countryCode,
+            'page' => $page,
+            'limit' => $limit,
             'url' => $request->fullUrl(),
             'method' => $request->method(),
             'has_auth' => $request->hasHeader('Authorization'),
         ]);
 
         try {
-            $topupProducts = $this->loadTopupProductsFromPpn($search, $countryCode);
+            $all = $this->loadTopupProductsFromPpn($search, $countryCode);
+            $offset = ($page - 1) * $limit;
+            $topupProducts = array_values(array_slice($all, $offset, $limit));
 
             Log::info('[DigitalItems] getTopupProducts success', [
                 'count' => count($topupProducts),
+                'total' => count($all),
             ]);
 
             return response()->json([
