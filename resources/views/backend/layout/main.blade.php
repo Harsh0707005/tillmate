@@ -193,10 +193,13 @@
       padding-top: 12px;
     }
 
-    /* Mobile app embedded - no navbar/sidebar, full-width content */
+    /* Mobile app embedded - no navbar/sidebar/breadcrumb, full-width content */
     body.mobile-app-embedded .page {
       margin-left: 0 !important;
       padding-top: 0;
+    }
+    body.mobile-app-embedded .breadcrumb-section {
+      display: none !important;
     }
     
     /* Container Fluid - White Background */
