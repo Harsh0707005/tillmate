@@ -29,6 +29,7 @@ use App\Models\PosSetting;
 use App\Models\MailSetting;
 use App\Models\CustomerGroup;
 use App\Models\CashRegister;
+use Spatie\Permission\Models\Role as SpatieRole;
 use App\Models\landlord\WalletTransaction;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -489,6 +490,14 @@ class HomeController extends Controller
                         'group' => false,
                         'screen' => 'MailSettingsScreen'
                     ],
+                    [
+                        'title' => 'Role Permissions',
+                        'type' => 'custom',
+                        'icon' => 'users',
+                        'icon_type' => 'fontawesome',
+                        'group' => false,
+                        'screen' => 'RolePermissionsScreen'
+                    ],
                 ]
             ],
         ];
@@ -694,6 +703,45 @@ class HomeController extends Controller
                 'encryption' => $mail->encryption ?? '',
                 'password_set' => !empty(trim((string) $mail->password)),
             ],
+        ]);
+    }
+
+    /**
+     * Get roles with their permissions for mobile app (Role Permissions page).
+     * Only users with role_id <= 2 (admin) can access.
+     */
+    public function getRolePermissions(Request $request)
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return response()->json(['success' => false, 'message' => 'Unauthenticated', 'invalid_token' => true], 401);
+        }
+        if ($user->role_id > 2) {
+            return response()->json(['success' => false, 'message' => __('db.Sorry! You are not allowed to access this module')], 403);
+        }
+
+        $lims_roles = Roles::where('is_active', true)->get(['id', 'name', 'description']);
+        $roles = $lims_roles->map(function ($r) {
+            $permissionNames = [];
+            try {
+                $spatieRole = SpatieRole::findByName($r->name);
+                if ($spatieRole && $spatieRole->permissions) {
+                    $permissionNames = $spatieRole->permissions->pluck('name')->values()->all();
+                }
+            } catch (\Throwable $e) {
+                // Role may not exist in Spatie yet
+            }
+            return [
+                'id' => $r->id,
+                'name' => $r->name,
+                'description' => $r->description ?? '',
+                'permissions' => $permissionNames,
+            ];
+        });
+
+        return response()->json([
+            'success' => true,
+            'roles' => $roles,
         ]);
     }
 
