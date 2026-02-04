@@ -119,8 +119,7 @@ class HomeController extends Controller
             [
                 'title' => 'Dashboard',
                 'type' => 'custom',
-                'icon' => 'dashboard',
-                'icon_type' => 'fontawesome',
+                'icon' => 'dashboard_svg',
                 'group' => false,
                 'api_url' => '/dashboard'
             ],
@@ -132,21 +131,19 @@ class HomeController extends Controller
                 'group' => false,
                 'screen' => 'POSScreen'
             ],
-            // Wholesale (standalone) - Added above Digital Items
+            // Wholesale (standalone) - Uses dripicons-store (FontAwesome store equivalent)
             [
                 'title' => 'Wholesale',
                 'type' => 'wholesale',
-                'icon' => 'shopping-bag',
-                'icon_type' => 'heroicon',
+                'icon' => 'dripicons-store',
                 'group' => false,
                 'api_url' => '/wholesale/wholesale-data'
             ],
-            // Digital Items (standalone)
+            // Digital Items (standalone) - Uses dripicons-cart (FontAwesome cart equivalent)
             [
                 'title' => 'Digital Items',
                 'type' => 'digital_items',
-                'icon' => 'gift',
-                'icon_type' => 'heroicon',
+                'icon' => 'dripicons-cart',
                 'group' => false,
                 'api_url' => '/digital-items'
             ],
@@ -158,12 +155,11 @@ class HomeController extends Controller
                 'group' => false,
             ],
 
-            // Staff Group
+            // Staff Group - uses custom SVG (match web sidebar)
             [
                 'title' => 'Staff',
                 'type' => 'group',
-                'icon' => 'people',
-                'icon_type' => 'heroicon',
+                'icon' => 'staff_svg',
                 'group' => true,
                 'links' => [
                     [
@@ -191,12 +187,11 @@ class HomeController extends Controller
                 ]
             ],
 
-            // Contacts Group
+            // Contacts Group - uses custom SVG
             [
                 'title' => 'Contacts',
                 'type' => 'group',
-                'icon' => 'users',
-                'icon_type' => 'fontawesome',
+                'icon' => 'contacts_svg',
                 'group' => true,
                 'links' => [
                     [
@@ -216,12 +211,11 @@ class HomeController extends Controller
                 ]
             ],
 
-            // Products Group
+            // Products Group - uses custom SVG
             [
                 'title' => 'Products',
                 'type' => 'group',
-                'icon' => 'box',
-                'icon_type' => 'fontawesome',
+                'icon' => 'products_svg',
                 'group' => true,
                 'links' => [
                     [
@@ -241,12 +235,11 @@ class HomeController extends Controller
                 ]
             ],
 
-            // Inventory Group
+            // Inventory Group - uses custom SVG
             [
                 'title' => 'Inventory',
                 'type' => 'group',
-                'icon' => 'warehouse',
-                'icon_type' => 'fontawesome',
+                'icon' => 'inventory_svg',
                 'group' => true,
                 'links' => [
                     [
@@ -266,12 +259,11 @@ class HomeController extends Controller
                 ]
             ],
 
-            // Sales Group
+            // Sales Group - uses custom SVG
             [
                 'title' => 'Sales',
                 'type' => 'group',
-                'icon' => 'shopping-cart',
-                'icon_type' => 'fontawesome',
+                'icon' => 'sales_svg',
                 'group' => true,
                 'links' => [
                     [
@@ -298,12 +290,11 @@ class HomeController extends Controller
                 ]
             ],
 
-            // Digital Wallet Group
+            // Digital Wallet Group - uses custom SVG
             [
                 'title' => 'Digital Wallet',
                 'type' => 'group',
-                'icon' => 'wallet',
-                'icon_type' => 'fontawesome',
+                'icon' => 'digital_wallet_svg',
                 'group' => true,
                 'links' => [
                     [
@@ -323,12 +314,11 @@ class HomeController extends Controller
                 ]
             ],
 
-            // Purchases Group
+            // Purchases Group - uses custom SVG
             [
                 'title' => 'Purchases',
                 'type' => 'group',
-                'icon' => 'shopping-bag',
-                'icon_type' => 'fontawesome',
+                'icon' => 'purchases_svg',
                 'group' => true,
                 'links' => [
                     [
@@ -348,12 +338,11 @@ class HomeController extends Controller
                 ]
             ],
 
-            // Transactions Group
+            // Transactions Group - uses custom SVG
             [
                 'title' => 'Transactions',
                 'type' => 'group',
-                'icon' => 'exchange',
-                'icon_type' => 'fontawesome',
+                'icon' => 'transactions_svg',
                 'group' => true,
                 'links' => [
                     [
@@ -373,12 +362,11 @@ class HomeController extends Controller
                 ]
             ],
 
-            // Finance Group
+            // Finance Group - uses custom SVG
             [
                 'title' => 'Finance',
                 'type' => 'group',
-                'icon' => 'dollar',
-                'icon_type' => 'fontawesome',
+                'icon' => 'finance_svg',
                 'group' => true,
                 'links' => [
                     [
@@ -405,12 +393,11 @@ class HomeController extends Controller
                 ]
             ],
 
-            // Reports Group
+            // Reports Group - uses custom SVG
             [
                 'title' => 'Reports',
                 'type' => 'group',
-                'icon' => 'reports',
-                'icon_type' => 'fontawesome',
+                'icon' => 'reports_svg',
                 'group' => true,
                 'links' => [
                     [
@@ -458,12 +445,11 @@ class HomeController extends Controller
                 'group' => false,
             ],
 
-            // Settings Group (matches web sidebar Settings collapse with Account Settings)
+            // Settings Group - uses custom SVG
             [
                 'title' => 'Settings',
                 'type' => 'group',
-                'icon' => 'settings',
-                'icon_type' => 'heroicon',
+                'icon' => 'settings_svg',
                 'group' => true,
                 'links' => [
                     [
@@ -509,12 +495,11 @@ class HomeController extends Controller
                 ]
             ],
 
-            // Help Center (single item, no group)
+            // Help Center - uses custom SVG
             [
                 'title' => 'Help Center',
                 'type' => 'custom',
-                'icon' => 'list',
-                'icon_type' => 'fontawesome',
+                'icon' => 'help_svg',
                 'group' => false,
                 'screen' => 'HelpCenterScreen'
             ],
