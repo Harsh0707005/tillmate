@@ -202,8 +202,7 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('digital-items/gift-cards', 'getGiftCards');
             Route::get('digital-items/topup-products', 'getTopupProducts');
             Route::get('digital-items/countries', 'getCountries');
-            Route::post('digital-items/purchase-gift-card', 'purchaseGiftCard');
-            Route::post('digital-items/purchase-topup', 'purchaseTopup');
+            // purchase-gift-card and purchase-topup moved to setup-token-only group (no Sanctum)
         });
         Route::apiResource('discount-plans', DiscountPlanController::class);
         Route::apiResource('discounts', DiscountController::class);
@@ -570,8 +569,7 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('digital-items/wallet-balance', 'getWalletBalance');
             Route::get('digital-items/topups', 'getTopupProducts');
             Route::get('digital-items/topups/skus', 'getTopupSkus');
-            Route::post('digital-items/purchase-gift-card', 'purchaseGiftCard');
-            Route::post('digital-items/topups/send', 'sendTopup');
+            // purchase-gift-card and topups/send moved to setup-token-only group (no Sanctum)
             // Customer-related routes for mobile app
             Route::get('digital-items/customers/search', 'searchCustomers');
             Route::get('digital-items/customer-groups', 'getCustomerGroups');
