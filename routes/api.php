@@ -109,6 +109,15 @@ Route::group(['middleware' => $middleware], function () {
         });
     });
 
+    // Digital items purchase/send - setup token only (no Sanctum) for POS sale completion
+    // App sends setup token as Bearer; these endpoints validate via query token (validate_mobile_token)
+    Route::group(['middleware' => ['common', 'validate_mobile_token']], function () {
+        Route::controller(\App\Http\Controllers\DigitalItemsController::class)->group(function () {
+            Route::post('digital-items/purchase-gift-card', 'purchaseGiftCard');
+            Route::post('digital-items/topups/send', 'sendTopup');
+        });
+    });
+
     Route::controller(HomeController::class)->middleware('auth:sanctum')->group(function () {
         Route::get('/get-user', 'getUser');
         Route::get('/dashboard', 'dashboard');
