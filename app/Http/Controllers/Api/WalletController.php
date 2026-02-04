@@ -26,6 +26,7 @@ class WalletController extends Controller
                 return response()->json([
                     'success' => true,
                     'data' => [
+                        'tenant_id' => (string) $tenantId,
                         'balance' => 0,
                         'currency' => 'USD',
                         'ppn_balance' => 0,
@@ -112,6 +113,7 @@ class WalletController extends Controller
             return response()->json([
                 'success' => true,
                 'data' => [
+                    'tenant_id' => (string) $tenantId,
                     'balance' => $wallet->balance,
                     'currency' => $wallet->currency ?? 'USD',
                     'ppn_balance' => $wallet->ppn_balance ?? 0,

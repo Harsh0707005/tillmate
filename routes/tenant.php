@@ -114,6 +114,8 @@ Route::group(['middleware' => ['web', InitializeTenancyByDomain::class, PreventA
     Route::get('auth/google', [App\Http\Controllers\Auth\TenantGoogleAuthController::class, 'redirectToGoogle'])->name('auth.google.login');
     Route::get('auth/google/complete', [App\Http\Controllers\Auth\TenantGoogleAuthController::class, 'completeGoogleLogin'])->name('auth.google.complete');
 
+    Route::get('webview/auth', [\App\Http\Controllers\WebviewAuthController::class, 'auth'])->name('webview.auth');
+
     Route::get('/documentation', [HomeController::class, 'documentation']);
 
     Route::get('/ecommerce-documentation', [HomeController::class, 'ecomDocumentation']);
