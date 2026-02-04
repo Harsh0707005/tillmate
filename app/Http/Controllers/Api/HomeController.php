@@ -501,23 +501,14 @@ class HomeController extends Controller
                 ]
             ],
 
-            // Help Center (under System, matches web)
+            // Help Center (single item, no group)
             [
                 'title' => 'Help Center',
-                'type' => 'group',
+                'type' => 'custom',
                 'icon' => 'list',
                 'icon_type' => 'fontawesome',
-                'group' => true,
-                'links' => [
-                    [
-                        'title' => 'Help Center',
-                        'type' => 'custom',
-                        'icon' => 'list',
-                        'icon_type' => 'fontawesome',
-                        'group' => false,
-                        'screen' => 'HelpCenterScreen'
-                    ],
-                ]
+                'group' => false,
+                'screen' => 'HelpCenterScreen'
             ],
         ];
 
