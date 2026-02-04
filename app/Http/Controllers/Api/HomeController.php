@@ -22,6 +22,8 @@ use App\Models\GeneralSetting;
 use App\Models\Roles;
 use App\Models\Biller;
 use App\Models\Warehouse;
+use App\Models\Currency;
+use App\Models\Tax;
 use App\Models\CustomerGroup;
 use App\Models\CashRegister;
 use App\Models\landlord\WalletTransaction;
@@ -460,6 +462,14 @@ class HomeController extends Controller
                         'group' => false,
                         'screen' => 'AccountSettingsScreen'
                     ],
+                    [
+                        'title' => 'Business Settings',
+                        'type' => 'custom',
+                        'icon' => 'warehouse',
+                        'icon_type' => 'fontawesome',
+                        'group' => false,
+                        'screen' => 'BusinessSettingsScreen'
+                    ],
                 ]
             ],
         ];
@@ -502,6 +512,65 @@ class HomeController extends Controller
             'user' => $userData,
             'drawer' => $drawer,
             ...$commonData
+        ]);
+    }
+
+    /**
+     * Get business settings data (warehouses/locations, currencies, taxes) for mobile app
+     */
+    public function getBusinessSettings(Request $request)
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return response()->json(['success' => false, 'message' => 'Unauthenticated', 'invalid_token' => true], 401);
+        }
+
+        $general_setting = GeneralSetting::latest()->first();
+        $default_currency_id = $general_setting ? (int) $general_setting->currency : null;
+
+        $warehouses = Warehouse::where('is_active', true)->get()->map(function ($w) {
+            $number_of_products = (int) Product_Warehouse::join('products', 'product_warehouse.product_id', '=', 'products.id')
+                ->where('product_warehouse.warehouse_id', $w->id)
+                ->where('products.is_active', true)
+                ->count();
+            $stock_qty = (int) Product_Warehouse::join('products', 'product_warehouse.product_id', '=', 'products.id')
+                ->where('product_warehouse.warehouse_id', $w->id)
+                ->where('products.is_active', true)
+                ->sum('product_warehouse.qty');
+            return [
+                'id' => $w->id,
+                'name' => $w->name,
+                'phone' => $w->phone ?? '',
+                'email' => $w->email ?? '',
+                'address' => $w->address ?? '',
+                'number_of_products' => $number_of_products,
+                'stock_quantity' => $stock_qty,
+            ];
+        });
+
+        $currencies = Currency::where('is_active', true)->get()->map(function ($c) {
+            return [
+                'id' => $c->id,
+                'name' => $c->name,
+                'code' => $c->code,
+                'exchange_rate' => (float) $c->exchange_rate,
+            ];
+        });
+
+        $taxes = Tax::where('is_active', true)->get()->map(function ($t) {
+            return [
+                'id' => $t->id,
+                'name' => $t->name,
+                'rate' => (float) $t->rate,
+            ];
+        });
+
+        return response()->json([
+            'success' => true,
+            'warehouses' => $warehouses,
+            'currencies' => $currencies,
+            'taxes' => $taxes,
+            'default_currency_id' => $default_currency_id,
         ]);
     }
 
