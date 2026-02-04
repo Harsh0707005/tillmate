@@ -36,6 +36,9 @@ class WebviewAuthController extends Controller
 
         Auth::login($user, $remember = true);
 
-        return redirect('/' . $redirect);
+        $separator = str_contains($redirect, '?') ? '&' : '?';
+        $redirectUrl = '/' . $redirect . $separator . 'mobile_app=1';
+
+        return redirect($redirectUrl);
     }
 }

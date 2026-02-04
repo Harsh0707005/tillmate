@@ -192,6 +192,12 @@
       background: var(--Greyscale-50, #F3F4F6);
       padding-top: 12px;
     }
+
+    /* Mobile app embedded - no navbar/sidebar, full-width content */
+    body.mobile-app-embedded .page {
+      margin-left: 0 !important;
+      padding-top: 0;
+    }
     
     /* Container Fluid - White Background */
     .container-fluid {
@@ -1154,7 +1160,7 @@
   </style>
 </head>
 
-<body class="@if($theme == 'dark')dark-mode dripicons-brightness-low @endif  @if(Route::current()->getName() == 'sale.pos') pos-page @endif" onload="myFunction()">
+<body class="@if($theme == 'dark')dark-mode dripicons-brightness-low @endif  @if(Route::current()->getName() == 'sale.pos') pos-page @endif @if(request()->get('mobile_app')) mobile-app-embedded @endif" onload="myFunction()">
   <!-- Full Page Loading Overlay -->
   <div id="full-page-loader" class="full-page-loader">
     <div class="full-page-loader-content">
@@ -1169,7 +1175,8 @@
       </div>
     </div>
   </div>
-  <!-- Side Navbar -->
+  <!-- Side Navbar (hidden when embedded in mobile app) -->
+  @if(!request()->get('mobile_app'))
   <nav class="side-navbar shrink d-print-none" style="background: var(--Greyscale-50, #F3F4F6);">
     <span class="brand-big" style="padding-top: 20px; padding-left: 16px; text-align: left; display: block; width: 110px">
       <a href="{{url('/dashboard') }}">
@@ -1183,10 +1190,11 @@
     @include('backend.layout.sidebar')
   </nav>
   <div class="sidebar-backdrop"></div>
+  @endif
 
   <div class="page">
-    <!-- Trial Banner - Above Navbar -->
-    @if(isset($isOnTrial) && $isOnTrial && isset($trialDaysRemaining) && $trialDaysRemaining !== null && (!isset($trialExpired) || !$trialExpired))
+    <!-- Trial Banner - Above Navbar (hidden when embedded in mobile app) -->
+    @if(!request()->get('mobile_app') && isset($isOnTrial) && $isOnTrial && isset($trialDaysRemaining) && $trialDaysRemaining !== null && (!isset($trialExpired) || !$trialExpired))
     <div id="trialBanner" class="trial-banner" style="background: #F4DFB2; box-sizing: border-box; display: flex; gap: 4px; align-items: center; justify-content: center; padding: 12px 16px; width: 100%; border-radius: 0; position: relative; z-index: 1000;">
         <div style="opacity: 0; width: 20px; height: 20px; flex-shrink: 0;"></div>
         <p style="flex: 1 0 0; font-family: 'Geist', 'Geist Sans Variable', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 500; line-height: 1.2; text-align: center; font-size: 18px; color: #707070; letter-spacing: -0.36px; margin: 0;">
@@ -1202,8 +1210,8 @@
     </div>
     @endif
     
-    <!-- navbar-->
-    @if(Route::current()->getName() != 'sale.pos')
+    <!-- navbar (hidden when embedded in mobile app) -->
+    @if(Route::current()->getName() != 'sale.pos' && !request()->get('mobile_app'))
     <header class="container-fluid">
       <nav class="navbar">
         <div class="d-flex align-items-center">
@@ -2242,6 +2250,29 @@
     });
 
     var alert_product = <?php echo json_encode($alert_product) ?>;
+
+    @if(request()->get('mobile_app'))
+    // Preserve mobile_app param when navigating within wallet pages (embedded in mobile app)
+    $(document).on('click', 'a[href]', function(e) {
+      var href = $(this).attr('href');
+      if (href && href.indexOf('javascript:') !== 0 && href.indexOf('#') !== 0) {
+        try {
+          var url = new URL(href, window.location.origin);
+          if (url.origin === window.location.origin && !url.searchParams.has('mobile_app')) {
+            url.searchParams.set('mobile_app', '1');
+            e.preventDefault();
+            window.location.href = url.pathname + (url.searchParams.toString() ? '?' + url.searchParams.toString() : '');
+          }
+        } catch (err) {}
+      }
+    });
+    // Add mobile_app to form submissions (GET forms)
+    $(document).on('submit', 'form[method="get"]', function() {
+      if (!$(this).find('input[name="mobile_app"]').length) {
+        $(this).append('<input type="hidden" name="mobile_app" value="1">');
+      }
+    });
+    @endif
 
     if ($(window).outerWidth() > 1199) {
       $('nav.side-navbar').removeClass('shrink');
