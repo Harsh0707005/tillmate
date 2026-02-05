@@ -190,6 +190,7 @@ Route::group(['middleware' => $middleware], function () {
         Route::controller(CustomerController::class)->group(function () {
             Route::get('customers/customer-data', 'index');
             Route::post('customers/customer-data', 'index');
+            Route::get('customers/search', 'search'); // Autocomplete for POS
             Route::get('customer-groups-list', 'getCustomerGroups');
         });
         Route::apiResource('customers', CustomerController::class);

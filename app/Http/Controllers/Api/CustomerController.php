@@ -59,6 +59,32 @@ class CustomerController extends Controller
     }
 
     /**
+     * Search customers for autocomplete (mobile POS)
+     * Returns simple id, name, phone_number, email format
+     */
+    public function search(Request $request)
+    {
+        $query = $request->input('search', '');
+        $query = trim($query);
+
+        if (strlen($query) < 1) {
+            return response()->json(['data' => []]);
+        }
+
+        $customers = Customer::where('is_active', true)
+            ->where(function ($q) use ($query) {
+                $q->where('name', 'LIKE', "%{$query}%")
+                    ->orWhere('company_name', 'LIKE', "%{$query}%")
+                    ->orWhere('phone_number', 'LIKE', "%{$query}%")
+                    ->orWhere('email', 'LIKE', "%{$query}%");
+            })
+            ->limit(20)
+            ->get(['id', 'name', 'phone_number', 'email']);
+
+        return response()->json(['data' => $customers]);
+    }
+
+    /**
      * Display a listing of customers (DataTables format)
      */
     public function index(Request $request)
