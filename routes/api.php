@@ -201,6 +201,13 @@ Route::group(['middleware' => $middleware], function () {
         Route::controller(\App\Http\Controllers\Api\SaleController::class)->group(function () {
             Route::get('sales/sale-data', 'saleData');
             Route::post('sales/sale-data', 'saleData');
+            // POS quick action endpoints
+            Route::get('sales/today-sale', 'todaySale');
+            Route::get('sales/today-profit/{warehouse_id}', 'todayProfit');
+            Route::get('sales/recent-sale', 'recentSale');
+            Route::get('sales/recent-draft', 'recentDraft');
+            Route::get('sales/print-last-receipt', 'printLastReceipt');
+            Route::get('cash-register/showDetails/{warehouse_id}', 'cashRegisterDetails');
         });
         Route::apiResource('sales', SaleController::class);
         Route::get('generate-code', [ProductController::class, 'generateCode']);
