@@ -127,10 +127,20 @@ class SaleController extends Controller
                 $columns[] = [
                     'name' => 'manage',
                     'label' => 'Manage',
-                    'type' => 'row'
+                    'type' => 'row',
+                    'children' => [
+                        [
+                            'type' => 'action',
+                            'icon' => 'view',
+                            'action' => [
+                                'type' => 'sale_items',
+                                'api_url' => '/api/sales/{id}'
+                            ]
+                        ]
+                    ]
                 ];
 
-                // Transform data rows - remove HTML and clean up, add actions
+                // Transform data rows - remove HTML and clean up
                 $rows = [];
                 foreach ($jsonData['data'] as $row) {
                     $cleanRow = [];
@@ -144,18 +154,6 @@ class SaleController extends Controller
                             $cleanRow[$key] = $cleanValue;
                         }
                     }
-
-                    // Add manage actions
-                    $cleanRow['manage'] = [
-                        [
-                            'type' => 'action',
-                            'icon' => 'view',
-                            'action' => [
-                                'type' => 'sale_items',
-                                'api_url' => '/api/sales/{id}'
-                            ]
-                        ]
-                    ];
 
                     $rows[] = $cleanRow;
                 }
@@ -266,10 +264,20 @@ class SaleController extends Controller
                 $columns[] = [
                     'name' => 'manage',
                     'label' => 'Manage',
-                    'type' => 'row'
+                    'type' => 'row',
+                    'children' => [
+                        [
+                            'type' => 'action',
+                            'icon' => 'view',
+                            'action' => [
+                                'type' => 'sale_items',
+                                'api_url' => '/api/sales/{id}'
+                            ]
+                        ]
+                    ]
                 ];
 
-                // Transform data rows - remove HTML and clean up, add actions
+                // Transform data rows - remove HTML and clean up
                 $rows = [];
                 foreach ($jsonData['data'] as $row) {
                     $cleanRow = [];
@@ -283,18 +291,6 @@ class SaleController extends Controller
                             $cleanRow[$key] = $cleanValue;
                         }
                     }
-
-                    // Add manage actions
-                    $cleanRow['manage'] = [
-                        [
-                            'type' => 'action',
-                            'icon' => 'view',
-                            'action' => [
-                                'type' => 'sale_items',
-                                'api_url' => '/api/sales/{id}'
-                            ]
-                        ]
-                    ];
 
                     $rows[] = $cleanRow;
                 }
