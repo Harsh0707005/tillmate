@@ -932,7 +932,31 @@ class SaleController extends Controller
 
             \Log::info('[API] SaleController: Items fetched', [
                 'sale_id' => $id,
-                'items_count' => $items->count()
+                'items_count' => $items->count(),
+                'first_item_sample' => $items->isNotEmpty() ? $items[0]->toArray() : null,
+                'first_item_image' => $items->isNotEmpty() ? $items[0]->product_image : null
+            ]);
+
+            // Transform items to include full image URLs
+            $transformedItems = $items->map(function($item) {
+                $imageUrl = null;
+                if ($item->product_image) {
+                    // Check if it's already a full URL
+                    if (strpos($item->product_image, 'http://') === 0 || strpos($item->product_image, 'https://') === 0) {
+                        $imageUrl = $item->product_image;
+                    } else {
+                        // Construct full URL for local image
+                        $imageUrl = url('images/product/' . $item->product_image);
+                    }
+                }
+
+                $itemArray = $item->toArray();
+                $itemArray['product_image'] = $imageUrl;
+                return $itemArray;
+            });
+
+            \Log::info('[API] SaleController: Items transformed', [
+                'first_item_transformed_image' => $transformedItems->isNotEmpty() ? $transformedItems[0]['product_image'] : null
             ]);
 
             // Get customer info
@@ -954,7 +978,7 @@ class SaleController extends Controller
                         'sale_note' => $sale->sale_note,
                         'created_at' => $sale->created_at,
                     ],
-                    'items' => $items,
+                    'items' => $transformedItems,
                 ]
             ];
 
