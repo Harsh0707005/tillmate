@@ -905,14 +905,19 @@ class SaleController extends Controller
     public function show($id)
     {
         try {
+            \Log::info('[API] SaleController: show called', ['id' => $id, 'user_id' => \Auth::id()]);
+
             $sale = \App\Models\Sale::find($id);
 
             if (!$sale) {
+                \Log::warning('[API] SaleController: Sale not found', ['id' => $id]);
                 return response()->json([
                     'success' => false,
                     'message' => 'Sale not found'
                 ], 404);
             }
+
+            \Log::info('[API] SaleController: Sale found', ['sale_id' => $sale->id, 'reference' => $sale->reference_no]);
 
             // Get sale items with product details
             $items = \App\Models\Product_Sale::join('products', 'product_sales.product_id', '=', 'products.id')
@@ -925,16 +930,15 @@ class SaleController extends Controller
                 )
                 ->get();
 
-            \Log::info('[API] SaleController: show items', [
+            \Log::info('[API] SaleController: Items fetched', [
                 'sale_id' => $id,
-                'items_count' => $items->count(),
-                'first_item' => $items->first()
+                'items_count' => $items->count()
             ]);
 
             // Get customer info
             $customer = \App\Models\Customer::find($sale->customer_id);
 
-            return response()->json([
+            $response = [
                 'success' => true,
                 'data' => [
                     'sale' => [
@@ -952,9 +956,16 @@ class SaleController extends Controller
                     ],
                     'items' => $items,
                 ]
-            ]);
+            ];
+
+            \Log::info('[API] SaleController: Returning response', ['has_items' => count($items) > 0]);
+
+            return response()->json($response);
         } catch (\Exception $e) {
-            \Log::error('[API] SaleController: show error', ['error' => $e->getMessage()]);
+            \Log::error('[API] SaleController: show error', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
             return response()->json([
                 'success' => false,
                 'message' => $e->getMessage()
