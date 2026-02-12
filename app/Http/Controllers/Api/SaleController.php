@@ -103,10 +103,10 @@ class SaleController extends Controller
                 'output_preview' => substr($output, 0, 200),
                 'is_json' => json_decode($output) !== null
             ]);
-            
+
             // Parse the DataTables response
             $jsonData = json_decode($output, true);
-            
+
             // Transform DataTables format to Flutter app format
             if ($jsonData && isset($jsonData['data']) && is_array($jsonData['data']) && !empty($jsonData['data'])) {
                 // Extract columns from first data row
@@ -122,8 +122,15 @@ class SaleController extends Controller
                         ];
                     }
                 }
-                
-                // Transform data rows - remove HTML and clean up
+
+                // Add manage column with actions
+                $columns[] = [
+                    'name' => 'manage',
+                    'label' => 'Manage',
+                    'type' => 'row'
+                ];
+
+                // Transform data rows - remove HTML and clean up, add actions
                 $rows = [];
                 foreach ($jsonData['data'] as $row) {
                     $cleanRow = [];
@@ -137,6 +144,19 @@ class SaleController extends Controller
                             $cleanRow[$key] = $cleanValue;
                         }
                     }
+
+                    // Add manage actions
+                    $cleanRow['manage'] = [
+                        [
+                            'type' => 'action',
+                            'icon' => 'view',
+                            'action' => [
+                                'type' => 'sale_items',
+                                'api_url' => '/api/sales/{id}'
+                            ]
+                        ]
+                    ];
+
                     $rows[] = $cleanRow;
                 }
                 
@@ -225,7 +245,7 @@ class SaleController extends Controller
             
             // Parse the DataTables response
             $jsonData = json_decode($output, true);
-            
+
             // Transform DataTables format to Flutter app format
             if ($jsonData && isset($jsonData['data']) && is_array($jsonData['data']) && !empty($jsonData['data'])) {
                 // Extract columns from first data row
@@ -241,8 +261,15 @@ class SaleController extends Controller
                         ];
                     }
                 }
-                
-                // Transform data rows - remove HTML and clean up
+
+                // Add manage column with actions
+                $columns[] = [
+                    'name' => 'manage',
+                    'label' => 'Manage',
+                    'type' => 'row'
+                ];
+
+                // Transform data rows - remove HTML and clean up, add actions
                 $rows = [];
                 foreach ($jsonData['data'] as $row) {
                     $cleanRow = [];
@@ -256,9 +283,22 @@ class SaleController extends Controller
                             $cleanRow[$key] = $cleanValue;
                         }
                     }
+
+                    // Add manage actions
+                    $cleanRow['manage'] = [
+                        [
+                            'type' => 'action',
+                            'icon' => 'view',
+                            'action' => [
+                                'type' => 'sale_items',
+                                'api_url' => '/api/sales/{id}'
+                            ]
+                        ]
+                    ];
+
                     $rows[] = $cleanRow;
                 }
-                
+
                 // Build response in Flutter app format
                 $transformedData = [
                     'title' => 'Sales',
@@ -268,7 +308,7 @@ class SaleController extends Controller
                     'recordsTotal' => $jsonData['recordsTotal'] ?? count($rows),
                     'recordsFiltered' => $jsonData['recordsFiltered'] ?? count($rows),
                 ];
-                
+
                 \Log::info('[API] SaleController: Response transformed (saleData)', [
                     'rows_count' => count($rows),
                     'columns_count' => count($columns),
