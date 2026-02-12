@@ -866,10 +866,56 @@ class SaleController extends Controller
 
     public function show($id)
     {
-        return response()->json([
-            'success' => false,
-            'message' => 'Not implemented yet'
-        ], 501);
+        try {
+            $sale = \App\Models\Sale::find($id);
+
+            if (!$sale) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Sale not found'
+                ], 404);
+            }
+
+            // Get sale items with product details
+            $items = \App\Models\Product_Sale::join('products', 'product_sales.product_id', '=', 'products.id')
+                ->where('product_sales.sale_id', $sale->id)
+                ->select(
+                    'product_sales.*',
+                    'products.name as product_name',
+                    'products.code as product_code',
+                    'products.image as product_image'
+                )
+                ->get();
+
+            // Get customer info
+            $customer = \App\Models\Customer::find($sale->customer_id);
+
+            return response()->json([
+                'success' => true,
+                'data' => [
+                    'sale' => [
+                        'id' => $sale->id,
+                        'reference_no' => $sale->reference_no,
+                        'customer_id' => $sale->customer_id,
+                        'customer_name' => $customer ? $customer->name : 'Walk-in Customer',
+                        'grand_total' => $sale->grand_total,
+                        'total_discount' => $sale->total_discount,
+                        'total_tax' => $sale->total_tax,
+                        'paid_amount' => $sale->paid_amount,
+                        'sale_status' => $sale->sale_status,
+                        'sale_note' => $sale->sale_note,
+                        'created_at' => $sale->created_at,
+                    ],
+                    'items' => $items,
+                ]
+            ]);
+        } catch (\Exception $e) {
+            \Log::error('[API] SaleController: show error', ['error' => $e->getMessage()]);
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage()
+            ], 500);
+        }
     }
 
     public function update(Request $request, $id)
