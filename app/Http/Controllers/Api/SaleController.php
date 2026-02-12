@@ -348,6 +348,7 @@ class SaleController extends Controller
                 'discount' => 'nullable|numeric|min:0',
                 'tax' => 'nullable|numeric|min:0',
                 'note' => 'nullable|string',
+                'sale_status' => 'nullable|integer|in:1,2,3', // 1=Completed, 2=Pending, 3=Draft/Held
             ]);
 
             // Calculate totals
@@ -416,7 +417,7 @@ class SaleController extends Controller
                 'coupon_id' => null,
                 'coupon_discount' => 0,
                 'shipping_cost' => 0,
-                'sale_status' => 1, // Completed
+                'sale_status' => $request->input('sale_status', 1), // Use provided status or default to Completed
                 'payment_status' => $paymentStatus,
                 'paid_amount' => $paidAmount,
                 'sale_note' => $validated['note'] ?? null,
@@ -466,19 +467,22 @@ class SaleController extends Controller
 
                 \App\Models\Product_Sale::create($productSaleData);
 
-                // Update product quantity
-                $product->qty -= $item['qty'];
-                $product->save();
+                // Update product quantity (skip for draft/held transactions)
+                $saleStatus = $request->input('sale_status', 1);
+                if ($saleStatus != 3) {
+                    $product->qty -= $item['qty'];
+                    $product->save();
 
-                // Update warehouse quantity
-                $productWarehouse = \App\Models\Product_Warehouse::where([
-                    ['product_id', $item['product_id']],
-                    ['warehouse_id', $validated['warehouse_id']],
-                ])->first();
+                    // Update warehouse quantity
+                    $productWarehouse = \App\Models\Product_Warehouse::where([
+                        ['product_id', $item['product_id']],
+                        ['warehouse_id', $validated['warehouse_id']],
+                    ])->first();
 
-                if ($productWarehouse) {
-                    $productWarehouse->qty -= $item['qty'];
-                    $productWarehouse->save();
+                    if ($productWarehouse) {
+                        $productWarehouse->qty -= $item['qty'];
+                        $productWarehouse->save();
+                    }
                 }
             }
 
@@ -520,9 +524,12 @@ class SaleController extends Controller
                 ]);
             }
 
+            $saleStatus = $request->input('sale_status', 1);
+            $message = $saleStatus == 3 ? 'Sale successfully added to draft' : 'Sale created successfully';
+
             return response()->json([
                 'success' => true,
-                'message' => 'Sale created successfully',
+                'message' => $message,
                 'data' => [
                     'sale_id' => $sale->id,
                     'reference_no' => $sale->reference_no,
