@@ -342,6 +342,8 @@ class SaleController extends Controller
                 'items.*.tax' => 'nullable|numeric|min:0',
                 'items.*.code' => 'nullable|string',
                 'items.*.unit' => 'nullable|string',
+                'items.*.name' => 'nullable|string', // For hold transactions - not saved, just validated
+                'items.*.image' => 'nullable|string', // For hold transactions - not saved, just validated
                 'payment_method' => 'required|string',
                 'paid_amount' => 'required|numeric|min:0',
                 'total_amount' => 'required|numeric|min:0',
@@ -887,6 +889,12 @@ class SaleController extends Controller
                 )
                 ->get();
 
+            \Log::info('[API] SaleController: show items', [
+                'sale_id' => $id,
+                'items_count' => $items->count(),
+                'first_item' => $items->first()
+            ]);
+
             // Get customer info
             $customer = \App\Models\Customer::find($sale->customer_id);
 
@@ -928,9 +936,42 @@ class SaleController extends Controller
 
     public function destroy($id)
     {
-        return response()->json([
-            'success' => false,
-            'message' => 'Not implemented yet'
-        ], 501);
+        try {
+            $sale = \App\Models\Sale::find($id);
+
+            if (!$sale) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Sale not found'
+                ], 404);
+            }
+
+            // Only allow deleting draft/held transactions (status 3)
+            if ($sale->sale_status != 3) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Only draft/held transactions can be deleted'
+                ], 403);
+            }
+
+            // Delete product sales first (foreign key constraint)
+            \App\Models\Product_Sale::where('sale_id', $sale->id)->delete();
+
+            // Delete the sale
+            $sale->delete();
+
+            \Log::info('[API] SaleController: Held transaction deleted', ['sale_id' => $id]);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Draft transaction deleted successfully'
+            ]);
+        } catch (\Exception $e) {
+            \Log::error('[API] SaleController: destroy error', ['error' => $e->getMessage()]);
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage()
+            ], 500);
+        }
     }
 }
