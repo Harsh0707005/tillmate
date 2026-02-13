@@ -94,6 +94,8 @@ class UserController extends Controller
         if($mail_setting) {
             $this->setMailInfo($mail_setting);
             try {
+                $data['login_url'] = url('/login');
+                $data['phone'] = $data['phone_number'] ?? $data['phone'] ?? null;
                 Mail::to($data['email'])->send(new UserDetails($data));
             }
             catch(\Exception $e){

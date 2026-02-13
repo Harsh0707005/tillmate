@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\App;
 use Stancl\Tenancy\Events\TenancyBootstrapped;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Notifications\Messages\MailMessage;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -34,6 +36,22 @@ class AppServiceProvider extends ServiceProvider
     {
         Schema::defaultStringLength(191);
         $this->app->bind(\App\ViewModels\ISmsModel::class, \App\ViewModels\SmsModel::class);
+
+        // Customise password reset email: Tillmate branding, no SaleproSaas mentions
+        ResetPassword::toMailUsing(function ($notifiable, $token) {
+            $url = url(route('password.reset', [
+                'token' => $token,
+                'email' => $notifiable->getEmailForPasswordReset(),
+            ], false));
+            $expire = config('auth.passwords.'.config('auth.defaults.passwords').'.expire', 60);
+            return (new MailMessage)
+                ->subject('Tillmate: Reset Password')
+                ->greeting('Hello!')
+                ->line('You are receiving this email because we received a password reset request for your Tillmate account.')
+                ->action('Reset Password', $url)
+                ->line('This link will expire in ' . $expire . ' minutes.')
+                ->line('If you did not request a password reset, no action is needed.');
+        });
 
         if (app()->runningInConsole()) {
             return;

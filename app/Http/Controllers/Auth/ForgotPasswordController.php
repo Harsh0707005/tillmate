@@ -17,7 +17,7 @@ class ForgotPasswordController extends Controller
 
     public function __construct()
     {
-        $this->middleware('guest');
+        $this->middleware('guest')->except('sendResetLinkApi');
     }
 
     /**
@@ -69,6 +69,46 @@ class ForgotPasswordController extends Controller
             return back()
                 ->withInput($request->only('email'))
                 ->withErrors(['email' => $message]);
+        }
+    }
+
+    /**
+     * API: Send password reset link (for mobile app). Expects JSON { "email": "..." }. Returns JSON.
+     */
+    public function sendResetLinkApi(Request $request)
+    {
+        $request->validate(['email' => 'required|email']);
+
+        $mail_setting = MailSetting::latest()->first();
+        if ($mail_setting) {
+            $this->setMailInfo($mail_setting);
+        }
+
+        try {
+            $response = $this->broker()->sendResetLink(
+                $this->credentials($request)
+            );
+
+            if ($response == Password::RESET_LINK_SENT) {
+                return response()->json([
+                    'success' => true,
+                    'message' => __('We have e-mailed your password reset link!'),
+                ]);
+            }
+
+            return response()->json([
+                'success' => false,
+                'message' => trans($response),
+            ], 422);
+        } catch (\Throwable $e) {
+            Log::error('Password reset link mail failed (API)', [
+                'email' => $request->email,
+                'error' => $e->getMessage(),
+            ]);
+            return response()->json([
+                'success' => false,
+                'message' => __('We could not send the password reset link. Please check your email or contact your administrator.'),
+            ], 500);
         }
     }
 }

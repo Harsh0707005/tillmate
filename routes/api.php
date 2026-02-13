@@ -104,6 +104,7 @@ Route::group(['middleware' => $middleware], function () {
 
         Route::post('/register', [RegisterController::class, 'register']);
         Route::post('/login', [LoginController::class, 'login']);
+        Route::post('/forgot-password', [\App\Http\Controllers\Auth\ForgotPasswordController::class, 'sendResetLinkApi']);
 
         Route::controller(HomeController::class)->middleware('auth:sanctum')->group(function () {
             Route::get('/get-user', 'getUser');

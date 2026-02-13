@@ -117,12 +117,13 @@ class EmployeeController extends Controller
             if($mail_setting && $user->email) {
                 $this->setMailInfo($mail_setting);
                 try {
-                    // Prepare email data with password (plain text for email)
+                    // Prepare email data with password (plain text for email) and login URL
                     $emailData = [
                         'name' => $user->name,
                         'email' => $user->email,
                         'password' => $data['password'], // Plain password for email
                         'phone' => $user->phone,
+                        'login_url' => url('/login'),
                     ];
                     Mail::to($user->email)->send(new UserDetails($emailData));
                     $message = 'Employee created successfully and added to user list. Credentials have been sent via email.';
