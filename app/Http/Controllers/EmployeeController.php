@@ -9,14 +9,18 @@ use App\Models\Biller;
 use App\Models\Employee;
 use App\Models\User;
 use App\Models\Department;
+use App\Models\MailSetting;
+use App\Mail\UserDetails;
 use Auth;
 use Illuminate\Validation\Rule;
 use App\Traits\TenantInfo;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 
 class EmployeeController extends Controller
 {
-    use TenantInfo;
+    use TenantInfo, \App\Traits\MailInfo;
 
     public function index()
     {
@@ -57,35 +61,75 @@ class EmployeeController extends Controller
     {
         $data = $request->except('image');
         $message = 'Employee created successfully';
+        $user = null;
+        
         if(isset($data['user'])){
             $this->validate($request, [
                 'name' => [
+                    'required',
                     'max:255',
                         Rule::unique('users')->where(function ($query) {
                         return $query->where('is_deleted', false);
                     }),
                 ],
                 'email' => [
+                    'required',
                     'email',
                     'max:255',
                         Rule::unique('users')->where(function ($query) {
                         return $query->where('is_deleted', false);
                     }),
                 ],
+                'password' => 'required|min:6',
             ]);
 
-            $data['is_active'] = true;
-            $data['is_deleted'] = false;
-            $data['password'] = bcrypt($data['password']);
-            $data['phone'] = $data['phone_number'];
-            User::create($data);
-            $user = User::latest()->first();
+            // Prepare user data - only include User model fillable fields
+            $userData = [
+                'name' => $data['name'],
+                'email' => $data['email'],
+                'password' => bcrypt($data['password']),
+                'phone' => $data['phone_number'] ?? null,
+                'role_id' => $data['role_id'] ?? null,
+                'biller_id' => $data['biller_id'] ?? null,
+                'warehouse_id' => $data['warehouse_id'] ?? null,
+                'is_active' => true,
+                'is_deleted' => false,
+                'onboarding_completed' => false,
+            ];
+
+            // Create user and get the created instance directly
+            $user = User::create($userData);
             $data['user_id'] = $user->id;
-            $message = 'Employee created successfully and added to user list';
+            
+            // Send email notification with credentials
+            $mail_setting = MailSetting::latest()->first();
+            if($mail_setting && $user->email) {
+                $this->setMailInfo($mail_setting);
+                try {
+                    // Prepare email data with password (plain text for email)
+                    $emailData = [
+                        'name' => $user->name,
+                        'email' => $user->email,
+                        'password' => $data['password'], // Plain password for email
+                        'phone' => $user->phone,
+                    ];
+                    Mail::to($user->email)->send(new UserDetails($emailData));
+                    $message = 'Employee created successfully and added to user list. Credentials have been sent via email.';
+                }
+                catch(\Exception $e){
+                    Log::error('Employee user creation email error: ' . $e->getMessage());
+                    $message = 'Employee created successfully and added to user list. Please setup your <a href="setting/mail_setting">mail setting</a> to send credentials email.';
+                }
+            } else {
+                $message = 'Employee created successfully and added to user list. Please setup your <a href="setting/mail_setting">mail setting</a> to send credentials email.';
+            }
         }
+        
         //validation in employee table
         $this->validate($request, [
             'email' => [
+                'required',
+                'email',
                 'max:255',
                     Rule::unique('employees')->where(function ($query) {
                     return $query->where('is_active', true);
@@ -108,9 +152,23 @@ class EmployeeController extends Controller
             }
             $data['image'] = $imageName;
         }
-        $data['name'] = $data['name'] ?? $data['employee_name'];
-        $data['is_active'] = true;
-        Employee::create($data);
+        
+        // Prepare employee data - exclude user account fields
+        $employeeData = [
+            'name' => $data['employee_name'] ?? $data['name'] ?? '',
+            'email' => $data['email'],
+            'phone_number' => $data['phone_number'] ?? null,
+            'department_id' => $data['department_id'] ?? null,
+            'address' => $data['address'] ?? null,
+            'city' => $data['city'] ?? null,
+            'country' => $data['country'] ?? null,
+            'staff_id' => $data['staff_id'] ?? null,
+            'user_id' => $data['user_id'] ?? null,
+            'image' => $data['image'] ?? null,
+            'is_active' => true,
+        ];
+        
+        Employee::create($employeeData);
 
         if ($request->ajax() || $request->expectsJson()) {
             return response()->json([
