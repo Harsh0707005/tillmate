@@ -62,30 +62,41 @@ class EmployeeController extends Controller
         $data = $request->except('image');
         $message = 'Employee created successfully';
         $user = null;
-        
-        if(isset($data['user'])){
+
+        // Index page modal uses "create_account", create page uses "user"
+        $createUserAccount = !empty($data['user']) || !empty($data['create_account']);
+
+        if ($createUserAccount) {
+            // Login username: index modal sends "username", create page sends "name"
+            $loginName = trim((string) ($data['username'] ?? $data['name'] ?? ''));
+
             $this->validate($request, [
-                'name' => [
-                    'required',
-                    'max:255',
-                        Rule::unique('users')->where(function ($query) {
-                        return $query->where('is_deleted', false);
-                    }),
-                ],
                 'email' => [
                     'required',
                     'email',
                     'max:255',
-                        Rule::unique('users')->where(function ($query) {
+                    Rule::unique('users')->where(function ($query) {
                         return $query->where('is_deleted', false);
                     }),
                 ],
                 'password' => 'required|min:6',
             ]);
 
+            if ($loginName === '') {
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    'username' => ['Please enter a username when creating an account.'],
+                ]);
+            }
+            $existing = User::where('name', $loginName)->where('is_deleted', false)->first();
+            if ($existing) {
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    'username' => ['This username has already been taken.'],
+                ]);
+            }
+
             // Prepare user data - only include User model fillable fields
             $userData = [
-                'name' => $data['name'],
+                'name' => $loginName,
                 'email' => $data['email'],
                 'password' => bcrypt($data['password']),
                 'phone' => $data['phone_number'] ?? null,
