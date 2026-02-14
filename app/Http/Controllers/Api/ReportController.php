@@ -461,6 +461,8 @@ class ReportController extends Controller
                 'message' => 'Failed to fetch payment report data'
             ], 500);
         }
+    }
+
     public function getWarehouses()
     {
         $warehouses = \App\Models\Warehouse::where('is_active', true)->select('id', 'name')->get();
