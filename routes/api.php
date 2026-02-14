@@ -178,6 +178,7 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('products/product-data', 'productData');
             Route::post('products/product-data', 'productData');
             Route::get('products/search', 'search');
+            Route::get('products/create-form', 'createForm');
         });
         Route::apiResource('products', ProductController::class);
         Route::apiResource('suppliers', SupplierController::class);

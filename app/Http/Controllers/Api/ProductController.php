@@ -393,12 +393,153 @@ class ProductController extends Controller
         }
     }
 
+    /**
+     * Return add-product form schema as JSON for mobile app (GET /api/products/create-form).
+     */
+    public function createForm()
+    {
+        $brands = Brand::where('is_active', true)->orderBy('name')->get();
+        $categories = Category::where('is_active', true)->orderBy('name')->get();
+        $units = Unit::where('is_active', true)->orderBy('unit_name')->get();
+        $taxes = Tax::where('is_active', true)->orderBy('name')->get();
+
+        $brandOptions = $brands->map(fn ($b) => ['value' => (string) $b->id, 'label' => $b->title ?? (string) $b->id])->values()->all();
+        $categoryOptions = $categories->map(fn ($c) => ['value' => (string) $c->id, 'label' => $c->name])->values()->all();
+        $unitOptions = $units->map(fn ($u) => ['value' => (string) $u->id, 'label' => $u->unit_name])->values()->all();
+        $taxOptions = $taxes->map(fn ($t) => ['value' => (string) $t->id, 'label' => $t->name])->values()->all();
+
+        $fields = [
+            ['name' => 'name', 'type' => 'text', 'label' => 'Product Name', 'value' => '', 'required' => true],
+            ['name' => 'code', 'type' => 'text', 'label' => 'Code', 'value' => '', 'required' => true],
+            ['name' => 'type', 'type' => 'select', 'label' => 'Type', 'value' => 'standard', 'options' => [
+                ['value' => 'standard', 'label' => 'Standard'],
+                ['value' => 'combo', 'label' => 'Combo'],
+                ['value' => 'digital', 'label' => 'Digital'],
+                ['value' => 'service', 'label' => 'Service'],
+            ]],
+            ['name' => 'brand_id', 'type' => 'select', 'label' => 'Brand', 'value' => null, 'options' => $brandOptions],
+            ['name' => 'category_id', 'type' => 'select', 'label' => 'Category', 'value' => null, 'options' => $categoryOptions],
+            ['name' => 'unit_id', 'type' => 'select', 'label' => 'Unit', 'value' => null, 'options' => $unitOptions],
+            ['name' => 'cost', 'type' => 'number', 'label' => 'Cost', 'value' => '0', 'keyboard_type' => 'number'],
+            ['name' => 'price', 'type' => 'number', 'label' => 'Price', 'value' => '0', 'keyboard_type' => 'number'],
+            ['name' => 'qty', 'type' => 'number', 'label' => 'Quantity', 'value' => '0', 'keyboard_type' => 'number'],
+            ['name' => 'alert_quantity', 'type' => 'number', 'label' => 'Alert Quantity', 'value' => '0', 'keyboard_type' => 'number'],
+            ['name' => 'tax_id', 'type' => 'select', 'label' => 'Tax', 'value' => null, 'options' => $taxOptions],
+            ['name' => 'tax_method', 'type' => 'select', 'label' => 'Tax Method', 'value' => '1', 'options' => [
+                ['value' => '1', 'label' => 'Exclusive'],
+                ['value' => '0', 'label' => 'Inclusive'],
+            ]],
+            ['name' => 'product_details', 'type' => 'text', 'label' => 'Product Details', 'value' => '', 'multiline' => true],
+        ];
+
+        return response()->json([
+            'title' => 'Add Product',
+            'method' => 'POST',
+            'submit_url' => 'products',
+            'fields' => $fields,
+        ]);
+    }
+
+    /**
+     * Create product from mobile app (JSON body). POST /api/products
+     */
     public function store(Request $request)
     {
-        return response()->json([
-            'success' => false,
-            'message' => 'Not implemented yet'
-        ], 501);
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|max:255',
+            'code' => [
+                'required',
+                'max:255',
+                \Illuminate\Validation\Rule::unique('products')->where(function ($query) {
+                    return $query->where('is_active', true);
+                }),
+            ],
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Validation failed',
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $allowed = [
+            'name', 'code', 'type', 'brand_id', 'category_id', 'unit_id',
+            'cost', 'price', 'qty', 'alert_quantity', 'tax_id', 'tax_method', 'product_details',
+        ];
+        $data = $request->only(array_intersect(array_keys($request->all()), $allowed));
+
+        foreach (['brand_id', 'category_id', 'unit_id', 'tax_id'] as $key) {
+            if (array_key_exists($key, $data) && ($data[$key] === '' || $data[$key] === null)) {
+                $data[$key] = null;
+            }
+        }
+        foreach (['cost', 'price', 'qty', 'alert_quantity'] as $key) {
+            if (array_key_exists($key, $data) && $data[$key] !== null && $data[$key] !== '') {
+                $data[$key] = is_numeric($data[$key]) ? (float) $data[$key] : 0;
+            }
+        }
+        if (!isset($data['type'])) {
+            $data['type'] = 'standard';
+        }
+        if (array_key_exists('tax_method', $data) && $data['tax_method'] !== null) {
+            $data['tax_method'] = in_array($data['tax_method'], ['1', 1, true], true) ? 1 : 0;
+        }
+
+        $data['is_active'] = true;
+        $data['image'] = 'zummXD2dvAtI.png'; // default placeholder
+        $data['barcode_symbology'] = $data['barcode_symbology'] ?? 'C128';
+
+        // Match web: purchase/sale unit same as unit_id for standard products
+        if (isset($data['unit_id']) && $data['unit_id']) {
+            $data['purchase_unit_id'] = $data['unit_id'];
+            $data['sale_unit_id'] = $data['unit_id'];
+        } else {
+            $data['purchase_unit_id'] = null;
+            $data['sale_unit_id'] = null;
+        }
+
+        // Ensure numeric defaults for fields the web create uses
+        if (!isset($data['cost'])) {
+            $data['cost'] = 0;
+        }
+        if (!isset($data['price'])) {
+            $data['price'] = 0;
+        }
+        if (!isset($data['qty'])) {
+            $data['qty'] = 0;
+        }
+        if (!isset($data['alert_quantity'])) {
+            $data['alert_quantity'] = 0;
+        }
+
+        try {
+            $product = Product::create($data);
+
+            // Create product_warehouse rows so product appears in stock (one per active warehouse)
+            $warehouses = \App\Models\Warehouse::where('is_active', true)->get();
+            foreach ($warehouses as $warehouse) {
+                \App\Models\Product_Warehouse::firstOrCreate(
+                    [
+                        'product_id' => $product->id,
+                        'warehouse_id' => $warehouse->id,
+                    ],
+                    ['qty' => (float) ($data['qty'] ?? 0)]
+                );
+            }
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Product created successfully',
+                'id' => $product->id,
+            ], 201);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to create product: ' . $e->getMessage(),
+            ], 500);
+        }
     }
 
     /**
@@ -420,7 +561,7 @@ class ProductController extends Controller
         $units = Unit::where('is_active', true)->orderBy('unit_name')->get();
         $taxes = Tax::where('is_active', true)->orderBy('name')->get();
 
-        $brandOptions = $brands->map(fn ($b) => ['value' => (string) $b->id, 'label' => $b->name])->values()->all();
+        $brandOptions = $brands->map(fn ($b) => ['value' => (string) $b->id, 'label' => $b->title ?? (string) $b->id])->values()->all();
         $categoryOptions = $categories->map(fn ($c) => ['value' => (string) $c->id, 'label' => $c->name])->values()->all();
         $unitOptions = $units->map(fn ($u) => ['value' => (string) $u->id, 'label' => $u->unit_name])->values()->all();
         $taxOptions = $taxes->map(fn ($t) => ['value' => (string) $t->id, 'label' => $t->name])->values()->all();
