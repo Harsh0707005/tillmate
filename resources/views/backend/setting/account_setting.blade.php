@@ -2997,6 +2997,33 @@
                 });
             }
         });
+
+        // Mobile keyboard fix - scroll input into view when focused
+        $('input, textarea, select').on('focus', function() {
+            var element = $(this);
+
+            // Small delay to allow keyboard to appear
+            setTimeout(function() {
+                // Check if element is still focused
+                if (element.is(':focus')) {
+                    // Get element position
+                    var elementTop = element.offset().top;
+                    var elementHeight = element.outerHeight();
+                    var viewportHeight = $(window).height();
+
+                    // Calculate scroll position to center the input in the visible area
+                    // Account for keyboard height (roughly 40-50% of viewport on mobile)
+                    var keyboardHeight = viewportHeight * 0.4;
+                    var visibleHeight = viewportHeight - keyboardHeight;
+                    var scrollTo = elementTop - (visibleHeight / 2) + (elementHeight / 2);
+
+                    // Smooth scroll to the calculated position
+                    $('html, body').animate({
+                        scrollTop: scrollTo
+                    }, 300);
+                }
+            }, 300);
+        });
     });
 
     // Stripe Payment Methods Management
