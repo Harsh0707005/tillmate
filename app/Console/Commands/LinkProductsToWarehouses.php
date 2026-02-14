@@ -92,35 +92,61 @@ class LinkProductsToWarehouses extends Command
                     }
                 }
             } else {
-                // For non-variant products, check if linked to warehouses
+                // For non-variant products, check if linked to warehouses and sync quantities
+                $existingQtyTotal = Product_Warehouse::where('product_id', $product->id)
+                    ->whereNull('variant_id')
+                    ->whereNull('product_batch_id')
+                    ->sum('qty');
+                $productQty = (float) ($product->qty ?? 0);
+                $firstLinkCreatedForProduct = false;
+
                 foreach ($warehouse_ids as $warehouse_id) {
-                    $exists = Product_Warehouse::where([
+                    $existing = Product_Warehouse::where([
                         'product_id' => $product->id,
                         'warehouse_id' => $warehouse_id
                     ])
                     ->whereNull('variant_id')
                     ->whereNull('product_batch_id')
-                    ->exists();
-                    
-                    if (!$exists) {
-                        Product_Warehouse::firstOrCreate([
+                    ->first();
+
+                    if (!$existing) {
+                        // First new link for this product: assign product's qty so it appears in POS
+                        $qtyToSet = 0;
+                        if (!$firstLinkCreatedForProduct && $productQty > 0 && $existingQtyTotal <= 0) {
+                            $qtyToSet = $productQty;
+                            $firstLinkCreatedForProduct = true;
+                        }
+                        Product_Warehouse::create([
                             'product_id' => $product->id,
                             'warehouse_id' => $warehouse_id,
-                            'qty' => 0,
+                            'qty' => $qtyToSet,
                         ]);
                         $linkedCount++;
                     } else {
                         $skippedCount++;
                     }
                 }
+
+                // If product already had links: update quantity to match product's current qty (first warehouse gets all, rest 0)
+                $links = Product_Warehouse::where('product_id', $product->id)
+                    ->whereNull('variant_id')
+                    ->whereNull('product_batch_id')
+                    ->orderBy('warehouse_id')
+                    ->get();
+                if ($links->isNotEmpty()) {
+                    foreach ($links as $index => $link) {
+                        $link->qty = $index === 0 ? $productQty : 0;
+                        $link->save();
+                    }
+                }
             }
         }
-        
+
         // Clear product caches
         $this->cacheForget('product_list');
         $this->cacheForget('product_list_with_variant');
-        
-        $this->info("✓ Linked {$linkedCount} product-warehouse relationship(s)");
+
+        $this->info("✓ Linked {$linkedCount} product-warehouse relationship(s) (with quantities where applicable)");
         if ($skippedCount > 0) {
             $this->info("✓ Skipped {$skippedCount} already linked relationship(s)");
         }

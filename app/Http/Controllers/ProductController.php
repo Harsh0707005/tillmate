@@ -598,24 +598,31 @@ class ProductController extends Controller
             }
         }
         
-        // Always link products to ALL warehouses so they appear in POS
-        // This ensures products are available in POS even with 0 stock
-        // Only skip if initial stock was set (which already creates warehouse links via autoPurchase)
-        // or if it's a batch product
-        if(!isset($data['is_initial_stock']) && !isset($data['is_batch'])) {
+        // Always link products to ALL warehouses so they appear in POS (for any selected warehouse).
+        // Uses firstOrCreate so: initial-stock warehouses keep their qty; others get qty=0.
+        // Skip only for batch products (they get linked elsewhere).
+        // When form has a single "qty" (no initial-stock per warehouse), put that qty in the first warehouse
+        // so the product shows in POS search when "without_stock" is 'no'.
+        if (!isset($data['is_batch'])) {
             $warehouse_ids = Warehouse::where('is_active', true)->pluck('id');
+            $singleQty = isset($data['qty']) ? (float) $data['qty'] : 0;
+            $firstWarehouseDone = false;
             foreach ($warehouse_ids as $warehouse_id) {
-                // Skip if already linked (e.g., via diffPrice above)
                 $exists = Product_Warehouse::where([
                     'product_id' => $lims_product_data->id,
                     'warehouse_id' => $warehouse_id
                 ])
-                ->whereNull('variant_id')
-                ->whereNull('product_batch_id')
-                ->exists();
-                
+                    ->whereNull('variant_id')
+                    ->whereNull('product_batch_id')
+                    ->exists();
+
                 if (!$exists) {
-                    if(count($variant_ids)) {
+                    $qtyForWarehouse = 0;
+                    if (!count($variant_ids) && $singleQty > 0 && !$firstWarehouseDone) {
+                        $qtyForWarehouse = $singleQty;
+                        $firstWarehouseDone = true;
+                    }
+                    if (count($variant_ids)) {
                         foreach ($variant_ids as $variant_id) {
                             Product_Warehouse::firstOrCreate([
                                 "product_id" => $lims_product_data->id,
@@ -624,12 +631,11 @@ class ProductController extends Controller
                                 "qty" => 0,
                             ]);
                         }
-                    }
-                    else {
+                    } else {
                         Product_Warehouse::firstOrCreate([
                             "product_id" => $lims_product_data->id,
                             "warehouse_id" => $warehouse_id,
-                            "qty" => 0,
+                            "qty" => $qtyForWarehouse,
                         ]);
                     }
                 }

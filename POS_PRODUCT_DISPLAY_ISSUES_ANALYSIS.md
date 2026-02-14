@@ -138,5 +138,41 @@ WHERE c.is_active = 1
 GROUP BY c.id, c.name;
 ```
 
+## Fix: Product Missing in POS (e.g. RIBTEST) – Not in `product_warehouse`
+
+**Cause:** POS (featured, search, category) only lists products that have at least one row in `product_warehouse` for the selected warehouse. If a product was created with “initial stock” for only one warehouse, it was only linked to that warehouse, so it does not appear when the POS uses a different warehouse.
+
+**Code fix (done):** In `ProductController::store()`, new products are now always linked to **all** active warehouses (using `firstOrCreate` so existing rows from initial stock are kept). Only batch products are excluded.
+
+**Fix existing products (e.g. RIBTEST):**
+
+1. **Artisan (multi-tenant):** Link all products to all warehouses for a tenant:
+   ```bash
+   php artisan products:link-warehouses freshvalu
+   ```
+   Use your actual tenant id if different.
+
+2. **SQL (one-off for product id 120 or any product):** Insert missing `product_warehouse` rows so the product appears in every warehouse (qty 0 where not already present). Run in your DB (e.g. `tillmatepos_freshvalu`):
+   ```sql
+   -- See which warehouses exist and which already have RIBTEST (product_id 120)
+   SELECT w.id AS warehouse_id, w.name, pw.qty
+   FROM warehouses w
+   LEFT JOIN product_warehouse pw ON pw.warehouse_id = w.id AND pw.product_id = 120 AND pw.variant_id IS NULL AND pw.product_batch_id IS NULL
+   WHERE w.is_active = 1;
+
+   -- Insert missing links for product 120 (RIBTEST) with qty 0
+   INSERT INTO product_warehouse (product_id, warehouse_id, qty, variant_id, product_batch_id)
+   SELECT 120, w.id, 0, NULL, NULL
+   FROM warehouses w
+   WHERE w.is_active = 1
+   AND NOT EXISTS (
+     SELECT 1 FROM product_warehouse pw
+     WHERE pw.product_id = 120 AND pw.warehouse_id = w.id AND pw.variant_id IS NULL AND pw.product_batch_id IS NULL
+   );
+   ```
+   Replace `120` with another product id if needed.
+
+After running either option, refresh POS; the product should show in featured and search (for the selected warehouse). If `without_stock` is `'no'`, the product will only show in warehouses where `product_warehouse.qty > 0` unless you also set/update qty.
+
 
 

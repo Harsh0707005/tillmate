@@ -74,3 +74,55 @@ php scripts/revert_marketplace_import.php --all --dry-run
 - Duplicate products (same `source_product_id`) are skipped during import
 - Categories, subcategories, and brands are created only if they don't exist
 - All operations are wrapped in database transactions for safety
+
+---
+
+## SSL renewal (usetillmate.com + dynamic subdomains)
+
+Nginx uses cPanel SSL paths: `usetillmate.com` (main) and `*.usetillmate.com` (wildcard for tenant subdomains).
+
+### 1. Renew main domain only (already done)
+
+```bash
+sudo certbot certonly --manual --preferred-challenges dns -d usetillmate.com
+# Add TXT record _acme-challenge.usetillmate.com, then press Enter
+sudo ./scripts/install_ssl_to_cpanel.sh /etc/letsencrypt/live/usetillmate.com-0001 main
+```
+
+### 2. Renew main + wildcard (covers dynamic subdomains)
+
+One cert for `usetillmate.com` and `*.usetillmate.com`:
+
+```bash
+sudo certbot certonly --manual --preferred-challenges dns -d usetillmate.com -d "*.usetillmate.com"
+```
+
+When prompted, add **one** DNS TXT record:
+
+- **Name:** `_acme-challenge.usetillmate.com`
+- **Value:** (the value certbot prints)
+
+After the certificate is issued, install it to both cPanel paths and reload nginx:
+
+```bash
+# Cert is usually saved as usetillmate.com-0002 when you already have 0001
+sudo ./scripts/install_ssl_to_cpanel.sh /etc/letsencrypt/live/usetillmate.com-0002 both
+```
+
+To install only to the wildcard path (e.g. you already installed main with 0001):
+
+```bash
+sudo ./scripts/install_ssl_to_cpanel.sh /etc/letsencrypt/live/usetillmate.com-0002 wildcard
+```
+
+### Script usage
+
+```bash
+sudo ./scripts/install_ssl_to_cpanel.sh <cert-dir> [main|wildcard|both]
+```
+
+- **main** – only `/var/cpanel/ssl/apache_tls/usetillmate.com`
+- **wildcard** – only `/var/cpanel/ssl/apache_tls/*.usetillmate.com`
+- **both** – both (default)
+
+Manual certs do not auto-renew; repeat the certbot command before expiry (e.g. every ~80 days).
