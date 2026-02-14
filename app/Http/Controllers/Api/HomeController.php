@@ -30,7 +30,7 @@ use App\Models\MailSetting;
 use App\Models\CustomerGroup;
 use App\Models\CashRegister;
 use Spatie\Permission\Models\Role as SpatieRole;
-use App\Http\Controllers\RoleController;
+use Spatie\Permission\Models\Permission as SpatiePermission;
 use App\Models\landlord\WalletTransaction;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -1045,21 +1045,26 @@ class HomeController extends Controller
             return response()->json(['success' => false, 'message' => __('db.Role not found')], 404);
         }
 
-        // Build request that RoleController::setPermission expects: role_id + each permission key => 1
-        $merge = array_merge(['role_id' => $roleId], array_fill_keys($permissions, 1));
-        $fakeRequest = Request::create('', 'POST', $merge, [], [], ['HTTP_ACCEPT' => 'application/json']);
-        $fakeRequest->setContainer(app());
-        $roleController = app(RoleController::class);
-        $response = $roleController->setPermission($fakeRequest);
+        if (!env('USER_VERIFIED', true)) {
+            return response()->json(['success' => false, 'message' => __('db.This feature is disable for demo!')], 403);
+        }
 
-        if ($response->getStatusCode() !== 200 && $response->getStatusCode() !== 302) {
-            return $response;
+        try {
+            $role = SpatieRole::findByName($lims_role->name);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Role not found in permission system'], 404);
         }
-        $content = $response->getContent();
-        $decoded = json_decode($content, true);
-        if (is_array($decoded) && isset($decoded['success'])) {
-            return response()->json($decoded);
-        }
+
+        $permissionModels = collect($permissions)->filter()->map(function ($name) {
+            return SpatiePermission::firstOrCreate(
+                ['name' => $name, 'guard_name' => 'web'],
+                ['name' => $name, 'guard_name' => 'web']
+            );
+        })->all();
+
+        $role->syncPermissions($permissionModels);
+        cache()->forget('permissions');
+
         return response()->json(['success' => true, 'message' => __('db.Data updated successfully')]);
     }
 
