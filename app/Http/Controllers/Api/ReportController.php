@@ -628,3 +628,4 @@ class ReportController extends Controller
         
         return $nestedData;
     }
+}
