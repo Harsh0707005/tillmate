@@ -635,13 +635,13 @@ class ProductController extends Controller
     }
 
     /**
-     * Return product edit form schema as JSON for mobile app DynamicFormScreen.
+     * Return product edit form schema as JSON for mobile app (same shape as create-form, with product values).
      * GET /api/products/{id}
      */
     public function show($id)
     {
         $product = Product::find($id);
-        if (!$product) {
+        if (! $product) {
             return response()->json([
                 'success' => false,
                 'message' => 'Product not found',
@@ -658,29 +658,50 @@ class ProductController extends Controller
         $unitOptions = $units->map(fn ($u) => ['value' => (string) $u->id, 'label' => $u->unit_name])->values()->all();
         $taxOptions = $taxes->map(fn ($t) => ['value' => (string) $t->id, 'label' => $t->name])->values()->all();
 
+        $barcodeOptions = [
+            ['value' => 'C128', 'label' => 'Code 128'],
+            ['value' => 'C39', 'label' => 'Code 39'],
+            ['value' => 'UPCA', 'label' => 'UPC-A'],
+            ['value' => 'UPCE', 'label' => 'UPC-E'],
+            ['value' => 'EAN8', 'label' => 'EAN-8'],
+            ['value' => 'EAN13', 'label' => 'EAN-13'],
+        ];
+
+        // Same field set as create-form so step modal can use one schema for add/edit
         $fields = [
-            ['name' => 'id', 'type' => 'hidden', 'value' => (string) $product->id],
-            ['name' => 'name', 'type' => 'text', 'label' => 'Product Name', 'value' => $product->name ?? ''],
-            ['name' => 'code', 'type' => 'text', 'label' => 'Code', 'value' => $product->code ?? ''],
-            ['name' => 'type', 'type' => 'select', 'label' => 'Type', 'value' => $product->type ?? 'standard', 'options' => [
+            ['name' => 'type', 'type' => 'select', 'label' => 'Product Type', 'value' => $product->type ?? 'standard', 'options' => [
                 ['value' => 'standard', 'label' => 'Standard'],
                 ['value' => 'combo', 'label' => 'Combo'],
                 ['value' => 'digital', 'label' => 'Digital'],
                 ['value' => 'service', 'label' => 'Service'],
             ]],
-            ['name' => 'brand_id', 'type' => 'select', 'label' => 'Brand', 'value' => $product->brand_id ? (string) $product->brand_id : null, 'options' => $brandOptions],
-            ['name' => 'category_id', 'type' => 'select', 'label' => 'Category', 'value' => $product->category_id ? (string) $product->category_id : null, 'options' => $categoryOptions],
-            ['name' => 'unit_id', 'type' => 'select', 'label' => 'Unit', 'value' => $product->unit_id ? (string) $product->unit_id : null, 'options' => $unitOptions],
-            ['name' => 'cost', 'type' => 'number', 'label' => 'Cost', 'value' => $product->cost !== null ? (string) $product->cost : '', 'keyboard_type' => 'number'],
-            ['name' => 'price', 'type' => 'number', 'label' => 'Price', 'value' => $product->price !== null ? (string) $product->price : '', 'keyboard_type' => 'number'],
-            ['name' => 'qty', 'type' => 'number', 'label' => 'Quantity', 'value' => $product->qty !== null ? (string) $product->qty : '0', 'keyboard_type' => 'number'],
+            ['name' => 'name', 'type' => 'text', 'label' => 'Product Name', 'value' => $product->name ?? '', 'required' => true],
+            ['name' => 'code', 'type' => 'text', 'label' => 'Product Code', 'value' => $product->code ?? '', 'required' => true],
+            ['name' => 'barcode_symbology', 'type' => 'select', 'label' => 'Barcode Symbology', 'value' => $product->barcode_symbology ?? 'C128', 'required' => true, 'options' => $barcodeOptions],
+            ['name' => 'product_details', 'type' => 'text', 'label' => 'Product Details', 'value' => $product->product_details ?? '', 'multiline' => true],
+            ['name' => 'category_id', 'type' => 'select', 'label' => 'Category', 'value' => $product->category_id ? (string) $product->category_id : null, 'options' => $categoryOptions, 'required' => true],
+            ['name' => 'brand_id', 'type' => 'select', 'label' => 'Brand', 'value' => $product->brand_id ? (string) $product->brand_id : null, 'options' => $brandOptions, 'required' => true],
+            ['name' => 'unit_id', 'type' => 'select', 'label' => 'Product Unit', 'value' => $product->unit_id ? (string) $product->unit_id : null, 'options' => $unitOptions, 'required' => true],
+            ['name' => 'cost', 'type' => 'number', 'label' => 'Product Cost', 'value' => $product->cost !== null ? (string) $product->cost : '0', 'keyboard_type' => 'number', 'required' => true],
+            ['name' => 'price', 'type' => 'number', 'label' => 'Product Price', 'value' => $product->price !== null ? (string) $product->price : '0', 'keyboard_type' => 'number', 'required' => true],
+            ['name' => 'wholesale_price', 'type' => 'number', 'label' => 'Wholesale Price', 'value' => $product->wholesale_price !== null ? (string) $product->wholesale_price : '', 'keyboard_type' => 'number'],
+            ['name' => 'daily_sale_objective', 'type' => 'number', 'label' => 'Daily Sale Objective', 'value' => $product->daily_sale_objective !== null ? (string) $product->daily_sale_objective : '', 'keyboard_type' => 'number'],
+            ['name' => 'qty', 'type' => 'number', 'label' => 'Quantity', 'value' => $product->qty !== null ? (string) $product->qty : '0', 'keyboard_type' => 'number', 'required' => true],
             ['name' => 'alert_quantity', 'type' => 'number', 'label' => 'Alert Quantity', 'value' => $product->alert_quantity !== null ? (string) $product->alert_quantity : '0', 'keyboard_type' => 'number'],
             ['name' => 'tax_id', 'type' => 'select', 'label' => 'Tax', 'value' => $product->tax_id ? (string) $product->tax_id : null, 'options' => $taxOptions],
-            ['name' => 'tax_method', 'type' => 'select', 'label' => 'Tax Method', 'value' => $product->tax_method ?? '1', 'options' => [
+            ['name' => 'tax_method', 'type' => 'select', 'label' => 'Tax Method', 'value' => (string) ($product->tax_method ?? '1'), 'options' => [
                 ['value' => '1', 'label' => 'Exclusive'],
                 ['value' => '0', 'label' => 'Inclusive'],
             ]],
-            ['name' => 'product_details', 'type' => 'text', 'label' => 'Product Details', 'value' => $product->product_details ?? '', 'multiline' => true],
+            ['name' => 'warranty', 'type' => 'number', 'label' => 'Warranty', 'value' => $product->warranty !== null ? (string) $product->warranty : '', 'keyboard_type' => 'number'],
+            ['name' => 'warranty_type', 'type' => 'select', 'label' => 'Warranty Type', 'value' => $product->warranty_type ?? 'months', 'options' => [
+                ['value' => 'days', 'label' => 'Days'],
+                ['value' => 'months', 'label' => 'Months'],
+                ['value' => 'years', 'label' => 'Years'],
+            ]],
+            ['name' => 'featured', 'type' => 'checkbox', 'label' => 'Featured', 'value' => (int) $product->featured, 'description' => 'Featured product will be displayed in POS'],
+            ['name' => 'is_embeded', 'type' => 'checkbox', 'label' => 'Embedded Barcode', 'value' => (int) $product->is_embeded, 'description' => 'Check if this product will be used in weight scale machine'],
+            ['name' => 'is_imei', 'type' => 'checkbox', 'label' => 'This product has IMEI or Serial numbers', 'value' => (int) $product->is_imei],
         ];
 
         return response()->json([
@@ -698,14 +719,19 @@ class ProductController extends Controller
     public function update(Request $request, $id)
     {
         $product = Product::find($id);
-        if (!$product) {
+        if (! $product) {
             return response()->json([
                 'success' => false,
                 'message' => 'Product not found',
             ], 404);
         }
 
-        $validator = Validator::make($request->all(), [
+        $input = $request->all();
+        if (isset($input['image']) && $input['image'] instanceof \Illuminate\Http\UploadedFile) {
+            unset($input['image']);
+        }
+
+        $validator = Validator::make($input, [
             'name' => 'sometimes|max:255',
             'code' => [
                 'sometimes',
@@ -725,23 +751,44 @@ class ProductController extends Controller
         }
 
         $allowed = [
-            'name', 'code', 'type', 'brand_id', 'category_id', 'unit_id',
-            'cost', 'price', 'qty', 'alert_quantity', 'tax_id', 'tax_method', 'product_details',
+            'name', 'code', 'type', 'barcode_symbology', 'brand_id', 'category_id', 'unit_id',
+            'cost', 'price', 'wholesale_price', 'daily_sale_objective', 'qty', 'alert_quantity',
+            'tax_id', 'tax_method', 'product_details', 'warranty', 'warranty_type',
+            'featured', 'is_embeded', 'is_imei',
         ];
-        $data = $request->only($allowed);
+        $data = array_intersect_key($input, array_flip($allowed));
 
         foreach (['brand_id', 'category_id', 'unit_id', 'tax_id'] as $key) {
-            if (array_key_exists($key, $data) && $data[$key] === '') {
+            if (array_key_exists($key, $data) && ($data[$key] === '' || $data[$key] === null)) {
                 $data[$key] = null;
             }
         }
-        foreach (['cost', 'price', 'qty', 'alert_quantity'] as $key) {
+        foreach (['cost', 'price', 'wholesale_price', 'daily_sale_objective', 'qty', 'alert_quantity', 'warranty'] as $key) {
             if (array_key_exists($key, $data) && $data[$key] !== null && $data[$key] !== '') {
                 $data[$key] = is_numeric($data[$key]) ? (float) $data[$key] : null;
             }
         }
         if (array_key_exists('tax_method', $data) && $data['tax_method'] !== null) {
             $data['tax_method'] = in_array($data['tax_method'], ['1', 1, true], true) ? 1 : 0;
+        }
+        foreach (['featured', 'is_embeded', 'is_imei'] as $key) {
+            $data[$key] = array_key_exists($key, $data) && in_array($data[$key], [1, '1', true], true) ? 1 : 0;
+        }
+
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $ext = strtolower($file->getClientOriginalExtension()) ?: 'jpg';
+            $imageName = date('Ymdhis') . '.' . $ext;
+            $this->ensureProductImageDirsExist();
+            $file->move(public_path('images/product'), $imageName);
+            try {
+                $manager = new ImageManager(new GdDriver());
+                $image = $manager->read(public_path('images/product/' . $imageName));
+                $this->storeProductImageSizes($image, $imageName);
+            } catch (\Throwable $e) {
+                // keep main image
+            }
+            $data['image'] = $imageName;
         }
 
         try {
