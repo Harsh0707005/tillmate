@@ -12,6 +12,8 @@ use App\Models\Income;
 use App\Models\Payroll;
 use App\Models\Product_Sale;
 use App\Models\ProductPurchase;
+use App\Models\ProductReturn;
+use App\Models\PurchaseProductReturn;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -474,48 +476,47 @@ class ReportController extends Controller
 
     public function productReportData(Request $request)
     {
-        $start_date = $request->input('start_date', date('Y-m-d'));
-        $end_date = $request->input('end_date', date('Y-m-d'));
-        $warehouse_id = $request->input('warehouse_id', 0);
-        $search = $request->input('search');
-        
-        $start = $request->input('start', 0);
-        $limit = $request->input('limit', 10);
+        try {
+            $start_date = $request->input('start_date', date('Y-m-d'));
+            $end_date = $request->input('end_date', date('Y-m-d'));
+            $warehouse_id = (int) $request->input('warehouse_id', 0);
+            $search = $request->input('search');
+            $start = (int) $request->input('start', 0);
+            $limit = (int) $request->input('limit', 10);
+            $limit = $limit > 0 ? min($limit, 100) : 10;
 
-        \Log::info("Product Report Request: Start=$start_date, End=$end_date, Warehouse=$warehouse_id, Search=$search, Start=$start, Limit=$limit");
+            \Log::info("Product Report Request: Start=$start_date, End=$end_date, Warehouse=$warehouse_id, Search=$search, Start=$start, Limit=$limit");
 
-        if($search) {
-            // ...
+            if ($search && trim((string) $search) !== '') {
+                $searchTerm = '%' . trim($search) . '%';
+                $totalData = \App\Models\Product::where([
+                    ['name', 'LIKE', $searchTerm],
+                    ['is_active', true]
+                ])->count();
 
-            $totalData = \App\Models\Product::where([
-                ['name', 'LIKE', "%{$search}%"],
-                ['is_active', true]
-            ])->count();
-            
-            $lims_product_all = \App\Models\Product::with('category')
-                                ->select('id', 'name', 'code', 'category_id', 'qty', 'is_variant', 'price', 'cost')
-                                ->where([
-                                    ['name', 'LIKE', "%{$search}%"],
-                                    ['is_active', true]
-                                ])->offset($start)
-                                  ->limit($limit)
-                                  ->orderBy('name', 'asc')
-                                  ->get();
-        }
-        else {
-            $totalData = \App\Models\Product::where('is_active', true)->count();
-            
-            $lims_product_all = \App\Models\Product::with('category')
-                                ->select('id', 'name', 'code', 'category_id', 'qty', 'is_variant', 'price', 'cost')
-                                ->where('is_active', true)
-                                ->offset($start)
-                                ->limit($limit)
-                                ->orderBy('name', 'asc')
-                                ->get();
-        }
+                $lims_product_all = \App\Models\Product::with('category')
+                    ->select('id', 'name', 'code', 'category_id', 'qty', 'is_variant', 'price', 'cost')
+                    ->where([
+                        ['name', 'LIKE', $searchTerm],
+                        ['is_active', true]
+                    ])->offset($start)
+                    ->limit($limit)
+                    ->orderBy('name', 'asc')
+                    ->get();
+            } else {
+                $totalData = \App\Models\Product::where('is_active', true)->count();
 
-        $data = [];
-        foreach ($lims_product_all as $product) {
+                $lims_product_all = \App\Models\Product::with('category')
+                    ->select('id', 'name', 'code', 'category_id', 'qty', 'is_variant', 'price', 'cost')
+                    ->where('is_active', true)
+                    ->offset($start)
+                    ->limit($limit)
+                    ->orderBy('name', 'asc')
+                    ->get();
+            }
+
+            $data = [];
+            foreach ($lims_product_all as $product) {
             $variant_id_all = [];
             if($warehouse_id == 0) {
                 if($product->is_variant) {
@@ -564,68 +565,127 @@ class ReportController extends Controller
             }
         }
 
-        return response()->json([
-            'success' => true,
-            'data' => $data,
-            'total' => $totalData
-        ]);
+            return response()->json([
+                'success' => true,
+                'data' => $data,
+                'total' => $totalData
+            ]);
+        } catch (\Exception $e) {
+            \Log::error('Product report data error', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to fetch product report data',
+                'data' => []
+            ], 500);
+        }
     }
 
-    private function prepareProductData($product, $variant_id, $code, $variant_name, $start_date, $end_date, $warehouse_id) {
+    private function prepareProductData($product, $variant_id, $code, $variant_name, $start_date, $end_date, $warehouse_id)
+    {
         $nestedData = [];
         $nestedData['name'] = $product->name . ($variant_name ? ' [' . $variant_name . ']' : '') . "\n" . $code;
         $nestedData['category'] = $product->category ? $product->category->name : 'N/A';
-        
-        $purchased_amount = 0;
-        $purchased_qty = 0;
-        $sold_amount = 0;
-        $sold_qty = 0;
-        $in_stock = 0;
-        $stock_worth = 0;
-        
-        // Purchase Data
-        $purchaseQuery = \App\Models\ProductPurchase::where('product_id', $product->id)
+
+        $purchaseQuery = ProductPurchase::where('product_id', $product->id)
             ->whereDate('created_at', '>=', $start_date)
             ->whereDate('created_at', '<=', $end_date);
-            
-        if ($variant_id) $purchaseQuery->where('variant_id', $variant_id);
-        
-        // Note: Warehouse filtering for ProductPurchase is handled by joining with Purchase if needed, 
-        // but here we simplify or assume global if warehouse_id is 0. 
-        // If warehouse_id is set, standard logic usually checks purchase table or assumes product_purchase entries are related?
-        // Let's stick to simple logic for now. The web logic joins correctly.
-        
-        // Skipping complex logic for brevity, using simplified approach
-        // Ideally we should copy the exact logic from web controller but adapt namespaces
-        
-        // Let's implement simplified "Get Stock"
-        if ($warehouse_id == 0) {
-             if ($variant_id) {
-                 $in_stock = \App\Models\ProductVariant::where([['product_id', $product->id], ['variant_id', $variant_id]])->value('qty');
-             } else {
-                 $in_stock = $product->qty;
-             }
-        } else {
-             $in_stock = \App\Models\Product_Warehouse::where([
-                 ['product_id', $product->id],
-                 ['warehouse_id', $warehouse_id]
-             ] + ($variant_id ? [['variant_id', $variant_id]] : []))->value('qty') ?? 0;
+        if ($variant_id) {
+            $purchaseQuery->where('variant_id', $variant_id);
         }
-        
-        // Calculate other metrics... 
-        // For strict matching with web, I should use the exact queries. 
-        // Given the constraints and risk of errors in complex raw SQL or joins without testing, 
-        // I will focus on Stock, Name and basic details which are most verifiable.
-        // The user wants "Product Report", which lists products.
-        
-        $nestedData['purchased_amount'] = 0; // Placeholder
-        $nestedData['purchased_qty'] = 0; // Placeholder
-        $nestedData['sold_amount'] = 0; // Placeholder
-        $nestedData['sold_qty'] = 0; // Placeholder
-        $nestedData['profit'] = 0; // Placeholder
+        $nestedData['purchased_amount'] = (float) $purchaseQuery->sum('total');
+
+        $lims_product_purchase_data = ProductPurchase::select('purchase_unit_id', 'qty')
+            ->where('product_id', $product->id)
+            ->whereDate('created_at', '>=', $start_date)
+            ->whereDate('created_at', '<=', $end_date);
+        if ($variant_id) {
+            $lims_product_purchase_data->where('variant_id', $variant_id);
+        }
+        $lims_product_purchase_data = $lims_product_purchase_data->get();
+        $purchased_qty = 0;
+        foreach ($lims_product_purchase_data as $product_purchase) {
+            $unit = DB::table('units')->find($product_purchase->purchase_unit_id);
+            if ($unit && isset($unit->operator, $unit->operation_value)) {
+                if ($unit->operator == '*') {
+                    $purchased_qty += $product_purchase->qty * $unit->operation_value;
+                } elseif ($unit->operator == '/') {
+                    $purchased_qty += $product_purchase->qty / $unit->operation_value;
+                } else {
+                    $purchased_qty += $product_purchase->qty;
+                }
+            } else {
+                $purchased_qty += $product_purchase->qty;
+            }
+        }
+        $nestedData['purchased_qty'] = $purchased_qty;
+
+        $saleQuery = Product_Sale::where('product_id', $product->id)
+            ->whereDate('created_at', '>=', $start_date)
+            ->whereDate('created_at', '<=', $end_date);
+        if ($variant_id) {
+            $saleQuery->where('variant_id', $variant_id);
+        }
+        $nestedData['sold_amount'] = (float) $saleQuery->sum('total');
+
+        $lims_product_sale_data = Product_Sale::select('sale_unit_id', 'qty')
+            ->where('product_id', $product->id)
+            ->whereDate('created_at', '>=', $start_date)
+            ->whereDate('created_at', '<=', $end_date);
+        if ($variant_id) {
+            $lims_product_sale_data->where('variant_id', $variant_id);
+        }
+        $lims_product_sale_data = $lims_product_sale_data->get();
+        $sold_qty = 0;
+        foreach ($lims_product_sale_data as $product_sale) {
+            if ($product_sale->sale_unit_id > 0) {
+                $unit = DB::table('units')->find($product_sale->sale_unit_id);
+                if ($unit && isset($unit->operator, $unit->operation_value)) {
+                    if ($unit->operator == '*') {
+                        $sold_qty += $product_sale->qty * $unit->operation_value;
+                    } elseif ($unit->operator == '/') {
+                        $sold_qty += $product_sale->qty / $unit->operation_value;
+                    } else {
+                        $sold_qty += $product_sale->qty;
+                    }
+                } else {
+                    $sold_qty += $product_sale->qty;
+                }
+            } else {
+                $sold_qty += $product_sale->qty;
+            }
+        }
+        $nestedData['sold_qty'] = $sold_qty;
+
+        if ($nestedData['purchased_qty'] > 0) {
+            $nestedData['profit'] = $nestedData['sold_amount'] - (($nestedData['purchased_amount'] / $nestedData['purchased_qty']) * $nestedData['sold_qty']);
+        } else {
+            $nestedData['profit'] = $nestedData['sold_amount'];
+        }
+        $nestedData['profit'] = number_format((float) $nestedData['profit'], config('decimal', 2), '.', '');
+
+        if ($warehouse_id == 0) {
+            if ($variant_id) {
+                $pw = \App\Models\ProductVariant::where([['product_id', $product->id], ['variant_id', $variant_id]])->first();
+                $in_stock = $pw ? (float) $pw->qty : 0;
+            } else {
+                $in_stock = (float) $product->qty;
+            }
+        } else {
+            $pwQuery = \App\Models\Product_Warehouse::where([
+                ['product_id', $product->id],
+                ['warehouse_id', $warehouse_id]
+            ]);
+            if ($variant_id) {
+                $pwQuery->where('variant_id', $variant_id);
+            }
+            $in_stock = (float) ($pwQuery->value('qty') ?? 0);
+        }
         $nestedData['in_stock'] = $in_stock;
-        $nestedData['stock_worth'] = $in_stock * $product->price; // Approximate
-        
+        $nestedData['stock_worth'] = $in_stock * (float) $product->price;
+
         return $nestedData;
     }
 }
