@@ -30,6 +30,7 @@ use App\Models\MailSetting;
 use App\Models\CustomerGroup;
 use App\Models\CashRegister;
 use Spatie\Permission\Models\Role as SpatieRole;
+use App\Http\Controllers\RoleController;
 use App\Models\landlord\WalletTransaction;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -773,6 +774,293 @@ class HomeController extends Controller
             'success' => true,
             'roles' => $roles,
         ]);
+    }
+
+    /**
+     * Create a new role (for mobile app). Same as web: creates Roles record and ensures Spatie role exists.
+     * Only users with role_id <= 2 (admin) can access.
+     */
+    public function createRole(Request $request)
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return response()->json(['success' => false, 'message' => 'Unauthenticated', 'invalid_token' => true], 401);
+        }
+        if ($user->role_id > 2) {
+            return response()->json(['success' => false, 'message' => __('db.Sorry! You are not allowed to access this module')], 403);
+        }
+
+        $request->validate([
+            'name' => [
+                'required',
+                'string',
+                'max:255',
+                \Illuminate\Validation\Rule::unique('roles')->where(function ($query) {
+                    return $query->where('is_active', 1);
+                }),
+            ],
+            'description' => 'nullable|string|max:1000',
+        ]);
+
+        $name = trim($request->input('name'));
+        $description = $request->input('description', '');
+
+        try {
+            $role = Roles::create([
+                'name' => $name,
+                'description' => $description ?? '',
+                'guard_name' => 'web',
+                'is_active' => true,
+            ]);
+
+            // Ensure Spatie has the role (same table or sync by name)
+            try {
+                SpatieRole::firstOrCreate(
+                    ['name' => $name, 'guard_name' => 'web'],
+                    ['name' => $name, 'guard_name' => 'web']
+                );
+            } catch (\Throwable $e) {
+                // If same table, firstOrCreate may not be needed; ignore
+            }
+
+            cache()->forget('permissions');
+
+            return response()->json([
+                'success' => true,
+                'message' => __('db.Data inserted successfully'),
+                'role' => [
+                    'id' => $role->id,
+                    'name' => $role->name,
+                    'description' => $role->description ?? '',
+                    'permissions' => [],
+                ],
+            ]);
+        } catch (\Illuminate\Database\QueryException $e) {
+            if ($e->getCode() === '23000') {
+                return response()->json(['success' => false, 'message' => __('db.Role name already exists')], 422);
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Return permission groups with keys and labels (for app permission form).
+     * Matches web permission_content.blade.php groups including Settings.
+     */
+    private static function getPermissionGroups()
+    {
+        $groups = [
+            ['name' => 'Product', 'permissions' => [
+                ['key' => 'products-index', 'label' => 'View'], ['key' => 'products-add', 'label' => 'Add'],
+                ['key' => 'products-edit', 'label' => 'Edit'], ['key' => 'products-delete', 'label' => 'Delete'],
+            ]],
+            ['name' => 'Purchase', 'permissions' => [
+                ['key' => 'purchases-index', 'label' => 'View'], ['key' => 'purchases-add', 'label' => 'Add'],
+                ['key' => 'purchases-edit', 'label' => 'Edit'], ['key' => 'purchases-delete', 'label' => 'Delete'],
+            ]],
+            ['name' => 'Purchase Payment', 'permissions' => [
+                ['key' => 'purchase-payment-index', 'label' => 'View'], ['key' => 'purchase-payment-add', 'label' => 'Add'],
+                ['key' => 'purchase-payment-edit', 'label' => 'Edit'], ['key' => 'purchase-payment-delete', 'label' => 'Delete'],
+            ]],
+            ['name' => 'Sale', 'permissions' => [
+                ['key' => 'sales-index', 'label' => 'View'], ['key' => 'sales-add', 'label' => 'Add'],
+                ['key' => 'sales-edit', 'label' => 'Edit'], ['key' => 'sales-delete', 'label' => 'Delete'],
+            ]],
+            ['name' => 'Sale Payment', 'permissions' => [
+                ['key' => 'sale-payment-index', 'label' => 'View'], ['key' => 'sale-payment-add', 'label' => 'Add'],
+                ['key' => 'sale-payment-edit', 'label' => 'Edit'], ['key' => 'sale-payment-delete', 'label' => 'Delete'],
+            ]],
+            ['name' => 'Expense', 'permissions' => [
+                ['key' => 'expenses-index', 'label' => 'View'], ['key' => 'expenses-add', 'label' => 'Add'],
+                ['key' => 'expenses-edit', 'label' => 'Edit'], ['key' => 'expenses-delete', 'label' => 'Delete'],
+            ]],
+            ['name' => 'Income', 'permissions' => [
+                ['key' => 'incomes-index', 'label' => 'View'], ['key' => 'incomes-add', 'label' => 'Add'],
+                ['key' => 'incomes-edit', 'label' => 'Edit'], ['key' => 'incomes-delete', 'label' => 'Delete'],
+            ]],
+            ['name' => 'Quotation', 'permissions' => [
+                ['key' => 'quotes-index', 'label' => 'View'], ['key' => 'quotes-add', 'label' => 'Add'],
+                ['key' => 'quotes-edit', 'label' => 'Edit'], ['key' => 'quotes-delete', 'label' => 'Delete'],
+            ]],
+            ['name' => 'Transfer', 'permissions' => [
+                ['key' => 'transfers-index', 'label' => 'View'], ['key' => 'transfers-add', 'label' => 'Add'],
+                ['key' => 'transfers-edit', 'label' => 'Edit'], ['key' => 'transfers-delete', 'label' => 'Delete'],
+            ]],
+            ['name' => 'Sale Return', 'permissions' => [
+                ['key' => 'returns-index', 'label' => 'View'], ['key' => 'returns-add', 'label' => 'Add'],
+                ['key' => 'returns-edit', 'label' => 'Edit'], ['key' => 'returns-delete', 'label' => 'Delete'],
+            ]],
+            ['name' => 'Purchase Return', 'permissions' => [
+                ['key' => 'purchase-return-index', 'label' => 'View'], ['key' => 'purchase-return-add', 'label' => 'Add'],
+                ['key' => 'purchase-return-edit', 'label' => 'Edit'], ['key' => 'purchase-return-delete', 'label' => 'Delete'],
+            ]],
+            ['name' => 'Employee', 'permissions' => [
+                ['key' => 'employees-index', 'label' => 'View'], ['key' => 'employees-add', 'label' => 'Add'],
+                ['key' => 'employees-edit', 'label' => 'Edit'], ['key' => 'employees-delete', 'label' => 'Delete'],
+            ]],
+            ['name' => 'User', 'permissions' => [
+                ['key' => 'users-index', 'label' => 'View'], ['key' => 'users-add', 'label' => 'Add'],
+                ['key' => 'users-edit', 'label' => 'Edit'], ['key' => 'users-delete', 'label' => 'Delete'],
+            ]],
+            ['name' => 'Customer', 'permissions' => [
+                ['key' => 'customers-index', 'label' => 'View'], ['key' => 'customers-add', 'label' => 'Add'],
+                ['key' => 'customers-edit', 'label' => 'Edit'], ['key' => 'customers-delete', 'label' => 'Delete'],
+            ]],
+            ['name' => 'Biller', 'permissions' => [
+                ['key' => 'billers-index', 'label' => 'View'], ['key' => 'billers-add', 'label' => 'Add'],
+                ['key' => 'billers-edit', 'label' => 'Edit'], ['key' => 'billers-delete', 'label' => 'Delete'],
+            ]],
+            ['name' => 'Supplier', 'permissions' => [
+                ['key' => 'suppliers-index', 'label' => 'View'], ['key' => 'suppliers-add', 'label' => 'Add'],
+                ['key' => 'suppliers-edit', 'label' => 'Edit'], ['key' => 'suppliers-delete', 'label' => 'Delete'],
+            ]],
+            ['name' => 'Dashboard', 'permissions' => [
+                ['key' => 'revenue_profit_summary', 'label' => 'Revenue and Profit Summary'],
+                ['key' => 'cash_flow', 'label' => 'Cash Flow'],
+                ['key' => 'monthly_summary', 'label' => 'Monthly Summary'],
+                ['key' => 'yearly_report', 'label' => 'Yearly Report'],
+            ]],
+            ['name' => 'Accounting', 'permissions' => [
+                ['key' => 'account-index', 'label' => 'Account'], ['key' => 'money-transfer', 'label' => 'Money Transfer'],
+                ['key' => 'balance-sheet', 'label' => 'Balance Sheet'], ['key' => 'account-statement', 'label' => 'Account Statement'],
+            ]],
+            ['name' => 'HRM', 'permissions' => [
+                ['key' => 'department', 'label' => 'Department'], ['key' => 'attendance', 'label' => 'Attendance'],
+                ['key' => 'payroll', 'label' => 'Payroll'], ['key' => 'holiday', 'label' => 'Holiday'],
+            ]],
+            ['name' => 'Reports', 'permissions' => [
+                ['key' => 'profit-loss', 'label' => 'Summary Report'], ['key' => 'best-seller', 'label' => 'Best Seller'],
+                ['key' => 'product-report', 'label' => 'Product Report'], ['key' => 'daily-sale', 'label' => 'Daily Sale'],
+                ['key' => 'monthly-sale', 'label' => 'Monthly Sale'], ['key' => 'daily-purchase', 'label' => 'Daily Purchase'],
+                ['key' => 'monthly-purchase', 'label' => 'Monthly Purchase'], ['key' => 'sale-report', 'label' => 'Sale Report'],
+                ['key' => 'payment-report', 'label' => 'Payment Report'], ['key' => 'purchase-report', 'label' => 'Purchase Report'],
+                ['key' => 'warehouse-report', 'label' => 'Warehouse Report'], ['key' => 'warehouse-stock-report', 'label' => 'Warehouse Stock Chart'],
+                ['key' => 'product-expiry-report', 'label' => 'Product Expiry Report'], ['key' => 'product-qty-alert', 'label' => 'Product Quantity Alert'],
+                ['key' => 'user-report', 'label' => 'User Report'], ['key' => 'biller-report', 'label' => 'Biller Report'],
+                ['key' => 'customer-report', 'label' => 'Customer Report'], ['key' => 'supplier-report', 'label' => 'Supplier Report'],
+                ['key' => 'supplier-due-report', 'label' => 'Supplier Due Report'], ['key' => 'due-report', 'label' => 'Customer Due Report'],
+                ['key' => 'sale-report-chart', 'label' => 'Sale Report Chart'], ['key' => 'dso-report', 'label' => 'Daily Sale Objective Report'],
+            ]],
+            ['name' => 'Addons', 'permissions' => [['key' => 'addons', 'label' => 'Addons']]],
+            ['name' => 'Settings', 'permissions' => [
+                ['key' => 'custom_field', 'label' => 'Custom Field'], ['key' => 'all_notification', 'label' => 'All Notification'],
+                ['key' => 'send_notification', 'label' => 'Send Notification'], ['key' => 'discount_plan', 'label' => 'Discount Plan'],
+                ['key' => 'discount', 'label' => 'Discount'], ['key' => 'warehouse', 'label' => 'Warehouse'],
+                ['key' => 'customer_group', 'label' => 'Customer Group'], ['key' => 'brand', 'label' => 'Brand'],
+                ['key' => 'unit', 'label' => 'Unit'], ['key' => 'currency', 'label' => 'Currency'],
+                ['key' => 'tax', 'label' => 'Tax'], ['key' => 'backup_database', 'label' => 'Backup Database'],
+                ['key' => 'general_setting', 'label' => 'General Setting'], ['key' => 'mail_setting', 'label' => 'Mail Setting'],
+                ['key' => 'payment_gateway_setting', 'label' => 'Payment Gateway'], ['key' => 'sms_setting', 'label' => 'SMS Setting'],
+                ['key' => 'create_sms', 'label' => 'Create SMS'], ['key' => 'pos_setting', 'label' => 'POS Setting'],
+                ['key' => 'hrm_setting', 'label' => 'HRM Setting'], ['key' => 'barcode_setting', 'label' => 'Barcode'],
+                ['key' => 'language_setting', 'label' => 'Language'], ['key' => 'reward_point_setting', 'label' => 'Reward Point Setting'],
+                ['key' => 'invoice_setting', 'label' => 'Invoice Settings'], ['key' => 'invoice_create_edit_delete', 'label' => 'Invoice Create/Edit/Delete'],
+            ]],
+            ['name' => 'Miscellaneous', 'permissions' => [
+                ['key' => 'category', 'label' => 'Category'], ['key' => 'packing_slip_challan', 'label' => 'Packing Slip & Challan'],
+                ['key' => 'delivery', 'label' => 'Delivery'], ['key' => 'stock_count', 'label' => 'Stock Count'],
+                ['key' => 'adjustment', 'label' => 'Adjustment'], ['key' => 'gift_card', 'label' => 'Gift Card'],
+                ['key' => 'coupon', 'label' => 'Coupon'], ['key' => 'product_history', 'label' => 'Product History'],
+                ['key' => 'print_barcode', 'label' => 'Print Barcode'], ['key' => 'empty_database', 'label' => 'Empty Database'],
+                ['key' => 'today_sale', 'label' => 'Today Sale'], ['key' => 'today_profit', 'label' => 'Today Profit'],
+            ]],
+        ];
+        return $groups;
+    }
+
+    /**
+     * Get permission form for a role (for mobile app). Returns groups with each permission key, label, and checked state.
+     * Only users with role_id <= 2 (admin) can access.
+     */
+    public function getRolePermissionForm(Request $request, $roleId)
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return response()->json(['success' => false, 'message' => 'Unauthenticated', 'invalid_token' => true], 401);
+        }
+        if ($user->role_id > 2) {
+            return response()->json(['success' => false, 'message' => __('db.Sorry! You are not allowed to access this module')], 403);
+        }
+
+        $lims_role = Roles::where('is_active', true)->find($roleId);
+        if (!$lims_role) {
+            return response()->json(['success' => false, 'message' => __('db.Role not found')], 404);
+        }
+
+        $checkedSet = [];
+        try {
+            $spatieRole = SpatieRole::findByName($lims_role->name);
+            if ($spatieRole && $spatieRole->permissions) {
+                $checkedSet = $spatieRole->permissions->pluck('name')->flip()->all();
+            }
+        } catch (\Throwable $e) {
+        }
+
+        $groups = self::getPermissionGroups();
+        $groupsWithChecked = [];
+        foreach ($groups as $g) {
+            $permissions = [];
+            foreach ($g['permissions'] as $p) {
+                $permissions[] = [
+                    'key' => $p['key'],
+                    'label' => $p['label'],
+                    'checked' => isset($checkedSet[$p['key']]),
+                ];
+            }
+            $groupsWithChecked[] = ['name' => $g['name'], 'permissions' => $permissions];
+        }
+
+        return response()->json([
+            'success' => true,
+            'role' => ['id' => $lims_role->id, 'name' => $lims_role->name, 'description' => $lims_role->description ?? ''],
+            'groups' => $groupsWithChecked,
+        ]);
+    }
+
+    /**
+     * Set permissions for a role (for mobile app). Accepts JSON: { role_id: int, permissions: string[] }.
+     * Only users with role_id <= 2 (admin) can access.
+     */
+    public function setRolePermissions(Request $request)
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return response()->json(['success' => false, 'message' => 'Unauthenticated', 'invalid_token' => true], 401);
+        }
+        if ($user->role_id > 2) {
+            return response()->json(['success' => false, 'message' => __('db.Sorry! You are not allowed to access this module')], 403);
+        }
+
+        $request->validate([
+            'role_id' => 'required|integer',
+            'permissions' => 'required|array',
+            'permissions.*' => 'string|max:100',
+        ]);
+
+        $roleId = (int) $request->input('role_id');
+        $permissions = $request->input('permissions', []);
+
+        $lims_role = Roles::where('is_active', true)->find($roleId);
+        if (!$lims_role) {
+            return response()->json(['success' => false, 'message' => __('db.Role not found')], 404);
+        }
+
+        // Build request that RoleController::setPermission expects: role_id + each permission key => 1
+        $merge = array_merge(['role_id' => $roleId], array_fill_keys($permissions, 1));
+        $fakeRequest = Request::create('', 'POST', $merge, [], [], ['HTTP_ACCEPT' => 'application/json']);
+        $fakeRequest->setContainer(app());
+        $roleController = app(RoleController::class);
+        $response = $roleController->setPermission($fakeRequest);
+
+        if ($response->getStatusCode() !== 200 && $response->getStatusCode() !== 302) {
+            return $response;
+        }
+        $content = $response->getContent();
+        $decoded = json_decode($content, true);
+        if (is_array($decoded) && isset($decoded['success'])) {
+            return response()->json($decoded);
+        }
+        return response()->json(['success' => true, 'message' => __('db.Data updated successfully')]);
     }
 
     /**

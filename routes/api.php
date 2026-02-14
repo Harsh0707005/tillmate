@@ -127,6 +127,9 @@ Route::group(['middleware' => $middleware], function () {
         Route::get('/invoice-pos-settings', 'getInvoicePosSettings');
         Route::get('/mail-settings', 'getMailSettings');
         Route::get('/role-permissions', 'getRolePermissions');
+        Route::post('/role-permissions', 'createRole');
+        Route::post('/role-permissions/set', 'setRolePermissions');
+        Route::get('/role-permissions/{id}/form', 'getRolePermissionForm');
         Route::get('/dashboard', 'dashboard');
         Route::get('/yearly-best-selling-price', 'yearlyBestSellingPrice');
         Route::get('/yearly-best-selling-qty', 'yearlyBestSellingQty');

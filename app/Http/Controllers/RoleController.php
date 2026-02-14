@@ -34,7 +34,19 @@ class RoleController extends Controller
         ]);
 
         $data = $request->all();
-        Roles::create($data);
+        $data['guard_name'] = $data['guard_name'] ?? 'web';
+        $data['is_active'] = isset($data['is_active']) ? $data['is_active'] : true;
+        $role = Roles::create($data);
+        // Ensure Spatie has the role so "Change Permission" works
+        try {
+            Role::firstOrCreate(
+                ['name' => $role->name, 'guard_name' => $role->guard_name ?? 'web'],
+                ['name' => $role->name, 'guard_name' => $role->guard_name ?? 'web']
+            );
+        } catch (\Throwable $e) {
+            // Ignore if same table or already exists
+        }
+        cache()->forget('permissions');
         return redirect('role')->with('message', __('db.Data inserted successfully'));
     }
 
