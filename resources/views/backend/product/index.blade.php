@@ -1346,7 +1346,7 @@
                         </label>
                         <div class="add-product-variant-toggle-content">
                             <div class="add-product-variant-toggle-title">{{ __('db.This product has IMEI or Serial numbers') }}</div>
-                            <div class="add-product-variant-toggle-description">{{ __('db.Check this if this product has IMEI or Serial Numbers') }}</div>
+                            <div class="add-product-variant-toggle-description">Check this if this product has IMEI or Serial Numbers</div>
                         </div>
                     </div>
                 </form>
