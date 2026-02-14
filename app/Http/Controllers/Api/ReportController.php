@@ -189,10 +189,10 @@ class ReportController extends Controller
                     SUM(grand_total) AS grand_total
                 ')->first();
 
-                $order_discount[$start] = $sale_data->order_discount ? number_format((float) $sale_data->order_discount, 2, '.', '') : null;
-                $total_tax[$start] = $sale_data->total_tax ? number_format((float) $sale_data->total_tax, 2, '.', '') : null;
-                $order_tax[$start] = $sale_data->order_tax ? number_format((float) $sale_data->order_tax, 2, '.', '') : null;
-                $grand_total[$start] = $sale_data->grand_total ? number_format((float) $sale_data->grand_total, 2, '.', '') : null;
+                $order_discount[$start] = $sale_data && $sale_data->order_discount !== null ? number_format((float) $sale_data->order_discount, 2, '.', '') : null;
+                $total_tax[$start] = $sale_data && $sale_data->total_tax !== null ? number_format((float) $sale_data->total_tax, 2, '.', '') : null;
+                $order_tax[$start] = $sale_data && $sale_data->order_tax !== null ? number_format((float) $sale_data->order_tax, 2, '.', '') : null;
+                $grand_total[$start] = $sale_data && $sale_data->grand_total !== null ? number_format((float) $sale_data->grand_total, 2, '.', '') : null;
             }
 
             $prev_date = strtotime('-1 month', strtotime($year . '-' . $month . '-01'));
