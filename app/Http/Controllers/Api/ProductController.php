@@ -12,6 +12,8 @@ use App\Models\Unit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver as GdDriver;
 use Keygen\Keygen;
 use Spatie\Permission\Models\Role;
 
@@ -480,7 +482,11 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-        $validator = Validator::make($request->all(), [
+        $input = $request->all();
+        if (isset($input['image']) && $input['image'] instanceof \Illuminate\Http\UploadedFile) {
+            unset($input['image']);
+        }
+        $validator = Validator::make($input, [
             'name' => 'required|max:255',
             'code' => [
                 'required',
@@ -512,7 +518,7 @@ class ProductController extends Controller
             'tax_id', 'tax_method', 'product_details', 'warranty', 'warranty_type',
             'featured', 'is_embeded', 'is_imei',
         ];
-        $data = $request->only(array_intersect(array_keys($request->all()), $allowed));
+        $data = array_intersect_key($input, array_flip($allowed));
 
         foreach (['brand_id', 'category_id', 'unit_id', 'tax_id'] as $key) {
             if (array_key_exists($key, $data) && ($data[$key] === '' || $data[$key] === null)) {
@@ -535,8 +541,26 @@ class ProductController extends Controller
         }
 
         $data['is_active'] = true;
-        $data['image'] = 'zummXD2dvAtI.png'; // default placeholder
         $data['barcode_symbology'] = $data['barcode_symbology'] ?? 'C128';
+
+        // Handle image upload from app (multipart/form-data with field "image")
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $ext = strtolower($file->getClientOriginalExtension()) ?: 'jpg';
+            $imageName = date('Ymdhis') . '.' . $ext;
+            $this->ensureProductImageDirsExist();
+            $file->move(public_path('images/product'), $imageName);
+            try {
+                $manager = new ImageManager(new GdDriver());
+                $image = $manager->read(public_path('images/product/' . $imageName));
+                $this->storeProductImageSizes($image, $imageName);
+            } catch (\Throwable $e) {
+                // Keep main image even if resize fails
+            }
+            $data['image'] = $imageName;
+        } else {
+            $data['image'] = 'zummXD2dvAtI.png';
+        }
 
         // Match web: purchase/sale unit same as unit_id for standard products
         if (isset($data['unit_id']) && $data['unit_id']) {
@@ -587,6 +611,27 @@ class ProductController extends Controller
                 'message' => 'Failed to create product: ' . $e->getMessage(),
             ], 500);
         }
+    }
+
+    private function ensureProductImageDirsExist(): void
+    {
+        $dirs = ['xlarge', 'large', 'medium', 'small'];
+        foreach ($dirs as $dir) {
+            $path = public_path('images/product/' . $dir);
+            if (! is_dir($path)) {
+                mkdir($path, 0755, true);
+            }
+        }
+    }
+
+    private function storeProductImageSizes($image, string $imageName): void
+    {
+        $basePath = public_path('images/product/' . $imageName);
+        $manager = new ImageManager(new GdDriver());
+        $image->resize(1000, 1250)->save(public_path('images/product/xlarge/' . $imageName));
+        $manager->read($basePath)->resize(500, 500)->save(public_path('images/product/large/' . $imageName));
+        $manager->read($basePath)->resize(250, 250)->save(public_path('images/product/medium/' . $imageName));
+        $manager->read($basePath)->resize(100, 100)->save(public_path('images/product/small/' . $imageName));
     }
 
     /**
