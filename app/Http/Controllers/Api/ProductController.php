@@ -452,6 +452,9 @@ class ProductController extends Controller
                 ['value' => 'months', 'label' => 'Months'],
                 ['value' => 'years', 'label' => 'Years'],
             ]],
+            ['name' => 'featured', 'type' => 'checkbox', 'label' => 'Featured', 'value' => 0, 'description' => 'Featured product will be displayed in POS'],
+            ['name' => 'is_embeded', 'type' => 'checkbox', 'label' => 'Embedded Barcode', 'value' => 0, 'description' => 'Check if this product will be used in weight scale machine'],
+            ['name' => 'is_imei', 'type' => 'checkbox', 'label' => 'This product has IMEI or Serial numbers', 'value' => 0],
         ];
 
         return response()->json([
@@ -507,6 +510,7 @@ class ProductController extends Controller
             'name', 'code', 'type', 'barcode_symbology', 'brand_id', 'category_id', 'unit_id',
             'cost', 'price', 'wholesale_price', 'daily_sale_objective', 'qty', 'alert_quantity',
             'tax_id', 'tax_method', 'product_details', 'warranty', 'warranty_type',
+            'featured', 'is_embeded', 'is_imei',
         ];
         $data = $request->only(array_intersect(array_keys($request->all()), $allowed));
 
@@ -525,6 +529,9 @@ class ProductController extends Controller
         }
         if (array_key_exists('tax_method', $data) && $data['tax_method'] !== null) {
             $data['tax_method'] = in_array($data['tax_method'], ['1', 1, true], true) ? 1 : 0;
+        }
+        foreach (['featured', 'is_embeded', 'is_imei'] as $key) {
+            $data[$key] = array_key_exists($key, $data) && in_array($data[$key], [1, '1', true], true) ? 1 : 0;
         }
 
         $data['is_active'] = true;
