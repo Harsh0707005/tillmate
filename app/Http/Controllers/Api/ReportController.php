@@ -62,47 +62,68 @@ class ReportController extends Controller
             $income = Income::whereDate('created_at', '>=', $start_date)->whereDate('created_at', '<=', $end_date)->sum('amount');
             $payroll = Payroll::whereDate('created_at', '>=', $start_date)->whereDate('created_at', '<=', $end_date)->sum('amount');
 
-            // Set default values
+            // Set default values and ensure numerics (Eloquent can return null for SUM with no rows)
             $purchase_data = isset($purchase[0]) ? $purchase[0] : (object) ['grand_total' => 0, 'paid_amount' => 0, 'tax' => 0, 'discount' => 0, 'shipping_cost' => 0];
             $sale_data = isset($sale[0]) ? $sale[0] : (object) ['grand_total' => 0, 'paid_amount' => 0, 'tax' => 0, 'discount' => 0, 'shipping_cost' => 0];
             $return_data = isset($return[0]) ? $return[0] : (object) ['grand_total' => 0, 'tax' => 0];
             $purchase_return_data = isset($purchase_return[0]) ? $purchase_return[0] : (object) ['grand_total' => 0, 'tax' => 0];
 
-            // Calculate Net Profit/Loss
-            $revenue = $sale_data->grand_total - $return_data->grand_total + $income;
-            $costs = $product_cost - $purchase_return_data->grand_total + $expense + $payroll;
+            $purchase_grand_total = (float) ($purchase_data->grand_total ?? 0);
+            $purchase_paid = (float) ($purchase_data->paid_amount ?? 0);
+            $purchase_tax = (float) ($purchase_data->tax ?? 0);
+            $purchase_discount = (float) ($purchase_data->discount ?? 0);
+            $sale_grand_total = (float) ($sale_data->grand_total ?? 0);
+            $sale_paid = (float) ($sale_data->paid_amount ?? 0);
+            $sale_tax = (float) ($sale_data->tax ?? 0);
+            $sale_discount = (float) ($sale_data->discount ?? 0);
+            $sale_shipping = (float) ($sale_data->shipping_cost ?? 0);
+            $return_grand_total = (float) ($return_data->grand_total ?? 0);
+            $return_tax = (float) ($return_data->tax ?? 0);
+            $purchase_return_grand_total = (float) ($purchase_return_data->grand_total ?? 0);
+            $purchase_return_tax = (float) ($purchase_return_data->tax ?? 0);
+            $expense_val = (float) ($expense ?? 0);
+            $income_val = (float) ($income ?? 0);
+            $payroll_val = (float) ($payroll ?? 0);
+            $product_cost = (float) $product_cost;
+            $product_tax = (float) $product_tax;
+
+            // Net Profit/Loss (same as web): Revenue - Costs
+            // Revenue = Sales - Sale Returns + Income
+            $revenue = $sale_grand_total - $return_grand_total + $income_val;
+            // Costs = Product Cost (COGS) - Purchase Returns + Expense + Payroll
+            $costs = $product_cost - $purchase_return_grand_total + $expense_val + $payroll_val;
             $net_profit_loss = $revenue - $costs;
 
             return response()->json([
                 'success' => true,
                 'data' => [
-                    'net_profit_loss' => $net_profit_loss,
-                    'revenue' => $revenue,
-                    'costs' => $costs,
+                    'net_profit_loss' => round($net_profit_loss, 2),
+                    'revenue' => round($revenue, 2),
+                    'costs' => round($costs, 2),
                     'purchases' => [
-                        'grand_total' => $purchase_data->grand_total,
-                        'paid_amount' => $purchase_data->paid_amount,
-                        'tax' => $purchase_data->tax,
-                        'discount' => $purchase_data->discount,
+                        'grand_total' => $purchase_grand_total,
+                        'paid_amount' => $purchase_paid,
+                        'tax' => $purchase_tax,
+                        'discount' => $purchase_discount,
                     ],
                     'sales' => [
-                        'grand_total' => $sale_data->grand_total,
-                        'paid_amount' => $sale_data->paid_amount,
-                        'tax' => $sale_data->tax,
-                        'discount' => $sale_data->discount,
-                        'shipping_cost' => $sale_data->shipping_cost,
+                        'grand_total' => $sale_grand_total,
+                        'paid_amount' => $sale_paid,
+                        'tax' => $sale_tax,
+                        'discount' => $sale_discount,
+                        'shipping_cost' => $sale_shipping,
                     ],
                     'sale_returns' => [
-                        'grand_total' => $return_data->grand_total,
-                        'tax' => $return_data->tax,
+                        'grand_total' => $return_grand_total,
+                        'tax' => $return_tax,
                     ],
                     'purchase_returns' => [
-                        'grand_total' => $purchase_return_data->grand_total,
-                        'tax' => $purchase_return_data->tax,
+                        'grand_total' => $purchase_return_grand_total,
+                        'tax' => $purchase_return_tax,
                     ],
-                    'expense' => $expense ?? 0,
-                    'income' => $income ?? 0,
-                    'payroll' => $payroll ?? 0,
+                    'expense' => $expense_val,
+                    'income' => $income_val,
+                    'payroll' => $payroll_val,
                     'product_cost' => $product_cost,
                     'product_tax' => $product_tax,
                     'start_date' => $start_date,
