@@ -1067,6 +1067,86 @@ class HomeController extends Controller
     }
 
     /**
+     * Update a role (name, description) for mobile app.
+     */
+    public function updateRole(Request $request, $id)
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return response()->json(['success' => false, 'message' => 'Unauthenticated', 'invalid_token' => true], 401);
+        }
+        if ($user->role_id > 2) {
+            return response()->json(['success' => false, 'message' => __('db.Sorry! You are not allowed to access this module')], 403);
+        }
+        $lims_role = Roles::where('is_active', true)->find($id);
+        if (!$lims_role) {
+            return response()->json(['success' => false, 'message' => __('db.Role not found')], 404);
+        }
+        $request->validate([
+            'name' => ['required', 'string', 'max:255', \Illuminate\Validation\Rule::unique('roles')->ignore($id)->where(fn ($q) => $q->where('is_active', 1))],
+            'description' => 'nullable|string|max:1000',
+        ]);
+        $name = trim($request->input('name'));
+        $oldName = $lims_role->name;
+        $lims_role->name = $name;
+        $lims_role->description = $request->input('description', '');
+        $lims_role->save();
+        if ($oldName !== $name) {
+            try {
+                $spatieRole = SpatieRole::where('name', $oldName)->where('guard_name', 'web')->first();
+                if ($spatieRole) {
+                    $spatieRole->name = $name;
+                    $spatieRole->save();
+                }
+            } catch (\Throwable $e) {
+            }
+            SpatieRole::firstOrCreate(
+                ['name' => $name, 'guard_name' => 'web'],
+                ['name' => $name, 'guard_name' => 'web']
+            );
+        }
+        cache()->forget('permissions');
+        $permissionNames = [];
+        $spatieRole = SpatieRole::where('name', $name)->where('guard_name', 'web')->first();
+        if ($spatieRole) {
+            $spatieRole->load('permissions');
+            if ($spatieRole->permissions) {
+                $permissionNames = $spatieRole->permissions->pluck('name')->values()->all();
+            }
+        }
+        return response()->json([
+            'success' => true,
+            'message' => __('db.Data updated successfully'),
+            'role' => ['id' => $lims_role->id, 'name' => $lims_role->name, 'description' => $lims_role->description ?? '', 'permissions' => $permissionNames],
+        ]);
+    }
+
+    /**
+     * Soft-delete a role for mobile app.
+     */
+    public function deleteRole($id)
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return response()->json(['success' => false, 'message' => 'Unauthenticated', 'invalid_token' => true], 401);
+        }
+        if ($user->role_id > 2) {
+            return response()->json(['success' => false, 'message' => __('db.Sorry! You are not allowed to access this module')], 403);
+        }
+        if (!env('USER_VERIFIED', true)) {
+            return response()->json(['success' => false, 'message' => __('db.This feature is disable for demo!')], 403);
+        }
+        $lims_role = Roles::find($id);
+        if (!$lims_role) {
+            return response()->json(['success' => false, 'message' => __('db.Role not found')], 404);
+        }
+        $lims_role->is_active = false;
+        $lims_role->save();
+        cache()->forget('permissions');
+        return response()->json(['success' => true, 'message' => __('db.Data deleted successfully')]);
+    }
+
+    /**
      * Get dashboard data
      */
     public function dashboard(Request $request)

@@ -128,6 +128,8 @@ Route::group(['middleware' => $middleware], function () {
         Route::get('/mail-settings', 'getMailSettings');
         Route::get('/role-permissions', 'getRolePermissions');
         Route::post('/role-permissions', 'createRole');
+        Route::put('/role-permissions/{id}', 'updateRole');
+        Route::delete('/role-permissions/{id}', 'deleteRole');
         Route::post('/role-permissions/set', 'setRolePermissions');
         Route::get('/role-permissions/{id}/form', 'getRolePermissionForm');
         Route::get('/dashboard', 'dashboard');
