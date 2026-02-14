@@ -398,7 +398,7 @@ class ProductController extends Controller
      */
     public function createForm()
     {
-        $brands = Brand::where('is_active', true)->orderBy('name')->get();
+        $brands = Brand::where('is_active', true)->orderBy('title')->get();
         $categories = Category::where('is_active', true)->orderBy('name')->get();
         $units = Unit::where('is_active', true)->orderBy('unit_name')->get();
         $taxes = Tax::where('is_active', true)->orderBy('name')->get();
@@ -556,7 +556,7 @@ class ProductController extends Controller
             ], 404);
         }
 
-        $brands = Brand::where('is_active', true)->orderBy('name')->get();
+        $brands = Brand::where('is_active', true)->orderBy('title')->get();
         $categories = Category::where('is_active', true)->orderBy('name')->get();
         $units = Unit::where('is_active', true)->orderBy('unit_name')->get();
         $taxes = Tax::where('is_active', true)->orderBy('name')->get();
