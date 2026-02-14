@@ -754,13 +754,12 @@ class HomeController extends Controller
         $lims_roles = Roles::where('is_active', true)->get(['id', 'name', 'description']);
         $roles = $lims_roles->map(function ($r) {
             $permissionNames = [];
-            try {
-                $spatieRole = SpatieRole::findByName($r->name);
-                if ($spatieRole && $spatieRole->permissions) {
+            $spatieRole = SpatieRole::where('name', $r->name)->where('guard_name', 'web')->first();
+            if ($spatieRole) {
+                $spatieRole->load('permissions');
+                if ($spatieRole->permissions) {
                     $permissionNames = $spatieRole->permissions->pluck('name')->values()->all();
                 }
-            } catch (\Throwable $e) {
-                // Role may not exist in Spatie yet
             }
             return [
                 'id' => $r->id,
@@ -988,12 +987,12 @@ class HomeController extends Controller
         }
 
         $checkedSet = [];
-        try {
-            $spatieRole = SpatieRole::findByName($lims_role->name);
-            if ($spatieRole && $spatieRole->permissions) {
+        $spatieRole = SpatieRole::where('name', $lims_role->name)->where('guard_name', 'web')->first();
+        if ($spatieRole) {
+            $spatieRole->load('permissions');
+            if ($spatieRole->permissions) {
                 $checkedSet = $spatieRole->permissions->pluck('name')->flip()->all();
             }
-        } catch (\Throwable $e) {
         }
 
         $groups = self::getPermissionGroups();
