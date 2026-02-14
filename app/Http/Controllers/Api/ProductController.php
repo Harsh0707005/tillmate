@@ -12,6 +12,7 @@ use App\Models\Unit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
+use Keygen\Keygen;
 use Spatie\Permission\Models\Role;
 
 class ProductController extends Controller
@@ -408,28 +409,49 @@ class ProductController extends Controller
         $unitOptions = $units->map(fn ($u) => ['value' => (string) $u->id, 'label' => $u->unit_name])->values()->all();
         $taxOptions = $taxes->map(fn ($t) => ['value' => (string) $t->id, 'label' => $t->name])->values()->all();
 
+        // Step 1: About the Product (type, name, code, barcode_symbology, product_details)
+        // Step 2: Product Groupings (category_id, brand_id, unit_id)
+        // Step 3: Price And Tax (cost, price, wholesale_price, daily_sale_objective, qty, alert_quantity, tax_id, tax_method)
+        // Step 4: Advanced Options (warranty, warranty_type)
+        $barcodeOptions = [
+            ['value' => 'C128', 'label' => 'Code 128'],
+            ['value' => 'C39', 'label' => 'Code 39'],
+            ['value' => 'UPCA', 'label' => 'UPC-A'],
+            ['value' => 'UPCE', 'label' => 'UPC-E'],
+            ['value' => 'EAN8', 'label' => 'EAN-8'],
+            ['value' => 'EAN13', 'label' => 'EAN-13'],
+        ];
         $fields = [
-            ['name' => 'name', 'type' => 'text', 'label' => 'Product Name', 'value' => '', 'required' => true],
-            ['name' => 'code', 'type' => 'text', 'label' => 'Code', 'value' => '', 'required' => true],
-            ['name' => 'type', 'type' => 'select', 'label' => 'Type', 'value' => 'standard', 'options' => [
+            ['name' => 'type', 'type' => 'select', 'label' => 'Product Type', 'value' => 'standard', 'options' => [
                 ['value' => 'standard', 'label' => 'Standard'],
                 ['value' => 'combo', 'label' => 'Combo'],
                 ['value' => 'digital', 'label' => 'Digital'],
                 ['value' => 'service', 'label' => 'Service'],
             ]],
-            ['name' => 'brand_id', 'type' => 'select', 'label' => 'Brand', 'value' => null, 'options' => $brandOptions],
-            ['name' => 'category_id', 'type' => 'select', 'label' => 'Category', 'value' => null, 'options' => $categoryOptions],
-            ['name' => 'unit_id', 'type' => 'select', 'label' => 'Unit', 'value' => null, 'options' => $unitOptions],
-            ['name' => 'cost', 'type' => 'number', 'label' => 'Cost', 'value' => '0', 'keyboard_type' => 'number'],
-            ['name' => 'price', 'type' => 'number', 'label' => 'Price', 'value' => '0', 'keyboard_type' => 'number'],
-            ['name' => 'qty', 'type' => 'number', 'label' => 'Quantity', 'value' => '0', 'keyboard_type' => 'number'],
+            ['name' => 'name', 'type' => 'text', 'label' => 'Product Name', 'value' => '', 'required' => true],
+            ['name' => 'code', 'type' => 'text', 'label' => 'Product Code', 'value' => '', 'required' => true],
+            ['name' => 'barcode_symbology', 'type' => 'select', 'label' => 'Barcode Symbology', 'value' => 'C128', 'required' => true, 'options' => $barcodeOptions],
+            ['name' => 'product_details', 'type' => 'text', 'label' => 'Product Details', 'value' => '', 'multiline' => true],
+            ['name' => 'category_id', 'type' => 'select', 'label' => 'Category', 'value' => null, 'options' => $categoryOptions, 'required' => true],
+            ['name' => 'brand_id', 'type' => 'select', 'label' => 'Brand', 'value' => null, 'options' => $brandOptions, 'required' => true],
+            ['name' => 'unit_id', 'type' => 'select', 'label' => 'Product Unit', 'value' => null, 'options' => $unitOptions, 'required' => true],
+            ['name' => 'cost', 'type' => 'number', 'label' => 'Product Cost', 'value' => '0', 'keyboard_type' => 'number', 'required' => true],
+            ['name' => 'price', 'type' => 'number', 'label' => 'Product Price', 'value' => '0', 'keyboard_type' => 'number', 'required' => true],
+            ['name' => 'wholesale_price', 'type' => 'number', 'label' => 'Wholesale Price', 'value' => '', 'keyboard_type' => 'number'],
+            ['name' => 'daily_sale_objective', 'type' => 'number', 'label' => 'Daily Sale Objective', 'value' => '', 'keyboard_type' => 'number'],
+            ['name' => 'qty', 'type' => 'number', 'label' => 'Quantity', 'value' => '0', 'keyboard_type' => 'number', 'required' => true],
             ['name' => 'alert_quantity', 'type' => 'number', 'label' => 'Alert Quantity', 'value' => '0', 'keyboard_type' => 'number'],
             ['name' => 'tax_id', 'type' => 'select', 'label' => 'Tax', 'value' => null, 'options' => $taxOptions],
             ['name' => 'tax_method', 'type' => 'select', 'label' => 'Tax Method', 'value' => '1', 'options' => [
                 ['value' => '1', 'label' => 'Exclusive'],
                 ['value' => '0', 'label' => 'Inclusive'],
             ]],
-            ['name' => 'product_details', 'type' => 'text', 'label' => 'Product Details', 'value' => '', 'multiline' => true],
+            ['name' => 'warranty', 'type' => 'number', 'label' => 'Warranty', 'value' => '', 'keyboard_type' => 'number'],
+            ['name' => 'warranty_type', 'type' => 'select', 'label' => 'Warranty Type', 'value' => 'months', 'options' => [
+                ['value' => 'days', 'label' => 'Days'],
+                ['value' => 'months', 'label' => 'Months'],
+                ['value' => 'years', 'label' => 'Years'],
+            ]],
         ];
 
         return response()->json([
@@ -438,6 +460,16 @@ class ProductController extends Controller
             'submit_url' => 'products',
             'fields' => $fields,
         ]);
+    }
+
+    /**
+     * Generate unique product code for mobile app. GET /api/products/gencode
+     */
+    public function generateCode()
+    {
+        $code = Keygen::numeric(8)->generate();
+
+        return response()->json(['code' => (string) $code]);
     }
 
     /**
@@ -454,6 +486,13 @@ class ProductController extends Controller
                     return $query->where('is_active', true);
                 }),
             ],
+            'barcode_symbology' => 'required|string|max:20',
+            'category_id' => 'required',
+            'brand_id' => 'required',
+            'unit_id' => 'required',
+            'cost' => 'required|numeric|min:0',
+            'price' => 'required|numeric|min:0',
+            'qty' => 'required|numeric|min:0',
         ]);
 
         if ($validator->fails()) {
@@ -465,8 +504,9 @@ class ProductController extends Controller
         }
 
         $allowed = [
-            'name', 'code', 'type', 'brand_id', 'category_id', 'unit_id',
-            'cost', 'price', 'qty', 'alert_quantity', 'tax_id', 'tax_method', 'product_details',
+            'name', 'code', 'type', 'barcode_symbology', 'brand_id', 'category_id', 'unit_id',
+            'cost', 'price', 'wholesale_price', 'daily_sale_objective', 'qty', 'alert_quantity',
+            'tax_id', 'tax_method', 'product_details', 'warranty', 'warranty_type',
         ];
         $data = $request->only(array_intersect(array_keys($request->all()), $allowed));
 
@@ -475,7 +515,7 @@ class ProductController extends Controller
                 $data[$key] = null;
             }
         }
-        foreach (['cost', 'price', 'qty', 'alert_quantity'] as $key) {
+        foreach (['cost', 'price', 'wholesale_price', 'daily_sale_objective', 'qty', 'alert_quantity', 'warranty'] as $key) {
             if (array_key_exists($key, $data) && $data[$key] !== null && $data[$key] !== '') {
                 $data[$key] = is_numeric($data[$key]) ? (float) $data[$key] : 0;
             }
