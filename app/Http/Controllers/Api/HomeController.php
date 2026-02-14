@@ -1049,11 +1049,10 @@ class HomeController extends Controller
             return response()->json(['success' => false, 'message' => __('db.This feature is disable for demo!')], 403);
         }
 
-        try {
-            $role = SpatieRole::findByName($lims_role->name);
-        } catch (\Exception $e) {
-            return response()->json(['success' => false, 'message' => 'Role not found in permission system'], 404);
-        }
+        $role = SpatieRole::firstOrCreate(
+            ['name' => $lims_role->name, 'guard_name' => 'web'],
+            ['name' => $lims_role->name, 'guard_name' => 'web']
+        );
 
         $permissionModels = collect($permissions)->filter()->map(function ($name) {
             return SpatiePermission::firstOrCreate(
