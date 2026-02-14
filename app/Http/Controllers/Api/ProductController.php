@@ -805,12 +805,35 @@ class ProductController extends Controller
         }
     }
 
+    /**
+     * Delete product (soft delete by marking as inactive).
+     * DELETE /api/products/{id}
+     */
     public function destroy($id)
     {
-        return response()->json([
-            'success' => false,
-            'message' => 'Not implemented yet'
-        ], 501);
+        try {
+            $product = Product::find($id);
+            if (!$product) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Product not found',
+                ], 404);
+            }
+
+            // Soft delete by marking as inactive (matching web behavior)
+            $product->is_active = false;
+            $product->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Product deleted successfully',
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to delete product: ' . $e->getMessage(),
+            ], 500);
+        }
     }
 }
 
