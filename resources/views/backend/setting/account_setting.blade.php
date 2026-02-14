@@ -2795,11 +2795,14 @@
 
     @if(!empty($lims_general_setting_data->app_key))
     var installUrl = "{{ $installUrl }}?app_key={{ $lims_general_setting_data->app_key }}";
-    var qrcode = new QRCode(document.getElementById("qrcode"), {
-        text: installUrl,
-        width: 256,
-        height: 256,
-    });
+    var qrcodeElement = document.getElementById("qrcode");
+    if (qrcodeElement) {
+        var qrcode = new QRCode(qrcodeElement, {
+            text: installUrl,
+            width: 256,
+            height: 256,
+        });
+    }
     @endif
 
     // Handle delete confirmation input
@@ -2953,41 +2956,47 @@
     $('#powertranz-integration-modal').on('hidden.bs.modal', function () {
         // Restore footer z-index when modal closes
         $('#account-settings-footer').css('z-index', '100');
-        
+
         // Remove any leftover backdrops
         $('.modal-backdrop').remove();
         $('body').removeClass('modal-open');
         $('body').css('padding-right', '');
     });
-    
+
     // Danger Zone Expandable Dropdown
-    $('#danger-zone-header').on('click', function() {
-        var content = $('#danger-zone-content');
-        var arrow = $('#danger-zone-arrow');
-        var headerText = $('#danger-zone-header-text');
-        var container = $('#danger-zone-container');
-        
-        if (content.is(':visible')) {
-            // Collapse - return to normal styling
-            content.slideUp(300);
-            arrow.css('transform', 'rotate(0deg)');
-            arrow.find('path').attr('stroke', '#6A7282');
-            headerText.css('color', 'black');
-            container.css({
-                'background': 'white',
-                'outline': '1px #E5E7EB solid'
-            });
-        } else {
-            // Expand - apply red styling
-            content.slideDown(300);
-            arrow.css('transform', 'rotate(180deg)');
-            arrow.find('path').attr('stroke', '#F14437');
-            headerText.css('color', '#F14437');
-            container.css({
-                'background': '#FDF4F3',
-                'outline': '1px #FCD0CC solid'
-            });
-        }
+    $(document).ready(function() {
+        console.log('Danger zone handler initializing...');
+        console.log('Danger zone header element:', $('#danger-zone-header').length);
+
+        $('#danger-zone-header').on('click', function() {
+            console.log('Danger zone clicked!');
+            var content = $('#danger-zone-content');
+            var arrow = $('#danger-zone-arrow');
+            var headerText = $('#danger-zone-header-text');
+            var container = $('#danger-zone-container');
+
+            if (content.is(':visible')) {
+                // Collapse - return to normal styling
+                content.slideUp(300);
+                arrow.css('transform', 'rotate(0deg)');
+                arrow.find('path').attr('stroke', '#6A7282');
+                headerText.css('color', 'black');
+                container.css({
+                    'background': 'white',
+                    'outline': '1px #E5E7EB solid'
+                });
+            } else {
+                // Expand - apply red styling
+                content.slideDown(300);
+                arrow.css('transform', 'rotate(180deg)');
+                arrow.find('path').attr('stroke', '#F14437');
+                headerText.css('color', '#F14437');
+                container.css({
+                    'background': '#FDF4F3',
+                    'outline': '1px #FCD0CC solid'
+                });
+            }
+        });
     });
 
     // Stripe Payment Methods Management
