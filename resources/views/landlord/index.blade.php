@@ -3136,10 +3136,10 @@
                                     const playBtn = document.getElementById('hero-play-button');
                                     const thumbContainer = document.getElementById('hero-thumbnail-container');
                                     const videoContainer = document.getElementById('hero-iframe-container');
-                                    const gradientFade = document.getElementById('hero-gradient-fade');
 
                                     // Function to show/enhance blur effect when image is displayed
                                     function showBlurEffect() {
+                                        const gradientFade = document.getElementById('hero-gradient-fade');
                                         if (gradientFade) {
                                             gradientFade.style.opacity = '1';
                                             gradientFade.style.height = '550px';
@@ -3150,6 +3150,7 @@
 
                                     // Function to hide/remove blur effect when video is playing
                                     function hideBlurEffect() {
+                                        const gradientFade = document.getElementById('hero-gradient-fade');
                                         if (gradientFade) {
                                             gradientFade.style.opacity = '0';
                                             gradientFade.style.height = '0px';
@@ -3158,7 +3159,7 @@
                                     }
 
                                     // Initialize: show blur effect when image is displayed (default state)
-                                    showBlurEffect();
+                                    setTimeout(showBlurEffect, 0);
 
                                     wrapper.addEventListener('mouseenter', () => {
                                         if (videoContainer.style.display === 'none') {
