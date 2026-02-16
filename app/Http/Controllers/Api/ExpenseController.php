@@ -126,6 +126,26 @@ class ExpenseController extends Controller
         }
     }
 
+    public function destroy($id)
+    {
+        try {
+            $user = Auth::user();
+            $role = Role::find($user->role_id);
+
+            if (!$role->hasPermissionTo('expenses-index')) {
+                return response()->json(['success' => false, 'message' => 'Permission denied'], 403);
+            }
+
+            $expense = Expense::findOrFail($id);
+            $expense->delete();
+
+            return response()->json(['success' => true, 'message' => 'Expense deleted successfully']);
+        } catch (\Exception $e) {
+            Log::error('Expense delete error', ['id' => $id, 'error' => $e->getMessage()]);
+            return response()->json(['success' => false, 'message' => 'Failed to delete expense'], 500);
+        }
+    }
+
     public function store(Request $request)
     {
         try {

@@ -165,4 +165,56 @@ class TaxController extends Controller
             ], 500);
         }
     }
+
+    public function update(Request $request, $id)
+    {
+        try {
+            $user = Auth::user();
+            $role = Role::find($user->role_id);
+
+            if (!$role->hasPermissionTo('tax')) {
+                return response()->json(['success' => false, 'message' => 'Permission denied'], 403);
+            }
+
+            $tax = Tax::where('is_active', true)->findOrFail($id);
+
+            $request->validate([
+                'name' => 'required|max:255|unique:taxes,name,' . $id . ',id,is_active,1',
+                'rate' => 'required|numeric|min:0|max:100',
+            ]);
+
+            $tax->update($request->only(['name', 'rate']));
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Tax updated successfully',
+                'data' => $tax->fresh()
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json(['success' => false, 'message' => 'Validation failed', 'errors' => $e->errors()], 422);
+        } catch (\Exception $e) {
+            Log::error('Tax update error', ['id' => $id, 'error' => $e->getMessage()]);
+            return response()->json(['success' => false, 'message' => 'Failed to update tax'], 500);
+        }
+    }
+
+    public function destroy($id)
+    {
+        try {
+            $user = Auth::user();
+            $role = Role::find($user->role_id);
+
+            if (!$role->hasPermissionTo('tax')) {
+                return response()->json(['success' => false, 'message' => 'Permission denied'], 403);
+            }
+
+            $tax = Tax::where('is_active', true)->findOrFail($id);
+            $tax->update(['is_active' => false]);
+
+            return response()->json(['success' => true, 'message' => 'Tax deleted successfully']);
+        } catch (\Exception $e) {
+            Log::error('Tax delete error', ['id' => $id, 'error' => $e->getMessage()]);
+            return response()->json(['success' => false, 'message' => 'Failed to delete tax'], 500);
+        }
+    }
 }

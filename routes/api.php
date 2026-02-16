@@ -470,6 +470,7 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('payroll/payroll-data', 'payrollData');
             Route::post('payroll/payroll-data', 'payrollData');
             Route::get('payroll/{id}', 'show');
+            Route::delete('payroll/{id}', 'destroy');
         });
         Route::post('payrolls', [\App\Http\Controllers\Api\PayrollController::class, 'store']);
 
@@ -503,6 +504,7 @@ Route::group(['middleware' => $middleware], function () {
             Route::post('adjustments/adjustment-data', 'adjustmentData');
             Route::get('adjustments/{id}', 'show');
             Route::post('adjustments', 'store');
+            Route::delete('adjustments/{id}', 'destroy');
         });
 
         // Coupon routes for mobile app
@@ -512,6 +514,8 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('coupons/generate-code', 'generateCode');
             Route::post('coupons', 'store');
             Route::get('coupons/{id}', 'show');
+            Route::put('coupons/{id}', 'update');
+            Route::delete('coupons/{id}', 'destroy');
         });
 
         // Return Sale routes for mobile app
@@ -535,6 +539,7 @@ Route::group(['middleware' => $middleware], function () {
             Route::post('incomes/income-data', 'incomeData');
             Route::post('incomes', 'store');
             Route::get('incomes/{id}', 'show');
+            Route::delete('incomes/{id}', 'destroy');
         });
 
         Route::get('income-categories', [App\Http\Controllers\Api\IncomeCategoryController::class, 'index']);
@@ -545,6 +550,7 @@ Route::group(['middleware' => $middleware], function () {
             Route::post('expenses/expense-data', 'expenseData');
             Route::post('expenses', 'store');
             Route::get('expenses/{id}', 'show');
+            Route::delete('expenses/{id}', 'destroy');
         });
 
         Route::get('expense-categories', [App\Http\Controllers\Api\ExpenseCategoryController::class, 'index']);
@@ -555,6 +561,7 @@ Route::group(['middleware' => $middleware], function () {
             Route::post('money-transfers/money-transfer-data', 'moneyTransferData');
             Route::post('money-transfers', 'store');
             Route::get('money-transfers/{id}', 'show');
+            Route::delete('money-transfers/{id}', 'destroy');
         });
 
         // Tax routes for mobile app
@@ -563,6 +570,8 @@ Route::group(['middleware' => $middleware], function () {
             Route::post('taxes/tax-data', 'taxData');
             Route::post('taxes', 'store');
             Route::get('taxes/{id}', 'show');
+            Route::put('taxes/{id}', 'update');
+            Route::delete('taxes/{id}', 'destroy');
         });
 
         // Account routes for mobile app (Chart of Accounts)
@@ -571,6 +580,7 @@ Route::group(['middleware' => $middleware], function () {
             Route::post('accounts/account-data', 'accountData');
             Route::get('accounts-list', 'getAccounts');
             Route::get('accounts/{id}', 'show');
+            Route::delete('accounts/{id}', 'destroy');
         });
 
         // Wallet routes for mobile app

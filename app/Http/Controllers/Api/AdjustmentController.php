@@ -234,4 +234,63 @@ class AdjustmentController extends Controller
             ], 404);
         }
     }
+
+    public function destroy($id)
+    {
+        try {
+            $user = Auth::user();
+            $role = Role::find($user->role_id);
+
+            if (!$role->hasPermissionTo('adjustment')) {
+                return response()->json(['success' => false, 'message' => 'Permission denied'], 403);
+            }
+
+            $adjustment = Adjustment::findOrFail($id);
+
+            // Reverse stock adjustments
+            $productAdjustments = ProductAdjustment::where('adjustment_id', $id)->get();
+            foreach ($productAdjustments as $pa) {
+                $product = Product::find($pa->product_id);
+                $pw = Product_Warehouse::where([
+                    ['product_id', $pa->product_id],
+                    ['warehouse_id', $adjustment->warehouse_id],
+                ])->first();
+
+                if ($product && $pw) {
+                    if ($pa->action == '+') {
+                        $product->qty -= $pa->qty;
+                        $pw->qty -= $pa->qty;
+                    } elseif ($pa->action == '-') {
+                        $product->qty += $pa->qty;
+                        $pw->qty += $pa->qty;
+                    }
+                    $product->save();
+                    $pw->save();
+                }
+
+                if ($pa->variant_id) {
+                    $variant = ProductVariant::where([
+                        ['product_id', $pa->product_id],
+                        ['variant_id', $pa->variant_id],
+                    ])->first();
+                    if ($variant) {
+                        if ($pa->action == '+') {
+                            $variant->qty -= $pa->qty;
+                        } elseif ($pa->action == '-') {
+                            $variant->qty += $pa->qty;
+                        }
+                        $variant->save();
+                    }
+                }
+            }
+
+            ProductAdjustment::where('adjustment_id', $id)->delete();
+            $adjustment->delete();
+
+            return response()->json(['success' => true, 'message' => 'Adjustment deleted successfully']);
+        } catch (\Exception $e) {
+            Log::error('Adjustment delete error', ['id' => $id, 'error' => $e->getMessage()]);
+            return response()->json(['success' => false, 'message' => 'Failed to delete adjustment'], 500);
+        }
+    }
 }

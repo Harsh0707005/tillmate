@@ -171,6 +171,35 @@ class PayrollController extends Controller
         }
     }
 
+    public function destroy($id)
+    {
+        try {
+            $user = Auth::user();
+            $role = Role::find($user->role_id);
+
+            if (!$role->hasPermissionTo('payroll')) {
+                return response()->json(['success' => false, 'message' => 'Permission denied'], 403);
+            }
+
+            $payroll = Payroll::findOrFail($id);
+
+            // Check staff access
+            $general_setting = DB::table('general_settings')->latest()->first();
+            if ($user->role_id > 2 && $general_setting && $general_setting->staff_access == 'own') {
+                if ($payroll->user_id != $user->id) {
+                    return response()->json(['success' => false, 'message' => 'You are not allowed to delete this payroll'], 403);
+                }
+            }
+
+            $payroll->delete();
+
+            return response()->json(['success' => true, 'message' => 'Payroll deleted successfully']);
+        } catch (\Exception $e) {
+            Log::error('Payroll delete error', ['id' => $id, 'error' => $e->getMessage()]);
+            return response()->json(['success' => false, 'message' => 'Failed to delete payroll'], 500);
+        }
+    }
+
     use \App\Traits\MailInfo;
 
     /**

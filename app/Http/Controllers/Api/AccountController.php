@@ -152,4 +152,29 @@ class AccountController extends Controller
             ], 500);
         }
     }
+
+    public function destroy($id)
+    {
+        try {
+            $user = Auth::user();
+            $role = Role::find($user->role_id);
+
+            if (!$role->hasPermissionTo('account-index')) {
+                return response()->json(['success' => false, 'message' => 'Permission denied'], 403);
+            }
+
+            $account = Account::where('is_active', true)->findOrFail($id);
+
+            if ($account->is_default) {
+                return response()->json(['success' => false, 'message' => 'Cannot delete the default account'], 422);
+            }
+
+            $account->update(['is_active' => false]);
+
+            return response()->json(['success' => true, 'message' => 'Account deleted successfully']);
+        } catch (\Exception $e) {
+            Log::error('Account delete error', ['id' => $id, 'error' => $e->getMessage()]);
+            return response()->json(['success' => false, 'message' => 'Failed to delete account'], 500);
+        }
+    }
 }

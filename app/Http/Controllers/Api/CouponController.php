@@ -210,4 +210,60 @@ class CouponController extends Controller
             ], 500);
         }
     }
+
+    public function update(Request $request, $id)
+    {
+        try {
+            $user = Auth::user();
+            $role = Role::find($user->role_id);
+
+            if (!$role->hasPermissionTo('coupon')) {
+                return response()->json(['success' => false, 'message' => 'Permission denied'], 403);
+            }
+
+            $coupon = Coupon::findOrFail($id);
+
+            $request->validate([
+                'code' => 'required|unique:coupons,code,' . $id,
+                'type' => 'required|in:percentage,fixed',
+                'amount' => 'required|numeric|min:0',
+                'minimum_amount' => 'nullable|numeric|min:0',
+                'quantity' => 'required|integer|min:1',
+                'expired_date' => 'required|date',
+            ]);
+
+            $coupon->update($request->only(['code', 'type', 'amount', 'minimum_amount', 'quantity', 'expired_date']));
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Coupon updated successfully',
+                'data' => $coupon->fresh()
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json(['success' => false, 'message' => 'Validation failed', 'errors' => $e->errors()], 422);
+        } catch (\Exception $e) {
+            Log::error('Coupon update error', ['id' => $id, 'error' => $e->getMessage()]);
+            return response()->json(['success' => false, 'message' => 'Failed to update coupon'], 500);
+        }
+    }
+
+    public function destroy($id)
+    {
+        try {
+            $user = Auth::user();
+            $role = Role::find($user->role_id);
+
+            if (!$role->hasPermissionTo('coupon')) {
+                return response()->json(['success' => false, 'message' => 'Permission denied'], 403);
+            }
+
+            $coupon = Coupon::findOrFail($id);
+            $coupon->update(['is_active' => false]);
+
+            return response()->json(['success' => true, 'message' => 'Coupon deleted successfully']);
+        } catch (\Exception $e) {
+            Log::error('Coupon delete error', ['id' => $id, 'error' => $e->getMessage()]);
+            return response()->json(['success' => false, 'message' => 'Failed to delete coupon'], 500);
+        }
+    }
 }

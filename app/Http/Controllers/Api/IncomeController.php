@@ -126,6 +126,26 @@ class IncomeController extends Controller
         }
     }
 
+    public function destroy($id)
+    {
+        try {
+            $user = Auth::user();
+            $role = Role::find($user->role_id);
+
+            if (!$role->hasPermissionTo('incomes-index')) {
+                return response()->json(['success' => false, 'message' => 'Permission denied'], 403);
+            }
+
+            $income = Income::findOrFail($id);
+            $income->delete();
+
+            return response()->json(['success' => true, 'message' => 'Income deleted successfully']);
+        } catch (\Exception $e) {
+            Log::error('Income delete error', ['id' => $id, 'error' => $e->getMessage()]);
+            return response()->json(['success' => false, 'message' => 'Failed to delete income'], 500);
+        }
+    }
+
     public function store(Request $request)
     {
         try {
