@@ -3157,7 +3157,7 @@
                             <div id="hero-video-wrapper" style="display: flex; width: 100%; height: 100%; padding: 8px; justify-content: center; align-items: center; flex-shrink: 0; background: rgba(123, 142, 149, 0.06); overflow: hidden; position: relative; cursor: pointer;">
                                 <div id="hero-thumbnail-container" style="position: relative; width: 100%; height: auto; transition: all 0.3s ease;">
                                     <img src="/landlord/images/landing_page_hero_dashboard_screenshot.png" alt="Tillmate Dashboard" style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: block;">
-                                    <div id="hero-play-button" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.9); width: 80px; height: 80px; background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 50%; display: flex; align-items: center; justify-content: center; opacity: 0; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); border: 1px solid rgba(255, 255, 255, 0.5);">
+                                    <div id="hero-play-button" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(1); width: 80px; height: 80px; background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 50%; display: flex; align-items: center; justify-content: center; opacity: 1; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); border: 1px solid rgba(255, 255, 255, 0.5);">
                                         <svg width="24" height="28" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-left: 4px;">
                                             <path d="M22.5 12.134C23.8333 12.9038 23.8333 14.8282 22.5 15.5981L3 26.8564C1.66667 27.6262 0 26.664 0 25.1253L0 2.60705C0 1.06837 1.66667 0.106122 3 0.875932L22.5 12.134Z" fill="#0064EB"/>
                                         </svg>
@@ -3175,14 +3175,14 @@
                                     wrapper.addEventListener('mouseenter', () => {
                                         if (videoContainer.style.display === 'none') {
                                             playBtn.style.opacity = '1';
-                                            playBtn.style.transform = 'translate(-50%, -50%) scale(1)';
+                                            playBtn.style.transform = 'translate(-50%, -50%) scale(1.1)';
                                         }
                                     });
 
                                     wrapper.addEventListener('mouseleave', () => {
                                         if (videoContainer.style.display === 'none') {
-                                            playBtn.style.opacity = '0';
-                                            playBtn.style.transform = 'translate(-50%, -50%) scale(0.9)';
+                                            playBtn.style.opacity = '1';
+                                            playBtn.style.transform = 'translate(-50%, -50%) scale(1)';
                                         }
                                     });
 
