@@ -108,7 +108,7 @@ class EmployeeController extends Controller
                                 'icon' => 'edit',
                                 'action' => [
                                     'type' => 'form',
-                                    'api_url' => '/employees/{id}/edit',
+                                    'api_url' => '/employee/{id}/edit',
                                 ],
                             ],
                             [
@@ -116,7 +116,7 @@ class EmployeeController extends Controller
                                 'icon' => 'delete',
                                 'action' => [
                                     'type' => 'delete',
-                                    'api_url' => '/employees/{id}',
+                                    'api_url' => '/employee/{id}',
                                     'confirm_message' => 'Are you sure you want to delete this employee?',
                                 ],
                             ],
@@ -300,7 +300,7 @@ class EmployeeController extends Controller
                         'value' => $employee->country,
                     ],
                 ],
-                'submit_url' => '/employees/' . $id,
+                'submit_url' => '/employee/' . $id,
                 'method' => 'PUT',
             ]);
 

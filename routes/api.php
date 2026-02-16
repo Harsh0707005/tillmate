@@ -448,6 +448,12 @@ Route::group(['middleware' => $middleware], function () {
             Route::put('employees/{id}', 'update');
             Route::delete('employees/{id}', 'destroy');
             Route::get('employees/{id}', 'show');
+
+            // Singular routes for compatibility
+            Route::get('employee/{id}/edit', 'edit');
+            Route::put('employee/{id}', 'update');
+            Route::delete('employee/{id}', 'destroy');
+            Route::get('employee/{id}', 'show');
         });
         Route::post('employees', [\App\Http\Controllers\EmployeeController::class, 'store']);
 
