@@ -460,17 +460,9 @@ Route::group(['middleware' => $middleware], function () {
         // Department routes for mobile app (CRUD)
         Route::controller(ApiDepartmentController::class)->group(function () {
             Route::get('departments', 'index');
-            Route::get('departments/department-data', 'departmentData');
-            Route::post('departments/department-data', 'departmentData');
             Route::post('departments', 'store');
             Route::put('departments/{id}', 'update');
             Route::delete('departments/{id}', 'destroy');
-            Route::get('departments/{id}/edit', 'edit');
-
-            // Singular routes for compatibility
-            Route::get('department/{id}/edit', 'edit');
-            Route::put('department/{id}', 'update');
-            Route::delete('department/{id}', 'destroy');
         });
 
         // Payroll routes for mobile app
