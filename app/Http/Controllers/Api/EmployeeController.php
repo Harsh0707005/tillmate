@@ -111,6 +111,15 @@ class EmployeeController extends Controller
                                     'api_url' => '/employees/{id}/edit',
                                 ],
                             ],
+                            [
+                                'type' => 'action',
+                                'icon' => 'delete',
+                                'action' => [
+                                    'type' => 'delete',
+                                    'api_url' => '/employees/{id}',
+                                    'confirm_message' => 'Are you sure you want to delete this employee?',
+                                ],
+                            ],
                         ],
                     ],
                 ],
@@ -370,6 +379,46 @@ class EmployeeController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to update employee'
+            ], 500);
+        }
+    }
+
+    /**
+     * Delete employee (soft delete by setting is_active to false)
+     */
+    public function destroy($id)
+    {
+        try {
+            $user = Auth::user();
+            $role = Role::find($user->role_id);
+
+            if (!$role->hasPermissionTo('employees-delete')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'You are not allowed to delete employees'
+                ], 403);
+            }
+
+            $employee = Employee::where('is_active', true)->findOrFail($id);
+
+            // Soft delete by setting is_active to false
+            $employee->update(['is_active' => false]);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Employee deleted successfully'
+            ]);
+
+        } catch (\Exception $e) {
+            Log::error('Employee delete error', [
+                'id' => $id,
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to delete employee'
             ], 500);
         }
     }
