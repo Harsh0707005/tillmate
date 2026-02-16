@@ -30,12 +30,10 @@ class EmployeeController extends Controller
                 ], 403);
             }
 
-            // Get pagination parameters
-            $page = (int) $request->input('page', 1);
-            $perPage = (int) $request->input('per_page', 20);
+            // Get DataTables parameters (mobile app uses these)
+            $start = (int) $request->input('start', 0);
+            $length = (int) $request->input('length', 10);
             $search = $request->input('search', '');
-            $sortBy = $request->input('sort_by', 'id');
-            $sortOrder = $request->input('sort_order', 'desc');
 
             // Build query
             $query = Employee::where('is_active', true);
@@ -54,24 +52,28 @@ class EmployeeController extends Controller
             $total = $query->count();
 
             // Apply sorting and pagination
-            $employees = $query->orderBy($sortBy, $sortOrder)
-                ->skip(($page - 1) * $perPage)
-                ->take($perPage)
+            $employees = $query->orderBy('id', 'desc')
+                ->skip($start)
+                ->take($length)
                 ->get();
 
             // Load department relationship
             $employees->load('department');
 
-            // Format data for mobile app
+            // Format data for mobile app (DataTables format)
             $formattedData = $employees->map(function ($employee) {
                 return [
                     'id' => $employee->id,
                     'name' => $employee->name,
                     'email' => $employee->email,
-                    'phone_number' => $employee->phone_number,
+                    'phone_number' => $employee->phone_number ?? $employee->phone,
+                    'phone' => $employee->phone_number ?? $employee->phone,
+                    'employee_id' => $employee->staff_id,
                     'staff_id' => $employee->staff_id,
                     'department_id' => $employee->department_id,
-                    'department_name' => $employee->department ? $employee->department->name : null,
+                    'department' => $employee->department ? $employee->department->name : '',
+                    'department_name' => $employee->department ? $employee->department->name : '',
+                    'designation' => '', // Add if you have this field
                     'address' => $employee->address,
                     'city' => $employee->city,
                     'country' => $employee->country,
@@ -82,17 +84,22 @@ class EmployeeController extends Controller
                 ];
             });
 
+            // Return DataTables format expected by mobile app
             return response()->json([
                 'success' => true,
-                'data' => $formattedData,
-                'pagination' => [
-                    'current_page' => $page,
-                    'per_page' => $perPage,
-                    'total' => $total,
-                    'last_page' => ceil($total / $perPage),
-                    'from' => ($page - 1) * $perPage + 1,
-                    'to' => min($page * $perPage, $total),
-                ]
+                'rows' => $formattedData,
+                'recordsTotal' => $total,
+                'recordsFiltered' => $total,
+                'title' => 'Employees',
+                'columns' => [
+                    ['name' => 'id', 'label' => 'ID', 'type' => 'text'],
+                    ['name' => 'name', 'label' => 'Name', 'type' => 'text'],
+                    ['name' => 'employee_id', 'label' => 'Employee ID', 'type' => 'text'],
+                    ['name' => 'email', 'label' => 'Email', 'type' => 'text'],
+                    ['name' => 'phone_number', 'label' => 'Phone', 'type' => 'text'],
+                    ['name' => 'department', 'label' => 'Department', 'type' => 'text'],
+                ],
+                'add_url' => '/employees/add',
             ]);
 
         } catch (\Exception $e) {
