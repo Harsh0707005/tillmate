@@ -440,19 +440,59 @@
         }
         
         /* Hero image wrapper */
-        .hero-text > div[style*="margin-top: 110px"] > div[style*="width: 1128px"] {
+        .hero-text > div[style*="margin-top: 110px"] > div[style*="max-width: 1128px"] {
             width: 100% !important;
             max-width: 100% !important;
             height: auto !important;
             border-radius: 8px !important;
-            border: none !important;
+            border-width: 4px !important;
         }
-        
-        /* Hero image inner container */
-        .hero-text > div[style*="margin-top: 110px"] > div > div[style*="padding: 8px"] {
+
+        /* Hero video wrapper */
+        #hero-video-wrapper {
             padding: 4px !important;
+            height: auto !important;
         }
-        
+
+        /* Hero thumbnail container */
+        #hero-thumbnail-container {
+            width: 100% !important;
+            height: auto !important;
+        }
+
+        /* Hero thumbnail image */
+        #hero-thumbnail-container img {
+            width: 100% !important;
+            height: auto !important;
+            display: block !important;
+        }
+
+        /* Hero play button - scale down on mobile and ensure centering */
+        #hero-play-button {
+            width: 60px !important;
+            height: 60px !important;
+            position: absolute !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+        }
+
+        #hero-play-button svg {
+            width: 18px !important;
+            height: 21px !important;
+        }
+
+        /* Hero iframe container for video */
+        #hero-iframe-container {
+            width: 100% !important;
+            aspect-ratio: 16/9 !important;
+        }
+
+        #hero-iframe-container iframe {
+            width: 100% !important;
+            height: 100% !important;
+        }
+
         /* Hero image inner column container - make width 100% on mobile */
         .hero-text > div[style*="margin-top: 110px"] > div > div > div[style*="flex-direction: column"] {
             width: 100% !important;
@@ -557,10 +597,13 @@
             bottom: 100px !important;
         }
         
-        /* Hero gradient fade */
-        .hero > div[style*="bottom: -50px"][style*="height: 350px"] {
-            height: 200px !important;
-            bottom: -30px !important;
+        /* Hero gradient fade - cover ~20% of image bottom on mobile */
+        #hero-gradient-fade {
+            height: 250px !important;
+            bottom: 0px !important;
+            background: linear-gradient(180deg, transparent 0%, rgba(249, 251, 252, 0.4) 30%, rgba(249, 251, 252, 0.75) 50%, rgba(255, 255, 255, 0.95) 70%, #FFFFFF 100%) !important;
+            display: block !important;
+            opacity: 1 !important;
         }
         
         /* ===== FEATURES SECTION MOBILE OPTIMIZATION ===== */
