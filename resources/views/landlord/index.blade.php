@@ -3142,8 +3142,9 @@
                                     function showBlurEffect() {
                                         if (gradientFade) {
                                             gradientFade.style.opacity = '1';
-                                            gradientFade.style.height = '450px';
-                                            gradientFade.style.background = 'linear-gradient(180deg, transparent 0%, rgba(249, 251, 252, 0.4) 15%, rgba(249, 251, 252, 0.8) 40%, rgba(255, 255, 255, 0.98) 70%, #FFFFFF 100%)';
+                                            gradientFade.style.height = '550px';
+                                            gradientFade.style.background = 'linear-gradient(180deg, transparent 0%, rgba(249, 251, 252, 0.5) 10%, rgba(249, 251, 252, 0.85) 30%, rgba(255, 255, 255, 0.95) 50%, rgba(255, 255, 255, 1) 70%, #FFFFFF 100%)';
+                                            gradientFade.style.display = 'block';
                                         }
                                     }
 
@@ -3152,6 +3153,7 @@
                                         if (gradientFade) {
                                             gradientFade.style.opacity = '0';
                                             gradientFade.style.height = '0px';
+                                            gradientFade.style.display = 'none';
                                         }
                                     }
 
@@ -3189,7 +3191,7 @@
             </div>
         </div>
         <!-- Smooth gradient fade at bottom of hero section -->
-        <div id="hero-gradient-fade" style="position: absolute; bottom: -50px; left: 0; right: 0; height: 350px; background: linear-gradient(180deg, transparent 0%, rgba(249, 251, 252, 0.3) 20%, rgba(249, 251, 252, 0.7) 50%, rgba(255, 255, 255, 0.95) 80%, #FFFFFF 100%); pointer-events: none; z-index: 10; transition: opacity 0.5s ease, height 0.5s ease;"></div>
+        <div id="hero-gradient-fade" style="position: absolute; bottom: -50px; left: 0; right: 0; height: 550px; background: linear-gradient(180deg, transparent 0%, rgba(249, 251, 252, 0.5) 10%, rgba(249, 251, 252, 0.85) 30%, rgba(255, 255, 255, 0.95) 50%, rgba(255, 255, 255, 1) 70%, #FFFFFF 100%); pointer-events: none; z-index: 10; transition: opacity 0.5s ease, height 0.5s ease, background 0.5s ease;"></div>
     </section>
     <section style="padding-top: 100px; margin-top: -200px; position: relative; z-index: 6; background: white; display: flex; flex-direction: column; align-items: center;">
         <!-- Features Header -->
