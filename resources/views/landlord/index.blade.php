@@ -2941,45 +2941,10 @@
                 background: transparent !important;
                 color: #042F2F !important;
             }
-            
-            /* Sticky Navbar Styles */
-            #header-middle {
-                position: sticky;
-                top: 0;
-                left: 0;
-                right: 0;
-                width: 100%;
-                z-index: 1000;
-                background: white;
-                transition: box-shadow 0.3s ease-in-out;
-            }
-            
-            #header-middle.sticky {
-                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            }
-            
-            /* Add padding to body when navbar is sticky to prevent content jump */
-            body.navbar-sticky {
-                padding-top: 0;
-            }
-            
+
             /* Smooth scrolling for anchor links */
             html {
                 scroll-behavior: smooth;
-            }
-            
-            /* Scroll offset for elements to account for sticky navbar */
-            #start-trial {
-                scroll-margin-top: 120px;
-            }
-            
-            #product, #customers, #packages, #home, #features, #demo, #testimonials, #pricing {
-                scroll-margin-top: 100px;
-            }
-            
-            /* Apply scroll margin to all section elements */
-            section[id] {
-                scroll-margin-top: 100px;
             }
             
             /* Mobile Navbar Styles */
@@ -7280,25 +7245,6 @@
                 });
             });
         });
-
-        // Sticky Navbar Scroll Behavior
-        (function() {
-            const header = document.getElementById('header-middle');
-            if (!header) return;
-            
-            window.addEventListener('scroll', function() {
-                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-                
-                // Add shadow when scrolled, remove when at top
-                if (scrollTop > 50) {
-                    header.classList.add('sticky');
-                    document.body.classList.add('navbar-sticky');
-                } else {
-                    header.classList.remove('sticky');
-                    document.body.classList.remove('navbar-sticky');
-                }
-            });
-        })();
 
         // FAQ Expand/Collapse Functionality
         (function() {

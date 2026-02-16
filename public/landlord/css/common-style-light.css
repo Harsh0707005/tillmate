@@ -319,16 +319,7 @@ a.button.style3:hover {
     position: absolute;
 }
 
-.header-middle.fixed {
-    background-color: #fff9f3;
-    box-shadow: 0 5px 10px rgba(44,44,44,0.1);
-    line-height: 60px;
-    min-height: 60px;
-    position: fixed;
-    z-index: 999;
-    top: 0;
-    width: 100vw;
-}
+/* Fixed navbar styles removed */
 
 .header-middle .logo img {
     max-height: 40px;
