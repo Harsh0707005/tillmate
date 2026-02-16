@@ -2985,7 +2985,7 @@
             /* Mobile Navbar Styles */
             @media (max-width: 991px) {
                 #header-middle .container {
-                    padding: 16px 20px !important;
+                    padding: 0px 20px !important;
                 }
                 
                 #mobile-nav {
@@ -3024,7 +3024,7 @@
             /* Desktop Navbar Styles */
             @media (min-width: 992px) {
                 #header-middle .container {
-                    padding: 24px 40px !important;
+                    padding: 0px 120px !important;
                 }
                 
                 #header-middle .d-lg-flex {
@@ -3065,7 +3065,7 @@
     @endif -->
 
     <header id="header-middle" class="header-middle">
-        <div class="container" style="display: flex; width: 100%; max-width: 1440px; padding: 24px 40px; justify-content: space-between; align-items: center;">
+        <div class="container" style="display: flex; width: 100%; max-width: 1440px; padding: 0px 120px; justify-content: space-between; align-items: center;">
             <!-- Mobile: Logo on left, Hamburger on right -->
             <div class="d-lg-none" style="display: flex; width: 100%; justify-content: space-between; align-items: center;">
                 <div class="logo">
