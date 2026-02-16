@@ -179,7 +179,7 @@ class GoogleAuthController extends Controller
             // Create the request object with all required data (mimicking the normal signup flow)
             $signupRequest = new Request([
                 'tenant' => $username,
-                'name' => $username,
+                'name' => $googleUser->getName() ?: $username,
                 'email' => $googleUser->getEmail(),
                 'password' => $randomPassword,
                 'company_name' => $username,
@@ -190,8 +190,14 @@ class GoogleAuthController extends Controller
                 'google_id' => $googleUser->getId(),
             ]);
 
+            // Skip welcome email inside createTenant; we send it explicitly after so it always runs for Google signup
+            $signupRequest->merge(['skip_welcome_email' => true]);
+
             // Create tenant using the existing createTenant method (same as regular signup)
             $this->createTenant($signupRequest);
+
+            // Always send tenant registration email for Google signup (uses superadmin email template when configured)
+            $this->sendTenantWelcomeEmail($signupRequest);
 
             // Clear session data
             Session::forget('google_signup_username');

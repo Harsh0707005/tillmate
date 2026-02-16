@@ -322,61 +322,84 @@ trait TenantInfo
         // check PaymentController@tenantCheckout function
         $message = 'Client created successfully.';
 
-        //sending welcome message to tenant using superadmin mail settings
-        // Explicitly use landlord database connection to get superadmin mail settings
+        // Send welcome email unless the caller will send it (e.g. Google signup sends after createTenant)
+        if (!$request->boolean('skip_welcome_email')) {
+            $this->sendTenantWelcomeEmail($request, $general_setting);
+        }
+    }
+
+    /**
+     * Send tenant registration/welcome email using superadmin mail settings and email template.
+     * Uses the editable template from superadmin/email-templates when active (key: tenant_create).
+     *
+     * @param  \Illuminate\Http\Request|object  $request  Must have: tenant, email, name, company_name, password (optional)
+     * @param  object|null  $general_setting  Landlord general_settings row (site_title, email). If null, fetched from cache/DB.
+     * @return void
+     */
+    public function sendTenantWelcomeEmail($request, $general_setting = null)
+    {
+        if ($general_setting === null) {
+            $general_setting = cache()->has('general_setting')
+                ? cache()->get('general_setting')
+                : DB::connection('saleprosaas_landlord')->table('general_settings')->latest()->first();
+        }
+        if (!$general_setting) {
+            \Log::warning('Welcome email not sent: general_settings not found');
+            return;
+        }
+
         $mail_setting = DB::connection('saleprosaas_landlord')
             ->table('mail_settings')
             ->latest()
             ->first();
-            
-        if ($mail_setting) {
-            // Convert stdClass to array for setMailInfo
-            $mail_setting_array = [
-                'driver' => $mail_setting->driver,
-                'host' => $mail_setting->host,
-                'port' => $mail_setting->port,
-                'from_address' => $mail_setting->from_address,
-                'from_name' => $mail_setting->from_name,
-                'username' => $mail_setting->username,
-                'password' => $mail_setting->password,
-                'encryption' => $mail_setting->encryption,
-            ];
-            
-            // Create a temporary MailSetting object for setMailInfo
-            $mailSettingObj = new MailSetting();
-            foreach ($mail_setting_array as $key => $value) {
-                $mailSettingObj->$key = $value;
-            }
-            
-            $this->setMailInfo($mailSettingObj);
-            $mail_data['email'] = $request->email;
-            $mail_data['company_name'] = $request->company_name;
-            $mail_data['superadmin_company_name'] = $general_setting->site_title;
-            $mail_data['subdomain'] = $request->tenant;
-            $mail_data['name'] = $request->name;
-            $mail_data['password'] = $request->password;
-            $mail_data['superadmin_email'] = $general_setting->email;
-            $mail_data['login_url'] = 'http://' . $request->tenant . '.' . env('CENTRAL_DOMAIN');
-            
-            try {
-                Mail::to($mail_data['email'])->send(new TenantCreate($mail_data));
-                \Log::info('Welcome email sent to new merchant', [
-                    'email' => $mail_data['email'],
-                    'subdomain' => $request->tenant,
-                    'company_name' => $request->company_name
-                ]);
-            } catch (\Exception $e) {
-                \Log::error('Failed to send welcome email to merchant', [
-                    'email' => $mail_data['email'],
-                    'subdomain' => $request->tenant,
-                    'error' => $e->getMessage()
-                ]);
-                $message = 'Client created successfully. Please setup your <a href="mail_setting">mail setting</a> to send mail.';
-            }
-        } else {
+
+        if (!$mail_setting) {
             \Log::warning('Welcome email not sent: Superadmin mail settings not configured', [
-                'email' => $request->email,
-                'subdomain' => $request->tenant
+                'email' => $request->email ?? null,
+                'subdomain' => $request->tenant ?? null,
+            ]);
+            return;
+        }
+
+        $mail_setting_array = [
+            'driver' => $mail_setting->driver,
+            'host' => $mail_setting->host,
+            'port' => $mail_setting->port,
+            'from_address' => $mail_setting->from_address,
+            'from_name' => $mail_setting->from_name,
+            'username' => $mail_setting->username,
+            'password' => $mail_setting->password,
+            'encryption' => $mail_setting->encryption,
+        ];
+        $mailSettingObj = new MailSetting();
+        foreach ($mail_setting_array as $key => $value) {
+            $mailSettingObj->$key = $value;
+        }
+        $this->setMailInfo($mailSettingObj);
+
+        $mail_data = [
+            'email' => $request->email,
+            'company_name' => $request->company_name ?? $request->tenant,
+            'superadmin_company_name' => $general_setting->site_title ?? '',
+            'subdomain' => $request->tenant,
+            'name' => $request->name ?? $request->tenant,
+            'password' => $request->password ?? '',
+            'superadmin_email' => $general_setting->email ?? '',
+            'login_url' => 'http://' . $request->tenant . '.' . env('CENTRAL_DOMAIN'),
+        ];
+
+        try {
+            Mail::to($mail_data['email'])->send(new TenantCreate($mail_data));
+            \Log::info('Welcome email sent to new merchant', [
+                'email' => $mail_data['email'],
+                'subdomain' => $request->tenant,
+                'company_name' => $mail_data['company_name'],
+            ]);
+        } catch (\Exception $e) {
+            \Log::error('Failed to send welcome email to merchant', [
+                'email' => $mail_data['email'],
+                'subdomain' => $request->tenant,
+                'error' => $e->getMessage(),
             ]);
         }
     }
