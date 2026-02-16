@@ -5000,7 +5000,7 @@
                     @endphp
                     @foreach($display_packages as $index => $package)
                     <?php 
-                        $package_features = json_decode($package->features);
+                        $package_features = json_decode($package->features, true) ?: [];
                         $is_plus = stripos(strtolower($package->name), 'plus') !== false || stripos(strtolower($package->name), 'pro') !== false;
                         $is_premium = stripos(strtolower($package->name), 'premium') !== false || stripos(strtolower($package->name), 'max') !== false;
                     ?>
@@ -5145,7 +5145,7 @@
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">POS & Sales</div>
                         </div>
                         @foreach($packages_list as $pkg)
-                        <?php $pkg_features = json_decode($pkg->features); ?>
+                        <?php $pkg_features = json_decode($pkg->features, true) ?: []; ?>
                         <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
                             @if(in_array('purchase_and_sale', $pkg_features) || in_array('pos', $pkg_features))
                             <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
@@ -5171,7 +5171,7 @@
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Inventory Management</div>
                         </div>
                         @foreach($packages_list as $pkg)
-                        <?php $pkg_features = json_decode($pkg->features); ?>
+                        <?php $pkg_features = json_decode($pkg->features, true) ?: []; ?>
                         <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
                             @if(in_array('inventory_management', $pkg_features) || in_array('product_and_categories', $pkg_features) || in_array('purchase_and_sale', $pkg_features))
                             <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
@@ -5197,7 +5197,7 @@
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Reports</div>
                         </div>
                         @foreach($packages_list as $pkg)
-                        <?php $pkg_features = json_decode($pkg->features); ?>
+                        <?php $pkg_features = json_decode($pkg->features, true) ?: []; ?>
                         <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
                             @php
                                 $has_reports = false;
@@ -5232,9 +5232,9 @@
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Digital Products (Top-ups, Gift Cards)</div>
                         </div>
                         @foreach($packages_list as $pkg)
-                        <?php $pkg_features = json_decode($pkg->features); ?>
+                        <?php $pkg_features = json_decode($pkg->features, true) ?: []; ?>
                         <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
-                            @if(in_array('delivery', $pkg_features) || in_array('digital_product', $pkg_features) || in_array('gift_card', $pkg_features))
+                            @if(in_array('digital_product', $pkg_features) || in_array('gift_card', $pkg_features))
                             <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
                                     <path d="M6.82142 10.8216L12.875 4.768C13.0178 4.62514 13.1845 4.55371 13.375 4.55371C13.5655 4.55371 13.7321 4.62514 13.875 4.768C14.0178 4.91085 14.0893 5.08062 14.0893 5.27728C14.0893 5.47395 14.0178 5.64347 13.875 5.78585L7.32142 12.3573C7.17856 12.5001 7.01189 12.5716 6.82142 12.5716C6.63094 12.5716 6.46428 12.5001 6.32142 12.3573L3.24999 9.28585C3.10713 9.143 3.03856 8.97347 3.04427 8.77728C3.04999 8.58109 3.12451 8.41133 3.26785 8.268C3.41118 8.12466 3.58094 8.05323 3.77713 8.05371C3.97332 8.05419 4.14285 8.12562 4.2857 8.268L6.82142 10.8216Z" fill="white"/>
@@ -5258,7 +5258,7 @@
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Wholesale Ordering</div>
                         </div>
                         @foreach($packages_list as $pkg)
-                        <?php $pkg_features = json_decode($pkg->features); ?>
+                        <?php $pkg_features = json_decode($pkg->features, true) ?: []; ?>
                         <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
                             @if(in_array('wholesale', $pkg_features) || in_array('wholesale_ordering', $pkg_features))
                             <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
@@ -5284,7 +5284,7 @@
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Support</div>
                         </div>
                         @foreach($packages_list as $pkg)
-                        <?php $pkg_features = json_decode($pkg->features); ?>
+                        <?php $pkg_features = json_decode($pkg->features, true) ?: []; ?>
                         <div style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word; flex-shrink: 0;">
                             @php
                                 $has_whatsapp = in_array('whatsapp_support', $pkg_features) || in_array('whatsapp', $pkg_features);
@@ -5380,7 +5380,7 @@
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">CRM tools</div>
                         </div>
                         @foreach($packages_list as $pkg)
-                        <?php $pkg_features = json_decode($pkg->features); ?>
+                        <?php $pkg_features = json_decode($pkg->features, true) ?: []; ?>
                         <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
                             @if(in_array('crm', $pkg_features) || in_array('customer', $pkg_features))
                             <div style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
@@ -5406,7 +5406,7 @@
                             <div style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">Tilly—your AI business assistant.</div>
                         </div>
                         @foreach($packages_list as $pkg)
-                        <?php $pkg_features = json_decode($pkg->features); ?>
+                        <?php $pkg_features = json_decode($pkg->features, true) ?: []; ?>
                         <div style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
                             @php
                                 $has_ai = false;
@@ -5445,7 +5445,7 @@
 
             {{-- Old pricing section - commented out --}}
             {{-- @foreach($packages as $package)
-            <?php $package_features = json_decode($package->features); ?>
+            <?php $package_features = json_decode($package->features, true) ?: []; ?>
             <div class="pricing-m d-block d-lg-none d-xl-none mb-5">
                 <div class="d-flex justify-content-between">
                     <div class="pricing-header">
