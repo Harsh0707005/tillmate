@@ -3305,7 +3305,7 @@
                     </div>
                 </div>
                 
-                <!-- Card 2 -->
+                {{-- <!-- Card 2 -->
                 <div class="testimonial-card" style="width: 336px; min-height: 283.99px; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px; border: 1px #E9EBF1 solid; padding: 32px; display: flex; flex-direction: column; justify-content: space-between;">
                     <div style="flex: 1; margin-bottom: 24px;">
                         <div style="color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word; margin-bottom: 12px;">All-in-One Tool</div>
@@ -3328,6 +3328,7 @@
                         </a>
                     </div>
                 </div>
+                --}}
                 
                 <!-- Card 3 -->
                 <div class="testimonial-card" style="width: 336px; min-height: 283.99px; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px; border: 1px #E9EBF1 solid; padding: 32px; display: flex; flex-direction: column; justify-content: space-between;">
@@ -3353,7 +3354,7 @@
                     </div>
                 </div>
                 
-                <!-- Card 4 -->
+                {{-- <!-- Card 4 -->
                 <div class="testimonial-card" style="width: 336px; min-height: 283.99px; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px; border: 1px #E9EBF1 solid; padding: 32px; display: flex; flex-direction: column; justify-content: space-between;">
                     <div style="flex: 1; margin-bottom: 24px;">
                         <div style="color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word; margin-bottom: 12px;">Wholesale Made Simple</div>
@@ -3376,6 +3377,7 @@
                         </a>
                     </div>
                 </div>
+                --}}
                 
                 <!-- Card 5 -->
                 <div class="testimonial-card" style="width: 336px; min-height: 283.99px; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px; border: 1px #E9EBF1 solid; padding: 32px; display: flex; flex-direction: column; justify-content: space-between;">
@@ -3401,7 +3403,7 @@
                     </div>
                 </div>
                 
-                <!-- Card 6 -->
+                {{-- <!-- Card 6 -->
                 <div class="testimonial-card" style="width: 336px; min-height: 283.99px; background: white; box-shadow: 0px 0px 0px 4px white; overflow: hidden; border-radius: 12px; border: 1px #E9EBF1 solid; padding: 32px; display: flex; flex-direction: column; justify-content: space-between;">
                     <div style="flex: 1; margin-bottom: 24px;">
                         <div style="color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word; margin-bottom: 12px;">Helpful AI Assistant</div>
@@ -3424,6 +3426,7 @@
                         </a>
                     </div>
                 </div>
+                --}}
             </div>
             
             <div style="z-index:100; padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex">

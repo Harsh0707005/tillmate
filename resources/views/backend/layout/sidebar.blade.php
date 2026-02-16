@@ -317,7 +317,7 @@
   <path d="M11.9583 8.99349H8.625" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M8.625 11.5911H11.9583" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
 </svg><span>Dashboard</span></div></a></li>
-            <li class="{{ $isActive('wholesale.index') ? 'active' : '' }}"><a href="{{ route('wholesale.index') }}"><div class="menu-item-content"><i class="dripicons-store" style="margin-right:0px !important;"></i><span>Wholesale</span></div></a></li>
+            {{-- <li class="{{ $isActive('wholesale.index') ? 'active' : '' }}"><a href="{{ route('wholesale.index') }}"><div class="menu-item-content"><i class="dripicons-store" style="margin-right:0px !important;"></i><span>Wholesale</span></div></a></li> --}}
             <li class="{{ $isActive('digital-items.index') ? 'active' : '' }}"><a href="{{ route('digital-items.index') }}"><div class="menu-item-content"><i class="dripicons-cart" style="margin-right:0px !important;"></i><span>Digital Items</span></div></a></li>
             <li class="menu-section-title">Core Modules</li>
             <li class="{{ $staffHrActive ? 'active' : '' }}"><a href="#staff-hr" aria-expanded="{{ $staffHrActive ? 'true' : 'false' }}" data-toggle="collapse"><div class="menu-item-content"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="11" viewBox="0 0 16 11" fill="none" style="flex-shrink: 0;">
