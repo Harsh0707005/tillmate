@@ -79,6 +79,21 @@ trait TenantInfo
                 'default' => false,
                 'permission_ids' => '99,'
             ],
+            'digital_product' => [
+                'name' => 'Digital Products (Top-ups, Gift Cards)',
+                'default' => false,
+                'permission_ids' => '99,'
+            ],
+            'gift_card' => [
+                'name' => 'Gift Cards',
+                'default' => false,
+                'permission_ids' => '99,'
+            ],
+            'inventory_management' => [
+                'name' => 'Inventory Management',
+                'default' => true,
+                'permission_ids' => ''
+            ],
             'stock_count_and_adjustment' => [
                 'name' => 'Stock Count and Adjustment',
                 'default' => false,
