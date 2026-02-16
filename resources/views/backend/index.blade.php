@@ -659,48 +659,74 @@
         min-width: 10px !important;
     }
 
-    /* Quick Setup Section Optimizations */
+    /* Quick Setup Section Optimizations - Mobile */
     #quickSetupContent {
-        padding: 15px !important;
-        margin-top: 10px !important;
+        padding: 12px !important;
+        margin-top: 8px !important;
     }
 
-    #quickSetupContent [style*="font-size: 36px"] {
-        font-size: 20px !important;
+    /* Title - was 24px on desktop, now 18px on mobile */
+    #quickSetupContent [style*="font-size: 24px"] {
+        font-size: 18px !important;
         line-height: 1.2 !important;
-        margin-bottom: 5px !important;
+        margin-bottom: 4px !important;
     }
 
-    #quickSetupContent [style*="font-size: 16px"] {
-        font-size: 13px !important;
-        line-height: 1.4 !important;
+    /* Subtitle - was 14px on desktop, now 12px on mobile */
+    #quickSetupContent [style*="font-size: 14px"] {
+        font-size: 12px !important;
+        line-height: 1.3 !important;
     }
 
-    #quickSetupContent [style*="margin-bottom: 20px"] {
+    /* Reduce margins */
+    #quickSetupContent [style*="margin-bottom: 16px"] {
         margin-bottom: 10px !important;
     }
 
-    #quickSetupCards [style*="padding: 20px"] {
-        padding: 12px !important;
+    /* Main setup card and action cards - was 14px padding, now 10px on mobile */
+    #quickSetupCards [style*="padding: 14px"] {
+        padding: 10px !important;
     }
 
-    #quickSetupCards [style*="font-size: 18px"] {
-        font-size: 15px !important;
+    /* Card titles - was 15px/16px on desktop, now 13px on mobile */
+    #quickSetupCards [style*="font-size: 15px"],
+    #quickSetupCards [style*="font-size: 16px"] {
+        font-size: 13px !important;
         line-height: 1.2 !important;
     }
 
-    #quickSetupCards [style*="font-size: 14px"] {
-        font-size: 12px !important;
+    /* Card descriptions - was 12px/13px on desktop, now 11px on mobile */
+    #quickSetupCards [style*="font-size: 12px"],
+    #quickSetupCards [style*="font-size: 13px"] {
+        font-size: 11px !important;
+        line-height: 1.3 !important;
     }
 
-    #quickSetupCards [style*="width: 48px"] {
+    /* Icon containers - was 36px/40px on desktop, now 32px on mobile */
+    #quickSetupCards [style*="width: 36px"],
+    #quickSetupCards [style*="width: 40px"] {
         width: 32px !important;
         height: 32px !important;
     }
 
+    /* SVG icons - scale to fit container */
     #quickSetupCards svg {
         width: 100% !important;
         height: 100% !important;
+    }
+
+    /* Buttons - was 34px/36px height, now 32px on mobile */
+    #quickSetupCards [style*="height: 34px"],
+    #quickSetupCards [style*="height: 36px"] {
+        height: 32px !important;
+        padding: 0 12px !important;
+        font-size: 12px !important;
+    }
+
+    /* Grid - 2 columns per row on mobile, wraps when filled */
+    #quickSetupCards > div[style*="grid-template-columns"] {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
     }
 
     /* Mobile: Stack welcome section elements vertically and full width */
@@ -1066,13 +1092,13 @@ nav.navbar .badge.notification-number {
               </div>
             </div>
             
-            <div id="quickSetupContent" style="padding: 20px; background: #303030; border-radius: 12px; margin-top: 20px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 12px; flex-wrap: wrap;">
+            <div id="quickSetupContent" style="padding: 16px; background: #303030; border-radius: 12px; margin-top: 16px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px; flex-wrap: wrap;">
                 <div style="flex: 1;">
-                  <div style="color: white; font-size: 36px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 43.2px; margin-bottom: 8px;">
+                  <div style="color: white; font-size: 24px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 28.8px; margin-bottom: 4px;">
                     Quick-start your store setup process
                   </div>
-                  <div style="color: white; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 24px;">
+                  <div style="color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 20px;">
                     Follow these actionable steps to get your store up and running
                   </div>
                 </div>
@@ -1088,11 +1114,11 @@ nav.navbar .badge.notification-number {
               
               <div id="quickSetupCards">
                 <!-- Main Setup Card -->
-                <div style="background: white; border: 1px solid #e8e8e9; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
-                  <div style="display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+                <div style="background: white; border: 1px solid #e8e8e9; border-radius: 10px; padding: 14px; margin-bottom: 14px;">
+                  <div style="display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
                     <div style="display: flex; gap: 8px; align-items: center; flex: 1;">
-                      <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                      <div style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 48 48" fill="none">
                           <mask id="path-1-inside-1_379_100874" fill="white">
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M28 10H36C38.21 10 40 11.79 40 14V40C40 42.21 38.21 44 36 44H12C9.79 44 8 42.21 8 40V14C8 11.79 9.79 10 12 10H20"/>
                           </mask>
@@ -1104,28 +1130,28 @@ nav.navbar .badge.notification-number {
                         </svg>
                       </div>
                       <div>
-                        <div style="color: #161924; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 21.6px; margin-bottom: 8px;">
+                        <div style="color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 19.2px; margin-bottom: 4px;">
                           Setup Your Store and POS
                         </div>
-                        <div style="color: #707070; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 21px;">
+                        <div style="color: #707070; font-size: 13px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 18px;">
                           You're just 3 steps away from launching your POS dashboard
                         </div>
                       </div>
                     </div>
-                    <a href="{{ route('setting.account') }}" style="height: 40px; padding: 0 20px; background: #2D71F8; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05);">
+                    <a href="{{ route('setting.account') }}" style="height: 36px; padding: 0 16px; background: #2D71F8; border-radius: 8px; color: white; font-size: 13px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0px 3px 1px rgba(16, 24, 40, 0.05);">
                       Setup Store
                     </a>
                   </div>
                 </div>
                 
                 <!-- Action Cards -->
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;">
                   <!-- Add Product Card -->
-                  <div style="background: white; border: 1px solid #e8e8e9; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 20px;">
-                    <div style="display: flex; flex-direction: column; gap: 8px;">
-                      <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
+                  <div style="background: white; border: 1px solid #e8e8e9; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px;">
+                    <div style="display: flex; flex-direction: column; gap: 6px;">
+                      <div style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; margin-bottom: 4px;">
                         @if((isset($hasProducts) && $hasProducts) || !(isset($companyNameFilled) && $companyNameFilled))
-                          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48 48" fill="none">
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M8 14V10C8 8.89543 8.89543 8 10 8H38C39.1046 8 40 8.89543 40 10V14" fill="#99A1AF"/>
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M40 14H8C6.89543 14 6 14.8954 6 16V38C6 40.2091 7.79086 42 10 42H38C40.2091 42 42 40.2091 42 38V16C42 14.8954 41.1046 14 40 14Z" fill="#D1D5DC"/>
                             <g filter="url(#filter0_d_1475_73750)">
@@ -1144,7 +1170,7 @@ nav.navbar .badge.notification-number {
                             </defs>
                           </svg>
                         @else
-                          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48 48" fill="none">
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M8 14V10C8 8.89543 8.89543 8 10 8H38C39.1046 8 40 8.89543 40 10V14" fill="#1B44DA"/>
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M40 14H8C6.89543 14 6 14.8954 6 16V38C6 40.2091 7.79086 42 10 42H38C40.2091 42 42 40.2091 42 38V16C42 14.8954 41.1046 14 40 14Z" fill="#2D71F8"/>
                             <g filter="url(#filter0_d_1475_71676)">
@@ -1164,41 +1190,41 @@ nav.navbar .badge.notification-number {
                           </svg>
                         @endif
                       </div>
-                      <div style="color: #161924; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 21.6px;">
+                      <div style="color: #161924; font-size: 15px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 18px;">
                         Add Your First Product
                       </div>
-                      <div style="color: #707070; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 21px;">
+                      <div style="color: #707070; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 16px;">
                         Add the main items you sell so you can start using the POS
                       </div>
                     </div>
                     @if(isset($hasProducts) && $hasProducts)
-                      <div style="height: 40px; padding: 0 20px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
+                      <div style="height: 34px; padding: 0 14px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
                         Completed
                       </div>
                     @elseif(isset($companyNameFilled) && $companyNameFilled)
-                      <a href="{{ url('products') }}" style="height: 40px; padding: 0 20px; background: #2D71F8; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05);">
+                      <a href="{{ url('products') }}" style="height: 34px; padding: 0 14px; background: #2D71F8; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05);">
                         Add Product
                       </a>
                     @else
-                      <div style="height: 40px; padding: 0 20px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
+                      <div style="height: 34px; padding: 0 14px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
                         Finish Setup to Continue
                       </div>
                     @endif
                   </div>
                   
                   <!-- Add Stock Card -->
-                  <div style="background: white; border: 1px solid #e8e8e9; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 20px;">
-                    <div style="display: flex; flex-direction: column; gap: 8px;">
-                      <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
+                  <div style="background: white; border: 1px solid #e8e8e9; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px;">
+                    <div style="display: flex; flex-direction: column; gap: 6px;">
+                      <div style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; margin-bottom: 4px;">
                         @if((isset($hasStock) && $hasStock) || !(isset($companyNameFilled) && $companyNameFilled))
-                          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48 48" fill="none">
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M38.2126 21.6821V32.5574C38.2126 34.0356 37.3981 35.3934 36.0937 36.0889L25.8895 41.5372C24.7127 42.1646 23.3007 42.1646 22.1239 41.5372L11.9197 36.0889C10.6153 35.3934 9.80078 34.0356 9.80078 32.5574V21.6821" fill="#D1D5DC"/>
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M18.2824 6.43905L42.4065 18.8902C43.0674 19.2313 43.4847 19.9109 43.4897 20.6547C43.4947 21.3985 43.0868 22.0837 42.4305 22.4337L33.4267 27.2357C32.267 27.8544 30.8774 27.8641 29.7092 27.2617L5.59113 14.8065C4.93015 14.4654 4.51294 13.7858 4.50786 13.0421C4.50286 12.2983 4.91083 11.6131 5.56712 11.2631L14.5709 6.46106C15.7296 5.84572 17.1164 5.8375 18.2824 6.43905Z" fill="#D1D5DC"/>
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M29.7152 6.43905L5.59113 18.8902C4.93015 19.2313 4.51294 19.9109 4.50786 20.6547C4.50286 21.3985 4.91083 22.0837 5.56712 22.4337L14.5709 27.2357C15.7306 27.8544 17.1202 27.8641 18.2884 27.2617L42.4065 14.8065C43.0674 14.4654 43.4847 13.7858 43.4897 13.0421C43.4947 12.2983 43.0868 11.6131 42.4305 11.2631L33.4267 6.46106C32.268 5.84572 30.8812 5.8375 29.7152 6.43905Z" fill="#D1D5DC"/>
                             <path d="M38.4502 16.8486L23.998 24.3125L9.54688 16.8486L23.998 9.38965L38.4502 16.8486Z" fill="#99A1AF"/>
                           </svg>
                         @else
-                          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48 48" fill="none">
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M38.2126 21.6821V32.5574C38.2126 34.0356 37.3981 35.3934 36.0937 36.0889L25.8895 41.5372C24.7127 42.1646 23.3007 42.1646 22.1239 41.5372L11.9197 36.0889C10.6153 35.3934 9.80078 34.0356 9.80078 32.5574V21.6821" fill="#2D71F8"/>
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M18.2824 6.43905L42.4065 18.8902C43.0674 19.2313 43.4847 19.9109 43.4897 20.6547C43.4947 21.3985 43.0868 22.0837 42.4305 22.4337L33.4267 27.2357C32.267 27.8544 30.8774 27.8641 29.7092 27.2617L5.59113 14.8065C4.93015 14.4654 4.51294 13.7858 4.50786 13.0421C4.50286 12.2983 4.91083 11.6131 5.56712 11.2631L14.5709 6.46106C15.7296 5.84572 17.1164 5.8375 18.2824 6.43905Z" fill="#5E9EFC"/>
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M29.7152 6.43905L5.59113 18.8902C4.93015 19.2313 4.51294 19.9109 4.50786 20.6547C4.50286 21.3985 4.91083 22.0837 5.56712 22.4337L14.5709 27.2357C15.7306 27.8544 17.1202 27.8641 18.2884 27.2617L42.4065 14.8065C43.0674 14.4654 43.4847 13.7858 43.4897 13.0421C43.4947 12.2983 43.0868 11.6131 42.4305 11.2631L33.4267 6.46106C32.268 5.84572 30.8812 5.8375 29.7152 6.43905Z" fill="#5E9EFC"/>
@@ -1206,34 +1232,34 @@ nav.navbar .badge.notification-number {
                           </svg>
                         @endif
                       </div>
-                      <div style="color: #161924; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 21.6px;">
+                      <div style="color: #161924; font-size: 15px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 18px;">
                         Add Opening Stock
                       </div>
-                      <div style="color: #707070; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 21px;">
+                      <div style="color: #707070; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 16px;">
                         Record current quantities so stock and reports stay accurate
                       </div>
                     </div>
                     @if(isset($hasStock) && $hasStock)
-                      <div style="height: 40px; padding: 0 20px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
+                      <div style="height: 34px; padding: 0 14px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
                         Completed
                       </div>
                     @elseif(isset($companyNameFilled) && $companyNameFilled)
-                      <a href="{{ route('purchases.index') }}" style="height: 40px; padding: 0 20px; background: #2D71F8; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05);">
+                      <a href="{{ route('purchases.index') }}" style="height: 34px; padding: 0 14px; background: #2D71F8; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05);">
                         Add Stock
                       </a>
                     @else
-                      <div style="height: 40px; padding: 0 20px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
+                      <div style="height: 34px; padding: 0 14px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
                         Finish Setup to Continue
                       </div>
                     @endif
                   </div>
                   
                   <!-- Add Staff Card -->
-                  <div style="background: white; border: 1px solid #e8e8e9; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 20px;">
-                    <div style="display: flex; flex-direction: column; gap: 8px;">
-                      <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
+                  <div style="background: white; border: 1px solid #e8e8e9; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px;">
+                    <div style="display: flex; flex-direction: column; gap: 6px;">
+                      <div style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; margin-bottom: 4px;">
                         @if((isset($hasStaff) && $hasStaff) || !(isset($companyNameFilled) && $companyNameFilled))
-                          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48 48" fill="none">
                             <mask id="path-1-inside-1_379_101301_gray" fill="white">
                               <path fill-rule="evenodd" clip-rule="evenodd" d="M28 10H36C38.21 10 40 11.79 40 14V40C40 42.21 38.21 44 36 44H12C9.79 44 8 42.21 8 40V14C8 11.79 9.79 10 12 10H20"/>
                             </mask>
@@ -1244,7 +1270,7 @@ nav.navbar .badge.notification-number {
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M26 16H22C20.896 16 20 14.9248 20 13.6V6.4C20 5.0752 20.896 4 22 4H26C27.104 4 28 5.0752 28 6.4V13.6C28 14.9248 27.104 16 26 16Z" fill="#D1D5DC"/>
                           </svg>
                         @else
-                          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48 48" fill="none">
                             <mask id="path-1-inside-1_379_101301" fill="white">
                               <path fill-rule="evenodd" clip-rule="evenodd" d="M28 10H36C38.21 10 40 11.79 40 14V40C40 42.21 38.21 44 36 44H12C9.79 44 8 42.21 8 40V14C8 11.79 9.79 10 12 10H20"/>
                             </mask>
@@ -1256,59 +1282,59 @@ nav.navbar .badge.notification-number {
                           </svg>
                         @endif
                       </div>
-                      <div style="color: #161924; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 21.6px;">
+                      <div style="color: #161924; font-size: 15px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 18px;">
                         Add Staff Member
                       </div>
-                      <div style="color: #707070; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 21px;">
+                      <div style="color: #707070; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 16px;">
                         Give each staff member their own PIN, role for security, and tracking
                       </div>
                     </div>
                     @if(isset($hasStaff) && $hasStaff)
-                      <div style="height: 40px; padding: 0 20px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
+                      <div style="height: 34px; padding: 0 14px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
                         Completed
                       </div>
                     @elseif(isset($companyNameFilled) && $companyNameFilled)
-                      <a href="{{ url('user') }}" style="height: 40px; padding: 0 20px; background: #2D71F8; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05);">
+                      <a href="{{ url('user') }}" style="height: 34px; padding: 0 14px; background: #2D71F8; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05);">
                         Add Staff
                       </a>
                     @else
-                      <div style="height: 40px; padding: 0 20px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
+                      <div style="height: 34px; padding: 0 14px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
                         Finish Setup to Continue
                       </div>
                     @endif
                   </div>
                   
                   <!-- Integrate Tools Card -->
-                  <div style="background: white; border: 1px solid #e8e8e9; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 20px;">
-                    <div style="display: flex; flex-direction: column; gap: 8px;">
-                      <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
+                  <div style="background: white; border: 1px solid #e8e8e9; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px;">
+                    <div style="display: flex; flex-direction: column; gap: 6px;">
+                      <div style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; margin-bottom: 4px;">
                         @if((isset($hasIntegrations) && $hasIntegrations) || !(isset($companyNameFilled) && $companyNameFilled))
-                          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48 48" fill="none">
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M40.0975 14.4992L38.648 14.8876C35.9796 15.6026 34.396 18.3455 35.111 21.0139C35.4544 22.2953 36.2927 23.3879 37.4416 24.0512C38.5905 24.7145 39.9558 24.8943 41.2373 24.5509L42.6868 24.1625L43.9814 28.9942C44.5534 31.1289 43.2866 33.3232 41.1518 33.8952L35.3538 35.4488L35.6128 36.4151C36.3278 39.0835 34.7442 41.8263 32.0758 42.5414C29.4073 43.2564 26.6645 41.6728 25.9495 39.0043L25.6905 38.038L19.8926 39.5916C17.7578 40.1636 15.5636 38.8967 14.9916 36.762L13.6969 31.9303L12.7306 32.1893C10.0622 32.9043 7.31933 31.3207 6.60432 28.6523C5.88931 25.9838 7.47288 23.241 10.1413 22.526L11.1077 22.267L9.81302 17.4354C9.24101 15.3007 10.5079 13.1064 12.6426 12.5344L18.4406 10.9808L18.1817 10.0145C17.4667 7.34605 19.0502 4.60323 21.7187 3.88822C24.3871 3.17321 27.1299 4.75678 27.845 7.42523L28.1039 8.39156L33.9018 6.83799C36.0366 6.26599 38.2309 7.53285 38.8029 9.6676L40.0975 14.4992Z" fill="#D1D5DC"/>
                           </svg>
                         @else
-                          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48 48" fill="none">
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M40.0975 14.4992L38.648 14.8876C35.9796 15.6026 34.396 18.3455 35.111 21.0139C35.4544 22.2953 36.2927 23.3879 37.4416 24.0512C38.5905 24.7145 39.9558 24.8943 41.2373 24.5509L42.6868 24.1625L43.9814 28.9942C44.5534 31.1289 43.2866 33.3232 41.1518 33.8952L35.3538 35.4488L35.6128 36.4151C36.3278 39.0835 34.7442 41.8263 32.0758 42.5414C29.4073 43.2564 26.6645 41.6728 25.9495 39.0043L25.6905 38.038L19.8926 39.5916C17.7578 40.1636 15.5636 38.8967 14.9916 36.762L13.6969 31.9303L12.7306 32.1893C10.0622 32.9043 7.31933 31.3207 6.60432 28.6523C5.88931 25.9838 7.47288 23.241 10.1413 22.526L11.1077 22.267L9.81302 17.4354C9.24101 15.3007 10.5079 13.1064 12.6426 12.5344L18.4406 10.9808L18.1817 10.0145C17.4667 7.34605 19.0502 4.60323 21.7187 3.88822C24.3871 3.17321 27.1299 4.75678 27.845 7.42523L28.1039 8.39156L33.9018 6.83799C36.0366 6.26599 38.2309 7.53285 38.8029 9.6676L40.0975 14.4992Z" fill="#2D71F8"/>
                           </svg>
                         @endif
                       </div>
-                      <div style="color: #161924; font-size: 18px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 21.6px;">
+                      <div style="color: #161924; font-size: 15px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 18px;">
                         Integrate Tools (Optional)
                       </div>
-                      <div style="color: #707070; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 21px;">
+                      <div style="color: #707070; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 16px;">
                         Connect payments and accounting to reduce manual work
                       </div>
                     </div>
                     @if(isset($hasIntegrations) && $hasIntegrations)
-                      <div style="height: 40px; padding: 0 20px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
+                      <div style="height: 34px; padding: 0 14px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
                         Completed
                       </div>
                     @elseif(isset($companyNameFilled) && $companyNameFilled)
-                      <a href="{{ url('addon-list') }}" style="height: 40px; padding: 0 20px; background: #2D71F8; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05);">
+                      <a href="{{ url('addon-list') }}" style="height: 34px; padding: 0 14px; background: #2D71F8; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0px 5px 2px rgba(16, 24, 40, 0.05);">
                         Add Integrations
                       </a>
                     @else
-                      <div style="height: 40px; padding: 0 20px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
+                      <div style="height: 34px; padding: 0 14px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
                         Finish Setup to Continue
                       </div>
                     @endif
