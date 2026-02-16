@@ -3256,10 +3256,10 @@
                     <div style="width: 120px; height: 120px; display: flex; align-items: center; justify-content: center;">
                    <img src="https://usetillmate.com/landlord/svgs/prevent_stock_outs.svg">
                     </div>
-                    <div style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
+                    <!-- <div style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
                         <div style="align-self: stretch; text-align: center; color: #292929; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">Prevent stock-outs + waste</div>
                         <div style="align-self: stretch; text-align: center; color: #7C7C7C; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Stay stocked and cut losses with smart inventory tracking.</div>
-                    </div>
+                    </div> -->
                 </div>
                 <!-- Card 2 -->
                 <div style="flex: 1 1 0; padding: 40px; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 40px; display: inline-flex">
@@ -3289,10 +3289,10 @@
                     <div style="width: 120px; height: 120px; display: flex; align-items: center; justify-content: center;">
                        <img src="https://usetillmate.com/landlord/svgs/use_ai.svg">
                     </div>
-                    <div style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
+                    <!-- <div style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
                         <div style="align-self: stretch; text-align: center; color: #292929; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">Use AI to drive daily decisions</div>
                         <div style="align-self: stretch; text-align: center; color: #7C7C7C; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Let AI guide smarter, faster business moves.</div>
-                    </div>
+                    </div> -->
                 </div>
                 <!-- Card 5 -->
                 <div class="feature-card-second-row" style="width: 373px; padding: 40px; background: #F9FBFC; overflow: hidden; border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 40px; display: inline-flex">
@@ -3558,12 +3558,12 @@
                         <div class="feature-mobile-image" data-feature="pos" style="display: none; width: 100%; height: 400px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; margin-top: 24px;">
                             <img src="{{url('/')}}/landlord/images/features_deepdive_pos.jpg" alt="Point-of-Sale" style="width: 100%; height: 100%; object-fit: cover;">
                             <!-- <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #F8FBFC 16.36%, rgba(248, 251, 252, 0.00) 100%); pointer-events: none; z-index: 1;"></div> -->
-                            <div class="feature-overlay" data-feature="pos" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
+                            <!-- <div class="feature-overlay" data-feature="pos" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
                                 <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                                     <div style="color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 34px; word-wrap: break-word">Point-of-Sale</div>
                                     <div style="color: #9A9A9A; font-size: 18px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">An intuitive checkout built to handle real-world retail.</div>
                                 </div>
-                            </div>
+                            </div> -->
                         </div>
                     </div>
 
@@ -3627,12 +3627,12 @@
                         <div class="feature-mobile-image" data-feature="payments" style="display: none; width: 100%; height: 400px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; margin-top: 24px;">
                             <img src="{{url('/')}}/landlord/images/features_deepdive_payments.jpg" alt="Payments" style="width: 100%; height: 100%; object-fit: cover;">
                             <!-- <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #F8FBFC 16.36%, rgba(248, 251, 252, 0.00) 100%); pointer-events: none; z-index: 1;"></div> -->
-                            <div class="feature-overlay" data-feature="payments" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
+                            <!-- <div class="feature-overlay" data-feature="payments" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
                                 <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                                     <div style="color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 34px; word-wrap: break-word">Payments</div>
                                     <div style="color: #9A9A9A; font-size: 18px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Accept payments anywhere—fast and secure.</div>
                                 </div>
-                            </div>
+                            </div> -->
                         </div>
                     </div>
 
@@ -3723,12 +3723,12 @@
                         <div class="feature-mobile-image" data-feature="digital-products" style="display: none; width: 100%; height: 400px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; margin-top: 24px;">
                             <img src="{{url('/')}}/landlord/images/features_deepdive_digital_products_marketplace.jpg" alt="Digital Products Marketplace" style="width: 100%; height: 100%; object-fit: cover;">
                             <!-- <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #F8FBFC 16.36%, rgba(248, 251, 252, 0.00) 100%); pointer-events: none; z-index: 1;"></div> -->
-                            <div class="feature-overlay" data-feature="digital-products" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
+                            <!-- <div class="feature-overlay" data-feature="digital-products" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
                                 <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                                     <div style="color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 34px; word-wrap: break-word">Digital Products Marketplace</div>
                                     <div style="color: #9A9A9A; font-size: 18px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Unlock instant access to a massive digital catalog.</div>
                                 </div>
-                            </div>
+                            </div> -->
                         </div>
                     </div>
 
@@ -3809,13 +3809,13 @@
                         <!-- Mobile Image Container -->
                         <div class="feature-mobile-image" data-feature="inventory" style="display: none; width: 100%; height: 400px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; margin-top: 24px;">
                             <img src="{{url('/')}}/landlord/images/features_deepdive_inventory_intelligence.jpg" alt="Inventory Intelligence" style="width: 100%; height: 100%; object-fit: cover;">
-                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #F8FBFC 16.36%, rgba(248, 251, 252, 0.00) 100%); pointer-events: none; z-index: 1;"></div>
-                            <div class="feature-overlay" data-feature="inventory" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
+                            <!-- <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #F8FBFC 16.36%, rgba(248, 251, 252, 0.00) 100%); pointer-events: none; z-index: 1;"></div> -->
+                            <!-- <div class="feature-overlay" data-feature="inventory" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
                                 <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                                     <div style="color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 34px; word-wrap: break-word">Inventory Intelligence</div>
                                     <div style="color: #9A9A9A; font-size: 18px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Stay stocked and cut losses with smart inventory tracking.</div>
                                 </div>
-                            </div>
+                            </div> -->
                         </div>
                     </div>
 
@@ -3897,12 +3897,12 @@
                         <div class="feature-mobile-image" data-feature="tilly" style="display: none; width: 100%; height: 400px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; margin-top: 24px;">
                             <img src="{{url('/')}}/landlord/images/features_deepdive_tilly.jpg" alt="AI Assistant — Tilly" style="width: 100%; height: 100%; object-fit: cover;">
                             <!-- <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #F8FBFC 16.36%, rgba(248, 251, 252, 0.00) 100%); pointer-events: none; z-index: 1;"></div> -->
-                            <div class="feature-overlay" data-feature="tilly" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
+                            <!-- <div class="feature-overlay" data-feature="tilly" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
                                 <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                                     <div style="color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 34px; word-wrap: break-word">AI Assistant — Tilly</div>
                                     <div style="color: #9A9A9A; font-size: 18px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Let AI guide smarter, faster business moves.</div>
                                 </div>
-                            </div>
+                            </div> -->
                         </div>
                     </div>
 
@@ -4055,12 +4055,12 @@
                         <div class="feature-mobile-image" data-feature="reporting" style="display: none; width: 100%; height: 400px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; margin-top: 24px;">
                             <img src="{{url('/')}}/landlord/images/features_deepdive_reporting.jpg" alt="Reporting & Insights" style="width: 100%; height: 100%; object-fit: cover;">
                             <!-- <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #F8FBFC 16.36%, rgba(248, 251, 252, 0.00) 100%); pointer-events: none; z-index: 1;"></div> -->
-                            <div class="feature-overlay" data-feature="reporting" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
+                            <!-- <div class="feature-overlay" data-feature="reporting" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
                                 <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                                     <div style="color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 34px; word-wrap: break-word">Reporting & Insights</div>
                                     <div style="color: #9A9A9A; font-size: 18px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Track smarter with real-time analytics.</div>
                                 </div>
-                            </div>
+                            </div> -->
                         </div>
                     </div>
 
@@ -4126,12 +4126,12 @@
                         <div class="feature-mobile-image" data-feature="quickbooks" style="display: none; width: 100%; height: 400px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; margin-top: 24px;">
                             <img src="{{url('/')}}/landlord/images/features_deepdive_quickbooks.png" alt="Accounting Sync — QuickBooks" style="width: 100%; height: 100%; object-fit: cover;">
                             <!-- <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #F8FBFC 16.36%, rgba(248, 251, 252, 0.00) 100%); pointer-events: none; z-index: 1;"></div> -->
-                            <div class="feature-overlay" data-feature="quickbooks" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
+                            <!-- <div class="feature-overlay" data-feature="quickbooks" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
                                 <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                                     <div style="color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 34px; word-wrap: break-word">Accounting Sync — QuickBooks</div>
                                     <div style="color: #9A9A9A; font-size: 18px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Keep books clean with automatic syncing.</div>
                                 </div>
-                            </div>
+                            </div> -->
                         </div>
                     </div>
 
@@ -4205,12 +4205,12 @@
                         <div class="feature-mobile-image" data-feature="wholesale" style="display: none; width: 100%; height: 400px; position: relative; background: #F9FBFC; overflow: hidden; border-radius: 16px; margin-top: 24px;">
                             <img src="{{url('/')}}/landlord/images/features_deepdive_wholesale.jpg" alt="Wholesale Marketplace" style="width: 100%; height: 100%; object-fit: cover;">
                             <!-- <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #F8FBFC 16.36%, rgba(248, 251, 252, 0.00) 100%); pointer-events: none; z-index: 1;"></div> -->
-                            <div class="feature-overlay" data-feature="wholesale" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
+                            <!-- <div class="feature-overlay" data-feature="wholesale" style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
                                 <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                                     <div style="color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 34px; word-wrap: break-word">Wholesale Marketplace</div>
                                     <div style="color: #9A9A9A; font-size: 18px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Reordering stock inside the app saves us hours every week.</div>
                                 </div>
-                            </div>
+                            </div> -->
                         </div>
                     </div>
 
@@ -4221,16 +4221,16 @@
                     <img id="feature-image" src="{{url('/')}}/landlord/images/features_deepdive_pos.jpg" alt="Point-of-Sale" style="width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s ease;">
                     
                     <!-- Gradient Overlay -->
-                    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #F8FBFC 16.36%, rgba(248, 251, 252, 0.00) 100%); pointer-events: none; z-index: 1;"></div>
+                    <!-- <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #F8FBFC 16.36%, rgba(248, 251, 252, 0.00) 100%); pointer-events: none; z-index: 1;"></div> -->
                     
                     <!-- Text Overlays for Each Feature -->
                     <!-- Point-of-Sale -->
-                    <div class="feature-overlay" data-feature="pos" style="position: absolute; top: 90px; left: 40px; right: 40px; z-index: 10; transition: opacity 0.3s ease; opacity: 1;">
+                    <!-- <div class="feature-overlay" data-feature="pos" style="position: absolute; top: 90px; left: 40px; right: 40px; z-index: 10; transition: opacity 0.3s ease; opacity: 1;">
                         <div style="width: 500px; max-width: 100%; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex">
                             <div style="align-self: stretch; color: #042F2F; font-size: 48px; font-family: Poppins; font-weight: 500; line-height: 57.60px; word-wrap: break-word">Point-of-Sale</div>
                             <div style="align-self: stretch; color: #9A9A9A; font-size: 28px; font-family: Instrument Sans; font-weight: 400; line-height: 36.12px; word-wrap: break-word">An intuitive checkout built to handle real-world retail.</div>
                         </div>
-                    </div>
+                    </div> -->
                     
                     <!-- Payments -->
                     <div class="feature-overlay" data-feature="payments" style="position: absolute; top: 90px; left: 40px; right: 40px; z-index: 10; transition: opacity 0.3s ease; opacity: 0;">
