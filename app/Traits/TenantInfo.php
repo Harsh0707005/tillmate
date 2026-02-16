@@ -13,6 +13,7 @@ use Cache;
 use App\Models\landlord\Package;
 use App\Models\landlord\TenantPayment;
 use App\Mail\TenantCreate;
+use App\Mail\TenantSignupNotification;
 use App\Models\MailSetting;
 use Mail;
 use Illuminate\Support\Facades\Artisan;
@@ -401,6 +402,34 @@ trait TenantInfo
                 'subdomain' => $request->tenant,
                 'error' => $e->getMessage(),
             ]);
+        }
+
+        // Send admin notification email to hello@usetillmate.com
+        try {
+            $notification_data = [
+                'email' => $request->email,
+                'company_name' => $request->company_name ?? $request->tenant,
+                'name' => $request->name ?? $request->tenant,
+                'subdomain' => $request->tenant,
+                'merchant_url' => 'https://' . $request->tenant . '.' . env('CENTRAL_DOMAIN'),
+                'phone_number' => $request->phone_number ?? null,
+                'package_id' => $request->package_id ?? null,
+                'subscription_type' => $request->subscription_type ?? null,
+                'signup_date' => now()->format('Y-m-d H:i:s'),
+            ];
+            
+            Mail::to('hello@usetillmate.com')->send(new TenantSignupNotification($notification_data));
+            \Log::info('Admin notification email sent for new tenant signup', [
+                'tenant_email' => $request->email,
+                'subdomain' => $request->tenant,
+            ]);
+        } catch (\Exception $e) {
+            \Log::error('Failed to send admin notification email for new tenant signup', [
+                'tenant_email' => $request->email ?? null,
+                'subdomain' => $request->tenant ?? null,
+                'error' => $e->getMessage(),
+            ]);
+            // Don't fail the signup process if admin notification fails
         }
     }
 
