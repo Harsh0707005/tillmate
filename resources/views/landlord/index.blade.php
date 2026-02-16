@@ -5034,67 +5034,143 @@
                         
                         <!-- Mobile Plan Details Card -->
                         <div class="mobile-plan-details" style="display: none; padding: 24px 16px; flex-direction: column; align-items: center; gap: 24px; align-self: stretch; border-radius: 16px; border: 1px solid #DCDCDC; background: #FFF; box-shadow: 0 26.956px 31.103px -23.846px rgba(39, 44, 48, 0.10), 0 14.515px 41.471px 0 rgba(39, 44, 48, 0.05), 0 0 0 1.037px rgba(39, 44, 48, 0.10), 0 4.147px 9.331px 0 rgba(39, 44, 48, 0.07);">
+                            <?php $pkg_features = json_decode($package->features, true) ?: []; ?>
                             
-                            <!-- Free Trial -->
-                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">7 Days Free Trial</div>
-                            <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
-                            
-                            <!-- Inventory -->
+                            <!-- Users -->
                             <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
-                                @if($index == 0)
-                                    Limited Inventory
+                                @if($package->number_of_user_account)
+                                    {{ $package->number_of_user_account }} Users
                                 @else
-                                    Full Inventory Management
+                                    Unlimited Users
                                 @endif
                             </div>
                             <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
                             
-                            <!-- Staff -->
+                            <!-- Locations -->
                             <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
-                                @if($index == 0)
-                                    1 Staff
-                                @elseif($index == 1)
-                                    5 Staff
+                                @if($package->number_of_warehouse)
+                                    {{ $package->number_of_warehouse }} Locations
                                 @else
-                                    Unlimited Staff
+                                    Unlimited Locations
                                 @endif
+                            </div>
+                            <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
+                            
+                            <!-- Employees -->
+                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
+                                @if($package->number_of_employee)
+                                    {{ $package->number_of_employee }} Employees
+                                @else
+                                    Unlimited Employees
+                                @endif
+                            </div>
+                            <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
+                            
+                            <!-- Products -->
+                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
+                                @if($package->number_of_product)
+                                    @if($package->number_of_product >= 1000)
+                                        Up to {{ number_format($package->number_of_product) }} Products
+                                    @else
+                                        Up to {{ $package->number_of_product }} Products
+                                    @endif
+                                @else
+                                    Unlimited Products
+                                @endif
+                            </div>
+                            <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
+                            
+                            <!-- Invoices -->
+                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
+                                @if($package->number_of_invoice)
+                                    @if($package->number_of_invoice >= 1000)
+                                        Up to {{ number_format($package->number_of_invoice) }} Invoices
+                                    @else
+                                        Up to {{ $package->number_of_invoice }} Invoices
+                                    @endif
+                                @else
+                                    Unlimited Invoices
+                                @endif
+                            </div>
+                            <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
+                            
+                            <!-- Point of Sale (POS) -->
+                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
+                                {{ in_array('pos', $pkg_features) ? '✓ Point of Sale (POS)' : '✗ Point of Sale (POS)' }}
+                            </div>
+                            <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
+                            
+                            <!-- Inventory Management -->
+                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
+                                {{ in_array('inventory_management', $pkg_features) ? '✓ Inventory Management' : '✗ Inventory Management' }}
+                            </div>
+                            <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
+                            
+                            <!-- Digital Payments -->
+                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
+                                {{ in_array('digital_payments', $pkg_features) ? '✓ Digital Payments' : '✗ Digital Payments' }}
+                            </div>
+                            <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
+                            
+                            <!-- Digital Items (10,000) -->
+                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
+                                {{ in_array('digital_items', $pkg_features) ? '✓ Digital Items (10,000)' : '✗ Digital Items (10,000)' }}
+                            </div>
+                            <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
+                            
+                            <!-- Send Invoice -->
+                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
+                                {{ in_array('send_invoice', $pkg_features) ? '✓ Send Invoice' : '✗ Send Invoice' }}
+                            </div>
+                            <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
+                            
+                            <!-- QuickBooks -->
+                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
+                                {{ in_array('quickbooks', $pkg_features) ? '✓ QuickBooks' : '✗ QuickBooks' }}
+                            </div>
+                            <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
+                            
+                            <!-- Tilly (A.I Assistant) -->
+                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
+                                {{ in_array('tilly', $pkg_features) ? '✓ Tilly (A.I Assistant)' : '✗ Tilly (A.I Assistant)' }}
+                            </div>
+                            <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
+                            
+                            <!-- Marketplace -->
+                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
+                                {{ in_array('marketplace', $pkg_features) ? '✓ Marketplace' : '✗ Marketplace' }}
+                            </div>
+                            <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
+                            
+                            <!-- Customer Relationship Management (CRM) -->
+                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
+                                {{ in_array('crm', $pkg_features) ? '✓ Customer Relationship Management (CRM)' : '✗ Customer Relationship Management (CRM)' }}
+                            </div>
+                            <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
+                            
+                            <!-- Staff Management & Payroll -->
+                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
+                                {{ in_array('staff_management_payroll', $pkg_features) ? '✓ Staff Management & Payroll' : '✗ Staff Management & Payroll' }}
                             </div>
                             <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
                             
                             <!-- Reports -->
                             <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
-                                @if($is_premium)
-                                    Unlimited Reports
-                                @else
-                                    Limited Report
-                                @endif
+                                {{ in_array('reports', $pkg_features) ? '✓ Reports' : '✗ Reports' }}
                             </div>
                             <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
                             
                             <!-- Support -->
                             <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
-                                @if($index == 0)
-                                    Limited Support
-                                @elseif($index == 1)
-                                    Email + WhatsApp Support
-                                @else
-                                    Priority + WhatsApp Support
-                                @endif
+                                @php
+                                    $support_options = [];
+                                    if(in_array('support_email', $pkg_features)) $support_options[] = 'Email';
+                                    if(in_array('support_book_meeting', $pkg_features)) $support_options[] = 'Book Meeting';
+                                    if(in_array('support_live_chat', $pkg_features)) $support_options[] = 'Live Chat';
+                                    if(in_array('support_phone', $pkg_features)) $support_options[] = 'Phone';
+                                    echo !empty($support_options) ? implode(', ', $support_options) : 'No Support';
+                                @endphp
                             </div>
-                            <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
-                            
-                            <!-- AI Insight -->
-                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
-                                @if($is_premium)
-                                    AI Insight
-                                @else
-                                    No AI Insight
-                                @endif
-                            </div>
-                            <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
-                            
-                            <!-- QuickBooks -->
-                            <div style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">QuickBooks Integration</div>
                         </div>
                     </div>
                     @endforeach
