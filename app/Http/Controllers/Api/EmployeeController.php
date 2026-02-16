@@ -98,6 +98,21 @@ class EmployeeController extends Controller
                     ['name' => 'email', 'label' => 'Email', 'type' => 'text'],
                     ['name' => 'phone_number', 'label' => 'Phone', 'type' => 'text'],
                     ['name' => 'department', 'label' => 'Department', 'type' => 'text'],
+                    [
+                        'name' => 'options',
+                        'label' => 'Actions',
+                        'type' => 'row',
+                        'children' => [
+                            [
+                                'type' => 'action',
+                                'icon' => 'edit',
+                                'action' => [
+                                    'type' => 'form',
+                                    'api_url' => '/employees/{id}/edit',
+                                ],
+                            ],
+                        ],
+                    ],
                 ],
                 'add_url' => '/employees/add',
             ]);
@@ -163,6 +178,199 @@ class EmployeeController extends Controller
                 'success' => false,
                 'message' => 'Employee not found'
             ], 404);
+        }
+    }
+
+    /**
+     * Get employee edit form data
+     */
+    public function edit($id)
+    {
+        try {
+            $user = Auth::user();
+            $role = Role::find($user->role_id);
+
+            if (!$role->hasPermissionTo('employees-edit')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'You are not allowed to edit employees'
+                ], 403);
+            }
+
+            $employee = Employee::with('department')->where('is_active', true)->findOrFail($id);
+
+            // Get departments for dropdown
+            $departments = Department::where('is_active', true)
+                ->select('id', 'name')
+                ->orderBy('name')
+                ->get();
+
+            // Get roles for dropdown
+            $roles = Role::where('is_active', true)
+                ->select('id', 'name')
+                ->orderBy('name')
+                ->get();
+
+            return response()->json([
+                'success' => true,
+                'title' => 'Edit Employee',
+                'data' => [
+                    'id' => $employee->id,
+                    'name' => $employee->name,
+                    'email' => $employee->email,
+                    'phone_number' => $employee->phone_number,
+                    'staff_id' => $employee->staff_id,
+                    'department_id' => $employee->department_id,
+                    'address' => $employee->address,
+                    'city' => $employee->city,
+                    'country' => $employee->country,
+                    'image' => $employee->image ? url('images/employee/' . $employee->image) : null,
+                    'is_active' => $employee->is_active,
+                ],
+                'fields' => [
+                    [
+                        'name' => 'name',
+                        'label' => 'Employee Name',
+                        'type' => 'text',
+                        'required' => true,
+                        'value' => $employee->name,
+                    ],
+                    [
+                        'name' => 'email',
+                        'label' => 'Email',
+                        'type' => 'email',
+                        'required' => true,
+                        'value' => $employee->email,
+                    ],
+                    [
+                        'name' => 'phone_number',
+                        'label' => 'Phone Number',
+                        'type' => 'text',
+                        'required' => false,
+                        'value' => $employee->phone_number,
+                    ],
+                    [
+                        'name' => 'staff_id',
+                        'label' => 'Employee ID',
+                        'type' => 'text',
+                        'required' => false,
+                        'value' => $employee->staff_id,
+                    ],
+                    [
+                        'name' => 'department_id',
+                        'label' => 'Department',
+                        'type' => 'select',
+                        'required' => false,
+                        'value' => $employee->department_id,
+                        'options' => $departments->map(function ($dept) {
+                            return [
+                                'value' => $dept->id,
+                                'label' => $dept->name,
+                            ];
+                        }),
+                    ],
+                    [
+                        'name' => 'address',
+                        'label' => 'Address',
+                        'type' => 'textarea',
+                        'required' => false,
+                        'value' => $employee->address,
+                    ],
+                    [
+                        'name' => 'city',
+                        'label' => 'City',
+                        'type' => 'text',
+                        'required' => false,
+                        'value' => $employee->city,
+                    ],
+                    [
+                        'name' => 'country',
+                        'label' => 'Country',
+                        'type' => 'text',
+                        'required' => false,
+                        'value' => $employee->country,
+                    ],
+                ],
+                'submit_url' => '/employees/' . $id,
+                'method' => 'PUT',
+            ]);
+
+        } catch (\Exception $e) {
+            Log::error('Employee edit error', [
+                'id' => $id,
+                'error' => $e->getMessage()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Employee not found'
+            ], 404);
+        }
+    }
+
+    /**
+     * Update employee
+     */
+    public function update(Request $request, $id)
+    {
+        try {
+            $user = Auth::user();
+            $role = Role::find($user->role_id);
+
+            if (!$role->hasPermissionTo('employees-edit')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'You are not allowed to edit employees'
+                ], 403);
+            }
+
+            $employee = Employee::where('is_active', true)->findOrFail($id);
+
+            // Validate input
+            $validated = $request->validate([
+                'name' => 'required|string|max:255',
+                'email' => 'required|email|unique:employees,email,' . $id,
+                'phone_number' => 'nullable|string|max:20',
+                'staff_id' => 'nullable|string|max:50',
+                'department_id' => 'nullable|exists:departments,id',
+                'address' => 'nullable|string',
+                'city' => 'nullable|string|max:100',
+                'country' => 'nullable|string|max:100',
+            ]);
+
+            // Update employee
+            $employee->update($validated);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Employee updated successfully',
+                'data' => [
+                    'id' => $employee->id,
+                    'name' => $employee->name,
+                    'email' => $employee->email,
+                    'phone_number' => $employee->phone_number,
+                    'staff_id' => $employee->staff_id,
+                    'department_id' => $employee->department_id,
+                ]
+            ]);
+
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Validation failed',
+                'errors' => $e->errors()
+            ], 422);
+        } catch (\Exception $e) {
+            Log::error('Employee update error', [
+                'id' => $id,
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to update employee'
+            ], 500);
         }
     }
 

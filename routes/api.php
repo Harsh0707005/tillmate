@@ -444,6 +444,8 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('employees/roles', 'getRoles');
             Route::get('employees/warehouses', 'getWarehouses');
             Route::get('employees/billers', 'getBillers');
+            Route::get('employees/{id}/edit', 'edit');
+            Route::put('employees/{id}', 'update');
             Route::get('employees/{id}', 'show');
         });
         Route::post('employees', [\App\Http\Controllers\EmployeeController::class, 'store']);
