@@ -320,6 +320,7 @@ a.button.style3:hover {
 }
 
 .header-middle.fixed {
+    display:none;
     background-color: #fff9f3;
     box-shadow: 0 5px 10px rgba(44,44,44,0.1);
     line-height: 60px;
