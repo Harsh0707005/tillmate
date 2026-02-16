@@ -34,115 +34,82 @@ trait TenantInfo
     public function features()
     {
         $features = [
-            'product_and_categories' => [
-                'name' => 'Product and Categories',
-                'default' => true,
+            'pos' => [
+                'name' => 'Point of Sale (POS)',
+                'default' => false,
                 'permission_ids' => ''
-            ],
-            'purchase_and_sale' => [
-                'name' => 'Purchase and Sale',
-                'default' => true,
-                'permission_ids' => ''
-            ],
-            'sale_return' => [
-                'name' => 'Sale Return',
-                'default' => false,
-                'permission_ids' => '24,25,26,27,'
-            ],
-            'purchase_return' => [
-                'name' => 'Purchase Return',
-                'default' => false,
-                'permission_ids' => '63,64,65,66,'
-            ],
-            'expense' => [
-                'name' => 'Expense',
-                'default' => false,
-                'permission_ids' => '55,56,57,58,'
-            ],
-            'income' => [
-                'name' => 'Income',
-                'default' => false,
-                'permission_ids' => '127,128,129,130,'
-            ],
-            'transfer' => [
-                'name' => 'Stock Transfer',
-                'default' => false,
-                'permission_ids' => '20,21,22,23,'
-            ],
-            'quotation' => [
-                'name' => 'Quotation',
-                'default' => false,
-                'permission_ids' => '16,17,18,19,'
-            ],
-            'delivery' => [
-                'name' => 'Product Delivery',
-                'default' => false,
-                'permission_ids' => '99,'
-            ],
-            'digital_product' => [
-                'name' => 'Digital Products (Top-ups, Gift Cards)',
-                'default' => false,
-                'permission_ids' => '99,'
-            ],
-            'gift_card' => [
-                'name' => 'Gift Cards',
-                'default' => false,
-                'permission_ids' => '99,'
             ],
             'inventory_management' => [
                 'name' => 'Inventory Management',
-                'default' => true,
+                'default' => false,
                 'permission_ids' => ''
             ],
-            'stock_count_and_adjustment' => [
-                'name' => 'Stock Count and Adjustment',
+            'digital_payments' => [
+                'name' => 'Digital Payments',
                 'default' => false,
-                'permission_ids' => '78,79,'
+                'permission_ids' => ''
             ],
-            'report' => [
-                'name' => 'Report',
+            'digital_items' => [
+                'name' => 'Digital Items (10,000)',
                 'default' => false,
-                'permission_ids' => '36,37,38,39,40,45,46,47,48,49,50,51,52,53,54,77,90,112,122,123,125,132,'
+                'permission_ids' => ''
             ],
-            'hrm' => [
-                'name' => 'HRM',
+            'send_invoice' => [
+                'name' => 'Send Invoice',
                 'default' => false,
-                'permission_ids' => '62,70,71,72,73,74,75,76,89,'
+                'permission_ids' => ''
             ],
-            'accounting' => [
-                'name' => 'Accounting',
+            'quickbooks' => [
+                'name' => 'QuickBooks',
                 'default' => false,
-                'permission_ids' => '67,68,69,97,'
+                'permission_ids' => ''
+            ],
+            'tilly' => [
+                'name' => 'Tilly (A.I Assistant)',
+                'default' => false,
+                'permission_ids' => ''
+            ],
+            'marketplace' => [
+                'name' => 'Marketplace',
+                'default' => false,
+                'permission_ids' => ''
+            ],
+            'crm' => [
+                'name' => 'Customer Relationship Management (CRM)',
+                'default' => false,
+                'permission_ids' => ''
+            ],
+            'staff_management_payroll' => [
+                'name' => 'Staff Management & Payroll',
+                'default' => false,
+                'permission_ids' => ''
+            ],
+            'reports' => [
+                'name' => 'Reports',
+                'default' => false,
+                'permission_ids' => ''
+            ],
+            'support_email' => [
+                'name' => 'Support: Email',
+                'default' => false,
+                'permission_ids' => ''
+            ],
+            'support_book_meeting' => [
+                'name' => 'Support: Book Meeting',
+                'default' => false,
+                'permission_ids' => ''
+            ],
+            'support_live_chat' => [
+                'name' => 'Support: Live Chat',
+                'default' => false,
+                'permission_ids' => ''
+            ],
+            'support_phone' => [
+                'name' => 'Support: Phone',
+                'default' => false,
+                'permission_ids' => ''
             ]
         ];
-        if(file_exists(base_path('Modules/Manufacturing'))){
-            $features['manufacturing'] = [
-                'name' => 'Manufacturing',
-                'default' => false,
-                'permission_ids' => '136,'
-            ];
-        }
-        if(file_exists(base_path('Modules/Ecommerce'))) {
-            $features['ecommerce'] = [
-                'name' => 'Ecommerce',
-                'default' => false,
-                'permission_ids' => '136,'
-            ];
-        }
-        if(file_exists(base_path('Modules/Woocommerce'))){
-            $features['woocommerce'] = [
-                'name' => 'Woocommerce',
-                'default' => false,
-                'permission_ids' => '136,'
-            ];
-        }
-        if(file_exists(base_path('Modules/Restaurant'))){
-            $features['restaurant'] = [
-                'name' => 'Restaurant',
-                'default' => false,
-                'permission_ids' => '136,'
-            ];
-        }
 
         return $features;
     }

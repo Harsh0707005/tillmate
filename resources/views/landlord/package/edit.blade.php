@@ -70,38 +70,61 @@
                                 </div>
                                 <div class="col-md-12">
                                     <hr>
-                                    <h5>Package Limits</h5>
-                                </div>
-                                <div class="col-md-3 form-group">
-                                	<label>{{trans('file.Number of Warehouses')}}</label>
-                                    <input type="number" name="number_of_warehouse" class="form-control" value="{{$packageData->number_of_warehouse}}" required>
-                                    <p>0 = {{trans('file.Infinity')}}</p>
+                                    <h5>Package Limits (Numbered Inputs)</h5>
                                 </div>
                                 <div class="col-md-2 form-group">
-                                	<label>{{trans('file.Number of Products')}}</label>
-                                    <input type="number" name="number_of_product" class="form-control" value="{{$packageData->number_of_product}}" required>
-                                    <p>0 = {{trans('file.Infinity')}}</p>
-                                </div>
-                                <div class="col-md-2 form-group">
-                                	<label>{{trans('file.Number of Invoices')}}</label>
-                                    <input type="number" name="number_of_invoice" class="form-control" value="{{$packageData->number_of_invoice}}" required>
-                                    <p>0 = {{trans('file.Infinity')}}</p>
-                                </div>
-                                <div class="col-md-3 form-group">
-                                	<label>{{trans('file.Number of User Account')}}</label>
+                                	<label>Users</label>
                                     <input type="number" name="number_of_user_account" class="form-control" value="{{$packageData->number_of_user_account}}" required>
-                                    <p>0 = {{trans('file.Infinity')}}</p>
+                                    <p class="text-muted small">0 = {{trans('file.Unlimited')}}</p>
                                 </div>
                                 <div class="col-md-2 form-group">
-                                	<label>{{trans('file.Number of Employees')}}</label>
+                                	<label>Locations</label>
+                                    <input type="number" name="number_of_warehouse" class="form-control" value="{{$packageData->number_of_warehouse}}" required>
+                                    <p class="text-muted small">0 = {{trans('file.Unlimited')}}</p>
+                                </div>
+                                <div class="col-md-2 form-group">
+                                	<label>Employees</label>
                                     <input type="number" name="number_of_employee" class="form-control" value="{{$packageData->number_of_employee}}" required>
-                                    <p>0 = {{trans('file.Infinity')}}</p>
+                                    <p class="text-muted small">0 = {{trans('file.Unlimited')}}</p>
+                                </div>
+                                <div class="col-md-2 form-group">
+                                	<label>Products</label>
+                                    <input type="number" name="number_of_product" class="form-control" value="{{$packageData->number_of_product}}" required>
+                                    <p class="text-muted small">0 = {{trans('file.Unlimited')}}</p>
+                                </div>
+                                <div class="col-md-2 form-group">
+                                	<label>Invoices</label>
+                                    <input type="number" name="number_of_invoice" class="form-control" value="{{$packageData->number_of_invoice}}" required>
+                                    <p class="text-muted small">0 = {{trans('file.Unlimited')}}</p>
+                                </div>
+                                <div class="col-md-12">
+                                    <hr>
+                                    <h5>Features (Boolean Checkmarks)</h5>
                                 </div>
                                 <div class="col-md-6 form-group">
-                                    <label>{{trans('file.Features')}}</label>
+                                    <label>Features</label>
+                                    <?php 
+                                        $package_features = json_decode($packageData->features, true) ?: [];
+                                        $boolean_features = ['pos', 'inventory_management', 'digital_payments', 'digital_items', 'send_invoice', 'quickbooks', 'tilly', 'marketplace', 'crm', 'staff_management_payroll', 'reports'];
+                                    ?>
                                     <ul style="list-style-type: none; margin-left: -30px;">
                                         @foreach ($features as $key => $feature)
-                                        <li><input type="checkbox" class="features" name="features[]" value="{{ $key }}" {{ $feature['default'] ? 'checked disabled' : (in_array($key, json_decode($packageData->features)) ? 'checked' : '') }}>&nbsp; {{$feature['name']}}</li>
+                                            @if(in_array($key, $boolean_features))
+                                            <li><input type="checkbox" class="features" name="features[]" value="{{ $key }}" {{ in_array($key, $package_features) ? 'checked' : '' }}>&nbsp; {{$feature['name']}}</li>
+                                            @endif
+                                        @endforeach
+                                    </ul>
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label>Support Options</label>
+                                    <?php 
+                                        $support_features = ['support_email', 'support_book_meeting', 'support_live_chat', 'support_phone'];
+                                    ?>
+                                    <ul style="list-style-type: none; margin-left: -30px;">
+                                        @foreach ($features as $key => $feature)
+                                            @if(in_array($key, $support_features))
+                                            <li><input type="checkbox" class="features" name="features[]" value="{{ $key }}" {{ in_array($key, $package_features) ? 'checked' : '' }}>&nbsp; {{str_replace('Support: ', '', $feature['name'])}}</li>
+                                            @endif
                                         @endforeach
                                     </ul>
                                 </div>
