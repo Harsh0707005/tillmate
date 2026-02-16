@@ -361,17 +361,17 @@
             width: 300px !important;
             height: auto !important;
         }
-        
+
         /* ===== HERO SECTION MOBILE OPTIMIZATION ===== */
         .hero {
             min-height: auto !important;
-            padding-top: 40px !important;
+            padding-top: 100px !important;
             padding-left: 20px !important;
             padding-right: 20px !important;
             padding-bottom: 40px !important;
             border-radius: 16px !important;
         }
-        
+
         /* Hero container - make responsive */
         .hero > div[style*="width: 1392px"] {
             width: 100% !important;
@@ -379,7 +379,7 @@
             padding-left: 0 !important;
             padding-right: 0 !important;
         }
-        
+
         /* Hero text container - make responsive */
         .hero-text {
             height: auto !important;
