@@ -9,6 +9,7 @@ use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
 use Cache;
 use DB;
+use App\Models\User;
 
 
 class LoginController extends Controller
@@ -98,7 +99,25 @@ class LoginController extends Controller
             return redirect()->intended('/dashboard');
         }
         else {
-            return redirect()->route('login')->with('error', __('db.Username And Password Are Wrong.'));
+            // Check if user exists with this email and might be a Google login account
+            $errorMessage = __('db.Username And Password Are Wrong.');
+            
+            // If login was attempted with an email, check if user exists
+            if ($fieldType === 'email') {
+                $user = User::where('email', $input['name'])
+                    ->where('is_active', true)
+                    ->where('is_deleted', false)
+                    ->first();
+                
+                if ($user) {
+                    // User exists with this email - suggest Google login as alternative
+                    // Note: This message appears when password login fails and user exists
+                    // It helps users who signed up with Google to use the correct login method
+                    $errorMessage = 'If you signed up with Google, please use the "Sign in with Google" button to log in. Otherwise, please check your password and try again.';
+                }
+            }
+            
+            return redirect()->route('login')->with('error', $errorMessage);
         }
     }
 
