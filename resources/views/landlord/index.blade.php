@@ -3171,6 +3171,27 @@
                                     const playBtn = document.getElementById('hero-play-button');
                                     const thumbContainer = document.getElementById('hero-thumbnail-container');
                                     const videoContainer = document.getElementById('hero-iframe-container');
+                                    const gradientFade = document.getElementById('hero-gradient-fade');
+
+                                    // Function to show/enhance blur effect when image is displayed
+                                    function showBlurEffect() {
+                                        if (gradientFade) {
+                                            gradientFade.style.opacity = '1';
+                                            gradientFade.style.height = '450px';
+                                            gradientFade.style.background = 'linear-gradient(180deg, transparent 0%, rgba(249, 251, 252, 0.4) 15%, rgba(249, 251, 252, 0.8) 40%, rgba(255, 255, 255, 0.98) 70%, #FFFFFF 100%)';
+                                        }
+                                    }
+
+                                    // Function to hide/remove blur effect when video is playing
+                                    function hideBlurEffect() {
+                                        if (gradientFade) {
+                                            gradientFade.style.opacity = '0';
+                                            gradientFade.style.height = '0px';
+                                        }
+                                    }
+
+                                    // Initialize: show blur effect when image is displayed (default state)
+                                    showBlurEffect();
 
                                     wrapper.addEventListener('mouseenter', () => {
                                         if (videoContainer.style.display === 'none') {
@@ -3192,6 +3213,8 @@
                                             videoContainer.style.display = 'block';
                                             videoContainer.innerHTML = '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/qQfab0B90e0?si=P8w_hZn9AWTE8PfV&controls=0&autoplay=1&rel=0&modestbranding=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="border-radius: 8px;"></iframe>';
                                             wrapper.style.cursor = 'default';
+                                            // Remove blur effect when video starts playing
+                                            hideBlurEffect();
                                         }
                                     });
                                 })();
@@ -3201,7 +3224,7 @@
             </div>
         </div>
         <!-- Smooth gradient fade at bottom of hero section -->
-        <div style="position: absolute; bottom: -50px; left: 0; right: 0; height: 350px; background: linear-gradient(180deg, transparent 0%, rgba(249, 251, 252, 0.3) 20%, rgba(249, 251, 252, 0.7) 50%, rgba(255, 255, 255, 0.95) 80%, #FFFFFF 100%); pointer-events: none; z-index: 10;"></div>
+        <div id="hero-gradient-fade" style="position: absolute; bottom: -50px; left: 0; right: 0; height: 350px; background: linear-gradient(180deg, transparent 0%, rgba(249, 251, 252, 0.3) 20%, rgba(249, 251, 252, 0.7) 50%, rgba(255, 255, 255, 0.95) 80%, #FFFFFF 100%); pointer-events: none; z-index: 10; transition: opacity 0.5s ease, height 0.5s ease;"></div>
     </section>
     <section style="padding-top: 100px; margin-top: -200px; position: relative; z-index: 6; background: white; display: flex; flex-direction: column; align-items: center;">
         <!-- Features Header -->
