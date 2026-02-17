@@ -564,12 +564,20 @@ Route::group(['middleware' => $middleware], function () {
         Route::controller(ApiExpenseController::class)->group(function () {
             Route::get('expenses/expense-data', 'expenseData');
             Route::post('expenses/expense-data', 'expenseData');
+            Route::get('expenses/export', 'export');
             Route::post('expenses', 'store');
             Route::get('expenses/{id}', 'show');
+            Route::put('expenses/{id}', 'update');
             Route::delete('expenses/{id}', 'destroy');
         });
 
-        Route::get('expense-categories', [App\Http\Controllers\Api\ExpenseCategoryController::class, 'index']);
+        Route::controller(\App\Http\Controllers\Api\ExpenseCategoryController::class)->group(function () {
+            Route::get('expense-categories', 'index');
+            Route::post('expense-categories', 'store');
+            Route::get('expense-categories/{id}', 'show');
+            Route::put('expense-categories/{id}', 'update');
+            Route::delete('expense-categories/{id}', 'destroy');
+        });
 
         // Money Transfer routes for mobile app
         Route::controller(ApiMoneyTransferController::class)->group(function () {
