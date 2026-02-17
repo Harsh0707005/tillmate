@@ -12,13 +12,41 @@ use App\Models\Product_Warehouse;
 use App\Models\Purchase;
 use App\Models\Supplier;
 use App\Models\Tax;
+use App\Models\Unit;
 use App\Models\Warehouse;
 use App\Models\CustomField;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 use Spatie\Permission\Models\Role;
 
 class PurchaseController extends Controller
 {
+    private function getTenantId()
+    {
+        if (function_exists('tenant') && tenant()) {
+            return tenant()->id;
+        }
+        $host = request()->getHost();
+        $subdomain = explode('.', $host)[0];
+        if ($subdomain && $subdomain !== 'www' && $subdomain !== config('app.central_domain', 'www')) {
+            return $subdomain;
+        }
+        return null;
+    }
+
+    private function isImeiExist(string $imei, string $product_id): bool
+    {
+        $product_warehouses = Product_Warehouse::where('product_id', $product_id)->get();
+        foreach ($product_warehouses as $p) {
+            $imeis = explode(',', (string) $p->imei_number);
+            if (in_array(trim($imei), array_map('trim', $imeis))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /**
      * Prepare request with required data for web controller
      */
@@ -706,6 +734,423 @@ class PurchaseController extends Controller
             'fields' => $fields,
             'ui' => ['type' => 'stepper'],
         ]);
+    }
+
+    /**
+     * Export purchases data as CSV, XLSX, or PDF for mobile app.
+     * GET /api/purchases/export?format=csv|xlsx|pdf&starting_date=&ending_date=&warehouse_id=&purchase_status=&payment_status=&search=
+     */
+    public function export(Request $request)
+    {
+        $format = strtolower($request->input('format', 'csv'));
+        $search = $request->input('search', '');
+        $startingDate = $request->input('starting_date', date('Y-m-01'));
+        $endingDate   = $request->input('ending_date', date('Y-m-d'));
+        $warehouseId  = (int) $request->input('warehouse_id', 0);
+        $purchaseStatus = (int) $request->input('purchase_status', 0);
+        $paymentStatus  = (int) $request->input('payment_status', 0);
+
+        try {
+            $query = \App\Models\Purchase::with(['supplier', 'warehouse'])
+                ->withSum('returns', 'grand_total')
+                ->whereBetween(\DB::raw('DATE(created_at)'), [$startingDate, $endingDate])
+                ->orderByDesc('created_at');
+
+            if ($warehouseId > 0) {
+                $query->where('warehouse_id', $warehouseId);
+            }
+            if ($purchaseStatus > 0) {
+                $query->where('status', $purchaseStatus);
+            }
+            if ($paymentStatus > 0) {
+                $query->where('payment_status', $paymentStatus);
+            }
+            if ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('reference_no', 'LIKE', "%{$search}%")
+                      ->orWhereHas('supplier', fn($s) => $s->where('name', 'LIKE', "%{$search}%"));
+                });
+            }
+
+            $purchases = $query->get();
+
+            $statusLabel = function ($v) {
+                return match ((int) $v) {
+                    1 => 'Received',
+                    2 => 'Partial',
+                    3 => 'Pending',
+                    4 => 'Ordered',
+                    default => '',
+                };
+            };
+            $paymentLabel = function ($v) {
+                return match ((int) $v) {
+                    1 => 'Due',
+                    2 => 'Paid',
+                    default => '',
+                };
+            };
+
+            $rows = $purchases->map(function ($p) use ($statusLabel, $paymentLabel) {
+                $returned = (float) ($p->returns_sum_grand_total ?? 0);
+                $grand = (float) ($p->grand_total ?? 0);
+                $paid = (float) ($p->paid_amount ?? 0);
+                $due = $grand - $returned - $paid;
+
+                return [
+                    'Date'            => optional($p->created_at)->format('Y-m-d') ?? '',
+                    'Reference'       => $p->reference_no ?? '',
+                    'Supplier'        => optional($p->supplier)->name ?? '',
+                    'Purchase Status' => $statusLabel($p->status),
+                    'Grand Total'     => number_format($grand, 2, '.', ''),
+                    'Returned Amount' => number_format($returned, 2, '.', ''),
+                    'Paid'            => number_format($paid, 2, '.', ''),
+                    'Due'             => number_format($due, 2, '.', ''),
+                    'Payment Status'  => $paymentLabel($p->payment_status),
+                ];
+            })->toArray();
+
+            if ($format === 'csv') {
+                $filename = 'purchases_export_' . date('Ymd_His') . '.csv';
+                $headers  = [
+                    'Content-Type'        => 'text/csv; charset=UTF-8',
+                    'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+                    'Cache-Control'       => 'no-cache, no-store',
+                ];
+
+                $callback = function () use ($rows) {
+                    $handle = fopen('php://output', 'w');
+                    fwrite($handle, "\xEF\xBB\xBF");
+                    if (!empty($rows)) {
+                        fputcsv($handle, array_keys($rows[0]));
+                        foreach ($rows as $row) {
+                            fputcsv($handle, $row);
+                        }
+                    }
+                    fclose($handle);
+                };
+
+                return response()->stream($callback, 200, $headers);
+            } elseif ($format === 'xlsx') {
+                $filename = 'purchases_export_' . date('Ymd_His') . '.csv';
+                $headers  = [
+                    'Content-Type'        => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                    'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+                    'Cache-Control'       => 'no-cache, no-store',
+                ];
+
+                $callback = function () use ($rows) {
+                    $handle = fopen('php://output', 'w');
+                    fwrite($handle, "\xEF\xBB\xBF");
+                    if (!empty($rows)) {
+                        fputcsv($handle, array_keys($rows[0]));
+                        foreach ($rows as $row) {
+                            fputcsv($handle, $row);
+                        }
+                    }
+                    fclose($handle);
+                };
+
+                return response()->stream($callback, 200, $headers);
+            } else {
+                return response()->json([
+                    'success' => true,
+                    'format'  => 'pdf',
+                    'title'   => 'Purchases Export',
+                    'period'  => "$startingDate to $endingDate",
+                    'headers' => ['Date', 'Reference', 'Supplier', 'Purchase Status', 'Grand Total', 'Paid', 'Due', 'Payment Status'],
+                    'rows'    => $purchases->map(function ($p) use ($statusLabel, $paymentLabel) {
+                        $returned = (float) ($p->returns_sum_grand_total ?? 0);
+                        $grand = (float) ($p->grand_total ?? 0);
+                        $paid = (float) ($p->paid_amount ?? 0);
+                        $due = $grand - $returned - $paid;
+                        return [
+                            optional($p->created_at)->format('Y-m-d') ?? '',
+                            $p->reference_no ?? '',
+                            optional($p->supplier)->name ?? '',
+                            $statusLabel($p->status),
+                            number_format($grand, 2),
+                            number_format($paid, 2),
+                            number_format($due, 2),
+                            $paymentLabel($p->payment_status),
+                        ];
+                    })->toArray(),
+                ]);
+            }
+        } catch (\Exception $e) {
+            \Log::error('[API] PurchaseController: export error', ['error' => $e->getMessage()]);
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Import purchase by CSV (mobile app).
+     * Mirrors WebPurchaseController::importPurchase, but returns JSON instead of redirects.
+     *
+     * Expects multipart/form-data with:
+     * - file (csv) required
+     * - warehouse_id required
+     * - supplier_id optional
+     * - status optional (1 received, 3 pending, 4 ordered)
+     * - document optional
+     * - order_tax_rate, order_discount, shipping_cost optional
+     * - note optional
+     */
+    public function importPurchase(Request $request)
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return response()->json(['success' => false, 'message' => 'Unauthenticated'], 401);
+        }
+
+        $role = Role::find($user->role_id);
+        if (!$role || !$role->hasPermissionTo('purchases-add')) {
+            return response()->json(['success' => false, 'message' => 'Sorry! You are not allowed to access this module'], 403);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'warehouse_id' => 'required|integer|min:1',
+            'file' => 'required|file',
+        ]);
+        if ($validator->fails()) {
+            return response()->json(['success' => false, 'message' => $validator->errors()->first(), 'errors' => $validator->errors()], 422);
+        }
+
+        DB::beginTransaction();
+        try {
+            $upload = $request->file('file');
+            $ext = strtolower(pathinfo($upload->getClientOriginalName(), PATHINFO_EXTENSION));
+            if ($ext !== 'csv') {
+                return response()->json(['success' => false, 'message' => 'Please upload a CSV file'], 422);
+            }
+
+            $filePath = $upload->getRealPath();
+            $file_handle = fopen($filePath, 'r');
+            $i = 0;
+            $product_data = [];
+            $unit = [];
+            $tax = [];
+            $qty = [];
+            $cost = [];
+            $discount = [];
+
+            while (!feof($file_handle)) {
+                $current_line = fgetcsv($file_handle);
+                if ($current_line && $i > 0) {
+                    if (count($current_line) < 6) {
+                        fclose($file_handle);
+                        return response()->json(['success' => false, 'message' => 'Invalid CSV format. Expected 6 columns.'], 422);
+                    }
+                    $product = Product::where([['code', $current_line[0]], ['is_active', true]])->first();
+                    if (!$product) {
+                        fclose($file_handle);
+                        return response()->json(['success' => false, 'message' => 'Product with this code ' . $current_line[0] . ' does not exist!'], 422);
+                    }
+                    $purchaseUnit = Unit::where('unit_code', $current_line[2])->first();
+                    if (!$purchaseUnit) {
+                        fclose($file_handle);
+                        return response()->json(['success' => false, 'message' => 'Purchase unit does not exist!'], 422);
+                    }
+
+                    $taxRate = 0;
+                    $taxName = trim((string) $current_line[5]);
+                    if (strtolower($taxName) !== 'no tax') {
+                        $taxRow = Tax::where('name', $taxName)->first();
+                        if (!$taxRow) {
+                            fclose($file_handle);
+                            return response()->json(['success' => false, 'message' => 'Tax name does not exist!'], 422);
+                        }
+                        $taxRate = (float) $taxRow->rate;
+                    }
+
+                    $product_data[] = $product;
+                    $unit[] = $purchaseUnit;
+                    $tax[] = ['rate' => $taxRate];
+                    $qty[] = $current_line[1];
+                    $cost[] = $current_line[3];
+                    $discount[] = $current_line[4];
+
+                    if (isset($current_line[6]) && $product->is_imei) {
+                        $product->imei_number = $current_line[6];
+                    }
+                }
+                $i++;
+            }
+            fclose($file_handle);
+
+            $data = $request->except('file');
+            if (isset($data['created_at'])) {
+                $dateNow = str_replace("/", "-", $data['created_at']);
+                $data['created_at'] = date("Y-m-d H:i:s", strtotime($dateNow));
+                $data['updated_at'] = date("Y-m-d H:i:s", strtotime($dateNow));
+            } else {
+                $data['created_at'] = date("Y-m-d H:i:s");
+                $data['updated_at'] = date("Y-m-d H:i:s");
+            }
+            if (!isset($data['reference_no']) || !$data['reference_no']) {
+                $data['reference_no'] = 'pr-' . date("Ymd") . '-' . date("his");
+            }
+
+            // Document upload (optional)
+            $document = $request->document;
+            if ($document) {
+                $v = Validator::make(
+                    ['extension' => strtolower($document->getClientOriginalExtension())],
+                    ['extension' => 'in:jpg,jpeg,png,gif,pdf,csv,docx,xlsx,txt']
+                );
+                if ($v->fails()) {
+                    return response()->json(['success' => false, 'message' => $v->errors()->first(), 'errors' => $v->errors()], 422);
+                }
+
+                $ext = pathinfo($document->getClientOriginalName(), PATHINFO_EXTENSION);
+                $documentName = date("Ymdhis");
+                if (config('database.connections.saleprosaas_landlord')) {
+                    $tenant = $this->getTenantId();
+                    if ($tenant) {
+                        $documentName = $tenant . '_' . $documentName;
+                    }
+                }
+                $documentName = $documentName . '.' . $ext;
+                $document->move(public_path('documents/purchase'), $documentName);
+                $data['document'] = $documentName;
+            }
+
+            $data['user_id'] = $user->id;
+            $data['status'] = isset($data['status']) ? (int) $data['status'] : 1;
+            $data['order_tax_rate'] = isset($data['order_tax_rate']) ? (float) $data['order_tax_rate'] : 0;
+            $data['order_discount'] = isset($data['order_discount']) ? (float) $data['order_discount'] : 0;
+            $data['shipping_cost'] = isset($data['shipping_cost']) ? (float) $data['shipping_cost'] : 0;
+            $data['paid_amount'] = isset($data['paid_amount']) ? (float) $data['paid_amount'] : 0;
+            $data['payment_status'] = isset($data['payment_status']) ? (int) $data['payment_status'] : 1;
+
+            // Create purchase with placeholder totals; update after line items
+            $purchase = Purchase::create([
+                'reference_no' => $data['reference_no'],
+                'user_id' => $data['user_id'],
+                'warehouse_id' => (int) $data['warehouse_id'],
+                'supplier_id' => isset($data['supplier_id']) && $data['supplier_id'] ? (int) $data['supplier_id'] : null,
+                'currency_id' => $data['currency_id'] ?? null,
+                'exchange_rate' => $data['exchange_rate'] ?? null,
+                'item' => 0,
+                'total_qty' => 0,
+                'total_discount' => 0,
+                'total_tax' => 0,
+                'total_cost' => 0,
+                'order_tax_rate' => $data['order_tax_rate'],
+                'order_tax' => 0,
+                'order_discount' => $data['order_discount'],
+                'shipping_cost' => $data['shipping_cost'],
+                'grand_total' => 0,
+                'paid_amount' => $data['paid_amount'],
+                'status' => $data['status'],
+                'payment_status' => $data['payment_status'],
+                'document' => $data['document'] ?? null,
+                'note' => $data['note'] ?? null,
+                'created_at' => $data['created_at'],
+                'updated_at' => $data['updated_at'],
+            ]);
+
+            $total_qty = 0;
+            $total_discount = 0;
+            $total_tax = 0;
+            $total_cost = 0;
+
+            foreach ($product_data as $key => $product) {
+                if (isset($product->imei_number) && $product->imei_number) {
+                    if ($this->isImeiExist($product->imei_number, (string) $product->id)) {
+                        DB::rollBack();
+                        return response()->json(['success' => false, 'message' => 'Duplicate IMEI not allowed!'], 422);
+                    }
+                }
+
+                $lineQty = (float) str_replace(",", "", $qty[$key]);
+                $lineCost = (float) str_replace(",", "", $cost[$key]);
+                $lineDiscount = (float) str_replace(",", "", $discount[$key]);
+
+                if ((int) $product->tax_method === 1) {
+                    $net_unit_cost = $lineCost - $lineDiscount;
+                    $product_tax = $net_unit_cost * ($tax[$key]['rate'] / 100) * $lineQty;
+                    $lineTotal = ($net_unit_cost * $lineQty) + $product_tax;
+                } else {
+                    $net_unit_cost = (100 / (100 + $tax[$key]['rate'])) * ($lineCost - $lineDiscount);
+                    $product_tax = ($lineCost - $lineDiscount - $net_unit_cost) * $lineQty;
+                    $lineTotal = ($lineCost - $lineDiscount) * $lineQty;
+                }
+
+                // Stock quantity conversion (unit operator)
+                $quantityForStock = $lineQty;
+                if ($unit[$key]->operator === '*') {
+                    $quantityForStock = $lineQty * (float) $unit[$key]->operation_value;
+                } elseif ($unit[$key]->operator === '/') {
+                    $quantityForStock = $lineQty / (float) $unit[$key]->operation_value;
+                }
+
+                if ((int) $purchase->status === 1) {
+                    $product->qty += $quantityForStock;
+                    $product->save();
+
+                    $product_warehouse = Product_Warehouse::where([
+                        ['product_id', $product->id],
+                        ['warehouse_id', $purchase->warehouse_id],
+                    ])->first();
+                    if (!$product_warehouse) {
+                        $product_warehouse = Product_Warehouse::create([
+                            'product_id' => $product->id,
+                            'warehouse_id' => $purchase->warehouse_id,
+                            'qty' => 0,
+                        ]);
+                    }
+                    $product_warehouse->qty += $quantityForStock;
+                    if ($product->is_imei && isset($product->imei_number) && $product->imei_number) {
+                        $existing = trim((string) $product_warehouse->imei_number);
+                        $append = trim((string) $product->imei_number);
+                        $product_warehouse->imei_number = $existing ? ($existing . ',' . $append) : $append;
+                    }
+                    $product_warehouse->save();
+                }
+
+                ProductPurchase::create([
+                    'purchase_id' => $purchase->id,
+                    'product_id' => $product->id,
+                    'qty' => $lineQty,
+                    'recieved' => ((int) $purchase->status === 1) ? $lineQty : 0,
+                    'return_qty' => 0,
+                    'purchase_unit_id' => $unit[$key]->id,
+                    'net_unit_cost' => $net_unit_cost,
+                    'discount' => $lineDiscount,
+                    'tax_rate' => (float) $tax[$key]['rate'],
+                    'tax' => $product_tax,
+                    'total' => $lineTotal,
+                    'imei_number' => ($product->is_imei && isset($product->imei_number)) ? $product->imei_number : null,
+                ]);
+
+                $total_qty += $lineQty;
+                $total_discount += $lineDiscount * $lineQty;
+                $total_tax += $product_tax;
+                $total_cost += $net_unit_cost * $lineQty;
+            }
+
+            $purchase->item = count($product_data);
+            $purchase->total_qty = $total_qty;
+            $purchase->total_discount = $total_discount;
+            $purchase->total_tax = $total_tax;
+            $purchase->total_cost = $total_cost;
+            $purchase->order_tax = ($purchase->total_cost - (float) $purchase->order_discount) * ((float) $purchase->order_tax_rate / 100);
+            $purchase->grand_total = ($purchase->total_cost + (float) $purchase->order_tax + (float) $purchase->shipping_cost) - (float) $purchase->order_discount;
+            $purchase->save();
+
+            DB::commit();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Purchase imported successfully',
+                'purchase_id' => $purchase->id,
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            \Log::error('[API] PurchaseController: importPurchase error', ['error' => $e->getMessage()]);
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        }
     }
 
     public function show($id)

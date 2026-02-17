@@ -195,6 +195,9 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('purchases/create-form', 'createForm');
             Route::get('purchases/purchase-data', 'purchaseData');
             Route::post('purchases/purchase-data', 'purchaseData');
+            // Export/Import endpoints for mobile app (mirrors web purchase flows)
+            Route::get('purchases/export', 'export');
+            Route::post('purchases/import', 'importPurchase');
         });
         Route::apiResource('purchases', PurchaseController::class);
 
