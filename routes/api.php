@@ -190,6 +190,8 @@ Route::group(['middleware' => $middleware], function () {
         Route::apiResource('taxes', TaxController::class);
         // Purchase routes - use API controller which delegates to web controller
         Route::controller(\App\Http\Controllers\Api\PurchaseController::class)->group(function () {
+            // Support both "purchase" and "purchases" prefixes (some clients use singular)
+            Route::get('purchase/create-form', 'createForm');
             Route::get('purchases/create-form', 'createForm');
             Route::get('purchases/purchase-data', 'purchaseData');
             Route::post('purchases/purchase-data', 'purchaseData');
