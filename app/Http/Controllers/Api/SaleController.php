@@ -356,6 +356,7 @@ class SaleController extends Controller
             'data' => $request->all(),
         ]);
 
+        DB::beginTransaction();
         try {
             // Get authenticated user
             $user = Auth::user();
@@ -368,32 +369,42 @@ class SaleController extends Controller
 
             // Validate request
             $validated = $request->validate([
-                'customer_id' => 'required|integer',
-                'warehouse_id' => 'required|integer',
+                'customer_id' => 'required|integer|exists:customers,id',
+                'warehouse_id' => 'required|integer|exists:warehouses,id',
+                'biller_id' => 'nullable|integer|exists:billers,id',
                 'items' => 'required|array|min:1',
-                'items.*.product_id' => 'required|integer',
+                'items.*.product_id' => 'required|integer|exists:products,id',
+                'items.*.product_code' => 'nullable|string',
+                'items.*.product_batch_id' => 'nullable|integer',
+                'items.*.variant_id' => 'nullable|integer',
+                'items.*.imei_number' => 'nullable|string',
                 'items.*.qty' => 'required|numeric|min:0.01',
                 'items.*.price' => 'required|numeric|min:0',
                 'items.*.discount' => 'nullable|numeric|min:0',
+                'items.*.tax_rate' => 'nullable|numeric|min:0',
                 'items.*.tax' => 'nullable|numeric|min:0',
-                'items.*.code' => 'nullable|string',
                 'items.*.unit' => 'nullable|string',
-                'items.*.name' => 'nullable|string', // For hold transactions - not saved, just validated
-                'items.*.image' => 'nullable|string', // For hold transactions - not saved, just validated
+                'items.*.name' => 'nullable|string',
+                'items.*.image' => 'nullable|string',
                 'payment_method' => 'required|string',
                 'paid_amount' => 'required|numeric|min:0',
                 'total_amount' => 'required|numeric|min:0',
-                'discount' => 'nullable|numeric|min:0',
-                'tax' => 'nullable|numeric|min:0',
+                'order_discount' => 'nullable|numeric|min:0',
+                'order_tax' => 'nullable|numeric|min:0',
+                'shipping_cost' => 'nullable|numeric|min:0',
+                'coupon_id' => 'nullable|integer',
+                'coupon_discount' => 'nullable|numeric|min:0',
                 'note' => 'nullable|string',
-                'sale_status' => 'nullable|integer|in:1,2,3', // 1=Completed, 2=Pending, 3=Draft/Held
+                'staff_note' => 'nullable|string',
+                'sale_status' => 'nullable|integer|in:1,2,3,5', // 1=Completed, 2=Pending, 3=Draft/Held, 5=Processing
+                'reference_no' => 'nullable|string|max:191|unique:sales',
             ]);
 
             // Calculate totals
             $totalQty = 0;
             $totalPrice = 0;
-            $totalDiscount = $request->input('discount', 0);
-            $totalTax = $request->input('tax', 0);
+            $totalDiscount = $request->input('order_discount', 0);
+            $totalTax = $request->input('order_tax', 0);
 
             foreach ($validated['items'] as $item) {
                 $totalQty += $item['qty'];
@@ -405,6 +416,8 @@ class SaleController extends Controller
 
             $grandTotal = $validated['total_amount'];
             $paidAmount = $validated['paid_amount'];
+            $shippingCost = $request->input('shipping_cost', 0);
+            $couponDiscount = $request->input('coupon_discount', 0);
 
             // Determine payment status
             // 1=pending, 2=partial, 3=due, 4=paid
@@ -427,12 +440,24 @@ class SaleController extends Controller
                 $cashRegisterId = $cashRegister->id;
             }
 
-            // Generate reference number
-            $referenceNo = 'posr-' . date('Ymd') . '-' . date('His') . '-' . rand(100, 999);
+            // Generate reference number if not provided
+            $referenceNo = $validated['reference_no'] ?? 'posr-' . date('Ymd') . '-' . date('His') . '-' . rand(100, 999);
 
-            // Get default biller
-            $biller = \App\Models\Biller::where('is_active', true)->first();
-            $billerId = $biller ? $biller->id : 1;
+            // Get biller
+            $billerId = $validated['biller_id'] ?? null;
+            if (!$billerId) {
+                $biller = \App\Models\Biller::where('is_active', true)->first();
+                $billerId = $biller ? $biller->id : 1;
+            }
+
+            // Handle coupon if provided
+            if (!empty($validated['coupon_id'])) {
+                $coupon = \App\Models\Coupon::find($validated['coupon_id']);
+                if ($coupon) {
+                    $coupon->used += 1;
+                    $coupon->save();
+                }
+            }
 
             // Create sale record
             $saleData = [
@@ -452,14 +477,14 @@ class SaleController extends Controller
                 'order_tax' => $totalTax,
                 'order_discount' => $totalDiscount,
                 'order_discount_type' => 'Flat',
-                'coupon_id' => null,
-                'coupon_discount' => 0,
-                'shipping_cost' => 0,
-                'sale_status' => $request->input('sale_status', 1), // Use provided status or default to Completed
+                'coupon_id' => $validated['coupon_id'] ?? null,
+                'coupon_discount' => $couponDiscount,
+                'shipping_cost' => $shippingCost,
+                'sale_status' => $request->input('sale_status', 1),
                 'payment_status' => $paymentStatus,
                 'paid_amount' => $paidAmount,
                 'sale_note' => $validated['note'] ?? null,
-                'staff_note' => null,
+                'staff_note' => $validated['staff_note'] ?? null,
                 'created_at' => now(),
             ];
 
@@ -470,6 +495,17 @@ class SaleController extends Controller
                 'reference_no' => $sale->reference_no,
             ]);
 
+            // Get customer for reward points
+            $customer = \App\Models\Customer::find($validated['customer_id']);
+
+            // Check reward points eligibility
+            $rewardPointSetting = \App\Models\RewardPointSetting::latest()->first();
+            if ($rewardPointSetting && $rewardPointSetting->is_active && $grandTotal >= $rewardPointSetting->minimum_amount) {
+                $points = (int)($grandTotal / $rewardPointSetting->per_point_amount);
+                $customer->points += $points;
+                $customer->save();
+            }
+
             // Create product sale records
             foreach ($validated['items'] as $item) {
                 $product = \App\Models\Product::find($item['product_id']);
@@ -477,23 +513,62 @@ class SaleController extends Controller
                     continue;
                 }
 
-                // Get sale unit
-                $unitName = $item['unit'] ?? 'pc';
-                $unit = \App\Models\Unit::where('unit_name', $unitName)->orWhere('unit_code', $unitName)->first();
-                $saleUnitId = $unit ? $unit->id : null;
+                // Determine sale unit and get quantity multiplier
+                $saleUnitId = null;
+                $quantity = $item['qty'];
+                $unitOperator = '*';
+                $unitOperationValue = 1;
+
+                if (!empty($item['unit']) && $item['unit'] != 'n/a') {
+                    $unit = \App\Models\Unit::where('unit_name', $item['unit'])
+                        ->orWhere('unit_code', $item['unit'])
+                        ->first();
+                    if ($unit) {
+                        $saleUnitId = $unit->id;
+                        $unitOperator = $unit->operator;
+                        $unitOperationValue = $unit->operation_value;
+                        
+                        // Calculate actual quantity for inventory deduction
+                        if ($unitOperator == '*') {
+                            $quantity = $item['qty'] * $unitOperationValue;
+                        } elseif ($unitOperator == '/') {
+                            $quantity = $item['qty'] / $unitOperationValue;
+                        }
+                    }
+                }
 
                 $netUnitPrice = $item['price'];
                 $discount = $item['discount'] ?? 0;
-                $taxRate = 0;
+                $taxRate = $item['tax_rate'] ?? 0;
                 $tax = $item['tax'] ?? 0;
                 $subtotal = ($item['qty'] * $netUnitPrice) - $discount + $tax;
+
+                // Handle product variants
+                $variantId = null;
+                if ($product->is_variant && !empty($item['product_code'])) {
+                    $productVariant = \App\Models\ProductVariant::select('id', 'variant_id', 'qty')
+                        ->where('product_id', $item['product_id'])
+                        ->whereHas('product', function($query) use ($item) {
+                            $query->where('code', $item['product_code']);
+                        })
+                        ->orWhere(function($query) use ($item) {
+                            $query->where('item_code', $item['product_code']);
+                        })
+                        ->first();
+                    
+                    if ($productVariant) {
+                        $variantId = $productVariant->variant_id;
+                    }
+                } elseif (!empty($item['variant_id'])) {
+                    $variantId = $item['variant_id'];
+                }
 
                 $productSaleData = [
                     'sale_id' => $sale->id,
                     'product_id' => $item['product_id'],
-                    'product_batch_id' => null,
-                    'variant_id' => null,
-                    'imei_number' => null,
+                    'product_batch_id' => $item['product_batch_id'] ?? null,
+                    'variant_id' => $variantId,
+                    'imei_number' => $item['imei_number'] ?? null,
                     'qty' => $item['qty'],
                     'sale_unit_id' => $saleUnitId,
                     'net_unit_price' => $netUnitPrice,
@@ -505,21 +580,68 @@ class SaleController extends Controller
 
                 \App\Models\Product_Sale::create($productSaleData);
 
-                // Update product quantity (skip for draft/held transactions)
+                // Update inventory (skip for draft/held/pending transactions)
                 $saleStatus = $request->input('sale_status', 1);
-                if ($saleStatus != 3) {
-                    $product->qty -= $item['qty'];
+                if ($saleStatus == 1) { // Only for completed sales
+                    // Update main product quantity
+                    $product->qty -= $quantity;
                     $product->save();
 
-                    // Update warehouse quantity
-                    $productWarehouse = \App\Models\Product_Warehouse::where([
-                        ['product_id', $item['product_id']],
-                        ['warehouse_id', $validated['warehouse_id']],
-                    ])->first();
+                    // Update product variant quantity if exists
+                    if ($variantId) {
+                        $productVariant = \App\Models\ProductVariant::where([
+                            ['product_id', $item['product_id']],
+                            ['variant_id', $variantId]
+                        ])->first();
+                        
+                        if ($productVariant) {
+                            $productVariant->qty -= $quantity;
+                            $productVariant->save();
+                        }
+
+                        // Update warehouse variant quantity
+                        $productWarehouse = \App\Models\Product_Warehouse::where([
+                            ['product_id', $item['product_id']],
+                            ['variant_id', $variantId],
+                            ['warehouse_id', $validated['warehouse_id']],
+                        ])->first();
+                    } elseif (!empty($item['product_batch_id'])) {
+                        // Update batch quantity
+                        $productBatch = \App\Models\ProductBatch::find($item['product_batch_id']);
+                        if ($productBatch) {
+                            $productBatch->qty -= $quantity;
+                            $productBatch->save();
+                        }
+
+                        // Update warehouse batch quantity
+                        $productWarehouse = \App\Models\Product_Warehouse::where([
+                            ['product_batch_id', $item['product_batch_id']],
+                            ['warehouse_id', $validated['warehouse_id']],
+                        ])->first();
+                    } else {
+                        // Update warehouse quantity (no variant, no batch)
+                        $productWarehouse = \App\Models\Product_Warehouse::where([
+                            ['product_id', $item['product_id']],
+                            ['warehouse_id', $validated['warehouse_id']],
+                        ])->whereNull('variant_id')->first();
+                    }
 
                     if ($productWarehouse) {
-                        $productWarehouse->qty -= $item['qty'];
+                        $productWarehouse->qty -= $quantity;
                         $productWarehouse->save();
+
+                        // Handle IMEI number deduction if provided
+                        if (!empty($item['imei_number']) && $productWarehouse->imei_number) {
+                            $imeiNumbers = explode(',', $item['imei_number']);
+                            $allImeiNumbers = explode(',', $productWarehouse->imei_number);
+                            foreach ($imeiNumbers as $number) {
+                                if (($key = array_search(trim($number), $allImeiNumbers)) !== false) {
+                                    unset($allImeiNumbers[$key]);
+                                }
+                            }
+                            $productWarehouse->imei_number = implode(',', $allImeiNumbers);
+                            $productWarehouse->save();
+                        }
                     }
                 }
             }
@@ -529,12 +651,38 @@ class SaleController extends Controller
                 // Determine paying method
                 $paymentMethod = strtolower($validated['payment_method']);
                 $payingMethod = 'Cash';
-                if (strpos($paymentMethod, 'qr') !== false) {
+                
+                // Map common payment method strings
+                if (strpos($paymentMethod, 'qr') !== false || strpos($paymentMethod, 'powertranz') !== false) {
                     $payingMethod = 'QR';
                 } elseif (strpos($paymentMethod, 'card') !== false || strpos($paymentMethod, 'credit') !== false) {
                     $payingMethod = 'Credit Card';
-                } elseif (strpos($paymentMethod, 'wallet') !== false) {
+                } elseif (strpos($paymentMethod, 'wallet') !== false || strpos($paymentMethod, 'deposit') !== false) {
                     $payingMethod = 'Deposit';
+                    // Deduct from customer deposit balance
+                    $customer->expense += $paidAmount;
+                    $customer->save();
+                } elseif (strpos($paymentMethod, 'gift') !== false || strpos($paymentMethod, 'giftcard') !== false) {
+                    $payingMethod = 'Gift Card';
+                    // Handle gift card deduction if gift_card_id is provided
+                    if ($request->has('gift_card_id')) {
+                        $giftCard = \App\Models\GiftCard::find($request->gift_card_id);
+                        if ($giftCard) {
+                            $giftCard->expense += $paidAmount;
+                            $giftCard->save();
+                        }
+                    }
+                } elseif (strpos($paymentMethod, 'cheque') !== false) {
+                    $payingMethod = 'Cheque';
+                } elseif (strpos($paymentMethod, 'paypal') !== false) {
+                    $payingMethod = 'Paypal';
+                } elseif (strpos($paymentMethod, 'points') !== false) {
+                    $payingMethod = 'Points';
+                    // Deduct points from customer
+                    if ($request->has('used_points')) {
+                        $customer->points -= $request->used_points;
+                        $customer->save();
+                    }
                 }
 
                 // Get default account
@@ -550,7 +698,7 @@ class SaleController extends Controller
                     'amount' => $paidAmount,
                     'change' => max(0, $paidAmount - $grandTotal),
                     'paying_method' => $payingMethod,
-                    'payment_note' => null,
+                    'payment_note' => $validated['note'] ?? null,
                 ];
 
                 \App\Models\Payment::create($paymentData);
@@ -561,6 +709,8 @@ class SaleController extends Controller
                     'method' => $payingMethod,
                 ]);
             }
+
+            DB::commit();
 
             $saleStatus = $request->input('sale_status', 1);
             $message = $saleStatus == 3 ? 'Sale successfully added to draft' : 'Sale created successfully';
@@ -579,6 +729,7 @@ class SaleController extends Controller
             ]);
 
         } catch (\Illuminate\Validation\ValidationException $e) {
+            DB::rollBack();
             \Log::error('[API] SaleController: Validation error', [
                 'errors' => $e->errors(),
             ]);
@@ -588,6 +739,7 @@ class SaleController extends Controller
                 'errors' => $e->errors(),
             ], 422);
         } catch (\Exception $e) {
+            DB::rollBack();
             \Log::error('[API] SaleController: Error creating sale', [
                 'error' => $e->getMessage(),
                 'file' => $e->getFile(),
