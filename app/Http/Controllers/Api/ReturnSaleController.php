@@ -62,6 +62,30 @@ class ReturnSaleController extends Controller
                 $baseQuery->where('warehouse_id', $user->warehouse_id);
             }
 
+            // Apply web-like filters: date range + warehouse (if allowed)
+            $starting_date = $request->input('starting_date');
+            $ending_date = $request->input('ending_date');
+            if ($starting_date) {
+                $starting_date = date('Y-m-d', strtotime($starting_date));
+            } else {
+                $starting_date = date('Y-m-d', strtotime('-30 days'));
+            }
+            if ($ending_date) {
+                $ending_date = date('Y-m-d', strtotime($ending_date));
+            } else {
+                $ending_date = date('Y-m-d');
+            }
+
+            $baseQuery
+                ->whereDate('created_at', '>=', $starting_date)
+                ->whereDate('created_at', '<=', $ending_date);
+
+            $warehouse_id = (int) $request->input('warehouse_id', 0);
+            // If staff access is "warehouse", baseQuery already pins warehouse_id; ignore incoming filter.
+            if (!($user->role_id > 2 && config('staff_access') === 'warehouse') && $warehouse_id !== 0) {
+                $baseQuery->where('warehouse_id', $warehouse_id);
+            }
+
             // Mode A: simple page/per_page (used by export helpers in app)
             if ($request->has('page') || $request->has('per_page')) {
                 $page = (int) $request->input('page', 1);
