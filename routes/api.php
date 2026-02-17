@@ -311,6 +311,7 @@ Route::group(['middleware' => $middleware], function () {
         Route::controller(ReturnSaleController::class)->group(function () {
             Route::prefix('return-sale')->group(function () {
                 Route::post('return-data', 'returnData');
+                Route::post('resolve-reference', 'resolveReference');
                 Route::get('getcustomergroup/{id}', 'getCustomerGroup')->name('return-sale.getcustomergroup');
                 Route::post('sendmail', 'sendMail')->name('return-sale.sendmail');
                 Route::get('getproduct/{id}', 'getProduct')->name('return-sale.getproduct');
