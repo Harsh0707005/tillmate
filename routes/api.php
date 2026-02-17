@@ -178,6 +178,7 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('products/product-data', 'productData');
             Route::post('products/product-data', 'productData');
             Route::get('products/search', 'search');
+            Route::get('products/search/{query}', 'search');
             Route::get('products/create-form', 'createForm');
             Route::get('products/gencode', 'generateCode');
         });
@@ -189,6 +190,7 @@ Route::group(['middleware' => $middleware], function () {
         Route::apiResource('taxes', TaxController::class);
         // Purchase routes - use API controller which delegates to web controller
         Route::controller(\App\Http\Controllers\Api\PurchaseController::class)->group(function () {
+            Route::get('purchases/create-form', 'createForm');
             Route::get('purchases/purchase-data', 'purchaseData');
             Route::post('purchases/purchase-data', 'purchaseData');
         });

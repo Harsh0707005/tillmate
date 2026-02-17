@@ -5,6 +5,14 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Http\Controllers\PurchaseController as WebPurchaseController;
+use App\Models\Currency;
+use App\Models\Product;
+use App\Models\ProductPurchase;
+use App\Models\Product_Warehouse;
+use App\Models\Purchase;
+use App\Models\Supplier;
+use App\Models\Tax;
+use App\Models\Warehouse;
 use Illuminate\Support\Facades\Auth;
 use Spatie\Permission\Models\Role;
 
@@ -214,6 +222,10 @@ class PurchaseController extends Controller
             
             // Return raw DataTables format (same as web page) so mobile app can use it directly
             if ($jsonData && isset($jsonData['data'])) {
+                // Add app metadata (does not affect web DataTables usage)
+                $jsonData['title'] = 'Purchase List';
+                $jsonData['add_url'] = '/api/purchases/create-form';
+
                 \Log::info('[API] PurchaseController: Returning raw DataTables format (purchaseData)', [
                     'data_count' => is_array($jsonData['data']) ? count($jsonData['data']) : 0,
                     'recordsTotal' => $jsonData['recordsTotal'] ?? 0,
@@ -258,10 +270,310 @@ class PurchaseController extends Controller
 
     public function store(Request $request)
     {
+        try {
+            $user = Auth::user();
+            $role = Role::find($user->role_id);
+
+            if (!$role || !$role->hasPermissionTo('purchases-add')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'You are not allowed to access this module'
+                ], 403);
+            }
+
+            $request->validate([
+                'warehouse_id' => 'required|exists:warehouses,id',
+                'supplier_id' => 'required|exists:suppliers,id',
+                'status' => 'required|integer|min:1|max:4',
+                'payment_status' => 'required|integer|min:1|max:2',
+                'products' => 'required|array|min:1',
+                'products.*.product_id' => 'required|exists:products,id',
+                'products.*.qty' => 'required|numeric|min:0.01',
+                'products.*.unit_cost' => 'required|numeric|min:0',
+                'products.*.discount' => 'nullable|numeric|min:0',
+                'products.*.tax_rate' => 'nullable|numeric|min:0',
+                'order_tax_rate' => 'nullable|numeric|min:0',
+                'order_discount' => 'nullable|numeric|min:0',
+                'shipping_cost' => 'nullable|numeric|min:0',
+                'note' => 'nullable|string',
+            ]);
+
+            \DB::beginTransaction();
+
+            $reference_no = 'pr-' . date("Ymd") . '-' . date("his");
+
+            $total_qty = 0;
+            $total_cost = 0;
+            $total_tax = 0;
+            $total_discount = 0;
+
+            foreach ($request->products as $line) {
+                $qty = (float) ($line['qty'] ?? 0);
+                $unit_cost = (float) ($line['unit_cost'] ?? 0);
+                $discount = (float) ($line['discount'] ?? 0);
+                $tax_rate = (float) ($line['tax_rate'] ?? 0);
+
+                $line_cost = $qty * $unit_cost;
+                $line_tax = ($line_cost - $discount) * ($tax_rate / 100);
+
+                $total_qty += $qty;
+                $total_cost += $line_cost;
+                $total_tax += $line_tax;
+                $total_discount += $discount;
+            }
+
+            $order_tax_rate = (float) ($request->order_tax_rate ?? 0);
+            $order_discount = (float) ($request->order_discount ?? 0);
+            $shipping_cost = (float) ($request->shipping_cost ?? 0);
+
+            $order_tax = ($total_cost - $total_discount - $order_discount) * ($order_tax_rate / 100);
+            $grand_total = ($total_cost + $total_tax + $order_tax + $shipping_cost) - $total_discount - $order_discount;
+
+            $currency = Currency::where('is_active', true)->first();
+            $currency_id = $currency ? $currency->id : null;
+
+            $purchase = Purchase::create([
+                'reference_no' => $reference_no,
+                'user_id' => $user->id,
+                'warehouse_id' => $request->warehouse_id,
+                'supplier_id' => $request->supplier_id,
+                'currency_id' => $currency_id,
+                'exchange_rate' => 1,
+                'item' => count($request->products),
+                'total_qty' => $total_qty,
+                'total_discount' => $total_discount,
+                'total_tax' => $total_tax,
+                'total_cost' => $total_cost,
+                'order_tax_rate' => $order_tax_rate,
+                'order_tax' => $order_tax,
+                'order_discount' => $order_discount,
+                'shipping_cost' => $shipping_cost,
+                'grand_total' => $grand_total,
+                'paid_amount' => ((int) $request->payment_status === 2) ? $grand_total : 0,
+                'status' => (int) $request->status,
+                'payment_status' => (int) $request->payment_status,
+                'note' => (string) ($request->note ?? ''),
+            ]);
+
+            // Add products and update inventory
+            foreach ($request->products as $line) {
+                $productId = (int) $line['product_id'];
+                $qty = (float) $line['qty'];
+                $unit_cost = (float) $line['unit_cost'];
+                $discount = (float) ($line['discount'] ?? 0);
+                $tax_rate = (float) ($line['tax_rate'] ?? 0);
+
+                $line_cost = $qty * $unit_cost;
+                $tax = ($line_cost - $discount) * ($tax_rate / 100);
+                $line_total = ($line_cost + $tax) - $discount;
+
+                ProductPurchase::create([
+                    'purchase_id' => $purchase->id,
+                    'product_id' => $productId,
+                    'product_batch_id' => null,
+                    'variant_id' => null,
+                    'imei_number' => null,
+                    'qty' => $qty,
+                    'recieved' => ((int) $request->status === 1) ? $qty : 0,
+                    'return_qty' => 0,
+                    'purchase_unit_id' => 0,
+                    'net_unit_cost' => $unit_cost,
+                    'discount' => $discount,
+                    'tax_rate' => $tax_rate,
+                    'tax' => $tax,
+                    'total' => $line_total,
+                ]);
+
+                // Update global product qty (increase)
+                $productData = Product::find($productId);
+                if ($productData) {
+                    $productData->qty += $qty;
+                    $productData->save();
+                }
+
+                // Update warehouse product qty (increase)
+                $pw = Product_Warehouse::where([
+                    ['product_id', $productId],
+                    ['warehouse_id', $request->warehouse_id],
+                ])->whereNull('variant_id')->whereNull('product_batch_id')->first();
+
+                if ($pw) {
+                    $pw->qty += $qty;
+                    $pw->save();
+                } else {
+                    Product_Warehouse::create([
+                        'product_id' => $productId,
+                        'warehouse_id' => $request->warehouse_id,
+                        'qty' => $qty,
+                        'price' => $productData ? $productData->price : 0,
+                        'variant_id' => null,
+                        'product_batch_id' => null,
+                    ]);
+                }
+            }
+
+            \DB::commit();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Purchase created successfully',
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            \DB::rollBack();
+            return response()->json([
+                'success' => false,
+                'message' => 'Validation failed',
+                'errors' => $e->errors(),
+            ], 422);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::error('[API] PurchaseController: store failed', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to create purchase',
+            ], 500);
+        }
+    }
+
+    /**
+     * Mobile dynamic form schema for creating a purchase.
+     * GET /api/purchases/create-form
+     */
+    public function createForm(Request $request)
+    {
+        $user = Auth::user();
+        $role = Role::find($user->role_id);
+
+        if (!$role || !$role->hasPermissionTo('purchases-add')) {
+            return response()->json([
+                'success' => false,
+                'message' => 'You are not allowed to access this module'
+            ], 403);
+        }
+
+        $warehouses = Warehouse::where('is_active', true)->get();
+        $suppliers = Supplier::where('is_active', true)->get();
+        $taxes = Tax::where('is_active', true)->get();
+
+        $warehouseOptions = $warehouses->map(fn($w) => ['value' => (string) $w->id, 'label' => (string) $w->name])->values()->all();
+        $supplierOptions = $suppliers->map(fn($s) => ['value' => (string) $s->id, 'label' => (string) $s->name])->values()->all();
+
+        $taxOptions = array_merge(
+            [['value' => '0', 'label' => 'No Tax']],
+            $taxes->map(fn($t) => ['value' => (string) $t->rate, 'label' => (string) $t->name])->values()->all()
+        );
+
+        $fields = [
+            [
+                'name' => 'warehouse_id',
+                'type' => 'select',
+                'label' => 'Warehouse',
+                'value' => count($warehouseOptions) ? $warehouseOptions[0]['value'] : null,
+                'options' => $warehouseOptions,
+                'required' => true,
+            ],
+            [
+                'name' => 'supplier_id',
+                'type' => 'select',
+                'label' => 'Supplier',
+                'value' => count($supplierOptions) ? $supplierOptions[0]['value'] : null,
+                'options' => $supplierOptions,
+                'required' => true,
+            ],
+            [
+                'name' => 'status',
+                'type' => 'select',
+                'label' => 'Purchase Status',
+                'value' => '1',
+                'options' => [
+                    ['value' => '1', 'label' => 'Received'],
+                    ['value' => '2', 'label' => 'Partial'],
+                    ['value' => '3', 'label' => 'Pending'],
+                    ['value' => '4', 'label' => 'Ordered'],
+                ],
+                'required' => true,
+            ],
+            [
+                'name' => 'payment_status',
+                'type' => 'select',
+                'label' => 'Payment Status',
+                'value' => '1',
+                'options' => [
+                    ['value' => '1', 'label' => 'Due'],
+                    ['value' => '2', 'label' => 'Paid'],
+                ],
+                'required' => true,
+            ],
+            [
+                'name' => 'order_tax_rate',
+                'type' => 'select',
+                'label' => 'Order Tax',
+                'value' => '0',
+                'options' => $taxOptions,
+            ],
+            [
+                'name' => 'order_discount',
+                'type' => 'number',
+                'label' => 'Order Discount',
+                'value' => '0',
+                'keyboard_type' => 'number',
+            ],
+            [
+                'name' => 'shipping_cost',
+                'type' => 'number',
+                'label' => 'Shipping Cost',
+                'value' => '0',
+                'keyboard_type' => 'number',
+            ],
+            [
+                'name' => 'products',
+                'type' => 'table_generator',
+                'label' => 'Products',
+                'search_url' => '/products/search',
+                'search_depends_on' => 'warehouse_id',
+                'duplicate_handling' => [
+                    'strategy' => 'update_quantity',
+                    'identifier_field' => 'id',
+                    'update_fields' => ['qty'],
+                ],
+                'columns' => [
+                    ['name' => 'product_id', 'label' => 'Product ID', 'type' => 'number', 'source' => 'product.id', 'readonly' => true],
+                    ['name' => 'name', 'label' => 'Name', 'type' => 'text', 'source' => 'product.name', 'readonly' => true],
+                    ['name' => 'code', 'label' => 'Code', 'type' => 'text', 'source' => 'product.code', 'readonly' => true],
+                    ['name' => 'qty', 'label' => 'Qty', 'type' => 'number', 'default' => 1, 'editable' => true, 'decimal_places' => 2],
+                    ['name' => 'unit_cost', 'label' => 'Unit Cost', 'type' => 'number', 'source' => 'product.cost', 'editable' => true, 'decimal_places' => 2],
+                    ['name' => 'discount', 'label' => 'Discount', 'type' => 'number', 'default' => 0, 'editable' => true, 'decimal_places' => 2],
+                    ['name' => 'tax_rate', 'label' => 'Tax %', 'type' => 'number', 'default' => 0, 'editable' => true, 'decimal_places' => 2],
+                    ['name' => 'tax', 'label' => 'Tax', 'type' => 'formula', 'formula' => '((qty * unit_cost) - discount) * (tax_rate / 100)', 'decimal_places' => 2],
+                    ['name' => 'total', 'label' => 'Total', 'type' => 'formula', 'formula' => '(qty * unit_cost) + tax - discount', 'decimal_places' => 2],
+                ],
+                'totals' => [
+                    ['label' => 'Total Qty', 'formula' => 'SUM(qty)'],
+                    ['label' => 'Total Cost', 'formula' => 'SUM(total)'],
+                ],
+                'validation' => [
+                    'min_rows' => 1,
+                    'min_rows_message' => 'Please add at least one product',
+                ],
+            ],
+            [
+                'name' => 'note',
+                'type' => 'text',
+                'label' => 'Note',
+                'value' => '',
+                'multiline' => true,
+            ],
+        ];
+
         return response()->json([
-            'success' => false,
-            'message' => 'Not implemented yet'
-        ], 501);
+            'title' => 'Add Purchase',
+            'method' => 'POST',
+            'submit_url' => 'purchases',
+            'fields' => $fields,
+        ]);
     }
 
     public function show($id)

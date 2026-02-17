@@ -233,6 +233,10 @@ class ProductController extends Controller
     public function search(Request $request)
     {
         $query = $request->input('query', '');
+        if (empty($query)) {
+            // Support /api/products/search/{query} style used by the mobile table generator
+            $query = (string) $request->route('query', '');
+        }
         $warehouseId = $request->input('warehouse_id');
 
         if (empty($query)) {
