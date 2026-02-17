@@ -89,6 +89,23 @@ class CustomerController extends Controller
      */
     public function index(Request $request)
     {
+        // Mobile app sometimes needs a simple list for dropdowns.
+        // When paginate=false is provided, return a lightweight list instead of DataTables rows.
+        $paginateParam = $request->query('paginate');
+        $paginateIsExplicitlyFalse = $paginateParam !== null
+            && filter_var($paginateParam, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE) === false;
+
+        if ($paginateIsExplicitlyFalse) {
+            $customers = Customer::where('is_active', true)
+                ->orderBy('name')
+                ->get(['id', 'name', 'phone_number', 'email']);
+
+            return response()->json([
+                'success' => true,
+                'data' => $customers,
+            ]);
+        }
+
         $request = $this->prepareRequest($request);
 
         // Delegate to web controller's customerData method
