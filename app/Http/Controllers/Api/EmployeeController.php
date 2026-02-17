@@ -7,6 +7,7 @@ use App\Models\Employee;
 use App\Models\Department;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Spatie\Permission\Models\Role;
 use App\Models\Warehouse;
@@ -335,8 +336,8 @@ class EmployeeController extends Controller
 
             $employee = Employee::where('is_active', true)->findOrFail($id);
 
-            // Validate input
-            $validated = $request->validate([
+            // Validate input (image optional for multipart)
+            $rules = [
                 'name' => 'required|string|max:255',
                 'email' => 'required|email|unique:employees,email,' . $id,
                 'phone_number' => 'nullable|string|max:20',
@@ -345,10 +346,28 @@ class EmployeeController extends Controller
                 'address' => 'nullable|string',
                 'city' => 'nullable|string|max:100',
                 'country' => 'nullable|string|max:100',
-            ]);
+            ];
+            if ($request->hasFile('image')) {
+                $rules['image'] = 'image|mimes:jpg,jpeg,png,gif|max:100000';
+            }
+            $validated = $request->validate($rules);
+
+            $data = collect($validated)->except('image')->toArray();
+
+            // Handle image upload if present
+            if ($request->hasFile('image')) {
+                $image = $request->file('image');
+                if ($employee->image && File::exists(public_path('images/employee/' . $employee->image))) {
+                    File::delete(public_path('images/employee/' . $employee->image));
+                }
+                $ext = $image->getClientOriginalExtension();
+                $imageName = date('Ymdhis') . '.' . $ext;
+                $image->move(public_path('images/employee'), $imageName);
+                $data['image'] = $imageName;
+            }
 
             // Update employee
-            $employee->update($validated);
+            $employee->update($data);
 
             return response()->json([
                 'success' => true,
