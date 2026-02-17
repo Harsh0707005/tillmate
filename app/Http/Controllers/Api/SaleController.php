@@ -8,10 +8,61 @@ use App\Http\Controllers\SaleController as WebSaleController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Spatie\Permission\Models\Role;
 
 class SaleController extends Controller
 {
+    /**
+     * Generate invoice reference like web SaleController.
+     * Copied (with minor adaptations) to keep numbering consistent.
+     */
+    private function generateInvoiceName($default)
+    {
+        $invoice_settings = \App\Models\InvoiceSetting::active_setting();
+        if (!$invoice_settings) {
+            return $default . date("Ymd") . '-' . date("his");
+        }
+        $invoice_schema = \App\Models\InvoiceSchema::latest()->first();
+        $show_active_status = json_decode($invoice_settings->show_column ?? '');
+        $prefix = $invoice_settings->prefix ?? $default;
+
+        if (isset($show_active_status) && $show_active_status->active_generat_settings == 1) {
+            if ($invoice_settings->numbering_type == "sequential") {
+                if ($invoice_schema == null) {
+                    \App\Models\InvoiceSchema::query()->create(['last_invoice_number' => $invoice_settings->start_number]);
+                    return $prefix . '-' . $invoice_settings->start_number;
+                } else {
+                    $invoice_schema->update(['last_invoice_number' => $invoice_schema->last_invoice_number + 1]);
+                    return $prefix . '-' . ($invoice_schema->last_invoice_number + 1);
+                }
+            } elseif ($invoice_settings->numbering_type == "random") {
+                return $prefix . '-' . rand($invoice_settings->start_number, str_repeat('9', (int) $invoice_settings->number_of_digit));
+            } else {
+                return $prefix . date("Ymd") . '-' . date("his");
+            }
+        } else {
+            return $prefix . date("Ymd") . '-' . date("his");
+        }
+    }
+
+    private function tenantPrefix()
+    {
+        // Match web behavior where documents are prefixed in landlord mode.
+        if (!config('database.connections.saleprosaas_landlord')) {
+            return null;
+        }
+        try {
+            if (function_exists('tenant')) {
+                return tenant('id');
+            }
+        } catch (\Throwable $e) {
+            // ignore
+        }
+        return null;
+    }
     /**
      * Prepare request with required data for web controller
      */
@@ -1306,6 +1357,259 @@ class SaleController extends Controller
             }
         } catch (\Exception $e) {
             \Log::error('[API] SaleController: export error', ['error' => $e->getMessage()]);
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Import sale by CSV (mobile app).
+     * Mirrors WebSaleController::importSale, but returns JSON instead of redirects.
+     *
+     * Expects multipart/form-data with:
+     * - file (csv) required
+     * - customer_id, warehouse_id, biller_id, sale_status required
+     * - order_tax_rate, order_discount, shipping_cost optional (defaults to 0)
+     * - document optional
+     * - sale_note, staff_note optional
+     * - hidden fields used by web modal (total_* etc) are accepted
+     */
+    public function importSale(Request $request)
+    {
+        try {
+            $user = Auth::user();
+            $role = Role::find($user->role_id);
+            if (!$role || !$role->hasPermissionTo('sales-add')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'You are not allowed to access this module'
+                ], 403);
+            }
+
+            $request->validate([
+                'customer_id' => 'required|integer',
+                'warehouse_id' => 'required|integer',
+                'biller_id' => 'required|integer',
+                'sale_status' => 'required|in:1,2',
+                'file' => 'required|file',
+            ]);
+
+            if (!$request->hasFile('file')) {
+                return response()->json(['success' => false, 'message' => 'Please upload a CSV file'], 422);
+            }
+
+            $upload = $request->file('file');
+            $ext = strtolower(pathinfo($upload->getClientOriginalName(), PATHINFO_EXTENSION));
+            if ($ext !== 'csv') {
+                return response()->json(['success' => false, 'message' => 'Please upload a CSV file'], 422);
+            }
+
+            $filePath = $upload->getRealPath();
+            $file_handle = fopen($filePath, 'r');
+            if ($file_handle === false) {
+                return response()->json(['success' => false, 'message' => 'Unable to read uploaded file'], 422);
+            }
+
+            $i = 0;
+            $product_data = [];
+            $unit = [];
+            $tax = [];
+            $qty = [];
+            $price = [];
+            $discount = [];
+
+            while (!feof($file_handle)) {
+                $current_line = fgetcsv($file_handle);
+                if ($current_line && $i > 0) {
+                    $product = \App\Models\Product::where('code', $current_line[0])->first();
+                    if (!$product) {
+                        fclose($file_handle);
+                        return response()->json(['success' => false, 'message' => 'Product does not exist!'], 422);
+                    }
+                    $product_data[] = $product;
+
+                    $saleUnit = \App\Models\Unit::where('unit_code', $current_line[2])->first();
+                    if (!$saleUnit && strtolower($current_line[2]) === 'n/a') {
+                        $saleUnit = 'n/a';
+                    } elseif (!$saleUnit) {
+                        fclose($file_handle);
+                        return response()->json(['success' => false, 'message' => 'Sale unit does not exist!'], 422);
+                    }
+                    $unit[] = $saleUnit;
+
+                    if (strtolower($current_line[5]) != "no tax") {
+                        $t = \App\Models\Tax::where('name', $current_line[5])->first();
+                        if (!$t) {
+                            fclose($file_handle);
+                            return response()->json(['success' => false, 'message' => 'Tax name does not exist!'], 422);
+                        }
+                        $tax[] = $t;
+                    } else {
+                        $tax[] = ['rate' => 0];
+                    }
+
+                    $qty[] = (float) $current_line[1];
+                    $price[] = (float) $current_line[3];
+                    $discount[] = (float) $current_line[4];
+                }
+                $i++;
+            }
+            fclose($file_handle);
+
+            if (empty($product_data)) {
+                return response()->json(['success' => false, 'message' => 'CSV file has no rows'], 422);
+            }
+
+            // Mirror web form defaults if fields are missing
+            $data = $request->except('document');
+            $data['reference_no'] = $this->generateInvoiceName('sr-');
+            $data['user_id'] = $user->id;
+            $data['order_tax_rate'] = $data['order_tax_rate'] ?? 0;
+            $data['order_discount'] = $data['order_discount'] ?? 0;
+            $data['shipping_cost'] = $data['shipping_cost'] ?? 0;
+            $data['total_qty'] = $data['total_qty'] ?? 0;
+            $data['total_discount'] = $data['total_discount'] ?? 0;
+            $data['total_tax'] = $data['total_tax'] ?? 0;
+            $data['total_price'] = $data['total_price'] ?? 0;
+            $data['item'] = $data['item'] ?? 0;
+            $data['order_tax'] = $data['order_tax'] ?? 0;
+            $data['grand_total'] = $data['grand_total'] ?? 0;
+            $data['paid_amount'] = $data['paid_amount'] ?? 0;
+            $data['payment_status'] = $data['payment_status'] ?? 2;
+
+            // Document upload (optional)
+            $document = $request->document;
+            if ($document) {
+                $v = Validator::make(
+                    ['extension' => strtolower($request->document->getClientOriginalExtension())],
+                    ['extension' => 'in:jpg,jpeg,png,gif,pdf,csv,docx,xlsx,txt']
+                );
+                if ($v->fails()) {
+                    return response()->json(['success' => false, 'message' => 'Validation failed', 'errors' => $v->errors()], 422);
+                }
+
+                $docExt = pathinfo($document->getClientOriginalName(), PATHINFO_EXTENSION);
+                $documentName = date("Ymdhis");
+                $tenantPrefix = $this->tenantPrefix();
+                if ($tenantPrefix) {
+                    $documentName = $tenantPrefix . '_' . $documentName . '.' . $docExt;
+                } else {
+                    $documentName = $documentName . '.' . $docExt;
+                }
+                $document->move(public_path('documents/sale'), $documentName);
+                $data['document'] = $documentName;
+            }
+
+            // Create sale
+            \App\Models\Sale::create($data);
+            $lims_sale_data = \App\Models\Sale::latest()->first();
+            $lims_customer_data = \App\Models\Customer::find($lims_sale_data->customer_id);
+
+            foreach ($product_data as $key => $product) {
+                $taxRate = is_array($tax[$key]) ? ($tax[$key]['rate'] ?? 0) : ($tax[$key]->rate ?? 0);
+
+                if ($product['tax_method'] == 1) {
+                    $net_unit_price = $price[$key] - $discount[$key];
+                    $product_tax = $net_unit_price * ($taxRate / 100) * $qty[$key];
+                    $total = ($net_unit_price * $qty[$key]) + $product_tax;
+                } elseif ($product['tax_method'] == 2) {
+                    $net_unit_price = (100 / (100 + $taxRate)) * ($price[$key] - $discount[$key]);
+                    $product_tax = ($price[$key] - $discount[$key] - $net_unit_price) * $qty[$key];
+                    $total = ($price[$key] - $discount[$key]) * $qty[$key];
+                } else {
+                    $net_unit_price = $price[$key] - $discount[$key];
+                    $product_tax = 0;
+                    $total = ($net_unit_price * $qty[$key]);
+                }
+
+                if ($data['sale_status'] == 1 && $unit[$key] != 'n/a') {
+                    $sale_unit_id = $unit[$key]['id'];
+                    if ($unit[$key]['operator'] == '*') {
+                        $quantity = $qty[$key] * $unit[$key]['operation_value'];
+                    } elseif ($unit[$key]['operator'] == '/') {
+                        $quantity = $qty[$key] / $unit[$key]['operation_value'];
+                    } else {
+                        $quantity = $qty[$key];
+                    }
+                    $product['qty'] -= $quantity;
+                    $product_warehouse = \App\Models\Product_Warehouse::where([
+                        ['product_id', $product['id']],
+                        ['warehouse_id', $data['warehouse_id']]
+                    ])->first();
+                    if ($product_warehouse) {
+                        $product_warehouse->qty -= $quantity;
+                        $product_warehouse->save();
+                    }
+                    $product->save();
+                } else {
+                    $sale_unit_id = 0;
+                }
+
+                $product_sale = new \App\Models\Product_Sale();
+                $product_sale->sale_id = $lims_sale_data->id;
+                $product_sale->product_id = $product['id'];
+                $product_sale->qty = $qty[$key];
+                $product_sale->sale_unit_id = $sale_unit_id;
+                $product_sale->net_unit_price = number_format((float) $net_unit_price, config('decimal'), '.', '');
+                $product_sale->discount = $discount[$key] * $qty[$key];
+                $product_sale->tax_rate = $taxRate;
+                $product_sale->tax = number_format((float) $product_tax, config('decimal'), '.', '');
+                $product_sale->total = number_format((float) $total, config('decimal'), '.', '');
+                $product_sale->save();
+
+                $lims_sale_data->total_qty += $qty[$key];
+                $lims_sale_data->total_discount += $discount[$key] * $qty[$key];
+                $lims_sale_data->total_tax += number_format((float) $product_tax, config('decimal'), '.', '');
+                $lims_sale_data->total_price += number_format((float) $total, config('decimal'), '.', '');
+            }
+
+            $lims_sale_data->item = $key + 1;
+            $lims_sale_data->order_tax = ($lims_sale_data->total_price - $lims_sale_data->order_discount) * ($data['order_tax_rate'] / 100);
+            $lims_sale_data->grand_total = ($lims_sale_data->total_price + $lims_sale_data->order_tax + $lims_sale_data->shipping_cost) - $lims_sale_data->order_discount;
+            $lims_sale_data->save();
+
+            $message = 'Sale imported successfully';
+            $mail_setting = \App\Models\MailSetting::latest()->first();
+            if ($lims_customer_data && $lims_customer_data->email && $mail_setting) {
+                try {
+                    // Minimal mail payload (web sends richer mail_data, but this preserves side-effect)
+                    $mail_data = [
+                        'email' => $lims_customer_data->email,
+                        'reference_no' => $lims_sale_data->reference_no,
+                        'sale_status' => $lims_sale_data->sale_status,
+                        'payment_status' => $lims_sale_data->payment_status,
+                        'total_qty' => $lims_sale_data->total_qty,
+                        'total_price' => $lims_sale_data->total_price,
+                        'order_tax' => $lims_sale_data->order_tax,
+                        'order_tax_rate' => $lims_sale_data->order_tax_rate,
+                        'order_discount' => $lims_sale_data->order_discount,
+                        'shipping_cost' => $lims_sale_data->shipping_cost,
+                        'grand_total' => $lims_sale_data->grand_total,
+                        'paid_amount' => $lims_sale_data->paid_amount,
+                        'products' => [],
+                        'qty' => [],
+                        'total' => [],
+                        'unit' => [],
+                        'file' => [],
+                    ];
+                    Mail::to($mail_data['email'])->send(new \App\Mail\SaleDetails($mail_data));
+                } catch (\Exception $e) {
+                    $message = 'Sale imported successfully (mail not sent)';
+                }
+            }
+
+            return response()->json([
+                'success' => true,
+                'message' => $message,
+                'sale_id' => $lims_sale_data->id,
+                'reference_no' => $lims_sale_data->reference_no,
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json(['success' => false, 'message' => 'Validation failed', 'errors' => $e->errors()], 422);
+        } catch (\Exception $e) {
+            Log::error('[API] SaleController: importSale error', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
             return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
         }
     }

@@ -218,6 +218,8 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('cash-register/showDetails/{warehouse_id}', 'cashRegisterDetails');
             // Export endpoint for mobile app
             Route::get('sales/export', 'export');
+            // Import sale by CSV (mobile app) — mirrors web `sale.import` flow, returns JSON
+            Route::post('sales/import', 'importSale');
         });
         Route::apiResource('sales', SaleController::class);
         Route::get('generate-code', [ProductController::class, 'generateCode']);
