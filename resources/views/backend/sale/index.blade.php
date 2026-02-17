@@ -5016,44 +5016,56 @@
     });
 
     // Sale Navigation Dropdown Functionality
-    $(document).on('click', '#sale-filter-btn', function(e) {
-        e.stopPropagation();
-        $('.sale-filter-dropdown').toggleClass('show');
-        $('.sale-show-row-dropdown').removeClass('show');
-        $('.sale-export-dropdown').removeClass('show');
-    });
-
-    $(document).on('click', '#sale-show-row-btn', function(e) {
-        e.stopPropagation();
-        $('.sale-show-row-dropdown').toggleClass('show');
-        $('.sale-filter-dropdown').removeClass('show');
-        $('.sale-export-dropdown').removeClass('show');
-    });
-
-    $(document).on('click', '#sale-export-btn', function(e) {
-        e.stopPropagation();
-        $('.sale-export-dropdown').toggleClass('show');
-        $('.sale-filter-dropdown').removeClass('show');
-        $('.sale-show-row-dropdown').removeClass('show');
-    });
-
-    $(document).on('click', function(e) {
-        // Don't close if clicking inside filter container
-        if ($(e.target).closest('.sale-filter-container').length) {
-            return;
-        }
-        
-        // Close dropdowns when clicking outside
-        if (!$(e.target).closest('.sale-filter-container').length) {
-            $('.sale-filter-dropdown').removeClass('show');
-        }
-        if (!$(e.target).closest('.sale-show-row-container').length) {
+    // NOTE: This page can be re-rendered/initialized more than once in some setups.
+    // Use namespaced handlers with .off() to avoid duplicate bindings that can cause
+    // "needs two clicks" (toggle twice) and "stops working after first use" issues.
+    $(document)
+        .off('click.saleNav', '#sale-filter-btn')
+        .on('click.saleNav', '#sale-filter-btn', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            $('.sale-filter-dropdown').toggleClass('show');
             $('.sale-show-row-dropdown').removeClass('show');
-        }
-        if (!$(e.target).closest('.sale-export-container').length) {
             $('.sale-export-dropdown').removeClass('show');
-        }
-    });
+            $('#sale-filter-btn').blur();
+        });
+
+    $(document)
+        .off('click.saleNav', '#sale-show-row-btn')
+        .on('click.saleNav', '#sale-show-row-btn', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            $('.sale-show-row-dropdown').toggleClass('show');
+            $('.sale-filter-dropdown').removeClass('show');
+            $('.sale-export-dropdown').removeClass('show');
+            $('#sale-show-row-btn').blur();
+        });
+
+    $(document)
+        .off('click.saleNav', '#sale-export-btn')
+        .on('click.saleNav', '#sale-export-btn', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            $('.sale-export-dropdown').toggleClass('show');
+            $('.sale-filter-dropdown').removeClass('show');
+            $('.sale-show-row-dropdown').removeClass('show');
+            $('#sale-export-btn').blur();
+        });
+
+    $(document)
+        .off('click.saleNavClose')
+        .on('click.saleNavClose', function(e) {
+            // Close dropdowns when clicking outside
+            if (!$(e.target).closest('.sale-filter-container').length) {
+                $('.sale-filter-dropdown').removeClass('show');
+            }
+            if (!$(e.target).closest('.sale-show-row-container').length) {
+                $('.sale-show-row-dropdown').removeClass('show');
+            }
+            if (!$(e.target).closest('.sale-export-container').length) {
+                $('.sale-export-dropdown').removeClass('show');
+            }
+        });
 
     // Get column index mapping function
     function getSaleColumnIndex(columnName, table) {
@@ -5202,27 +5214,42 @@
     });
 
     // Export Option Click
-    $(document).on('click', '.sale-export-option', function(e) {
-        var exportType = $(this).data('export');
-        var table = $('#sale-table').DataTable();
+    $(document)
+        .off('click.saleExport', '.sale-export-option')
+        .on('click.saleExport', '.sale-export-option', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
 
-        switch(exportType) {
-            case 'pdf':
-                table.button('.buttons-pdf').trigger();
-                break;
-            case 'xlsx':
-                table.button('.buttons-excel').trigger();
-                break;
-            case 'csv':
-                table.button('.buttons-csv').trigger();
-                break;
-            case 'print':
-                table.button('.buttons-print').trigger();
-                break;
-        }
+            var exportType = $(this).data('export');
+            var table;
+            try {
+                table = $('#sale-table').DataTable();
+            } catch (err) {
+                table = null;
+            }
 
-        $('.sale-export-dropdown').removeClass('show');
-    });
+            if (!table) {
+                $('.sale-export-dropdown').removeClass('show');
+                return;
+            }
+
+            switch (exportType) {
+                case 'pdf':
+                    table.button('.buttons-pdf').trigger();
+                    break;
+                case 'xlsx':
+                    table.button('.buttons-excel').trigger();
+                    break;
+                case 'csv':
+                    table.button('.buttons-csv').trigger();
+                    break;
+                case 'print':
+                    table.button('.buttons-print').trigger();
+                    break;
+            }
+
+            $('.sale-export-dropdown').removeClass('show');
+        });
 
     // Pagination Functionality
     function updateSalePagination(currentPage, totalPages, totalRows) {
