@@ -270,6 +270,7 @@ class ProductController extends Controller
         // Search products
         $products = \App\Models\Product::query()
             ->join('product_warehouse', 'products.id', '=', 'product_warehouse.product_id')
+            ->leftJoin('units', 'units.id', '=', 'products.unit_id')
             ->where('products.is_active', true)
             ->where('product_warehouse.warehouse_id', $warehouseId)
             ->where(function ($q) use ($query) {
@@ -291,7 +292,8 @@ class ProductController extends Controller
             'products.cost',
             'products.category_id',
             'products.is_variant',
-            'product_warehouse.qty'
+            'product_warehouse.qty',
+            'units.unit_name as unit_name'
         )
             ->groupBy('products.id')
             ->orderBy('products.name', 'asc')
@@ -315,6 +317,7 @@ class ProductController extends Controller
                 'category_id' => $product->category_id,
                 'is_variant' => (bool) $product->is_variant,
                 'qty' => (float) $product->qty,
+                'unit_name' => $product->unit_name,
                 'stock_status' => $product->qty > 0 ? 'in_stock' : 'out_of_stock',
             ];
         });

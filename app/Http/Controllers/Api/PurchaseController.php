@@ -13,6 +13,7 @@ use App\Models\Purchase;
 use App\Models\Supplier;
 use App\Models\Tax;
 use App\Models\Warehouse;
+use App\Models\CustomField;
 use Illuminate\Support\Facades\Auth;
 use Spatie\Permission\Models\Role;
 
@@ -283,15 +284,16 @@ class PurchaseController extends Controller
 
             $request->validate([
                 'warehouse_id' => 'required|exists:warehouses,id',
-                'supplier_id' => 'required|exists:suppliers,id',
+                'supplier_id' => 'nullable|exists:suppliers,id',
                 'status' => 'required|integer|min:1|max:4',
                 'payment_status' => 'required|integer|min:1|max:2',
+                'currency_id' => 'nullable|exists:currencies,id',
+                'exchange_rate' => 'nullable|numeric|min:0',
+                'created_at' => 'nullable',
                 'products' => 'required|array|min:1',
                 'products.*.product_id' => 'required|exists:products,id',
                 'products.*.qty' => 'required|numeric|min:0.01',
                 'products.*.unit_cost' => 'required|numeric|min:0',
-                'products.*.discount' => 'nullable|numeric|min:0',
-                'products.*.tax_rate' => 'nullable|numeric|min:0',
                 'order_tax_rate' => 'nullable|numeric|min:0',
                 'order_discount' => 'nullable|numeric|min:0',
                 'shipping_cost' => 'nullable|numeric|min:0',
@@ -300,7 +302,10 @@ class PurchaseController extends Controller
 
             \DB::beginTransaction();
 
-            $reference_no = 'pr-' . date("Ymd") . '-' . date("his");
+            $reference_no = $request->input('reference_no');
+            if (!$reference_no) {
+                $reference_no = 'pr-' . date("Ymd") . '-' . date("his");
+            }
 
             $total_qty = 0;
             $total_cost = 0;
@@ -310,11 +315,11 @@ class PurchaseController extends Controller
             foreach ($request->products as $line) {
                 $qty = (float) ($line['qty'] ?? 0);
                 $unit_cost = (float) ($line['unit_cost'] ?? 0);
-                $discount = (float) ($line['discount'] ?? 0);
-                $tax_rate = (float) ($line['tax_rate'] ?? 0);
+                $discount = 0.0;
+                $tax_rate = 0.0;
 
                 $line_cost = $qty * $unit_cost;
-                $line_tax = ($line_cost - $discount) * ($tax_rate / 100);
+                $line_tax = 0.0;
 
                 $total_qty += $qty;
                 $total_cost += $line_cost;
@@ -329,8 +334,43 @@ class PurchaseController extends Controller
             $order_tax = ($total_cost - $total_discount - $order_discount) * ($order_tax_rate / 100);
             $grand_total = ($total_cost + $total_tax + $order_tax + $shipping_cost) - $total_discount - $order_discount;
 
-            $currency = Currency::where('is_active', true)->first();
-            $currency_id = $currency ? $currency->id : null;
+            $currency_id = $request->input('currency_id');
+            if (!$currency_id) {
+                $currency = Currency::where('is_active', true)->first();
+                $currency_id = $currency ? $currency->id : null;
+            }
+
+            $exchange_rate = $request->input('exchange_rate');
+            if (!$exchange_rate || (float) $exchange_rate <= 0) {
+                $exchange_rate = 1;
+            }
+
+            // Document upload (optional)
+            $documentName = null;
+            if ($request->hasFile('document')) {
+                $document = $request->file('document');
+                $ext = strtolower($document->getClientOriginalExtension());
+                $allowed = ['jpg','jpeg','png','gif','pdf','csv','docx','xlsx','txt'];
+                if (!in_array($ext, $allowed, true)) {
+                    \DB::rollBack();
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Invalid document type',
+                    ], 422);
+                }
+                $documentName = date("Ymdhis") . '.' . $ext;
+                $document->move(public_path('documents/purchase'), $documentName);
+            }
+
+            // created_at handling (web uses created_at date picker)
+            $createdAt = null;
+            if ($request->filled('created_at')) {
+                try {
+                    $createdAt = \Carbon\Carbon::parse($request->input('created_at'))->format('Y-m-d H:i:s');
+                } catch (\Exception $e) {
+                    $createdAt = null;
+                }
+            }
 
             $purchase = Purchase::create([
                 'reference_no' => $reference_no,
@@ -338,7 +378,7 @@ class PurchaseController extends Controller
                 'warehouse_id' => $request->warehouse_id,
                 'supplier_id' => $request->supplier_id,
                 'currency_id' => $currency_id,
-                'exchange_rate' => 1,
+                'exchange_rate' => $exchange_rate,
                 'item' => count($request->products),
                 'total_qty' => $total_qty,
                 'total_discount' => $total_discount,
@@ -352,19 +392,37 @@ class PurchaseController extends Controller
                 'paid_amount' => ((int) $request->payment_status === 2) ? $grand_total : 0,
                 'status' => (int) $request->status,
                 'payment_status' => (int) $request->payment_status,
+                'document' => $documentName,
                 'note' => (string) ($request->note ?? ''),
+                'created_at' => $createdAt,
             ]);
+
+            // Save custom fields (same naming convention as web: snake_case custom field name)
+            $customFieldData = [];
+            $customFields = CustomField::where('belongs_to', 'purchase')->select('name', 'type', 'is_admin')->get();
+            foreach ($customFields as $cf) {
+                if ($cf->is_admin && $user->role_id != 1) {
+                    continue;
+                }
+                $fieldName = str_replace(' ', '_', strtolower($cf->name));
+                if ($request->has($fieldName)) {
+                    $customFieldData[$fieldName] = $request->input($fieldName);
+                }
+            }
+            if (!empty($customFieldData)) {
+                \DB::table('purchases')->where('id', $purchase->id)->update($customFieldData);
+            }
 
             // Add products and update inventory
             foreach ($request->products as $line) {
                 $productId = (int) $line['product_id'];
                 $qty = (float) $line['qty'];
                 $unit_cost = (float) $line['unit_cost'];
-                $discount = (float) ($line['discount'] ?? 0);
-                $tax_rate = (float) ($line['tax_rate'] ?? 0);
+                $discount = 0.0;
+                $tax_rate = 0.0;
 
                 $line_cost = $qty * $unit_cost;
-                $tax = ($line_cost - $discount) * ($tax_rate / 100);
+                $tax = 0.0;
                 $line_total = ($line_cost + $tax) - $discount;
 
                 ProductPurchase::create([
@@ -457,16 +515,24 @@ class PurchaseController extends Controller
         $warehouses = Warehouse::where('is_active', true)->get();
         $suppliers = Supplier::where('is_active', true)->get();
         $taxes = Tax::where('is_active', true)->get();
+        $currencies = Currency::where('is_active', true)->get();
+        $customFields = CustomField::where('belongs_to', 'purchase')->get();
 
         $warehouseOptions = $warehouses->map(fn($w) => ['value' => (string) $w->id, 'label' => (string) $w->name])->values()->all();
-        $supplierOptions = $suppliers->map(fn($s) => ['value' => (string) $s->id, 'label' => (string) $s->name])->values()->all();
+        $supplierOptions = array_merge(
+            [['value' => '', 'label' => 'No Supplier']],
+            $suppliers->map(fn($s) => ['value' => (string) $s->id, 'label' => (string) $s->name])->values()->all()
+        );
+        $currencyOptions = $currencies->map(fn($c) => ['value' => (string) $c->id, 'label' => (string) $c->code])->values()->all();
 
         $taxOptions = array_merge(
             [['value' => '0', 'label' => 'No Tax']],
             $taxes->map(fn($t) => ['value' => (string) $t->rate, 'label' => (string) $t->name])->values()->all()
         );
 
-        $fields = [
+        $purchaseDetailsItems = [
+            ['name' => 'created_at', 'type' => 'datepicker', 'label' => 'Date', 'value' => null, 'required' => true],
+            ['name' => 'reference_no', 'type' => 'text', 'label' => 'Reference No', 'value' => ''],
             [
                 'name' => 'warehouse_id',
                 'type' => 'select',
@@ -479,9 +545,8 @@ class PurchaseController extends Controller
                 'name' => 'supplier_id',
                 'type' => 'select',
                 'label' => 'Supplier',
-                'value' => count($supplierOptions) ? $supplierOptions[0]['value'] : null,
+                'value' => '',
                 'options' => $supplierOptions,
-                'required' => true,
             ],
             [
                 'name' => 'status',
@@ -497,74 +562,140 @@ class PurchaseController extends Controller
                 'required' => true,
             ],
             [
-                'name' => 'payment_status',
+                'name' => 'currency_id',
                 'type' => 'select',
-                'label' => 'Payment Status',
-                'value' => '1',
-                'options' => [
-                    ['value' => '1', 'label' => 'Due'],
-                    ['value' => '2', 'label' => 'Paid'],
-                ],
+                'label' => 'Currency',
+                'value' => count($currencyOptions) ? $currencyOptions[0]['value'] : null,
+                'options' => $currencyOptions,
                 'required' => true,
             ],
             [
-                'name' => 'order_tax_rate',
-                'type' => 'select',
-                'label' => 'Order Tax',
-                'value' => '0',
-                'options' => $taxOptions,
-            ],
-            [
-                'name' => 'order_discount',
+                'name' => 'exchange_rate',
                 'type' => 'number',
-                'label' => 'Order Discount',
-                'value' => '0',
+                'label' => 'Exchange Rate',
+                'value' => '1',
                 'keyboard_type' => 'number',
+                'required' => true,
             ],
             [
-                'name' => 'shipping_cost',
-                'type' => 'number',
-                'label' => 'Shipping Cost',
-                'value' => '0',
-                'keyboard_type' => 'number',
+                'name' => 'document',
+                'type' => 'file',
+                'label' => 'Attach Document',
+                'allowed_extensions' => ['jpg','jpeg','png','gif','pdf','csv','docx','xlsx','txt'],
+            ],
+        ];
+
+        // Add custom fields (purchase) like web modal
+        foreach ($customFields as $cf) {
+            if ($cf->is_admin && $user->role_id != 1) continue;
+            $name = str_replace(' ', '_', strtolower($cf->name));
+            $type = $cf->type;
+            $field = [
+                'name' => $name,
+                'label' => $cf->name,
+                'value' => $cf->default_value,
+                'required' => (bool) $cf->is_required,
+            ];
+            if ($type === 'textarea') {
+                $field['type'] = 'text';
+                $field['multiline'] = true;
+            } elseif ($type === 'number') {
+                $field['type'] = 'number';
+                $field['keyboard_type'] = 'number';
+            } elseif ($type === 'select') {
+                $field['type'] = 'select';
+                $opts = array_filter(array_map('trim', explode(',', (string) $cf->option_value)));
+                $field['options'] = array_map(fn($v) => ['value' => $v, 'label' => $v], $opts);
+            } elseif ($type === 'date_picker') {
+                $field['type'] = 'datepicker';
+            } else {
+                $field['type'] = 'text';
+            }
+            $purchaseDetailsItems[] = $field;
+        }
+
+        $fields = [
+            [
+                'name' => 'step_purchase_details',
+                'type' => 'group',
+                'label' => 'Purchase Details',
+                'items' => $purchaseDetailsItems,
             ],
             [
-                'name' => 'products',
-                'type' => 'table_generator',
-                'label' => 'Products',
-                'search_url' => '/products/search',
-                'search_depends_on' => 'warehouse_id',
-                'duplicate_handling' => [
-                    'strategy' => 'update_quantity',
-                    'identifier_field' => 'id',
-                    'update_fields' => ['qty'],
-                ],
-                'columns' => [
-                    ['name' => 'product_id', 'label' => 'Product ID', 'type' => 'number', 'source' => 'product.id', 'readonly' => true],
-                    ['name' => 'name', 'label' => 'Name', 'type' => 'text', 'source' => 'product.name', 'readonly' => true],
-                    ['name' => 'code', 'label' => 'Code', 'type' => 'text', 'source' => 'product.code', 'readonly' => true],
-                    ['name' => 'qty', 'label' => 'Qty', 'type' => 'number', 'default' => 1, 'editable' => true, 'decimal_places' => 2],
-                    ['name' => 'unit_cost', 'label' => 'Unit Cost', 'type' => 'number', 'source' => 'product.cost', 'editable' => true, 'decimal_places' => 2],
-                    ['name' => 'discount', 'label' => 'Discount', 'type' => 'number', 'default' => 0, 'editable' => true, 'decimal_places' => 2],
-                    ['name' => 'tax_rate', 'label' => 'Tax %', 'type' => 'number', 'default' => 0, 'editable' => true, 'decimal_places' => 2],
-                    ['name' => 'tax', 'label' => 'Tax', 'type' => 'formula', 'formula' => '((qty * unit_cost) - discount) * (tax_rate / 100)', 'decimal_places' => 2],
-                    ['name' => 'total', 'label' => 'Total', 'type' => 'formula', 'formula' => '(qty * unit_cost) + tax - discount', 'decimal_places' => 2],
-                ],
-                'totals' => [
-                    ['label' => 'Total Qty', 'formula' => 'SUM(qty)'],
-                    ['label' => 'Total Cost', 'formula' => 'SUM(total)'],
-                ],
-                'validation' => [
-                    'min_rows' => 1,
-                    'min_rows_message' => 'Please add at least one product',
+                'name' => 'step_products',
+                'type' => 'group',
+                'label' => 'Add Products',
+                'items' => [
+                    [
+                        'name' => 'products',
+                        'type' => 'table_generator',
+                        'label' => 'Products',
+                        'search_url' => '/products/search',
+                        'search_depends_on' => 'warehouse_id',
+                        'duplicate_handling' => [
+                            'strategy' => 'update_quantity',
+                            'identifier_field' => 'id',
+                            'update_fields' => ['qty'],
+                        ],
+                        'columns' => [
+                            ['name' => 'product_id', 'label' => 'Product ID', 'type' => 'number', 'source' => 'product.id', 'readonly' => true],
+                            ['name' => 'name', 'label' => 'Name', 'type' => 'text', 'source' => 'product.name', 'readonly' => true],
+                            ['name' => 'code', 'label' => 'Code', 'type' => 'text', 'source' => 'product.code', 'readonly' => true],
+                            ['name' => 'purchase_unit', 'label' => 'Unit', 'type' => 'text', 'source' => 'product.unit_name', 'readonly' => true],
+                            ['name' => 'qty', 'label' => 'Qty', 'type' => 'number', 'default' => 1, 'editable' => true, 'decimal_places' => 2],
+                            ['name' => 'recieved', 'label' => 'Recieved', 'type' => 'number', 'default' => 0, 'editable' => true, 'decimal_places' => 2],
+                            ['name' => 'batch_no', 'label' => 'Batch No', 'type' => 'text', 'default' => '', 'editable' => true],
+                            ['name' => 'expired_date', 'label' => 'Expired Date', 'type' => 'text', 'default' => '', 'editable' => true],
+                            ['name' => 'unit_cost', 'label' => 'Net Unit Cost', 'type' => 'number', 'source' => 'product.cost', 'editable' => true, 'decimal_places' => 2],
+                            ['name' => 'total', 'label' => 'Subtotal', 'type' => 'formula', 'formula' => '(qty * unit_cost)', 'decimal_places' => 2],
+                        ],
+                        'totals' => [
+                            ['label' => 'Total Qty', 'formula' => 'SUM(qty)'],
+                            ['label' => 'Total Amount', 'formula' => 'SUM(total)'],
+                        ],
+                        'validation' => [
+                            'min_rows' => 1,
+                            'min_rows_message' => 'Please add at least one product',
+                        ],
+                    ],
                 ],
             ],
             [
-                'name' => 'note',
-                'type' => 'text',
-                'label' => 'Note',
-                'value' => '',
-                'multiline' => true,
+                'name' => 'step_finalize',
+                'type' => 'group',
+                'label' => 'Finalize Order',
+                'items' => [
+                    [
+                        'name' => 'order_tax_rate',
+                        'type' => 'select',
+                        'label' => 'Order Tax',
+                        'value' => '0',
+                        'options' => $taxOptions,
+                    ],
+                    [
+                        'name' => 'order_discount',
+                        'type' => 'number',
+                        'label' => 'Discount',
+                        'value' => '0',
+                        'keyboard_type' => 'number',
+                    ],
+                    [
+                        'name' => 'shipping_cost',
+                        'type' => 'number',
+                        'label' => 'Shipping Cost',
+                        'value' => '0',
+                        'keyboard_type' => 'number',
+                    ],
+                    [
+                        'name' => 'note',
+                        'type' => 'text',
+                        'label' => 'Note',
+                        'value' => '',
+                        'multiline' => true,
+                    ],
+                    ['name' => 'paid_amount', 'type' => 'hidden', 'label' => 'paid_amount', 'value' => '0'],
+                    ['name' => 'payment_status', 'type' => 'hidden', 'label' => 'payment_status', 'value' => '1'],
+                ],
             ],
         ];
 
@@ -573,6 +704,7 @@ class PurchaseController extends Controller
             'method' => 'POST',
             'submit_url' => 'purchases',
             'fields' => $fields,
+            'ui' => ['type' => 'stepper'],
         ]);
     }
 
