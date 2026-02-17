@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Income;
 use App\Models\IncomeCategory;
+use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -25,50 +26,66 @@ class IncomeController extends Controller
                 ], 403);
             }
 
-            $page = (int) $request->input('page', 1);
-            $perPage = (int) $request->input('per_page', 20);
-            $search = $request->input('search', '');
-            $sortBy = $request->input('sort_by', 'id');
-            $sortOrder = $request->input('sort_order', 'desc');
+            // DataTables params (mobile app uses server-side)
+            $draw = (int) $request->input('draw', 1);
+            $start = (int) $request->input('start', 0);
+            $length = (int) $request->input('length', 10);
+            $startingDate = (string) $request->input('starting_date', date('Y-m-01', strtotime('-1 year')));
+            $endingDate   = (string) $request->input('ending_date', date('Y-m-d'));
+            $warehouseId  = (int) $request->input('warehouse_id', 0);
+            $search = (string) $request->input('search.value', '');
 
-            $query = Income::query();
+            // Order columns: 1 date, 2 reference
+            $orderColumnIndex = (int) $request->input('order.0.column', 1);
+            $orderDir = strtolower((string) $request->input('order.0.dir', 'desc')) === 'asc' ? 'asc' : 'desc';
+            $orderColumn = $orderColumnIndex === 2 ? 'reference_no' : 'created_at';
 
-            if (!empty($search)) {
-                $query->where('reference_no', 'like', "%{$search}%");
+            $baseQuery = Income::with(['warehouse', 'incomeCategory'])
+                ->whereDate('created_at', '>=', $startingDate)
+                ->whereDate('created_at', '<=', $endingDate);
+
+            if ($warehouseId > 0) {
+                $baseQuery->where('warehouse_id', $warehouseId);
             }
 
-            $total = $query->count();
+            $totalData = (clone $baseQuery)->count();
 
-            $incomes = $query->orderBy($sortBy, $sortOrder)
-                ->skip(($page - 1) * $perPage)
-                ->take($perPage)
+            if ($search !== '') {
+                $baseQuery->where(function ($q) use ($search) {
+                    $q->where('reference_no', 'LIKE', "%{$search}%")
+                      ->orWhereHas('incomeCategory', fn($c) => $c->where('name', 'LIKE', "%{$search}%"))
+                      ->orWhereHas('warehouse', fn($w) => $w->where('name', 'LIKE', "%{$search}%"));
+                });
+            }
+
+            $totalFiltered = (clone $baseQuery)->count();
+
+            $incomes = $baseQuery
+                ->orderBy($orderColumn, $orderDir)
+                ->offset($start)
+                ->limit($length === -1 ? $totalFiltered : $length)
                 ->get();
 
-            $formattedData = $incomes->map(function ($income) {
-                $category = IncomeCategory::find($income->income_category_id);
-
-                return [
+            $data = [];
+            foreach ($incomes as $key => $income) {
+                $data[] = [
                     'id' => $income->id,
+                    'key' => $key,
+                    'date' => $income->created_at ? $income->created_at->format(config('date_format', 'Y-m-d')) : '',
                     'reference_no' => $income->reference_no,
-                    'income_category_id' => $income->income_category_id,
-                    'category_name' => $category ? $category->name : null,
-                    'amount' => $income->amount,
+                    'warehouse' => $income->warehouse ? $income->warehouse->name : '',
+                    'category_name' => $income->incomeCategory ? $income->incomeCategory->name : '',
+                    'amount' => number_format((float) $income->amount, (int) config('decimal', 2)),
                     'note' => $income->note,
-                    'created_at' => $income->created_at ? $income->created_at->toISOString() : null,
+                    'options' => '',
                 ];
-            });
+            }
 
             return response()->json([
-                'success' => true,
-                'data' => $formattedData,
-                'pagination' => [
-                    'current_page' => $page,
-                    'per_page' => $perPage,
-                    'total' => $total,
-                    'last_page' => ceil($total / $perPage),
-                    'from' => ($page - 1) * $perPage + 1,
-                    'to' => min($page * $perPage, $total),
-                ]
+                'draw' => $draw,
+                'recordsTotal' => (int) $totalData,
+                'recordsFiltered' => (int) $totalFiltered,
+                'data' => $data,
             ]);
 
         } catch (\Exception $e) {
@@ -81,6 +98,114 @@ class IncomeController extends Controller
                 'success' => false,
                 'message' => 'Failed to fetch income data'
             ], 500);
+        }
+    }
+
+    /**
+     * Export incomes data as CSV, XLSX, or PDF for mobile app.
+     * GET /api/incomes/export?format=csv|xlsx|pdf&starting_date=&ending_date=&warehouse_id=&search=
+     */
+    public function export(Request $request)
+    {
+        $format = strtolower($request->input('format', 'csv'));
+        $search = (string) $request->input('search', '');
+        $startingDate = (string) $request->input('starting_date', date('Y-m-01', strtotime('-1 year')));
+        $endingDate   = (string) $request->input('ending_date', date('Y-m-d'));
+        $warehouseId  = (int) $request->input('warehouse_id', 0);
+
+        try {
+            $query = Income::with(['warehouse', 'incomeCategory'])
+                ->whereDate('created_at', '>=', $startingDate)
+                ->whereDate('created_at', '<=', $endingDate)
+                ->orderByDesc('created_at');
+
+            if ($warehouseId > 0) {
+                $query->where('warehouse_id', $warehouseId);
+            }
+            if ($search !== '') {
+                $query->where(function ($q) use ($search) {
+                    $q->where('reference_no', 'LIKE', "%{$search}%")
+                      ->orWhereHas('incomeCategory', fn($c) => $c->where('name', 'LIKE', "%{$search}%"))
+                      ->orWhereHas('warehouse', fn($w) => $w->where('name', 'LIKE', "%{$search}%"));
+                });
+            }
+
+            $incomes = $query->get();
+            $rows = $incomes->map(function ($income) {
+                return [
+                    'Date' => $income->created_at ? $income->created_at->format('Y-m-d') : '',
+                    'Reference' => $income->reference_no ?? '',
+                    'Location' => $income->warehouse ? $income->warehouse->name : '',
+                    'Category' => $income->incomeCategory ? $income->incomeCategory->name : '',
+                    'Amount' => number_format((float) $income->amount, 2, '.', ''),
+                    'Note' => $income->note ?? '',
+                ];
+            })->toArray();
+
+            if ($format === 'csv') {
+                $filename = 'incomes_export_' . date('Ymd_His') . '.csv';
+                $headers  = [
+                    'Content-Type'        => 'text/csv; charset=UTF-8',
+                    'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+                    'Cache-Control'       => 'no-cache, no-store',
+                ];
+
+                $callback = function () use ($rows) {
+                    $handle = fopen('php://output', 'w');
+                    fwrite($handle, "\xEF\xBB\xBF");
+                    if (!empty($rows)) {
+                        fputcsv($handle, array_keys($rows[0]));
+                        foreach ($rows as $row) {
+                            fputcsv($handle, $row);
+                        }
+                    }
+                    fclose($handle);
+                };
+
+                return response()->stream($callback, 200, $headers);
+            } elseif ($format === 'xlsx') {
+                $filename = 'incomes_export_' . date('Ymd_His') . '.csv';
+                $headers  = [
+                    'Content-Type'        => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                    'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+                    'Cache-Control'       => 'no-cache, no-store',
+                ];
+
+                $callback = function () use ($rows) {
+                    $handle = fopen('php://output', 'w');
+                    fwrite($handle, "\xEF\xBB\xBF");
+                    if (!empty($rows)) {
+                        fputcsv($handle, array_keys($rows[0]));
+                        foreach ($rows as $row) {
+                            fputcsv($handle, $row);
+                        }
+                    }
+                    fclose($handle);
+                };
+
+                return response()->stream($callback, 200, $headers);
+            } else {
+                return response()->json([
+                    'success' => true,
+                    'format'  => 'pdf',
+                    'title'   => 'Incomes Export',
+                    'period'  => "$startingDate to $endingDate",
+                    'headers' => ['Date', 'Reference', 'Location', 'Category', 'Amount', 'Note'],
+                    'rows'    => $incomes->map(function ($income) {
+                        return [
+                            $income->created_at ? $income->created_at->format('Y-m-d') : '',
+                            $income->reference_no ?? '',
+                            $income->warehouse ? $income->warehouse->name : '',
+                            $income->incomeCategory ? $income->incomeCategory->name : '',
+                            number_format((float) $income->amount, 2),
+                            (string) ($income->note ?? ''),
+                        ];
+                    })->toArray(),
+                ]);
+            }
+        } catch (\Exception $e) {
+            \Log::error('[API] IncomeController: export error', ['error' => $e->getMessage()]);
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
         }
     }
 
