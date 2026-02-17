@@ -310,7 +310,7 @@ class ExpenseController extends Controller
             $request->validate([
                 'expense_category_id' => 'required|exists:expense_categories,id',
                 'warehouse_id' => 'required|exists:warehouses,id',
-                'account_id' => 'required|exists:accounts,id',
+                'account_id' => 'nullable|exists:accounts,id',
                 'amount' => 'required|numeric|min:0',
                 'note' => 'nullable|string',
             ]);
@@ -379,12 +379,16 @@ class ExpenseController extends Controller
             $request->validate([
                 'expense_category_id' => 'required|exists:expense_categories,id',
                 'warehouse_id' => 'required|exists:warehouses,id',
-                'account_id' => 'required|exists:accounts,id',
+                'account_id' => 'nullable|exists:accounts,id',
                 'amount' => 'required|numeric|min:0',
                 'note' => 'nullable|string',
+                'created_at' => 'nullable|date',
             ]);
 
             $data = $request->only(['expense_category_id', 'warehouse_id', 'account_id', 'amount', 'note']);
+            if ($request->filled('created_at')) {
+                $data['created_at'] = date("Y-m-d H:i:s", strtotime($request->input('created_at')));
+            }
             $expense->fill($data);
             $expense->save();
 

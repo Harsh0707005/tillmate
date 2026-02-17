@@ -287,7 +287,7 @@ class IncomeController extends Controller
             $request->validate([
                 'income_category_id' => 'required|exists:income_categories,id',
                 'warehouse_id' => 'required|exists:warehouses,id',
-                'account_id' => 'required|exists:accounts,id',
+                'account_id' => 'nullable|exists:accounts,id',
                 'amount' => 'required|numeric|min:0',
                 'note' => 'nullable|string',
             ]);
