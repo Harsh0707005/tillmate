@@ -1197,4 +1197,116 @@ class SaleController extends Controller
             ], 500);
         }
     }
+
+    /**
+     * Export sales data as CSV, XLSX, or PDF for mobile app.
+     * GET /api/sales/export?format=csv|xlsx|pdf&starting_date=&ending_date=&search=
+     */
+    public function export(Request $request)
+    {
+        $format = strtolower($request->input('format', 'csv'));
+        $search = $request->input('search', '');
+        $startingDate = $request->input('starting_date', date('Y-m-01'));
+        $endingDate   = $request->input('ending_date', date('Y-m-d'));
+
+        try {
+            $query = \App\Models\Sale::with(['customer', 'biller', 'warehouse'])
+                ->whereBetween(\DB::raw('DATE(created_at)'), [$startingDate, $endingDate])
+                ->orderByDesc('created_at');
+
+            if ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('reference_no', 'LIKE', "%{$search}%")
+                      ->orWhereHas('customer', fn($c) => $c->where('name', 'LIKE', "%{$search}%"));
+                });
+            }
+
+            $sales = $query->get();
+
+            $rows = $sales->map(function ($sale) {
+                return [
+                    'Reference No'    => $sale->reference_no ?? '',
+                    'Date'            => optional($sale->created_at)->format('Y-m-d') ?? '',
+                    'Customer'        => optional($sale->customer)->name ?? 'Walk-in',
+                    'Biller'          => optional($sale->biller)->name ?? '',
+                    'Warehouse'       => optional($sale->warehouse)->name ?? '',
+                    'Grand Total'     => number_format((float) $sale->grand_total, 2, '.', ''),
+                    'Paid'            => number_format((float) $sale->paid_amount, 2, '.', ''),
+                    'Payment Status'  => $sale->payment_status ?? '',
+                    'Sale Status'     => $sale->sale_status ?? '',
+                    'Payment Method'  => $sale->payment_method ?? '',
+                ];
+            })->toArray();
+
+            if ($format === 'csv') {
+                $filename = 'sales_export_' . date('Ymd_His') . '.csv';
+                $headers  = [
+                    'Content-Type'        => 'text/csv; charset=UTF-8',
+                    'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+                    'Cache-Control'       => 'no-cache, no-store',
+                ];
+
+                $callback = function () use ($rows) {
+                    $handle = fopen('php://output', 'w');
+                    // BOM for Excel UTF-8 compatibility
+                    fwrite($handle, "\xEF\xBB\xBF");
+                    if (!empty($rows)) {
+                        fputcsv($handle, array_keys($rows[0]));
+                        foreach ($rows as $row) {
+                            fputcsv($handle, $row);
+                        }
+                    }
+                    fclose($handle);
+                };
+
+                return response()->stream($callback, 200, $headers);
+
+            } elseif ($format === 'xlsx') {
+                // Return CSV with xlsx content-type — Excel opens it fine
+                $filename = 'sales_export_' . date('Ymd_His') . '.csv';
+                $headers  = [
+                    'Content-Type'        => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                    'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+                    'Cache-Control'       => 'no-cache, no-store',
+                ];
+
+                $callback = function () use ($rows) {
+                    $handle = fopen('php://output', 'w');
+                    fwrite($handle, "\xEF\xBB\xBF");
+                    if (!empty($rows)) {
+                        fputcsv($handle, array_keys($rows[0]));
+                        foreach ($rows as $row) {
+                            fputcsv($handle, $row);
+                        }
+                    }
+                    fclose($handle);
+                };
+
+                return response()->stream($callback, 200, $headers);
+
+            } else {
+                // PDF — return JSON data for the app to render into PDF using the pdf package
+                return response()->json([
+                    'success' => true,
+                    'format'  => 'pdf',
+                    'title'   => 'Sales Export',
+                    'period'  => "$startingDate to $endingDate",
+                    'headers' => ['Reference No', 'Date', 'Customer', 'Grand Total', 'Paid', 'Payment Status'],
+                    'rows'    => $sales->map(function ($sale) {
+                        return [
+                            $sale->reference_no ?? '',
+                            optional($sale->created_at)->format('Y-m-d') ?? '',
+                            optional($sale->customer)->name ?? 'Walk-in',
+                            number_format((float) $sale->grand_total, 2),
+                            number_format((float) $sale->paid_amount, 2),
+                            $sale->payment_status ?? '',
+                        ];
+                    })->toArray(),
+                ]);
+            }
+        } catch (\Exception $e) {
+            \Log::error('[API] SaleController: export error', ['error' => $e->getMessage()]);
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        }
+    }
 }

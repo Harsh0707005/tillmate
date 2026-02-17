@@ -216,6 +216,8 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('sales/recent-draft', 'recentDraft');
             Route::get('sales/print-last-receipt', 'printLastReceipt');
             Route::get('cash-register/showDetails/{warehouse_id}', 'cashRegisterDetails');
+            // Export endpoint for mobile app
+            Route::get('sales/export', 'export');
         });
         Route::apiResource('sales', SaleController::class);
         Route::get('generate-code', [ProductController::class, 'generateCode']);
