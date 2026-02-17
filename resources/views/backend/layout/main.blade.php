@@ -196,6 +196,7 @@
     /* Mobile app embedded - no navbar/sidebar/breadcrumb, full-width content */
     body.mobile-app-embedded .page {
       margin-left: 0 !important;
+      width: 100% !important;
       padding-top: 0;
     }
     body.mobile-app-embedded .breadcrumb-section {
