@@ -1795,7 +1795,12 @@ class HomeController extends Controller
             'success' => true,
             'view_type' => 'dashboard',
             'user_name' => $user->name,
-            'warehouses' => Warehouse::where('is_active', true)->get(['id', 'name']),
+            'warehouses' => Warehouse::where('is_active', true)->get(['id', 'name'])->map(function($warehouse) {
+                return [
+                    'id' => $warehouse->id,
+                    'name' => $warehouse->name
+                ];
+            })->values()->all(),
             'data' => [
                 'todays_sales' => (float) $todays_sales,
                 'mtd_sales' => (float) $mtd_sales,
@@ -2153,19 +2158,161 @@ class HomeController extends Controller
     }
 
     /**
-     * Dashboard filter
+     * Dashboard filter - returns filtered metrics for mobile app
      */
     public function dashboardFilter($start_date, $end_date, $warehouse_id)
     {
         $user = Auth::user();
         $general_setting = Cache::get('general_setting') ?? GeneralSetting::latest()->first();
         $isLimitedAccess = $user->role_id > 2 && $general_setting->staff_access == 'own';
+        $warehouse_id = (int) $warehouse_id;
 
-        // Simplified dashboard filter response
-        // You can expand this based on your needs
+        // Calculate product cost (COGS)
+        config()->set('database.connections.mysql.strict', false);
+        DB::reconnect();
+
+        $baseQuery = Sale::join('product_sales', 'sales.id', '=', 'product_sales.sale_id')
+            ->select(DB::raw('product_sales.product_id, product_sales.product_batch_id, product_sales.sale_unit_id, sum(product_sales.qty) as sold_qty, sum(product_sales.return_qty) as return_qty, sum(product_sales.total) as sold_amount'))
+            ->whereDate('sales.created_at', '>=', $start_date)
+            ->whereDate('sales.created_at', '<=', $end_date);
+
+        if ($isLimitedAccess) {
+            $baseQuery->where('sales.user_id', $user->id);
+        }
+
+        if ($warehouse_id > 0) {
+            $baseQuery->where('sales.warehouse_id', $warehouse_id);
+        }
+
+        $product_sale_data = $baseQuery
+            ->groupBy('product_sales.product_id', 'product_sales.product_batch_id', 'product_sales.sale_unit_id')
+            ->get();
+
+        config()->set('database.connections.mysql.strict', true);
+        DB::reconnect();
+
+        $product_cost = $this->calculateAverageCOGS($product_sale_data);
+
+        // Revenue (Sales - Returns)
+        $revenueQuery = Sale::whereDate('created_at', '>=', $start_date)
+            ->whereDate('created_at', '<=', $end_date);
+        if ($isLimitedAccess) {
+            $revenueQuery->where('user_id', $user->id);
+        }
+        if ($warehouse_id > 0) {
+            $revenueQuery->where('warehouse_id', $warehouse_id);
+        }
+        $revenue = $revenueQuery->sum(DB::raw('grand_total - shipping_cost'));
+
+        $returnQuery = Returns::whereDate('created_at', '>=', $start_date)
+            ->whereDate('created_at', '<=', $end_date);
+        if ($isLimitedAccess) {
+            $returnQuery->where('user_id', $user->id);
+        }
+        if ($warehouse_id > 0) {
+            $returnQuery->where('warehouse_id', $warehouse_id);
+        }
+        $return = $returnQuery->sum('grand_total');
+        $revenue = $revenue - $return;
+
+        // Expenses
+        $expenseQuery = Expense::whereDate('created_at', '>=', $start_date)
+            ->whereDate('created_at', '<=', $end_date);
+        if ($isLimitedAccess) {
+            $expenseQuery->where('user_id', $user->id);
+        }
+        if ($warehouse_id > 0) {
+            $expenseQuery->where('warehouse_id', $warehouse_id);
+        }
+        $expense = $expenseQuery->sum('amount');
+
+        // Income
+        $incomeQuery = Income::whereDate('created_at', '>=', $start_date)
+            ->whereDate('created_at', '<=', $end_date);
+        if ($isLimitedAccess) {
+            $incomeQuery->where('user_id', $user->id);
+        }
+        if ($warehouse_id > 0) {
+            $incomeQuery->where('warehouse_id', $warehouse_id);
+        }
+        $income = $incomeQuery->sum('amount');
+
+        // Payroll
+        $payrollQuery = Payroll::whereDate('created_at', '>=', $start_date)
+            ->whereDate('created_at', '<=', $end_date);
+        if ($isLimitedAccess) {
+            $payrollQuery->where('user_id', $user->id);
+        }
+        if ($warehouse_id > 0) {
+            $payrollQuery->where('warehouse_id', $warehouse_id);
+        }
+        $payroll = $payrollQuery->sum('amount');
+
+        // Net Profit
+        $profit = $revenue + $income - $product_cost - $expense - $payroll;
+
+        // Today's Sales (always today, not filtered by date range)
+        $today_date = date('Y-m-d');
+        $todaysQuery = Sale::whereDate('created_at', $today_date);
+        if ($isLimitedAccess) {
+            $todaysQuery->where('user_id', $user->id);
+        }
+        if ($warehouse_id > 0) {
+            $todaysQuery->where('warehouse_id', $warehouse_id);
+        }
+        $todays_sales = $todaysQuery->sum(DB::raw('grand_total - shipping_cost'));
+
+        // MTD Sales (always month-to-date, not filtered by date range)
+        $mtd_start_date = date("Y") . '-' . date("m") . '-' . '01';
+        $mtd_end_date = date('Y-m-d');
+        $mtdQuery = Sale::whereDate('created_at', '>=', $mtd_start_date)
+            ->whereDate('created_at', '<=', $mtd_end_date);
+        if ($isLimitedAccess) {
+            $mtdQuery->where('user_id', $user->id);
+        }
+        if ($warehouse_id > 0) {
+            $mtdQuery->where('warehouse_id', $warehouse_id);
+        }
+        $mtd_sales = $mtdQuery->sum(DB::raw('grand_total - shipping_cost'));
+
+        // Wallet Balance (not filtered by date/warehouse)
+        $wallet_balance = 0;
+        if (config('database.connections.saleprosaas_landlord')) {
+            $tenantId = tenant()->id ?? null;
+            if ($tenantId) {
+                $wallet = \App\Models\landlord\Wallet::on('saleprosaas_landlord')
+                    ->where('tenant_id', $tenantId)
+                    ->first();
+                if ($wallet) {
+                    $wallet_balance = (float) $wallet->balance;
+                }
+            }
+        }
+
+        // Stock Value (filtered by warehouse if selected)
+        if ($warehouse_id > 0) {
+            $stock_value = DB::table('product_warehouse')
+                ->join('products', 'product_warehouse.product_id', '=', 'products.id')
+                ->where('products.is_active', true)
+                ->where('product_warehouse.warehouse_id', $warehouse_id)
+                ->sum(DB::raw('product_warehouse.qty * products.cost'));
+        } else {
+            $stock_value = DB::table('product_warehouse')
+                ->join('products', 'product_warehouse.product_id', '=', 'products.id')
+                ->where('products.is_active', true)
+                ->sum(DB::raw('product_warehouse.qty * products.cost'));
+        }
+
         return response()->json([
             'success' => true,
-            'message' => 'Filter applied',
+            'data' => [
+                'todays_sales' => (float) $todays_sales,
+                'mtd_sales' => (float) $mtd_sales,
+                'wallet_balance' => (float) $wallet_balance,
+                'expense' => (float) $expense,
+                'profit' => (float) $profit,
+                'stock_value' => (float) $stock_value,
+            ],
             'start_date' => $start_date,
             'end_date' => $end_date,
             'warehouse_id' => $warehouse_id
