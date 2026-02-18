@@ -94,6 +94,7 @@ class EmployeeController extends Controller
                 'title' => 'Employees',
                 'columns' => [
                     ['name' => 'id', 'label' => 'ID', 'type' => 'text'],
+                    ['name' => 'image', 'label' => 'Photo', 'type' => 'image'],
                     ['name' => 'name', 'label' => 'Name', 'type' => 'text'],
                     ['name' => 'employee_id', 'label' => 'Employee ID', 'type' => 'text'],
                     ['name' => 'email', 'label' => 'Email', 'type' => 'text'],
