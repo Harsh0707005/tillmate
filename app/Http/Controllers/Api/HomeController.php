@@ -1794,6 +1794,8 @@ class HomeController extends Controller
         return response()->json([
             'success' => true,
             'view_type' => 'dashboard',
+            'user_name' => $user->name,
+            'warehouses' => Warehouse::where('is_active', true)->get(['id', 'name']),
             'data' => [
                 'todays_sales' => (float) $todays_sales,
                 'mtd_sales' => (float) $mtd_sales,
