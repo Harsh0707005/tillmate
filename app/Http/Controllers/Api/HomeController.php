@@ -1803,6 +1803,7 @@ class HomeController extends Controller
             })->values()->all(),
             'data' => [
                 'todays_sales' => (float) $todays_sales,
+                'period_sales' => (float) $mtd_sales, // default period = this month
                 'mtd_sales' => (float) $mtd_sales,
                 'wallet_balance' => (float) $wallet_balance,
                 'expense' => (float) $expense,
@@ -2237,21 +2238,21 @@ class HomeController extends Controller
         }
         $income = $incomeQuery->sum('amount');
 
-        // Payroll
+        // Payroll (no warehouse_id on payroll table)
         $payrollQuery = Payroll::whereDate('created_at', '>=', $start_date)
             ->whereDate('created_at', '<=', $end_date);
         if ($isLimitedAccess) {
             $payrollQuery->where('user_id', $user->id);
-        }
-        if ($warehouse_id > 0) {
-            $payrollQuery->where('warehouse_id', $warehouse_id);
         }
         $payroll = $payrollQuery->sum('amount');
 
         // Net Profit
         $profit = $revenue + $income - $product_cost - $expense - $payroll;
 
-        // Today's Sales (always today, not filtered by date range)
+        // Period sales = revenue in selected date range (for "Last 7 days", "This month", etc.)
+        $period_sales = $revenue;
+
+        // Today's Sales (sales on today's date only)
         $today_date = date('Y-m-d');
         $todaysQuery = Sale::whereDate('created_at', $today_date);
         if ($isLimitedAccess) {
@@ -2262,7 +2263,7 @@ class HomeController extends Controller
         }
         $todays_sales = $todaysQuery->sum(DB::raw('grand_total - shipping_cost'));
 
-        // MTD Sales (always month-to-date, not filtered by date range)
+        // MTD Sales (month-to-date)
         $mtd_start_date = date("Y") . '-' . date("m") . '-' . '01';
         $mtd_end_date = date('Y-m-d');
         $mtdQuery = Sale::whereDate('created_at', '>=', $mtd_start_date)
@@ -2307,6 +2308,7 @@ class HomeController extends Controller
             'success' => true,
             'data' => [
                 'todays_sales' => (float) $todays_sales,
+                'period_sales' => (float) $period_sales,
                 'mtd_sales' => (float) $mtd_sales,
                 'wallet_balance' => (float) $wallet_balance,
                 'expense' => (float) $expense,
