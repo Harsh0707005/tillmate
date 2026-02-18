@@ -17,6 +17,7 @@ use App\Traits\TenantInfo;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\DB;
 
 class EmployeeController extends Controller
 {
@@ -112,28 +113,57 @@ class EmployeeController extends Controller
             $user = User::create($userData);
             $data['user_id'] = $user->id;
             
-            // Send email notification with credentials
-            $mail_setting = MailSetting::latest()->first();
-            if($mail_setting && $user->email) {
-                $this->setMailInfo($mail_setting);
-                try {
-                    // Prepare email data with password (plain text for email) and login URL
-                    $emailData = [
-                        'name' => $user->name,
-                        'email' => $user->email,
-                        'password' => $data['password'], // Plain password for email
-                        'phone' => $user->phone,
-                        'login_url' => url('/login'),
-                    ];
-                    Mail::to($user->email)->send(new UserDetails($emailData));
-                    $message = 'Employee created successfully and added to user list. Credentials have been sent via email.';
+            // Send email notification with credentials using superadmin mail settings
+            if($user->email) {
+                // Get superadmin mail settings from landlord database
+                $mail_setting = null;
+                if(config('database.connections.saleprosaas_landlord')) {
+                    $mail_setting_data = DB::connection('saleprosaas_landlord')
+                        ->table('mail_settings')
+                        ->latest()
+                        ->first();
+                    
+                    if($mail_setting_data) {
+                        // Create MailSetting object from superadmin settings
+                        $mail_setting_array = [
+                            'driver' => $mail_setting_data->driver,
+                            'host' => $mail_setting_data->host,
+                            'port' => $mail_setting_data->port,
+                            'from_address' => $mail_setting_data->from_address,
+                            'from_name' => $mail_setting_data->from_name,
+                            'username' => $mail_setting_data->username,
+                            'password' => $mail_setting_data->password,
+                            'encryption' => $mail_setting_data->encryption,
+                        ];
+                        $mail_setting = new MailSetting();
+                        foreach ($mail_setting_array as $key => $value) {
+                            $mail_setting->$key = $value;
+                        }
+                    }
                 }
-                catch(\Exception $e){
-                    Log::error('Employee user creation email error: ' . $e->getMessage());
-                    $message = 'Employee created successfully and added to user list. Please setup your <a href="setting/mail_setting">mail setting</a> to send credentials email.';
+                
+                if($mail_setting) {
+                    $this->setMailInfo($mail_setting);
+                    try {
+                        // Prepare email data with password (plain text for email) and login URL
+                        $emailData = [
+                            'name' => $user->name,
+                            'email' => $user->email,
+                            'password' => $data['password'], // Plain password for email
+                            'phone' => $user->phone,
+                            'login_url' => url('/login'),
+                        ];
+                        Mail::to($user->email)->send(new UserDetails($emailData));
+                        $message = 'Employee created successfully and added to user list. Credentials have been sent via email.';
+                    }
+                    catch(\Exception $e){
+                        Log::error('Employee user creation email error: ' . $e->getMessage());
+                        $message = 'Employee created successfully and added to user list. Email could not be sent. Please check superadmin mail settings.';
+                    }
+                } else {
+                    Log::warning('Employee user creation email not sent: Superadmin mail settings not configured');
+                    $message = 'Employee created successfully and added to user list. Email could not be sent. Please configure superadmin mail settings.';
                 }
-            } else {
-                $message = 'Employee created successfully and added to user list. Please setup your <a href="setting/mail_setting">mail setting</a> to send credentials email.';
             }
         }
         
