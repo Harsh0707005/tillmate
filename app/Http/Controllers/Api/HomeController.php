@@ -2167,6 +2167,14 @@ class HomeController extends Controller
         $general_setting = Cache::get('general_setting') ?? GeneralSetting::latest()->first();
         $isLimitedAccess = $user->role_id > 2 && $general_setting->staff_access == 'own';
         $warehouse_id = (int) $warehouse_id;
+        
+        \Log::info('[API DashboardFilter] Request received', [
+            'start_date' => $start_date,
+            'end_date' => $end_date,
+            'warehouse_id' => $warehouse_id,
+            'user_id' => $user->id,
+            'isLimitedAccess' => $isLimitedAccess,
+        ]);
 
         // Calculate product cost (COGS)
         config()->set('database.connections.mysql.strict', false);
@@ -2304,7 +2312,7 @@ class HomeController extends Controller
                 ->sum(DB::raw('product_warehouse.qty * products.cost'));
         }
 
-        return response()->json([
+        $responseData = [
             'success' => true,
             'data' => [
                 'todays_sales' => (float) $todays_sales,
@@ -2318,7 +2326,19 @@ class HomeController extends Controller
             'start_date' => $start_date,
             'end_date' => $end_date,
             'warehouse_id' => $warehouse_id
+        ];
+        
+        \Log::info('[API DashboardFilter] Response sent', [
+            'warehouse_id' => $warehouse_id,
+            'todays_sales' => $todays_sales,
+            'period_sales' => $period_sales,
+            'mtd_sales' => $mtd_sales,
+            'expense' => $expense,
+            'profit' => $profit,
+            'stock_value' => $stock_value,
         ]);
+        
+        return response()->json($responseData);
     }
 
     /**
