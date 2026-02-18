@@ -2312,6 +2312,55 @@ class HomeController extends Controller
                 ->sum(DB::raw('product_warehouse.qty * products.cost'));
         }
 
+        // Sales Channel (filtered by warehouse + date range)
+        $sc_retail_query = Sale::whereNotNull('cash_register_id')
+            ->whereDate('created_at', '>=', $start_date)
+            ->whereDate('created_at', '<=', $end_date);
+        if ($isLimitedAccess) $sc_retail_query->where('user_id', $user->id);
+        if ($warehouse_id > 0) $sc_retail_query->where('warehouse_id', $warehouse_id);
+        $sc_retail = $sc_retail_query->sum(DB::raw('grand_total - shipping_cost'));
+
+        $sc_invoice = 0;
+        $sc_recurring = 0;
+        try {
+            if (Schema::hasColumn('sales', 'is_recurring')) {
+                $sc_inv_q = Sale::whereNull('cash_register_id')->where('is_recurring', 0)
+                    ->whereDate('created_at', '>=', $start_date)->whereDate('created_at', '<=', $end_date);
+                $sc_rec_q = Sale::whereNull('cash_register_id')->where('is_recurring', 1)
+                    ->whereDate('created_at', '>=', $start_date)->whereDate('created_at', '<=', $end_date);
+                if ($isLimitedAccess) { $sc_inv_q->where('user_id', $user->id); $sc_rec_q->where('user_id', $user->id); }
+                if ($warehouse_id > 0) { $sc_inv_q->where('warehouse_id', $warehouse_id); $sc_rec_q->where('warehouse_id', $warehouse_id); }
+                $sc_invoice = $sc_inv_q->sum(DB::raw('grand_total - shipping_cost'));
+                $sc_recurring = $sc_rec_q->sum(DB::raw('grand_total - shipping_cost'));
+            } else {
+                $sc_inv_q = Sale::whereNull('cash_register_id')
+                    ->whereDate('created_at', '>=', $start_date)->whereDate('created_at', '<=', $end_date);
+                if ($isLimitedAccess) $sc_inv_q->where('user_id', $user->id);
+                if ($warehouse_id > 0) $sc_inv_q->where('warehouse_id', $warehouse_id);
+                $sc_invoice = $sc_inv_q->sum(DB::raw('grand_total - shipping_cost'));
+            }
+        } catch (\Exception $e) {}
+
+        // Payment Methods (filtered by warehouse + date range)
+        $pm_base = function () use ($start_date, $end_date, $isLimitedAccess, $user, $warehouse_id) {
+            $q = DB::table('payments')
+                ->join('sales', 'payments.sale_id', '=', 'sales.id')
+                ->whereDate('payments.created_at', '>=', $start_date)
+                ->whereDate('payments.created_at', '<=', $end_date)
+                ->whereNotNull('payments.sale_id');
+            if ($isLimitedAccess) $q->where('sales.user_id', $user->id);
+            if ($warehouse_id > 0) $q->where('sales.warehouse_id', $warehouse_id);
+            return $q;
+        };
+        $pm_cash        = $pm_base()->where('payments.paying_method', 'Cash')->sum('payments.amount');
+        $pm_cards       = $pm_base()->where('payments.paying_method', 'Cards')->sum('payments.amount');
+        $pm_qr          = $pm_base()->where('payments.paying_method', 'QR')->sum('payments.amount');
+        $pm_credit_iou  = $pm_base()->where('payments.paying_method', 'Credit/IOU')->sum('payments.amount');
+        $pm_wallet      = $pm_base()->where('payments.paying_method', 'Wallet')->sum('payments.amount');
+        $pm_others      = $pm_base()->whereNotIn('payments.paying_method', ['Cash', 'Cards', 'QR', 'Credit/IOU', 'Wallet'])->sum('payments.amount');
+        $pm_total       = $pm_cash + $pm_cards + $pm_qr + $pm_credit_iou + $pm_wallet + $pm_others;
+        $pm_transactions = $pm_base()->count();
+
         $responseData = [
             'success' => true,
             'data' => [
@@ -2322,6 +2371,39 @@ class HomeController extends Controller
                 'expense' => (float) $expense,
                 'profit' => (float) $profit,
                 'stock_value' => (float) $stock_value,
+            ],
+            'sales_channel' => [
+                'retail'            => (float) $sc_retail,
+                'digital_items'     => 0.0,
+                'one_time_payments' => (float) $sc_invoice,
+                'recurring_payments'=> (float) $sc_recurring,
+            ],
+            'payment_methods' => [
+                'retail' => [
+                    'total'        => (float) $pm_total,
+                    'transactions' => (int) $pm_transactions,
+                    'cash'         => (float) $pm_cash,
+                    'cards'        => (float) $pm_cards,
+                    'qr'           => (float) $pm_qr,
+                    'credit_iou'   => (float) $pm_credit_iou,
+                    'wallet'       => (float) $pm_wallet,
+                    'others'       => (float) $pm_others,
+                ],
+                'digital' => [
+                    'total' => 0.0, 'transactions' => 0,
+                    'cash' => 0.0, 'cards' => 0.0, 'qr' => 0.0,
+                    'credit_iou' => 0.0, 'wallet' => 0.0, 'others' => 0.0,
+                ],
+                'combined' => [
+                    'total'        => (float) $pm_total,
+                    'transactions' => (int) $pm_transactions,
+                    'cash'         => (float) $pm_cash,
+                    'cards'        => (float) $pm_cards,
+                    'qr'           => (float) $pm_qr,
+                    'credit_iou'   => (float) $pm_credit_iou,
+                    'wallet'       => (float) $pm_wallet,
+                    'others'       => (float) $pm_others,
+                ],
             ],
             'start_date' => $start_date,
             'end_date' => $end_date,
