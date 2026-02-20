@@ -301,8 +301,8 @@
       justify-content: space-between;
     }
 
-    /* Mobile sidebar */
-    @media (max-width: 992px) {
+    /* Mobile sidebar - auto-hide below 1210px (tablet size) */
+    @media (max-width: 1210px) {
       .side-navbar {
         position: fixed;
         top: 0;
@@ -367,8 +367,11 @@
         display: block;
       }
 
+      /* Page full width when sidebar is hidden - prevent empty space on right */
       .page {
         margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
       }
     }
     
@@ -2278,7 +2281,7 @@
     });
     @endif
 
-    if ($(window).outerWidth() > 1199) {
+    if ($(window).outerWidth() > 1210) {
       $('nav.side-navbar').removeClass('shrink');
     }
 
@@ -2598,10 +2601,10 @@
         }
     });
 
-    // Mobile sidebar toggle
+    // Mobile sidebar toggle (sidebar auto-hides below 1210px)
     $(function() {
       // Initialize: ensure sidebar is closed on page load
-      if ($(window).width() <= 992) {
+      if ($(window).width() <= 1210) {
         $('nav.side-navbar').removeClass('mobile-open');
         $('body').removeClass('sidebar-open');
       }
@@ -2622,7 +2625,7 @@
 
       // Add close button to sidebar on mobile if it doesn't exist
       function ensureCloseButton() {
-        if ($(window).width() <= 992) {
+        if ($(window).width() <= 1210) {
           // Remove any existing close buttons first to avoid duplicates
           $('nav.side-navbar .close').remove();
           // Add our close button at the top of the sidebar
@@ -2636,7 +2639,7 @@
       }, 100);
 
       $('#toggle-btn').on('click.mobileSidebar', function(e) {
-        if ($(window).width() <= 992) {
+        if ($(window).width() <= 1210) {
           e.preventDefault();
           e.stopImmediatePropagation();
           
@@ -2665,7 +2668,7 @@
 
       // Also handle any close button (for compatibility)
       $(document).on('click.mobileSidebarClose', 'nav.side-navbar .close', function(e) {
-        if ($(window).width() <= 992) {
+        if ($(window).width() <= 1210) {
           e.preventDefault();
           e.stopPropagation();
           e.stopImmediatePropagation();
@@ -2679,7 +2682,7 @@
       });
 
       $(window).on('resize.mobileSidebar', function() {
-        if ($(window).width() > 992) {
+        if ($(window).width() > 1210) {
           closeMobileSidebar();
           $('nav.side-navbar .close.mobile-sidebar-close').remove();
         } else {

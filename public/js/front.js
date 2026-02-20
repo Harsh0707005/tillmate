@@ -52,7 +52,7 @@ $(document).ready(function () {
     // Custom Scrollbar
     // ------------------------------------------------------ //
 
-    if ($(window).outerWidth() > 992) {
+    if ($(window).outerWidth() > 1210) {
         $("nav.side-navbar,.transaction-list,.right-sidebar").mCustomScrollbar({
             theme: "light",
             scrollInertia: 200
@@ -62,14 +62,14 @@ $(document).ready(function () {
     // ------------------------------------------------------- //
     // Side Navbar Functionality
     // ------------------------------------------------------ //
-    if ($(window).outerWidth() > 1199) {
+    if ($(window).outerWidth() > 1210) {
         $('nav.side-navbar').removeClass('shrink');
     }
     $('#toggle-btn').on('click', function (e) {
 
         e.preventDefault();
 
-        if ($(window).outerWidth() > 1199) {
+        if ($(window).outerWidth() > 1210) {
             $('nav.side-navbar').toggleClass('shrink');
             $('.page').toggleClass('active');
         } else {
@@ -77,7 +77,7 @@ $(document).ready(function () {
             $('.page').toggleClass('active-sm');
         }
     });
-    if ($(window).outerWidth() < 1199) {
+    if ($(window).outerWidth() < 1210) {
         $('nav.side-navbar').append('<span class="close"><i class="dripicons-cross"></i></span>');
     }
     $(document).on('click', 'nav.side-navbar .close', function(){

@@ -1467,97 +1467,86 @@ nav.navbar .badge.notification-number {
       <!-- Counts Section -->
       <section class="dashboard-counts" style="margin-top: 0px !important; padding: 0px !important;">
         <div class="container-fluid">
-          <div class="row" style="align-items: stretch;">
+          <div class="row dashboard-cards-row" style="align-items: stretch; margin-left: -8px; margin-right: -8px;">
             @if($revenue_profit_summary)
-            <div class="col-lg-8 col-12 form-group dashboard-metrics-column" style="display: flex; flex-direction: column; align-items: stretch;">
-              <div class="row" style="justify-content: center; flex: 1; margin: 0; align-items: stretch; margin-left: -8px; margin-right: -8px;">
-                <!-- Today's Sales -->
-                <div class="col-6 col-md-4" style="display: flex; padding: 0 8px 8px 8px;">
-                  <div class="wrapper count-title" style="flex: 1;">
-                    <div class="metric-header">
-                        <div class="name"><strong style="color:#161924">Today's Sales</strong></div>
-                    </div>
-                    <div class="count-number todays-sales-data" style="color:#0D141D;">
-                      ${{number_format((float)($todays_sales ?? 0),$general_setting->decimal, '.', ',')}}
-                    </div>
-                  </div>
+            <!-- All 8 cards in uniform grid: 4 per row on lg, 2 per row on smaller screens -->
+            <div class="col-6 col-lg-3 dashboard-card-col" style="display: flex; padding: 0 8px 8px 8px;">
+              <div class="wrapper count-title" style="flex: 1; min-height: 100px;">
+                <div class="metric-header">
+                  <div class="name"><strong style="color:#161924">Today's Sales</strong></div>
                 </div>
-                <!-- MTD Sales -->
-                <div class="col-6 col-md-4" style="display: flex; padding: 0 8px 8px 8px;">
-                  <div class="wrapper count-title" style="flex: 1;">
-                    <div class="metric-header">
-                        <div class="name"><strong style="color:#161924">MTD Sales</strong></div>
-                    </div>
-                    <div class="count-number mtd-sales-data" style="color:#0D141D;">
-                      ${{number_format((float)($mtd_sales ?? 0),$general_setting->decimal, '.', ',')}}
-                    </div>
-                  </div>
+                <div class="count-number todays-sales-data" style="color:#0D141D;">
+                  ${{number_format((float)($todays_sales ?? 0),$general_setting->decimal, '.', ',')}}
                 </div>
-                <!-- Wallet Balance -->
-                <div class="col-6 col-md-4" style="display: flex; padding: 0 8px 8px 8px;">
-                  <div class="wrapper count-title" style="flex: 1;">
-                    <div class="metric-header">
-                        <div class="name"><strong style="color:#161924">Wallet Balance</strong></div>
-                    </div>
-                    <div class="count-number wallet-balance-data" style="color:#0D141D;">
-                      ${{number_format((float)($wallet_balance ?? 0),$general_setting->decimal, '.', ',')}}
-                    </div>
-                  </div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3 dashboard-card-col" style="display: flex; padding: 0 8px 8px 8px;">
+              <div class="wrapper count-title" style="flex: 1; min-height: 100px;">
+                <div class="metric-header">
+                  <div class="name"><strong style="color:#161924">MTD Sales</strong></div>
                 </div>
-                <!-- Total Expenses -->
-                <div class="col-6 col-md-4" style="display: flex; padding: 0 8px 8px 8px;">
-                  <div class="wrapper count-title" style="flex: 1;">
-                    <div class="metric-header">
-                        <div class="name"><strong style="color:#161924">Total Expenses</strong></div>
-                    </div>
-                    <div class="count-number expense-data" style="color:#0D141D;">
-                      ${{number_format((float)$expense,$general_setting->decimal, '.', ',')}}
-                    </div>
-                  </div>
+                <div class="count-number mtd-sales-data" style="color:#0D141D;">
+                  ${{number_format((float)($mtd_sales ?? 0),$general_setting->decimal, '.', ',')}}
                 </div>
-                <!-- Net Profit -->
-                <div class="col-6 col-md-4" style="display: flex; padding: 0 8px 8px 8px;">
-                  <div class="wrapper count-title" style="flex: 1;">
-                    <div class="metric-header">
-                        <div class="name"><strong style="color:#161924">Net Profit</strong></div>
-                    </div>
-                    <div class="count-number profit-data" style="color:#0D141D;">
-                      ${{number_format((float)$profit,$general_setting->decimal, '.', ',')}}
-                    </div>
-                  </div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3 dashboard-card-col" style="display: flex; padding: 0 8px 8px 8px;">
+              <div class="wrapper count-title" style="flex: 1; min-height: 100px;">
+                <div class="metric-header">
+                  <div class="name"><strong style="color:#161924">Wallet Balance</strong></div>
                 </div>
-                <!-- Stock Value -->
-                <div class="col-6 col-md-4" style="display: flex; padding: 0 8px 8px 8px;">
-                  <div class="wrapper count-title" style="flex: 1;">
-                    <div class="metric-header">
-                        <div class="name"><strong style="color:#161924">Stock Value</strong></div>
-                    </div>
-                    <div class="count-number stock-value-data" style="color:#0D141D;">
-                      ${{number_format((float)($stock_value ?? 0),$general_setting->decimal, '.', ',')}}
-                    </div>
-                  </div>
+                <div class="count-number wallet-balance-data" style="color:#0D141D;">
+                  ${{number_format((float)($wallet_balance ?? 0),$general_setting->decimal, '.', ',')}}
                 </div>
-                <!-- Stock Count -->
-                <div class="col-6 col-md-4" style="display: flex; padding: 0 8px 8px 8px;">
-                  <div class="wrapper count-title" style="flex: 1;">
-                    <div class="metric-header">
-                        <div class="name"><strong style="color:#161924">Stock Count</strong></div>
-                    </div>
-                    <div class="count-number stock-count-data" style="color:#0D141D;">
-                      {{number_format((float)($stock_count ?? 0), 0, '.', ',')}}
-                    </div>
-                  </div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3 dashboard-card-col" style="display: flex; padding: 0 8px 8px 8px;">
+              <div class="wrapper count-title" style="flex: 1; min-height: 100px;">
+                <div class="metric-header">
+                  <div class="name"><strong style="color:#161924">Total Expenses</strong></div>
                 </div>
-                <!-- Out of Stock SKU -->
-                <div class="col-6 col-md-4" style="display: flex; padding: 0 8px 8px 8px;">
-                  <div class="wrapper count-title" style="flex: 1;">
-                    <div class="metric-header">
-                        <div class="name"><strong style="color:#161924">Out of Stock SKU</strong></div>
-                    </div>
-                    <div class="count-number out-of-stock-count-data" style="color:#0D141D;">
-                      {{number_format((float)($out_of_stock_count ?? 0), 0, '.', ',')}} SKUs
-                    </div>
-                  </div>
+                <div class="count-number expense-data" style="color:#0D141D;">
+                  ${{number_format((float)$expense,$general_setting->decimal, '.', ',')}}
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3 dashboard-card-col" style="display: flex; padding: 0 8px 8px 8px;">
+              <div class="wrapper count-title" style="flex: 1; min-height: 100px;">
+                <div class="metric-header">
+                  <div class="name"><strong style="color:#161924">Net Profit</strong></div>
+                </div>
+                <div class="count-number profit-data" style="color:#0D141D;">
+                  ${{number_format((float)$profit,$general_setting->decimal, '.', ',')}}
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3 dashboard-card-col" style="display: flex; padding: 0 8px 8px 8px;">
+              <div class="wrapper count-title" style="flex: 1; min-height: 100px;">
+                <div class="metric-header">
+                  <div class="name"><strong style="color:#161924">Stock Value</strong></div>
+                </div>
+                <div class="count-number stock-value-data" style="color:#0D141D;">
+                  ${{number_format((float)($stock_value ?? 0),$general_setting->decimal, '.', ',')}}
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3 dashboard-card-col" style="display: flex; padding: 0 8px 8px 8px;">
+              <div class="wrapper count-title" style="flex: 1; min-height: 100px;">
+                <div class="metric-header">
+                  <div class="name"><strong style="color:#161924">Stock Count</strong></div>
+                </div>
+                <div class="count-number stock-count-data" style="color:#0D141D;">
+                  {{number_format((float)($stock_count ?? 0), 0, '.', ',')}}
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3 dashboard-card-col" style="display: flex; padding: 0 8px 8px 8px;">
+              <div class="wrapper count-title" style="flex: 1; min-height: 100px;">
+                <div class="metric-header">
+                  <div class="name"><strong style="color:#161924">Out of Stock SKU</strong></div>
+                </div>
+                <div class="count-number out-of-stock-count-data" style="color:#0D141D;">
+                  {{number_format((float)($out_of_stock_count ?? 0), 0, '.', ',')}} SKUs
                 </div>
               </div>
             </div>
