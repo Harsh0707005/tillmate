@@ -72,6 +72,12 @@ use Illuminate\Support\Facades\Route;
 $webhookMiddleware = ['api', \App\Http\Middleware\Cors::class];
 // Public Stripe webhook (no tenancy middleware)
 Route::post('/stripe/webhook', \App\Http\Controllers\StripeWebhookController::class)->middleware($webhookMiddleware);
+
+// Tenant signup (runs on central domain - no tenancy middleware)
+Route::prefix('tenant-signup')->middleware($webhookMiddleware)->group(function () {
+    Route::post('/check-username', [\App\Http\Controllers\Api\TenantSignupController::class, 'checkUsername']);
+    Route::post('/register', [\App\Http\Controllers\Api\TenantSignupController::class, 'register']);
+});
 $middleware = [
     'api',
     \App\Http\Middleware\Cors::class,
