@@ -1286,15 +1286,33 @@ class HomeController extends Controller
             ->where('products.is_active', true)
             ->sum(DB::raw('product_warehouse.qty * products.cost'));
 
-        // Get timeframe from request (default to 7 days for mobile)
-        $timeframe_days = $request->input('timeframe', 7);
-        if ($timeframe_days === 'all') {
+        // Get timeframe from request - supports 'today', 'last7', 'month', 'year', 'all', or integer days (default: month for mobile)
+        $timeframe = $request->input('timeframe', 'month');
+        $today = date('Y-m-d');
+        if ($timeframe === 'today') {
+            $timeframe_start_date = $timeframe_end_date = $today;
+            $timeframe_days = 1;
+        } elseif ($timeframe === 'last7') {
+            $timeframe_start_date = date('Y-m-d', strtotime('-6 days', strtotime($today)));
+            $timeframe_end_date = $today;
+            $timeframe_days = 7;
+        } elseif ($timeframe === 'month') {
+            $timeframe_start_date = date('Y-m-01');
+            $timeframe_end_date = $today;
+            $timeframe_days = (int) (strtotime($timeframe_end_date) - strtotime($timeframe_start_date)) / 86400 + 1;
+        } elseif ($timeframe === 'year') {
+            $timeframe_start_date = date('Y-01-01');
+            $timeframe_end_date = $today;
+            $timeframe_days = (int) (strtotime($timeframe_end_date) - strtotime($timeframe_start_date)) / 86400 + 1;
+        } elseif ($timeframe === 'all') {
             $timeframe_start_date = '2000-01-01';
-            $timeframe_end_date = date('Y-m-d');
+            $timeframe_end_date = $today;
+            $timeframe_days = 365;
         } else {
-            $timeframe_days = (int) $timeframe_days;
-            $timeframe_start_date = date('Y-m-d', strtotime("-{$timeframe_days} days"));
-            $timeframe_end_date = date('Y-m-d');
+            $timeframe_days = (int) $timeframe;
+            if ($timeframe_days < 1) $timeframe_days = 7;
+            $timeframe_start_date = date('Y-m-d', strtotime("-" . ($timeframe_days - 1) . " days", strtotime($today)));
+            $timeframe_end_date = $today;
         }
 
         // Sales Channel Data (Last 7 days by default)
@@ -2361,6 +2379,230 @@ class HomeController extends Controller
         $pm_total       = $pm_cash + $pm_cards + $pm_qr + $pm_credit_iou + $pm_wallet + $pm_others;
         $pm_transactions = $pm_base()->count();
 
+        // Sales Summary (filtered by warehouse + date range)
+        $pos_sales_summary_query = Sale::whereNotNull('cash_register_id')
+            ->whereDate('created_at', '>=', $start_date)
+            ->whereDate('created_at', '<=', $end_date);
+        if ($isLimitedAccess) $pos_sales_summary_query->where('user_id', $user->id);
+        if ($warehouse_id > 0) $pos_sales_summary_query->where('warehouse_id', $warehouse_id);
+        $pos_sales_summary = $pos_sales_summary_query->sum(DB::raw('grand_total - shipping_cost'));
+        $pos_transactions_count = (clone $pos_sales_summary_query)->count();
+
+        $digital_sales_summary = 0;
+        $digital_transactions_count = 0;
+        if (config('database.connections.saleprosaas_landlord')) {
+            $tenantId = tenant()->id ?? null;
+            if ($tenantId) {
+                $digital_sales_summary = \App\Models\landlord\WalletTransaction::on('saleprosaas_landlord')
+                    ->where('tenant_id', $tenantId)
+                    ->where('type', 'debit')
+                    ->where('status', 'completed')
+                    ->whereDate('created_at', '>=', $start_date)
+                    ->whereDate('created_at', '<=', $end_date)
+                    ->where(function ($query) {
+                        $query->where('description', 'like', '%Gift Card%')
+                            ->orWhere('description', 'like', '%Mobile Topup%')
+                            ->orWhere('description', 'like', '%gift card%')
+                            ->orWhere('description', 'like', '%mobile topup%');
+                    })
+                    ->sum('amount');
+                $digital_transactions_count = \App\Models\landlord\WalletTransaction::on('saleprosaas_landlord')
+                    ->where('tenant_id', $tenantId)
+                    ->where('type', 'debit')
+                    ->where('status', 'completed')
+                    ->whereDate('created_at', '>=', $start_date)
+                    ->whereDate('created_at', '<=', $end_date)
+                    ->where(function ($query) {
+                        $query->where('description', 'like', '%Gift Card%')
+                            ->orWhere('description', 'like', '%Mobile Topup%')
+                            ->orWhere('description', 'like', '%gift card%')
+                            ->orWhere('description', 'like', '%mobile topup%');
+                    })
+                    ->count();
+            }
+        }
+
+        $combined_sales_summary = $pos_sales_summary + $digital_sales_summary;
+        $combined_transactions_count = $pos_transactions_count + $digital_transactions_count;
+        $pos_margin = $pos_sales_summary * 0.05;
+        $digital_margin = $digital_sales_summary * 0.05;
+        $combined_margin = $combined_sales_summary * 0.05;
+
+        // Cashflow Chart (filtered by warehouse + date range, max 31 points)
+        $startTs = strtotime($start_date);
+        $endTs = strtotime($end_date);
+        $daysDiff = (int) (($endTs - $startTs) / 86400) + 1;
+        $maxPoints = min($daysDiff, 31);
+        $cashflow_chart_dates = [];
+        $cashflow_chart_sales = [];
+        $cashflow_chart_purchases = [];
+        $cashflow_chart_expenses = [];
+        $cashflow_chart_max_value = 0;
+
+        if ($maxPoints > 0) {
+            $step = $daysDiff <= 31 ? 1 : (int) ceil($daysDiff / 31);
+            for ($i = 0; $i < $daysDiff && count($cashflow_chart_dates) < 31; $i += $step) {
+                $date = date('Y-m-d', strtotime("+{$i} days", $startTs));
+                $dateEnd = ($i + $step - 1) < $daysDiff
+                    ? date('Y-m-d', strtotime('+' . ($i + $step - 1) . ' days', $startTs))
+                    : $date;
+                $cashflow_chart_dates[] = date('d/m', strtotime($date));
+
+                $saleQuery = Sale::whereDate('created_at', '>=', $date)->whereDate('created_at', '<=', $dateEnd);
+                $purchaseQuery = Purchase::whereDate('created_at', '>=', $date)->whereDate('created_at', '<=', $dateEnd);
+                $expenseQuery = Expense::whereDate('created_at', '>=', $date)->whereDate('created_at', '<=', $dateEnd);
+                if ($isLimitedAccess) {
+                    $saleQuery->where('user_id', $user->id);
+                    $purchaseQuery->where('user_id', $user->id);
+                    $expenseQuery->where('user_id', $user->id);
+                }
+                if ($warehouse_id > 0) {
+                    $saleQuery->where('warehouse_id', $warehouse_id);
+                    $purchaseQuery->where('warehouse_id', $warehouse_id);
+                    $expenseQuery->where('warehouse_id', $warehouse_id);
+                }
+                $day_sales = $saleQuery->sum(DB::raw('grand_total - shipping_cost'));
+                $day_purchases = $purchaseQuery->sum('grand_total');
+                $day_expenses = $expenseQuery->sum('amount');
+
+                $cashflow_chart_sales[] = (float) $day_sales;
+                $cashflow_chart_purchases[] = (float) $day_purchases;
+                $cashflow_chart_expenses[] = (float) $day_expenses;
+                $day_max = max($day_sales, $day_purchases, $day_expenses);
+                if ($day_max > $cashflow_chart_max_value) {
+                    $cashflow_chart_max_value = $day_max;
+                }
+            }
+        }
+
+        if ($cashflow_chart_max_value > 0) {
+            $cashflow_chart_max_value = ceil($cashflow_chart_max_value / 50000) * 50000;
+            if ($cashflow_chart_max_value < 50000) $cashflow_chart_max_value = 50000;
+        } else {
+            $cashflow_chart_max_value = 200000;
+        }
+
+        // Profit Chart (filtered by warehouse + date range, max 31 points)
+        $profit_chart_dates = [];
+        $profit_chart_sales = [];
+        $profit_chart_expenses = [];
+        $profit_chart_profits = [];
+        $profit_chart_max_abs_value = 0;
+
+        if ($maxPoints > 0) {
+            $step = $daysDiff <= 31 ? 1 : (int) ceil($daysDiff / 31);
+            for ($i = 0; $i < $daysDiff && count($profit_chart_dates) < 31; $i += $step) {
+                $date = date('Y-m-d', strtotime("+{$i} days", $startTs));
+                $dateEnd = ($i + $step - 1) < $daysDiff
+                    ? date('Y-m-d', strtotime('+' . ($i + $step - 1) . ' days', $startTs))
+                    : $date;
+                $profit_chart_dates[] = date('d/m', strtotime($date));
+
+                $saleQuery = Sale::whereDate('created_at', '>=', $date)->whereDate('created_at', '<=', $dateEnd);
+                $expenseQuery = Expense::whereDate('created_at', '>=', $date)->whereDate('created_at', '<=', $dateEnd);
+                if ($isLimitedAccess) {
+                    $saleQuery->where('user_id', $user->id);
+                    $expenseQuery->where('user_id', $user->id);
+                }
+                if ($warehouse_id > 0) {
+                    $saleQuery->where('warehouse_id', $warehouse_id);
+                    $expenseQuery->where('warehouse_id', $warehouse_id);
+                }
+                $day_sales = $saleQuery->sum(DB::raw('grand_total - shipping_cost'));
+                $day_expenses = $expenseQuery->sum('amount');
+                $day_profit = $day_sales - $day_expenses;
+
+                $profit_chart_sales[] = (float) $day_sales;
+                $profit_chart_expenses[] = (float) $day_expenses;
+                $profit_chart_profits[] = (float) $day_profit;
+                $day_max_abs = max(abs($day_sales), abs($day_expenses), abs($day_profit));
+                if ($day_max_abs > $profit_chart_max_abs_value) {
+                    $profit_chart_max_abs_value = $day_max_abs;
+                }
+            }
+        }
+
+        if ($profit_chart_max_abs_value > 0) {
+            $profit_chart_max_abs_value = ceil($profit_chart_max_abs_value / 25000) * 25000;
+            if ($profit_chart_max_abs_value < 25000) $profit_chart_max_abs_value = 25000;
+        } else {
+            $profit_chart_max_abs_value = 25000;
+        }
+
+        // Top Physical Products (filtered by warehouse + date range)
+        $top_physical_query = Product_Sale::join('products', 'product_sales.product_id', '=', 'products.id')
+            ->join('sales', 'product_sales.sale_id', '=', 'sales.id')
+            ->select(
+                'products.id',
+                'products.name',
+                'products.code',
+                'products.image',
+                DB::raw('SUM(product_sales.qty) as items_sold'),
+                DB::raw('SUM(product_sales.total) as revenue')
+            )
+            ->whereDate('product_sales.created_at', '>=', $start_date)
+            ->whereDate('product_sales.created_at', '<=', $end_date)
+            ->where('products.is_active', true);
+        try {
+            $top_physical_query->where(function ($q) {
+                $q->whereNull('products.type')
+                    ->orWhere('products.type', '!=', 'digital')
+                    ->orWhere('products.type', '=', 'standard');
+            });
+        } catch (\Exception $e) {}
+        if ($isLimitedAccess) $top_physical_query->where('sales.user_id', $user->id);
+        if ($warehouse_id > 0) $top_physical_query->where('sales.warehouse_id', $warehouse_id);
+        $top_physical_products = $top_physical_query
+            ->groupBy('products.id', 'products.name', 'products.code', 'products.image')
+            ->orderBy('items_sold', 'desc')
+            ->take(5)
+            ->get()
+            ->map(function ($product) {
+                return [
+                    'id' => $product->id,
+                    'name' => $product->name,
+                    'code' => $product->code,
+                    'image' => $product->image,
+                    'items_sold' => (int) $product->items_sold,
+                    'revenue' => (float) $product->revenue,
+                ];
+            });
+
+        // Top Digital Products (date range only - no warehouse)
+        $top_digital_products = collect();
+        if (config('database.connections.saleprosaas_landlord')) {
+            $tenantId = tenant()->id ?? null;
+            if ($tenantId) {
+                $top_digital_products = \App\Models\landlord\WalletTransaction::on('saleprosaas_landlord')
+                    ->where('tenant_id', $tenantId)
+                    ->where('type', 'debit')
+                    ->where('status', 'completed')
+                    ->whereDate('created_at', '>=', $start_date)
+                    ->whereDate('created_at', '<=', $end_date)
+                    ->where(function ($query) {
+                        $query->where('description', 'like', '%Gift Card%')
+                            ->orWhere('description', 'like', '%Mobile Topup%')
+                            ->orWhere('description', 'like', '%gift card%')
+                            ->orWhere('description', 'like', '%mobile topup%');
+                    })
+                    ->select('description', DB::raw('COUNT(*) as items_sold'), DB::raw('SUM(amount) as revenue'))
+                    ->groupBy('description')
+                    ->orderBy('items_sold', 'desc')
+                    ->take(5)
+                    ->get()
+                    ->map(function ($item) {
+                        return [
+                            'id' => null,
+                            'name' => $item->description,
+                            'code' => '',
+                            'image' => null,
+                            'items_sold' => (int) $item->items_sold,
+                            'revenue' => (float) $item->revenue,
+                        ];
+                    });
+            }
+        }
+
         $responseData = [
             'success' => true,
             'data' => [
@@ -2405,6 +2647,39 @@ class HomeController extends Controller
                     'others'       => (float) $pm_others,
                 ],
             ],
+            'sales_summary' => [
+                'retail' => [
+                    'sales' => (float) $pos_sales_summary,
+                    'transactions' => (int) $pos_transactions_count,
+                    'margin' => (float) $pos_margin,
+                ],
+                'digital' => [
+                    'sales' => (float) $digital_sales_summary,
+                    'transactions' => (int) $digital_transactions_count,
+                    'margin' => (float) $digital_margin,
+                ],
+                'combined' => [
+                    'sales' => (float) $combined_sales_summary,
+                    'transactions' => (int) $combined_transactions_count,
+                    'margin' => (float) $combined_margin,
+                ],
+            ],
+            'cashflow_chart' => [
+                'dates' => $cashflow_chart_dates,
+                'sales' => $cashflow_chart_sales,
+                'purchases' => $cashflow_chart_purchases,
+                'expenses' => $cashflow_chart_expenses,
+                'max_value' => (float) $cashflow_chart_max_value,
+            ],
+            'profit_chart' => [
+                'dates' => $profit_chart_dates,
+                'sales' => $profit_chart_sales,
+                'expenses' => $profit_chart_expenses,
+                'profits' => $profit_chart_profits,
+                'max_abs_value' => (float) $profit_chart_max_abs_value,
+            ],
+            'top_physical_products' => $top_physical_products->values()->all(),
+            'top_digital_products' => $top_digital_products->values()->all(),
             'start_date' => $start_date,
             'end_date' => $end_date,
             'warehouse_id' => $warehouse_id
