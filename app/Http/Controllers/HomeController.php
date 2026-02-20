@@ -1257,11 +1257,19 @@ class HomeController extends Controller
                     ->where('products.is_active', true)
                     ->where('product_warehouse.warehouse_id', $warehouse_id)
                     ->sum(DB::raw('product_warehouse.qty * products.cost'));
+                $stock_count = Product_Warehouse::where('warehouse_id', $warehouse_id)->sum('qty');
+                $out_of_stock_count = Product_Warehouse::join('products', 'product_warehouse.product_id', '=', 'products.id')
+                    ->where('products.is_active', true)->where('product_warehouse.warehouse_id', $warehouse_id)
+                    ->where('product_warehouse.qty', '<=', 0)->distinct('products.id')->count('products.id');
             } else {
                 $stock_value = DB::table('product_warehouse')
                     ->join('products', 'product_warehouse.product_id', '=', 'products.id')
                     ->where('products.is_active', true)
                     ->sum(DB::raw('product_warehouse.qty * products.cost'));
+                $stock_count = Product_Warehouse::sum('qty');
+                $out_of_stock_count = Product_Warehouse::join('products', 'product_warehouse.product_id', '=', 'products.id')
+                    ->where('products.is_active', true)->where('product_warehouse.qty', '<=', 0)
+                    ->distinct('products.id')->count('products.id');
             }
 
             $data[0] = $todays_sales;
@@ -1270,6 +1278,8 @@ class HomeController extends Controller
             $data[3] = $expense;
             $data[4] = $profit;
             $data[5] = $stock_value;
+            $data[6] = $stock_count ?? 0;
+            $data[7] = $out_of_stock_count ?? 0;
         }
         else {
             config()->set('database.connections.mysql.strict', false);
@@ -1387,11 +1397,27 @@ class HomeController extends Controller
                 }
             }
             
-            // Calculate Stock Value
-            $stock_value = DB::table('product_warehouse')
-                ->join('products', 'product_warehouse.product_id', '=', 'products.id')
-                ->where('products.is_active', true)
-                ->sum(DB::raw('product_warehouse.qty * products.cost'));
+            // Calculate Stock Value, Stock Count, Out of Stock (filtered by warehouse if selected)
+            if ($warehouse_id && $warehouse_id != 0) {
+                $stock_value = DB::table('product_warehouse')
+                    ->join('products', 'product_warehouse.product_id', '=', 'products.id')
+                    ->where('products.is_active', true)
+                    ->where('product_warehouse.warehouse_id', $warehouse_id)
+                    ->sum(DB::raw('product_warehouse.qty * products.cost'));
+                $stock_count = Product_Warehouse::where('warehouse_id', $warehouse_id)->sum('qty');
+                $out_of_stock_count = Product_Warehouse::join('products', 'product_warehouse.product_id', '=', 'products.id')
+                    ->where('products.is_active', true)->where('product_warehouse.warehouse_id', $warehouse_id)
+                    ->where('product_warehouse.qty', '<=', 0)->distinct('products.id')->count('products.id');
+            } else {
+                $stock_value = DB::table('product_warehouse')
+                    ->join('products', 'product_warehouse.product_id', '=', 'products.id')
+                    ->where('products.is_active', true)
+                    ->sum(DB::raw('product_warehouse.qty * products.cost'));
+                $stock_count = Product_Warehouse::sum('qty');
+                $out_of_stock_count = Product_Warehouse::join('products', 'product_warehouse.product_id', '=', 'products.id')
+                    ->where('products.is_active', true)->where('product_warehouse.qty', '<=', 0)
+                    ->distinct('products.id')->count('products.id');
+            }
 
             $data[0] = $todays_sales;
             $data[1] = $mtd_sales;
@@ -1399,6 +1425,8 @@ class HomeController extends Controller
             $data[3] = $expense;
             $data[4] = $profit;
             $data[5] = $stock_value;
+            $data[6] = $stock_count ?? 0;
+            $data[7] = $out_of_stock_count ?? 0;
         }
         return $data;
     }

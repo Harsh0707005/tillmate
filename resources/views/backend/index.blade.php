@@ -1537,10 +1537,33 @@ nav.navbar .badge.notification-number {
                     </div>
                   </div>
                 </div>
+                <!-- Stock Count -->
+                <div class="col-6 col-md-4" style="display: flex; padding: 0 8px 8px 8px;">
+                  <div class="wrapper count-title" style="flex: 1;">
+                    <div class="metric-header">
+                        <div class="name"><strong style="color:#161924">Stock Count</strong></div>
+                    </div>
+                    <div class="count-number stock-count-data" style="color:#0D141D;">
+                      {{number_format((float)($stock_count ?? 0), 0, '.', ',')}}
+                    </div>
+                  </div>
+                </div>
+                <!-- Out of Stock SKU -->
+                <div class="col-6 col-md-4" style="display: flex; padding: 0 8px 8px 8px;">
+                  <div class="wrapper count-title" style="flex: 1;">
+                    <div class="metric-header">
+                        <div class="name"><strong style="color:#161924">Out of Stock SKU</strong></div>
+                    </div>
+                    <div class="count-number out-of-stock-count-data" style="color:#0D141D;">
+                      {{number_format((float)($out_of_stock_count ?? 0), 0, '.', ',')}} SKUs
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
             
-            <!-- Sales Channel Card -->
+            {{-- Sales Channel Card - COMMENTED OUT (not deleted) --}}
+            @if(false)
             <div class="col-lg-4 col-md-6 col-12 form-group dashboard-sales-channel-column" style="display: flex; align-items: stretch; flex: 1 1 320px;">
               <div style="width: 100%; align-self: stretch; background: white; overflow: hidden; border-radius: 12px; outline: 1px solid #E5E7EB; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex;">
                 <div style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
@@ -2226,6 +2249,8 @@ nav.navbar .badge.notification-number {
                     </div>
                   </div>
                 </div>
+                {{-- Out of Stock SKUs - COMMENTED OUT (moved to dashboard cards above) --}}
+                @if(false)
                 <div style="align-self: stretch; padding: 20px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E8E8E9 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 20px; display: flex">
                   <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex">
                     <div style="flex: 1 1 0; color: #161924; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; word-wrap: break-word">Out of Stock SKUs</div>
@@ -2233,10 +2258,10 @@ nav.navbar .badge.notification-number {
                   <div style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex">
                     <div style="flex: 1 1 0; color: #030712; font-size: 24px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 28.80px; word-wrap: break-word">{{number_format((float)($out_of_stock_count ?? 0), 0, '.', ',')}} SKUs</div>
                     <div style="height: 32px; padding-left: 12px; padding-right: 12px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 8px; outline: 1px #E5E7EB solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 8px; display: flex">
-                      <!-- <div style="text-align: center; color: #030712; font-size: 10px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div> -->
                     </div>
                   </div>
                 </div>
+                @endif
               </div>
             </div>
             
@@ -2868,9 +2893,20 @@ nav.navbar .badge.notification-number {
         $('.stock-value-data').hide();
         $('.stock-value-data').html(formatPriceWithCommas(parseFloat(data[5]), {{$general_setting->decimal}}));
         $('.stock-value-data').show(500);
+
+        if (data[6] !== undefined) {
+            $('.stock-count-data').hide();
+            $('.stock-count-data').html(parseInt(data[6]).toLocaleString());
+            $('.stock-count-data').show(500);
+        }
+        if (data[7] !== undefined) {
+            $('.out-of-stock-count-data').hide();
+            $('.out-of-stock-count-data').html(parseInt(data[7]).toLocaleString() + ' SKUs');
+            $('.out-of-stock-count-data').show(500);
+        }
     }
 
-    $(document).ready(function(){
+        $(document).ready(function(){
         // Format static PHP-rendered values with commas and $ on page load
         $('.todays-sales-data, .mtd-sales-data, .wallet-balance-data, .profit-data, .expense-data, .stock-value-data').each(function(){
             var val = $(this).text().replace(/,/g, '').replace('$','');

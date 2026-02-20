@@ -1286,6 +1286,12 @@ class HomeController extends Controller
             ->where('products.is_active', true)
             ->sum(DB::raw('product_warehouse.qty * products.cost'));
 
+        // Stock Count (total qty across all product_warehouse)
+        $stock_count = DB::table('product_warehouse')
+            ->join('products', 'product_warehouse.product_id', '=', 'products.id')
+            ->where('products.is_active', true)
+            ->sum('product_warehouse.qty');
+
         // Get timeframe from request - supports 'today', 'last7', 'month', 'year', 'all', or integer days (default: month for mobile)
         $timeframe = $request->input('timeframe', 'month');
         $today = date('Y-m-d');
@@ -1827,6 +1833,8 @@ class HomeController extends Controller
                 'expense' => (float) $expense,
                 'profit' => (float) $profit,
                 'stock_value' => (float) $stock_value,
+                'stock_count' => (int) $stock_count,
+                'out_of_stock_count' => (int) $out_of_stock_count,
             ],
             'sales_channel' => [
                 'retail' => (float) $pos_sales,
@@ -2330,6 +2338,37 @@ class HomeController extends Controller
                 ->sum(DB::raw('product_warehouse.qty * products.cost'));
         }
 
+        // Stock Count (filtered by warehouse if selected)
+        $stock_count_query = DB::table('product_warehouse')
+            ->join('products', 'product_warehouse.product_id', '=', 'products.id')
+            ->where('products.is_active', true);
+        if ($warehouse_id > 0) {
+            $stock_count_query->where('product_warehouse.warehouse_id', $warehouse_id);
+        }
+        $stock_count = $stock_count_query->sum('product_warehouse.qty');
+
+        // Low Stock SKUs (filtered by warehouse if selected)
+        $low_stock_query = Product_Warehouse::join('products', 'product_warehouse.product_id', '=', 'products.id')
+            ->where('products.is_active', true)
+            ->where(function ($query) {
+                $query->whereColumn('product_warehouse.qty', '<', 'products.alert_quantity')
+                    ->orWhere('product_warehouse.qty', '<', 10);
+            })
+            ->where('product_warehouse.qty', '>', 0);
+        if ($warehouse_id > 0) {
+            $low_stock_query->where('product_warehouse.warehouse_id', $warehouse_id);
+        }
+        $low_stock_count = (clone $low_stock_query)->distinct('products.id')->count('products.id');
+
+        // Out of Stock SKUs (filtered by warehouse if selected)
+        $out_of_stock_query = Product_Warehouse::join('products', 'product_warehouse.product_id', '=', 'products.id')
+            ->where('products.is_active', true)
+            ->where('product_warehouse.qty', '<=', 0);
+        if ($warehouse_id > 0) {
+            $out_of_stock_query->where('product_warehouse.warehouse_id', $warehouse_id);
+        }
+        $out_of_stock_count = (clone $out_of_stock_query)->distinct('products.id')->count('products.id');
+
         // Sales Channel (filtered by warehouse + date range)
         $sc_retail_query = Sale::whereNotNull('cash_register_id')
             ->whereDate('created_at', '>=', $start_date)
@@ -2613,7 +2652,12 @@ class HomeController extends Controller
                 'expense' => (float) $expense,
                 'profit' => (float) $profit,
                 'stock_value' => (float) $stock_value,
+                'stock_count' => (int) $stock_count,
+                'out_of_stock_count' => (int) $out_of_stock_count,
             ],
+            'low_stock_count' => (int) $low_stock_count,
+            'out_of_stock_count' => (int) $out_of_stock_count,
+            'stock_count' => (int) $stock_count,
             'sales_channel' => [
                 'retail'            => (float) $sc_retail,
                 'digital_items'     => 0.0,
