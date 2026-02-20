@@ -5948,6 +5948,17 @@ body, html {
                             }
                         }
                     }
+
+                    /* Offline Terminal mode: show only total + notes in payment modal */
+                    #add-payment.offline-terminal-mode .cash-received-container {
+                        display: none !important;
+                    }
+                    #add-payment.offline-terminal-mode .payment-keypad {
+                        display: none !important;
+                    }
+                    #add-payment.offline-terminal-mode .modal-body > div:nth-child(2) {
+                        gap: 8px !important;
+                    }
                 </style>
 
                 <!-- QR Payment Modal - redesigned (Figma) -->
@@ -11194,6 +11205,30 @@ $(document).ready(function(){
         $("#received-paying").text(labelText);
     }
 
+    // Offline terminal mode toggle for add-payment modal
+    window.isOfflineTerminalPaymentMode = false;
+
+    function setOfflineTerminalPaymentMode(isEnabled) {
+        window.isOfflineTerminalPaymentMode = !!isEnabled;
+        var $modal = $('#add-payment');
+        var $payingAmountInput = $modal.find('input[name="paying_amount[]"]').first();
+
+        if (window.isOfflineTerminalPaymentMode) {
+            var grandTotalValue = parseFloat($("#grand-total").text().replace(/[^0-9.-]+/g, '')) || 0;
+            var normalizedGrandTotal = grandTotalValue.toFixed({{ $general_setting->decimal }});
+
+            // Keep payment amounts synchronized to avoid validation/submission issues.
+            $modal.find('input[name="paid_amount[]"]').val(normalizedGrandTotal);
+            $payingAmountInput.val(normalizedGrandTotal);
+
+            $payingAmountInput.prop('readonly', true).prop('required', false);
+            $modal.addClass('offline-terminal-mode');
+        } else {
+            $payingAmountInput.prop('readonly', false).prop('required', true);
+            $modal.removeClass('offline-terminal-mode');
+        }
+    }
+
     // Numeric keypad for cash payment modal
     $(document).on('click', '.payment-key-btn', function () {
         var key = $(this).data('key');
@@ -11242,6 +11277,11 @@ $(document).ready(function(){
 
     // Make appendRemoveElement globally accessible
     window.appendRemoveElement = function(className, payOption = false){
+        // Reset offline-terminal mode unless explicitly set for credit-card flow.
+        if (className !== 'credit-card') {
+            setOfflineTerminalPaymentMode(false);
+        }
+
         $('.remove-element').remove();
         $('.selectpicker').selectpicker('refresh');
         $('select[name="paid_by_id_select[]"]').parent().parent().addClass('d-none');
@@ -11302,25 +11342,56 @@ $(document).ready(function(){
         }
         else if (className == 'credit-card') {
             $('select[name="paid_by_id_select[]"]').val(3);
-            appendElement = `<div class="form-group col-md-12 credit-card remove-element">
-                                <div class="row">
-                                    <div class="col-md-5">
-                                        <label>Card Number</label>
-                                        <input class="form-control" name="card_number" class="card_name">
+            if (!window.isOfflineTerminalPaymentMode) {
+                setOfflineTerminalPaymentMode(false);
+            }
+            if (window.isOfflineTerminalPaymentMode) {
+                appendElement = `<div class="form-group col-md-12 credit-card remove-element">
+                                    <!-- Offline terminal: card detail fields are hidden; only total + notes are shown in modal -->
+                                    <!--
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <label>Card Number</label>
+                                            <input class="form-control" name="card_number" class="card_name">
+                                        </div>
+                                        <div class="col-md-5">
+                                            <label>Card Holder Name</label>
+                                            <input class="form-control" name="card_holder_name">
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label>Card Type</label>
+                                            <select class="form-control" name="card_type">
+                                                <option>Visa</option>
+                                                <option>Master Card</option>
+                                            </select>
+                                        </div>
                                     </div>
-                                    <div class="col-md-5">
-                                        <label>Card Holder Name</label>
-                                        <input class="form-control" name="card_holder_name">
+                                    -->
+                                    <input type="hidden" name="card_number" value="">
+                                    <input type="hidden" name="card_holder_name" value="">
+                                    <input type="hidden" name="card_type" value="">
+                                </div>`;
+            } else {
+                appendElement = `<div class="form-group col-md-12 credit-card remove-element">
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <label>Card Number</label>
+                                            <input class="form-control" name="card_number" class="card_name">
+                                        </div>
+                                        <div class="col-md-5">
+                                            <label>Card Holder Name</label>
+                                            <input class="form-control" name="card_holder_name">
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label>Card Type</label>
+                                            <select class="form-control" name="card_type">
+                                                <option>Visa</option>
+                                                <option>Master Card</option>
+                                            </select>
+                                        </div>
                                     </div>
-                                    <div class="col-md-2">
-                                        <label>Card Type</label>
-                                        <select class="form-control" name="card_type">
-                                            <option>Visa</option>
-                                            <option>Master Card</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>`;
+                                </div>`;
+            }
         }
         else if (className == 'cheque') {
             $('select[name="paid_by_id_select[]"]').val(4);
@@ -11399,25 +11470,56 @@ $(document).ready(function(){
         }
         //credit
         else if (id == 3) {
-            appendElement = `<div class="form-group col-md-10 credit-card remove-element">
-                                <div class="row">
-                                    <div class="col-md-5">
-                                        <label>Card Number</label>
-                                        <input class="form-control" name="card_number" class="card_name">
+            if (!window.isOfflineTerminalPaymentMode) {
+                setOfflineTerminalPaymentMode(false);
+            }
+            if (window.isOfflineTerminalPaymentMode) {
+                appendElement = `<div class="form-group col-md-10 credit-card remove-element">
+                                    <!-- Offline terminal: card detail fields are hidden -->
+                                    <!--
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <label>Card Number</label>
+                                            <input class="form-control" name="card_number" class="card_name">
+                                        </div>
+                                        <div class="col-md-5">
+                                            <label>Card Holder Name</label>
+                                            <input class="form-control" name="card_holder_name">
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label>Card Type</label>
+                                            <select class="form-control" name="card_type">
+                                                <option>Visa</option>
+                                                <option>Master Card</option>
+                                            </select>
+                                        </div>
                                     </div>
-                                    <div class="col-md-5">
-                                        <label>Card Holder Name</label>
-                                        <input class="form-control" name="card_holder_name">
+                                    -->
+                                    <input type="hidden" name="card_number" value="">
+                                    <input type="hidden" name="card_holder_name" value="">
+                                    <input type="hidden" name="card_type" value="">
+                                </div>`;
+            } else {
+                appendElement = `<div class="form-group col-md-10 credit-card remove-element">
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <label>Card Number</label>
+                                            <input class="form-control" name="card_number" class="card_name">
+                                        </div>
+                                        <div class="col-md-5">
+                                            <label>Card Holder Name</label>
+                                            <input class="form-control" name="card_holder_name">
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label>Card Type</label>
+                                            <select class="form-control" name="card_type">
+                                                <option>Visa</option>
+                                                <option>Master Card</option>
+                                            </select>
+                                        </div>
                                     </div>
-                                    <div class="col-md-2">
-                                        <label>Card Type</label>
-                                        <select class="form-control" name="card_type">
-                                            <option>Visa</option>
-                                            <option>Master Card</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>`;
+                                </div>`;
+            }
             $(this).closest('.col-md-3').after(appendElement);
         }
         //cheque
@@ -12506,6 +12608,7 @@ $(document).ready(function(){
     
     $(document).on('click', '#choose-card', function() {
         $('#card-qr-modal').modal('hide');
+        setOfflineTerminalPaymentMode(false);
         // Trigger existing card flow
         $('#credit-card-btn').trigger('click');
     });
@@ -12537,8 +12640,14 @@ $(document).ready(function(){
     // Offline Terminal - triggers credit card flow (offline card payment)
     $(document).on('click', '#choose-offline-terminal', function() {
         $('#card-qr-modal').modal('hide');
+        setOfflineTerminalPaymentMode(true);
         // Trigger credit card flow for offline terminal
         $('#credit-card-btn').trigger('click');
+    });
+
+    // Clear offline-terminal mode whenever payment modal closes.
+    $('#add-payment').on('hidden.bs.modal', function() {
+        setOfflineTerminalPaymentMode(false);
     });
 
     // Fix for card-qr-modal backdrop issue - clean up on modal show/hide

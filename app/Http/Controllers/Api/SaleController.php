@@ -437,6 +437,7 @@ class SaleController extends Controller
                 'items.*.unit' => 'nullable|string',
                 'items.*.name' => 'nullable|string',
                 'items.*.image' => 'nullable|string',
+                'items.*.markup' => 'nullable|numeric|min:0',
                 'payment_method' => 'required|string',
                 'paid_amount' => 'required|numeric|min:0',
                 'total_amount' => 'required|numeric|min:0',
@@ -462,7 +463,8 @@ class SaleController extends Controller
                 $itemTotal = $item['qty'] * $item['price'];
                 $itemDiscount = $item['discount'] ?? 0;
                 $itemTax = $item['tax'] ?? 0;
-                $totalPrice += ($itemTotal - $itemDiscount + $itemTax);
+                $itemMarkup = ($item['markup'] ?? 0) * $item['qty'];
+                $totalPrice += ($itemTotal - $itemDiscount + $itemTax + $itemMarkup);
             }
 
             $grandTotal = $validated['total_amount'];
@@ -592,7 +594,8 @@ class SaleController extends Controller
                 $discount = $item['discount'] ?? 0;
                 $taxRate = $item['tax_rate'] ?? 0;
                 $tax = $item['tax'] ?? 0;
-                $subtotal = ($item['qty'] * $netUnitPrice) - $discount + $tax;
+                $markup = ($item['markup'] ?? 0) * $item['qty'];
+                $subtotal = ($item['qty'] * $netUnitPrice) - $discount + $tax + $markup;
 
                 // Handle product variants
                 $variantId = null;
