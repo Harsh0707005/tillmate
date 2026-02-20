@@ -5542,7 +5542,7 @@ body, html {
                                 </button>
 
                                 <!-- Tap-to-Pay Option -->
-                                <button type="button" class="btn payment-option-btn" id="choose-card" style="display: flex; height: 149px; padding: 20px; flex-direction: column; justify-content: center; align-items: center; gap: 8px; align-self: stretch; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); cursor: pointer; transition: all 0.2s ease;">
+                                <!-- <button type="button" class="btn payment-option-btn" id="choose-card" style="display: flex; height: 149px; padding: 20px; flex-direction: column; justify-content: center; align-items: center; gap: 8px; align-self: stretch; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); cursor: pointer; transition: all 0.2s ease;">
                                     <div style="display: flex; width: 40px; height: 40px; justify-content: center; align-items: center; flex-shrink: 0;">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="41" height="41" viewBox="0 0 41 41" fill="none">
                                             <path fill-rule="evenodd" clip-rule="evenodd" d="M16.8589 18.3418H23.1582C24.9999 18.3418 26.4929 19.8348 26.4929 21.6765V33.348C26.4929 35.1898 24.9999 36.6828 23.1582 36.6828H16.8589C15.0172 36.6828 13.5242 35.1898 13.5242 33.348V21.6765C13.5242 19.8348 15.0172 18.3418 16.8589 18.3418Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -5555,7 +5555,7 @@ body, html {
                                     <span style="align-self: stretch; color: var(--Greyscale-900, #030712); text-align: center; font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.14px;">
                                         Tap-to-Pay
                                     </span>
-                                </button>
+                                </button> -->
 
                                 <!-- Offline Terminal Option -->
                                 <button type="button" class="btn payment-option-btn" id="choose-offline-terminal" style="display: flex; height: 149px; padding: 20px; flex-direction: column; justify-content: center; align-items: center; gap: 8px; flex: 1 1 0; border-radius: 12px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); cursor: pointer; transition: all 0.2s ease;">
