@@ -1874,30 +1874,36 @@ nav.navbar .badge.notification-number {
                       <div style="width: 100%; height: 197px; left: 0px; top: 0px; position: absolute; justify-content: center; align-items: flex-end; display: inline-flex;">
                         @php
                           $chart_height = 197;
+                          $cashflow_count = count($cashflow_chart_dates);
                           $bar_groups = [];
-                          for ($i = 0; $i < 7; $i++) {
-                            $sales_height = $cashflow_chart_max_value > 0 ? ($cashflow_chart_sales[$i] / $cashflow_chart_max_value * $chart_height) : 0;
-                            $purchases_height = $cashflow_chart_max_value > 0 ? ($cashflow_chart_purchases[$i] / $cashflow_chart_max_value * $chart_height) : 0;
-                            $expenses_height = $cashflow_chart_max_value > 0 ? ($cashflow_chart_expenses[$i] / $cashflow_chart_max_value * $chart_height) : 0;
-                            
+                          for ($i = 0; $i < $cashflow_count; $i++) {
+                            $sales_val = $cashflow_chart_sales[$i] ?? 0;
+                            $purchases_val = $cashflow_chart_purchases[$i] ?? 0;
+                            $expenses_val = $cashflow_chart_expenses[$i] ?? 0;
+                            $effective_max = $cashflow_chart_max_value > 0 ? $cashflow_chart_max_value : 1;
+                            $sales_height = ($sales_val / $effective_max) * $chart_height;
+                            $purchases_height = ($purchases_val / $effective_max) * $chart_height;
+                            $expenses_height = ($expenses_val / $effective_max) * $chart_height;
+                            $d = $cashflow_chart_dates[$i] ?? '';
+                            $full_date = $d ? ($d . '/' . date('Y')) : '';
                             $bar_groups[] = [
                               'sales_height' => max(0, round($sales_height)),
                               'purchases_height' => max(0, round($purchases_height)),
                               'expenses_height' => max(0, round($expenses_height)),
-                              'sales_value' => $cashflow_chart_sales[$i],
-                              'purchases_value' => $cashflow_chart_purchases[$i],
-                              'expenses_value' => $cashflow_chart_expenses[$i],
-                              'date' => $cashflow_chart_dates[$i],
-                              'full_date' => date('l, d/m/Y', strtotime("-$i days", strtotime('today')))
+                              'sales_value' => $sales_val,
+                              'purchases_value' => $purchases_val,
+                              'expenses_value' => $expenses_val,
+                              'date' => $cashflow_chart_dates[$i] ?? '',
+                              'full_date' => $full_date ?: (isset($cashflow_chart_dates[$i]) ? $cashflow_chart_dates[$i] : '')
                             ];
                           }
                         @endphp
                         @foreach($bar_groups as $index => $bar)
-                          <div class="cashflow-bar-group" data-index="{{$index}}" data-sales="{{$bar['sales_value']}}" data-purchases="{{$bar['purchases_value']}}" data-expenses="{{$bar['expenses_value']}}" data-date="{{$bar['full_date']}}" style="flex: 1 1 0; align-self: stretch; padding-left: 4px; padding-right: 4px; justify-content: center; align-items: flex-end; display: flex; position: relative; cursor: pointer;">
-                            <div style="width: 20px; height: {{$bar['sales_height']}}px; background: #2D71F8; border-top-left-radius: 4px; border-top-right-radius: 4px; margin-right: 0px;"></div>
-                            <div style="width: 20px; height: {{$bar['purchases_height']}}px; background: #92C0FE; border-top-left-radius: 4px; border-top-right-radius: 4px; margin-right: 0px;"></div>
-                            <div style="width: 20px; height: {{$bar['expenses_height']}}px; background: #E99F00; border-top-left-radius: 4px; border-top-right-radius: 4px;"></div>
-                    </div>
+                          <div class="cashflow-bar-group" data-index="{{$index}}" data-sales="{{$bar['sales_value']}}" data-purchases="{{$bar['purchases_value']}}" data-expenses="{{$bar['expenses_value']}}" data-date="{{$bar['full_date']}}" style="flex: 1 1 0; align-self: stretch; padding-left: 2px; padding-right: 2px; justify-content: center; align-items: flex-end; display: flex; position: relative; cursor: pointer; gap: 4px;">
+                            <div style="width: 100%; min-width: 6px; max-width: 20px; height: {{$bar['sales_height']}}px; min-height: {{$bar['sales_height'] > 0 ? 2 : 0}}px; background: #2D71F8; border-top-left-radius: 4px; border-top-right-radius: 4px;"></div>
+                            <div style="width: 100%; min-width: 6px; max-width: 20px; height: {{$bar['purchases_height']}}px; min-height: {{$bar['purchases_height'] > 0 ? 2 : 0}}px; background: #049228; border-top-left-radius: 4px; border-top-right-radius: 4px;"></div>
+                            <div style="width: 100%; min-width: 6px; max-width: 20px; height: {{$bar['expenses_height']}}px; min-height: {{$bar['expenses_height'] > 0 ? 2 : 0}}px; background: #FF8C42; border-top-left-radius: 4px; border-top-right-radius: 4px;"></div>
+                          </div>
                         @endforeach
                       </div>
                       
@@ -1937,11 +1943,11 @@ nav.navbar .badge.notification-number {
                     <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Sales</div>
                   </div>
                   <div style="justify-content: flex-start; align-items: center; gap: 6px; display: flex;">
-                    <div style="width: 12px; height: 12px; background: #92C0FE; border-radius: 4px;"></div>
-                    <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Stock Purchases</div>
+                    <div style="width: 12px; height: 12px; background: #049228; border-radius: 4px;"></div>
+                    <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Stock in</div>
                   </div>
                   <div style="justify-content: flex-start; align-items: center; gap: 6px; display: flex;">
-                    <div style="width: 12px; height: 12px; background: #E99F00; border-radius: 4px;"></div>
+                    <div style="width: 12px; height: 12px; background: #FF8C42; border-radius: 4px;"></div>
                     <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Expenses</div>
                   </div>
                 </div>
@@ -1979,27 +1985,18 @@ nav.navbar .badge.notification-number {
                 
                 <!-- Chart -->
                 <div style="align-self: stretch; flex: 1 1 0; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex; min-height: 237px;">
-                  <!-- Y-Axis Labels -->
+                  <!-- Y-Axis Labels (0 to max, all bars go up) -->
                   <div style="width: 32px; align-self: stretch; padding-bottom: 40px; flex-direction: column; justify-content: space-between; align-items: flex-start; display: inline-flex;">
                     @php
                       $profit_y_labels = [];
-                      $profit_y_steps = 2; // 25k, 12.5k, 0, -12.5k, -25k
-                      // Positive labels (top to center)
+                      $profit_y_steps = 4;
+                      $profit_effective_max = $profit_chart_max_abs_value > 0 ? $profit_chart_max_abs_value : 1;
                       for ($i = $profit_y_steps; $i >= 0; $i--) {
-                        $value = ($profit_chart_max_abs_value / $profit_y_steps) * $i;
+                        $value = ($profit_effective_max / $profit_y_steps) * $i;
                         if ($value >= 1000) {
                           $profit_y_labels[] = number_format($value / 1000, 1) . 'k';
                         } else {
                           $profit_y_labels[] = number_format($value, 0);
-                        }
-                      }
-                      // Negative labels (below center)
-                      for ($i = 1; $i <= $profit_y_steps; $i++) {
-                        $value = ($profit_chart_max_abs_value / $profit_y_steps) * $i;
-                        if ($value >= 1000) {
-                          $profit_y_labels[] = '-' . number_format($value / 1000, 1) . 'k';
-                        } else {
-                          $profit_y_labels[] = '-' . number_format($value, 0);
                         }
                       }
                     @endphp
@@ -2013,36 +2010,41 @@ nav.navbar .badge.notification-number {
                   <!-- Chart Bars -->
                   <div style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-end; align-items: center; gap: 16px; display: inline-flex;">
                     <div style="align-self: stretch; flex: 1 1 0; position: relative;" id="profit-chart-container">
-                      <div style="width: 100%; height: 197px; left: 0px; top: 0px; position: absolute; justify-content: center; align-items: center; display: inline-flex;">
+                      <div style="width: 100%; height: 197px; left: 0px; top: 0px; position: absolute; justify-content: center; align-items: flex-end; display: inline-flex;">
                         @php
                           $profit_chart_height = 197;
-                          $profit_zero_line = $profit_chart_height / 2; // Center line
+                          $profit_count = count($profit_chart_dates);
+                          $profit_effective_max = $profit_chart_max_abs_value > 0 ? $profit_chart_max_abs_value : 1;
                           $profit_bar_groups = [];
-                          for ($i = 0; $i < 7; $i++) {
-                            // Calculate bar heights (positive = up, negative = down)
-                            $sales_height = $profit_chart_max_abs_value > 0 ? ($profit_chart_sales[$i] / $profit_chart_max_abs_value * $profit_zero_line) : 0;
-                            $expenses_height = $profit_chart_max_abs_value > 0 ? ($profit_chart_expenses[$i] / $profit_chart_max_abs_value * $profit_zero_line) : 0;
-                            $profit_value = $profit_chart_profits[$i];
-                            
+                          for ($i = 0; $i < $profit_count; $i++) {
+                            $sales_val = $profit_chart_sales[$i] ?? 0;
+                            $expenses_val = $profit_chart_expenses[$i] ?? 0;
+                            $profit_val = $profit_chart_profits[$i] ?? 0;
+                            $profit_abs = abs($profit_val);
+                            $sales_height = ($sales_val / $profit_effective_max) * $profit_chart_height;
+                            $expenses_height = ($expenses_val / $profit_effective_max) * $profit_chart_height;
+                            $profit_height = ($profit_abs / $profit_effective_max) * $profit_chart_height;
+                            $profit_color = $profit_val >= 0 ? '#22C55E' : '#EF4444';
+                            $d_p = $profit_chart_dates[$i] ?? '';
+                            $full_date_p = $d_p ? ($d_p . '/' . date('Y')) : '';
                             $profit_bar_groups[] = [
                               'sales_height' => max(0, round($sales_height)),
                               'expenses_height' => max(0, round($expenses_height)),
-                              'sales_value' => $profit_chart_sales[$i],
-                              'expenses_value' => $profit_chart_expenses[$i],
-                              'profit_value' => $profit_value,
-                              'date' => $profit_chart_dates[$i],
-                              'full_date' => date('l, d/m/Y', strtotime("-$i days", strtotime('today')))
+                              'profit_height' => max(0, round($profit_height)),
+                              'profit_color' => $profit_color,
+                              'sales_value' => $sales_val,
+                              'expenses_value' => $expenses_val,
+                              'profit_value' => $profit_val,
+                              'date' => $profit_chart_dates[$i] ?? '',
+                              'full_date' => $full_date_p ?: ($profit_chart_dates[$i] ?? '')
                             ];
                           }
                         @endphp
                         @foreach($profit_bar_groups as $index => $bar)
-                          <div class="profit-bar-group" data-index="{{$index}}" data-sales="{{$bar['sales_value']}}" data-expenses="{{$bar['expenses_value']}}" data-profit="{{$bar['profit_value']}}" data-date="{{$bar['full_date']}}" style="flex: 1 1 0; align-self: stretch; padding-left: 4px; padding-right: 4px; justify-content: center; align-items: center; display: flex; position: relative; cursor: pointer; flex-direction: column;">
-                            <div style="flex: 1 1 0; align-self: stretch; gap: 10px; justify-content: flex-end; align-items: center; display: flex;">
-                              <div style="width: 32px; height: {{$bar['sales_height']}}px; background: #2D71F8; border-top-left-radius: 8px; border-top-right-radius: 8px;"></div>
-                            </div>
-                            <div style="flex: 1 1 0; align-self: stretch; gap: 10px; justify-content: flex-start; align-items: center; display: flex;">
-                              <div style="width: 32px; height: {{$bar['expenses_height']}}px; background: #FF8075; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px;"></div>
-                            </div>
+                          <div class="profit-bar-group" data-index="{{$index}}" data-sales="{{$bar['sales_value']}}" data-expenses="{{$bar['expenses_value']}}" data-profit="{{$bar['profit_value']}}" data-date="{{$bar['full_date']}}" style="flex: 1 1 0; align-self: stretch; padding-left: 2px; padding-right: 2px; justify-content: center; align-items: flex-end; display: flex; position: relative; cursor: pointer; gap: 4px;">
+                            <div style="width: 100%; min-width: 6px; max-width: 20px; height: {{$bar['sales_height']}}px; min-height: {{$bar['sales_height'] > 0 ? 2 : 0}}px; background: #2D71F8; border-top-left-radius: 4px; border-top-right-radius: 4px;"></div>
+                            <div style="width: 100%; min-width: 6px; max-width: 20px; height: {{$bar['expenses_height']}}px; min-height: {{$bar['expenses_height'] > 0 ? 2 : 0}}px; background: #FF8075; border-top-left-radius: 4px; border-top-right-radius: 4px;"></div>
+                            <div style="width: 100%; min-width: 6px; max-width: 20px; height: {{$bar['profit_height']}}px; min-height: {{$bar['profit_height'] > 0 ? 2 : 0}}px; background: {{$bar['profit_color']}}; border-top-left-radius: 4px; border-top-right-radius: 4px;"></div>
                           </div>
                         @endforeach
                       </div>
@@ -2078,19 +2080,18 @@ nav.navbar .badge.notification-number {
                 </div>
                 
                 <!-- Legend -->
-                <div style="align-self: stretch; justify-content: center; align-items: flex-end; gap: 16px; display: inline-flex;">
+                <div style="align-self: stretch; justify-content: center; align-items: center; gap: 16px; display: inline-flex;">
                   <div style="justify-content: flex-start; align-items: center; gap: 6px; display: flex;">
                     <div style="width: 12px; height: 12px; background: #2D71F8; border-radius: 4px;"></div>
-                    <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Total Sales</div>
+                    <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Sales</div>
                   </div>
                   <div style="justify-content: flex-start; align-items: center; gap: 6px; display: flex;">
                     <div style="width: 12px; height: 12px; background: #FF8075; border-radius: 4px;"></div>
-                    <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Total Expenses</div>
+                    <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Expenses</div>
                   </div>
                   <div style="justify-content: flex-start; align-items: center; gap: 6px; display: flex;">
-                    <div style="width: 12px; height: 12px; background: #E99F00; border-radius: 4px;"></div>
-                    <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Profit Margin</div>
-                  </div>
+                    <div style="width: 12px; height: 12px; background: #22C55E; border-radius: 4px;"></div>
+                    <div style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">Profit</div>
                   </div>
                 </div>
               </div>
