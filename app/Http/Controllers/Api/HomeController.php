@@ -386,7 +386,14 @@ class HomeController extends Controller
                 ]
             ],
 
-            // Reports Group - uses custom SVG
+            // Insights Section Header (matches web sidebar - Reports under Insights)
+            [
+                'title' => 'Insights',
+                'type' => 'header',
+                'group' => false,
+            ],
+
+            // Reports Group - uses custom SVG (under Insights, like web sidebar)
             [
                 'title' => 'Reports',
                 'type' => 'group',
