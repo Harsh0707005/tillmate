@@ -2288,7 +2288,7 @@
                                                 style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex;">
                                                 <div
                                                     style="flex: 1 1 0; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">
-                                                    Margin</div>
+                                                    Net Profit</div>
                                             </div>
                                             <div id="ss-margin"
                                                 style="align-self: stretch; color: #030712; font-size: 28px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 33.60px; word-wrap: break-word;">
@@ -2711,7 +2711,7 @@
                                     style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: flex; flex-wrap: wrap;">
                                     <div
                                         style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">
-                                        Top Physical Products</div>
+                                        Top Retail Products</div>
                                     <div
                                         style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">
                                         Last 7 days</div>
