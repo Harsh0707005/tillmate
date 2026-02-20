@@ -1630,6 +1630,7 @@ nav.navbar .badge.notification-number {
               </div>
             </div>
             @endif
+            @endif
             
             <!-- Payment Methods and Sales Summary Cards Row -->
             <!-- Payment Methods and Sales Summary Cards Row -->
