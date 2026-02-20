@@ -1431,6 +1431,128 @@ class HomeController extends Controller
         return $data;
     }
 
+    /**
+     * Return chart data only (for AJAX timeframe updates - no page reload)
+     */
+    public function dashboardCharts($start_date, $end_date, $warehouse_id = 0)
+    {
+        $warehouse_id = (int) $warehouse_id;
+        $startTs = strtotime($start_date);
+        $endTs = strtotime($end_date);
+        $daysDiff = (int) (($endTs - $startTs) / 86400) + 1;
+        $maxPoints = min(max($daysDiff, 1), 31);
+        $step = $daysDiff <= 31 ? 1 : (int) ceil($daysDiff / 31);
+        $isLimitedAccess = Auth::user()->role_id > 2 && cache()->get('general_setting')->staff_access == 'own';
+
+        // Cashflow chart
+        $cashflow_chart_dates = [];
+        $cashflow_chart_sales = [];
+        $cashflow_chart_purchases = [];
+        $cashflow_chart_expenses = [];
+        $cashflow_chart_max_value = 0;
+
+        for ($i = 0; $i < $daysDiff && count($cashflow_chart_dates) < 31; $i += $step) {
+            $date = date('Y-m-d', strtotime("+{$i} days", $startTs));
+            $dateEnd = ($i + $step - 1) < $daysDiff
+                ? date('Y-m-d', strtotime('+' . ($i + $step - 1) . ' days', $startTs))
+                : $date;
+            $cashflow_chart_dates[] = date('d/m', strtotime($date));
+
+            $saleQuery = Sale::whereDate('created_at', '>=', $date)->whereDate('created_at', '<=', $dateEnd);
+            $purchaseQuery = Purchase::whereDate('created_at', '>=', $date)->whereDate('created_at', '<=', $dateEnd);
+            $expenseQuery = Expense::whereDate('created_at', '>=', $date)->whereDate('created_at', '<=', $dateEnd);
+            if ($isLimitedAccess) {
+                $saleQuery->where('user_id', Auth::id());
+                $purchaseQuery->where('user_id', Auth::id());
+                $expenseQuery->where('user_id', Auth::id());
+            }
+            if ($warehouse_id > 0) {
+                $saleQuery->where('warehouse_id', $warehouse_id);
+                $purchaseQuery->where('warehouse_id', $warehouse_id);
+                $expenseQuery->where('warehouse_id', $warehouse_id);
+            }
+            $day_sales = $saleQuery->sum(DB::raw('grand_total - shipping_cost'));
+            $day_purchases = $purchaseQuery->sum('grand_total');
+            $day_expenses = $expenseQuery->sum('amount');
+
+            $cashflow_chart_sales[] = (float) $day_sales;
+            $cashflow_chart_purchases[] = (float) $day_purchases;
+            $cashflow_chart_expenses[] = (float) $day_expenses;
+            $day_max = max($day_sales, $day_purchases, $day_expenses);
+            if ($day_max > $cashflow_chart_max_value) {
+                $cashflow_chart_max_value = $day_max;
+            }
+        }
+
+        if ($cashflow_chart_max_value > 0) {
+            $cashflow_chart_max_value = ceil($cashflow_chart_max_value / 50000) * 50000;
+            if ($cashflow_chart_max_value < 50000) $cashflow_chart_max_value = 50000;
+        } else {
+            $cashflow_chart_max_value = 200000;
+        }
+
+        // Profit chart
+        $profit_chart_dates = [];
+        $profit_chart_sales = [];
+        $profit_chart_expenses = [];
+        $profit_chart_profits = [];
+        $profit_chart_max_abs_value = 0;
+
+        for ($i = 0; $i < $daysDiff && count($profit_chart_dates) < 31; $i += $step) {
+            $date = date('Y-m-d', strtotime("+{$i} days", $startTs));
+            $dateEnd = ($i + $step - 1) < $daysDiff
+                ? date('Y-m-d', strtotime('+' . ($i + $step - 1) . ' days', $startTs))
+                : $date;
+            $profit_chart_dates[] = date('d/m', strtotime($date));
+
+            $saleQuery = Sale::whereDate('created_at', '>=', $date)->whereDate('created_at', '<=', $dateEnd);
+            $expenseQuery = Expense::whereDate('created_at', '>=', $date)->whereDate('created_at', '<=', $dateEnd);
+            if ($isLimitedAccess) {
+                $saleQuery->where('user_id', Auth::id());
+                $expenseQuery->where('user_id', Auth::id());
+            }
+            if ($warehouse_id > 0) {
+                $saleQuery->where('warehouse_id', $warehouse_id);
+                $expenseQuery->where('warehouse_id', $warehouse_id);
+            }
+            $day_sales = $saleQuery->sum(DB::raw('grand_total - shipping_cost'));
+            $day_expenses = $expenseQuery->sum('amount');
+            $day_profit = $day_sales - $day_expenses;
+
+            $profit_chart_sales[] = (float) $day_sales;
+            $profit_chart_expenses[] = (float) $day_expenses;
+            $profit_chart_profits[] = (float) $day_profit;
+            $day_max_abs = max(abs($day_sales), abs($day_expenses), abs($day_profit));
+            if ($day_max_abs > $profit_chart_max_abs_value) {
+                $profit_chart_max_abs_value = $day_max_abs;
+            }
+        }
+
+        if ($profit_chart_max_abs_value > 0) {
+            $profit_chart_max_abs_value = ceil($profit_chart_max_abs_value / 25000) * 25000;
+            if ($profit_chart_max_abs_value < 25000) $profit_chart_max_abs_value = 25000;
+        } else {
+            $profit_chart_max_abs_value = 25000;
+        }
+
+        return response()->json([
+            'cashflow_chart' => [
+                'dates' => $cashflow_chart_dates,
+                'sales' => $cashflow_chart_sales,
+                'purchases' => $cashflow_chart_purchases,
+                'expenses' => $cashflow_chart_expenses,
+                'max_value' => (float) $cashflow_chart_max_value,
+            ],
+            'profit_chart' => [
+                'dates' => $profit_chart_dates,
+                'sales' => $profit_chart_sales,
+                'expenses' => $profit_chart_expenses,
+                'profits' => $profit_chart_profits,
+                'max_abs_value' => (float) $profit_chart_max_abs_value,
+            ],
+        ]);
+    }
+
     public function calculateAverageCOGS($product_sale_data)
     {
         $product_cost = 0;

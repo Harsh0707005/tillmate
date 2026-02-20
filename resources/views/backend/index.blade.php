@@ -302,6 +302,44 @@
             align-items: flex-start !important;
         }
 
+        /* Chart layout fix - prevent full width when timeframe changes */
+        .dashboard-charts-row {
+            flex-wrap: wrap;
+        }
+        .dashboard-chart-card {
+            min-width: 0;
+        }
+
+        /* Chart overflow - horizontally scrollable, padding for scrollbar */
+        .chart-area-wrapper {
+            overflow: hidden;
+            max-width: 100%;
+            min-width: 0;
+        }
+        .chart-scroll-zone {
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding-bottom: 16px; /* space for horizontal scrollbar so it doesn't overlap bars */
+            min-width: 0;
+        }
+        #cashflow-chart-container,
+        #profit-chart-container {
+            overflow: visible;
+        }
+        #cashflow-chart-bars,
+        #profit-chart-bars {
+            overflow: visible;
+            max-width: none;
+        }
+        .cashflow-bar-group,
+        .profit-bar-group {
+            flex: 1 0 28px; /* grow to fill when space available, min 28px for scroll */
+        }
+        .dashboard-chart-card > div:first-of-type {
+            overflow: visible;
+            min-width: 0;
+        }
+
         /* Figma-inspired generic cards */
         .card {
             background: #ffffff;
@@ -2305,8 +2343,8 @@
                         $cash_flow = $role_has_permissions_list->where('name', 'cash_flow')->first();
                     @endphp
                     @if($cash_flow)
-                        <div class="row mt-4" style="width: 100%; margin: 0; display: flex; gap: 20px; align-items: stretch;">
-                            <div class="col-md-6" style="padding: 0; display: flex; align-items: stretch; flex: 1 1 0;">
+                        <div class="row mt-4 dashboard-charts-row" style="width: 100%; margin: 0; display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch;">
+                            <div class="col-md-6 dashboard-chart-card" style="padding: 0; display: flex; align-items: stretch; flex: 1 1 calc(50% - 10px); min-width: 340px; max-width: 100%;">
                                 <div
                                     style="align-self: stretch; padding: 20px; background: white; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-end; gap: 20px; display: inline-flex; width: 100%; flex: 1;">
                                     <!-- Header -->
@@ -2349,10 +2387,15 @@
                                     </div>
 
                                     <!-- Chart -->
-                                    <div
-                                        style="align-self: stretch; height: 237px; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex;">
+                                    <div class="chart-area-wrapper" style="position: relative; align-self: stretch; height: 237px; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; overflow: hidden; max-width: 100%; min-width: 0;">
+                                        <div class="chart-loading-overlay" id="cashflow-chart-loading" style="display: none; position: absolute; inset: 0; background: rgba(255,255,255,0.85); z-index: 100; align-items: center; justify-content: center; border-radius: 8px;">
+                                            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+                                                <div class="spinner-border text-primary" role="status" style="width: 2rem; height: 2rem;"></div>
+                                                <span style="color: #6A7282; font-size: 14px;">Loading chart...</span>
+                                            </div>
+                                        </div>
                                         <!-- Y-Axis Labels -->
-                                        <div
+                                        <div id="cashflow-chart-ylabels"
                                             style="width: 32px; align-self: stretch; padding-bottom: 40px; flex-direction: column; justify-content: space-between; align-items: flex-start; display: inline-flex;">
                                             @php
                                                 $y_axis_labels = [];
@@ -2376,12 +2419,13 @@
                                         </div>
 
                                         <!-- Chart Bars -->
-                                        <div
-                                            style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-end; align-items: center; gap: 16px; display: inline-flex;">
-                                            <div style="align-self: stretch; flex: 1 1 0; position: relative;"
+                                        <div class="chart-scroll-zone"
+                                            style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 16px; display: flex; min-width: 0;">
+                                            <div class="chart-bars-and-labels" style="display: inline-flex; flex-direction: column; align-items: stretch; min-width: min-content; width: 100%;">
+                                            <div style="height: 197px; position: relative; flex-shrink: 0; align-self: stretch;"
                                                 id="cashflow-chart-container">
-                                                <div
-                                                    style="width: 100%; height: 197px; left: 0px; top: 0px; position: absolute; justify-content: center; align-items: flex-end; display: inline-flex;">
+                                                <div id="cashflow-chart-bars"
+                                                    style="width: 100%; min-width: min-content; height: 197px; justify-content: flex-start; align-items: flex-end; display: flex; gap: 0;">
                                                     @php
                                                         $chart_height = 197;
                                                         $cashflow_count = count($cashflow_chart_dates);
@@ -2413,7 +2457,7 @@
                                                             data-sales="{{$bar['sales_value']}}"
                                                             data-purchases="{{$bar['purchases_value']}}"
                                                             data-expenses="{{$bar['expenses_value']}}" data-date="{{$bar['full_date']}}"
-                                                            style="flex: 1 1 0; align-self: stretch; padding-left: 2px; padding-right: 2px; justify-content: center; align-items: flex-end; display: flex; position: relative; cursor: pointer; gap: 4px;">
+                                                            style="flex: 1 0 28px; align-self: stretch; padding-left: 2px; padding-right: 2px; justify-content: center; align-items: flex-end; display: flex; position: relative; cursor: pointer; gap: 4px;">
                                                             <div
                                                                 style="width: 100%; min-width: 6px; max-width: 20px; height: {{$bar['sales_height']}}px; min-height: {{$bar['sales_height'] > 0 ? 2 : 0}}px; background: #2D71F8; border-top-left-radius: 4px; border-top-right-radius: 4px;">
                                                             </div>
@@ -2460,16 +2504,17 @@
                                             </div>
 
                                             <!-- X-Axis Labels -->
-                                            <div
-                                                style="align-self: stretch; justify-content: flex-start; align-items: center; display: inline-flex;">
+                                            <div id="cashflow-chart-xlabels"
+                                                style="justify-content: flex-start; align-items: center; display: flex; align-self: stretch; min-width: min-content;">
                                                 @foreach($cashflow_chart_dates as $date)
-                                                    <div
-                                                        style="flex: 1 1 0; height: 24px; padding-left: 4px; padding-right: 4px; padding-top: 8px; padding-bottom: 8px; justify-content: center; align-items: center; gap: 4px; display: flex;">
+                                                    <div class="chart-x-label-item"
+                                                        style="flex: 1 0 28px; height: 24px; padding-left: 4px; padding-right: 4px; padding-top: 8px; padding-bottom: 8px; justify-content: center; align-items: center; gap: 4px; display: flex;">
                                                         <div
                                                             style="text-align: center; color: #4A5565; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">
                                                             {{$date}}</div>
                                                     </div>
                                                 @endforeach
+                                            </div>
                                             </div>
                                         </div>
                                     </div>
@@ -2500,7 +2545,7 @@
                             </div>
 
                             <!-- Profit Overview Chart -->
-                            <div class="col-md-6" style="padding: 0; display: flex; align-items: stretch; flex: 1 1 0;">
+                            <div class="col-md-6 dashboard-chart-card" style="padding: 0; display: flex; align-items: stretch; flex: 1 1 calc(50% - 10px); min-width: 340px; max-width: 100%;">
                                 <div
                                     style="align-self: stretch; padding: 20px; background: white; border-radius: 12px; outline: 1px #E5E7EB solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-end; gap: 20px; display: inline-flex; width: 100%; flex: 1;">
                                     <!-- Header -->
@@ -2543,10 +2588,15 @@
                                     </div>
 
                                     <!-- Chart -->
-                                    <div
-                                        style="align-self: stretch; flex: 1 1 0; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex; min-height: 237px;">
+                                    <div class="chart-area-wrapper" style="position: relative; align-self: stretch; flex: 1 1 0; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; min-height: 237px; overflow: hidden; max-width: 100%; min-width: 0;">
+                                        <div class="chart-loading-overlay" id="profit-chart-loading" style="display: none; position: absolute; inset: 0; background: rgba(255,255,255,0.85); z-index: 100; align-items: center; justify-content: center; border-radius: 8px;">
+                                            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+                                                <div class="spinner-border text-primary" role="status" style="width: 2rem; height: 2rem;"></div>
+                                                <span style="color: #6A7282; font-size: 14px;">Loading chart...</span>
+                                            </div>
+                                        </div>
                                         <!-- Y-Axis Labels (0 to max, all bars go up) -->
-                                        <div
+                                        <div id="profit-chart-ylabels"
                                             style="width: 32px; align-self: stretch; padding-bottom: 40px; flex-direction: column; justify-content: space-between; align-items: flex-start; display: inline-flex;">
                                             @php
                                                 $profit_y_labels = [];
@@ -2571,12 +2621,13 @@
                                         </div>
 
                                         <!-- Chart Bars -->
-                                        <div
-                                            style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-end; align-items: center; gap: 16px; display: inline-flex;">
-                                            <div style="align-self: stretch; flex: 1 1 0; position: relative;"
+                                        <div class="chart-scroll-zone"
+                                            style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 16px; display: flex; min-width: 0;">
+                                            <div class="chart-bars-and-labels" style="display: inline-flex; flex-direction: column; align-items: stretch; min-width: min-content; width: 100%;">
+                                            <div style="height: 197px; position: relative; flex-shrink: 0; align-self: stretch;"
                                                 id="profit-chart-container">
-                                                <div
-                                                    style="width: 100%; height: 197px; left: 0px; top: 0px; position: absolute; justify-content: center; align-items: flex-end; display: inline-flex;">
+                                                <div id="profit-chart-bars"
+                                                    style="width: 100%; min-width: min-content; height: 197px; justify-content: flex-start; align-items: flex-end; display: flex; gap: 0;">
                                                     @php
                                                         $profit_chart_height = 197;
                                                         $profit_count = count($profit_chart_dates);
@@ -2611,7 +2662,7 @@
                                                             data-sales="{{$bar['sales_value']}}"
                                                             data-expenses="{{$bar['expenses_value']}}"
                                                             data-profit="{{$bar['profit_value']}}" data-date="{{$bar['full_date']}}"
-                                                            style="flex: 1 1 0; align-self: stretch; padding-left: 2px; padding-right: 2px; justify-content: center; align-items: flex-end; display: flex; position: relative; cursor: pointer; gap: 4px;">
+                                                            style="flex: 1 0 28px; align-self: stretch; padding-left: 2px; padding-right: 2px; justify-content: center; align-items: flex-end; display: flex; position: relative; cursor: pointer; gap: 4px;">
                                                             <div
                                                                 style="width: 100%; min-width: 6px; max-width: 20px; height: {{$bar['sales_height']}}px; min-height: {{$bar['sales_height'] > 0 ? 2 : 0}}px; background: #2D71F8; border-top-left-radius: 4px; border-top-right-radius: 4px;">
                                                             </div>
@@ -2661,16 +2712,17 @@
                                             </div>
 
                                             <!-- X-Axis Labels -->
-                                            <div
-                                                style="align-self: stretch; justify-content: flex-start; align-items: center; display: inline-flex;">
+                                            <div id="profit-chart-xlabels"
+                                                style="justify-content: flex-start; align-items: center; display: flex; align-self: stretch; min-width: min-content;">
                                                 @foreach($profit_chart_dates as $date)
-                                                    <div
-                                                        style="flex: 1 1 0; height: 24px; padding-left: 4px; padding-right: 4px; padding-top: 8px; padding-bottom: 8px; justify-content: center; align-items: center; gap: 4px; display: flex;">
+                                                    <div class="chart-x-label-item"
+                                                        style="flex: 1 0 28px; height: 24px; padding-left: 4px; padding-right: 4px; padding-top: 8px; padding-bottom: 8px; justify-content: center; align-items: center; gap: 4px; display: flex;">
                                                         <div
                                                             style="text-align: center; color: #4A5565; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">
                                                             {{$date}}</div>
                                                     </div>
                                                 @endforeach
+                                            </div>
                                             </div>
                                         </div>
                                     </div>
@@ -3402,7 +3454,168 @@
             }
         });
 
-        // Cashflow Chart Timeframe Dropdown - Syncs with main timeframe
+        // Dynamic chart loading - no page reload
+        var decimalPlaces = {{ $general_setting->decimal }};
+        var rankColors = ['#E99F00', '#2D71F8', '#6A7282', '#6A7282', '#6A7282'];
+
+        function buildCashflowBarsHtml(cf) {
+            var chartHeight = 197;
+            var effectiveMax = cf.max_value > 0 ? cf.max_value : 1;
+            var html = '';
+            for (var i = 0; i < (cf.dates || []).length; i++) {
+                var salesVal = cf.sales[i] || 0, purchVal = cf.purchases[i] || 0, expVal = cf.expenses[i] || 0;
+                var salesH = Math.max(0, Math.round((salesVal / effectiveMax) * chartHeight));
+                var purchH = Math.max(0, Math.round((purchVal / effectiveMax) * chartHeight));
+                var expH = Math.max(0, Math.round((expVal / effectiveMax) * chartHeight));
+                var d = cf.dates[i] || '';
+                var fullDate = d ? (d + '/' + new Date().getFullYear()) : '';
+                html += '<div class="cashflow-bar-group" data-index="' + i + '" data-sales="' + salesVal + '" data-purchases="' + purchVal + '" data-expenses="' + expVal + '" data-date="' + fullDate + '" style="flex: 1 0 28px; align-self: stretch; padding-left: 2px; padding-right: 2px; justify-content: center; align-items: flex-end; display: flex; position: relative; cursor: pointer; gap: 4px;">' +
+                    '<div style="width: 100%; min-width: 6px; max-width: 20px; height: ' + salesH + 'px; min-height: ' + (salesH > 0 ? 2 : 0) + 'px; background: #2D71F8; border-top-left-radius: 4px; border-top-right-radius: 4px;"></div>' +
+                    '<div style="width: 100%; min-width: 6px; max-width: 20px; height: ' + purchH + 'px; min-height: ' + (purchH > 0 ? 2 : 0) + 'px; background: #049228; border-top-left-radius: 4px; border-top-right-radius: 4px;"></div>' +
+                    '<div style="width: 100%; min-width: 6px; max-width: 20px; height: ' + expH + 'px; min-height: ' + (expH > 0 ? 2 : 0) + 'px; background: #FF8C42; border-top-left-radius: 4px; border-top-right-radius: 4px;"></div></div>';
+            }
+            return html;
+        }
+
+        function buildProfitBarsHtml(pf) {
+            var chartHeight = 197;
+            var effectiveMax = pf.max_abs_value > 0 ? pf.max_abs_value : 1;
+            var html = '';
+            for (var i = 0; i < (pf.dates || []).length; i++) {
+                var salesVal = pf.sales[i] || 0, expVal = pf.expenses[i] || 0, profitVal = pf.profits[i] || 0;
+                var salesH = Math.max(0, Math.round((salesVal / effectiveMax) * chartHeight));
+                var expH = Math.max(0, Math.round((Math.abs(expVal) / effectiveMax) * chartHeight));
+                var profitH = Math.max(0, Math.round((Math.abs(profitVal) / effectiveMax) * chartHeight));
+                var profitColor = profitVal >= 0 ? '#22C55E' : '#EF4444';
+                var d = pf.dates[i] || '';
+                var fullDate = d ? (d + '/' + new Date().getFullYear()) : '';
+                html += '<div class="profit-bar-group" data-index="' + i + '" data-sales="' + salesVal + '" data-expenses="' + expVal + '" data-profit="' + profitVal + '" data-date="' + fullDate + '" style="flex: 1 0 28px; align-self: stretch; padding-left: 2px; padding-right: 2px; justify-content: center; align-items: flex-end; display: flex; position: relative; cursor: pointer; gap: 4px;">' +
+                    '<div style="width: 100%; min-width: 6px; max-width: 20px; height: ' + salesH + 'px; min-height: ' + (salesH > 0 ? 2 : 0) + 'px; background: #2D71F8; border-top-left-radius: 4px; border-top-right-radius: 4px;"></div>' +
+                    '<div style="width: 100%; min-width: 6px; max-width: 20px; height: ' + expH + 'px; min-height: ' + (expH > 0 ? 2 : 0) + 'px; background: #FF8075; border-top-left-radius: 4px; border-top-right-radius: 4px;"></div>' +
+                    '<div style="width: 100%; min-width: 6px; max-width: 20px; height: ' + profitH + 'px; min-height: ' + (profitH > 0 ? 2 : 0) + 'px; background: ' + profitColor + '; border-top-left-radius: 4px; border-top-right-radius: 4px;"></div></div>';
+            }
+            return html;
+        }
+
+        function buildYLabelsHtml(maxVal, steps) {
+            steps = steps || 4;
+            var html = '';
+            for (var i = steps; i >= 0; i--) {
+                var val = (maxVal / steps) * i;
+                var label = val >= 1000 ? (Math.round(val / 1000) + 'k') : Math.round(val);
+                html += '<div style="width: 21px; height: 9px; position: relative;"><div style="left: 0px; top: 0px; position: absolute; color: #030712; font-size: 12px; font-family: \'Inter\', sans-serif; font-weight: 400; line-height: 18px;">' + label + '</div></div>';
+            }
+            return html;
+        }
+
+        function buildProfitYLabelsHtml(maxVal) {
+            var steps = 4;
+            var html = '';
+            for (var i = steps; i >= 0; i--) {
+                var val = (maxVal / steps) * i;
+                var label = val >= 1000 ? (val / 1000).toFixed(1) + 'k' : Math.round(val);
+                html += '<div style="width: 21px; height: 9px; position: relative;"><div style="left: 0px; top: 0px; position: absolute; color: #030712; font-size: 12px; font-family: \'Inter\', sans-serif; font-weight: 400; line-height: 18px;">' + label + '</div></div>';
+            }
+            return html;
+        }
+
+        function buildXLabelsHtml(dates) {
+            var html = '';
+            for (var i = 0; i < (dates || []).length; i++) {
+                html += '<div class="chart-x-label-item" style="flex: 1 0 28px; height: 24px; padding-left: 4px; padding-right: 4px; padding-top: 8px; padding-bottom: 8px; justify-content: center; align-items: center; gap: 4px; display: flex;"><div style="text-align: center; color: #4A5565; font-size: 12px; font-family: \'Geist\', sans-serif; font-weight: 400;">' + (dates[i] || '') + '</div></div>';
+            }
+            return html;
+        }
+
+        function loadChartsDynamic(days) {
+            var dateRange = getDateRange(days);
+            var warehouse_id = $("#warehouse_btn").val() || 0;
+            var daysVal = (days === 'all') ? 'all' : String(days);
+            var labelText = days === 7 || days === '7' ? 'Last 7 days' : (days === 30 || days === '30' ? 'Last 30 days' : 'All time');
+
+            // Update dropdown displays and active state
+            $('#cashflow-timeframe-display').text(labelText);
+            $('#profit-timeframe-display').text(labelText);
+            $('.cashflow-timeframe-option, .profit-timeframe-option').removeClass('active');
+            $('.cashflow-timeframe-option[data-days="' + daysVal + '"]').addClass('active');
+            $('.profit-timeframe-option[data-days="' + daysVal + '"]').addClass('active');
+            $('#cashflow-timeframe-options').hide();
+            $('#profit-timeframe-options').hide();
+
+            // Show loading overlays (they cover the chart with semi-transparent background)
+            $('#cashflow-chart-loading').css({ display: 'flex', alignItems: 'center', justifyContent: 'center' }).show();
+            $('#profit-chart-loading').css({ display: 'flex', alignItems: 'center', justifyContent: 'center' }).show();
+
+            $.get('dashboard-charts/' + dateRange.start + '/' + dateRange.end + '/' + warehouse_id)
+                .done(function (data) {
+                    var cf = data.cashflow_chart || {};
+                    var pf = data.profit_chart || {};
+
+                    $('#cashflow-chart-bars').html(buildCashflowBarsHtml(cf));
+                    $('#cashflow-chart-ylabels').html(buildYLabelsHtml(cf.max_value || 200000));
+                    $('#cashflow-chart-xlabels').html(buildXLabelsHtml(cf.dates || []));
+
+                    $('#profit-chart-bars').html(buildProfitBarsHtml(pf));
+                    $('#profit-chart-ylabels').html(buildProfitYLabelsHtml(pf.max_abs_value || 25000));
+                    $('#profit-chart-xlabels').html(buildXLabelsHtml(pf.dates || []));
+                })
+                .fail(function () {
+                    alert('Failed to load chart data. Please try again.');
+                })
+                .always(function () {
+                    $('#cashflow-chart-loading').hide();
+                    $('#profit-chart-loading').hide();
+                    bindChartTooltips();
+                });
+        }
+
+        function bindChartTooltips() {
+            var tooltip = $('#cashflow-tooltip');
+            var chartContainer = $('#cashflow-chart-container');
+            $('.cashflow-bar-group').off('mouseenter mouseleave').on('mouseenter', function (e) {
+                var $bar = $(this);
+                var salesVal = parseFloat($bar.data('sales')) || 0;
+                var purchVal = parseFloat($bar.data('purchases')) || 0;
+                var expVal = parseFloat($bar.data('expenses')) || 0;
+                var dateStr = $bar.data('date') || '';
+                $('#tooltip-date').text(dateStr);
+                $('#tooltip-sales').text('$' + formatPriceWithCommas(salesVal, decimalPlaces));
+                $('#tooltip-purchases').text('$' + formatPriceWithCommas(purchVal, decimalPlaces));
+                $('#tooltip-expenses').text('$' + formatPriceWithCommas(expVal, decimalPlaces));
+                tooltip.show();
+                var barGroupOffset = $bar.offset();
+                var barGroupWidth = $bar.outerWidth();
+                var tooltipWidth = tooltip.outerWidth();
+                var leftPosition = barGroupOffset.left - chartContainer.offset().left + (barGroupWidth / 2) - (tooltipWidth / 2);
+                if (leftPosition + tooltipWidth > chartContainer.width()) leftPosition = chartContainer.width() - tooltipWidth - 10;
+                if (leftPosition < 0) leftPosition = 10;
+                tooltip.css({ left: leftPosition + 'px', top: '0', display: 'flex' });
+            }).on('mouseleave', function () { tooltip.hide(); });
+
+            var profitTooltip = $('#profit-tooltip');
+            var profitChartContainer = $('#profit-chart-container');
+            $('.profit-bar-group').off('mouseenter mouseleave').on('mouseenter', function (e) {
+                var $bar = $(this);
+                var salesVal = parseFloat($bar.data('sales')) || 0;
+                var expVal = parseFloat($bar.data('expenses')) || 0;
+                var profitVal = parseFloat($bar.data('profit')) || 0;
+                var dateStr = $bar.data('date') || '';
+                $('#profit-tooltip-date').text(dateStr);
+                $('#profit-tooltip-sales').text('$' + formatPriceWithCommas(salesVal, decimalPlaces));
+                $('#profit-tooltip-expenses').text('$' + formatPriceWithCommas(expVal, decimalPlaces));
+                $('#profit-tooltip-profit').text('$' + formatPriceWithCommas(profitVal, decimalPlaces));
+                profitTooltip.show();
+                var barGroupOffset = $bar.offset();
+                var barGroupWidth = $bar.outerWidth();
+                var tooltipWidth = profitTooltip.outerWidth();
+                var leftPosition = barGroupOffset.left - profitChartContainer.offset().left + (barGroupWidth / 2) - (tooltipWidth / 2);
+                if (leftPosition + tooltipWidth > profitChartContainer.width()) leftPosition = profitChartContainer.width() - tooltipWidth - 10;
+                if (leftPosition < 0) leftPosition = 10;
+                profitTooltip.css({ left: leftPosition + 'px', top: '0', display: 'flex' });
+            }).on('mouseleave', function () { profitTooltip.hide(); });
+        }
+
+        // Cashflow Chart Timeframe Dropdown - Dynamic load, no page reload
         $('#cashflow-timeframe-dropdown').on('click', function (e) {
             e.stopPropagation();
             $('#cashflow-timeframe-options').toggle();
@@ -3411,15 +3624,14 @@
         $('.cashflow-timeframe-option').on('click', function (e) {
             e.stopPropagation();
             var days = $(this).data('days');
-            // Sync with main timeframe dropdown and reload page
             if (days === 'all') {
-                applyTimeframe('all');
+                loadChartsDynamic('all');
             } else {
-                applyTimeframe(parseInt(days));
+                loadChartsDynamic(parseInt(days));
             }
         });
 
-        // Profit Overview Chart Timeframe Dropdown - Syncs with main timeframe
+        // Profit Overview Chart Timeframe Dropdown - Dynamic load, no page reload
         $('#profit-timeframe-dropdown').on('click', function (e) {
             e.stopPropagation();
             $('#profit-timeframe-options').toggle();
@@ -3428,12 +3640,16 @@
         $('.profit-timeframe-option').on('click', function (e) {
             e.stopPropagation();
             var days = $(this).data('days');
-            // Sync with main timeframe dropdown and reload page
             if (days === 'all') {
-                applyTimeframe('all');
+                loadChartsDynamic('all');
             } else {
-                applyTimeframe(parseInt(days));
+                loadChartsDynamic(parseInt(days));
             }
+        });
+
+        // Initial tooltip bind for charts (bindChartTooltips also called after dynamic load)
+        $(document).ready(function() {
+            if (typeof bindChartTooltips === 'function') bindChartTooltips();
         });
 
         // Dashboard Data Object

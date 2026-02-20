@@ -216,6 +216,7 @@ Route::group(['middleware' => ['web', InitializeTenancyByDomain::class, PreventA
             Route::get('/recent-payment', 'recentPayment');
             Route::get('switch-theme/{theme}', 'switchTheme')->name('switchTheme');
             Route::get('/dashboard-filter/{start_date}/{end_date}/{warehouse_id}', 'dashboardFilter');
+            Route::get('/dashboard-charts/{start_date}/{end_date}/{warehouse_id}', 'dashboardCharts');
             Route::get('addon-list', 'addonList');
             Route::get('my-transactions/{year}/{month}', 'myTransaction');
             Route::get('database-count', 'getDatabaseCount')->name('database.count');
