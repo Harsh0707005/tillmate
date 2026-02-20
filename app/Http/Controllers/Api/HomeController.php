@@ -1292,8 +1292,8 @@ class HomeController extends Controller
             ->where('products.is_active', true)
             ->sum('product_warehouse.qty');
 
-        // Get timeframe from request - supports 'today', 'last7', 'month', 'year', 'all', or integer days (default: month for mobile)
-        $timeframe = $request->input('timeframe', 'month');
+        // Get timeframe from request - supports 'today', 'last7', 'month', 'year', 'all', or integer days (default: last7)
+        $timeframe = $request->input('timeframe', 'last7');
         $today = date('Y-m-d');
         if ($timeframe === 'today') {
             $timeframe_start_date = $timeframe_end_date = $today;

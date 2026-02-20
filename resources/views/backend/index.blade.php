@@ -1407,7 +1407,7 @@ nav.navbar .badge.notification-number {
                     <rect x="2.5" y="3.75146" width="15.0062" height="13.7557" rx="3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                   <div id="main-date-display" style="flex: 1 0 0; color: #030712; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 16px; font-weight: 400; line-height: normal; letter-spacing: -0.16px;">
-                    {{__('db.Date Range')}}
+                    {{__('db.Last 7 Days')}}
                   </div>
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path d="M8 10L12 14L16 10" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1417,10 +1417,10 @@ nav.navbar .badge.notification-number {
                   <button class="dropdown-item date-btn" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 14px; font-weight: 400; color: #030712; transition: all 0.2s;" data-start_date="{{date('Y-m-d')}}" data-end_date="{{date('Y-m-d')}}">
                     {{__('db.Today')}}
                   </button>
-                  <button class="dropdown-item date-btn" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 14px; font-weight: 400; color: #030712; transition: all 0.2s;" data-start_date="{{date('Y-m-d', strtotime(' -7 day'))}}" data-end_date="{{date('Y-m-d')}}">
+                  <button class="dropdown-item date-btn active" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 14px; font-weight: 500; background-color: #F3F4F6; color: #2D71F8; transition: all 0.2s;" data-start_date="{{date('Y-m-d', strtotime(' -7 day'))}}" data-end_date="{{date('Y-m-d')}}">
                     {{__('db.Last 7 Days')}}
                   </button>
-                  <button class="dropdown-item date-btn active" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 14px; font-weight: 500; background-color: #F3F4F6; color: #2D71F8; transition: all 0.2s;" data-start_date="{{date('Y').'-'.date('m').'-'.'01'}}" data-end_date="{{date('Y-m-d')}}">
+                  <button class="dropdown-item date-btn" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 14px; font-weight: 400; color: #030712; transition: all 0.2s;" data-start_date="{{date('Y').'-'.date('m').'-'.'01'}}" data-end_date="{{date('Y-m-d')}}">
                     {{__('db.This Month')}}
                   </button>
                   <button class="dropdown-item date-btn" style="border-radius: 8px; padding: 10px 16px; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 14px; font-weight: 400; color: #030712; transition: all 0.2s;" data-start_date="{{date('Y').'-01'.'-01'}}" data-end_date="{{date('Y').'-12'.'-31'}}">
@@ -2528,9 +2528,24 @@ nav.navbar .badge.notification-number {
         });
     });
 
-    // Timeframe dropdown functionality
-    var currentTimeframe = 7; // Default to 7 days
-    var currentTimeframeText = 'Last 7 days';
+    // Timeframe dropdown functionality - default to 7 days
+    var urlParams = new URLSearchParams(window.location.search);
+    var initialTimeframe = urlParams.get('timeframe') || '7';
+    var currentTimeframe = (initialTimeframe === 'all') ? 'all' : (parseInt(initialTimeframe) || 7);
+    var currentTimeframeText = (currentTimeframe === 'all') ? 'All time' : (currentTimeframe === 30 ? 'Last 30 days' : 'Last 7 days');
+
+    // Set initial active state and display for timeframe dropdown
+    $('.timeframe-option').removeClass('active');
+    var daysValue = (currentTimeframe === 'all') ? 'all' : String(currentTimeframe);
+    $('.timeframe-option[data-days="' + daysValue + '"]').addClass('active');
+    $('#timeframe-display').text(currentTimeframeText);
+    $('.timeframe-label').text(currentTimeframeText);
+    $('#cashflow-timeframe-display').text(currentTimeframeText);
+    $('#profit-timeframe-display').text(currentTimeframeText);
+    $('.cashflow-timeframe-option').removeClass('active');
+    $('.profit-timeframe-option').removeClass('active');
+    $('.cashflow-timeframe-option[data-days="' + daysValue + '"]').addClass('active');
+    $('.profit-timeframe-option[data-days="' + daysValue + '"]').addClass('active');
 
     function getDateRange(days) {
         var end_date = new Date();
