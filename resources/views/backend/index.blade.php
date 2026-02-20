@@ -897,9 +897,9 @@
             }
 
             #bookSetupBtn:hover {
-                background: #1d5fd6 !important;
+                background: #1faa53 !important;
                 transform: translateY(-1px);
-                box-shadow: 0 4px 8px rgba(45, 113, 248, 0.3);
+                box-shadow: 0 4px 8px rgba(37, 211, 102, 0.35);
             }
         }
 
@@ -1655,14 +1655,17 @@
                             </div>
                         </div>
 
-                        <!-- Book a Setup Button -->
+                        <!-- WhatsApp Community Button -->
                         <div class="book-setup-button-container" style="display: flex; align-items: center; flex-shrink: 0;">
-                            <div id="bookSetupBtn"
-                                style="padding-left: 24px; padding-right: 24px; padding-top: 12px; padding-bottom: 12px; background: #2D71F8; border-radius: 10px; border: none; justify-content: center; align-items: center; gap: 8px; display: inline-flex; cursor: pointer; transition: all 0.2s ease; white-space: nowrap;">
-                                <div
+                            <a id="bookSetupBtn" href="https://chat.whatsapp.com/JrSgWukioAGCVuyoYZpa3b" target="_blank"
+                                rel="noopener noreferrer"
+                                style="padding-left: 24px; padding-right: 24px; padding-top: 12px; padding-bottom: 12px; background: #25D366; border-radius: 10px; border: none; justify-content: center; align-items: center; gap: 8px; display: inline-flex; cursor: pointer; transition: all 0.2s ease; white-space: nowrap; text-decoration: none;">
+                                <i class="fa fa-whatsapp" aria-hidden="true"
+                                    style="color: white; font-size: 16px; line-height: 1;"></i>
+                                <span
                                     style="color: white; font-size: 14px; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-weight: 500; line-height: 20px; word-wrap: break-word;">
-                                    Book a Setup</div>
-                            </div>
+                                    Join our Whatsapp Community</span>
+                            </a>
                         </div>
 
                         @php
@@ -3234,30 +3237,6 @@
         </section>
     @endif {{-- End trial expired check - closes @else from trial expired message --}}
 
-    <!-- Calendly Meeting Modal -->
-    <div id="calendlyModal" class="modal fade" tabindex="-1" aria-labelledby="calendlyModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered calendly-modal-dialog">
-            <div class="modal-content calendly-modal-content" style="border-radius: 16px; border: none;">
-                <div class="modal-header calendly-modal-header" style="border-bottom: none; padding: 20px 20px 0 20px;">
-                    <button type="button" class="close position-absolute calendly-close-btn" data-bs-dismiss="modal"
-                        data-dismiss="modal" aria-label="Close"
-                        style="right: 20px; top: 20px; z-index: 10; font-size: 2rem; line-height: 1; padding: 0 0.5rem; opacity: 0.6; background: none; border: none;">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body calendly-modal-body" style="padding: 20px;">
-                    <!-- Calendly inline widget begin -->
-                    <div class="calendly-inline-widget" data-url="https://calendly.com/hello-usetillmate"
-                        style="min-width:320px;height:700px;"></div>
-                    <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js"
-                        async></script>
-                    <!-- Calendly inline widget end -->
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- end Calendly Meeting Modal -->
-
 @endsection
 
 @push('scripts')
@@ -4112,50 +4091,5 @@
             }
         });
 
-        // Book a Setup button click handler
-        $(document).ready(function () {
-            const bookSetupBtn = document.getElementById('bookSetupBtn');
-            if (bookSetupBtn) {
-                bookSetupBtn.addEventListener('click', function () {
-                    $('#calendlyModal').modal('show');
-                });
-            }
-
-            // Mobile modal optimization - prevent body scroll when modal is open
-            $('#calendlyModal').on('show.bs.modal', function () {
-                if (window.innerWidth <= 768) {
-                    $('body').addClass('modal-open-mobile');
-                    // Store current scroll position
-                    var scrollY = window.scrollY;
-                    document.body.style.position = 'fixed';
-                    document.body.style.top = `-${scrollY}px`;
-                    document.body.style.width = '100%';
-                }
-            });
-
-            $('#calendlyModal').on('hidden.bs.modal', function () {
-                if (window.innerWidth <= 768) {
-                    $('body').removeClass('modal-open-mobile');
-                    // Restore scroll position
-                    var scrollY = document.body.style.top;
-                    document.body.style.position = '';
-                    document.body.style.top = '';
-                    document.body.style.width = '';
-                    if (scrollY) {
-                        window.scrollTo(0, parseInt(scrollY || '0') * -1);
-                    }
-                }
-            });
-
-            // Handle window resize
-            $(window).on('resize', function () {
-                if (window.innerWidth > 768) {
-                    $('body').removeClass('modal-open-mobile');
-                    document.body.style.position = '';
-                    document.body.style.top = '';
-                    document.body.style.width = '';
-                }
-            });
-        });
     </script>
 @endpush
