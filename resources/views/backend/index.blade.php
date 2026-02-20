@@ -1673,7 +1673,7 @@
                           @endphp
                         @if($revenue_profit_summary)
                             <div class="filter-toggle"
-                                style="display: flex; flex-direction: row; gap: 12px; align-items: center; background: transparent; border-radius: 0px !important; flex-shrink: 0;">
+                                style="display: flex; flex-direction: row; gap: 12px; align-items: center; background: transparent; border-radius: 0px !important; flex-shrink: 0; margin-top:0px !important">
                                 @if (\Auth::user()->role_id <= 2)
                                     <!-- Custom Warehouse Selector -->
                                     <div class="dropdown filter-dropdown" style="width: auto; min-width: 200px;">
