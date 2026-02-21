@@ -72,44 +72,54 @@ class Common
         });
 
         $todayDate = date("Y-m-d");
+        $subscriptionExpired = false;
+
         if(config('database.connections.saleprosaas_landlord')) {
             $subdomain = $this->getTenantId();
-            
-            // Check tenant expiry date from landlord database (for trial expiry)
+
+            $allowedPaths = [
+                'setting/account_setting',
+                'setting/subscription-status',
+                'setting/stripe-card-details',
+                'setting/payment-methods',
+                'setting/payment-methods/add',
+                'setting/payment-methods/set-default',
+                'setting/payment-methods/remove',
+                'subscription/create-from-trial',
+            ];
+            $currentPath = $request->path();
+            $isAllowedPath = in_array($currentPath, $allowedPaths);
+
+            // Check tenant expiry date from landlord database
             if (function_exists('tenant') && tenant()) {
                 $tenant = tenant();
                 if ($tenant && isset($tenant->expiry_date) && $tenant->expiry_date) {
                     $tenantExpiryDate = date("Y-m-d", strtotime($tenant->expiry_date));
                     if ($todayDate > $tenantExpiryDate) {
-                        // Trial/subscription expired - block access
-                        if ($isApiRequest) {
-                            return response()->json([
-                                'success' => false,
-                                'message' => 'Subscription expired',
-                                'invalid_token' => true
-                            ], 403);
-                        }
-                        auth()->logout();
-                        return redirect('https://'.env('CENTRAL_DOMAIN').'/contact-for-renewal?id='.$subdomain);
+                        $subscriptionExpired = true;
                     }
                 }
             }
-            
-            // Also check general_settings expiry_date (legacy check)
-            if($general_setting && $general_setting->expiry_date) {
+
+            // Also check general_settings expiry_date (legacy fallback)
+            if(!$subscriptionExpired && $general_setting && $general_setting->expiry_date) {
                 $expiry_date = date("Y-m-d", strtotime($general_setting->expiry_date));
                 if($todayDate > $expiry_date) {
-                    if ($isApiRequest) {
-                        return response()->json([
-                            'success' => false,
-                            'message' => 'Subscription expired',
-                            'invalid_token' => true
-                        ], 403);
-                    }
-                    auth()->logout();
-                    return redirect('https://'.env('CENTRAL_DOMAIN').'/contact-for-renewal?id='.$subdomain);
+                    $subscriptionExpired = true;
                 }
             }
+
+            if ($subscriptionExpired && !$isAllowedPath) {
+                if ($isApiRequest) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Subscription expired',
+                        'invalid_token' => true
+                    ], 403);
+                }
+                return redirect(route('setting.account') . '?tab=subscriptions&expired=1');
+            }
+
             if (!$isApiRequest) {
                 View::share('subdomain', $subdomain);
             }
@@ -293,6 +303,7 @@ class Common
         View::share('trialDaysRemaining', $trialDaysRemaining);
         View::share('isOnTrial', $isOnTrial);
         View::share('trialExpired', $trialExpired);
+        View::share('subscriptionExpired', $subscriptionExpired);
 
         return $next($request);
     }

@@ -1165,9 +1165,68 @@
         }
     }
   </style>
+
+  @if(isset($subscriptionExpired) && $subscriptionExpired)
+  <style>
+    body.subscription-locked .side-navbar,
+    body.subscription-locked .sidebar-backdrop {
+        filter: grayscale(100%) brightness(0.7);
+        pointer-events: none !important;
+        opacity: 0.4;
+    }
+    body.subscription-locked .page > header {
+        filter: grayscale(100%) brightness(0.7);
+        pointer-events: none !important;
+        opacity: 0.4;
+    }
+    body.subscription-locked .trial-banner {
+        display: none !important;
+    }
+    #subscription-expired-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 255, 255, 0.55);
+        z-index: 9998;
+        pointer-events: none;
+    }
+    body.subscription-locked #tab-content-subscriptions,
+    body.subscription-locked #tab-content-subscriptions * {
+        pointer-events: auto !important;
+    }
+    body.subscription-locked #tab-content-subscriptions {
+        position: relative;
+        z-index: 9999;
+    }
+    body.subscription-locked .subscription-expired-banner-wrap {
+        position: relative;
+        z-index: 9999;
+    }
+    body.subscription-locked .account-settings-container {
+        position: relative;
+        z-index: 9999;
+        background: white;
+    }
+    body.subscription-locked .breadcrumb-section {
+        position: relative;
+        z-index: 9999;
+        pointer-events: none !important;
+    }
+    body.subscription-locked .account-tab {
+        pointer-events: none !important;
+        opacity: 0.4;
+    }
+    body.subscription-locked .account-tab[data-allow-expired="1"] {
+        pointer-events: auto !important;
+        opacity: 1;
+    }
+  </style>
+  @endif
 </head>
 
-<body class="@if($theme == 'dark')dark-mode dripicons-brightness-low @endif  @if(Route::current()->getName() == 'sale.pos') pos-page @endif @if(request()->get('mobile_app')) mobile-app-embedded @endif" onload="myFunction()">
+<body class="@if($theme == 'dark')dark-mode dripicons-brightness-low @endif  @if(Route::current()->getName() == 'sale.pos') pos-page @endif @if(request()->get('mobile_app')) mobile-app-embedded @endif @if(isset($subscriptionExpired) && $subscriptionExpired) subscription-locked @endif" onload="myFunction()">
   <!-- Full Page Loading Overlay -->
   <div id="full-page-loader" class="full-page-loader">
     <div class="full-page-loader-content">
@@ -1245,7 +1304,7 @@
           </li> -->
           @if(config('database.connections.saleprosaas_landlord'))
           <li class="nav-item">
-            <a target="_blank" href="{{'https://'.env('CENTRAL_DOMAIN').'/contact-for-renewal?id='.$subdomain}}" data-toggle="tooltip" title="{{ __('Renew Subscription') }}">
+            <a href="{{ route('setting.account') }}?tab=subscriptions" data-toggle="tooltip" title="{{ __('Renew Subscription') }}">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M8.0031 2.66797C5.3128 2.66838 3.04364 4.67163 2.70964 7.34111C2.37564 10.0106 4.08129 12.5112 6.68855 13.1744C9.29581 13.8376 11.989 12.456 12.9712 9.95144C13.9534 7.44684 12.9172 4.60279 10.5542 3.31691" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M10.5547 5.36808V3.00977H12.913" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2730,6 +2789,30 @@
         });
     });
   </script>
+
+  @if(isset($subscriptionExpired) && $subscriptionExpired)
+  <div id="subscription-expired-overlay"></div>
+  <script>
+    $(document).ready(function() {
+        $('a:not(#tab-content-subscriptions a):not(.subscription-expired-banner-wrap a)').on('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        });
+
+        $(document).on('submit', 'form:not(#tab-content-subscriptions form)', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        });
+
+        history.pushState(null, '', location.href);
+        $(window).on('popstate', function() {
+            history.pushState(null, '', location.href);
+        });
+    });
+  </script>
+  @endif
 </body>
 
 </html>

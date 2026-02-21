@@ -554,8 +554,31 @@
             </div>
         </div>
     </div>
+
+    @if(isset($subscriptionExpired) && $subscriptionExpired)
+    <div class="subscription-expired-banner-wrap" style="padding: 20px 20px 0 20px;">
+        <div style="width: 100%; padding: 20px 24px; background: linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%); border-radius: 12px; border: 1px solid #FECACA; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+            <div style="width: 48px; height: 48px; background: #FEE2E2; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 8V12M12 16H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div style="flex: 1; min-width: 200px;">
+                <div style="color: #991B1B; font-size: 18px; font-family: Geist, sans-serif; font-weight: 600; line-height: 24px; margin-bottom: 4px;">
+                    Your {{ ($isOnTrial ?? false) || ($trialExpired ?? false) ? 'Free Trial' : 'Subscription' }} Has Expired
+                </div>
+                <div style="color: #B91C1C; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; line-height: 20px;">
+                    @if($lims_general_setting_data && $lims_general_setting_data->expiry_date)
+                        Expired on {{ date($lims_general_setting_data->date_format ?? 'd-m-Y', strtotime($lims_general_setting_data->expiry_date)) }}.
+                    @endif
+                    Your access has been paused. Please subscribe to a plan below to restore full access to Tillmate.
+                </div>
+            </div>
+        </div>
+    </div>
+    @endif
     
-    <div class="container-fluid" style="padding: 0;">
+    <div class="container-fluid account-settings-container" style="padding: 0;">
         <!-- Header Section -->
         <div style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 20px; display: inline-flex; width: 100%;">
             <div style="flex: 1 1 0; align-self: stretch; overflow: hidden; border-radius: 12px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; display: inline-flex">
@@ -570,7 +593,7 @@
                 <div id="tab-general" class="account-tab active" style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.10); overflow: hidden; border-radius: 6px; outline: 1px #F5F5F5 solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 2px; display: flex; cursor: pointer;">
                     <div style="color: #030712; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; word-wrap: break-word">General Settings</div>
                 </div>
-                <div id="tab-subscriptions" class="account-tab" style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 2px; display: flex; cursor: pointer;">
+                <div id="tab-subscriptions" class="account-tab" data-allow-expired="1" style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 2px; display: flex; cursor: pointer;">
                     <div style="align-self: stretch; padding-left: 4px; padding-right: 4px; justify-content: flex-start; align-items: center; gap: 8px; display: flex">
                         <div style="color: #303030; font-size: 14px; font-family: Geist, sans-serif; font-weight: 400; word-wrap: break-word">Subscriptions Settings</div>
                     </div>
@@ -1048,8 +1071,24 @@
         <div id="tab-content-subscriptions" class="tab-content" style="display: none; padding: 20px;">
             @if(config('database.connections.saleprosaas_landlord'))
             <div style="align-self: stretch; padding: 20px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 20px; display: inline-flex; width: 100%;">
-                <!-- Trial Warning Banner (Only show if on trial) -->
-                @if($isOnTrial ?? false)
+                @if(isset($subscriptionExpired) && $subscriptionExpired)
+                <div style="align-self: stretch; padding: 20px; background: linear-gradient(90deg, #FEF2F2 0%, #FEE2E2 100%); border-radius: 12px; border: 1px solid #FECACA; flex-direction: row; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex; margin-bottom: 20px;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 8V12M12 16H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 4px; display: inline-flex">
+                        <div style="align-self: stretch; color: #991B1B; font-size: 16px; font-family: Geist, sans-serif; font-weight: 600; line-height: 21px; word-wrap: break-word">
+                            Your {{ ($isOnTrial ?? false) || ($trialExpired ?? false) ? 'free trial' : 'subscription' }} has expired
+                            @if($lims_general_setting_data && $lims_general_setting_data->expiry_date)
+                                &mdash; {{ date($lims_general_setting_data->date_format ?? 'd-m-Y', strtotime($lims_general_setting_data->expiry_date)) }}
+                            @endif
+                        </div>
+                        <div style="align-self: stretch; color: #B91C1C; font-size: 13px; font-family: Geist, sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word">
+                            Your access has been paused. Subscribe to a plan below to restore full access to all Tillmate features.
+                        </div>
+                    </div>
+                </div>
+                @elseif($isOnTrial ?? false)
                 <div style="align-self: stretch; padding: 16px; background: linear-gradient(90deg, #FEF3C7 0%, #FDE68A 100%); border-radius: 12px; border: 1px solid #FCD34D; flex-direction: row; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex; margin-bottom: 20px;">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2ZM12 7C12.5523 7 13 7.44772 13 8V12C13 12.5523 12.5523 13 12 13C11.4477 13 11 12.5523 11 12V8C11 7.44772 11.4477 7 12 7ZM12 17C11.4477 17 11 16.5523 11 16C11 15.4477 11.4477 15 12 15C12.5523 15 13 15.4477 13 16C13 16.5523 12.5523 17 12 17Z" fill="#D97706"/>
@@ -1077,7 +1116,9 @@
                             <div style="flex: 1 1 0; color: #5A5C66; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word">Subscription Type</div>
                         </div>
                         <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 600; line-height: 21.60px; word-wrap: break-word">
-                        @if($isOnTrial ?? false)
+                        @if(isset($subscriptionExpired) && $subscriptionExpired)
+                            <span style="color: #DC2626;">Expired</span>
+                        @elseif($isOnTrial ?? false)
                             <span style="color: #D97706;">Free Trial</span>
                         @elseif($hasActiveSubscription ?? false)
                             {{ucfirst($lims_general_setting_data->subscription_type ?? 'Active')}}
@@ -1133,15 +1174,15 @@
                     <div style="flex: 1 1 0; padding: 16px; background: white; overflow: hidden; border-radius: 12px; outline: 1px #E8E8E9 solid; outline-offset: -1px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; display: inline-flex">
                         <div style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex">
                             <div style="flex: 1 1 0; color: #5A5C66; font-size: 12px; font-family: Geist, sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word">
-                            @if($isOnTrial ?? false) Trial Ends @else Subscription Ends @endif
+                            @if(isset($subscriptionExpired) && $subscriptionExpired) Expired On @elseif($isOnTrial ?? false) Trial Ends @else Subscription Ends @endif
                         </div>
                         </div>
                         <div style="align-self: stretch; color: #030712; font-size: 18px; font-family: Geist, sans-serif; font-weight: 600; line-height: 21.60px; word-wrap: break-word">@if($lims_general_setting_data && $lims_general_setting_data->expiry_date){{date($lims_general_setting_data->date_format, strtotime($lims_general_setting_data->expiry_date))}}@else N/A @endif</div>
                     </div>
                 </div>
                 
-                <!-- Upgrade Plan Section (Show all available plans for trial users) -->
-                @if($isOnTrial ?? false)
+                <!-- Upgrade Plan Section (Show for trial users and expired subscriptions) -->
+                @if(($isOnTrial ?? false) || (isset($subscriptionExpired) && $subscriptionExpired))
                 @php
                     $plansToShow = ($availablePackages ?? collect())->count() > 0
                         ? $availablePackages
@@ -1928,10 +1969,18 @@
     $(document).ready(function() {
         var urlParams = new URLSearchParams(window.location.search);
         var tabParam = urlParams.get('tab');
+        var isExpired = urlParams.get('expired') === '1' || $('body').hasClass('subscription-locked');
 
-        if (tabParam === 'subscriptions') {
-            // Activate subscriptions tab
+        if (tabParam === 'subscriptions' || isExpired) {
             $('#tab-subscriptions').click();
+        }
+
+        if (isExpired) {
+            $('.account-tab:not([data-allow-expired="1"])').off('click').on('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                return false;
+            });
         }
     });
 

@@ -1163,7 +1163,7 @@
                 <h2 style="color: #c00; margin: 0 0 15px 0; font-size: 28px;">Your Trial Has Expired</h2>
                 <p style="color: #666; font-size: 18px; margin: 0 0 25px 0; line-height: 1.6;">Your free trial period has ended.
                     To continue using Tillmate and access all features, please set up a subscription.</p>
-                <a href="https://{{ env('CENTRAL_DOMAIN') }}/setup-subscription?id={{ function_exists('tenant') && tenant() ? tenant()->id : '' }}"
+                <a href="{{ route('setting.account') }}?tab=subscriptions&expired=1"
                     style="display: inline-block; background: #2d71f8; color: white; padding: 14px 32px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 16px; transition: background 0.3s;">Set
                     Up Subscription</a>
             </div>
