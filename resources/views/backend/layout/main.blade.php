@@ -1222,6 +1222,12 @@
         pointer-events: auto !important;
         opacity: 1;
     }
+    body.subscription-locked .modal {
+        z-index: 10001 !important;
+    }
+    body.subscription-locked .modal-backdrop {
+        z-index: 10000 !important;
+    }
   </style>
   @endif
 </head>

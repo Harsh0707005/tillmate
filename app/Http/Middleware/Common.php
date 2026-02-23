@@ -77,6 +77,9 @@ class Common
         if(config('database.connections.saleprosaas_landlord')) {
             $subdomain = $this->getTenantId();
 
+            // TEMPORARILY DISABLED: Expiry date checks
+            // TODO: Re-enable once expiry_date is properly updated after subscription activation
+            /*
             $allowedPaths = [
                 'setting/account_setting',
                 'setting/subscription-status',
@@ -119,6 +122,7 @@ class Common
                 }
                 return redirect(route('setting.account') . '?tab=subscriptions&expired=1');
             }
+            */
 
             if (!$isApiRequest) {
                 View::share('subdomain', $subdomain);
@@ -263,10 +267,16 @@ class Common
         }
 
         // Share trial information for banner display
+        // TEMPORARILY DISABLED: Trial/expiry checks
+        // TODO: Re-enable once expiry_date is properly updated after subscription activation
+        // The issue: when a subscription is activated, the expiry_date is set to today (current_period_end)
+        // but the package is still marked is_free_trial=true, so Carbon::isFuture() returns false
+        // and $trialExpired gets set to true even with an active subscription.
         $trialDaysRemaining = null;
         $isOnTrial = false;
         $trialExpired = false;
         
+        /*
         if (function_exists('tenant') && tenant()) {
             try {
                 $tenant = tenant();
@@ -299,6 +309,7 @@ class Common
                 // Silently fail - don't break the page if trial check fails
             }
         }
+        */
         
         View::share('trialDaysRemaining', $trialDaysRemaining);
         View::share('isOnTrial', $isOnTrial);
