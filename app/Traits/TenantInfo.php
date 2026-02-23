@@ -50,7 +50,7 @@ trait TenantInfo
                 'permission_ids' => ''
             ],
             'digital_items' => [
-                'name' => 'Digital Items (10,000)',
+                'name' => 'Top Ups (Digicel & FLOW)0)',
                 'default' => false,
                 'permission_ids' => ''
             ],

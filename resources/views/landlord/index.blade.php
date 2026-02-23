@@ -6470,10 +6470,10 @@
                                                         </div>
                                                         <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
 
-                                                        <!-- Digital Items (10,000) -->
+                                                        <!-- Top Ups (Digicel & FLOW)0) -->
                                                         <div
                                                             style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
-                                                            {{ in_array('digital_items', $pkg_features) ? '✓ Digital Items (10,000)' : '✗ Digital Items (10,000)' }}
+                                                            {{ in_array('digital_items', $pkg_features) ? '✓ Top Ups (Digicel & FLOW)0)' : '✗ Top Ups (Digicel & FLOW)0)' }}
                                                         </div>
                                                         <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
 
@@ -6847,14 +6847,14 @@
                                 style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px">
                             </div>
 
-                            <!-- Digital Items (10,000) Row -->
+                            <!-- Top Ups (Digicel & FLOW)0) Row -->
                             <div
                                 style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
                                 <div
                                     style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                                     <div
                                         style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                                        Digital Items (10,000)</div>
+                                        Top Ups (Digicel & FLOW)0)</div>
                                 </div>
                                 @foreach($packages_list as $pkg)
                                     <?php    $pkg_features = json_decode($pkg->features, true) ?: []; ?>
