@@ -3148,17 +3148,24 @@
                         <!-- Desktop Buttons Container -->
                         <div class="d-none d-md-flex" style="display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 20px;">
                             <a href="#packages" class="button lg style2" style="display: flex; padding: 16px 32px; justify-content: center; align-items: center; gap: 10px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.25); background: #0064EB; color: #FFF; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px; text-decoration: none;">Start Your Free Trial</a>
-                            <a href="javascript:void(0);" class="book-demo-btn" style="display: flex; padding: 16px 32px; justify-content: center; align-items: center; gap: 10px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.25); background: white; color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px; text-decoration: none; cursor: pointer;">
+                            {{-- <!-- <a href="javascript:void(0);" class="book-demo-btn" style="display: flex; padding: 16px 32px; justify-content: center; align-items: center; gap: 10px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.25); background: white; color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px; text-decoration: none; cursor: pointer;">
                                 Book a Demo
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" style="width: 24px; height: 24px;">
                                     <path d="M9.29636 5.70374C9.29636 6.26374 9.74636 6.70374 10.2964 6.70374H15.8864L4.99636 17.5937C4.60636 17.9837 4.60636 18.6137 4.99636 19.0037C5.38636 19.3937 6.01636 19.3937 6.40636 19.0037L17.2964 8.11374V13.7037C17.2964 14.2537 17.7464 14.7037 18.2964 14.7037C18.8464 14.7037 19.2964 14.2537 19.2964 13.7037V5.70374C19.2964 5.15374 18.8464 4.70374 18.2964 4.70374H10.2964C9.74636 4.70374 9.29636 5.15374 9.29636 5.70374Z" fill="#042F2F"/>
                                 </svg>
+                            </a> --> --}}
+                            <!-- WhatsApp Community Button (Desktop) -->
+                            <a href="https://chat.whatsapp.com/JrSgWukioAGCVuyoYZpa3b" target="_blank" rel="noopener noreferrer" style="display: flex; padding: 16px 32px; justify-content: center; align-items: center; gap: 10px; border-radius: 16px; background: #25D366; color: #FFF; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px; text-decoration: none; cursor: pointer; transition: all 0.2s ease;">
+                                <i class="fa fa-whatsapp" aria-hidden="true" style="color: white; font-size: 18px; line-height: 1;"></i>
+                                Join our WhatsApp Community
                             </a>
                         </div>
                         <!-- Mobile Buttons Container -->
                         <div class="d-md-none" style="display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 20px;">
                             <a href="#packages" style="display: flex; height: 40px; padding: 12px 16px; justify-content: center; align-items: center; gap: 8px; border-radius: 12px; background: var(--Base-Color-Primary-Blue, #0064EB); box-shadow: 0 1px 3px 0 rgba(47, 43, 67, 0.10), 0 -1px 0 0 rgba(47, 43, 67, 0.10) inset; color: var(--Base-Color-White, #FFF); text-align: center; font-family: Poppins; font-size: 14px; font-style: normal; font-weight: 500; line-height: 24px; letter-spacing: -0.14px; text-decoration: none; white-space: nowrap;">Start Your Free Trial</a>
-                            <a href="javascript:void(0);" class="book-demo-btn" style="display: flex; height: 40px; padding: 12px 16px; justify-content: center; align-items: center; gap: 8px; border-radius: 12px; border: 1px solid var(--Base-Color-Stroke, #E3E1E1); background: var(--Base-Color-White, #FFF); box-shadow: 0 1px 3px 0 rgba(47, 43, 67, 0.10), 0 -1px 0 0 rgba(47, 43, 67, 0.10) inset; color: var(--Text-Color-Primary-Text, #111); text-align: center; font-family: Poppins; font-size: 14px; font-style: normal; font-weight: 500; line-height: 24px; letter-spacing: -0.14px; text-decoration: none; white-space: nowrap; cursor: pointer;">Book a Demo</a>
+                            {{-- <!-- <a href="javascript:void(0);" class="book-demo-btn" style="display: flex; height: 40px; padding: 12px 16px; justify-content: center; align-items: center; gap: 8px; border-radius: 12px; border: 1px solid var(--Base-Color-Stroke, #E3E1E1); background: var(--Base-Color-White, #FFF); box-shadow: 0 1px 3px 0 rgba(47, 43, 67, 0.10), 0 -1px 0 0 rgba(47, 43, 67, 0.10) inset; color: var(--Text-Color-Primary-Text, #111); text-align: center; font-family: Poppins; font-size: 14px; font-style: normal; font-weight: 500; line-height: 24px; letter-spacing: -0.14px; text-decoration: none; white-space: nowrap; cursor: pointer;">Book a Demo</a> --> --}}
+                            <!-- WhatsApp Community Button (Mobile) -->
+                            <a href="https://chat.whatsapp.com/JrSgWukioAGCVuyoYZpa3b" target="_blank" rel="noopener noreferrer" style="display: flex; height: 40px; padding: 12px 16px; justify-content: center; align-items: center; gap: 8px; border-radius: 12px; background: #25D366; color: #FFF; text-align: center; font-family: Poppins; font-size: 14px; font-style: normal; font-weight: 500; line-height: 24px; letter-spacing: -0.14px; text-decoration: none; white-space: nowrap; cursor: pointer; transition: all 0.2s ease;"><i class="fa fa-whatsapp" aria-hidden="true" style="color: white; font-size: 16px; line-height: 1;"></i> Join our WhatsApp Community</a>
                         </div>
                 </div>
                     <div style="margin-top: 110px; width: 100%; max-width: 1128px; flex-shrink: 0; border-radius: 12.441px; border: 10px solid rgba(255, 255, 255, 0.14); background: #FFF; box-shadow: 0 21.772px 45.618px -41.471px rgba(63, 70, 75, 0.50), 0 26.956px 31.103px -23.846px rgba(39, 44, 48, 0.10), 0 14.515px 41.471px 0 rgba(39, 44, 48, 0.05), 0 0 0 1.037px rgba(39, 44, 48, 0.10), 0 4.147px 9.331px 0 rgba(39, 44, 48, 0.07);">
@@ -5922,9 +5929,14 @@
             <div class="cta-description" style="width: 756px; max-width: 100%; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">Want a guided tour? Talk with our team.</div>
                             </div>
         
-        <div id="bookMeetingBtn" style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; cursor: pointer; z-index: 1;">
+        {{-- <!-- <div id="bookMeetingBtn" style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; cursor: pointer; z-index: 1;">
             <div style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Book a Meeting</div>
-                        </div>
+        </div> --> --}}
+        <!-- WhatsApp Community Button (CTA Section) -->
+        <a href="https://chat.whatsapp.com/JrSgWukioAGCVuyoYZpa3b" target="_blank" rel="noopener noreferrer" style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #25D366; border-radius: 16px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; cursor: pointer; z-index: 1; text-decoration: none; transition: all 0.2s ease;">
+            <i class="fa fa-whatsapp" aria-hidden="true" style="color: white; font-size: 18px; line-height: 1;"></i>
+            <div style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">Join our WhatsApp Community</div>
+        </a>
     </section>
     <!-- End CTA Section -->
 
