@@ -6491,13 +6491,6 @@
                                                         </div>
                                                         <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
 
-                                                        <!-- Tilly (A.I Assistant) -->
-                                                        <div
-                                                            style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
-                                                            {{ in_array('tilly', $pkg_features) ? '✓ Tilly (A.I Assistant)' : '✗ Tilly (A.I Assistant)' }}
-                                                        </div>
-                                                        <div style="width: 238px; height: 1px; background: #DCDCDC;"></div>
-
                                                         <!-- Marketplace -->
                                                         <div
                                                             style="align-self: stretch; color: #6D6D6D; text-align: center; font-family: 'Instrument Sans'; font-size: 20px; font-style: normal; font-weight: 500; line-height: 120%;">
@@ -6943,47 +6936,6 @@
                                     <div
                                         style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
                                         @if(in_array('quickbooks', $pkg_features))
-                                            <div
-                                                style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                                    viewBox="0 0 18 18" fill="none">
-                                                    <path
-                                                        d="M6.82142 10.8216L12.875 4.768C13.0178 4.62514 13.1845 4.55371 13.375 4.55371C13.5655 4.55371 13.7321 4.62514 13.875 4.768C14.0178 4.91085 14.0893 5.08062 14.0893 5.27728C14.0893 5.47395 14.0178 5.64347 13.875 5.78585L7.32142 12.3573C7.17856 12.5001 7.01189 12.5716 6.82142 12.5716C6.63094 12.5716 6.46428 12.5001 6.32142 12.3573L3.24999 9.28585C3.10713 9.143 3.03856 8.97347 3.04427 8.77728C3.04999 8.58109 3.12451 8.41133 3.26785 8.268C3.41118 8.12466 3.58094 8.05323 3.77713 8.05371C3.97332 8.05419 4.14285 8.12562 4.2857 8.268L6.82142 10.8216Z"
-                                                        fill="white" />
-                                                </svg>
-                                            </div>
-                                        @else
-                                            <div
-                                                style="width: 24px; height: 24px; position: relative; display: flex; align-items: center; justify-content: center;">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                                    viewBox="0 0 24 24" fill="none">
-                                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                                        d="M13.6496 12L18.6579 6.99171C19.114 6.53556 19.114 5.79826 18.6579 5.34211C18.2017 4.88596 17.4644 4.88596 17.0083 5.34211L12 10.3504L6.99171 5.34211C6.53556 4.88596 5.79826 4.88596 5.34211 5.34211C4.88596 5.79826 4.88596 6.53556 5.34211 6.99171L10.3504 12L5.34211 17.0083C4.88596 17.4644 4.88596 18.2017 5.34211 18.6579C5.5696 18.8854 5.86826 18.9997 6.16691 18.9997C6.46556 18.9997 6.76422 18.8854 6.99171 18.6579L12 13.6496L17.0083 18.6579C17.2358 18.8854 17.5344 18.9997 17.8331 18.9997C18.1317 18.9997 18.4304 18.8854 18.6579 18.6579C19.114 18.2017 19.114 17.4644 18.6579 17.0083L13.6496 12Z"
-                                                        fill="#6D6D6D" />
-                                                </svg>
-                                            </div>
-                                        @endif
-                                    </div>
-                                @endforeach
-                            </div>
-                            <div
-                                style="align-self: stretch; height: 0px; outline: 1px #DCDCDC solid; outline-offset: -0.50px">
-                            </div>
-
-                            <!-- Tilly (A.I Assistant) Row -->
-                            <div
-                                style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
-                                <div
-                                    style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
-                                    <div
-                                        style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                                        Tilly (A.I Assistant)</div>
-                                </div>
-                                @foreach($packages_list as $pkg)
-                                    <?php    $pkg_features = json_decode($pkg->features, true) ?: []; ?>
-                                    <div
-                                        style="width: 270px; justify-content: center; align-items: center; gap: 16px; display: flex; flex-shrink: 0;">
-                                        @if(in_array('tilly', $pkg_features))
                                             <div
                                                 style="width: 24px; height: 24px; position: relative; background: #0064EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
