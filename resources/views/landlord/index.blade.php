@@ -3212,7 +3212,7 @@
                         </div>
                         <div
                             style="text-align: center; font-family: Poppins; font-size: 70px; font-style: normal; font-weight: 500; line-height: 68px; letter-spacing: -1.4px; background: linear-gradient(274deg, #021A3A 25.19%, #2C93D3 73.23%, #47CBFF 77.42%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-                            Run Your Shop<br />Smarter With AI
+                            Run Your Shop Smarter
                         </div>
                         <div
                             style="width: 100%; max-width: 912px; color: #656565; text-align: center; text-shadow: 0 4px 10px rgba(0, 0, 0, 0.10); font-family: Poppins; font-size: 20px; font-style: normal; font-weight: 400; line-height: 28px; letter-spacing: -0.28px;">
