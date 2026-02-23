@@ -6321,19 +6321,27 @@
                                                         data-free="{{ $package->is_free_trial ? 1 : 0 }}"
                                                         style="width: 270px; height: 197px; position: relative; overflow: hidden; border-radius: 20px; border: 1px solid transparent; cursor: pointer; transition: all 0.3s ease;">
                                                         @if($is_plus)
-                                                            <!-- Plus Plan - Light Background (Same as Basic/Premium) -->
+                                                            <!-- Plus Plan - Vibrant Blue Background -->
                                                             <div
-                                                                style="width: 270px; padding: 32px; left: 0px; top: 0px; position: absolute; background: white; border-radius: 20px; outline: 1px white solid; outline-offset: -1px; backdrop-filter: blur(36px); flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex;">
+                                                                style="width: 270px; padding: 32px; left: 0px; top: 0px; position: absolute; background: #0064EB; border-radius: 20px; outline: 1px rgba(255,255,255,0.2) solid; outline-offset: -1px; backdrop-filter: blur(36px); flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex;">
                                                                 <div
                                                                     style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex">
-                                                                    <div
-                                                                        style="padding-left: 12px; padding-right: 12px; padding-top: 6px; padding-bottom: 6px; background: #EEEEEE; border-radius: 26px; justify-content: center; align-items: center; gap: 10px; display: inline-flex">
+                                                                    <div style="display: flex; flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap;">
                                                                         <div
-                                                                            style="color: #042F2F; font-size: 12px; font-family: Instrument Sans; font-weight: 500; line-height: 19.20px; word-wrap: break-word">
-                                                                            {{ $package->name }}</div>
+                                                                            style="padding-left: 12px; padding-right: 12px; padding-top: 6px; padding-bottom: 6px; background: rgba(255,255,255,0.2); border-radius: 26px; justify-content: center; align-items: center; gap: 10px; display: inline-flex">
+                                                                            <div
+                                                                                style="color: #FFFFFF; font-size: 12px; font-family: Instrument Sans; font-weight: 500; line-height: 19.20px; word-wrap: break-word">
+                                                                                {{ $package->name }}</div>
+                                                                        </div>
+                                                                        <div
+                                                                            style="padding-left: 12px; padding-right: 12px; padding-top: 6px; padding-bottom: 6px; background: #C3F427; border-radius: 26px; justify-content: center; align-items: center; gap: 10px; display: inline-flex">
+                                                                            <div
+                                                                                style="color: #042F2F; font-size: 12px; font-family: Instrument Sans; font-weight: 600; line-height: 19.20px; word-wrap: break-word">
+                                                                                Most Popular</div>
+                                                                        </div>
                                                                     </div>
                                                                     <div
-                                                                        style="align-self: stretch; color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">
+                                                                        style="align-self: stretch; color: #FFFFFF; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">
                                                                         <span class="currency-code">$</span> <span class="package-price"
                                                                             data-weekly="{{ $package->weekly_fee ?? '' }}"
                                                                             data-monthly="{{ $package->monthly_fee }}"
@@ -6341,8 +6349,8 @@
                                                                     </div>
                                                                 </div>
                                                                 <div
-                                                                    style="align-self: stretch; color: #042F2F; font-size: 14px; font-family: Instrument Sans; font-weight: 400; line-height: 22.40px; word-wrap: break-word">
-                                                                    {{ $package->description ?? 'Best for growing teams that require advanced features.' }}
+                                                                    style="align-self: stretch; color: rgba(255,255,255,0.85); font-size: 14px; font-family: Instrument Sans; font-weight: 400; line-height: 22.40px; word-wrap: break-word">
+                                                                    {{ $package->description ?? 'The ideal choice for expanding retailers looking to manage multiple branches and a growing team with ease.' }}
                                                                 </div>
                                                             </div>
                                                         @else
@@ -6367,7 +6375,7 @@
                                                                 </div>
                                                                 <div
                                                                     style="align-self: stretch; color: #042F2F; font-size: 14px; font-family: Instrument Sans; font-weight: 400; line-height: 22.40px; word-wrap: break-word">
-                                                                    {{ $package->description ?? ($is_premium ? 'Tailored for large organizations with specific needs.' : 'Ideal for small teams looking to manage limited projects.') }}
+                                                                    {{ $package->description ?? ($is_premium ? 'A high-capacity solution for established enterprises managing large teams and complex operations across several sites.' : 'The perfect setup for single-location shops and boutiques ready to modernize their checkout and inventory.') }}
                                                                 </div>
                                                             </div>
                                                         @endif
@@ -7884,15 +7892,17 @@
                 <div class="footer-social-icons"
                     style="justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex;">
                     <!-- Social Media Icons -->
-                    <a href="#"
+                    <!-- LinkedIn -->
+                    <a href="https://www.linkedin.com/company/tillmate" target="_blank" rel="noopener noreferrer"
                         style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                             <path
-                                d="M22 12.0607C22 6.504 17.5233 2 12 2C6.47667 2 2 6.504 2 12.0607C2 17.0833 5.656 21.2453 10.4373 22V14.9693H7.89867V12.06H10.4373V9.844C10.4373 7.32267 11.93 5.92933 14.2147 5.92933C15.308 5.92933 16.4533 6.126 16.4533 6.126V8.602H15.1913C13.9493 8.602 13.5627 9.378 13.5627 10.174V12.0607H16.336L15.8927 14.9687H13.5627V22C18.344 21.2453 22 17.0833 22 12.0607Z"
+                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
                                 fill="#042F2F" />
                         </svg>
                     </a>
-                    <a href="#"
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/usetillmate" target="_blank" rel="noopener noreferrer"
                         style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                             <path fill-rule="evenodd" clip-rule="evenodd"
@@ -7903,15 +7913,17 @@
                                 fill="#042F2F" />
                         </svg>
                     </a>
-                    <a href="#"
+                    <!-- Twitter / X -->
+                    <a href="https://x.com/use_tillmate" target="_blank" rel="noopener noreferrer"
                         style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                             <path
-                                d="M18.1155 6.00894C17.0382 5.30651 16.2606 4.18262 16.0181 2.87246C15.9657 2.5894 15.9369 2.29807 15.9369 2H12.4985L12.493 15.78C12.4352 17.3231 11.1651 18.5616 9.60816 18.5616C9.12425 18.5616 8.6686 18.4406 8.26741 18.2295C7.34742 17.7454 6.71783 16.781 6.71783 15.6713C6.71783 14.0775 8.0145 12.7808 9.60816 12.7808C9.90565 12.7808 10.191 12.8299 10.461 12.9145V9.40424C10.1816 9.3662 9.89778 9.34242 9.60816 9.34242C6.11842 9.34242 3.27942 12.1816 3.27942 15.6713C3.27942 17.8124 4.34917 19.7072 5.9812 20.853C7.00918 21.5747 8.2596 22 9.60816 22C13.0979 22 15.9369 19.161 15.9369 15.6713V8.68367C17.2855 9.65161 18.9377 10.222 20.7206 10.222V6.7836C19.7602 6.7836 18.8657 6.49808 18.1155 6.00894Z"
+                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.727-8.83L1.254 2.25H8.08l4.261 5.628 5.903-5.628zm-1.161 17.52h1.833L7.084 4.126H5.117z"
                                 fill="#042F2F" />
                         </svg>
                     </a>
-                    <a href="#"
+                    <!-- YouTube -->
+                    <a href="https://www.youtube.com/@useTillmate" target="_blank" rel="noopener noreferrer"
                         style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                             <path fill-rule="evenodd" clip-rule="evenodd"
