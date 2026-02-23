@@ -3378,10 +3378,10 @@
                         style="width: 120px; height: 120px; display: flex; align-items: center; justify-content: center;">
                         <img src="https://usetillmate.com/landlord/svgs/prevent_stock_outs.svg">
                     </div>
-                    <!-- <div style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
+                    <div style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
                         <div style="align-self: stretch; text-align: center; color: #292929; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">Prevent stock-outs + waste</div>
                         <div style="align-self: stretch; text-align: center; color: #7C7C7C; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Stay stocked and cut losses with smart inventory tracking.</div>
-                    </div> -->
+                    </div>
                 </div>
                 <!-- Card 2 -->
                 <div
@@ -3428,10 +3428,10 @@
                         style="width: 120px; height: 120px; display: flex; align-items: center; justify-content: center;">
                         <img src="https://usetillmate.com/landlord/svgs/use_ai.svg">
                     </div>
-                    <!-- <div style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
+                    <div style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
                         <div style="align-self: stretch; text-align: center; color: #292929; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">Use AI to drive daily decisions</div>
                         <div style="align-self: stretch; text-align: center; color: #7C7C7C; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Let AI guide smarter, faster business moves.</div>
-                    </div> -->
+                    </div>
                 </div>
                 <!-- Card 5 -->
                 <div class="feature-card-second-row"
