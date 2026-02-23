@@ -4532,9 +4532,9 @@
                                 style="position: absolute; top: 40px; left: 20px; right: 20px; z-index: 10; opacity: 1;">
                                 <div
                                     style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
-                                    <div
-                                        style="color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 34px; word-wrap: break-word">
-                                        Staff & Permissions</div>
+                                        <!-- <div
+                                            style="color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 34px; word-wrap: break-word">
+                                            Staff & Permissions</div> -->
                                     <div
                                         style="color: #9A9A9A; font-size: 18px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">
                                         Manage your team with granular controls.</div>
@@ -4974,7 +4974,7 @@
                     <!-- Inventory Intelligence -->
                     <div class="feature-overlay" data-feature="inventory"
                         style="position: absolute; top: 90px; left: 40px; right: 40px; z-index: 10; transition: opacity 0.3s ease; opacity: 0;">
-                        <div
+                        <!-- <div
                             style="width: 500px; max-width: 100%; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex">
                             <div
                                 style="align-self: stretch; color: #042F2F; font-size: 48px; font-family: Poppins; font-weight: 500; line-height: 57.60px; word-wrap: break-word">
@@ -4998,10 +4998,10 @@
                         style="position: absolute; top: 90px; left: 40px; right: 40px; z-index: 10; transition: opacity 0.3s ease; opacity: 0;">
                         <div
                             style="width: 500px; max-width: 100%; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: inline-flex">
-                            <div
+                            <!-- <div
                                 style="align-self: stretch; color: #042F2F; font-size: 48px; font-family: Poppins; font-weight: 500; line-height: 57.60px; word-wrap: break-word">
                                 Staff & Permissions</div>
-                        </div>
+                        </div> -->
                     </div>
 
                     <!-- Reporting & Insights -->
