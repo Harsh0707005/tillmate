@@ -2126,7 +2126,12 @@
                 warehouse_id: warehouse_id
             },
             dataType: "json",
-            type:"post"
+            type:"post",
+            error: function(xhr, error, thrown) {
+                console.error('Return data load error:', error, thrown);
+                $('#return-table_processing').hide();
+                $('.return-pagination-info').text('Page 0 of 0');
+            }
         },
         "createdRow": function( row, data, dataIndex ) {
             //alert(data);
@@ -2276,10 +2281,14 @@
             },
         ],
         drawCallback: function () {
-            var api = this.api();
-            datatable_sum(api, false);
-            updatePaginationUI(api);
-            populateReturnMobileCards(api);
+            try {
+                var api = this.api();
+                datatable_sum(api, false);
+                updatePaginationUI(api);
+                populateReturnMobileCards(api);
+            } catch(e) {
+                console.error('Return table drawCallback error:', e);
+            }
         }
     } );
 
@@ -2288,19 +2297,16 @@
         var pageInfo = api.page.info();
         var currentPage = pageInfo.page + 1;
         var totalPages = pageInfo.pages;
-        var start = pageInfo.start + 1;
-        var end = pageInfo.end;
-        var total = pageInfo.recordsTotal;
         
         // Update page info
-        $('.return-pagination-info').text('Page ' + currentPage + ' of ' + totalPages);
+        $('.return-pagination-info').text('Page ' + (totalPages > 0 ? currentPage : 0) + ' of ' + totalPages);
         
         // Update rows per page text
         $('.return-pagination-rows-text').text(pageInfo.length + ' data per row');
         
         // Update prev/next buttons
-        $('.return-pagination-prev').prop('disabled', !api.page.hasPrevious());
-        $('.return-pagination-next').prop('disabled', !api.page.hasNext());
+        $('.return-pagination-prev').prop('disabled', pageInfo.page <= 0);
+        $('.return-pagination-next').prop('disabled', pageInfo.page >= pageInfo.pages - 1);
         
         // Generate page numbers (simplified - showing current page only)
         $('.return-pagination-middle').find('.return-pagination-page').not('.return-pagination-prev').not('.return-pagination-next').remove();
@@ -2393,11 +2399,10 @@
     function datatable_sum(dt_selector, is_calling_first) {
         if (dt_selector.rows( '.selected' ).any() && is_calling_first) {
             var rows = dt_selector.rows( '.selected' ).indexes();
-
             $( dt_selector.column( 7 ).footer() ).html(dt_selector.cells( rows, 7, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
         }
         else {
-            $( dt_selector.column( 7 ).footer() ).html(dt_selector.cells( rows, 7, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
+            $( dt_selector.column( 7 ).footer() ).html(dt_selector.column( 7, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
         }
     }
 
