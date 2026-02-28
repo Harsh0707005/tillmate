@@ -620,5 +620,11 @@ return [
     "Mails"             => "Correos",
     "Templates"         => "Plantillas",
     "Help Center"       => "Centro de Ayuda",
+    "MENU"              => "MENÚ",
+    "OVERVIEW"          => "VISTA GENERAL",
+    "Employees"         => "Empleados",
+    "Departments"       => "Departamentos",
+    "Payroll"           => "Nómina",
+    "menu"              => "Menú",
 ];
 ?>

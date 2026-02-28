@@ -1257,4 +1257,10 @@ return [
     "Mails"             => "Mails",
     "Templates"         => "Templates",
     "Help Center"       => "Help Center",
+    "MENU"              => "MENU",
+    "OVERVIEW"          => "OVERVIEW",
+    "Employees"         => "Employees",
+    "Departments"       => "Departments",
+    "Payroll"           => "Payroll",
+    "menu"              => "Menu",
 ];

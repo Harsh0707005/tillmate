@@ -317,11 +317,11 @@
 <section style="padding:0;">
     <!-- Breadcrumbs - Full Width -->
     <div class="breadcrumb-section" style="background: #f3f4f6; padding: 6px 20px; border-bottom: 1px solid #e5e7eb; font-size: 12px; display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; margin-top: 0;">
-        <a href="{{ url('/dashboard') }}" style="color: #6a7282; text-decoration: none; font-weight: 500;">MENU</a>
+        <a href="{{ url('/dashboard') }}" style="color: #6a7282; text-decoration: none; font-weight: 500;">{{strtoupper(__('file.menu'))}}</a>
         <span style="color: #6a7282;">›</span>
-        <span style="color: #6a7282; font-weight: 500;">REPORTS</span>
+        <span style="color: #6a7282; font-weight: 500;">{{strtoupper(__('file.Reports'))}}</span>
         <span style="color: #6a7282;">›</span>
-        <span class="active" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 6px 8px; color: #000000; font-weight: 500;">SUMMARY REPORT</span>
+        <span class="active" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 6px 8px; color: #000000; font-weight: 500;">{{strtoupper(__('db.Summary Report'))}}</span>
     </div>
     
     <!-- Report Header -->
@@ -337,7 +337,7 @@
                     <rect x="2.50098" y="3.75195" width="15.0062" height="13.7557" rx="3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
             </span>
-            <span class="report-date-text">All Time</span>
+            <span class="report-date-text">{{ __('file.All Time') }}</span>
         </button>
         <input type="text" class="daterangepicker-field form-control" value="{{$start_date}} To {{$end_date}}" required style="display: none;" />
                             <input type="hidden" name="start_date" value="{{$start_date}}" />

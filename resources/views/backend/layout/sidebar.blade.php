@@ -329,9 +329,9 @@
   <path d="M11.5177 9.95926V8.89193C11.5177 7.60326 10.473 6.55859 9.18433 6.55859H6.73167C5.443 6.55859 4.39833 7.60326 4.39833 8.89193V9.95926" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
 </svg><span>{{__('custom.Staff')}}</span></div><span class="collapse-arrow"><span class="collapse-arrow-down"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="collapse-arrow-up"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 10L8 6L12 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
             <ul id="staff-hr" class="collapse {{ $staffHrActive ? 'show' : '' }} list-unstyled ">
-                <li id="employee-menu" class="{{ $isActive('employees.index') ? 'active' : '' }}"><a href="{{route('employees.index')}}">Employees</a></li>
-                <li id="dept-menu" class="{{ $isActive('departments.index') ? 'active' : '' }}"><a href="{{route('departments.index')}}">Departments</a></li>
-                <li id="payroll-menu" class="{{ $isActive('payroll.index') ? 'active' : '' }}"><a href="{{route('payroll.index')}}">Payroll</a></li>
+                <li id="employee-menu" class="{{ $isActive('employees.index') ? 'active' : '' }}"><a href="{{route('employees.index')}}">{{__('custom.Employees')}}</a></li>
+                <li id="dept-menu" class="{{ $isActive('departments.index') ? 'active' : '' }}"><a href="{{route('departments.index')}}">{{__('custom.Departments')}}</a></li>
+                <li id="payroll-menu" class="{{ $isActive('payroll.index') ? 'active' : '' }}"><a href="{{route('payroll.index')}}">{{__('custom.Payroll')}}</a></li>
             </ul>
             </li>
             <?php
@@ -345,10 +345,10 @@
 </svg><span>{{__('custom.Contacts')}}</span></div><span class="collapse-arrow"><span class="collapse-arrow-down"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="collapse-arrow-up"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 10L8 6L12 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
             <ul id="business-contacts" class="collapse {{ $businessContactsActive ? 'show' : '' }} list-unstyled ">
                 @if($customer_index_permission_active)
-                <li id="customer-list-menu" class="{{ $isActive('customer.index') ? 'active' : '' }}"><a href="{{route('customer.index')}}">Customers</a></li>
+                <li id="customer-list-menu" class="{{ $isActive('customer.index') ? 'active' : '' }}"><a href="{{route('customer.index')}}">{{__('custom.Customers')}}</a></li>
                 @endif
                 @if($supplier_index_permission_active)
-                <li id="supplier-list-menu" class="{{ $isActive('supplier.index') ? 'active' : '' }}"><a href="{{route('supplier.index')}}">Suppliers</a></li>
+                <li id="supplier-list-menu" class="{{ $isActive('supplier.index') ? 'active' : '' }}"><a href="{{route('supplier.index')}}">{{__('custom.Suppliers')}}</a></li>
                 @endif
             </ul>
             </li>
@@ -365,10 +365,10 @@
 </svg><span>{{__('custom.Products')}}</span></div><span class="collapse-arrow"><span class="collapse-arrow-down"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="collapse-arrow-up"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 10L8 6L12 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
             <ul id="products-menu" class="collapse {{ $productsMenuActive ? 'show' : '' }} list-unstyled ">
                 @if($index_permission_active)
-                <li id="product-list-menu" class="{{ $isActive('products.index') ? 'active' : '' }}"><a href="{{route('products.index')}}">Product List</a></li>
+                <li id="product-list-menu" class="{{ $isActive('products.index') ? 'active' : '' }}"><a href="{{route('products.index')}}">{{__('custom.Product List')}}</a></li>
                 @endif
                 @if($category_permission_active)
-                <li id="category-menu" class="{{ $isActive('category.index') ? 'active' : '' }}"><a href="{{route('category.index')}}">Product Categories</a></li>
+                <li id="category-menu" class="{{ $isActive('category.index') ? 'active' : '' }}"><a href="{{route('category.index')}}">{{__('custom.Product Categories')}}</a></li>
                 @endif
             </ul>
             </li>
@@ -387,13 +387,13 @@
 </svg><span>{{__('custom.Inventory')}}</span></div><span class="collapse-arrow"><span class="collapse-arrow-down"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="collapse-arrow-up"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 10L8 6L12 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
             <ul id="inventory-menu" class="collapse {{ $inventoryActive ? 'show' : '' }} list-unstyled ">
                 @if($transfer_index_permission_active)
-                <li id="transfer-list-menu" class="{{ $isActive('transfers.index') ? 'active' : '' }}"><a href="{{route('transfers.index')}}">Stock Transfer</a></li>
+                <li id="transfer-list-menu" class="{{ $isActive('transfers.index') ? 'active' : '' }}"><a href="{{route('transfers.index')}}">{{__('custom.Stock Transfer')}}</a></li>
                 @endif
                 @if($adjustment_active)
-                <li id="adjustment-list-menu" class="{{ $isActive('qty_adjustment.index') ? 'active' : '' }}"><a href="{{route('qty_adjustment.index')}}">Stock Adjustment</a></li>
+                <li id="adjustment-list-menu" class="{{ $isActive('qty_adjustment.index') ? 'active' : '' }}"><a href="{{route('qty_adjustment.index')}}">{{__('custom.Stock Adjustment')}}</a></li>
                 @endif
                 @if($product_qty_alert_active)
-                <li id="qtyAlert-menu" class="{{ $isPathActive('report/qtyAlert') ? 'active' : '' }}"><a href="{{route('report.qtyAlert')}}">Inventory Alerts</a></li>
+                <li id="qtyAlert-menu" class="{{ $isPathActive('report/qtyAlert') ? 'active' : '' }}"><a href="{{route('report.qtyAlert')}}">{{__('custom.Inventory Alerts')}}</a></li>
                 @endif
             </ul>
             </li>
@@ -415,13 +415,13 @@
 </svg><span>{{__('custom.Sales')}}</span></div><span class="collapse-arrow"><span class="collapse-arrow-down"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="collapse-arrow-up"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 10L8 6L12 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
             <ul id="sales-menu" class="collapse {{ $salesActive ? 'show' : '' }} list-unstyled ">
                 @if($sale_index_permission_active)
-                <li id="sale-list-menu" class="{{ $isActive('sales.index') ? 'active' : '' }}"><a href="{{route('sales.index')}}">Sales List</a></li>
+                <li id="sale-list-menu" class="{{ $isActive('sales.index') ? 'active' : '' }}"><a href="{{route('sales.index')}}">{{__('custom.Sales List')}}</a></li>
                 @endif
                 @if($coupon_permission_active)
-                <li id="coupon-menu" class="{{ $isActive('coupons.index') ? 'active' : '' }}"><a href="{{route('coupons.index')}}">Coupons</a></li>
+                <li id="coupon-menu" class="{{ $isActive('coupons.index') ? 'active' : '' }}"><a href="{{route('coupons.index')}}">{{__('custom.Coupons')}}</a></li>
                 @endif
                 @if($sale_return_index_permission_active)
-                <li id="sale-return-menu" class="{{ $isActive('return-sale.index') ? 'active' : '' }}"><a href="{{route('return-sale.index')}}">Sales Refunds</a></li>
+                <li id="sale-return-menu" class="{{ $isActive('return-sale.index') ? 'active' : '' }}"><a href="{{route('return-sale.index')}}">{{__('custom.Sales Refunds')}}</a></li>
                 @endif
             </ul>
             </li>
@@ -431,8 +431,8 @@
   <path d="M9.96222 7.29441H8.62833" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
 </svg><span>{{__('custom.Digital Wallet')}}</span></div><span class="collapse-arrow"><span class="collapse-arrow-down"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="collapse-arrow-up"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 10L8 6L12 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
             <ul id="digital-wallet" class="collapse {{ $digitalWalletActive ? 'show' : '' }} list-unstyled ">
-                <li id="wallet-overview-menu" class="{{ $isActive('wallet.index') ? 'active' : '' }}"><a href="{{route('wallet.index')}}">Wallet Overview</a></li>
-                <li id="wallet-transactions-menu" class="{{ $isActive('wallet.transactions') ? 'active' : '' }}"><a href="{{route('wallet.transactions')}}">Wallet Transaction</a></li>
+                <li id="wallet-overview-menu" class="{{ $isActive('wallet.index') ? 'active' : '' }}"><a href="{{route('wallet.index')}}">{{__('custom.Wallet Overview')}}</a></li>
+                <li id="wallet-transactions-menu" class="{{ $isActive('wallet.transactions') ? 'active' : '' }}"><a href="{{route('wallet.transactions')}}">{{__('custom.Wallet Transaction')}}</a></li>
             </ul>
             </li>
             <?php
@@ -449,10 +449,10 @@
 </svg><span>{{__('custom.Purchases')}}</span></div><span class="collapse-arrow"><span class="collapse-arrow-down"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="collapse-arrow-up"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 10L8 6L12 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
             <ul id="purchases-menu" class="collapse {{ $purchasesMenuActive ? 'show' : '' }} list-unstyled ">
                 @if($purchase_index_permission_active)
-                <li id="purchase-list-menu" class="{{ $isActive('purchases.index') ? 'active' : '' }}"><a href="{{route('purchases.index')}}">Purchases List</a></li>
+                <li id="purchase-list-menu" class="{{ $isActive('purchases.index') ? 'active' : '' }}"><a href="{{route('purchases.index')}}">{{__('custom.Purchases List')}}</a></li>
                 @endif
                 @if($purchase_return_index_permission_active)
-                <li id="purchase-refund-menu" class="{{ $isActive('return-purchase.index') ? 'active' : '' }}"><a href="{{route('return-purchase.index')}}">Purchase Refunds</a></li>
+                <li id="purchase-refund-menu" class="{{ $isActive('return-purchase.index') ? 'active' : '' }}"><a href="{{route('return-purchase.index')}}">{{__('custom.Purchase Refunds')}}</a></li>
                 @endif
             </ul>
             </li>
@@ -472,10 +472,10 @@
 </svg><span>{{__('custom.Transactions')}}</span></div><span class="collapse-arrow"><span class="collapse-arrow-down"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="collapse-arrow-up"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 10L8 6L12 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
             <ul id="transactions-menu" class="collapse {{ $transactionsActive ? 'show' : '' }} list-unstyled ">
                 @if($income_index_permission_active)
-                <li id="income-list-menu" class="{{ $isActive('incomes.index') ? 'active' : '' }}"><a href="{{route('incomes.index')}}">Income List</a></li>
+                <li id="income-list-menu" class="{{ $isActive('incomes.index') ? 'active' : '' }}"><a href="{{route('incomes.index')}}">{{__('custom.Income List')}}</a></li>
                 @endif
                 @if($expense_index_permission_active)
-                <li id="expense-list-menu" class="{{ $isActive('expenses.index') ? 'active' : '' }}"><a href="{{route('expenses.index')}}">Expense List</a></li>
+                <li id="expense-list-menu" class="{{ $isActive('expenses.index') ? 'active' : '' }}"><a href="{{route('expenses.index')}}">{{__('custom.Expense List')}}</a></li>
                 @endif
             </ul>
             </li>
@@ -495,13 +495,13 @@
 </svg><span>{{__('custom.Finance')}}</span></div><span class="collapse-arrow"><span class="collapse-arrow-down"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="collapse-arrow-up"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 10L8 6L12 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
             <ul id="finance-menu" class="collapse {{ $financeActive ? 'show' : '' }} list-unstyled ">
                 @if($money_transfer_permission_active)
-                <li id="money-transfer-menu" class="{{ $isActive('money-transfers.index') ? 'active' : '' }}"><a href="{{route('money-transfers.index')}}">Money Transfer</a></li>
+                <li id="money-transfer-menu" class="{{ $isActive('money-transfers.index') ? 'active' : '' }}"><a href="{{route('money-transfers.index')}}">{{__('custom.Money Transfer')}}</a></li>
                 @endif
                 @if($tax_permission_active)
-                <li id="tax-menu" class="{{ $isActive('tax.index') ? 'active' : '' }}"><a href="{{route('tax.index')}}">Tax Management</a></li>
+                <li id="tax-menu" class="{{ $isActive('tax.index') ? 'active' : '' }}"><a href="{{route('tax.index')}}">{{__('custom.Tax Management')}}</a></li>
                 @endif
                 @if($balance_sheet_permission_active)
-                <li id="balance-sheet-menu" class="{{ $isActive('accounts.balancesheet') ? 'active' : '' }}"><a href="{{route('accounts.balancesheet')}}">Account Charts</a></li>
+                <li id="balance-sheet-menu" class="{{ $isActive('accounts.balancesheet') ? 'active' : '' }}"><a href="{{route('accounts.balancesheet')}}">{{__('custom.Account Charts')}}</a></li>
                 @endif
             </ul>
             </li>

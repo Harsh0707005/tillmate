@@ -9,19 +9,19 @@
 <section style="padding:0;">
     <!-- Breadcrumbs - Full Width -->
     <div class="breadcrumb-section" style="background: #f3f4f6; padding: 6px 20px; border-bottom: 1px solid #e5e7eb; font-size: 12px; display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; margin-top: 0;">
-        <a href="{{ url('/dashboard') }}" style="color: #6a7282; text-decoration: none; font-weight: 500;">MENU</a>
+        <a href="{{ url('/dashboard') }}" style="color: #6a7282; text-decoration: none; font-weight: 500;">{{strtoupper(__('file.menu'))}}</a>
         <span style="color: #6a7282;">›</span>
-        <span class="active" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 6px 8px; color: #000000; font-weight: 500;">PURCHASE LIST</span>
+        <span class="active" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 6px 8px; color: #000000; font-weight: 500;">{{strtoupper(__('file.Purchase List'))}}</span>
     </div>
     
     <div class="container-fluid">
         <!-- Purchase Page Header Container - Title Row -->
         <div class="purchase-page-header">
-            <h1 class="purchase-page-title">Purchases</h1>
+            <h1 class="purchase-page-title">{{ __('file.Purchase List') }}</h1>
             <div class="purchase-header-buttons">
                 @if(in_array("purchases-add", $all_permission))
-                    <button type="button" class="btn purchase-add-btn" data-toggle="modal" data-target="#add-purchase-modal">+ Add Purchase</button>
-                    <button type="button" class="btn purchase-import-btn" data-toggle="modal" data-target="#import-purchase-modal">+ Import Purchase</button>
+                    <button type="button" class="btn purchase-add-btn" data-toggle="modal" data-target="#add-purchase-modal">+ {{ __('file.add_purchase') }}</button>
+                    <button type="button" class="btn purchase-import-btn" data-toggle="modal" data-target="#import-purchase-modal">+ {{ __('file.import_purchase') }}</button>
                 @endif
             </div>
         </div>
@@ -38,7 +38,7 @@
                             <path d="M13.3415 13.339L10.707 10.7046" stroke="black" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </span>
-                    <input type="text" class="purchase-nav-search-input" placeholder="Search by name or ID">
+                    <input type="text" class="purchase-nav-search-input" placeholder="{{ __('file.Search by name or ID') }}">
                 </div>
                 
                 <!-- Filter Button -->
@@ -57,7 +57,7 @@
                                 <path d="M11.6095 11.7245C12.1302 12.2452 12.1302 13.0894 11.6095 13.6101C11.0888 14.1308 10.2445 14.1308 9.72384 13.6101C9.20314 13.0894 9.20314 12.2452 9.72384 11.7245C10.2445 11.2038 11.0888 11.2038 11.6095 11.7245" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </span>
-                        <span class="purchase-nav-dropdown-text">Filter</span>
+                        <span class="purchase-nav-dropdown-text">{{ __('file.filter') }}</span>
                     </button>
                     
                     <!-- Filter Dropdown -->
@@ -66,7 +66,7 @@
                         <!-- Filter by Date Section -->
                         <div class="purchase-filter-section">
                             <div class="purchase-filter-section-header">
-                                <h4 class="purchase-filter-section-title">Filter by Date</h4>
+                                <h4 class="purchase-filter-section-title">{{ __('file.Filter by Date') }}</h4>
                             </div>
                             <div class="purchase-filter-date-wrapper">
                                 <div class="purchase-filter-date-display">
@@ -88,7 +88,7 @@
                         <!-- Filter by Location Section -->
                         <div class="purchase-filter-section @if(\Auth::user()->role_id > 2){{'d-none'}}@endif">
                             <div class="purchase-filter-section-header">
-                                <h4 class="purchase-filter-section-title">Filter by Location</h4>
+                                <h4 class="purchase-filter-section-title">{{ __('file.Filter by Location') }}</h4>
                             </div>
                             <div class="purchase-filter-location-wrapper">
                                 <div class="purchase-filter-location-badges" id="purchase-filter-location-badges">
@@ -149,7 +149,7 @@
                         
                         <!-- Filter Submit Button -->
                         <div class="purchase-filter-section">
-                            <button type="submit" class="purchase-filter-submit-btn">Apply Filter</button>
+                            <button type="submit" class="purchase-filter-submit-btn">{{ __('file.Apply Filter') }}</button>
                         </div>
                         {!! Form::close() !!}
                     </div>
@@ -167,7 +167,7 @@
                                 <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 9.99935C2.5 9.45018 2.62667 8.90685 2.87167 8.40602V8.40602C4.13417 5.82518 6.92417 4.16602 10 4.16602C13.0758 4.16602 15.8658 5.82518 17.1283 8.40602V8.40602C17.3733 8.90685 17.5 9.45018 17.5 9.99935C17.5 10.5485 17.3733 11.0918 17.1283 11.5927V11.5927C15.8658 14.1735 13.0758 15.8327 10 15.8327C6.92417 15.8327 4.13417 14.1735 2.87167 11.5927V11.5927C2.62667 11.0918 2.5 10.5485 2.5 9.99935Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </span>
-                        <span class="purchase-nav-dropdown-text">Show Row</span>
+                        <span class="purchase-nav-dropdown-text">{{ __('file.Show Row') }}</span>
                         <span class="purchase-nav-dropdown-arrow">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                 <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -183,7 +183,7 @@
                                     <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="purchase-show-row-text">Show all</span>
+                            <span class="purchase-show-row-text">{{ __('file.Show all') }}</span>
                         </div>
                         <div class="purchase-show-row-option" data-column="date">
                             <span class="purchase-show-row-checkmark">
@@ -278,7 +278,7 @@
                                 <path d="M14.1667 10L9.99919 14.1675L5.83252 10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </span>
-                        <span class="purchase-nav-dropdown-text">Export/Print List</span>
+                        <span class="purchase-nav-dropdown-text">{{ __('file.Export/Print List') }}</span>
                         <span class="purchase-nav-dropdown-arrow">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                 <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2188,7 +2188,7 @@
         $('.purchase-pagination-info').text('Page ' + currentPage + ' of ' + totalPages);
 
         var rowsText = pageLength === -1 ? 'All' : pageLength;
-        $('.purchase-pagination-rows-text').text(rowsText + ' data per row');
+        $('.purchase-pagination-rows-text').text(rowsText + ' {{ __("file.data per row") }}');
 
         $('.purchase-pagination-prev').prop('disabled', currentPage === 1);
         $('.purchase-pagination-next').prop('disabled', currentPage === totalPages || totalPages === 0);

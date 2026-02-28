@@ -6,9 +6,9 @@
 <section style="padding:0;">
     <!-- Breadcrumbs - Full Width -->
     <div class="breadcrumb-section" style="background: #f3f4f6; padding: 6px 20px; border-bottom: 1px solid #e5e7eb; font-size: 12px; display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; margin-top: 0;">
-        <a href="{{ url('/dashboard') }}" style="color: #6a7282; text-decoration: none; font-weight: 500;">MENU</a>
+        <a href="{{ url('/dashboard') }}" style="color: #6a7282; text-decoration: none; font-weight: 500;">{{strtoupper(__('file.menu'))}}</a>
         <span style="color: #6a7282;">›</span>
-        <span class="active" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 6px 8px; color: #000000; font-weight: 500;">PRODUCT CATEGORIES</span>
+        <span class="active" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 6px 8px; color: #000000; font-weight: 500;">{{strtoupper(__('db.Product Category'))}}</span>
     </div>
     
     <div class="container-fluid">
@@ -17,7 +17,7 @@
             <!-- Category Page Header Container -->
             <div class="category-page-header">
                 <div class="category-page-header-content">
-                    <h1 class="category-page-title">Product Categories</h1>
+                    <h1 class="category-page-title">{{ __('db.Product Category') }}</h1>
                 </div>
                 <div class="category-header-buttons">
                     <a href="#" data-toggle="modal" data-target="#importCategory" class="btn category-import-btn">
@@ -26,14 +26,14 @@
                             <path d="M16.6667 17.5007H3.33337" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             <path d="M14.1667 10L9.99919 14.1675L5.83252 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
-                        <span>Import Category</span>
+                        <span>{{ __('file.Import Category') }}</span>
                     </a>
                     <button type="button" class="btn category-add-btn" data-toggle="modal" data-target="#category-modal">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                             <path d="M4.16663 10H15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             <path d="M10 4.16666V15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
-                        <span>Add Category</span>
+                        <span>{{ __('file.Add Category') }}</span>
                     </button>
                 </div>
             </div>
@@ -49,7 +49,7 @@
                             <path d="M13.3415 13.339L10.707 10.7046" stroke="black" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </span>
-                    <input type="text" class="category-nav-search-input" id="category-search-input" placeholder="Search by name or ID">
+                    <input type="text" class="category-nav-search-input" id="category-search-input" placeholder="{{ __('file.Search by name or ID') }}">
                 </div>
                 
                 <!-- Show Row Dropdown -->
@@ -61,7 +61,7 @@
                                 <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 9.99935C2.5 9.45018 2.62667 8.90685 2.87167 8.40602V8.40602C4.13417 5.82518 6.92417 4.16602 10 4.16602C13.0758 4.16602 15.8658 5.82518 17.1283 8.40602V8.40602C17.3733 8.90685 17.5 9.45018 17.5 9.99935C17.5 10.5485 17.3733 11.0918 17.1283 11.5927V11.5927C15.8658 14.1735 13.0758 15.8327 10 15.8327C6.92417 15.8327 4.13417 14.1735 2.87167 11.5927V11.5927C2.62667 11.0918 2.5 10.5485 2.5 9.99935Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </span>
-                        <span class="category-nav-dropdown-text">Show Row</span>
+                        <span class="category-nav-dropdown-text">{{ __('file.Show Row') }}</span>
                         <span class="category-nav-dropdown-arrow">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                 <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -77,7 +77,7 @@
                                     <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="category-show-row-text">Show all</span>
+                            <span class="category-show-row-text">{{ __('file.Show all') }}</span>
                         </div>
                         <div class="category-show-row-option" data-column="name">
                             <span class="category-show-row-checkmark">
@@ -85,7 +85,7 @@
                                     <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="category-show-row-text">Category</span>
+                            <span class="category-show-row-text">{{ __('db.category') }}</span>
                         </div>
                         <div class="category-show-row-option" data-column="parent_id">
                             <span class="category-show-row-checkmark">
@@ -117,7 +117,7 @@
                                     <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="category-show-row-text">Stock Worth</span>
+                            <span class="category-show-row-text">{{ __('file.Stock Worth') }}</span>
                         </div>
                         <div class="category-show-row-option" data-column="actions">
                             <span class="category-show-row-checkmark">
@@ -140,7 +140,7 @@
                                 <path d="M14.1667 10L9.99919 14.1675L5.83252 10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </span>
-                        <span class="category-nav-dropdown-text">Export/Print List</span>
+                        <span class="category-nav-dropdown-text">{{ __('file.Export/Print List') }}</span>
                         <span class="category-nav-dropdown-arrow">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                 <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -160,7 +160,7 @@
                                     <path d="M11.1667 4.16667H8.83333C8.09695 4.16667 7.5 3.56971 7.5 2.83333V0.5" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="category-export-text">Export as .PDF</span>
+                            <span class="category-export-text">{{ __('file.Export as .PDF') }}</span>
                         </div>
                         <div class="category-export-option" data-export="xlsx">
                             <span class="category-export-icon">
@@ -174,7 +174,7 @@
                                     <path d="M5.04688 9.17024L7.04771 6.83594" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="category-export-text">Export as .XLSX</span>
+                            <span class="category-export-text">{{ __('file.Export as .XLSX') }}</span>
                         </div>
                         <div class="category-export-option" data-export="csv">
                             <span class="category-export-icon">
@@ -182,7 +182,7 @@
                                     <path d="M12.5 0H0.5C0.367392 0 0.240215 0.0526785 0.146447 0.146447C0.0526784 0.240215 0 0.367392 0 0.5V9C0 9.26522 0.105357 9.51957 0.292893 9.70711C0.48043 9.89464 0.734784 10 1 10H12C12.2652 10 12.5196 9.89464 12.7071 9.70711C12.8946 9.51957 13 9.26522 13 9V0.5C13 0.367392 12.9473 0.240215 12.8536 0.146447C12.7598 0.0526785 12.6326 0 12.5 0ZM1 4H3.5V6H1V4ZM4.5 4H12V6H4.5V4ZM12 1V3H1V1H12ZM1 7H3.5V9H1V7ZM12 9H4.5V7H12V9Z" fill="black"/>
                                 </svg>
                             </span>
-                            <span class="category-export-text">Export as .CSV</span>
+                            <span class="category-export-text">{{ __('file.Export as .CSV') }}</span>
                         </div>
                         <div class="category-export-option" data-export="print">
                             <span class="category-export-icon">
@@ -196,7 +196,7 @@
                                     <path d="M7.95825 12.6257C7.96492 12.0357 8.06492 11.4823 8.24359 10.9763C8.70092 9.68098 9.68025 8.70232 10.9756 8.24432C11.4816 8.06565 12.0349 7.96565 12.6249 7.95898" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="category-export-text">Print Category List</span>
+                            <span class="category-export-text">{{ __('file.Print Category List') }}</span>
                         </div>
                     </div>
                 </div>
@@ -308,7 +308,7 @@
                 <!-- Right: Rows Per Page -->
                 <div class="category-pagination-right">
                     <div class="category-pagination-rows">
-                        <span class="category-pagination-rows-text">10 data per row</span>
+                        <span class="category-pagination-rows-text">10 {{ __('file.data per row') }}</span>
                         <span class="category-pagination-rows-arrow">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                 <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1207,7 +1207,7 @@
 
         // Update rows per page text
         var rowsText = pageLength === -1 ? 'All' : pageLength;
-        $('.category-pagination-rows-text').text(rowsText + ' data per row');
+        $('.category-pagination-rows-text').text(rowsText + ' {{ __("file.data per row") }}');
 
         // Update previous/next buttons
         $('.category-pagination-prev').prop('disabled', currentPage === 1);

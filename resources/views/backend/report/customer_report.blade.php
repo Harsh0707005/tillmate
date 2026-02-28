@@ -10,7 +10,7 @@
 <section style="padding:0;">
     <!-- Breadcrumbs -->
     <div class="breadcrumb-section" style="background: #f3f4f6; padding: 6px 20px; border-bottom: 1px solid #e5e7eb; font-size: 12px; display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; margin-top: 0;">
-        <a href="{{ url('/dashboard') }}" style="color: #6a7282; text-decoration: none; font-weight: 500;">MENU</a>
+        <a href="{{ url('/dashboard') }}" style="color: #6a7282; text-decoration: none; font-weight: 500;">{{strtoupper(__('file.menu'))}}</a>
         <span style="color: #6a7282;">›</span>
         <span class="active" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 6px 8px; color: #000000; font-weight: 500;">{{strtoupper(__('db.Customer Report'))}}</span>
     </div>
@@ -82,7 +82,7 @@
                                 <path d="M14.1667 10L9.99919 14.1675L5.83252 10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </span>
-                        <span class="report-nav-dropdown-text">Export/Print List</span>
+                        <span class="report-nav-dropdown-text">{{ __('file.Export/Print List') }}</span>
                         <span class="report-nav-dropdown-arrow">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                 <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -93,15 +93,15 @@
                     <div class="report-export-dropdown" id="report-export-dropdown">
                         <div class="report-export-option" data-export="pdf">
                             <span class="report-export-icon"><i class="fa fa-file-pdf-o"></i></span>
-                            <span class="report-export-text">Export as .PDF</span>
+                            <span class="report-export-text">{{ __('file.Export as .PDF') }}</span>
                         </div>
                         <div class="report-export-option" data-export="csv">
                             <span class="report-export-icon"><i class="fa fa-file-text-o"></i></span>
-                            <span class="report-export-text">Export as .CSV</span>
+                            <span class="report-export-text">{{ __('file.Export as .CSV') }}</span>
                         </div>
                         <div class="report-export-option" data-export="print">
                             <span class="report-export-icon"><i class="fa fa-print"></i></span>
-                            <span class="report-export-text">Print Report</span>
+                            <span class="report-export-text">{{ __('file.Print Report') }}</span>
                         </div>
                     </div>
                 </div>
@@ -280,7 +280,7 @@
             </div>
             <div class="report-pagination-right">
                 <div class="report-pagination-rows">
-                    <span class="report-pagination-rows-text">10 data per row</span>
+                    <span class="report-pagination-rows-text">10 {{ __('file.data per row') }}</span>
                     <span class="report-pagination-rows-arrow">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                             <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>

@@ -9,9 +9,9 @@
 <section style="padding:0;">
     <!-- Breadcrumbs - Full Width -->
     <div class="breadcrumb-section" style="background: #f3f4f6; padding: 6px 20px; border-bottom: 1px solid #e5e7eb; font-size: 12px; display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; margin-top: 0;">
-        <a href="{{ url('/dashboard') }}" style="color: #6a7282; text-decoration: none; font-weight: 500;">MENU</a>
+        <a href="{{ url('/dashboard') }}" style="color: #6a7282; text-decoration: none; font-weight: 500;">{{strtoupper(__('file.menu'))}}</a>
         <span style="color: #6a7282;">›</span>
-        <span class="active" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 6px 8px; color: #000000; font-weight: 500;">PRODUCT LIST</span>
+        <span class="active" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 6px 8px; color: #000000; font-weight: 500;">{{strtoupper(__('file.product_list'))}}</span>
     </div>
     
     <div class="container-fluid">
@@ -20,7 +20,7 @@
             <!-- Product Page Header Container -->
             <div class="product-page-header">
                 <div class="product-page-header-content">
-                    <h1 class="product-page-title">Product List</h1>
+                    <h1 class="product-page-title">{{ __('file.product_list') }}</h1>
                 </div>
                 @if(in_array("products-add", $all_permission))
                     <a href="#" data-toggle="modal" data-target="#importProduct" class="btn product-import-btn" style="color: black;">
@@ -29,14 +29,14 @@
                             <path d="M11.6663 13.3337L9.99967 11.667L8.33301 13.3337" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             <path d="M13.3333 16.6663H15.8333C16.2754 16.6665 16.6994 16.4909 17.012 16.1783C17.3246 15.8657 17.5001 15.4417 17.5 14.9997V7.44967C17.5 6.52922 16.7538 5.78305 15.8333 5.78301H10.4408C10.1648 5.783 9.90675 5.64631 9.75167 5.41801L8.58083 3.69717C8.42574 3.46941 8.16805 3.33308 7.8925 3.33301H4.16667C3.7246 3.33289 3.30061 3.50844 2.98802 3.82103C2.67543 4.13362 2.49988 4.55761 2.5 4.99967V14.9997C2.49988 15.4417 2.67543 15.8657 2.98802 16.1783C3.30061 16.4909 3.7246 16.6665 4.16667 16.6663H6.66667" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
-                        Import CSV
+                        {{ __('file.import_csv') }}
                     </a>
                     <button type="button" class="btn product-add-btn" data-toggle="modal" data-target="#add-product-modal" style="color: black;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                             <path d="M4.16663 10H15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             <path d="M10 4.16666V15.8333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
-                        <span>Add Product</span>
+                        <span>{{ __('file.add_product') }}</span>
                     </button>
                 @endif
             </div>
@@ -52,7 +52,7 @@
                             <path d="M13.3415 13.339L10.707 10.7046" stroke="black" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </span>
-                        <input type="text" class="product-nav-search-input" placeholder="Search by name or ID">
+                        <input type="text" class="product-nav-search-input" placeholder="{{ __('file.Search by name or ID') }}">
                     </div>
                     
                     <!-- Filter Button -->
@@ -71,7 +71,7 @@
                                 <path d="M11.6095 11.7245C12.1302 12.2452 12.1302 13.0894 11.6095 13.6101C11.0888 14.1308 10.2445 14.1308 9.72384 13.6101C9.20314 13.0894 9.20314 12.2452 9.72384 11.7245C10.2445 11.2038 11.0888 11.2038 11.6095 11.7245" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </span>
-                        <span class="product-nav-dropdown-text">Filter</span>
+                        <span class="product-nav-dropdown-text">{{ __('file.filter') }}</span>
                     </button>
                     
                     <!-- Filter Dropdown -->
@@ -111,7 +111,7 @@
                         
                         <!-- Filter Submit Button -->
                         <div class="product-filter-section">
-                            <button type="submit" class="product-filter-submit-btn">Apply Filter</button>
+                            <button type="submit" class="product-filter-submit-btn">{{ __('file.Apply Filter') }}</button>
                         </div>
                         {!! Form::close() !!}
                     </div>
@@ -126,7 +126,7 @@
                                 <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 9.99935C2.5 9.45018 2.62667 8.90685 2.87167 8.40602V8.40602C4.13417 5.82518 6.92417 4.16602 10 4.16602C13.0758 4.16602 15.8658 5.82518 17.1283 8.40602V8.40602C17.3733 8.90685 17.5 9.45018 17.5 9.99935C17.5 10.5485 17.3733 11.0918 17.1283 11.5927V11.5927C15.8658 14.1735 13.0758 15.8327 10 15.8327C6.92417 15.8327 4.13417 14.1735 2.87167 11.5927V11.5927C2.62667 11.0918 2.5 10.5485 2.5 9.99935Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </span>
-                        <span class="product-nav-dropdown-text">Show Row</span>
+                        <span class="product-nav-dropdown-text">{{ __('file.Show Row') }}</span>
                         <span class="product-nav-dropdown-arrow">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                 <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -142,7 +142,7 @@
                                     <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="product-show-row-text">Show all</span>
+                            <span class="product-show-row-text">{{ __('file.Show all') }}</span>
             </div>
                         <div class="product-show-row-option" data-column="name">
                             <span class="product-show-row-checkmark">
@@ -206,7 +206,7 @@
                                     <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="product-show-row-text">Cost</span>
+                            <span class="product-show-row-text">{{ __('db.Cost') }}</span>
                         </div>
                         <div class="product-show-row-option" data-column="stock_worth">
                             <span class="product-show-row-checkmark">
@@ -214,7 +214,7 @@
                                     <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="product-show-row-text">Stock Worth</span>
+                            <span class="product-show-row-text">{{ __('file.Stock Worth') }}</span>
                         </div>
                         <div class="product-show-row-option" data-column="actions">
                             <span class="product-show-row-checkmark">
@@ -222,7 +222,7 @@
                                     <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="product-show-row-text">Actions</span>
+                            <span class="product-show-row-text">{{ __('file.action') }}</span>
                         </div>
                     </div>
                     </div>
@@ -237,7 +237,7 @@
                                 <path d="M14.1667 10L9.99919 14.1675L5.83252 10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </span>
-                        <span class="product-nav-dropdown-text">Export/Print List</span>
+                        <span class="product-nav-dropdown-text">{{ __('file.Export/Print List') }}</span>
                         <span class="product-nav-dropdown-arrow">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                 <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -468,7 +468,7 @@
                         <!-- Right: Rows Per Page -->
                         <div class="product-pagination-right">
                             <div class="product-pagination-rows">
-                                <span class="product-pagination-rows-text">10 data per row</span>
+                                <span class="product-pagination-rows-text">10 {{ __('file.data per row') }}</span>
                                 <span class="product-pagination-rows-arrow">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                         <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>

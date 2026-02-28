@@ -7,7 +7,7 @@
         <div style="justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex">
             <div
                 style="justify-content: center; display: flex; flex-direction: column; color: #6A7282; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word">
-                MENU</div>
+                {{ strtoupper(__('file.menu')) }}</div>
             <div
                 style="width: 16px; height: 16px; position: relative; display: flex; align-items: center; justify-content: center">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -19,7 +19,7 @@
                 style="height: 20px; padding-left: 8px; padding-right: 8px; padding-top: 6px; padding-bottom: 6px; background: white; box-shadow: 0px 1px 1.5px rgba(44, 54, 53, 0.03); overflow: hidden; border-radius: 4px; outline: 1px #E5E7EB solid; outline-offset: -1px; justify-content: flex-start; align-items: center; gap: 2px; display: flex">
                 <div
                     style="justify-content: center; display: flex; flex-direction: column; color: #030712; font-size: 12px; font-family: Geist, sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word">
-                    OVERVIEW</div>
+                    {{ strtoupper(__('custom.Overview')) }}</div>
             </div>
         </div>
     </div>
