@@ -13,6 +13,7 @@ class LanguageController extends Controller
 
     public function switchLanguage($locale)
     {
+        $locale = strtolower($locale);
         setcookie('language', $locale, time() + (86400 * 365), "/");
         return Redirect::back();
     }

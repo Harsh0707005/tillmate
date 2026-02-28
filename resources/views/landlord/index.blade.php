@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="ltr" lang="en-US">
+<html dir="ltr" lang="{{ Config::get('app.locale', 'en') == 'es' ? 'es' : 'en-US' }}">
 
 <head>
     <!-- Metas -->
@@ -3087,6 +3087,116 @@
             }
         }
 
+        /* Language Switcher Dropdown */
+        .landing-lang-dropdown {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+        .landing-lang-toggle {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: transparent;
+            border: 1px solid #E0E0E0;
+            border-radius: 10px;
+            cursor: pointer;
+            color: #042F2F;
+            font-family: Poppins, sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: normal;
+            text-decoration: none;
+            transition: background 0.2s, border-color 0.2s;
+            white-space: nowrap;
+        }
+        .landing-lang-toggle:hover {
+            background: #F5F5F5;
+            border-color: #C0C0C0;
+        }
+        .landing-lang-toggle .lang-globe-icon {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+        .landing-lang-toggle .lang-arrow-icon {
+            width: 12px;
+            height: 12px;
+            flex-shrink: 0;
+            transition: transform 0.2s;
+        }
+        .landing-lang-dropdown.open .landing-lang-toggle .lang-arrow-icon {
+            transform: rotate(180deg);
+        }
+        .landing-lang-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0;
+            width: max-content;
+            background: #fff;
+            border: 1px solid #E0E0E0;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            padding: 6px 0;
+            z-index: 1000;
+            list-style: none;
+            margin: 0;
+        }
+        .landing-lang-dropdown.open .landing-lang-menu {
+            display: block;
+        }
+        .landing-lang-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            color: #042F2F;
+            font-family: Poppins, sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            text-decoration: none;
+            transition: background 0.15s;
+        }
+        .landing-lang-menu li a:hover {
+            background: #F5F5F5;
+        }
+        .landing-lang-menu li a.active-lang {
+            font-weight: 600;
+            color: #0064EB;
+        }
+        /* Mobile lang switcher in mobile nav */
+        .mobile-lang-switcher {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            padding: 12px 0;
+        }
+        .mobile-lang-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-family: Poppins, sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.2s, border-color 0.2s;
+            border: 1px solid #E0E0E0;
+            color: #042F2F;
+            background: transparent;
+        }
+        .mobile-lang-btn:hover {
+            background: #F5F5F5;
+        }
+        .mobile-lang-btn.active-lang {
+            background: #0064EB;
+            color: #fff;
+            border-color: #0064EB;
+        }
+
         /* Desktop Navbar Styles */
         @media (min-width: 992px) {
             #header-middle .container {
@@ -3155,20 +3265,32 @@
                 <div id="main-menu" class="main-menu">
                     <ul class="pl-0" style="display: flex; list-style: none; margin: 0; padding: 0; gap: 32px;">
                         <li><a href="{{url('/')}}#product"
-                                style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">Product</a>
+                                style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">{{ __('landing.nav_product') }}</a>
                         </li>
                         <li><a href="{{url('/')}}#customers"
-                                style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">Customers</a>
+                                style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">{{ __('landing.nav_customers') }}</a>
                         </li>
                         <li><a href="{{url('/')}}#integrations"
-                                style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">Integrations</a>
+                                style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">{{ __('landing.nav_integrations') }}</a>
                         </li>
                         <li><a href="{{url('/')}}#packages"
-                                style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">Pricing</a>
+                                style="color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none;">{{ __('landing.nav_pricing') }}</a>
                         </li>
                     </ul>
                 </div>
-                <div>
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <!-- Language Switcher -->
+                    <div class="landing-lang-dropdown" id="desktopLangDropdown">
+                        <a href="javascript:void(0);" class="landing-lang-toggle">
+                            <svg class="lang-globe-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            <span>{{ Config::get('app.locale', 'en') == 'es' ? 'Español' : 'English' }}</span>
+                            <svg class="lang-arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </a>
+                        <ul class="landing-lang-menu">
+                            <li><a href="{{ url('language_switch/en') }}"{{ Config::get('app.locale', 'en') == 'en' ? ' class=active-lang' : '' }}>🇺🇸 English</a></li>
+                            <li><a href="{{ url('language_switch/es') }}"{{ Config::get('app.locale', 'en') == 'es' ? ' class=active-lang' : '' }}>🇪🇸 Español</a></li>
+                        </ul>
+                    </div>
                     <a class="button style2" href="#packages"
                         style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; border: none; cursor: pointer; text-decoration: none; color: white; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px;">{{trans('file.Try Now')}}</a>
                 </div>
@@ -3191,13 +3313,22 @@
             </div>
             <div style="display: flex; flex-direction: column; gap: 24px;">
                 <a href="{{url('/')}}#product" class="mobile-nav-link"
-                    style="color: #042F2F; font-family: Poppins; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none; padding: 12px 0;">Product</a>
+                    style="color: #042F2F; font-family: Poppins; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none; padding: 12px 0;">{{ __('landing.nav_product') }}</a>
                 <a href="{{url('/')}}#customers" class="mobile-nav-link"
-                    style="color: #042F2F; font-family: Poppins; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none; padding: 12px 0;">Customers</a>
+                    style="color: #042F2F; font-family: Poppins; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none; padding: 12px 0;">{{ __('landing.nav_customers') }}</a>
                 <a href="{{url('/')}}#integrations" class="mobile-nav-link"
-                    style="color: #042F2F; font-family: Poppins; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none; padding: 12px 0;">Integrations</a>
+                    style="color: #042F2F; font-family: Poppins; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none; padding: 12px 0;">{{ __('landing.nav_integrations') }}</a>
                 <a href="{{url('/')}}#packages" class="mobile-nav-link"
-                    style="color: #042F2F; font-family: Poppins; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none; padding: 12px 0;">Pricing</a>
+                    style="color: #042F2F; font-family: Poppins; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; text-decoration: none; padding: 12px 0;">{{ __('landing.nav_pricing') }}</a>
+                <!-- Mobile Language Switcher -->
+                <div class="mobile-lang-switcher mobile-nav-link">
+                    <a href="{{ url('language_switch/en') }}" class="mobile-lang-btn{{ Config::get('app.locale', 'en') == 'en' ? ' active-lang' : '' }}">
+                        🇺🇸 English
+                    </a>
+                    <a href="{{ url('language_switch/es') }}" class="mobile-lang-btn{{ Config::get('app.locale', 'en') == 'es' ? ' active-lang' : '' }}">
+                        🇪🇸 Español
+                    </a>
+                </div>
                 <a class="button style2 mobile-nav-link" href="#packages"
                     style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; border: none; cursor: pointer; text-decoration: none; color: white; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px; margin-top: 8px;">{{trans('file.Try Now')}}</a>
             </div>
@@ -3229,23 +3360,21 @@
                             style="padding-left: 16px; padding-right: 16px; padding-top: 8px; padding-bottom: 8px; background: rgba(255, 255, 255, 0.60); border-radius: 26px; outline: 4px rgba(224.74, 224.74, 224.74, 0.28) solid; backdrop-filter: blur(6.95px); justify-content: center; align-items: flex-start; gap: 10px; display: inline-flex">
                             <div
                                 style="color: #185953; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px;">
-                                Secure • Fast setup • Cancel anytime</div>
+                                {{ __('landing.hero_badge') }}</div>
                         </div>
                         <div
                             style="text-align: center; font-family: Poppins; font-size: 70px; font-style: normal; font-weight: 500; line-height: 68px; letter-spacing: -1.4px; background: linear-gradient(274deg, #021A3A 25.19%, #2C93D3 73.23%, #47CBFF 77.42%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-                            Run Your Shop Smarter
+                            {{ __('landing.hero_title') }}
                         </div>
                         <div
                             style="width: 100%; max-width: 912px; color: #656565; text-align: center; text-shadow: 0 4px 10px rgba(0, 0, 0, 0.10); font-family: Poppins; font-size: 20px; font-style: normal; font-weight: 400; line-height: 28px; letter-spacing: -0.28px;">
-                            Tillmate unifies POS, payments, inventory, digital products, and AI support into one
-                            operating system for small and growing businesses across the Caribbean + Central America.
+                            {{ __('landing.hero_description') }}
                         </div>
                         <!-- Desktop Buttons Container -->
                         <div class="d-none d-md-flex"
                             style="display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 20px;">
                             <a href="#packages" class="button lg style2"
-                                style="display: flex; padding: 16px 32px; justify-content: center; align-items: center; gap: 10px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.25); background: #0064EB; color: #FFF; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px; text-decoration: none;">Start
-                                Your Free Trial</a>
+                                style="display: flex; padding: 16px 32px; justify-content: center; align-items: center; gap: 10px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.25); background: #0064EB; color: #FFF; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px; text-decoration: none;">{{ __('landing.hero_start_trial') }}</a>
                             {{-- <!-- <a href="javascript:void(0);" class="book-demo-btn" style="display: flex; padding: 16px 32px; justify-content: center; align-items: center; gap: 10px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.25); background: white; color: #042F2F; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px; text-decoration: none; cursor: pointer;">
                                 Book a Demo
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" style="width: 24px; height: 24px;">
@@ -3258,15 +3387,14 @@
                                 style="display: flex; padding: 16px 32px; justify-content: center; align-items: center; gap: 10px; border-radius: 16px; background: #25D366; color: #FFF; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px; text-decoration: none; cursor: pointer; transition: all 0.2s ease;">
                                 <i class="fa fa-whatsapp" aria-hidden="true"
                                     style="color: white; font-size: 18px; line-height: 1;"></i>
-                                Join our WhatsApp Community
+                                {{ __('landing.hero_whatsapp') }}
                             </a>
                         </div>
                         <!-- Mobile Buttons Container -->
                         <div class="d-md-none"
                             style="display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 20px;">
                             <a href="#packages"
-                                style="display: flex; height: 40px; padding: 12px 16px; justify-content: center; align-items: center; gap: 8px; border-radius: 12px; background: var(--Base-Color-Primary-Blue, #0064EB); box-shadow: 0 1px 3px 0 rgba(47, 43, 67, 0.10), 0 -1px 0 0 rgba(47, 43, 67, 0.10) inset; color: var(--Base-Color-White, #FFF); text-align: center; font-family: Poppins; font-size: 14px; font-style: normal; font-weight: 500; line-height: 24px; letter-spacing: -0.14px; text-decoration: none; white-space: nowrap;">Start
-                                Your Free Trial</a>
+                                style="display: flex; height: 40px; padding: 12px 16px; justify-content: center; align-items: center; gap: 8px; border-radius: 12px; background: var(--Base-Color-Primary-Blue, #0064EB); box-shadow: 0 1px 3px 0 rgba(47, 43, 67, 0.10), 0 -1px 0 0 rgba(47, 43, 67, 0.10) inset; color: var(--Base-Color-White, #FFF); text-align: center; font-family: Poppins; font-size: 14px; font-style: normal; font-weight: 500; line-height: 24px; letter-spacing: -0.14px; text-decoration: none; white-space: nowrap;">{{ __('landing.hero_start_trial') }}</a>
                             {{--
                             <!-- <a href="javascript:void(0);" class="book-demo-btn" style="display: flex; height: 40px; padding: 12px 16px; justify-content: center; align-items: center; gap: 8px; border-radius: 12px; border: 1px solid var(--Base-Color-Stroke, #E3E1E1); background: var(--Base-Color-White, #FFF); box-shadow: 0 1px 3px 0 rgba(47, 43, 67, 0.10), 0 -1px 0 0 rgba(47, 43, 67, 0.10) inset; color: var(--Text-Color-Primary-Text, #111); text-align: center; font-family: Poppins; font-size: 14px; font-style: normal; font-weight: 500; line-height: 24px; letter-spacing: -0.14px; text-decoration: none; white-space: nowrap; cursor: pointer;">Book a Demo</a> -->
                             --}}
@@ -3275,8 +3403,7 @@
                                 rel="noopener noreferrer"
                                 style="display: flex; height: 40px; padding: 12px 16px; justify-content: center; align-items: center; gap: 8px; border-radius: 12px; background: #25D366; color: #FFF; text-align: center; font-family: Poppins; font-size: 14px; font-style: normal; font-weight: 500; line-height: 24px; letter-spacing: -0.14px; text-decoration: none; white-space: nowrap; cursor: pointer; transition: all 0.2s ease;"><i
                                     class="fa fa-whatsapp" aria-hidden="true"
-                                    style="color: white; font-size: 16px; line-height: 1;"></i> Join our WhatsApp
-                                Community</a>
+                                    style="color: white; font-size: 16px; line-height: 1;"></i> {{ __('landing.hero_whatsapp') }}</a>
                         </div>
                     </div>
                     <div
@@ -3376,14 +3503,14 @@
                 style="padding-left: 16px; padding-right: 16px; padding-top: 8px; padding-bottom: 8px; border-radius: 26px; outline: 1px #042F2F solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex">
                 <div
                     style="color: #042F2F; font-size: 16px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                    Features</div>
+                    {{ __('landing.features_badge') }}</div>
             </div>
             <div
                 style="align-self: stretch; text-align: center; color: #042F2F; font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 40.80px; word-wrap: break-word">
-                A modern commercial engine built for real operators</div>
+                {{ __('landing.features_title') }}</div>
             <div
                 style="opacity: 0.75; text-align: center; color: #393939; font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">
-                Sell faster. Track smarter. Restock on time. Capture new revenue streams.</div>
+                {{ __('landing.features_subtitle') }}</div>
         </div>
 
         <!-- Feature Cards Grid -->
@@ -3400,8 +3527,8 @@
                         <img src="https://usetillmate.com/landlord/svgs/prevent_stock_outs.svg">
                     </div>
                     <div style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
-                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">Prevent stock-outs + waste</div>
-                        <div style="align-self: stretch; text-align: center; color: #7C7C7C; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Stay stocked and cut losses with smart inventory tracking.</div>
+                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">{{ __('landing.feature_stock_title') }}</div>
+                        <div style="align-self: stretch; text-align: center; color: #7C7C7C; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">{{ __('landing.feature_stock_desc') }}</div>
                     </div>
                 </div>
                 <!-- Card 2 -->
@@ -3415,10 +3542,10 @@
                         style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
                         <div
                             style="align-self: stretch; text-align: center; color: #292929; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">
-                            Sell 10,000+ digital products</div>
+                            {{ __('landing.feature_digital_title') }}</div>
                         <div
                             style="align-self: stretch; text-align: center; color: #7C7C7C; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">
-                            Unlock instant access to a massive digital catalog.</div>
+                            {{ __('landing.feature_digital_desc') }}</div>
                     </div>
                 </div>
                 <!-- Card 3 -->
@@ -3432,10 +3559,10 @@
                         style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
                         <div
                             style="align-self: stretch; text-align: center; color: #292929; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">
-                            Accept in-store + remote payments</div>
+                            {{ __('landing.feature_payments_title') }}</div>
                         <div
                             style="align-self: stretch; text-align: center; color: #7C7C7C; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">
-                            Take payments anywhere—fast and secure.</div>
+                            {{ __('landing.feature_payments_desc') }}</div>
                     </div>
                 </div>
             </div>
@@ -3450,8 +3577,8 @@
                         <img src="https://usetillmate.com/landlord/svgs/use_ai.svg">
                     </div>
                     <div style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
-                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">Use AI to drive daily decisions</div>
-                        <div style="align-self: stretch; text-align: center; color: #7C7C7C; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">Let AI guide smarter, faster business moves.</div>
+                        <div style="align-self: stretch; text-align: center; color: #292929; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">{{ __('landing.feature_ai_title') }}</div>
+                        <div style="align-self: stretch; text-align: center; color: #7C7C7C; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">{{ __('landing.feature_ai_desc') }}</div>
                     </div>
                 </div>
                 <!-- Card 5 -->
@@ -3465,10 +3592,10 @@
                         style="width: 270px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
                         <div
                             style="align-self: stretch; text-align: center; color: #292929; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">
-                            Sync finances to QuickBooks</div>
+                            {{ __('landing.feature_quickbooks_title') }}</div>
                         <div
                             style="align-self: stretch; text-align: center; color: #7C7C7C; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">
-                            Keep books clean with automatic syncing.</div>
+                            {{ __('landing.feature_quickbooks_desc') }}</div>
                     </div>
                 </div>
             </div>
@@ -3481,11 +3608,10 @@
                 style="width: 100%; max-width: 1200px; padding-left: 20px; padding-right: 20px; justify-content: space-between; align-items: center; display: inline-flex">
                 <div
                     style="width: 549px; color: var(--Text-Color-Primary-Text, #111111); font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 37.40px; word-wrap: break-word">
-                    What People Are Saying About Tillmate</div>
+                    {{ __('landing.testimonials_title') }}</div>
                 <div
                     style="width: 464px; opacity: 0.75; color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">
-                    Tillmate helped us cut response times in half while keeping our engineers looped in—without endless
-                    Slack messages.</div>
+                    {{ __('landing.testimonials_subtitle') }}</div>
             </div>
 
             <div class="testimonials-cards-container"
@@ -3496,10 +3622,10 @@
                     <div style="flex: 1; margin-bottom: 24px;">
                         <div
                             style="color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word; margin-bottom: 12px;">
-                            Super Easy to Use</div>
+                            {{ __('landing.testimonial_1_title') }}</div>
                         <div
                             style="color: #363D4F; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word;">
-                            Tillmate makes our daily operations fast and stress-free.</div>
+                            {{ __('landing.testimonial_1_text') }}</div>
                     </div>
                     <div style="display: flex; align-items: center; justify-content: space-between;">
                         <div style="display: flex; align-items: center; gap: 16px;">
@@ -3575,10 +3701,10 @@
                     <div style="flex: 1; margin-bottom: 24px;">
                         <div
                             style="color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word; margin-bottom: 12px;">
-                            Fast Setup</div>
+                            {{ __('landing.testimonial_3_title') }}</div>
                         <div
                             style="color: #363D4F; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word;">
-                            We were fully up and selling top ups within minutes.</div>
+                            {{ __('landing.testimonial_3_text') }}</div>
                     </div>
                     <div style="display: flex; align-items: center; justify-content: space-between;">
                         <div style="display: flex; align-items: center; gap: 16px;">
@@ -3655,10 +3781,10 @@
                     <div style="flex: 1; margin-bottom: 24px;">
                         <div
                             style="color: #060B13; font-size: 16.17px; font-family: Poppins; font-weight: 500; word-wrap: break-word; margin-bottom: 12px;">
-                            Smooth Checkout</div>
+                            {{ __('landing.testimonial_5_title') }}</div>
                         <div
                             style="color: #363D4F; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 23.80px; word-wrap: break-word;">
-                            QR payments and instant receipts made our checkout process faster.</div>
+                            {{ __('landing.testimonial_5_text') }}</div>
                     </div>
                     <div style="display: flex; align-items: center; justify-content: space-between;">
                         <div style="display: flex; align-items: center; gap: 16px;">
@@ -3747,7 +3873,7 @@
                 style="display: flex; width: 1240px; justify-content: center; align-items: center; margin: 0 auto;">
                 <div
                     style="color: var(--Text-Color-Primary-Text, #111); font-family: Poppins; font-size: 34px; font-style: normal; font-weight: 500; line-height: 110%; letter-spacing: -0.68px; word-wrap: break-word">
-                    Features Deep-dives</div>
+                    {{ __('landing.deepdives_title') }}</div>
             </div>
 
             <div
@@ -3763,7 +3889,7 @@
                             style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
                             <div
                                 style="flex: 1 1 0; color: #021A3A; font-size: 20px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px; word-wrap: break-word">
-                                Point-of-Sale</div>
+                                {{ __('landing.deepdive_pos') }}</div>
                             <div class="feature-icon"
                                 style="width: 22px; height: 22px; position: relative; flex-shrink: 0;">
                                 <svg class="icon-plus" xmlns="http://www.w3.org/2000/svg" width="22" height="22"
@@ -3800,7 +3926,7 @@
                                         </div>
                                         <div
                                             style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">
-                                            Fast checkout</div>
+                                            {{ __('landing.deepdive_pos_fast_checkout') }}</div>
                                     </div>
                                     <div
                                         style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
@@ -3814,7 +3940,7 @@
                                         </div>
                                         <div
                                             style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">
-                                            Discounts + coupons</div>
+                                            {{ __('landing.deepdive_pos_discounts') }}</div>
                                     </div>
                                     <div
                                         style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
@@ -3828,7 +3954,7 @@
                                         </div>
                                         <div
                                             style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">
-                                            Customer profiles</div>
+                                            {{ __('landing.deepdive_pos_customer_profiles') }}</div>
                                     </div>
                                 </div>
                                 <div
@@ -3845,7 +3971,7 @@
                                         </div>
                                         <div
                                             style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">
-                                            Offline mode</div>
+                                            {{ __('landing.deepdive_pos_offline') }}</div>
                                     </div>
                                     <div
                                         style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
@@ -3859,7 +3985,7 @@
                                         </div>
                                         <div
                                             style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">
-                                            Multi-staff roles + permissions</div>
+                                            {{ __('landing.deepdive_pos_roles') }}</div>
                                     </div>
                                     <div
                                         style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
@@ -3873,16 +3999,15 @@
                                         </div>
                                         <div
                                             style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">
-                                            Cash drawer management</div>
+                                            {{ __('landing.deepdive_pos_cash_drawer') }}</div>
                                     </div>
                                 </div>
                             </div>
                             <div
                                 style="align-self: stretch; padding: 8px 16px; background: #EDF7F5; border-radius: 50px; justify-content: center; align-items: center; gap: 4px; display: flex">
                                 <div style="flex: 1 1 0"><span
-                                        style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 600;">Outcome:</span><span
-                                        style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 400;">
-                                        Shorter lines, easier training.</span></div>
+                                        style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 600;">{{ __('landing.outcome_label') }}</span><span
+                                        style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 400;"> {{ __('landing.deepdive_pos_outcome') }}</span></div>
                             </div>
                         </div>
 
@@ -3908,7 +4033,7 @@
                             style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
                             <div
                                 style="flex: 1 1 0; color: #021A3A; font-size: 20px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px;">
-                                Payments</div>
+                                {{ __('landing.deepdive_payments') }}</div>
                             <div class="feature-icon"
                                 style="width: 22px; height: 22px; position: relative; flex-shrink: 0;">
                                 <svg class="icon-plus" xmlns="http://www.w3.org/2000/svg" width="22" height="22"
@@ -3945,7 +4070,7 @@
                                         </div>
                                         <div
                                             style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">
-                                            In-store card acceptance</div>
+                                            {{ __('landing.deepdive_payments_card') }}</div>
                                     </div>
                                     <div
                                         style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
@@ -3959,7 +4084,7 @@
                                         </div>
                                         <div
                                             style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">
-                                            QR + remote pay links</div>
+                                            {{ __('landing.deepdive_payments_qr') }}</div>
                                     </div>
                                 </div>
                                 <div
@@ -3976,7 +4101,7 @@
                                         </div>
                                         <div
                                             style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">
-                                            Tap-to-Pay where supported</div>
+                                            {{ __('landing.deepdive_payments_tap') }}</div>
                                     </div>
                                     <div
                                         style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
@@ -3990,13 +4115,13 @@
                                         </div>
                                         <div
                                             style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">
-                                            Unified settlement + reporting</div>
+                                            {{ __('landing.deepdive_payments_settlement') }}</div>
                                     </div>
                                 </div>
                             </div>
                             <div
                                 style="align-self: stretch; color: #969696; font-size: 16px; font-family: Poppins; font-weight: 400;">
-                                Your shop gets one payment layer — simple, seamless, regional.</div>
+                                {{ __('landing.deepdive_payments_desc') }}</div>
                         </div>
 
                         <!-- Mobile Image Container -->
@@ -4021,7 +4146,7 @@
                             style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
                             <div
                                 style="flex: 1 1 0; color: #021A3A; font-size: 20px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px;">
-                                Digital Products Marketplace</div>
+                                {{ __('landing.deepdive_digital') }}</div>
                             <div class="feature-icon"
                                 style="width: 22px; height: 22px; position: relative; flex-shrink: 0;">
                                 <svg class="icon-plus" xmlns="http://www.w3.org/2000/svg" width="22" height="22"
@@ -4044,7 +4169,7 @@
                             style="align-self: stretch; display: flex; flex-direction: column; gap: 24px;">
                             <div
                                 style="align-self: stretch; color: #111111; font-size: 16px; font-family: Poppins; font-weight: 400;">
-                                Offer 10,000+ SKUs across:</div>
+                                {{ __('landing.deepdive_digital_intro') }}</div>
                             <div
                                 style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                                 <div
@@ -4061,7 +4186,7 @@
                                         </div>
                                         <div
                                             style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">
-                                            Telecom top-ups + data</div>
+                                            {{ __('landing.deepdive_digital_topups') }}</div>
                                     </div>
                                     <div
                                         style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
@@ -4075,7 +4200,7 @@
                                         </div>
                                         <div
                                             style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">
-                                            Always in stock</div>
+                                            {{ __('landing.deepdive_digital_stock') }}</div>
                                     </div>
                                 </div>
                                 <div
@@ -4092,7 +4217,7 @@
                                         </div>
                                         <div
                                             style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">
-                                            Automatic delivery</div>
+                                            {{ __('landing.deepdive_digital_delivery') }}</div>
                                     </div>
                                     <div
                                         style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
@@ -4106,16 +4231,15 @@
                                         </div>
                                         <div
                                             style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">
-                                            Merchant earns commissions</div>
+                                            {{ __('landing.deepdive_digital_commission') }}</div>
                                     </div>
                                 </div>
                             </div>
                             <div
                                 style="align-self: stretch; padding: 8px 16px; background: #EDF7F5; border-radius: 50px; justify-content: center; align-items: center; gap: 4px; display: flex">
                                 <div style="flex: 1 1 0"><span
-                                        style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 600;">Outcome:</span><span
-                                        style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 400;">
-                                        New revenue lines without cash investment.</span></div>
+                                        style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 600;">{{ __('landing.outcome_label') }}</span><span
+                                        style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 400;"> {{ __('landing.deepdive_digital_outcome') }}</span></div>
                             </div>
                         </div>
 
@@ -4142,7 +4266,7 @@
                             style="align-self: stretch; justify-content: space-between; align-items: center; display: flex">
                             <div
                                 style="flex: 1 1 0; color: #021A3A; font-size: 20px; font-family: Poppins; font-weight: 500; text-transform: capitalize; line-height: 36px;">
-                                Inventory Intelligence</div>
+                                {{ __('landing.deepdive_inventory') }}</div>
                             <div class="feature-icon"
                                 style="width: 22px; height: 22px; position: relative; flex-shrink: 0;">
                                 <svg class="icon-plus" xmlns="http://www.w3.org/2000/svg" width="22" height="22"
@@ -4179,7 +4303,7 @@
                                         </div>
                                         <div
                                             style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">
-                                            Product + variant tracking</div>
+                                            {{ __('landing.deepdive_inventory_tracking') }}</div>
                                     </div>
                                     <div
                                         style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
@@ -4193,7 +4317,7 @@
                                         </div>
                                         <div
                                             style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">
-                                            Purchase + vendor logging</div>
+                                            {{ __('landing.deepdive_inventory_purchase') }}</div>
                                     </div>
                                     <div
                                         style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
@@ -4207,7 +4331,7 @@
                                         </div>
                                         <div
                                             style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">
-                                            Expiration tracking</div>
+                                            {{ __('landing.deepdive_inventory_expiry') }}</div>
                                     </div>
                                 </div>
                                 <div
@@ -4224,7 +4348,7 @@
                                         </div>
                                         <div
                                             style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">
-                                            Price + margin controls</div>
+                                            {{ __('landing.deepdive_inventory_price') }}</div>
                                     </div>
                                     <div
                                         style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
@@ -4238,7 +4362,7 @@
                                         </div>
                                         <div
                                             style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">
-                                            COGS visibility</div>
+                                            {{ __('landing.deepdive_inventory_cogs') }}</div>
                                     </div>
                                     <div
                                         style="padding: 4px 8px; background: white; border-radius: 8px; justify-content: flex-start; align-items: flex-start; gap: 7px; display: flex">
@@ -4252,16 +4376,15 @@
                                         </div>
                                         <div
                                             style="opacity: 0.75; color: #0F0F0F; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 17.60px;">
-                                            Low-stock automation + smart reorders</div>
+                                            {{ __('landing.deepdive_inventory_reorder') }}</div>
                                     </div>
                                 </div>
                             </div>
                             <div
                                 style="align-self: stretch; padding: 8px 16px; background: #EDF7F5; border-radius: 50px; justify-content: center; align-items: center; gap: 4px; display: flex">
                                 <div style="flex: 1 1 0"><span
-                                        style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 600;">Outcome:</span><span
-                                        style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 400;">
-                                        Less spoilage. More margin. Zero blind spots.</span></div>
+                                        style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 600;">{{ __('landing.outcome_label') }}</span><span
+                                        style="color: #345850; font-size: 18px; font-family: Poppins; font-weight: 400;"> {{ __('landing.deepdive_inventory_outcome') }}</span></div>
                             </div>
                         </div>
 
@@ -5085,11 +5208,10 @@
             style="width: 533px; left: calc(50% - 266.5px); top: 100.28px; position: absolute; flex-direction: column; justify-content: flex-start; align-items: center; gap: 16px; display: inline-flex">
             <div
                 style="align-self: stretch; text-align: center; color: var(--Text-Color-Primary-Text, #111111); font-size: 50px; font-family: Poppins; font-weight: 500; line-height: 55px; word-wrap: break-word">
-                Integrate effortlessly.<br />Collaborate better.</div>
+                {!! __('landing.integrations_title_1') !!}<br />{!! __('landing.integrations_title_2') !!}</div>
             <div
                 style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">
-                Tillmate integrates with leading providers to enable payments, digital product fulfillment, and
-                accounting — while keeping operators inside one seamless workflow.</div>
+                {{ __('landing.integrations_desc') }}</div>
         </div>
 
         <!-- Integration Icons - Centered Container: PrepayNation, PowerTranz, QuickBooks -->
@@ -5126,11 +5248,10 @@
             style="flex-direction: column; justify-content: flex-start; align-items: center; gap: 16px; display: flex">
             <div
                 style="align-self: stretch; text-align: center; color: #042F2F; font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 40.80px; word-wrap: break-word">
-                Get Started in Minutes</div>
+                {{ __('landing.get_started_title') }}</div>
             <div class="get-started-description"
                 style="width: 756px; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">
-                Setting up your store is quick and effortless—just three simple steps to start selling and managing your
-                business with ease.</div>
+                {{ __('landing.get_started_desc') }}</div>
         </div>
 
         <div class="get-started-cards-container"
@@ -5144,10 +5265,10 @@
                         style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                         <div
                             style="align-self: stretch; color: var(--Text-Color-Primary-Text, #111111); font-size: 32px; font-family: Poppins; font-weight: 500; line-height: 35.20px; word-wrap: break-word">
-                            Create Account</div>
+                            {{ __('landing.step_1_title') }}</div>
                         <div
                             style="align-self: stretch; height: 36px; opacity: 0.75; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">
-                            Enter basic business details.</div>
+                            {{ __('landing.step_1_desc') }}</div>
                     </div>
                     <div style="align-self: stretch; height: 168px; position: relative">
                         <div
@@ -5208,7 +5329,7 @@
                         </svg>
                         <div
                             style="opacity: 0.75; color: black; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">
-                            Step 1</div>
+                            {{ __('landing.step_1_label') }}</div>
                     </div>
                 </div>
             </div>
@@ -5232,10 +5353,10 @@
                         style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                         <div
                             style="align-self: stretch; color: var(--Text-Color-Primary-Text, #111111); font-size: 32px; font-family: Poppins; font-weight: 500; line-height: 35.20px; word-wrap: break-word">
-                            Configure Shop</div>
+                            {{ __('landing.step_2_title') }}</div>
                         <div
                             style="align-self: stretch; opacity: 0.75; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">
-                            Add inventory, staff, and payment preferences.</div>
+                            {{ __('landing.step_2_desc') }}</div>
                     </div>
                     <div style="align-self: stretch; height: 168px; position: relative">
                         <div
@@ -5327,7 +5448,7 @@
                         </svg>
                         <div
                             style="opacity: 0.75; color: black; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">
-                            Step 2</div>
+                            {{ __('landing.step_2_label') }}</div>
                     </div>
                 </div>
             </div>
@@ -5351,10 +5472,10 @@
                         style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                         <div
                             style="align-self: stretch; color: var(--Text-Color-Primary-Text, #111111); font-size: 32px; font-family: Poppins; font-weight: 500; line-height: 35.20px; word-wrap: break-word">
-                            Start Selling</div>
+                            {{ __('landing.step_3_title') }}</div>
                         <div
                             style="align-self: stretch; opacity: 0.75; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">
-                            Run POS, sell digital goods, accept payments, track stock.</div>
+                            {{ __('landing.step_3_desc') }}</div>
                     </div>
                     <div style="align-self: stretch; height: 168px; position: relative">
                         <div
@@ -5425,7 +5546,7 @@
                         </svg>
                         <div
                             style="opacity: 0.75; color: black; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">
-                            Step 3</div>
+                            {{ __('landing.step_3_label') }}</div>
                     </div>
                 </div>
             </div>
@@ -5458,10 +5579,10 @@
                 style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; width: 537px;">
                 <div
                     style="color: #042F2F; font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 1.2; letter-spacing: -0.34px; word-wrap: break-word;">
-                    Built for Businesses Like Yours</div>
+                    {{ __('landing.businesses_title') }}</div>
                 <div
                     style="color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; letter-spacing: -0.4px; opacity: 0.75; word-wrap: break-word;">
-                    Sell faster. Track smarter. Restock on time. Capture new revenue streams.</div>
+                    {{ __('landing.businesses_subtitle') }}</div>
             </div>
             <div
                 style="padding-left: 24px; padding-right: 24px; padding-top: 12px; padding-bottom: 12px; background: #C3F427; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; opacity: 0;">
@@ -5493,7 +5614,7 @@
                         style="position: relative; z-index: 1; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; width: 100%;">
                         <div
                             style="color: white; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 1.2; letter-spacing: -0.28px; word-wrap: break-word;">
-                            Mini-mart / Grocery</div>
+                            {{ __('landing.business_minimart') }}</div>
                     </div>
                 </div>
 
@@ -5509,7 +5630,7 @@
                         style="position: relative; z-index: 1; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; width: 100%;">
                         <div
                             style="color: white; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 1.2; letter-spacing: -0.28px; word-wrap: break-word;">
-                            Pharmacy</div>
+                            {{ __('landing.business_pharmacy') }}</div>
                     </div>
                 </div>
 
@@ -5525,7 +5646,7 @@
                         style="position: relative; z-index: 1; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; width: 100%;">
                         <div
                             style="color: white; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 1.2; letter-spacing: -0.28px; word-wrap: break-word;">
-                            Restaurant</div>
+                            {{ __('landing.business_restaurant') }}</div>
                     </div>
                 </div>
             </div>
@@ -5544,7 +5665,7 @@
                         style="position: relative; z-index: 1; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; width: 100%;">
                         <div
                             style="color: white; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 1.2; letter-spacing: -0.28px; word-wrap: break-word;">
-                            Hardware</div>
+                            {{ __('landing.business_hardware') }}</div>
                     </div>
                 </div>
 
@@ -5560,7 +5681,7 @@
                         style="position: relative; z-index: 1; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; width: 100%;">
                         <div
                             style="color: white; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 1.2; letter-spacing: -0.28px; word-wrap: break-word;">
-                            Clothing</div>
+                            {{ __('landing.business_clothing') }}</div>
                     </div>
                 </div>
 
@@ -5576,7 +5697,7 @@
                         style="position: relative; z-index: 1; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; width: 100%;">
                         <div
                             style="color: white; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 1.2; letter-spacing: -0.28px; word-wrap: break-word;">
-                            Electronics</div>
+                            {{ __('landing.business_electronics') }}</div>
                     </div>
                 </div>
             </div>
@@ -5590,10 +5711,10 @@
         <div style="flex-direction: column; justify-content: flex-start; align-items: center; gap: 16px; display: flex">
             <div
                 style="align-self: stretch; text-align: center; color: #042F2F; font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 40.80px; word-wrap: break-word">
-                Why Choose Tillmate</div>
+                {{ __('landing.why_choose_title') }}</div>
             <div
                 style="opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 15px !important; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">
-                Built for real-world retail — flexible, reliable, and ready for how business actually runs.</div>
+                {{ __('landing.why_choose_subtitle') }}</div>
         </div>
 
         <div
@@ -5693,10 +5814,10 @@
                         style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
                         <div class="why-choose-title"
                             style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                            Works<br />online + offline</div>
+                            {!! __('landing.why_online_offline_title') !!}</div>
                         <div class="why-choose-subtitle"
                             style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">
-                            Keep selling even without an internet connection.</div>
+                            {{ __('landing.why_online_offline_subtitle') }}</div>
                     </div>
                 </div>
 
@@ -5842,10 +5963,10 @@
                         style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
                         <div class="why-choose-title"
                             style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                            Unified payments across 24+ markets</div>
+                            {{ __('landing.why_payments_title') }}</div>
                         <div class="why-choose-subtitle"
                             style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">
-                            Quickly accept multiple payment methods globally.</div>
+                            {{ __('landing.why_payments_subtitle') }}</div>
                     </div>
                 </div>
 
@@ -5981,10 +6102,10 @@
                         style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
                         <div class="why-choose-title"
                             style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                            Digital goods<br />built in</div>
+                            {!! __('landing.why_digital_title') !!}</div>
                         <div class="why-choose-subtitle"
                             style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">
-                            Quickly sell mobile top-ups, vouchers, and digital goods.</div>
+                            {{ __('landing.why_digital_subtitle') }}</div>
                     </div>
                 </div>
 
@@ -6020,10 +6141,10 @@
                         style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
                         <div class="why-choose-title"
                             style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                            Smart inventory + expiry tracking</div>
+                            {{ __('landing.why_inventory_title') }}</div>
                         <div class="why-choose-subtitle"
                             style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">
-                            Avoid stockouts and expired items with automated alerts.</div>
+                            {{ __('landing.why_inventory_subtitle') }}</div>
                     </div>
                 </div>
             </div>
@@ -6060,10 +6181,10 @@
                         style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
                         <div class="why-choose-title"
                             style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                            Multi<br />staff permissions</div>
+                            {!! __('landing.why_staff_title') !!}</div>
                         <div class="why-choose-subtitle"
                             style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">
-                            Oversee access and track your team's performance.</div>
+                            {{ __('landing.why_staff_subtitle') }}</div>
                     </div>
                 </div>
 
@@ -6158,10 +6279,10 @@
                         style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
                         <div class="why-choose-title"
                             style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                            AI-coached<br />operations</div>
+                            {!! __('landing.why_ai_title') !!}</div>
                         <div class="why-choose-subtitle"
                             style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">
-                            Receive daily AI-driven insights and tips.</div>
+                            {{ __('landing.why_ai_subtitle') }}</div>
                     </div>
                 </div>
 
@@ -6218,10 +6339,10 @@
                         style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; z-index: 1;">
                         <div class="why-choose-title"
                             style="align-self: stretch; text-align: center; color: #292929; font-size: 20px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                            Financial visibility via QuickBooks</div>
+                            {{ __('landing.why_financial_title') }}</div>
                         <div class="why-choose-subtitle"
                             style="align-self: stretch; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">
-                            Sync transactions for accurate financial reporting.</div>
+                            {{ __('landing.why_financial_subtitle') }}</div>
                     </div>
                 </div>
             </div>
@@ -6264,15 +6385,14 @@
                 style="padding-left: 16px; padding-right: 16px; padding-top: 8px; padding-bottom: 8px; border-radius: 26px; outline: 1px #042F2F solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex">
                 <div
                     style="color: #042F2F; font-size: 16px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                    Pricing</div>
+                    {{ __('landing.pricing_header') }}</div>
             </div>
             <div
                 style="text-align: center; color: #042F2F; font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 40.80px; word-wrap: break-word">
-                Choose the Perfect Plan for Your Team</div>
+                {{ __('landing.pricing_title') }}</div>
             <div
                 style="width: 804px; max-width: 100%; text-align: center; color: #7C7C7C; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">
-                Choose the perfect plan to suit your needs, whether you're a small team starting out or a large
-                organization requiring advanced tools. All plans feature transparent pricing with no hidden fees.</div>
+                {{ __('landing.pricing_subtitle') }}</div>
 
             <!-- Weekly/Monthly/Yearly Toggle -->
             <div style="margin-top: 16px;">
@@ -6300,8 +6420,7 @@
                             type="button" role="tab" aria-controls="yearly-tab-pane" aria-selected="false"
                             style="padding: 8px 16px; border-radius: 26px; border: 1px solid #042F2F; background: transparent; color: #042F2F; cursor: pointer;">{{ trans('file.Yearly') }}
                             <span class="badge"
-                                style="background: #0064EB; color: white; padding: 2px 6px; border-radius: 4px; font-size: 11px; margin-left: 4px;">Save
-                                20%</span></button>
+                                style="background: #0064EB; color: white; padding: 2px 6px; border-radius: 4px; font-size: 11px; margin-left: 4px;">{{ __('landing.pricing_yearly') }}</span></button>
                     </li>
                 </ul>
             </div>
@@ -6318,10 +6437,10 @@
                             style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex;">
                             <div
                                 style="align-self: stretch; color: #042F2F; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">
-                                What You Get</div>
+                                {{ __('landing.pricing_what_you_get') }}</div>
                             <div
                                 style="align-self: stretch; color: #7C7C7C; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">
-                                Choose the perfect plan to suit your needs.</div>
+                                {{ __('landing.pricing_choose_plan') }}</div>
                         </div>
 
                         <!-- Package Cards -->
@@ -6358,7 +6477,7 @@
                                                                             style="padding-left: 12px; padding-right: 12px; padding-top: 6px; padding-bottom: 6px; background: #C3F427; border-radius: 26px; justify-content: center; align-items: center; gap: 10px; display: inline-flex">
                                                                             <div
                                                                                 style="color: #042F2F; font-size: 12px; font-family: Instrument Sans; font-weight: 600; line-height: 19.20px; word-wrap: break-word">
-                                                                                Most Popular</div>
+                                                                                {{ __('landing.pricing_growth_desc_badge', ['default' => 'Most Popular']) }}</div>
                                                                         </div>
                                                                     </div>
                                                                     <div class="{{ $package->id == 2 ? 'pkg2-price' : '' }}"
@@ -6371,7 +6490,7 @@
                                                                 </div>
                                                                 <div class="{{ $package->id == 2 ? 'pkg2-desc' : '' }}"
                                                                     style="align-self: stretch; color: rgba(255,255,255,0.85); font-size: 14px; font-family: Instrument Sans; font-weight: 400; line-height: 22.40px; word-wrap: break-word">
-                                                                    {{ $package->description ?? 'The ideal choice for expanding retailers looking to manage multiple branches and a growing team with ease.' }}
+                                                                    {{ $package->description ?? __('landing.pricing_growth_desc') }}
                                                                 </div>
                                                             </div>
                                                         @else
@@ -6396,7 +6515,7 @@
                                                                 </div>
                                                                 <div
                                                                     style="align-self: stretch; color: #042F2F; font-size: 14px; font-family: Instrument Sans; font-weight: 400; line-height: 22.40px; word-wrap: break-word">
-                                                                    {{ $package->description ?? ($is_premium ? 'A high-capacity solution for established enterprises managing large teams and complex operations across several sites.' : 'The perfect setup for single-location shops and boutiques ready to modernize their checkout and inventory.') }}
+                                                                    {{ $package->description ?? ($is_premium ? __('landing.pricing_scale_desc') : __('landing.pricing_starter_desc')) }}
                                                                 </div>
                                                             </div>
                                                         @endif
@@ -6617,7 +6736,7 @@
                                     style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                                     <div
                                         style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                                        Users</div>
+                                        {{ __('landing.pricing_users') }}</div>
                                 </div>
                                 @foreach($packages_list as $pkg)
                                     <div
@@ -6641,7 +6760,7 @@
                                     style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                                     <div
                                         style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                                        Locations</div>
+                                        {{ __('landing.pricing_locations') }}</div>
                                 </div>
                                 @foreach($packages_list as $pkg)
                                     <div
@@ -6665,7 +6784,7 @@
                                     style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                                     <div
                                         style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                                        Employees</div>
+                                        {{ __('landing.pricing_employees') }}</div>
                                 </div>
                                 @foreach($packages_list as $pkg)
                                     <div
@@ -6689,16 +6808,16 @@
                                     style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                                     <div
                                         style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                                        Products</div>
+                                        {{ __('landing.pricing_products') }}</div>
                                 </div>
                                 @foreach($packages_list as $pkg)
                                     <div
                                         style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word; flex-shrink: 0;">
                                         @if($pkg->number_of_product)
                                             @if($pkg->number_of_product >= 1000)
-                                                Up to {{ number_format($pkg->number_of_product) }}
+                                                {{ __('landing.pricing_up_to') }} {{ number_format($pkg->number_of_product) }}
                                             @else
-                                                Up to {{ $pkg->number_of_product }}
+                                                {{ __('landing.pricing_up_to') }} {{ $pkg->number_of_product }}
                                             @endif
                                         @else
                                             {{ trans('file.Unlimited') }}
@@ -6717,16 +6836,16 @@
                                     style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                                     <div
                                         style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                                        Invoices</div>
+                                        {{ __('landing.pricing_invoices') }}</div>
                                 </div>
                                 @foreach($packages_list as $pkg)
                                     <div
                                         style="width: 270px; text-align: center; color: #6D6D6D; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word; flex-shrink: 0;">
                                         @if($pkg->number_of_invoice)
                                             @if($pkg->number_of_invoice >= 1000)
-                                                Up to {{ number_format($pkg->number_of_invoice) }}
+                                                {{ __('landing.pricing_up_to') }} {{ number_format($pkg->number_of_invoice) }}
                                             @else
-                                                Up to {{ $pkg->number_of_invoice }}
+                                                {{ __('landing.pricing_up_to') }} {{ $pkg->number_of_invoice }}
                                             @endif
                                         @else
                                             {{ trans('file.Unlimited') }}
@@ -6745,7 +6864,7 @@
                                     style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                                     <div
                                         style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                                        Point of Sale (POS)</div>
+                                        {{ __('landing.pricing_pos') }}</div>
                                 </div>
                                 @foreach($packages_list as $pkg)
                                     <?php    $pkg_features = json_decode($pkg->features, true) ?: []; ?>
@@ -6786,7 +6905,7 @@
                                     style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                                     <div
                                         style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                                        Inventory Management</div>
+                                        {{ __('landing.pricing_inventory') }}</div>
                                 </div>
                                 @foreach($packages_list as $pkg)
                                     <?php    $pkg_features = json_decode($pkg->features, true) ?: []; ?>
@@ -6827,7 +6946,7 @@
                                     style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                                     <div
                                         style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                                        Digital Payments</div>
+                                        {{ __('landing.pricing_digital_payments') }}</div>
                                 </div>
                                 @foreach($packages_list as $pkg)
                                     <?php    $pkg_features = json_decode($pkg->features, true) ?: []; ?>
@@ -6868,7 +6987,7 @@
                                     style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                                     <div
                                         style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                                        Top Ups (Digicel & FLOW)0)</div>
+                                        {{ __('landing.pricing_topups') }}</div>
                                 </div>
                                 @foreach($packages_list as $pkg)
                                     <?php    $pkg_features = json_decode($pkg->features, true) ?: []; ?>
@@ -6909,7 +7028,7 @@
                                     style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                                     <div
                                         style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                                        Send Invoice</div>
+                                        {{ __('landing.pricing_send_invoice') }}</div>
                                 </div>
                                 @foreach($packages_list as $pkg)
                                     <?php    $pkg_features = json_decode($pkg->features, true) ?: []; ?>
@@ -6950,7 +7069,7 @@
                                     style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                                     <div
                                         style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                                        QuickBooks</div>
+                                        {{ __('landing.pricing_quickbooks') }}</div>
                                 </div>
                                 @foreach($packages_list as $pkg)
                                     <?php    $pkg_features = json_decode($pkg->features, true) ?: []; ?>
@@ -6991,7 +7110,7 @@
                                     style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                                     <div
                                         style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                                        Marketplace</div>
+                                        {{ __('landing.pricing_marketplace') }}</div>
                                 </div>
                                 @foreach($packages_list as $pkg)
                                     <?php    $pkg_features = json_decode($pkg->features, true) ?: []; ?>
@@ -7032,7 +7151,7 @@
                                     style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                                     <div
                                         style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                                        Customer Relationship Management (CRM)</div>
+                                        {{ __('landing.pricing_crm') }}</div>
                                 </div>
                                 @foreach($packages_list as $pkg)
                                     <?php    $pkg_features = json_decode($pkg->features, true) ?: []; ?>
@@ -7073,7 +7192,7 @@
                                     style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                                     <div
                                         style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                                        Staff Management & Payroll</div>
+                                        {{ __('landing.pricing_staff_payroll') }}</div>
                                 </div>
                                 @foreach($packages_list as $pkg)
                                     <?php    $pkg_features = json_decode($pkg->features, true) ?: []; ?>
@@ -7114,7 +7233,7 @@
                                     style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                                     <div
                                         style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                                        Reports</div>
+                                        {{ __('landing.pricing_reports') }}</div>
                                 </div>
                                 @foreach($packages_list as $pkg)
                                     <?php    $pkg_features = json_decode($pkg->features, true) ?: []; ?>
@@ -7155,7 +7274,7 @@
                                     style="width: 240px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex; flex-shrink: 0;">
                                     <div
                                         style="align-self: stretch; color: #042F2F; font-size: 20px; font-family: Instrument Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                                        Support</div>
+                                        {{ __('landing.pricing_support') }}</div>
                                 </div>
                                 @foreach($packages_list as $pkg)
                                     <?php    $pkg_features = json_decode($pkg->features, true) ?: []; ?>
@@ -7378,16 +7497,15 @@
                     style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                     <div
                         style="align-self: stretch; color: #042F2F; font-size: 18px; font-family: DM Sans; font-weight: 400; line-height: 21.60px; word-wrap: break-word">
-                        AI-coached operations</div>
+                        {{ __('landing.ai_coach_operations') }}</div>
                     <div
                         style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
                         <div
                             style="color: #042F2F; font-size: 40px; font-family: DM Sans; font-weight: 600; line-height: 48px; word-wrap: break-word">
-                            Meet Tilly AI</div>
+                            {{ __('landing.meet_tilly_ai') }}</div>
                         <div
                             style="align-self: stretch; color: #7C7C7C; font-size: 16px; font-family: DM Sans; font-weight: 400; line-height: 22.40px; word-wrap: break-word">
-                            Your built-in business coach that helps you make smarter moves every day — from managing
-                            stock to setting the right prices.</div>
+                            {{ __('landing.tilly_ai_desc') }}</div>
                     </div>
                 </div>
                 <a href="https://wa.me/message/XP2SA44JQU44L1" target="_blank"
@@ -7396,7 +7514,7 @@
                         style="display: flex; padding: 16px; justify-content: center; align-items: center; gap: 10px; border-radius: 12px; background: linear-gradient(0deg, #FFF 0%, #FFF 100%);">
                         <div
                             style="color: var(--Plantation-950, #042F2F); font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                            Meet Tilly AI</div>
+                            {{ __('landing.meet_tilly_ai') }}</div>
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                             <path
                                 d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
@@ -7418,7 +7536,7 @@
                     </div>
                     <div
                         style="color: #042F2F; font-size: 20px; font-family: DM Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                        Community Insights</div>
+                        {{ __('landing.meet_tilly_ai_community_insights') }}</div>
                 </div>
                 <div
                     style="align-self: stretch; height: 0px; outline: 1px rgba(77.37, 77.37, 77.37, 0.10) solid; outline-offset: -0.50px">
@@ -7444,7 +7562,7 @@
                     </div>
                     <div
                         style="color: #042F2F; font-size: 20px; font-family: DM Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                        Pricing advice</div>
+                        {{ __('landing.meet_tilly_ai_pricing_advice') }}</div>
                 </div>
                 <div
                     style="align-self: stretch; height: 0px; outline: 1px rgba(77.37, 77.37, 77.37, 0.10) solid; outline-offset: -0.50px">
@@ -7470,7 +7588,7 @@
                     </div>
                     <div
                         style="color: #042F2F; font-size: 20px; font-family: DM Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                        Expense tips</div>
+                        {{ __('landing.meet_tilly_ai_expense_tips') }}</div>
                 </div>
                 <div
                     style="align-self: stretch; height: 0px; outline: 1px rgba(77.37, 77.37, 77.37, 0.10) solid; outline-offset: -0.50px">
@@ -7496,7 +7614,7 @@
                     </div>
                     <div
                         style="color: #042F2F; font-size: 20px; font-family: DM Sans; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                        Business questions answered</div>
+                        {{ __('landing.meet_tilly_ai_business_questions') }}</div>
                 </div>
             </div>
         </div>
@@ -7533,10 +7651,10 @@
             style="flex-direction: column; justify-content: flex-start; align-items: center; gap: 16px; display: flex; z-index: 1;">
             <div class="cta-heading"
                 style="align-self: stretch; text-align: center; color: #042F2F; font-size: 48px; font-family: Poppins; font-weight: 500; line-height: 57.60px; word-wrap: break-word">
-                Be the first to use Tillmate!</div>
+                {{ __('landing.first_use') }}</div>
             <div class="cta-description"
                 style="width: 756px; max-width: 100%; opacity: 0.75; text-align: center; color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">
-                Want a guided tour? Talk with our team.</div>
+                {{ __('landing.guided_tour') }}</div>
         </div>
 
         {{-- <!-- <div id="bookMeetingBtn" style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; cursor: pointer; z-index: 1;">
@@ -7548,7 +7666,7 @@
             <i class="fa fa-whatsapp" aria-hidden="true" style="color: white; font-size: 18px; line-height: 1;"></i>
             <div
                 style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                Join our WhatsApp Community</div>
+                {{ __('landing.hero_whatsapp') }}</div>
         </a>
     </section>
     <!-- End CTA Section -->
@@ -7560,10 +7678,10 @@
             style="width: 1240px; max-width: 100%; justify-content: space-between; align-items: center; display: flex; flex-wrap: wrap; gap: 24px;">
             <div
                 style="width: 518px; color: var(--Text-Color-Primary-Text, #111111); font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 37.40px; word-wrap: break-word">
-                Frequently Asked Questions</div>
+                {{ __('landing.faq_title') }}</div>
             <div
                 style="width: 464px; opacity: 0.75; color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; word-wrap: break-word">
-                From setup to security, here's everything you need to know before getting started.</div>
+                {{ __('landing.faq_subtitle') }}</div>
         </div>
 
         <div
@@ -7575,7 +7693,7 @@
                     style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
                     <div
                         style="flex: 1; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; line-height: 36px; word-wrap: break-word; text-align: left;">
-                        How does the free trial work?</div>
+                        {{ __('landing.faq_1_title') }}</div>
                     <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"
                         fill="none" style="flex-shrink: 0; margin-left: 16px;">
                         <path opacity="0.5"
@@ -7585,7 +7703,7 @@
                 </div>
                 <div class="faq-answer"
                     style="display: none; align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 28px; word-wrap: break-word; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EEEEEE;">
-                    You get 7 days of full access—no credit card needed.</div>
+                    {{ __('landing.faq_1_ans') }}</div>
             </div>
 
             <!-- FAQ Item 2 -->
@@ -7595,7 +7713,7 @@
                     style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
                     <div
                         style="flex: 1; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; line-height: 36px; word-wrap: break-word; text-align: left;">
-                        Do I need special hardware?</div>
+                        {{ __('landing.faq_2_title') }}</div>
                     <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"
                         fill="none" style="flex-shrink: 0; margin-left: 16px;">
                         <path opacity="0.5"
@@ -7605,7 +7723,7 @@
                 </div>
                 <div class="faq-answer"
                     style="display: none; align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 28px; word-wrap: break-word; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EEEEEE;">
-                    No. Any phone, tablet, or computer works, plus most printers and scanners.</div>
+                    {{ __('landing.faq_2_ans') }}</div>
             </div>
 
             <!-- FAQ Item 3 -->
@@ -7615,7 +7733,7 @@
                     style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
                     <div
                         style="flex: 1; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; line-height: 36px; word-wrap: break-word; text-align: left;">
-                        Can I sell digital products?</div>
+                        {{ __('landing.faq_3_title') }}</div>
                     <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"
                         fill="none" style="flex-shrink: 0; margin-left: 16px;">
                         <path opacity="0.5"
@@ -7625,7 +7743,7 @@
                 </div>
                 <div class="faq-answer"
                     style="display: none; align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 28px; word-wrap: break-word; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EEEEEE;">
-                    Yes. You can sell mobile top-ups, gift cards, and more with your own markups.</div>
+                    {{ __('landing.faq_3_ans') }}</div>
             </div>
 
             <!-- FAQ Item 4 -->
@@ -7635,7 +7753,7 @@
                     style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
                     <div
                         style="flex: 1; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; line-height: 36px; word-wrap: break-word; text-align: left;">
-                        Does Tillmate work offline?</div>
+                        {{ __('landing.faq_4_title') }}</div>
                     <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"
                         fill="none" style="flex-shrink: 0; margin-left: 16px;">
                         <path opacity="0.5"
@@ -7645,7 +7763,7 @@
                 </div>
                 <div class="faq-answer"
                     style="display: none; align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 28px; word-wrap: break-word; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EEEEEE;">
-                    Yes. You can keep selling during outages and sync once you're back online.</div>
+                    {{ __('landing.faq_4_ans') }}</div>
             </div>
 
             <!-- FAQ Item 5 -->
@@ -7655,7 +7773,7 @@
                     style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
                     <div
                         style="flex: 1; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; line-height: 36px; word-wrap: break-word; text-align: left;">
-                        Can I accept payments through Tillmate?</div>
+                        {{ __('landing.faq_5_title') }}</div>
                     <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"
                         fill="none" style="flex-shrink: 0; margin-left: 16px;">
                         <path opacity="0.5"
@@ -7665,7 +7783,7 @@
                 </div>
                 <div class="faq-answer"
                     style="display: none; align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 28px; word-wrap: break-word; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EEEEEE;">
-                    Yes. QR payments work today, with Tap-to-Pay and more options coming.</div>
+                    {{ __('landing.faq_5_ans') }}</div>
             </div>
 
             <!-- FAQ Item 6 -->
@@ -7675,7 +7793,7 @@
                     style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
                     <div
                         style="flex: 1; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; line-height: 36px; word-wrap: break-word; text-align: left;">
-                        Does Tillmate manage inventory?</div>
+                        {{ __('landing.faq_6_title') }}</div>
                     <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"
                         fill="none" style="flex-shrink: 0; margin-left: 16px;">
                         <path opacity="0.5"
@@ -7685,7 +7803,7 @@
                 </div>
                 <div class="faq-answer"
                     style="display: none; align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 28px; word-wrap: break-word; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EEEEEE;">
-                    Yes. Real-time stock tracking, low-stock alerts, and purchase orders are included.</div>
+                    {{ __('landing.faq_6_ans') }}</div>
             </div>
 
             <!-- FAQ Item 7 -->
@@ -7695,7 +7813,7 @@
                     style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
                     <div
                         style="flex: 1; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; line-height: 36px; word-wrap: break-word; text-align: left;">
-                        Can I order wholesale items inside Tillmate?</div>
+                        {{ __('landing.faq_7_title') }}</div>
                     <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"
                         fill="none" style="flex-shrink: 0; margin-left: 16px;">
                         <path opacity="0.5"
@@ -7705,7 +7823,7 @@
                 </div>
                 <div class="faq-answer"
                     style="display: none; align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 28px; word-wrap: break-word; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EEEEEE;">
-                    Yes. Browse distributors, place B2B orders, and get payouts handled through Tillmate.</div>
+                    {{ __('landing.faq_7_ans') }}</div>
             </div>
 
             <!-- FAQ Item 8 -->
@@ -7715,7 +7833,7 @@
                     style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
                     <div
                         style="flex: 1; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; line-height: 36px; word-wrap: break-word; text-align: left;">
-                        Can Tillmate help me get funding?</div>
+                        {{ __('landing.faq_8_title') }}</div>
                     <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"
                         fill="none" style="flex-shrink: 0; margin-left: 16px;">
                         <path opacity="0.5"
@@ -7725,8 +7843,7 @@
                 </div>
                 <div class="faq-answer"
                     style="display: none; align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 28px; word-wrap: break-word; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EEEEEE;">
-                    Yes. Use "Fund My Business" to share a funding link or unlock financing based on your Tillmate
-                    activity.</div>
+                    {{ __('landing.faq_8_ans') }}</div>
             </div>
 
             <!-- FAQ Item 9 -->
@@ -7736,7 +7853,7 @@
                     style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
                     <div
                         style="flex: 1; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; line-height: 36px; word-wrap: break-word; text-align: left;">
-                        Does Tillmate support multiple staff or locations?</div>
+                        {{ __('landing.faq_9_title') }}</div>
                     <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"
                         fill="none" style="flex-shrink: 0; margin-left: 16px;">
                         <path opacity="0.5"
@@ -7746,7 +7863,7 @@
                 </div>
                 <div class="faq-answer"
                     style="display: none; align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 28px; word-wrap: break-word; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EEEEEE;">
-                    Yes. Add staff with permissions and manage multiple branches with unified reporting.</div>
+                    {{ __('landing.faq_9_ans') }}</div>
             </div>
 
             <!-- FAQ Item 10 -->
@@ -7756,7 +7873,7 @@
                     style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
                     <div
                         style="flex: 1; color: var(--Text-Color-Primary-Text, #111111); font-size: 24px; font-family: Poppins; font-weight: 500; line-height: 36px; word-wrap: break-word; text-align: left;">
-                        What kind of support do you offer?</div>
+                        {{ __('landing.faq_10_title') }}</div>
                     <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"
                         fill="none" style="flex-shrink: 0; margin-left: 16px;">
                         <path opacity="0.5"
@@ -7766,7 +7883,7 @@
                 </div>
                 <div class="faq-answer"
                     style="display: none; align-self: stretch; color: #7C7C7C; font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 28px; word-wrap: break-word; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EEEEEE;">
-                    You get in-app help, WhatsApp support, and Tilly—your AI business assistant available 24/7.</div>
+                    {{ __('landing.faq_10_ans') }}</div>
             </div>
         </div>
     </section>
@@ -7779,12 +7896,12 @@
                 style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; flex-wrap: wrap;">
                 <div
                     style="flex: 1 1 0; min-width: 300px; color: #042F2F; font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 40.80px; word-wrap: break-word">
-                    Helpful Articles for You!</div>
+                    {{ __('landing.helpful_articles_title') }}</div>
                 <a href="{{url('blog')}}"
                     style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: flex; text-decoration: none; cursor: pointer;">
                     <div
                         style="color: white; font-size: 16px; font-family: Poppins; font-weight: 500; line-height: 24px; word-wrap: break-word">
-                        See More Articles</div>
+                        {{ __('landing.see_more_articles') }}</div>
                 </a>
             </div>
 
@@ -7822,7 +7939,7 @@
                                 style="padding-left: 8px; padding-right: 8px; padding-top: 4px; padding-bottom: 4px; background: white; overflow: hidden; border-radius: 50px; justify-content: center; align-items: center; gap: 7px; display: flex; text-decoration: none;">
                                 <div
                                     style="color: #111111; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 17.60px; word-wrap: break-word">
-                                    Read Articles</div>
+                                    {{ __('landing.read_articles') }}</div>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                                     <path d="M5 11.7188H19M19 11.7188L12 4.71875M19 11.7188L12 18.7188" stroke="#111111"
                                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -7847,8 +7964,7 @@
                     alt="Tillmate Logo" />
                 <div
                     style="align-self: stretch; color: #042F2F; font-size: 14px; font-family: Instrument Sans; font-weight: 400; line-height: 22.40px; word-wrap: break-word">
-                    Tillmate is the all-in-one POS and inventory system built for small businesses. Sell, track stock,
-                    and manage staff all from your phone, tablet, or computer.</div>
+                    {{ __('landing.footer_description') }}</div>
                 <div class="footer-social-icons"
                     style="justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex;">
                     <!-- Social Media Icons -->
@@ -7902,23 +8018,23 @@
                     style="flex-direction: column; justify-content: center; align-items: flex-start; gap: 24px; display: flex;">
                     <div style="justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
                         <a href="#"
-                            style="color: #1D174F; font-size: 14px; font-family: Instrument Sans; font-weight: 500; line-height: 22.40px; word-wrap: break-word; text-decoration: none;">Home</a>
+                            style="color: #1D174F; font-size: 14px; font-family: Instrument Sans; font-weight: 500; line-height: 22.40px; word-wrap: break-word; text-decoration: none;">{{ __('landing.footer_home') }}</a>
                     </div>
                     <div style="justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
                         <a href="#product"
-                            style="color: #1D174F; font-size: 14px; font-family: Instrument Sans; font-weight: 500; line-height: 22.40px; word-wrap: break-word; text-decoration: none;">Features</a>
+                            style="color: #1D174F; font-size: 14px; font-family: Instrument Sans; font-weight: 500; line-height: 22.40px; word-wrap: break-word; text-decoration: none;">{{ __('landing.footer_features') }}</a>
                     </div>
                     <div style="justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
                         <a href="#start-trial"
-                            style="color: #1D174F; font-size: 14px; font-family: Instrument Sans; font-weight: 500; line-height: 22.40px; word-wrap: break-word; text-decoration: none;">Demo</a>
+                            style="color: #1D174F; font-size: 14px; font-family: Instrument Sans; font-weight: 500; line-height: 22.40px; word-wrap: break-word; text-decoration: none;">{{ __('landing.footer_demo') }}</a>
                     </div>
                     <div style="justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
                         <a href="#customers"
-                            style="color: #1D174F; font-size: 14px; font-family: Instrument Sans; font-weight: 500; line-height: 22.40px; word-wrap: break-word; text-decoration: none;">Testimonials</a>
+                            style="color: #1D174F; font-size: 14px; font-family: Instrument Sans; font-weight: 500; line-height: 22.40px; word-wrap: break-word; text-decoration: none;">{{ __('landing.footer_testimonials') }}</a>
                     </div>
                     <div style="justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
                         <a href="#packages"
-                            style="color: #1D174F; font-size: 14px; font-family: Instrument Sans; font-weight: 500; line-height: 22.40px; word-wrap: break-word; text-decoration: none;">Pricing</a>
+                            style="color: #1D174F; font-size: 14px; font-family: Instrument Sans; font-weight: 500; line-height: 22.40px; word-wrap: break-word; text-decoration: none;">{{ __('landing.footer_pricing') }}</a>
                     </div>
                 </div>
 
@@ -7929,10 +8045,10 @@
                         style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 15px; display: flex;">
                         <div
                             style="align-self: stretch; color: #042F2F; font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 40.80px; word-wrap: break-word">
-                            Subscribe</div>
+                            {{ __('landing.footer_subscribe') }}</div>
                         <div
                             style="align-self: stretch; color: #042F2F; font-size: 16px; font-family: Instrument Sans; font-weight: 400; line-height: 24px; word-wrap: break-word">
-                            Sign up to our newsletter for feature updates an our undying love.</div>
+                            {{ __('landing.footer_subscribe_desc') }}</div>
                     </div>
                     <form class="footer-newsletter-form"
                         style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex;"
@@ -7959,15 +8075,13 @@
             style="align-self: stretch; justify-content: space-between; align-items: center; display: flex; flex-wrap: wrap; gap: 20px;">
             <div class="footer-copyright"
                 style="text-align: center; color: #042F2F; font-size: 12px; font-family: Instrument Sans; font-weight: 500; line-height: 19.20px; word-wrap: break-word">
-                © {{date('Y')}} Tillmate. All Rights Reserved.</div>
+                {{ __('landing.footer_copyright', ['year' => date('Y')]) }}</div>
             <div class="footer-bottom-links"
                 style="justify-content: flex-start; align-items: center; gap: 40px; display: flex;">
                 <a href="{{url('page/privacy-policy')}}"
-                    style="text-align: center; color: #042F2F; font-size: 12px; font-family: Instrument Sans; font-weight: 500; line-height: 19.20px; word-wrap: break-word; text-decoration: none;">Privacy
-                    policy</a>
+                    style="text-align: center; color: #042F2F; font-size: 12px; font-family: Instrument Sans; font-weight: 500; line-height: 19.20px; word-wrap: break-word; text-decoration: none;">{{ __('landing.footer_privacy') }}</a>
                 <a href="{{url('page/terms-of-service')}}"
-                    style="text-align: center; color: #042F2F; font-size: 12px; font-family: Instrument Sans; font-weight: 500; line-height: 19.20px; word-wrap: break-word; text-decoration: none;">Terms
-                    of service</a>
+                    style="text-align: center; color: #042F2F; font-size: 12px; font-family: Instrument Sans; font-weight: 500; line-height: 19.20px; word-wrap: break-word; text-decoration: none;">{{ __('landing.footer_terms') }}</a>
             </div>
         </div>
     </footer>
@@ -8277,6 +8391,24 @@
                         $('body').removeClass('mobile-menu-open');
                     }
                 });
+            });
+
+            // Language Dropdown Toggle
+            $(document).on('click', '.landing-lang-toggle', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var $dropdown = $(this).closest('.landing-lang-dropdown');
+                // Close all other dropdowns
+                $('.landing-lang-dropdown').not($dropdown).removeClass('open');
+                // Toggle this one
+                $dropdown.toggleClass('open');
+            });
+
+            // Close language dropdown when clicking outside
+            $(document).on('click', function(e) {
+                if (!$(e.target).closest('.landing-lang-dropdown').length) {
+                    $('.landing-lang-dropdown').removeClass('open');
+                }
             });
 
             // Username availability check - variables and functions
@@ -9130,7 +9262,7 @@
         });
 
         // FAQ Expand/Collapse Functionality
-        (function () {
+        document.addEventListener('DOMContentLoaded', function () {
             const faqItems = document.querySelectorAll('.faq-item');
 
             faqItems.forEach(function (item) {
@@ -9152,112 +9284,9 @@
                         answer.style.display = 'block';
                         icon.innerHTML = '<path opacity="0.5" d="M3.22178 3.22182L11 8.8L18.7781 3.22182L13.2 11L18.7781 18.7782L11 13.2L3.22178 18.7782L8.79996 11L3.22178 3.22182Z" fill="#0064EB"/>';
                     }
-                });
-            });
-        })();
-
-        // Global Image Error Handler for Tillmate Placeholder
-        document.addEventListener('error', function (event) {
-            if (event.target.tagName.toLowerCase() === 'img') {
-                const placeholder = '{{url("images/tillmate_placeholder_v2.svg")}}';
-                // Check if we already tried setting the placeholder to avoid infinite loop
-                if (event.target.src !== placeholder) {
-                    event.target.src = placeholder;
-                }
-            }
-        }, true);
-    </script>
-</body>
-
-</html>
-
-    </script>
-    <script>
-        function isNumberKey(evt) {
-            var charCode = (evt.which) ? evt.which : evt.keyCode
-            if (charCode > 31 && (charCode < 48 || charCode > 57))
-                return false;
-            return true;
-        }
-    </script>
-    @if(isset($general_setting->ga_script))
-        {!!$general_setting->ga_script!!}
-    @endif
-
-    @if(isset($general_setting->chat_script))
-        {!!$general_setting->chat_script!!}
-    @endif
-
-    @if(env('USER_VERIFIED') == 1)
-        <script>
-            $('#light-theme').on('click', function () {
-                var css = $('#switch-style').attr('href');
-                css = css.replace('dark', 'light');
-                $('#switch-style').attr("href", css);
-            })
-
-            $('#dark-theme').on('click', function () {
-                var css = $('#switch-style').attr('href');
-                css = css.replace('light', 'dark');
-                $('#switch-style').attr("href", css);
-            })
-        </script>
-    @endif
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            document.querySelectorAll('p').forEach(function (p) {
-                if (p.textContent.includes('Stock Count and Adjustment')) {
-                    p.textContent = p.textContent.replace(' and Adjustment', '');
-                }
-            });
-
-            // No sync needed - cards and table scroll together as one unit in pricing-container
-
-            // Book a Meeting/Demo button click handler
-            const bookMeetingBtn = document.getElementById('bookMeetingBtn');
-            if (bookMeetingBtn) {
-                bookMeetingBtn.addEventListener('click', function () {
-                    $('#calendlyModal').modal('show');
-                });
-            }
-
-            // Hero section Book a Demo buttons click handler
-            const bookDemoButtons = document.querySelectorAll('.book-demo-btn');
-            bookDemoButtons.forEach(function (button) {
-                button.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    $('#calendlyModal').modal('show');
                 });
             });
         });
-
-        // FAQ Expand/Collapse Functionality
-        (function () {
-            const faqItems = document.querySelectorAll('.faq-item');
-
-            faqItems.forEach(function (item) {
-                const header = item.querySelector('.faq-header');
-                const answer = item.querySelector('.faq-answer');
-                const icon = item.querySelector('.faq-icon');
-
-                if (!header || !answer || !icon) return;
-
-                header.addEventListener('click', function () {
-                    const isExpanded = answer.style.display === 'block';
-
-                    if (isExpanded) {
-                        // Collapse
-                        answer.style.display = 'none';
-                        icon.innerHTML = '<path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>';
-                    } else {
-                        // Expand
-                        answer.style.display = 'block';
-                        icon.innerHTML = '<path opacity="0.5" d="M3.22178 3.22182L11 8.8L18.7781 3.22182L13.2 11L18.7781 18.7782L11 13.2L3.22178 18.7782L8.79996 11L3.22178 3.22182Z" fill="#0064EB"/>';
-                    }
-                });
-            });
-        })();
 
         // Global Image Error Handler for Tillmate Placeholder
         document.addEventListener('error', function (event) {

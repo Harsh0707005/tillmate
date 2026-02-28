@@ -90,7 +90,18 @@ class LandingPageController extends Controller
 
     public function index()
     {
-        if(isset($_COOKIE['landing_page_language'])) {
+        if(isset($_COOKIE['language'])) {
+            // The language switcher sets this cookie with a locale code (e.g. 'en', 'es')
+            $locale_code = $_COOKIE['language'];
+            $lang = DB::table('languages')->whereRaw('LOWER(code) = ?', [strtolower($locale_code)])->where('is_active', true)->first();
+            if($lang) {
+                $lang_id = $lang->id;
+            } else {
+                $default_language = DB::table('languages')->where('is_default', true)->first();
+                $lang_id = $default_language ? $default_language->id : 1;
+            }
+        }
+        elseif(isset($_COOKIE['landing_page_language'])) {
             $lang_id = $_COOKIE['landing_page_language'];
         }
         else {
@@ -102,7 +113,7 @@ class LandingPageController extends Controller
         }
 
         $present_lang = DB::table('languages')->find($lang_id);
-        \App::setLocale($present_lang->code);
+        \App::setLocale(strtolower($present_lang->code));
 
         $general_setting =  Cache::remember('general_setting', 60*60*24*365, function () {
             return DB::table('general_settings')->latest()->first();
