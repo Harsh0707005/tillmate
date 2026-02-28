@@ -5457,7 +5457,7 @@
             <div class="businesses-header-text"
                 style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex; width: 537px;">
                 <div
-                    style="color: #042F2F; font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 1.2; letter-spacing: -0.34px; word-wrap: break-word; white-space: pre-wrap;">
+                    style="color: #042F2F; font-size: 34px; font-family: Poppins; font-weight: 500; line-height: 1.2; letter-spacing: -0.34px; word-wrap: break-word;">
                     Built for Businesses Like Yours</div>
                 <div
                     style="color: var(--Text-Color-Secondary-Text, #393939); font-size: 20px; font-family: Poppins; font-weight: 400; line-height: 30px; letter-spacing: -0.4px; opacity: 0.75; word-wrap: break-word;">
