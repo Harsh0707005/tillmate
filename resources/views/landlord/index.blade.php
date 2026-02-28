@@ -3022,6 +3022,27 @@
             color: #042F2F !important;
         }
 
+        /* Package 2 featured card: revert to white when NOT monthly */
+        .pricing-card-wrapper[data-package-id="2"].pkg2-white .pkg2-card-inner {
+            background: white !important;
+            outline: 1px white solid !important;
+        }
+        .pricing-card-wrapper[data-package-id="2"].pkg2-white .pkg2-name-badge {
+            background: #EEEEEE !important;
+        }
+        .pricing-card-wrapper[data-package-id="2"].pkg2-white .pkg2-name-text {
+            color: #042F2F !important;
+        }
+        .pricing-card-wrapper[data-package-id="2"].pkg2-white .pkg2-popular {
+            display: none !important;
+        }
+        .pricing-card-wrapper[data-package-id="2"].pkg2-white .pkg2-price {
+            color: #042F2F !important;
+        }
+        .pricing-card-wrapper[data-package-id="2"].pkg2-white .pkg2-desc {
+            color: #042F2F !important;
+        }
+
         /* Smooth scrolling for anchor links */
         html {
             scroll-behavior: smooth;
@@ -6320,27 +6341,27 @@
                                                     <div class="pricing-card-wrapper" data-package-id="{{ $package->id }}"
                                                         data-free="{{ $package->is_free_trial ? 1 : 0 }}"
                                                         style="width: 270px; height: 197px; position: relative; overflow: hidden; border-radius: 20px; border: 1px solid transparent; cursor: pointer; transition: all 0.3s ease;">
-                                                        @if($is_plus)
-                                                            <!-- Plus Plan - Vibrant Blue Background -->
-                                                            <div
-                                                                style="width: 270px; padding: 32px; left: 0px; top: 0px; position: absolute; background: #0064EB; border-radius: 20px; outline: 1px rgba(255,255,255,0.2) solid; outline-offset: -1px; backdrop-filter: blur(36px); flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex;">
+                                                        @if($is_plus || $package->id == 2)
+                                                            <!-- Plus/Featured Plan - Vibrant Background -->
+                                                            <div class="pkg-card-inner {{ $package->id == 2 ? 'pkg2-card-inner' : '' }}"
+                                                                style="width: 270px; padding: 32px; left: 0px; top: 0px; position: absolute; background: {{ $package->id == 2 ? 'linear-gradient(135deg, #059669, #10B981)' : '#0064EB' }}; border-radius: 20px; outline: 1px rgba(255,255,255,0.2) solid; outline-offset: -1px; backdrop-filter: blur(36px); flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 0px; display: flex;">
                                                                 <div
                                                                     style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex">
                                                                     <div style="display: flex; flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap;">
-                                                                        <div
+                                                                        <div class="{{ $package->id == 2 ? 'pkg2-name-badge' : '' }}"
                                                                             style="padding-left: 12px; padding-right: 12px; padding-top: 6px; padding-bottom: 6px; background: rgba(255,255,255,0.2); border-radius: 26px; justify-content: center; align-items: center; gap: 10px; display: inline-flex">
-                                                                            <div
+                                                                            <div class="{{ $package->id == 2 ? 'pkg2-name-text' : '' }}"
                                                                                 style="color: #FFFFFF; font-size: 12px; font-family: Instrument Sans; font-weight: 500; line-height: 19.20px; word-wrap: break-word">
                                                                                 {{ $package->name }}</div>
                                                                         </div>
-                                                                        <div
+                                                                        <div class="{{ $package->id == 2 ? 'pkg2-popular' : '' }}"
                                                                             style="padding-left: 12px; padding-right: 12px; padding-top: 6px; padding-bottom: 6px; background: #C3F427; border-radius: 26px; justify-content: center; align-items: center; gap: 10px; display: inline-flex">
                                                                             <div
                                                                                 style="color: #042F2F; font-size: 12px; font-family: Instrument Sans; font-weight: 600; line-height: 19.20px; word-wrap: break-word">
                                                                                 Most Popular</div>
                                                                         </div>
                                                                     </div>
-                                                                    <div
+                                                                    <div class="{{ $package->id == 2 ? 'pkg2-price' : '' }}"
                                                                         style="align-self: stretch; color: #FFFFFF; font-size: 28px; font-family: Poppins; font-weight: 500; line-height: 33.60px; word-wrap: break-word">
                                                                         <span class="currency-code">$</span> <span class="package-price"
                                                                             data-weekly="{{ $package->weekly_fee ?? '' }}"
@@ -6348,7 +6369,7 @@
                                                                             data-yearly="{{ $package->yearly_fee }}">{{ $package->monthly_fee }}/month</span>
                                                                     </div>
                                                                 </div>
-                                                                <div
+                                                                <div class="{{ $package->id == 2 ? 'pkg2-desc' : '' }}"
                                                                     style="align-self: stretch; color: rgba(255,255,255,0.85); font-size: 14px; font-family: Instrument Sans; font-weight: 400; line-height: 22.40px; word-wrap: break-word">
                                                                     {{ $package->description ?? 'The ideal choice for expanding retailers looking to manage multiple branches and a growing team with ease.' }}
                                                                 </div>
@@ -6356,7 +6377,7 @@
                                                         @else
                                                             <!-- Basic/Premium Plan - Light Background -->
                                                             <div
-                                                                style="width: 270px; padding: 32px; left: 0px; top: 0px; position: absolute; background: white; border-radius: 20px; outline: 1px white solid; outline-offset: -1px; backdrop-filter: blur(36px); flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex;">
+                                                                style="width: 270px; padding: 32px; left: 0px; top: 0px; position: absolute; background: white; border-radius: 20px; outline: 1px white solid; outline-offset: -1px; backdrop-filter: blur(36px); flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 0px; display: flex;">
                                                                 <div
                                                                     style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex">
                                                                     <div
@@ -8509,6 +8530,7 @@
             $("#weekly-tab").on('click', function () {
                 $('input[name=subscription_type]').val('weekly');
                 updatePricingTabs($(this));
+                $('.pricing-card-wrapper[data-package-id="2"]').addClass('pkg2-white');
 
                 $(".package-price").each(function () {
                     var weeklyPrice = $(this).data('weekly');
@@ -8516,7 +8538,6 @@
                         var plan = weeklyPrice + '/week';
                         $(this).html(plan);
                     } else {
-                        // Fall back to monthly if weekly not available
                         var plan = $(this).data('monthly') + '/month';
                         $(this).html(plan);
                     }
@@ -8526,6 +8547,7 @@
             $("#yearly-tab").on('click', function () {
                 $('input[name=subscription_type]').val('yearly');
                 updatePricingTabs($(this));
+                $('.pricing-card-wrapper[data-package-id="2"]').addClass('pkg2-white');
 
                 $(".package-price").each(function () {
                     var plan = $(this).data('yearly') + '/year';
@@ -8536,6 +8558,7 @@
             $("#monthly-tab").on('click', function () {
                 $('input[name=subscription_type]').val('monthly');
                 updatePricingTabs($(this));
+                $('.pricing-card-wrapper[data-package-id="2"]').removeClass('pkg2-white');
 
                 $(".package-price").each(function () {
                     var plan = $(this).data('monthly') + '/month';
@@ -9044,6 +9067,122 @@
                 } else {
                     // Hide all mobile images
                     $('.feature-mobile-image').hide();
+                    // Show desktop image container
+                    $('#feature-image-container').show();
+                }
+            }
+
+            // Initialize on page load
+            initMobileImages();
+
+            // Handle window resize
+            $(window).on('resize', function () {
+                initMobileImages();
+            });
+
+        })(jQuery);
+    </script>
+    <script>
+        function isNumberKey(evt) {
+            var charCode = (evt.which) ? evt.which : evt.keyCode
+            if (charCode > 31 && (charCode < 48 || charCode > 57))
+                return false;
+            return true;
+        }
+    </script>
+    @if(isset($general_setting->ga_script))
+        {!!$general_setting->ga_script!!}
+    @endif
+
+    @if(isset($general_setting->chat_script))
+        {!!$general_setting->chat_script!!}
+    @endif
+
+    @if(env('USER_VERIFIED') == 1)
+        <script>
+            $('#light-theme').on('click', function () {
+                var css = $('#switch-style').attr('href');
+                css = css.replace('dark', 'light');
+                $('#switch-style').attr("href", css);
+            })
+
+            $('#dark-theme').on('click', function () {
+                var css = $('#switch-style').attr('href');
+                css = css.replace('light', 'dark');
+                $('#switch-style').attr("href", css);
+            })
+        </script>
+    @endif
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('p').forEach(function (p) {
+                if (p.textContent.includes('Stock Count and Adjustment')) {
+                    p.textContent = p.textContent.replace(' and Adjustment', '');
+                }
+            });
+
+            // No sync needed - cards and table scroll together as one unit in pricing-container
+
+            // Book a Meeting/Demo button click handler
+            const bookMeetingBtn = document.getElementById('bookMeetingBtn');
+            if (bookMeetingBtn) {
+                bookMeetingBtn.addEventListener('click', function () {
+                    $('#calendlyModal').modal('show');
+                });
+            }
+
+            // Hero section Book a Demo buttons click handler
+            const bookDemoButtons = document.querySelectorAll('.book-demo-btn');
+            bookDemoButtons.forEach(function (button) {
+                button.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    $('#calendlyModal').modal('show');
+                });
+            });
+        });
+
+        // FAQ Expand/Collapse Functionality
+        (function () {
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(function (item) {
+                const header = item.querySelector('.faq-header');
+                const answer = item.querySelector('.faq-answer');
+                const icon = item.querySelector('.faq-icon');
+
+                if (!header || !answer || !icon) return;
+
+                header.addEventListener('click', function () {
+                    const isExpanded = answer.style.display === 'block';
+
+                    if (isExpanded) {
+                        // Collapse
+                        answer.style.display = 'none';
+                        icon.innerHTML = '<path opacity="0.5" d="M11 0L12.5556 9.44437L22 11L12.5556 12.5556L11 22L9.44437 12.5556L0 11L9.44437 9.44437L11 0Z" fill="#0064EB"/>';
+                    } else {
+                        // Expand
+                        answer.style.display = 'block';
+                        icon.innerHTML = '<path opacity="0.5" d="M3.22178 3.22182L11 8.8L18.7781 3.22182L13.2 11L18.7781 18.7782L11 13.2L3.22178 18.7782L8.79996 11L3.22178 3.22182Z" fill="#0064EB"/>';
+                    }
+                });
+            });
+        })();
+
+        // Global Image Error Handler for Tillmate Placeholder
+        document.addEventListener('error', function (event) {
+            if (event.target.tagName.toLowerCase() === 'img') {
+                const placeholder = '{{url("images/tillmate_placeholder_v2.svg")}}';
+                // Check if we already tried setting the placeholder to avoid infinite loop
+                if (event.target.src !== placeholder) {
+                    event.target.src = placeholder;
+                }
+            }
+        }, true);
+    </script>
+</body>
+
+</html>
                     // Show desktop image container
                     $('#feature-image-container').show();
                 }
