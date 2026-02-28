@@ -31,6 +31,7 @@ class SaleDetails extends Mailable
     public function build()
     {
         $sale_data = $this->data;
-        return $this->view('backend.mail.sale_details',compact('sale_data'))->subject('Sale Details');
+        $general_setting = $sale_data['general_setting'] ?? null;
+        return $this->view('backend.mail.sale_details', compact('sale_data', 'general_setting'))->subject('Sale Details');
     }
 }

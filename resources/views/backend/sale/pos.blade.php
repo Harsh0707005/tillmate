@@ -6872,6 +6872,22 @@ body, html {
                                         Print Receipt
                                     </span>
                                 </button>
+                                <button type="button" id="email-receipt-btn" class="btn" style="display: flex; height: 44px; padding: 0 20px; justify-content: center; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset; cursor: pointer;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none" style="width: 18px; height: 18px; flex-shrink: 0;">
+                                        <path d="M2.5 5.83333C2.5 5.39131 2.67559 4.96738 2.98816 4.65482C3.30072 4.34226 3.72464 4.16667 4.16667 4.16667H15.8333C16.2754 4.16667 16.6993 4.34226 17.0118 4.65482C17.3244 4.96738 17.5 5.39131 17.5 5.83333V14.1667C17.5 14.6087 17.3244 15.0326 17.0118 15.3452C16.6993 15.6577 16.2754 15.8333 15.8333 15.8333H4.16667C3.72464 15.8333 3.30072 15.6577 2.98816 15.3452C2.67559 15.0326 2.5 14.6087 2.5 14.1667V5.83333Z" stroke="#364153" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M2.5 5.83333L10 10.8333L17.5 5.83333" stroke="#364153" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <span id="email-receipt-btn-text" style="color: var(--Greyscale-900, #030712); text-align: center; font-family: Geist, sans-serif; font-size: 15px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.15px;">
+                                        Email Receipt
+                                    </span>
+                                </button>
+                                <!-- Inline email input (shown when no email on file) -->
+                                <div id="email-receipt-input-row" style="display: none; width: 100%; gap: 8px; align-items: center; flex-direction: row; flex-wrap: nowrap;">
+                                    <input type="email" id="email-receipt-manual-input" placeholder="Enter email address" style="flex: 1; height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--Greyscale-200, #D1D5DC); font-family: Geist, sans-serif; font-size: 14px; outline: none; min-width: 0;" />
+                                    <button type="button" id="email-receipt-send-btn" style="height: 40px; padding: 0 16px; border-radius: 8px; border: none; background: var(--Primary-500---Base, #2D71F8); color: #fff; font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; flex-shrink: 0;">Send</button>
+                                </div>
+                                <!-- Email receipt feedback message -->
+                                <div id="email-receipt-feedback" style="display: none; width: 100%; padding: 8px 12px; border-radius: 8px; font-family: Geist, sans-serif; font-size: 13px; font-weight: 500; text-align: center;"></div>
                                 <button type="button" id="new-order-btn" class="btn" style="display: flex; height: 44px; padding: 0 20px; justify-content: center; align-items: center; gap: 8px; align-self: stretch; border-radius: 10px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset; cursor: pointer;">
                                     <span style="color: var(--Greyscale-900, #030712); text-align: center; font-family: Geist, sans-serif; font-size: 15px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.15px;">
                                         New Order
@@ -12255,8 +12271,8 @@ $(document).ready(function(){
                 @else
                 if ($('input[name="sale_status"]').val() == 1) {
                 @endif
-                    // Store sale ID for printing
-                    var saleId = response;
+                    // Store sale ID for printing (response may be a JSON object or a plain integer)
+                    var saleId = (response && typeof response === 'object' && response.sale_id) ? response.sale_id : response;
                     window.lastSaleId = saleId;
 
                     // Get order details
@@ -13478,6 +13494,86 @@ $(document).ready(function() {
         }
     });
     
+    // Actually send the receipt to a confirmed email address
+    function sendReceiptEmail(email) {
+        if (!window.lastSaleId || !email) return;
+
+        var $sendBtn = $('#email-receipt-send-btn');
+        var $feedback = $('#email-receipt-feedback');
+
+        $sendBtn.prop('disabled', true).text('Sending...');
+        $feedback.hide();
+
+        $.ajax({
+            type: 'POST',
+            url: '{{route("sale.sendmail")}}',
+            data: {
+                _token: $('meta[name="csrf-token"]').attr('content'),
+                sale_id: window.lastSaleId,
+                email: email
+            },
+            success: function(response) {
+                $('#email-receipt-input-row').hide();
+                $feedback.css({ 'background': '#ECFDF3', 'color': '#027A48' })
+                    .text(response.success_message || 'Receipt sent successfully.').show();
+            },
+            error: function(xhr) {
+                var msg = 'Failed to send email.';
+                if (xhr.responseJSON && xhr.responseJSON.error_message) {
+                    msg = xhr.responseJSON.error_message;
+                }
+                $feedback.css({ 'background': '#FEF3F2', 'color': '#B42318' }).text(msg).show();
+            },
+            complete: function() {
+                $sendBtn.prop('disabled', false).text('Send');
+            }
+        });
+    }
+
+    // Email Receipt button: show blank input immediately, no auto-send
+    $(document).on('click', '#email-receipt-btn', function() {
+        if (!window.lastSaleId) return;
+
+        var $inputRow = $('#email-receipt-input-row');
+        var $input = $('#email-receipt-manual-input');
+
+        if ($inputRow.is(':visible')) {
+            $input.focus();
+            return;
+        }
+
+        $input.val('');
+        $inputRow.css('display', 'flex');
+        $input.focus();
+    });
+
+    // Send button inside email input row
+    $(document).on('click', '#email-receipt-send-btn', function() {
+        var email = $('#email-receipt-manual-input').val().trim();
+        if (!email) {
+            $('#email-receipt-manual-input').focus();
+            return;
+        }
+        sendReceiptEmail(email);
+    });
+
+    // Allow pressing Enter in the email input
+    $(document).on('keydown', '#email-receipt-manual-input', function(e) {
+        if (e.key === 'Enter') {
+            $('#email-receipt-send-btn').trigger('click');
+        }
+    });
+
+    // Reset email receipt state when success modal is hidden
+    $(document).on('hidden.bs.modal', '#order-success-modal', function() {
+        $('#email-receipt-feedback').hide();
+        $('#email-receipt-input-row').hide();
+        $('#email-receipt-manual-input').val('');
+        $('#email-receipt-btn-text').text('Email Receipt');
+        $('#email-receipt-btn').prop('disabled', false);
+        $('#email-receipt-send-btn').prop('disabled', false).text('Send');
+    });
+
     // Cash Register Details
     $('#register-details-btn-modern').on('click', function() {
         $('#register-details-btn').trigger('click');

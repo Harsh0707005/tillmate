@@ -1247,23 +1247,44 @@ class SaleController extends Controller
 
     public function sendMail(Request $request)
     {
+        $isAjax = $request->ajax() || $request->wantsJson();
         $data = $request->all();
         $lims_sale_data = Sale::find($data['sale_id']);
-        
+
         if(!$lims_sale_data) {
+            if($isAjax) return response()->json(['error_message' => 'Sale not found.'], 422);
             return $this->setErrorMessage('Sale not found.');
         }
         
         $lims_product_sale_data = Product_Sale::where('sale_id', $data['sale_id'])->get();
         $lims_customer_data = Customer::find($lims_sale_data->customer_id);
-        
-        // Get tenant's mail settings
-        $mail_setting = MailSetting::latest()->first();
+
+        // check_only: just return the customer's email without sending
+        if (!empty($data['check_only'])) {
+            $customerEmail = ($lims_customer_data && $lims_customer_data->email) ? $lims_customer_data->email : null;
+            return response()->json(['customer_email' => $customerEmail]);
+        }
+
+        // Try landlord mail settings first, fall back to tenant settings
+        $mail_setting = null;
+        if(config('database.connections.saleprosaas_landlord')) {
+            $landlord_mail = DB::connection('saleprosaas_landlord')->table('mail_settings')->latest()->first();
+            if($landlord_mail) {
+                $mail_setting = new MailSetting();
+                foreach (['driver','host','port','from_address','from_name','username','password','encryption'] as $field) {
+                    $mail_setting->$field = $landlord_mail->$field;
+                }
+            }
+        }
+        if(!$mail_setting) {
+            $mail_setting = MailSetting::latest()->first();
+        }
 
         if(!$mail_setting) {
+            if($isAjax) return response()->json(['error_message' => 'Please setup mail credentials first.'], 422);
             return $this->setErrorMessage('Please Setup Your Mail Credentials First.');
         }
-        
+
         // Determine email address: use provided email if given, otherwise use customer email
         $email = null;
         if(!empty($data['email']) && filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
@@ -1271,8 +1292,9 @@ class SaleController extends Controller
         } elseif($lims_customer_data && $lims_customer_data->email) {
             $email = $lims_customer_data->email;
         }
-        
+
         if(!$email) {
+            if($isAjax) return response()->json(['error_message' => 'No email address on file for this customer.'], 422);
             return $this->setErrorMessage('No email address available. Please provide an email address or ensure the customer has an email.');
         }
         
@@ -1328,15 +1350,20 @@ class SaleController extends Controller
             $mail_data['total'][$key] = $product_sale_data->qty;
         }
         
+        // Pass general_setting explicitly — View::share is skipped for AJAX requests
+        $mail_data['general_setting'] = DB::table('general_settings')->latest()->first();
+
         // Set mail configuration using tenant's mail settings
         $this->setMailInfo($mail_setting);
-        
+
         try{
             Mail::to($mail_data['email'])->send(new SaleDetails($mail_data));
+            if($isAjax) return response()->json(['success_message' => 'Receipt sent to ' . $email]);
             return $this->setSuccessMessage('Mail sent successfully to ' . $email);
         }
         catch(\Exception $e){
             \Log::error('Email sending failed: ' . $e->getMessage());
+            if($isAjax) return response()->json(['error_message' => 'Failed to send email. Please check mail settings.'], 500);
             return $this->setErrorMessage('Failed to send email. Please check your mail settings. Error: ' . $e->getMessage());
         }
     }
