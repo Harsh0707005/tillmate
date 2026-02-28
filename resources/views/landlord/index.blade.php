@@ -3485,7 +3485,7 @@
                             <div
                                 style="width: 48px; height: 48px; background: #E8E4F7; overflow: hidden; border-radius: 999px; flex-shrink: 0;">
                                 <img style="width: 48px; height: 48px; object-fit: cover;"
-                                    src="https://placehold.co/48x48" />
+                                    src="/images/Michelle.png" />
                             </div>
                             <div>
                                 <div
@@ -3564,7 +3564,7 @@
                             <div
                                 style="width: 48px; height: 48px; background: #E8E4F7; overflow: hidden; border-radius: 999px; flex-shrink: 0;">
                                 <img style="width: 48px; height: 48px; object-fit: cover;"
-                                    src="https://placehold.co/48x48" />
+                                    src="/images/Karim.png" />
                             </div>
                             <div>
                                 <div
@@ -3644,7 +3644,7 @@
                             <div
                                 style="width: 48px; height: 48px; background: #E8E4F7; overflow: hidden; border-radius: 999px; flex-shrink: 0;">
                                 <img style="width: 48px; height: 48px; object-fit: cover;"
-                                    src="https://placehold.co/48x48" />
+                                    src="/images/wizrepair.jpg" />
                             </div>
                             <div>
                                 <div
