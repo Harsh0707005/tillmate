@@ -9183,20 +9183,7 @@
 </body>
 
 </html>
-                    // Show desktop image container
-                    $('#feature-image-container').show();
-                }
-            }
 
-            // Initialize on page load
-            initMobileImages();
-
-            // Handle window resize
-            $(window).on('resize', function () {
-                initMobileImages();
-            });
-
-        })(jQuery);
     </script>
     <script>
         function isNumberKey(evt) {
