@@ -13,6 +13,7 @@ return [
     'hero_title' => 'Gestiona Tu Negocio de Forma Inteligente',
     'hero_description' => 'Tillmate unifica POS, pagos, inventario, productos digitales y soporte con IA en un solo sistema operativo para pequeñas y medianas empresas en el Caribe y Centroamérica.',
     'hero_start_trial' => 'Comienza Tu Prueba Gratis',
+    'try_now' => 'Pruébalo ahora',
     'hero_whatsapp' => 'Únete a nuestra comunidad de WhatsApp',
 
     // Features Section

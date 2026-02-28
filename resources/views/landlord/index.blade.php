@@ -3292,7 +3292,7 @@
                         </ul>
                     </div>
                     <a class="button style2" href="#packages"
-                        style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; border: none; cursor: pointer; text-decoration: none; color: white; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px;">{{trans('file.Try Now')}}</a>
+                        style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; border: none; cursor: pointer; text-decoration: none; color: white; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px;">{{ __('landing.try_now') }}</a>
                 </div>
             </div>
         </div>
@@ -3330,7 +3330,7 @@
                     </a>
                 </div>
                 <a class="button style2 mobile-nav-link" href="#packages"
-                    style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; border: none; cursor: pointer; text-decoration: none; color: white; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px; margin-top: 8px;">{{trans('file.Try Now')}}</a>
+                    style="padding-left: 32px; padding-right: 32px; padding-top: 16px; padding-bottom: 16px; background: #0064EB; border-radius: 16px; outline: 1px white solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; border: none; cursor: pointer; text-decoration: none; color: white; font-family: Poppins; font-size: 16px; font-style: normal; font-weight: 500; line-height: 24px; margin-top: 8px;">{{ __('landing.try_now') }}</a>
             </div>
         </nav>
     </header>

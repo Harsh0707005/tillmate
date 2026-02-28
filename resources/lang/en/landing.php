@@ -13,6 +13,7 @@ return [
     'hero_title' => 'Run Your Shop Smarter',
     'hero_description' => 'Tillmate unifies POS, payments, inventory, digital products, and AI support into one operating system for small and growing businesses across the Caribbean + Central America.',
     'hero_start_trial' => 'Start Your Free Trial',
+    'try_now' => 'Try Now',
     'hero_whatsapp' => 'Join our WhatsApp Community',
 
     // Features Section
