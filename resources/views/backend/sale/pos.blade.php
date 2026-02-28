@@ -8087,19 +8087,7 @@ $(document).ready(function(){
     });
 
     ////Start the code is for SaleproSaas///
-    @if(config('database.connections.saleprosaas_landlord'))
-        numberOfInvoice = <?php echo json_encode($numberOfInvoice)?>;
-        $.ajax({
-            type: 'GET',
-            async: false,
-            url: '{{route("package.fetchData", $general_setting->package_id)}}',
-            success: function(data) {
-                if(data['number_of_invoice'] > 0 && data['number_of_invoice'] <= numberOfInvoice) {
-                    location.href = "{{route('sales.index')}}";
-                }
-            }
-        });
-    @endif
+    // Invoice limit check disabled - no limit enforced for now
     ////End the code is for SaleproSaas///
 
     ///NOT NEEDED - Check///
