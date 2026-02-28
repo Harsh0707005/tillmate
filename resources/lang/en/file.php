@@ -1241,4 +1241,20 @@ return [
     "Passwords do not match!" => "Passwords do not match!",
     "Last Login at" => "Last Login at",
     "Free" => "Free",
+
+    // Landlord sidebar additions
+    "Frontend"          => "Frontend",
+    "Batches"           => "Batches",
+    "Tenant Coupons"    => "Tenant Coupons",
+    "Marketplace"       => "Marketplace",
+    "Categories"        => "Categories",
+    "Subcategories"     => "Subcategories",
+    "Brands"            => "Brands",
+    "Distributors"      => "Distributors",
+    "Products"          => "Products",
+    "Orders"            => "Orders",
+    "Support Portal"    => "Support Portal",
+    "Mails"             => "Mails",
+    "Templates"         => "Templates",
+    "Help Center"       => "Help Center",
 ];

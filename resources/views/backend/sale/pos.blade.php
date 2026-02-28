@@ -4719,7 +4719,7 @@ body, html {
                                         <div class="spinner-border text-primary" role="status">
                                             <span class="sr-only">Loading...</span>
                                         </div>
-                                        <p class="mt-2">{{__('db.Loading Mobile Topups')}}...</p>
+                                        <p class="mt-2">Loading Mobile Topups...</p>
                                     </div>
                                     <div class="ppn-topups-content d-none">
                                         <!-- Mobile Topups will be loaded here -->
@@ -4730,7 +4730,7 @@ body, html {
                                         <div class="spinner-border text-primary" role="status">
                                             <span class="sr-only">Loading...</span>
                                         </div>
-                                        <p class="mt-2">{{__('db.Loading Gift Cards')}}...</p>
+                                        <p class="mt-2">Loading Gift Cards...</p>
                                     </div>
                                     <div class="ppn-giftcards-content d-none">
                                         <!-- Gift Cards will be loaded here -->

@@ -148,23 +148,23 @@
         </span>
         <ul id="side-main-menu" class="side-menu list-unstyled">
             <li><a href="{{route('superadmin.dashboard')}}"> <i class="dripicons-meter"></i><span>{{ __('file.dashboard') }}</span></a></li>
-            <li><a target="_blank" href="{{url('/')}}"> <i class="dripicons-monitor"></i><span>Frontend</span></a></li>
+            <li><a target="_blank" href="{{url('/')}}"> <i class="dripicons-monitor"></i><span>{{trans('file.Frontend')}}</span></a></li>
             <li><a href="#client" aria-expanded="faalse" data-toggle="collapse"> <i class="dripicons-list"></i><span>{{trans('file.Client')}}</span><span></a>
                 <ul id="client" class="collapse list-unstyled ">
                     <li id="client-list-menu"><a href="{{route('clients.index')}}">{{trans('file.Client List')}}</a></li>
                 </ul>
             </li>
             <li><a href="{{route('payments.index')}}"><i class="dripicons-card"></i> {{trans('file.Payments')}}</a></li>
-            <li><a href="{{ route('superadmin.batches.index') }}"><i class="dripicons-archive"></i> Batches</a></li>
-            <li><a href="{{route('coupon.index')}}"><i class="dripicons-card"></i>Tenant Coupons</a></li>
-            <li><a href="#marketplace" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-store"></i><span>Marketplace</span><span></a>
+            <li><a href="{{ route('superadmin.batches.index') }}"><i class="dripicons-archive"></i> {{trans('file.Batches')}}</a></li>
+            <li><a href="{{route('coupon.index')}}"><i class="dripicons-card"></i>{{trans('file.Tenant Coupons')}}</a></li>
+            <li><a href="#marketplace" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-store"></i><span>{{trans('file.Marketplace')}}</span><span></a>
                 <ul id="marketplace" class="collapse list-unstyled ">
-                    <li id="marketplace-categories-menu"><a href="{{route('superadmin.marketplace.categories.index')}}">Categories</a></li>
-                    <li id="marketplace-subcategories-menu"><a href="{{route('superadmin.marketplace.subcategories.index')}}">Subcategories</a></li>
-                    <li id="marketplace-brands-menu"><a href="{{route('superadmin.marketplace.brands.index')}}">Brands</a></li>
-                    <li id="marketplace-distributors-menu"><a href="{{route('superadmin.marketplace.distributors.index')}}">Distributors</a></li>
-                    <li id="marketplace-products-menu"><a href="{{route('superadmin.marketplace.products.index')}}">Products</a></li>
-                    <li id="marketplace-orders-menu"><a href="{{route('superadmin.marketplace.orders.index')}}">Orders</a></li>
+                    <li id="marketplace-categories-menu"><a href="{{route('superadmin.marketplace.categories.index')}}">{{trans('file.Categories')}}</a></li>
+                    <li id="marketplace-subcategories-menu"><a href="{{route('superadmin.marketplace.subcategories.index')}}">{{trans('file.Subcategories')}}</a></li>
+                    <li id="marketplace-brands-menu"><a href="{{route('superadmin.marketplace.brands.index')}}">{{trans('file.Brands')}}</a></li>
+                    <li id="marketplace-distributors-menu"><a href="{{route('superadmin.marketplace.distributors.index')}}">{{trans('file.Distributors')}}</a></li>
+                    <li id="marketplace-products-menu"><a href="{{route('superadmin.marketplace.products.index')}}">{{trans('file.Products')}}</a></li>
+                    <li id="marketplace-orders-menu"><a href="{{route('superadmin.marketplace.orders.index')}}">{{trans('file.Orders')}}</a></li>
                 </ul>
             </li>
             <li><a href="#package" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-archive"></i><span>{{trans('file.Package')}}</span><span></a>
@@ -187,17 +187,17 @@
                     <li id="cms-social-menu"><a href="{{url('superadmin/social-section')}}">{{trans('file.Social Section')}}</a></li>
                 </ul>
             </li>
-            <li><a href="{{url('superadmin/support')}}"><i class="dripicons-ticket"></i>Support Portal</a></li>
+            <li><a href="{{url('superadmin/support')}}"><i class="dripicons-ticket"></i>{{trans('file.Support Portal')}}</a></li>
             <li><a href="{{route('superadminGeneralSetting')}}"><i class="dripicons-gear"></i> {{trans('file.settings')}}</a></li>
-            <li><a href="#mails" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-mail"></i><span>Mails</span><span></a>
+            <li><a href="#mails" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-mail"></i><span>{{trans('file.Mails')}}</span><span></a>
                 <ul id="mails" class="collapse list-unstyled ">
-                    <li id="mail-templates-menu"><a href="{{route('superadmin.email_templates.index')}}">Templates</a></li>
-                    <li id="mail-settings-menu"><a href="{{route('superadminMailSetting')}}">Settings</a></li>
+                    <li id="mail-templates-menu"><a href="{{route('superadmin.email_templates.index')}}">{{trans('file.Templates')}}</a></li>
+                    <li id="mail-settings-menu"><a href="{{route('superadminMailSetting')}}">{{trans('file.settings')}}</a></li>
                 </ul>
             </li>
             <!-- <li><a href="{{url('superadmin/addon-list')}}"><i class="dripicons-flag"></i> {{trans('file.Addons')}}</a></li> -->
             @if(Auth::user()->role_id != 5)
-            <li><a target="_blank" href="https://www.notion.so/20ce6c72156e808c9cedd32f40e11807?v=20ce6c72156e8007b29d000cf7e770cc"> <i class="dripicons-information"></i><span>Help Center</span></a></li>
+            <li><a target="_blank" href="https://www.notion.so/20ce6c72156e808c9cedd32f40e11807?v=20ce6c72156e8007b29d000cf7e770cc"> <i class="dripicons-information"></i><span>{{trans('file.Help Center')}}</span></a></li>
             @endif
         </ul>
       </nav>
@@ -212,59 +212,14 @@
             <ul class="nav-menu list-unstyled d-flex flex-md-row align-items-md-center">
             <li class="nav-item"><a id="switch-theme" data-toggle="tooltip" title="{{trans('file.Switch Theme')}}"><i class="dripicons-brightness-max"></i></a></li>
             <li class="nav-item"><a id="btnFullscreen" data-toggle="tooltip" title="{{trans('file.Full Screen')}}"><i class="dripicons-expand"></i></a></li>
-            <li class="nav-item d-none">
-                    <a rel="nofollow" title="{{trans('file.language')}}" data-toggle="tooltip" class="nav-link dropdown-item"><i class="dripicons-web"></i></a>
+            <li class="nav-item">
+                    <a rel="nofollow" title="{{trans('file.language')}}" data-toggle="tooltip" class="nav-link dropdown-item"><i class="dripicons-web"></i> <span>{{ Config::get('app.locale') == 'es' ? 'Español' : 'English' }}</span> <i class="fa fa-angle-down"></i></a>
                     <ul class="right-sidebar">
                         <li>
-                        <a href="{{ url('language_switch/en') }}" class="btn btn-link"> English</a>
+                        <a href="{{ url('language_switch/en') }}" class="btn btn-link{{ Config::get('app.locale') == 'en' ? ' font-weight-bold' : '' }}"> English</a>
                         </li>
                         <li>
-                        <a href="{{ url('language_switch/es') }}" class="btn btn-link"> Español</a>
-                        </li>
-                        <li>
-                        <a href="{{ url('language_switch/ar') }}" class="btn btn-link"> عربى</a>
-                        </li>
-                        <li>
-                        <a href="{{ url('language_switch/s_chinese') }}" class="btn btn-link">中国人</a>
-                        </li>
-                        <li>
-                        <a href="{{ url('language_switch/t_chinese') }}" class="btn btn-link">中國人</a>
-                        </li>
-                        <li>
-                        <a href="{{ url('language_switch/pt_BR') }}" class="btn btn-link"> Portuguese</a>
-                        </li>
-                        <li>
-                        <a href="{{ url('language_switch/fr') }}" class="btn btn-link"> Français</a>
-                        </li>
-                        <li>
-                        <a href="{{ url('language_switch/de') }}" class="btn btn-link"> Deutsche</a>
-                        </li>
-                        <li>
-                        <a href="{{ url('language_switch/id') }}" class="btn btn-link"> Malay</a>
-                        </li>
-                        <li>
-                        <a href="{{ url('language_switch/hi') }}" class="btn btn-link"> हिंदी</a>
-                        </li>
-                        <li>
-                        <a href="{{ url('language_switch/vi') }}" class="btn btn-link"> Tiếng Việt</a>
-                        </li>
-                        <li>
-                        <a href="{{ url('language_switch/ru') }}" class="btn btn-link"> русский</a>
-                        </li>
-                        <li>
-                        <a href="{{ url('language_switch/bg') }}" class="btn btn-link"> български</a>
-                        </li>
-                        <li>
-                        <a href="{{ url('language_switch/tr') }}" class="btn btn-link"> Türk</a>
-                        </li>
-                        <li>
-                        <a href="{{ url('language_switch/it') }}" class="btn btn-link"> Italiano</a>
-                        </li>
-                        <li>
-                        <a href="{{ url('language_switch/nl') }}" class="btn btn-link"> Nederlands</a>
-                        </li>
-                        <li>
-                        <a href="{{ url('language_switch/lao') }}" class="btn btn-link"> Lao</a>
+                        <a href="{{ url('language_switch/es') }}" class="btn btn-link{{ Config::get('app.locale') == 'es' ? ' font-weight-bold' : '' }}"> Español</a>
                         </li>
                     </ul>
             </li>

@@ -604,5 +604,21 @@ return [
 	"This product has IMEI or Serial numbers" => "Este producto tiene IMEI o números de serie",
 	"IMEI or Serial Numbers" => "IMEI o números de serie",
 	"RTL Layout" => "Diseño RTL",
+
+    // Landlord sidebar additions
+    "Frontend"          => "Frontend",
+    "Batches"           => "Lotes",
+    "Tenant Coupons"    => "Cupones de Inquilinos",
+    "Marketplace"       => "Mercado",
+    "Categories"        => "Categorías",
+    "Subcategories"     => "Subcategorías",
+    "Brands"            => "Marcas",
+    "Distributors"      => "Distribuidores",
+    "Products"          => "Productos",
+    "Orders"            => "Pedidos",
+    "Support Portal"    => "Portal de Soporte",
+    "Mails"             => "Correos",
+    "Templates"         => "Plantillas",
+    "Help Center"       => "Centro de Ayuda",
 ];
 ?>

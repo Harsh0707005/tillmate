@@ -127,6 +127,7 @@ Route::view('/privacy-policy', 'landlord.privacy-policy')->name('privacy-policy'
 //language routes
 Route::controller(landlord\LanguageController::class)->group(function () {
     Route::get('switch-landing-page-language/{lang_id}', 'switchLandingPageLanguage');
+    Route::get('language_switch/{locale}', 'switchLanguage');
 });
 
 

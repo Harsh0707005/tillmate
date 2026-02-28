@@ -191,7 +191,7 @@
                     <li id="adjustment-create-menu"><a href="{{route('qty_adjustment.create')}}">{{__('db.Add Adjustment')}}</a></li>
                   @endif
                   @if($stock_count_active)
-                    <li id="stock-count-menu"><a href="{{route('stock-count.index')}}">{{__('db.Stock Count')}}</a></li>
+                    <li id="stock-count-menu"><a href="{{route('stock-count.index')}}">{{__('custom.Stock Count')}}</a></li>
                   @endif
                 </ul>
               </li>
@@ -646,14 +646,14 @@
                         ['role_id', $role->id] ])->first();
               ?>
               @if($profit_loss_active || $best_seller_active || $warehouse_report_active || $warehouse_stock_report_active || $product_report_active || $daily_sale_active || $monthly_sale_active || $daily_purchase_active || $monthly_purchase_active || $purchase_report_active || $sale_report_active || $payment_report_active || $product_qty_alert_active || $user_report_active || $customer_report_active || $supplier_report_active || $due_report_active)
-              <li><a href="#report" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-document-remove"></i><span>{{__('db.Reports')}}</span></a>
+              <li><a href="#report" aria-expanded="false" data-toggle="collapse"> <i class="dripicons-document-remove"></i><span>{{__('custom.Reports')}}</span></a>
                 <ul id="report" class="collapse list-unstyled ">
                   @if($profit_loss_active)
                   <li id="profit-loss-report-menu">
                     {!! Form::open(['route' => 'report.profitLoss', 'method' => 'post', 'id' => 'profitLoss-report-form']) !!}
                     <input type="hidden" name="start_date" value="{{date('Y-m').'-'.'01'}}" />
                     <input type="hidden" name="end_date" value="{{date('Y-m-d')}}" />
-                    <a id="profitLoss-link" href="">{{__('db.Summary Report')}}</a>
+                    <a id="profitLoss-link" href="">{{__('custom.Summary Report')}}</a>
                     {!! Form::close() !!}
                   </li>
                   @endif
@@ -668,7 +668,7 @@
                     <input type="hidden" name="start_date" value="{{date('Y-m').'-'.'01'}}" />
                     <input type="hidden" name="end_date" value="{{date('Y-m-d')}}" />
                     <input type="hidden" name="warehouse_id" value="0" />
-                    <a id="report-link" href="">{{__('db.Product Report')}}</a>
+                    <a id="report-link" href="">{{__('custom.Product Report')}}</a>
                     {!! Form::close() !!}
                   </li>
                   @endif
@@ -707,7 +707,7 @@
                     {!! Form::open(['route' => 'report.paymentByDate', 'method' => 'post', 'id' => 'payment-report-form']) !!}
                     <input type="hidden" name="start_date" value="{{date('Y-m').'-'.'01'}}" />
                     <input type="hidden" name="end_date" value="{{date('Y-m-d')}}" />
-                    <a id="payment-report-link" href="">{{__('db.Payment Report')}}</a>
+                    <a id="payment-report-link" href="">{{__('custom.Payment Report')}}</a>
                     {!! Form::close() !!}
                   </li>
                   @endif
@@ -743,12 +743,12 @@
                   @endif
                   @if($customer_report_active)
                   <li id="customer-report-menu">
-                    <a id="customer-report-link" href="">{{__('db.Customer Report')}}</a>
+                    <a id="customer-report-link" href="">{{__('custom.Customer Report')}}</a>
                   </li>
                   @endif
                   @if($supplier_report_active)
                   <li id="supplier-report-menu">
-                    <a id="supplier-report-link" href="">{{__('db.Supplier Report')}}</a>
+                    <a id="supplier-report-link" href="">{{__('custom.Supplier Report')}}</a>
                   </li>
                   @endif
                   @if($due_report_active)
@@ -858,7 +858,7 @@
                       ])->first();
                   ?>
                   @if($role->id <= 2)
-                  <li id="role-menu"><a href="{{route('role.index')}}">{{__('db.Role Permission')}}</a></li>
+                  <li id="role-menu"><a href="{{route('role.index')}}">{{__('custom.Role Permission')}}</a></li>
                   @endif
                   @if($send_notification_permission_active)
                   <li id="notification-menu">
@@ -888,7 +888,7 @@
                   <li id="create-sms-menu"><a href="{{route('setting.createSms')}}">{{__('db.Create SMS')}}</a></li>
                   @endif
                   @if($backup_database_permission_active)
-                  <li><a href="{{route('setting.backup')}}">{{__('db.Backup Database')}}</a></li>
+                  <li><a href="{{route('setting.backup')}}">{{__('custom.Backup Database')}}</a></li>
                   @endif
                   @if($general_setting_permission_active)
                   <li id="general-setting-menu"><a href="{{route('setting.general')}}">{{__('db.General Setting')}}</a></li>
@@ -996,6 +996,13 @@
                             </li>
                         @endif
                     @endif
+                </li>
+                <li class="nav-item">
+                  <a rel="nofollow" data-toggle="tooltip" class="nav-link dropdown-item"><i class="dripicons-web"></i> <span>{{ Config::get('app.locale') == 'es' ? 'Español' : 'English' }}</span> <i class="fa fa-angle-down"></i></a>
+                  <ul class="right-sidebar">
+                      <li><a href="{{ url('language_switch_locale/en') }}" class="btn btn-link{{ Config::get('app.locale') == 'en' ? ' font-weight-bold' : '' }}"> English</a></li>
+                      <li><a href="{{ url('language_switch_locale/es') }}" class="btn btn-link{{ Config::get('app.locale') == 'es' ? ' font-weight-bold' : '' }}"> Español</a></li>
+                  </ul>
                 </li>
                 <li class="nav-item">
                   <a rel="nofollow" data-toggle="tooltip" class="nav-link dropdown-item"><i class="dripicons-user"></i> <span>{{ucfirst(Auth::user()->name)}}</span> <i class="fa fa-angle-down"></i>
@@ -1213,7 +1220,7 @@
                         <div class="col-md-6 form-group">
                             <label> {{__('db.Type')}}</label>
                             <select class="form-control selectpicker" name="type">
-                                <option value="0">{{__('db.All')}}</option>
+                                <option value="0">{{__('custom.All')}}</option>
                                 <option value="1">{{__('db.Debit')}}</option>
                                 <option value="2">{{__('db.Credit')}}</option>
                             </select>
@@ -1314,7 +1321,7 @@
         <div role="document" class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 id="exampleModalLabel" class="modal-title">{{__('db.Customer Report')}}</h5>
+                    <h5 id="exampleModalLabel" class="modal-title">{{__('custom.Customer Report')}}</h5>
                     <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
                 </div>
                 <div class="modal-body">
@@ -1350,7 +1357,7 @@
         <div role="document" class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 id="exampleModalLabel" class="modal-title">{{__('db.Supplier Report')}}</h5>
+                    <h5 id="exampleModalLabel" class="modal-title">{{__('custom.Supplier Report')}}</h5>
                     <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
                 </div>
                 <div class="modal-body">

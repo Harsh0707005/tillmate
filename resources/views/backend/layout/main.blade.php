@@ -1270,9 +1270,9 @@
     <div id="trialBanner" class="trial-banner" style="background: #F4DFB2; box-sizing: border-box; display: flex; gap: 4px; align-items: center; justify-content: center; padding: 12px 16px; width: 100%; border-radius: 0; position: relative; z-index: 1000;">
         <div style="opacity: 0; width: 20px; height: 20px; flex-shrink: 0;"></div>
         <p style="flex: 1 0 0; font-family: 'Geist', 'Geist Sans Variable', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 500; line-height: 1.2; text-align: center; font-size: 18px; color: #707070; letter-spacing: -0.36px; margin: 0;">
-            <span>{{ $trialDaysRemaining }} {{ $trialDaysRemaining == 1 ? 'day' : 'days' }} left in your trial! </span>
-            <a href="{{ route('setting.account') }}?tab=subscriptions" style="color: #2d71f8; text-decoration: none; cursor: pointer;">Set up payment</a>
-            <span> now to ensure uninterrupted access</span>
+            <span>{{ $trialDaysRemaining }} {{ $trialDaysRemaining == 1 ? __('custom.day') : __('custom.days') }} {{__('custom.left in your trial!')}} </span>
+            <a href="{{ route('setting.account') }}?tab=subscriptions" style="color: #2d71f8; text-decoration: none; cursor: pointer;">{{__('custom.Set up payment')}}</a>
+            <span> {{__('custom.now to ensure uninterrupted access')}}</span>
         </p>
         <button type="button" onclick="dismissTrialBanner()" style="background: none; border: none; cursor: pointer; width: 20px; height: 20px; flex-shrink: 0; padding: 0; display: flex; align-items: center; justify-content: center;">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1299,7 +1299,7 @@
             <span style="font-size: 14px; font-weight: 600; color: #030712;">{{$general_setting->site_title}}</span>
             @endif
           </a>
-          <span class="ml-3" style="font-size: 16px; font-weight: 500; color: #030712;">Overview</span>
+          <span class="ml-3" style="font-size: 16px; font-weight: 500; color: #030712;">{{__('custom.Overview')}}</span>
         </div>
 
         <ul class="nav-menu list-unstyled d-flex flex-md-row align-items-md-center">
@@ -1406,7 +1406,7 @@
             
             <div class="dropdown">
               <a href="#" data-toggle="dropdown" aria-expanded="false">
-                Add New
+                {{__('custom.Add New')}}
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" style="margin-left: 4px;">
                   <path d="M8 10.2668L4 6.26683L4.93333 5.3335L8 8.40016L11.0667 5.3335L12 6.26683L8 10.2668Z" fill="#FEF7FF"/>
                 </svg>
@@ -1493,6 +1493,17 @@
             </ul>
           </div>
             
+            <li class="nav-item dropdown">
+              <a rel="nofollow" data-toggle="dropdown" style="background: transparent; border: none; width: auto; padding: 0 8px; color: #030712;">
+                <i class="dripicons-web" style="margin-right: 4px;"></i>
+                <span>{{ Config::get('app.locale') == 'es' ? 'Español' : 'English' }}</span>
+                <i class="fa fa-angle-down" style="margin-left: 4px;"></i>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-right">
+                <li><a href="{{ url('language_switch_locale/en') }}"{{ Config::get('app.locale') == 'en' ? ' style="font-weight:bold;"' : '' }}> English</a></li>
+                <li><a href="{{ url('language_switch_locale/es') }}"{{ Config::get('app.locale') == 'es' ? ' style="font-weight:bold;"' : '' }}> Español</a></li>
+              </ul>
+            </li>
             <li class="nav-item dropdown">
               <a rel="nofollow" data-toggle="dropdown" style="background: transparent; border: none; width: auto; padding: 0 8px; color: #030712;">
                 <i class="dripicons-user" style="margin-right: 8px;"></i>

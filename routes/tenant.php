@@ -257,6 +257,7 @@ Route::group(['middleware' => ['web', InitializeTenancyByDomain::class, PreventA
 
 
         Route::get('language_switch/{id}', [LanguageController::class, 'switchLanguage']);
+        Route::get('language_switch_locale/{locale}', [LanguageController::class, 'switchLanguageByLocale']);
 
         Route::resource('role', RoleController::class);
         Route::controller(RoleController::class)->group(function () {

@@ -1160,12 +1160,10 @@
             <div
                 style="background: white; border: 2px solid #fcc; padding: 40px; border-radius: 12px; max-width: 600px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
                 <div style="font-size: 48px; margin-bottom: 20px;">⏰</div>
-                <h2 style="color: #c00; margin: 0 0 15px 0; font-size: 28px;">Your Trial Has Expired</h2>
-                <p style="color: #666; font-size: 18px; margin: 0 0 25px 0; line-height: 1.6;">Your free trial period has ended.
-                    To continue using Tillmate and access all features, please set up a subscription.</p>
+                <h2 style="color: #c00; margin: 0 0 15px 0; font-size: 28px;">{{__('custom.Your Trial Has Expired')}}</h2>
+                <p style="color: #666; font-size: 18px; margin: 0 0 25px 0; line-height: 1.6;">{{__('custom.Your free trial period has ended. To continue using Tillmate and access all features, please set up a subscription.')}}</p>
                 <a href="{{ route('setting.account') }}?tab=subscriptions&expired=1"
-                    style="display: inline-block; background: #2d71f8; color: white; padding: 14px 32px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 16px; transition: background 0.3s;">Set
-                    Up Subscription</a>
+                    style="display: inline-block; background: #2d71f8; color: white; padding: 14px 32px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 16px; transition: background 0.3s;">{{__('custom.Set Up Subscription')}}</a>
             </div>
         </div>
     @else
@@ -1200,10 +1198,10 @@
                             <div style="flex: 1 1 0; min-width: 300px; display: flex; flex-direction: column; gap: 8px;">
                                 <div
                                     style="color: black; font-size: 28px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 33.60px;">
-                                    Welcome back, {{ explode(' ', Auth::user()->name)[0] }}!
+                                    {{__('custom.Welcome back,')}} {{ explode(' ', Auth::user()->name)[0] }}!
                                 </div>
                                 <div style="color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500;">
-                                    Let's take a moment to assess the current state of your business
+                                    {{__('custom.Let\'s take a moment to assess the current state of your business')}}
                                 </div>
                             </div>
                             <div style="width: 300px; min-width: 250px; position: relative;">
@@ -1221,7 +1219,7 @@
                                     </svg>
                                     <div id="timeframe-display"
                                         style="flex: 1; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 400;">
-                                        Last 7 days
+                                        {{__('custom.Last 7 days')}}
                                     </div>
                                     <i class="fa fa-chevron-down" style="width: 24px; height: 24px; color: #030712;"></i>
                                 </div>
@@ -1229,15 +1227,15 @@
                                     style="display: none; position: absolute; top: 100%; left: 0; right: 0; margin-top: 4px; background: white; border-radius: 10px; outline: 1px #E5E7EB solid; box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1); z-index: 1000; overflow: hidden;">
                                     <div class="timeframe-option" data-days="7"
                                         style="padding: 12px 16px; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 400; cursor: pointer; border-bottom: 1px solid #F5F5F5; transition: background-color 0.2s;">
-                                        Last 7 days
+                                        {{__('custom.Last 7 days')}}
                                     </div>
                                     <div class="timeframe-option" data-days="30"
                                         style="padding: 12px 16px; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 400; cursor: pointer; border-bottom: 1px solid #F5F5F5; transition: background-color 0.2s;">
-                                        Last 30 days
+                                        {{__('custom.Last 30 days')}}
                                     </div>
                                     <div class="timeframe-option" data-days="all"
                                         style="padding: 12px 16px; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 400; cursor: pointer; transition: background-color 0.2s;">
-                                        All time
+                                        {{__('custom.All time')}}
                                     </div>
                                 </div>
                                 <style>
@@ -1268,17 +1266,17 @@
                                 <div style="flex: 1;">
                                     <div
                                         style="color: white; font-size: 24px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 28.8px; margin-bottom: 4px;">
-                                        Quick-start your store setup process
+                                        {{__('custom.Quick-start your store setup process')}}
                                     </div>
                                     <div
                                         style="color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 20px;">
-                                        Follow these actionable steps to get your store up and running
+                                        {{__('custom.Follow these actionable steps to get your store up and running')}}
                                     </div>
                                 </div>
                                 <div style="display: flex; gap: 8px; align-items: center;">
                                     <a href="javascript:void(0);" onclick="dontShowTutorial()"
                                         style="height: 40px; padding: 0 20px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: underline; cursor: pointer;">
-                                        Don't show me this tutorial again
+                                        {{__('custom.Don\'t show me this tutorial again')}}
                                     </a>
                                     <button id="toggleTutorialBtn" onclick="toggleQuickSetup()"
                                         style="height: 40px; padding: 0 20px; background: white; border: 1px solid #E5E7EB; border-radius: 10px; color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; cursor: pointer; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset;">
@@ -1322,11 +1320,11 @@
                                             <div>
                                                 <div
                                                     style="color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 19.2px; margin-bottom: 4px;">
-                                                    Setup Your Store and POS
+                                                    {{__('custom.Setup Your Store and POS')}}
                                                 </div>
                                                 <div
                                                     style="color: #707070; font-size: 13px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 18px;">
-                                                    You're just 3 steps away from launching your POS dashboard
+                                                    {{__('custom.You\'re just 3 steps away from launching your POS dashboard')}}
                                                 </div>
                                             </div>
                                         </div>
@@ -1413,17 +1411,17 @@
                                             </div>
                                             <div
                                                 style="color: #161924; font-size: 15px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 18px;">
-                                                Add Your First Product
+                                                {{__('custom.Add Your First Product')}}
                                             </div>
                                             <div
                                                 style="color: #707070; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 16px;">
-                                                Add the main items you sell so you can start using the POS
+                                                {{__('custom.Add the main items you sell so you can start using the POS')}}
                                             </div>
                                         </div>
                                         @if(isset($hasProducts) && $hasProducts)
                                             <div
                                                 style="height: 34px; padding: 0 14px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
-                                                Completed
+                                                {{__('custom.Completed')}}
                                             </div>
                                         @elseif(isset($companyNameFilled) && $companyNameFilled)
                                             <a href="{{ url('products') }}"
@@ -1433,7 +1431,7 @@
                                         @else
                                             <div
                                                 style="height: 34px; padding: 0 14px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
-                                                Finish Setup to Continue
+                                                {{__('custom.Finish Setup to Continue')}}
                                             </div>
                                         @endif
                                     </div>
@@ -1480,17 +1478,17 @@
                                             </div>
                                             <div
                                                 style="color: #161924; font-size: 15px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 18px;">
-                                                Add Opening Stock
+                                                {{__('custom.Add Opening Stock')}}
                                             </div>
                                             <div
                                                 style="color: #707070; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 16px;">
-                                                Record current quantities so stock and reports stay accurate
+                                                {{__('custom.Record current quantities so stock and reports stay accurate')}}
                                             </div>
                                         </div>
                                         @if(isset($hasStock) && $hasStock)
                                             <div
                                                 style="height: 34px; padding: 0 14px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
-                                                Completed
+                                                {{__('custom.Completed')}}
                                             </div>
                                         @elseif(isset($companyNameFilled) && $companyNameFilled)
                                             <a href="{{ route('purchases.index') }}"
@@ -1500,7 +1498,7 @@
                                         @else
                                             <div
                                                 style="height: 34px; padding: 0 14px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
-                                                Finish Setup to Continue
+                                                {{__('custom.Finish Setup to Continue')}}
                                             </div>
                                         @endif
                                     </div>
@@ -1561,17 +1559,17 @@
                                             </div>
                                             <div
                                                 style="color: #161924; font-size: 15px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 18px;">
-                                                Add Staff Member
+                                                {{__('custom.Add Staff Member')}}
                                             </div>
                                             <div
                                                 style="color: #707070; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 16px;">
-                                                Give each staff member their own PIN, role for security, and tracking
+                                                {{__('custom.Give each staff member their own PIN, role for security, and tracking')}}
                                             </div>
                                         </div>
                                         @if(isset($hasStaff) && $hasStaff)
                                             <div
                                                 style="height: 34px; padding: 0 14px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
-                                                Completed
+                                                {{__('custom.Completed')}}
                                             </div>
                                         @elseif(isset($companyNameFilled) && $companyNameFilled)
                                             <a href="{{ url('user') }}"
@@ -1581,7 +1579,7 @@
                                         @else
                                             <div
                                                 style="height: 34px; padding: 0 14px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
-                                                Finish Setup to Continue
+                                                {{__('custom.Finish Setup to Continue')}}
                                             </div>
                                         @endif
                                     </div>
@@ -1610,17 +1608,17 @@
                                             </div>
                                             <div
                                                 style="color: #161924; font-size: 15px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 18px;">
-                                                Integrate Tools (Optional)
+                                                {{__('custom.Integrate Tools (Optional)')}}
                                             </div>
                                             <div
                                                 style="color: #707070; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 16px;">
-                                                Connect payments and accounting to reduce manual work
+                                                {{__('custom.Connect payments and accounting to reduce manual work')}}
                                             </div>
                                         </div>
                                         @if(isset($hasIntegrations) && $hasIntegrations)
                                             <div
                                                 style="height: 34px; padding: 0 14px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
-                                                Completed
+                                                {{__('custom.Completed')}}
                                             </div>
                                         @elseif(isset($companyNameFilled) && $companyNameFilled)
                                             <a href="{{ url('addon-list') }}"
@@ -1630,7 +1628,7 @@
                                         @else
                                             <div
                                                 style="height: 34px; padding: 0 14px; background: #D1D5DC; border-radius: 10px; color: white; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.6;">
-                                                Finish Setup to Continue
+                                                {{__('custom.Finish Setup to Continue')}}
                                             </div>
                                         @endif
                                     </div>
@@ -1647,11 +1645,11 @@
                             style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; flex: 1 1 0; min-width: 200px;">
                             <h3 class="welcome-heading"
                                 style="color: #030712; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 28px; font-weight: 500; line-height: 1.2; letter-spacing: -0.56px; margin: 0; text-transform: capitalize;">
-                                Welcome back, {{ explode(' ', Auth::user()->name)[0] }}!
+                                {{__('custom.Welcome back,')}} {{ explode(' ', Auth::user()->name)[0] }}!
                             </h3>
                             <div class="welcome-subtitle"
                                 style="color: #707070; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-size: 16px; font-weight: 500; line-height: normal; letter-spacing: -0.16px; margin: 0;">
-                                Let's take a moment to assess the current state of your business
+                                {{__('custom.Let\'s take a moment to assess the current state of your business')}}
                             </div>
                         </div>
 
@@ -1664,7 +1662,7 @@
                                     style="color: white; font-size: 16px; line-height: 1;"></i>
                                 <span
                                     style="color: white; font-size: 14px; font-family: 'Geist Sans Variable', 'Geist Sans', 'Geist', sans-serif; font-weight: 500; line-height: 20px; word-wrap: break-word;">
-                                    Join our Whatsapp Community</span>
+                                    {{__('custom.Join our Whatsapp Community')}}</span>
                             </a>
                         </div>
 
@@ -1811,7 +1809,7 @@
                         <div class="col-6 col-lg-3 dashboard-card-col" style="display: flex; padding: 0 8px 8px 8px;">
                             <div class="wrapper count-title" style="flex: 1; min-height: 100px;">
                                 <div class="metric-header">
-                                    <div class="name"><strong style="color:#161924">Today's Sales</strong></div>
+                                    <div class="name"><strong style="color:#161924">{{__('custom.Today\'s Sales')}}</strong></div>
                                 </div>
                                 <div class="count-number todays-sales-data" style="color:#0D141D;">
                                     ${{number_format((float) ($todays_sales ?? 0), $general_setting->decimal, '.', ',')}}
@@ -1821,7 +1819,7 @@
                         <div class="col-6 col-lg-3 dashboard-card-col" style="display: flex; padding: 0 8px 8px 8px;">
                             <div class="wrapper count-title" style="flex: 1; min-height: 100px;">
                                 <div class="metric-header">
-                                    <div class="name"><strong style="color:#161924">MTD Sales</strong></div>
+                                    <div class="name"><strong style="color:#161924">{{__('custom.MTD Sales')}}</strong></div>
                                 </div>
                                 <div class="count-number mtd-sales-data" style="color:#0D141D;">
                                     ${{number_format((float) ($mtd_sales ?? 0), $general_setting->decimal, '.', ',')}}
@@ -1831,7 +1829,7 @@
                         <div class="col-6 col-lg-3 dashboard-card-col" style="display: flex; padding: 0 8px 8px 8px;">
                             <div class="wrapper count-title" style="flex: 1; min-height: 100px;">
                                 <div class="metric-header">
-                                    <div class="name"><strong style="color:#161924">Wallet Balance</strong></div>
+                                    <div class="name"><strong style="color:#161924">{{__('custom.Wallet Balance')}}</strong></div>
                                 </div>
                                 <div class="count-number wallet-balance-data" style="color:#0D141D;">
                                     ${{number_format((float) ($wallet_balance ?? 0), $general_setting->decimal, '.', ',')}}
@@ -1841,7 +1839,7 @@
                         <div class="col-6 col-lg-3 dashboard-card-col" style="display: flex; padding: 0 8px 8px 8px;">
                             <div class="wrapper count-title" style="flex: 1; min-height: 100px;">
                                 <div class="metric-header">
-                                    <div class="name"><strong style="color:#161924">Total Expenses</strong></div>
+                                    <div class="name"><strong style="color:#161924">{{__('custom.Total Expenses')}}</strong></div>
                                 </div>
                                 <div class="count-number expense-data" style="color:#0D141D;">
                                     ${{number_format((float) $expense, $general_setting->decimal, '.', ',')}}
@@ -1851,7 +1849,7 @@
                         <div class="col-6 col-lg-3 dashboard-card-col" style="display: flex; padding: 0 8px 8px 8px;">
                             <div class="wrapper count-title" style="flex: 1; min-height: 100px;">
                                 <div class="metric-header">
-                                    <div class="name"><strong style="color:#161924">Net Profit</strong></div>
+                                    <div class="name"><strong style="color:#161924">{{__('custom.Net Profit')}}</strong></div>
                                 </div>
                                 <div class="count-number profit-data" style="color:#0D141D;">
                                     ${{number_format((float) $profit, $general_setting->decimal, '.', ',')}}
@@ -1861,7 +1859,7 @@
                         <div class="col-6 col-lg-3 dashboard-card-col" style="display: flex; padding: 0 8px 8px 8px;">
                             <div class="wrapper count-title" style="flex: 1; min-height: 100px;">
                                 <div class="metric-header">
-                                    <div class="name"><strong style="color:#161924">Stock Value</strong></div>
+                                    <div class="name"><strong style="color:#161924">{{__('custom.Stock Value')}}</strong></div>
                                 </div>
                                 <div class="count-number stock-value-data" style="color:#0D141D;">
                                     ${{number_format((float) ($stock_value ?? 0), $general_setting->decimal, '.', ',')}}
@@ -1871,7 +1869,7 @@
                         <div class="col-6 col-lg-3 dashboard-card-col" style="display: flex; padding: 0 8px 8px 8px;">
                             <div class="wrapper count-title" style="flex: 1; min-height: 100px;">
                                 <div class="metric-header">
-                                    <div class="name"><strong style="color:#161924">Stock Count</strong></div>
+                                    <div class="name"><strong style="color:#161924">{{__('custom.Stock Count')}}</strong></div>
                                 </div>
                                 <div class="count-number stock-count-data" style="color:#0D141D;">
                                     {{number_format((float) ($stock_count ?? 0), 0, '.', ',')}}
@@ -1881,7 +1879,7 @@
                         <div class="col-6 col-lg-3 dashboard-card-col" style="display: flex; padding: 0 8px 8px 8px;">
                             <div class="wrapper count-title" style="flex: 1; min-height: 100px;">
                                 <div class="metric-header">
-                                    <div class="name"><strong style="color:#161924">Out of Stock SKU</strong></div>
+                                    <div class="name"><strong style="color:#161924">{{__('custom.Out of Stock SKU')}}</strong></div>
                                 </div>
                                 <div class="count-number out-of-stock-count-data" style="color:#0D141D;">
                                     {{number_format((float) ($out_of_stock_count ?? 0), 0, '.', ',')}} SKUs
@@ -1902,7 +1900,7 @@
                                             Sales Channel</div>
                                         <div class="timeframe-label"
                                             style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">
-                                            Last 7 days</div>
+                                            {{__('custom.Last 7 days')}}</div>
                                         <button type="button"
                                             style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px solid #E5E7EB; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex; border: none; cursor: pointer;">
                                             <!-- <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word;">See Details</div> -->
@@ -1926,7 +1924,7 @@
                                                 style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
                                                 <div
                                                     style="text-align: center; color: #161924; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">
-                                                    Retail</div>
+                                                    {{__('custom.Retail')}}</div>
                                                 <div
                                                     style="text-align: center; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word;">
                                                     ${{number_format((float) ($pos_sales ?? 0), $general_setting->decimal, '.', ',')}}
@@ -1947,7 +1945,7 @@
                                                 style="align-self: stretch; justify-content: space-between; align-items: center; display: flex;">
                                                 <div
                                                     style="text-align: center; color: #161924; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">
-                                                    Digital Items</div>
+                                                    {{__('custom.Digital Items')}}</div>
                                                 <div
                                                     style="text-align: center; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word;">
                                                     ${{number_format((float) ($digital_items_sales ?? 0), $general_setting->decimal, '.', ',')}}
@@ -2020,10 +2018,10 @@
                                 style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
                                 <div
                                     style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">
-                                    Payment Methods</div>
+                                    {{__('custom.Payment Methods')}}</div>
                                 <div class="timeframe-label"
                                     style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">
-                                    Last 7 days</div>
+                                    {{__('custom.Last 7 days')}}</div>
                                 <div
                                     style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex;">
                                     <!-- <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word;">See Details</div> -->
@@ -2039,7 +2037,7 @@
                                         style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.10); overflow: hidden; border-radius: 6px; outline: 1px #F5F5F5 solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 2px; display: flex; cursor: pointer; transition: all 0.2s;">
                                         <div
                                             style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">
-                                            All</div>
+                                            {{__('custom.All')}}</div>
                                     </div>
                                     <div id="pm-tab-retail" onclick="switchPaymentMethodTab('retail')"
                                         style="flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; opacity: 0.80; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 2px; display: flex; cursor: pointer; transition: all 0.2s;">
@@ -2047,7 +2045,7 @@
                                             style="align-self: stretch; padding-left: 4px; padding-right: 4px; justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
                                             <div
                                                 style="color: #303030; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">
-                                                Retail</div>
+                                                {{__('custom.Retail')}}</div>
                                         </div>
                                     </div>
                                     <div id="pm-tab-digital" onclick="switchPaymentMethodTab('digital')"
@@ -2056,7 +2054,7 @@
                                             style="flex: 1 1 0; align-self: stretch; padding-left: 4px; padding-right: 4px; justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
                                             <div
                                                 style="flex: 1 1 0; text-align: center; color: #303030; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">
-                                                Digital</div>
+                                                {{__('custom.Digital')}}</div>
                                         </div>
                                     </div>
                                 </div>
@@ -2083,7 +2081,7 @@
                                         <div id="pm-transactions-count"
                                             style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 24px; word-wrap: break-word;">
                                             {{number_format((float) ($combined_payment_methods_transactions ?? $total_payment_methods_transactions ?? 0), 0, '.', ',')}}
-                                            transactions</div>
+                                            {{__('custom.transactions')}}</div>
                                     </div>
 
                                     <!-- Progress Bar -->
@@ -2141,7 +2139,7 @@
                                                 </div>
                                                 <div
                                                     style="align-self: stretch; color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word;">
-                                                    Cash</div>
+                                                    {{__('custom.Cash')}}</div>
                                             </div>
                                         </div>
 
@@ -2199,7 +2197,7 @@
                                                 </div>
                                                 <div
                                                     style="align-self: stretch; color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 18px; word-wrap: break-word;">
-                                                    Cards</div>
+                                                    {{__('custom.Cards')}}</div>
                                             </div>
                                         </div>
 
@@ -2251,10 +2249,10 @@
                                 style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex;">
                                 <div
                                     style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">
-                                    Sales Summary</div>
+                                    {{__('custom.Sales Summary')}}</div>
                                 <div class="timeframe-label"
                                     style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">
-                                    Last 7 days</div>
+                                    {{__('custom.Last 7 days')}}</div>
                                 <div
                                     style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex;">
                                     <!-- <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word;">See Details</div> -->
@@ -2278,7 +2276,7 @@
                                             style="align-self: stretch; padding-left: 4px; padding-right: 4px; justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
                                             <div
                                                 style="color: #303030; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">
-                                                Digital Items</div>
+                                                {{__('custom.Digital Items')}}</div>
                                         </div>
                                     </div>
                                     <div id="ss-tab-combined" onclick="switchSalesSummaryTab('combined')"
@@ -2287,7 +2285,7 @@
                                             style="flex: 1 1 0; align-self: stretch; padding-left: 4px; padding-right: 4px; justify-content: flex-start; align-items: center; gap: 8px; display: flex;">
                                             <div
                                                 style="flex: 1 1 0; text-align: center; color: #303030; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word;">
-                                                Combined</div>
+                                                {{__('custom.Combined')}}</div>
                                         </div>
                                     </div>
                                 </div>
@@ -2305,7 +2303,7 @@
                                             style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex;">
                                             <div
                                                 style="flex: 1 1 0; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">
-                                                Sales</div>
+                                                {{__('custom.Sales')}}</div>
                                         </div>
                                         <div id="ss-sales"
                                             style="align-self: stretch; color: #030712; font-size: 28px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 33.60px; word-wrap: break-word;">
@@ -2323,7 +2321,7 @@
                                                 style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex;">
                                                 <div
                                                     style="flex: 1 1 0; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">
-                                                    Transactions</div>
+                                                    {{__('custom.Transactions')}}</div>
                                             </div>
                                             <div id="ss-transactions"
                                                 style="align-self: stretch; color: #030712; font-size: 28px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 33.60px; word-wrap: break-word;">
@@ -2337,7 +2335,7 @@
                                                 style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex;">
                                                 <div
                                                     style="flex: 1 1 0; color: #161924; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">
-                                                    Net Profit</div>
+                                                    {{__('custom.Net Profit')}}</div>
                                             </div>
                                             <div id="ss-margin"
                                                 style="align-self: stretch; color: #030712; font-size: 28px; font-family: 'Geist', sans-serif; font-weight: 600; line-height: 33.60px; word-wrap: break-word;">
@@ -2363,13 +2361,13 @@
                                         style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex;">
                                         <div
                                             style="color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">
-                                            Cashflow Chart</div>
+                                            {{__('custom.Cashflow Chart')}}</div>
                                         <div style="position: relative;">
                                             <div id="cashflow-timeframe-dropdown"
                                                 style="height: 36px; padding-left: 16px; padding-right: 12px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 8px; outline: 1px #E5E7EB solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 8px; display: flex; cursor: pointer;">
                                                 <div id="cashflow-timeframe-display" class="timeframe-label"
                                                     style="text-align: center; color: #030712; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; word-wrap: break-word;">
-                                                    Last 7 days</div>
+                                                    {{__('custom.Last 7 days')}}</div>
                                                 <div style="width: 16px; height: 16px; position: relative;">
                                                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
                                                         xmlns="http://www.w3.org/2000/svg"
@@ -2383,15 +2381,15 @@
                                                 style="display: none; position: absolute; top: 100%; right: 0; margin-top: 4px; background: white; border-radius: 10px; outline: 1px #E5E7EB solid; box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1); z-index: 1000; overflow: hidden; min-width: 150px;">
                                                 <div class="cashflow-timeframe-option" data-days="7"
                                                     style="padding: 12px 16px; color: #030712; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 400; cursor: pointer; border-bottom: 1px solid #F5F5F5; transition: background-color 0.2s;">
-                                                    Last 7 days
+                                                    {{__('custom.Last 7 days')}}
                                                 </div>
                                                 <div class="cashflow-timeframe-option" data-days="30"
                                                     style="padding: 12px 16px; color: #030712; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 400; cursor: pointer; border-bottom: 1px solid #F5F5F5; transition: background-color 0.2s;">
-                                                    Last 30 days
+                                                    {{__('custom.Last 30 days')}}
                                                 </div>
                                                 <div class="cashflow-timeframe-option" data-days="all"
                                                     style="padding: 12px 16px; color: #030712; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 400; cursor: pointer; transition: background-color 0.2s;">
-                                                    All time
+                                                    {{__('custom.All time')}}
                                                 </div>
                                             </div>
                                         </div>
@@ -2402,7 +2400,7 @@
                                         <div class="chart-loading-overlay" id="cashflow-chart-loading" style="display: none; position: absolute; inset: 0; background: rgba(255,255,255,0.85); z-index: 100; align-items: center; justify-content: center; border-radius: 8px;">
                                             <div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
                                                 <div class="spinner-border text-primary" role="status" style="width: 2rem; height: 2rem;"></div>
-                                                <span style="color: #6A7282; font-size: 14px;">Loading chart...</span>
+                                                <span style="color: #6A7282; font-size: 14px;">Loading chart...')}}</span>
                                             </div>
                                         </div>
                                         <!-- Y-Axis Labels -->
@@ -2491,7 +2489,7 @@
                                                         style="justify-content: center; align-items: center; gap: 8px; display: inline-flex;">
                                                         <div
                                                             style="text-align: center; justify-content: flex-end; display: flex; flex-direction: column; color: #99A1AF; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word;">
-                                                            Sales</div>
+                                                            {{__('custom.Sales')}}</div>
                                                         <div style="color: white; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; word-wrap: break-word;"
                                                             id="tooltip-sales">$10,200</div>
                                                     </div>
@@ -2507,7 +2505,7 @@
                                                         style="opacity: 0.50; justify-content: center; align-items: center; gap: 8px; display: inline-flex;">
                                                         <div
                                                             style="justify-content: flex-end; display: flex; flex-direction: column; color: #99A1AF; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word;">
-                                                            Expenses</div>
+                                                            {{__('custom.Expenses')}}</div>
                                                         <div style="color: white; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; word-wrap: break-word;"
                                                             id="tooltip-expenses">$4,100</div>
                                                     </div>
@@ -2537,7 +2535,7 @@
                                             <div style="width: 12px; height: 12px; background: #2D71F8; border-radius: 4px;"></div>
                                             <div
                                                 style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">
-                                                Sales</div>
+                                                {{__('custom.Sales')}}</div>
                                         </div>
                                         <div style="justify-content: flex-start; align-items: center; gap: 6px; display: flex;">
                                             <div style="width: 12px; height: 12px; background: #049228; border-radius: 4px;"></div>
@@ -2549,7 +2547,7 @@
                                             <div style="width: 12px; height: 12px; background: #FF8C42; border-radius: 4px;"></div>
                                             <div
                                                 style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">
-                                                Expenses</div>
+                                                {{__('custom.Expenses')}}</div>
                                         </div>
                                     </div>
                                 </div>
@@ -2564,13 +2562,13 @@
                                         style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex;">
                                         <div
                                             style="color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word;">
-                                            Profit Overview</div>
+                                            {{__('custom.Profit Overview')}}</div>
                                         <div style="position: relative;">
                                             <div id="profit-timeframe-dropdown"
                                                 style="height: 36px; padding-left: 16px; padding-right: 12px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 8px; outline: 1px #E5E7EB solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 8px; display: flex; cursor: pointer;">
                                                 <div id="profit-timeframe-display" class="timeframe-label"
                                                     style="text-align: center; color: #030712; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; word-wrap: break-word;">
-                                                    Last 7 days</div>
+                                                    {{__('custom.Last 7 days')}}</div>
                                                 <div style="width: 16px; height: 16px; position: relative;">
                                                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
                                                         xmlns="http://www.w3.org/2000/svg"
@@ -2584,15 +2582,15 @@
                                                 style="display: none; position: absolute; top: 100%; right: 0; margin-top: 4px; background: white; border-radius: 10px; outline: 1px #E5E7EB solid; box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1); z-index: 1000; overflow: hidden; min-width: 150px;">
                                                 <div class="profit-timeframe-option" data-days="7"
                                                     style="padding: 12px 16px; color: #030712; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 400; cursor: pointer; border-bottom: 1px solid #F5F5F5; transition: background-color 0.2s;">
-                                                    Last 7 days
+                                                    {{__('custom.Last 7 days')}}
                                                 </div>
                                                 <div class="profit-timeframe-option" data-days="30"
                                                     style="padding: 12px 16px; color: #030712; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 400; cursor: pointer; border-bottom: 1px solid #F5F5F5; transition: background-color 0.2s;">
-                                                    Last 30 days
+                                                    {{__('custom.Last 30 days')}}
                                                 </div>
                                                 <div class="profit-timeframe-option" data-days="all"
                                                     style="padding: 12px 16px; color: #030712; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 400; cursor: pointer; transition: background-color 0.2s;">
-                                                    All time
+                                                    {{__('custom.All time')}}
                                                 </div>
                                             </div>
                                         </div>
@@ -2603,7 +2601,7 @@
                                         <div class="chart-loading-overlay" id="profit-chart-loading" style="display: none; position: absolute; inset: 0; background: rgba(255,255,255,0.85); z-index: 100; align-items: center; justify-content: center; border-radius: 8px;">
                                             <div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
                                                 <div class="spinner-border text-primary" role="status" style="width: 2rem; height: 2rem;"></div>
-                                                <span style="color: #6A7282; font-size: 14px;">Loading chart...</span>
+                                                <span style="color: #6A7282; font-size: 14px;">{{__('custom.Loading chart...')}}</span>
                                             </div>
                                         </div>
                                         <!-- Y-Axis Labels (0 to max, all bars go up) -->
@@ -2696,7 +2694,7 @@
                                                         style="justify-content: center; align-items: center; gap: 8px; display: inline-flex;">
                                                         <div
                                                             style="text-align: center; justify-content: flex-end; display: flex; flex-direction: column; color: #99A1AF; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word;">
-                                                            Sales</div>
+                                                            {{__('custom.Sales')}}</div>
                                                         <div style="color: white; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; word-wrap: break-word;"
                                                             id="profit-tooltip-sales">$20,700</div>
                                                     </div>
@@ -2704,7 +2702,7 @@
                                                         style="opacity: 0.50; justify-content: center; align-items: center; gap: 8px; display: inline-flex;">
                                                         <div
                                                             style="text-align: center; justify-content: flex-end; display: flex; flex-direction: column; color: #99A1AF; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word;">
-                                                            Expenses</div>
+                                                            {{__('custom.Expenses')}}</div>
                                                         <div style="color: white; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; word-wrap: break-word;"
                                                             id="profit-tooltip-expenses">$10,200</div>
                                                     </div>
@@ -2715,7 +2713,7 @@
                                                         style="opacity: 0.50; justify-content: center; align-items: center; gap: 8px; display: inline-flex;">
                                                         <div
                                                             style="justify-content: flex-end; display: flex; flex-direction: column; color: #99A1AF; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; line-height: 18px; word-wrap: break-word;">
-                                                            Profit</div>
+                                                            {{__('custom.Profit')}}</div>
                                                         <div style="color: white; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; word-wrap: break-word;"
                                                             id="profit-tooltip-profit">$10,500</div>
                                                     </div>
@@ -2745,19 +2743,19 @@
                                             <div style="width: 12px; height: 12px; background: #2D71F8; border-radius: 4px;"></div>
                                             <div
                                                 style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">
-                                                Sales</div>
+                                                {{__('custom.Sales')}}</div>
                                         </div>
                                         <div style="justify-content: flex-start; align-items: center; gap: 6px; display: flex;">
                                             <div style="width: 12px; height: 12px; background: #FF8075; border-radius: 4px;"></div>
                                             <div
                                                 style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">
-                                                Expenses</div>
+                                                {{__('custom.Expenses')}}</div>
                                         </div>
                                         <div style="justify-content: flex-start; align-items: center; gap: 6px; display: flex;">
                                             <div style="width: 12px; height: 12px; background: #22C55E; border-radius: 4px;"></div>
                                             <div
                                                 style="color: #030712; font-size: 14px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 21px; word-wrap: break-word;">
-                                                Profit</div>
+                                                {{__('custom.Profit')}}</div>
                                         </div>
                                     </div>
                                 </div>
@@ -2774,10 +2772,10 @@
                                     style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: flex; flex-wrap: wrap;">
                                     <div
                                         style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">
-                                        Top Retail Products</div>
+                                        {{__('custom.Top Retail Products')}}</div>
                                     <div
                                         style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">
-                                        Last 7 days</div>
+                                        {{__('custom.Last 7 days')}}</div>
                                     <div
                                         style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
                                         <!-- <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div> -->
@@ -2791,19 +2789,19 @@
                                             style="width: 184px; padding-left: 20px; padding-right: 20px; padding-top: 10px; padding-bottom: 10px; justify-content: flex-start; align-items: center; gap: 10px; display: flex">
                                             <div
                                                 style="color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word">
-                                                Product</div>
+                                                {{__('custom.Product')}}</div>
                                         </div>
                                         <div
                                             style="flex: 1 1 0; padding-left: 20px; padding-right: 20px; padding-top: 10px; padding-bottom: 10px; justify-content: center; align-items: center; gap: 10px; display: flex">
                                             <div
                                                 style="color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word">
-                                                Items sold</div>
+                                                {{__('custom.Items sold')}}</div>
                                         </div>
                                         <div
                                             style="flex: 1 1 0; padding-left: 20px; padding-right: 20px; padding-top: 10px; padding-bottom: 10px; justify-content: center; align-items: center; gap: 10px; display: flex">
                                             <div
                                                 style="text-align: right; color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word">
-                                                Revenue</div>
+                                                {{__('custom.Revenue')}}</div>
                                         </div>
                                     </div>
                                     <div class="top-products-list"
@@ -2822,7 +2820,7 @@
                                                             <img src="{{url('/images/product')}}/{{$product->image}}"
                                                                 alt="{{$product->name}}" />
                                                         @else
-                                                            <span style="color: #6A7282; font-size: 8px;">No Img</span>
+                                                            <span style="color: #6A7282; font-size: 8px;">{{__('custom.No Img')}}</span>
                                                         @endif
                                                         <div style="position: absolute; bottom: 2px; right: 2px; width: 16px; height: 16px; background: {{$rank_colors[$index] ?? '#6A7282'}}; border-radius: 3px; color: white; font-size: 9px; font-weight: 600; display: flex; align-items: center; justify-content: center;">{{$index + 1}}</div>
                                                     </div>
@@ -2848,7 +2846,7 @@
                                         @if($top_physical_products->count() == 0)
                                             <div
                                                 style="align-self: stretch; padding: 20px; text-align: center; color: #6A7282; font-size: 12px;">
-                                                No physical products sold in the last 7 days</div>
+                                                {{__('custom.No physical products sold in the last 7 days')}}</div>
                                         @endif
                                     </div>
                                 </div>
@@ -2861,10 +2859,10 @@
                                     style="align-self: stretch; padding: 20px; justify-content: flex-start; align-items: center; gap: 8px; display: flex; flex-wrap: wrap;">
                                     <div
                                         style="text-align: center; color: #030712; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">
-                                        Top Digital Products</div>
+                                        {{__('custom.Top Digital Products')}}</div>
                                     <div
                                         style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">
-                                        Last 7 days</div>
+                                        {{__('custom.Last 7 days')}}</div>
                                     <div
                                         style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
                                         <!-- <div style="text-align: center; color: #030712; font-size: 8px; font-family: 'Geist', sans-serif; font-weight: 500; word-wrap: break-word">See Details</div> -->
@@ -2878,19 +2876,19 @@
                                             style="width: 184px; padding-left: 20px; padding-right: 20px; padding-top: 10px; padding-bottom: 10px; justify-content: flex-start; align-items: center; gap: 10px; display: flex">
                                             <div
                                                 style="color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word">
-                                                Product</div>
+                                                {{__('custom.Product')}}</div>
                                         </div>
                                         <div
                                             style="flex: 1 1 0; padding-left: 20px; padding-right: 20px; padding-top: 10px; padding-bottom: 10px; justify-content: center; align-items: center; gap: 10px; display: flex">
                                             <div
                                                 style="color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word">
-                                                Items sold</div>
+                                                {{__('custom.Items sold')}}</div>
                                         </div>
                                         <div
                                             style="flex: 1 1 0; padding-left: 20px; padding-right: 20px; padding-top: 10px; padding-bottom: 10px; justify-content: center; align-items: center; gap: 10px; display: flex">
                                             <div
                                                 style="text-align: right; color: #6A7282; font-size: 12px; font-family: 'Geist', sans-serif; font-weight: 400; word-wrap: break-word">
-                                                Revenue</div>
+                                                {{__('custom.Revenue')}}</div>
                                         </div>
                                     </div>
                                     <div class="top-products-list"
@@ -2935,7 +2933,7 @@
                                         @if($top_digital_products->count() == 0)
                                             <div
                                                 style="align-self: stretch; padding: 20px; text-align: center; color: #6A7282; font-size: 12px;">
-                                                No digital products sold in the last 7 days</div>
+                                                {{__('custom.No digital products sold in the last 7 days')}}</div>
                                         @endif
                                     </div>
                                 </div>
@@ -3091,7 +3089,7 @@
                                         Customer Insights</div>
                                     <div
                                         style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">
-                                        Last 7 days</div>
+                                        {{__('custom.Last 7 days')}}</div>
                                     <div
                                         style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
                                     </div>
@@ -3183,7 +3181,7 @@
                                         Top Spenders</div>
                                     <div
                                         style="flex: 1 1 0; color: #707070; font-size: 16px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 19.20px; word-wrap: break-word">
-                                        Last 7 days</div>
+                                        {{__('custom.Last 7 days')}}</div>
                                     <div
                                         style="height: 24px; padding-left: 10.67px; padding-right: 10.67px; background: white; box-shadow: 0px 1px 0.333px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 6px; outline: 0.67px #E5E7EB solid; outline-offset: -0.67px; justify-content: center; align-items: center; gap: 5.33px; display: flex">
                                     </div>
@@ -3241,6 +3239,10 @@
 
 @push('scripts')
     <script type="text/javascript">
+        window.__trans_transactions = @json(__('custom.transactions'));
+        window.__trans_hide_tutorial = @json(__('custom.Hide Tutorial'));
+        window.__trans_show_tutorial = @json(__('custom.Show Tutorial'));
+
         // Helper to format numbers with commas and decimals
         function formatPriceWithCommas(value, decimals, showCurrency = true) {
             if (isNaN(value) || value === null || value === undefined) return showCurrency ? '$0' : '0';
@@ -3340,7 +3342,7 @@
         var urlParams = new URLSearchParams(window.location.search);
         var initialTimeframe = urlParams.get('timeframe') || '7';
         var currentTimeframe = (initialTimeframe === 'all') ? 'all' : (parseInt(initialTimeframe) || 7);
-        var currentTimeframeText = (currentTimeframe === 'all') ? 'All time' : (currentTimeframe === 30 ? 'Last 30 days' : 'Last 7 days');
+        var currentTimeframeText = (currentTimeframe === 'all') ? '{{__('custom.All time')}}' : (currentTimeframe === 30 ? '{{__('custom.Last 30 days')}}' : '{{__('custom.Last 7 days')}}');
 
         // Set initial active state and display for timeframe dropdown
         $('.timeframe-option').removeClass('active');
@@ -3360,7 +3362,7 @@
             var start_date = new Date();
 
             if (days === 'all') {
-                // All time - use a very early date
+                // {{__('custom.All time')}} - use a very early date
                 start_date = new Date('2000-01-01');
                 end_date = new Date();
             } else {
@@ -3384,11 +3386,11 @@
 
             // Update display text
             if (days === 7 || days === '7') {
-                currentTimeframeText = 'Last 7 days';
+                currentTimeframeText = '{{__('custom.Last 7 days')}}';
             } else if (days === 30 || days === '30') {
-                currentTimeframeText = 'Last 30 days';
+                currentTimeframeText = '{{__('custom.Last 30 days')}}';
             } else {
-                currentTimeframeText = 'All time';
+                currentTimeframeText = '{{__('custom.All time')}}';
             }
 
             $('#timeframe-display').text(currentTimeframeText);
@@ -3518,7 +3520,7 @@
             var dateRange = getDateRange(days);
             var warehouse_id = $("#warehouse_btn").val() || 0;
             var daysVal = (days === 'all') ? 'all' : String(days);
-            var labelText = days === 7 || days === '7' ? 'Last 7 days' : (days === 30 || days === '30' ? 'Last 30 days' : 'All time');
+            var labelText = days === 7 || days === '7' ? '{{__('custom.Last 7 days')}}' : (days === 30 || days === '30' ? '{{__('custom.Last 30 days')}}' : '{{__('custom.All time')}}');
 
             // Update dropdown displays and active state
             $('#cashflow-timeframe-display').text(labelText);
@@ -3745,7 +3747,7 @@
 
             // Update Total & Transactions
             $('#pm-total-amount').text(formatCurrency(data.total));
-            $('#pm-transactions-count').text(formatNumber(data.transactions) + ' transactions');
+            $('#pm-transactions-count').text(formatNumber(data.transactions) + ' ' + window.__trans_transactions);
 
             // Update Breakdown Values
             $('#pm-val-cash').text(formatCurrency(data.cash));
@@ -3826,19 +3828,19 @@
             if (timeframeParam) {
                 if (timeframeParam === 'all') {
                     currentTimeframe = 'all';
-                    currentTimeframeText = 'All time';
+                    currentTimeframeText = '{{__('custom.All time')}}';
                 } else {
                     currentTimeframe = parseInt(timeframeParam);
                     if (currentTimeframe === 30) {
-                        currentTimeframeText = 'Last 30 days';
+                        currentTimeframeText = '{{__('custom.Last 30 days')}}';
                     } else {
-                        currentTimeframeText = 'Last 7 days';
+                        currentTimeframeText = '{{__('custom.Last 7 days')}}';
                         currentTimeframe = 7;
                     }
                 }
             } else {
                 currentTimeframe = 7;
-                currentTimeframeText = 'Last 7 days';
+                currentTimeframeText = '{{__('custom.Last 7 days')}}';
             }
 
             // Set active state based on current timeframe
@@ -3852,10 +3854,10 @@
             $('#timeframe-display').text(currentTimeframeText);
             updateChartDropdowns();
 
-            // Add timeframe-label class to all "Last 7 days" text elements that don't already have it
-            $('div:contains("Last 7 days"), div:contains("Last 30 days"), div:contains("All time")').each(function () {
+            // Add timeframe-label class to all "{{__('custom.Last 7 days')}}" text elements that don't already have it
+            $('div:contains("{{__('custom.Last 7 days')}}"), div:contains("{{__('custom.Last 30 days')}}"), div:contains("{{__('custom.All time')}}")').each(function () {
                 var text = $(this).text().trim();
-                if ((text === 'Last 7 days' || text === 'Last 30 days' || text === 'All time') && !$(this).hasClass('timeframe-label')) {
+                if ((text === '{{__('custom.Last 7 days')}}' || text === '{{__('custom.Last 30 days')}}' || text === '{{__('custom.All time')}}') && !$(this).hasClass('timeframe-label')) {
                     $(this).addClass('timeframe-label');
                 }
             });
@@ -3919,13 +3921,13 @@
                 if (isQuickSetupCollapsed) {
                     // Expand
                     quickSetupCards.style.display = 'block';
-                    toggleBtn.textContent = 'Hide Tutorial';
+                    toggleBtn.textContent = window.__trans_hide_tutorial;
                     isQuickSetupCollapsed = false;
                     localStorage.removeItem('quickSetupCollapsed');
                 } else {
                     // Collapse
                     quickSetupCards.style.display = 'none';
-                    toggleBtn.textContent = 'Show Tutorial';
+                    toggleBtn.textContent = window.__trans_show_tutorial;
                     isQuickSetupCollapsed = true;
                     localStorage.setItem('quickSetupCollapsed', 'true');
                 }
@@ -3968,7 +3970,7 @@
                 var toggleBtn = document.getElementById('toggleTutorialBtn');
                 if (quickSetupCards && toggleBtn) {
                     quickSetupCards.style.display = 'none';
-                    toggleBtn.textContent = 'Show Tutorial';
+                    toggleBtn.textContent = window.__trans_show_tutorial;
                     isQuickSetupCollapsed = true;
                 }
             }

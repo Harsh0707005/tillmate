@@ -80,6 +80,18 @@ class LanguageController extends Controller
         return back()->withSuccess('Language switched successfully');
     }
 
+    public function switchLanguageByLocale($locale)
+    {
+        $allowed = ['en', 'es'];
+        if (!in_array($locale, $allowed)) {
+            return back();
+        }
+        setcookie('language', $locale, time() + (86400 * 365), '/');
+        app()->setLocale($locale);
+        config(['app.locale' => $locale]);
+        return back();
+    }
+
     public function setDefault($id)
     {
         Language::setDefaultLanguage($id);
