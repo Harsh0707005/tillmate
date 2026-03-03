@@ -150,6 +150,7 @@ return [
     'pricing_starter_desc' => 'La configuración perfecta para tiendas de una ubicación y boutiques listas para modernizar su punto de venta e inventario.',
     'pricing_growth_desc' => 'La opción ideal para minoristas en expansión que buscan manejar múltiples sucursales y un equipo en crecimiento con facilidad.',
     'pricing_scale_desc' => 'La configuración perfecta para tiendas de una sola ubicación y boutiques listas para modernizar su punto de venta e inventario.',
+    'pricing_growth_desc_badge' => 'Más popular',
     
     'pricing_free_trial' => 'Prueba Gratis',
     'pricing_7_days' => '7 días',
@@ -179,9 +180,9 @@ return [
     'pricing_email_meeting_chat' => 'Correo, Llamada, Chat en Vivo',
     'pricing_email_meeting_chat_phone' => 'Correo, Llamada, Chat en Vivo, Teléfono',
 
-    'ai_coach_operations' => 'Operaciones asistidas por IA',
-    'meet_tilly_ai' => 'Conoce a Tilly AI',
-    'tilly_ai_desc' => 'Tu entrenador de negocios integrado que te ayuda a tomar decisiones inteligentes todos los días — desde manejar inventario hasta fijar los precios correctos.',
+    'ai_coach_operations' => 'Soporte en vivo',
+    'meet_tilly_ai' => 'Únete a nuestra comunidad de WhatsApp',
+    'tilly_ai_desc' => 'Únete a nuestra comunidad de WhatsApp para recibir soporte en vivo a través de varios canales de nuestro equipo de soporte experto, incluido nuestro CEO y Fundador.',
     'meet_tilly_ai_community_insights' => 'Insights de la comunidad',
     'meet_tilly_ai_pricing_advice' => 'Consejos de precios',
     'meet_tilly_ai_expense_tips' => 'Consejos de gastos',

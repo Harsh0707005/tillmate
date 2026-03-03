@@ -6477,7 +6477,7 @@
                                                                             style="padding-left: 12px; padding-right: 12px; padding-top: 6px; padding-bottom: 6px; background: #C3F427; border-radius: 26px; justify-content: center; align-items: center; gap: 10px; display: inline-flex">
                                                                             <div
                                                                                 style="color: #042F2F; font-size: 12px; font-family: Instrument Sans; font-weight: 600; line-height: 19.20px; word-wrap: break-word">
-                                                                                {{ __('landing.pricing_growth_desc_badge', ['default' => 'Most Popular']) }}</div>
+                                                                                {{ __('landing.pricing_growth_desc_badge') }}</div>
                                                                         </div>
                                                                     </div>
                                                                     <div class="{{ $package->id == 2 ? 'pkg2-price' : '' }}"
@@ -7508,7 +7508,7 @@
                             {{ __('landing.tilly_ai_desc') }}</div>
                     </div>
                 </div>
-                <a href="https://wa.me/message/XP2SA44JQU44L1" target="_blank"
+                <a href="https://chat.whatsapp.com/JrSgWukioAGCVuyoYZpa3b" target="_blank"
                     style="display: inline-flex; padding: 4px; border-radius: 16px; background: linear-gradient(0deg, #BD79E5 0%, #ADE8FF 50%, rgba(229, 214, 121, 0.25) 100%); cursor: pointer; text-decoration: none;">
                     <div
                         style="display: flex; padding: 16px; justify-content: center; align-items: center; gap: 10px; border-radius: 12px; background: linear-gradient(0deg, #FFF 0%, #FFF 100%);">

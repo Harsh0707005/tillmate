@@ -150,6 +150,7 @@ return [
     'pricing_starter_desc' => 'The perfect setup for single-location shops and boutiques ready to modernize their checkout and inventory.',
     'pricing_growth_desc' => 'The ideal choice for expanding retailers looking to manage multiple branches and a growing team with ease.',
     'pricing_scale_desc' => 'The perfect setup for single-location shops and boutiques ready to modernize their checkout and inventory.',
+    'pricing_growth_desc_badge' => 'Most Popular',
     
     'pricing_free_trial' => 'Free Trial',
     'pricing_7_days' => '7 days',
@@ -179,9 +180,9 @@ return [
     'pricing_email_meeting_chat' => 'Email, Book Meeting, Live Chat',
     'pricing_email_meeting_chat_phone' => 'Email, Book Meeting, Live Chat, Phone',
 
-    'ai_coach_operations' => 'AI-coached operations',
-    'meet_tilly_ai' => 'Meet Tilly AI',
-    'tilly_ai_desc' => 'Your built-in business coach that helps you make smarter moves every day — from managing stock to setting the right prices.',
+    'ai_coach_operations' => 'Live Support',
+    'meet_tilly_ai' => 'Join Our WhatsApp Community',
+    'tilly_ai_desc' => 'Join our WhatsApp community to get live support across various channels from our expert support team—including our CEO and Founder.',
     'meet_tilly_ai_community_insights' => 'Community Insights',
     'meet_tilly_ai_pricing_advice' => 'Pricing advice',
     'meet_tilly_ai_expense_tips' => 'Expense tips',
