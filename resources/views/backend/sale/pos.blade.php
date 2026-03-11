@@ -2680,6 +2680,7 @@
         display: flex;
         flex-direction: column;
         gap: 6px;
+        margin: 5px 0px 5px 0px;
     }
     .pos-form-label {
         font-family: 'Public Sans', sans-serif;
@@ -6828,7 +6829,7 @@ body, html {
                                         </span>
                                     </div>
                                     <!-- Payment Method -->
-                                    <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch; height:100%;">
                                         <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.14px;">
                                             Payment Method
                                         </span>
@@ -7083,9 +7084,9 @@ body, html {
                                 <input type="text" id="reference-no-modern" name="reference_no" placeholder="{{ trans('file.Enter reference number') }}" value="">
                             </div>
                         </div>
-                        <div class="pos-form-group">
+                        <div class="pos-form-group" style="height:100%;">
                             <div class="pos-form-label">{{ trans('file.Payment Method') }}</div>
-                            <div class="pos-payment-methods">
+                            <div class="pos-payment-methods" style="height: 100%; justify-content: space-evenly; align-items: center;">
                                 <div class="pos-payment-row">
                                     @if(in_array("cash", $options))
                                     <div class="pos-payment-card">
