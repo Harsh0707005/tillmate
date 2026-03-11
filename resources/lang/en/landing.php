@@ -218,4 +218,11 @@ return [
     'helpful_articles_title' => 'Helpful Articles for You!',
     'see_more_articles' => 'See More Articles',
     'read_articles' => 'Read Article',
+
+    // Mobile App
+    'mobile_app_badge' => 'Mobile app',
+    'mobile_app_title' => 'Run Tillmate from your phone',
+    'mobile_app_subtitle' => 'Download the Tillmate app to manage sales, inventory, and staff from anywhere.',
+    'mobile_app_play_label' => 'Get it on Google Play',
+    'mobile_app_play_url' => 'https://play.google.com/store/apps/details?id=com.tillmate.app&pcampaignid=web_share',
 ];

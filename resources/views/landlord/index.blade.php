@@ -3409,9 +3409,33 @@
                                     class="fa fa-whatsapp" aria-hidden="true"
                                     style="color: white; font-size: 16px; line-height: 1;"></i> {{ __('landing.hero_whatsapp') }}</a>
                         </div>
+
+                        <!-- Mobile App Download CTA -->
+                        <div
+                            style="display: flex; flex-direction: column; align-items: center;">
+                            <a href="{{ __('landing.mobile_app_play_url') }}" target="_blank" rel="noopener noreferrer"
+                                style="display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; border-radius: 999px; background: #000; color: #FFF; text-decoration: none; font-family: Poppins; font-size: 14px; font-weight: 500; line-height: 20px;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                    viewBox="0 0 512 512" fill="none">
+                                    <path
+                                        d="M33.8 32.2C31.2 35.1 29.3 39.7 29.3 46.7V465.3C29.3 472.3 31.2 476.9 33.8 479.8L35 481L276.6 239.4V238.6L33.8 32.2Z"
+                                        fill="#00F076" />
+                                    <path
+                                        d="M362.6 325.3L276.6 239.4V238.6L362.8 152.4L364.7 153.5L466.7 211.3C495.9 228.1 495.9 249.9 466.7 266.8L362.9 324.4L362.6 325.3Z"
+                                        fill="#00D0FF" />
+                                    <path
+                                        d="M362.8 324.4L276.6 238.6L33.8 479.8C42.8 489.7 58.2 490.9 76.4 480.7L362.8 324.4Z"
+                                        fill="#FFCE00" />
+                                    <path
+                                        d="M362.8 152.4L76.4 310.5C58.2 300.3 42.8 301.5 33.8 311.4L276.6 552.6L362.8 466.4V152.4Z"
+                                        fill="#FF3A44" />
+                                </svg>
+                                <span>Get it on Google Play</span>
+                            </a>
+                        </div>
                     </div>
                     <div
-                        style="margin-top: 110px; width: 100%; max-width: 1128px; flex-shrink: 0; border-radius: 12.441px; border: 10px solid rgba(255, 255, 255, 0.14); background: #FFF; box-shadow: 0 21.772px 45.618px -41.471px rgba(63, 70, 75, 0.50), 0 26.956px 31.103px -23.846px rgba(39, 44, 48, 0.10), 0 14.515px 41.471px 0 rgba(39, 44, 48, 0.05), 0 0 0 1.037px rgba(39, 44, 48, 0.10), 0 4.147px 9.331px 0 rgba(39, 44, 48, 0.07);">
+                        style="margin-top: 20px; width: 100%; max-width: 1128px; flex-shrink: 0; border-radius: 12.441px; border: 10px solid rgba(255, 255, 255, 0.14); background: #FFF; box-shadow: 0 21.772px 45.618px -41.471px rgba(63, 70, 75, 0.50), 0 26.956px 31.103px -23.846px rgba(39, 44, 48, 0.10), 0 14.515px 41.471px 0 rgba(39, 44, 48, 0.05), 0 0 0 1.037px rgba(39, 44, 48, 0.10), 0 4.147px 9.331px 0 rgba(39, 44, 48, 0.07);">
                         <div id="hero-video-wrapper"
                             style="display: flex; width: 100%; height: 100%; padding: 8px; justify-content: center; align-items: center; flex-shrink: 0; background: rgba(123, 142, 149, 0.06); overflow: hidden; position: relative; cursor: pointer;">
                             <div id="hero-thumbnail-container"
