@@ -1556,7 +1556,7 @@
         border: 1px solid #E5E7EB;
         border-radius: 8px;
         height: 32px;
-        padding: 0 12px;
+        padding: 0 16px;
         display: flex;
         align-items: center;
         gap: 8px;
@@ -1566,6 +1566,7 @@
         color: #030712;
         letter-spacing: -0.14px;
         box-shadow: inset 0px 1.5px 0.5px 0px rgba(255, 255, 255, 0.3);
+        white-space: nowrap;
     }
     .pos-search-input {
         flex: 1;
@@ -3892,7 +3893,7 @@ body, html {
     <div class="mobile-cart-drawer" id="mobile-cart-drawer">
         <div class="mobile-drawer-handle"></div>
         <div class="mobile-drawer-header">
-            <div class="mobile-drawer-title">Purchased Items <span id="mobile-cart-item-count">(0)</span></div>
+            <div class="mobile-drawer-title">{{ trans('file.Purchased Items') }} <span id="mobile-cart-item-count">(0)</span></div>
             <button class="mobile-drawer-close" id="mobile-cart-close">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                     <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3953,19 +3954,19 @@ body, html {
         <div class="mobile-drawer-content">
             <!-- Customer Section -->
             <div class="mobile-checkout-section">
-                <div class="mobile-checkout-section-title">Customer Name</div>
+                <div class="mobile-checkout-section-title">{{ trans('file.Customer Name') }}</div>
                 <input type="text" class="mobile-checkout-input" id="mobile-customer-input" placeholder="Enter customer name" autocomplete="off">
             </div>
             
             <!-- Reference Section -->
             <div class="mobile-checkout-section">
-                <div class="mobile-checkout-section-title">Reference Number (Optional)</div>
+                <div class="mobile-checkout-section-title">{{ trans('file.Sales Reference Number') }}</div>
                 <input type="text" class="mobile-checkout-input" id="mobile-reference-input" placeholder="Enter reference number">
             </div>
             
             <!-- Payment Method Section -->
             <div class="mobile-checkout-section">
-                <div class="mobile-checkout-section-title">Payment Method</div>
+                <div class="mobile-checkout-section-title">{{ trans('file.Payment Method') }}</div>
                 <div class="mobile-payment-methods">
                     @if(in_array("cash", $options))
                     <button class="mobile-payment-method-btn {{ in_array("cash", $options) ? 'active' : '' }}" data-payment="cash" id="mobile-pay-cash">
@@ -4020,14 +4021,14 @@ body, html {
                         <span class="mobile-summary-value" id="mobile-checkout-tax">$0.00</span>
                     </div>
                     <div class="mobile-summary-row total">
-                        <span class="mobile-summary-label">Grand Total</span>
+                        <span class="mobile-summary-label">{{ trans('file.grand total') }}</span>
                         <span class="mobile-summary-value" id="mobile-checkout-total">$0.00</span>
                     </div>
                 </div>
             </div>
         </div>
         <div class="mobile-drawer-footer">
-            <button class="mobile-proceed-btn" id="mobile-process-payment">Process Payment</button>
+            <button class="mobile-proceed-btn" id="mobile-process-payment">{{ trans('file.Process Payment') }}</button>
         </div>
     </div>
 
@@ -4192,7 +4193,7 @@ body, html {
                     <path d="M15 5L5 15" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                     <path d="M5 5L15 15" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                <span>Exit POS Mode</span>
+                <span>{{ trans('file.Exit POS Mode') }}</span>
             </button>
         </div>
     </div>
@@ -4439,7 +4440,7 @@ body, html {
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px;">
                         <path d="M16.0668 15.1827C16.1249 15.2407 16.1709 15.3097 16.2024 15.3855C16.2338 15.4614 16.25 15.5427 16.25 15.6249C16.25 15.707 16.2338 15.7883 16.2024 15.8642C16.1709 15.94 16.1249 16.009 16.0668 16.067C16.0087 16.1251 15.9398 16.1712 15.8639 16.2026C15.7881 16.234 15.7067 16.2502 15.6246 16.2502C15.5425 16.2502 15.4612 16.234 15.3853 16.2026C15.3094 16.1712 15.2405 16.1251 15.1824 16.067L9.99962 10.8835L4.8168 16.067C4.69953 16.1843 4.54047 16.2502 4.37462 16.2502C4.20876 16.2502 4.0497 16.1843 3.93243 16.067C3.81515 15.9498 3.74927 15.7907 3.74927 15.6249C3.74927 15.459 3.81515 15.2999 3.93243 15.1827L9.11602 9.99986L3.93243 4.81705C3.81515 4.69977 3.74927 4.54071 3.74927 4.37486C3.74927 4.20901 3.81515 4.04995 3.93243 3.93267C4.0497 3.8154 4.20876 3.74951 4.37462 3.74951C4.54047 3.74951 4.69953 3.8154 4.8168 3.93267L9.99962 9.11627L15.1824 3.93267C15.2997 3.8154 15.4588 3.74951 15.6246 3.74951C15.7905 3.74951 15.9495 3.8154 16.0668 3.93267C16.1841 4.04995 16.25 4.20901 16.25 4.37486C16.25 4.54071 16.1841 4.69977 16.0668 4.81705L10.8832 9.99986L16.0668 15.1827Z" fill="white"/>
                     </svg>
-                    <span>Exit POS Mode</span>
+                    <span>{{ trans('file.Exit POS Mode') }}</span>
                 </button>
             </div>
         </div>
@@ -4644,11 +4645,11 @@ body, html {
                                 <path d="M12.0049 10.0039C12.0049 11.1089 11.1091 12.0047 10.0041 12.0047H6.00242C4.89739 12.0047 4.00159 11.1089 4.00159 10.0039" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                                 <path d="M2.66772 8.00339H14.0058" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
-                            <span>Scan Barcode</span>
+                            <span>{{ trans('file.Scan Barcode') }}</span>
                         </button>
                         <div class="pos-search-input">
                             <i class="dripicons-search"></i>
-                            <input type="text" id="product-search" placeholder="Search by name or ID" autocomplete="off">
+                            <input type="text" id="product-search" placeholder="{{ trans('file.Search by name or ID') }}" autocomplete="off">
                             <div id="product-search-results" class="product-search-results"></div>
                 </div>
                         </div>
@@ -5004,13 +5005,13 @@ body, html {
                      <div style="height:100%; display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 10px">
                     <div class="pos-cart-container" style = "height:100%;">
                         <div class="pos-cart-header">
-                            <div class="pos-cart-title">Purchased Items</div>
+                            <div class="pos-cart-title">{{ trans('file.Purchased Items') }}</div>
                             </div>
                         <div class="pos-cart-table-header">
-                            <div class="pos-cart-table-header-col name">Product Name / ID</div>
-                            <div class="pos-cart-table-header-col price">Price</div>
-                            <div class="pos-cart-table-header-col qty">Quantity</div>
-                            <div class="pos-cart-table-header-col subtotal">Subtotal</div>
+                            <div class="pos-cart-table-header-col name">{{ trans('file.Product Name') }} / ID</div>
+                            <div class="pos-cart-table-header-col price">{{ trans('file.Price') }}</div>
+                            <div class="pos-cart-table-header-col qty">{{ trans('file.Quantity') }}</div>
+                            <div class="pos-cart-table-header-col subtotal">{{ trans('file.Subtotal') }}</div>
                         </div>
                         <div class="pos-cart-items" id="pos-cart-items">
                             <!-- Empty cart message -->
@@ -5018,8 +5019,8 @@ body, html {
                                 <svg class="pos-cart-empty-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                                     <path d="M3 6C3 5.80109 3.07902 5.61032 3.21967 5.46967C3.36032 5.32902 3.55109 5.25 3.75 5.25H20.25C20.4489 5.25 20.6397 5.32902 20.7803 5.46967C20.921 5.61032 21 5.80109 21 6C21 6.19891 20.921 6.38968 20.7803 6.53033C20.6397 6.67098 20.4489 6.75 20.25 6.75H3.75C3.55109 6.75 3.36032 6.67098 3.21967 6.53033C3.07902 6.38968 3 6.19891 3 6ZM3.75 12.75H10.5C10.6989 12.75 10.8897 12.671 11.0303 12.5303C11.171 12.3897 11.25 12.1989 11.25 12C11.25 11.8011 11.171 11.6103 11.0303 11.4697C10.8897 11.329 10.6989 11.25 10.5 11.25H3.75C3.55109 11.25 3.36032 11.329 3.21967 11.4697C3.07902 11.6103 3 11.8011 3 12C3 12.1989 3.07902 12.3897 3.21967 12.5303C3.36032 12.671 3.55109 12.75 3.75 12.75ZM12 17.25H3.75C3.55109 17.25 3.36032 17.329 3.21967 17.4697C3.07902 17.6103 3 17.8011 3 18C3 18.1989 3.07902 18.3897 3.21967 18.5303C3.36032 18.671 3.55109 18.75 3.75 18.75H12C12.1989 18.75 12.3897 18.671 12.5303 18.5303C12.671 18.3897 12.75 18.1989 12.75 18C12.75 17.8011 12.671 17.6103 12.5303 17.4697C12.3897 17.329 12.1989 17.25 12 17.25ZM22.2806 17.4694L20.3775 15.5625C20.8891 14.787 21.0947 13.8493 20.9543 12.9309C20.814 12.0125 20.3377 11.1789 19.6179 10.5916C18.898 10.0044 17.9857 9.70522 17.0579 9.75216C16.13 9.7991 15.2526 10.1888 14.5957 10.8457C13.9388 11.5026 13.5491 12.38 13.5022 13.3079C13.4552 14.2357 13.7544 15.148 14.3416 15.8679C14.9289 16.5877 15.7625 17.064 16.6809 17.2043C17.5993 17.3447 18.537 17.1391 19.3125 16.6275L21.2156 18.5306C21.3564 18.6714 21.5472 18.7504 21.7463 18.7504C21.9453 18.7504 22.1361 18.6714 22.2769 18.5306C22.4176 18.3899 22.4967 18.199 22.4967 18C22.4967 17.801 22.4176 17.6101 22.2769 17.4694H22.2806Z" fill="#049228"/>
                                 </svg>
-                                <div class="pos-cart-empty-title">Start adding items to the cart</div>
-                                <div class="pos-cart-empty-subtitle">Purchased items will appear here</div>
+                                <div class="pos-cart-empty-title">{{ trans('file.Start adding items to the cart') }}</div>
+                                <div class="pos-cart-empty-subtitle">{{ trans('file.Purchased items will appear here') }}</div>
                             </div>
                             <!-- Legacy table for functionality (hidden) -->
                             <div class="table-responsive transaction-list" style="display: none;">
@@ -5072,8 +5073,8 @@ body, html {
                                 <path fill-rule="evenodd" clip-rule="evenodd" d="M3.33337 15.9925V3.33333C3.33337 2.87333 3.70671 2.5 4.16671 2.5H15.8334C16.2934 2.5 16.6667 2.87333 16.6667 3.33333V15.9925C16.6667 16.3025 16.3409 16.5033 16.0634 16.365L14.4442 15.555L12.4084 16.5733C12.2909 16.6317 12.1534 16.6317 12.0359 16.5733L10 15.5558L7.96421 16.5742C7.84671 16.6325 7.70921 16.6325 7.59171 16.5742L5.55587 15.5558L3.93671 16.3658C3.65921 16.5033 3.33337 16.3025 3.33337 15.9925Z" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                                 <path d="M10.8333 12.5002H6.66663" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
-                            <div class="pos-action-card-title">See Recent Transactions</div>
-                            <div class="pos-action-card-subtitle" id="held-transactions-count">0 Held Transaction</div>
+                            <div class="pos-action-card-title">{{ trans('file.See Recent Transactions') }}</div>
+                            <div class="pos-action-card-subtitle" id="held-transactions-count">0 {{ trans('file.Held Transaction') }}</div>
                         </div>
                         <div class="pos-action-card" id="print-last-receipt-btn" href="{{route('sales.printLastReciept')}}">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px;">
@@ -5085,7 +5086,7 @@ body, html {
                                 <path d="M13.5056 13.5174H15.5898" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                                 <path d="M13.5032 15.6615H15.5874" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
-                            <div class="pos-action-card-title">Print Last Receipt</div>
+                            <div class="pos-action-card-title">{{ trans('file.Print Last Receipt') }}</div>
                             <div class="pos-action-card-subtitle" id="last-order-number">#ORD-0000</div>
                         </div>
                         <div class="pos-action-card" id="register-details-btn-modern">
@@ -5099,7 +5100,7 @@ body, html {
                                 <path d="M11.6667 5C11.6667 5.92047 12.4129 6.66667 13.3334 6.66667C14.2539 6.66667 15.0001 5.92047 15.0001 5" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                                 <path d="M9.16675 7.5V4.58333C9.16675 3.43274 10.0995 2.5 11.2501 2.5H15.4167C16.5673 2.5 17.5001 3.43274 17.5001 4.58333V7.91667C17.5001 8.4692 17.2806 8.9991 16.8899 9.38981C16.4992 9.78051 15.9693 10 15.4167 10H13.3334" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
-                            <div class="pos-action-card-title">See Cash Register Details</div>
+                            <div class="pos-action-card-title">{{ trans('file.See Cash Register Details') }}</div>
                         </div>
                         <div class="pos-action-card" id="today-sale-profit-btn-modern">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px;">
@@ -5112,7 +5113,7 @@ body, html {
                                 <path fill-rule="evenodd" clip-rule="evenodd" d="M15.4167 12.5H17.0833C17.3135 12.5 17.5 12.6865 17.5 12.9167V17.5H15V12.9167C15 12.6865 15.1865 12.5 15.4167 12.5Z" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                                 <path d="M5.83325 12.5002H6.66659" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
-                            <div class="pos-action-card-title">See Today's Sale & Profit</div>
+                            <div class="pos-action-card-title">{{ trans('file.See Today\'s Sale & Profit') }}</div>
                         </div>
                     </div>
                     <button type="button" class="pos-action-toggle-btn" id="pos-action-toggle-btn" aria-label="Toggle action buttons">
@@ -5126,13 +5127,13 @@ body, html {
                                 <path d="M5 4.99984C5 4.77882 5.0878 4.56686 5.24408 4.41058C5.40036 4.2543 5.61232 4.1665 5.83333 4.1665H7.5C7.72101 4.1665 7.93298 4.2543 8.08926 4.41058C8.24554 4.56686 8.33333 4.77882 8.33333 4.99984V14.9998C8.33333 15.2209 8.24554 15.4328 8.08926 15.5891C7.93298 15.7454 7.72101 15.8332 7.5 15.8332H5.83333C5.61232 15.8332 5.40036 15.7454 5.24408 15.5891C5.0878 15.4328 5 15.2209 5 14.9998V4.99984Z" stroke="#CA8A04" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                 <path d="M11.6667 4.99984C11.6667 4.77882 11.7545 4.56686 11.9107 4.41058C12.067 4.2543 12.279 4.1665 12.5 4.1665H14.1667C14.3877 4.1665 14.5996 4.2543 14.7559 4.41058C14.9122 4.56686 15 4.77882 15 4.99984V14.9998C15 15.2209 14.9122 15.4328 14.7559 15.5891C14.5996 15.7454 14.3877 15.8332 14.1667 15.8332H12.5C12.279 15.8332 12.067 15.7454 11.9107 15.5891C11.7545 15.4328 11.6667 15.2209 11.6667 14.9998V4.99984Z" stroke="#CA8A04" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
-                            <span>Hold</span>
+                            <span>{{ trans('file.Hold') }}</span>
                         </div>
                         <div class="pos-cancel-btn" id="cancel-btn-modern" onclick="return confirmCancel()">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px;">
                                 <path d="M16.0668 15.1827C16.1249 15.2407 16.1709 15.3097 16.2024 15.3855C16.2338 15.4614 16.25 15.5427 16.25 15.6249C16.25 15.707 16.2338 15.7883 16.2024 15.8642C16.1709 15.94 16.1249 16.009 16.0668 16.067C16.0087 16.1251 15.9398 16.1712 15.8639 16.2026C15.7881 16.234 15.7067 16.2502 15.6246 16.2502C15.5425 16.2502 15.4612 16.234 15.3853 16.2026C15.3094 16.1712 15.2405 16.1251 15.1824 16.067L9.99962 10.8835L4.8168 16.067C4.69953 16.1843 4.54047 16.2502 4.37462 16.2502C4.20876 16.2502 4.0497 16.1843 3.93243 16.067C3.81515 15.9498 3.74927 15.7907 3.74927 15.6249C3.74927 15.459 3.81515 15.2999 3.93243 15.1827L9.11602 9.99986L3.93243 4.81705C3.81515 4.69977 3.74927 4.54071 3.74927 4.37486C3.74927 4.20901 3.81515 4.04995 3.93243 3.93267C4.0497 3.8154 4.20876 3.74951 4.37462 3.74951C4.54047 3.74951 4.69953 3.8154 4.8168 3.93267L9.99962 9.11627L15.1824 3.93267C15.2997 3.8154 15.4588 3.74951 15.6246 3.74951C15.7905 3.74951 15.9495 3.8154 16.0668 3.93267C16.1841 4.04995 16.25 4.20901 16.25 4.37486C16.25 4.54071 16.1841 4.69977 16.0668 4.81705L10.8832 9.99986L16.0668 15.1827Z" fill="#B22E23"/>
                             </svg>
-                            <span>Cancel</span>
+                            <span>{{ trans('file.Cancel') }}</span>
                         </div>
                     </div>
                                     </div>
@@ -6329,8 +6330,8 @@ body, html {
                             <div class="recent-table-header" style="display: flex; align-items: flex-start; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
                                 <div class="recent-table-header-cell" style="display: flex; padding: 12px 16px; justify-content: center; align-items: center; gap: 10px; flex: 1 0 0; color: var(--Greyscale-300, #99A1AF); font-family: Geist, sans-serif; font-size: 12px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.12px;">Date</div>
                                 <div class="recent-table-header-cell" style="display: flex; padding: 12px 16px; justify-content: center; align-items: center; gap: 10px; flex: 1 0 0; color: var(--Greyscale-300, #99A1AF); font-family: Geist, sans-serif; font-size: 12px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.12px;">Reference</div>
-                                <div class="recent-table-header-cell" style="display: flex; padding: 12px 16px; justify-content: center; align-items: center; gap: 10px; flex: 1 0 0; color: var(--Greyscale-300, #99A1AF); font-family: Geist, sans-serif; font-size: 12px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.12px;">Customer</div>
-                                <div class="recent-table-header-cell" style="display: flex; padding: 12px 16px; justify-content: center; align-items: center; gap: 10px; flex: 1 0 0; color: var(--Greyscale-300, #99A1AF); font-family: Geist, sans-serif; font-size: 12px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.12px;">Grand Total</div>
+                                <div class="recent-table-header-cell" style="display: flex; padding: 12px 16px; justify-content: center; align-items: center; gap: 10px; flex: 1 0 0; color: var(--Greyscale-300, #99A1AF); font-family: Geist, sans-serif; font-size: 12px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.12px;">{{ trans('file.Customer') }}</div>
+                                <div class="recent-table-header-cell" style="display: flex; padding: 12px 16px; justify-content: center; align-items: center; gap: 10px; flex: 1 0 0; color: var(--Greyscale-300, #99A1AF); font-family: Geist, sans-serif; font-size: 12px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.12px;">{{ trans('file.grand total') }}</div>
                                 <div class="recent-table-header-cell" style="display: flex; padding: 12px 16px; justify-content: center; align-items: center; gap: 10px; width: 148px; color: var(--Greyscale-300, #99A1AF); font-family: Geist, sans-serif; font-size: 12px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.12px;">Actions</div>
                             </div>
                             <!-- Table Content -->
@@ -6656,7 +6657,7 @@ body, html {
                                     <!-- Customer Name -->
                                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
                                         <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
-                                            Customer Name
+                                            {{ trans('file.Customer Name') }}
                                         </span>
                                         <span id="cancel-transaction-customer-name" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.18px;">
                                             -
@@ -6665,7 +6666,7 @@ body, html {
                                     <!-- Grand Total -->
                                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
                                         <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
-                                            Grand Total
+                                            {{ trans('file.grand total') }}
                                         </span>
                                         <span id="cancel-transaction-grand-total" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.18px;">
                                             $0.00
@@ -6745,7 +6746,7 @@ body, html {
                                     <!-- Customer Name -->
                                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
                                         <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
-                                            Customer Name
+                                            {{ trans('file.Customer Name') }}
                                         </span>
                                         <span id="hold-transaction-customer-name" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.18px;">
                                             -
@@ -6754,7 +6755,7 @@ body, html {
                                     <!-- Grand Total -->
                                     <div style="display: flex; justify-content: space-between; align-items: center; align-self: stretch;">
                                         <span style="color: var(--Greyscale-400, #6A7282); font-family: Geist, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.16px;">
-                                            Grand Total
+                                            {{ trans('file.grand total') }}
                                         </span>
                                         <span id="hold-transaction-grand-total" style="color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: normal; letter-spacing: -0.18px;">
                                             $0.00
@@ -7049,11 +7050,11 @@ body, html {
             <div class="order-3" style="flex: 0 0 320px; min-width: 320px; max-width: 320px; padding: 0; height: 100%; display: flex; flex-direction: column; overflow: hidden;">
                 <div class="pos-order-container" style="height: 100%;">
                     <div class="pos-order-header">
-                        <div class="pos-order-title">Order Details <span id="order-number">#ORD-2110</span></div>
+                        <div class="pos-order-title">{{ trans('file.Order Details') }} <span id="order-number">#ORD-2110</span></div>
                     </div>
                     <div class="pos-order-form">
                         <div class="pos-form-group">
-                            <div class="pos-form-label">Customer Name</div>
+                            <div class="pos-form-label">{{ trans('file.Customer Name') }}</div>
                             <div class="pos-form-input-wrapper">
                                 <div class="pos-form-input">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20.008px; height: 20.008px; flex-shrink: 0;">
@@ -7061,7 +7062,7 @@ body, html {
                                         <path d="M13.3389 13.3388C13.2419 13.0949 13.0915 12.8758 12.8987 12.6977V12.6977C12.5738 12.3958 12.1468 12.2278 11.7032 12.2275H8.30595C7.86215 12.2278 7.43484 12.3958 7.10962 12.6977V12.6977C6.91724 12.8762 6.76689 13.0952 6.66943 13.3388" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                         <circle cx="10.0042" cy="8.54521" r="1.87578" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                     </svg>
-                                    <input type="text" id="customer-name-input" placeholder="Enter customer name" value="" autocomplete="off" autocomplete="new-password" data-1p-ignore="true" data-lpignore="true" data-form-type="other" name="customer-search" spellcheck="false">
+                                    <input type="text" id="customer-name-input" placeholder="{{ trans('file.Enter customer name') }}" value="" autocomplete="off" autocomplete="new-password" data-1p-ignore="true" data-lpignore="true" data-form-type="other" name="customer-search" spellcheck="false">
                                 </div>
                                 <button type="button" class="pos-form-add-btn" data-toggle="modal" data-target="#addCustomer">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px; flex-shrink: 0;">
@@ -7072,18 +7073,18 @@ body, html {
                             </div>
                         </div>
                         <div class="pos-form-group">
-                            <div class="pos-form-label">Sales Reference Number</div>
+                            <div class="pos-form-label">{{ trans('file.Sales Reference Number') }}</div>
                             <div class="pos-form-input">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20.008px; height: 20.008px; flex-shrink: 0;">
                                     <path d="M11.184 8.8662C11.2246 8.90692 11.2245 8.97285 11.1839 9.01351C11.1432 9.05416 11.0772 9.05416 11.0365 9.01351C10.9959 8.97285 10.9958 8.90692 11.0364 8.8662C11.056 8.84659 11.0825 8.83558 11.1102 8.83558C11.1379 8.83558 11.1644 8.84659 11.184 8.8662" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                     <path fill-rule="evenodd" clip-rule="evenodd" d="M9.97267 6.53613H12.3387C12.9648 6.53613 13.4725 7.04375 13.4725 7.66994V10.0351C13.4721 10.3361 13.3521 10.6246 13.139 10.8371L10.1377 13.8383C9.69471 14.281 8.97677 14.281 8.53374 13.8383L6.16942 11.4749C5.72673 11.0318 5.72673 10.3139 6.16942 9.87086L9.17067 6.86961C9.38319 6.65648 9.67169 6.53652 9.97267 6.53613V6.53613Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                     <path fill-rule="evenodd" clip-rule="evenodd" d="M2.91808 11.2246L3.9185 12.5293L4.13359 14.1516C4.25218 15.0503 4.9571 15.7586 5.85514 15.8815L7.48248 16.0983L8.78469 17.0904C9.50563 17.6416 10.5064 17.6416 11.2274 17.0904L12.5313 16.095L14.1553 15.8799C15.0557 15.7602 15.7642 15.052 15.8843 14.1516L16.1011 12.5243L17.1015 11.2213C17.6518 10.5006 17.6518 9.50085 17.1015 8.78024L16.1011 7.47553L15.886 5.85319C15.765 4.95293 15.0558 4.24541 14.1553 4.12664L12.5279 3.90988L11.2257 2.9178C10.5048 2.36659 9.50397 2.36659 8.78302 2.9178L7.47915 3.90988L5.85514 4.12497C4.95536 4.2453 4.24765 4.95335 4.12775 5.85319L3.911 7.48053L2.91808 8.78358C2.36715 9.50399 2.36715 10.5042 2.91808 11.2246Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
-                                <input type="text" id="reference-no-modern" name="reference_no" placeholder="Enter reference number" value="">
+                                <input type="text" id="reference-no-modern" name="reference_no" placeholder="{{ trans('file.Enter reference number') }}" value="">
                             </div>
                         </div>
                         <div class="pos-form-group">
-                            <div class="pos-form-label">Payment Method</div>
+                            <div class="pos-form-label">{{ trans('file.Payment Method') }}</div>
                             <div class="pos-payment-methods">
                                 <div class="pos-payment-row">
                                     @if(in_array("cash", $options))
@@ -7097,7 +7098,7 @@ body, html {
                                                 <path d="M9.16671 21.6665V24.9998" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                             </svg>
                                         </div>
-                                        <div class="pos-payment-card-label">Cash</div>
+                                        <div class="pos-payment-card-label">{{ trans('file.Cash') }}</div>
                                     </div>
                                     @endif
                                     @if(in_array("card", $options))
@@ -7111,7 +7112,7 @@ body, html {
                                                 <path d="M36.6666 26.6665C36.6666 31.2689 32.9356 34.9998 28.3333 34.9998" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                             </svg>
                                         </div>
-                                        <div class="pos-payment-card-label">Card/QR</div>
+                                        <div class="pos-payment-card-label">{{ trans('file.Card/QR') }}</div>
                                     </div>
                                     @endif
                                 </div>
@@ -7137,12 +7138,12 @@ body, html {
                         </div>
                     </div>
                     <div class="pos-grand-total">
-                        <div class="pos-grand-total-label">GRAND TOTAL</div>
+                        <div class="pos-grand-total-label">{{ trans('file.grand total') }}</div>
                         <div class="pos-grand-total-value" id="pos-grand-total-display">$0.00</div>
                     </div>
                     <div class="pos-process-payment-btn">
                         <button type="button" id="process-payment-btn-modern" class="btn btn-primary" style="width: 100%; background: #2D71F8; border: none; border-radius: 12px; height: 48px; font-family: 'Geist', sans-serif; font-size: 16px; font-weight: 500; color: #FFFFFF; letter-spacing: -0.16px; box-shadow: 0px 0px 0px 1px #1F75F6, 0px 0px 0px 2px #105AC9, 0px 5px 2px 0px rgba(16, 24, 40, 0.05);">
-                            Process Payment
+                            {{ trans('file.Process Payment') }}
                         </button>
                     </div>
                 </div>

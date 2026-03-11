@@ -3134,7 +3134,9 @@
             position: absolute;
             top: calc(100% + 6px);
             right: 0;
-            width: max-content;
+            width: 100%;
+            min-width: 100%;
+            box-sizing: border-box;
             background: #fff;
             border: 1px solid #E0E0E0;
             border-radius: 12px;
@@ -3150,6 +3152,7 @@
         .landing-lang-menu li a {
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
             padding: 10px 16px;
             color: #042F2F;
@@ -3158,6 +3161,7 @@
             font-weight: 400;
             text-decoration: none;
             transition: background 0.15s;
+            text-align: center;
         }
         .landing-lang-menu li a:hover {
             background: #F5F5F5;
@@ -3287,8 +3291,8 @@
                             <svg class="lang-arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </a>
                         <ul class="landing-lang-menu">
-                            <li><a href="{{ url('language_switch/en') }}"{{ Config::get('app.locale', 'en') == 'en' ? ' class=active-lang' : '' }}>🇺🇸 English</a></li>
-                            <li><a href="{{ url('language_switch/es') }}"{{ Config::get('app.locale', 'en') == 'es' ? ' class=active-lang' : '' }}>🇪🇸 Español</a></li>
+                            <li><a href="{{ url('language_switch/en') }}"{{ Config::get('app.locale', 'en') == 'en' ? ' class=active-lang' : '' }}>English</a></li>
+                            <li><a href="{{ url('language_switch/es') }}"{{ Config::get('app.locale', 'en') == 'es' ? ' class=active-lang' : '' }}>Español</a></li>
                         </ul>
                     </div>
                     <a class="button style2" href="#packages"

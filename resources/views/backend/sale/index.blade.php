@@ -9,21 +9,21 @@
 <section style="padding:0;">
     <!-- Breadcrumbs - Full Width -->
     <div class="breadcrumb-section" style="background: #f3f4f6; padding: 6px 20px; border-bottom: 1px solid #e5e7eb; font-size: 12px; display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; margin-top: 0;">
-        <a href="{{ url('/dashboard') }}" style="color: #6a7282; text-decoration: none; font-weight: 500;">MENU</a>
+        <a href="{{ url('/dashboard') }}" style="color: #6a7282; text-decoration: none; font-weight: 500;">{{ trans('file.MENU') }}</a>
         <span style="color: #6a7282;">›</span>
-        <span class="active" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 6px 8px; color: #000000; font-weight: 500;">SALE LIST</span>
+        <span class="active" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 6px 8px; color: #000000; font-weight: 500;">{{ trans('file.Sale List') }}</span>
     </div>
 
     <div class="container-fluid">
         <!-- Sale Page Header Container -->
         <div class="sale-page-header">
             <div class="sale-page-header-content">
-                <h1 class="sale-page-title">Sale List</h1>
+                <h1 class="sale-page-title">{{ trans('file.Sale List') }}</h1>
             </div>
             <div class="sale-header-buttons">
         @if(in_array("sales-add", $all_permission))
-                <button type="button" class="btn sale-import-btn add-sale-btn" data-toggle="modal" data-target="#importSale">+ Import Sale</button>
-                <button type="button" class="btn sale-add-btn add-sale-btn" data-toggle="modal" data-target="#add-sale-modal">+ Add Sale</button>
+                <button type="button" class="btn sale-import-btn add-sale-btn" data-toggle="modal" data-target="#importSale">+ {{ trans('file.Import Sale') }}</button>
+                <button type="button" class="btn sale-add-btn add-sale-btn" data-toggle="modal" data-target="#add-sale-modal">+ {{ trans('file.Add Sale') }}</button>
             @endif
         </div>
         </div>
@@ -40,7 +40,7 @@
                             <path d="M13.3415 13.339L10.707 10.7046" stroke="black" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </span>
-                    <input type="text" class="sale-nav-search-input" placeholder="Search by reference or customer" style="overflow: hidden;">
+                    <input type="text" class="sale-nav-search-input" placeholder="{{ trans('file.Search by reference or customer') }}" style="overflow: hidden;">
                 </div>
 
                 <!-- Filter Button -->
@@ -59,7 +59,7 @@
                                 <path d="M11.6095 11.7245C12.1302 12.2452 12.1302 13.0894 11.6095 13.6101C11.0888 14.1308 10.2445 14.1308 9.72384 13.6101C9.20314 13.0894 9.20314 12.2452 9.72384 11.7245C10.2445 11.2038 11.0888 11.2038 11.6095 11.7245" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </span>
-                        <span class="sale-nav-dropdown-text">Filter</span>
+                        <span class="sale-nav-dropdown-text">{{ trans('file.Filter') }}</span>
                     </button>
 
                     <!-- Filter Dropdown -->
@@ -68,7 +68,7 @@
                         <!-- Filter by Date Section -->
                         <div class="sale-filter-section">
                             <div class="sale-filter-section-header">
-                                <h4 class="sale-filter-section-title">Filter by Date</h4>
+                                <h4 class="sale-filter-section-title">{{ trans('file.Filter by Date') }}</h4>
                             </div>
                             <div class="sale-filter-date-wrapper">
                                 <div class="sale-filter-date-input">
@@ -82,7 +82,7 @@
                         <!-- Filter by Location Section -->
                         <div class="sale-filter-section @if(\Auth::user()->role_id > 2){{'d-none'}}@endif">
                             <div class="sale-filter-section-header">
-                                <h4 class="sale-filter-section-title">Filter by Location</h4>
+                                <h4 class="sale-filter-section-title">{{ trans('file.Filter by Location') }}</h4>
                             </div>
                             <div class="sale-filter-location-wrapper">
                                 <select id="sale-filter-warehouse-id" name="warehouse_id" class="form-control sale-filter-warehouse-select">
@@ -97,7 +97,7 @@
                         <!-- Filter by Status Section -->
                         <div class="sale-filter-section">
                             <div class="sale-filter-section-header">
-                                <h4 class="sale-filter-section-title">Filter by Status</h4>
+                                <h4 class="sale-filter-section-title">{{ trans('file.Filter by Status') }}</h4>
                             </div>
                             <div class="sale-filter-status-wrapper">
                                 <div class="sale-filter-status-row">
@@ -156,7 +156,7 @@
 
                         <!-- Filter Submit Button -->
                         <div class="sale-filter-section">
-                            <button type="submit" class="sale-filter-submit-btn">Apply Filter</button>
+                            <button type="submit" class="sale-filter-submit-btn">{{ trans('file.Apply Filter') }}</button>
                         </div>
                         {!! Form::close() !!}
                     </div>
@@ -171,7 +171,7 @@
                                 <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 9.99935C2.5 9.45018 2.62667 8.90685 2.87167 8.40602V8.40602C4.13417 5.82518 6.92417 4.16602 10 4.16602C13.0758 4.16602 15.8658 5.82518 17.1283 8.40602V8.40602C17.3733 8.90685 17.5 9.45018 17.5 9.99935C17.5 10.5485 17.3733 11.0918 17.1283 11.5927V11.5927C15.8658 14.1735 13.0758 15.8327 10 15.8327C6.92417 15.8327 4.13417 14.1735 2.87167 11.5927V11.5927C2.62667 11.0918 2.5 10.5485 2.5 9.99935Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </span>
-                        <span class="sale-nav-dropdown-text">Show Row</span>
+                        <span class="sale-nav-dropdown-text">{{ trans('file.Show Row') }}</span>
                         <span class="sale-nav-dropdown-arrow">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                 <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -187,7 +187,7 @@
                                     <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="sale-show-row-text">Show all</span>
+                            <span class="sale-show-row-text">{{ trans('file.Show all') }}</span>
                     </div>
                         <div class="sale-show-row-option" data-column="date">
                             <span class="sale-show-row-checkmark">
@@ -195,7 +195,7 @@
                                     <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="sale-show-row-text">Date</span>
+                            <span class="sale-show-row-text">{{ trans('file.Date') }}</span>
                     </div>
                         <div class="sale-show-row-option" data-column="reference">
                             <span class="sale-show-row-checkmark">
@@ -203,7 +203,7 @@
                                     <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="sale-show-row-text">Reference</span>
+                            <span class="sale-show-row-text">{{ trans('file.Reference') }}</span>
                     </div>
                         <div class="sale-show-row-option" data-column="biller">
                             <span class="sale-show-row-checkmark">
@@ -211,7 +211,7 @@
                                     <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="sale-show-row-text">Biller</span>
+                            <span class="sale-show-row-text">{{ trans('file.Biller') }}</span>
                         </div>
                         <div class="sale-show-row-option" data-column="customer">
                             <span class="sale-show-row-checkmark">
@@ -219,7 +219,7 @@
                                     <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="sale-show-row-text">Customer</span>
+                            <span class="sale-show-row-text">{{ trans('file.Customer') }}</span>
                         </div>
                         <div class="sale-show-row-option" data-column="warehouse">
                             <span class="sale-show-row-checkmark">
@@ -227,7 +227,7 @@
                                     <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="sale-show-row-text">Warehouse</span>
+                            <span class="sale-show-row-text">{{ trans('file.Warehouse') }}</span>
                         </div>
                         <div class="sale-show-row-option" data-column="sale_status">
                             <span class="sale-show-row-checkmark">
@@ -235,7 +235,7 @@
                                     <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="sale-show-row-text">Sale Status</span>
+                            <span class="sale-show-row-text">{{ trans('file.Sale Status') }}</span>
                         </div>
                         <div class="sale-show-row-option" data-column="payment_status">
                             <span class="sale-show-row-checkmark">
@@ -243,7 +243,7 @@
                                     <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="sale-show-row-text">Payment Status</span>
+                            <span class="sale-show-row-text">{{ trans('file.Payment Status') }}</span>
                         </div>
                         <div class="sale-show-row-option" data-column="payment_method">
                             <span class="sale-show-row-checkmark">
@@ -251,7 +251,7 @@
                                     <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="sale-show-row-text">Payment Method</span>
+                            <span class="sale-show-row-text">{{ trans('file.Payment Method') }}</span>
                         </div>
                         <div class="sale-show-row-option" data-column="delivery_status">
                             <span class="sale-show-row-checkmark">
@@ -314,7 +314,7 @@
                                 <path d="M14.1667 10L9.99919 14.1675L5.83252 10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </span>
-                        <span class="sale-nav-dropdown-text">Export/Print List</span>
+                        <span class="sale-nav-dropdown-text">{{ trans('file.Export/Print List') }}</span>
                         <span class="sale-nav-dropdown-arrow">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                 <path d="M5 7.5L10 12.5L15 7.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -334,7 +334,7 @@
                                     <path d="M11.1667 4.16667H8.83333C8.09695 4.16667 7.5 3.56971 7.5 2.83333V0.5" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="sale-export-text">Export as .PDF</span>
+                            <span class="sale-export-text">{{ trans('file.Export as .PDF') }}</span>
                         </div>
                         <div class="sale-export-option" data-export="xlsx">
                             <span class="sale-export-icon">
@@ -348,7 +348,7 @@
                                     <path d="M5.04688 9.17024L7.04771 6.83594" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="sale-export-text">Export as .XLSX</span>
+                            <span class="sale-export-text">{{ trans('file.Export as .XLSX') }}</span>
                         </div>
                         <div class="sale-export-option" data-export="csv">
                             <span class="sale-export-icon">
@@ -356,7 +356,7 @@
                                     <path d="M12.5 0H0.5C0.367392 0 0.240215 0.0526785 0.146447 0.146447C0.0526784 0.240215 0 0.367392 0 0.5V9C0 9.26522 0.105357 9.51957 0.292893 9.70711C0.48043 9.89464 0.734784 10 1 10H12C12.2652 10 12.5196 9.89464 12.7071 9.70711C12.8946 9.51957 13 9.26522 13 9V0.5C13 0.367392 12.9473 0.240215 12.8536 0.146447C12.7598 0.0526785 12.6326 0 12.5 0ZM1 4H3.5V6H1V4ZM4.5 4H12V6H4.5V4ZM12 1V3H1V1H12ZM1 7H3.5V9H1V7ZM12 9H4.5V7H12V9Z" fill="black"/>
                                 </svg>
                             </span>
-                            <span class="sale-export-text">Export as .CSV</span>
+                            <span class="sale-export-text">{{ trans('file.Export as .CSV') }}</span>
                         </div>
                         <div class="sale-export-option" data-export="print">
                             <span class="sale-export-icon">
@@ -370,7 +370,7 @@
                                     <path d="M7.95825 12.6257C7.96492 12.0357 8.06492 11.4823 8.24359 10.9763C8.70092 9.68098 9.68025 8.70232 10.9756 8.24432C11.4816 8.06565 12.0349 7.96565 12.6249 7.95898" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="sale-export-text">Print Sale List</span>
+                            <span class="sale-export-text">{{ trans('file.Print Sale List') }}</span>
                         </div>
                     </div>
                 </div>
