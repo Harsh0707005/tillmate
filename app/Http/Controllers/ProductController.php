@@ -38,6 +38,7 @@ use Illuminate\Support\Facades\Http;
 use Intervention\Image\ImageManager;
 use Spatie\Permission\Models\Permission;
 use Intervention\Image\Drivers\Gd\Driver as GdDriver;
+use Illuminate\Support\Facades\Log;
 
 class ProductController extends Controller
 {
@@ -1853,6 +1854,15 @@ class ProductController extends Controller
             $escapedHeader[] = $escapedItem;
         }
 
+        // Validate required columns exist
+        $requiredFields = ['name', 'code', 'type', 'category', 'unitcode', 'cost', 'price'];
+        foreach ($requiredFields as $field) {
+            if (!in_array($field, $escapedHeader)) {
+                fclose($file);
+                return redirect()->back()->with('message', 'CSV file missing required column: ' . $field);
+            }
+        }
+
         // Looping through other columns
         try {
             while ($columns = fgetcsv($file)) {
@@ -1886,10 +1896,10 @@ class ProductController extends Controller
                 }
 
                 // Create or update product
-                $product = Product::firstOrNew([
-                    'name' => $data['name'],
-                    'is_active' => true
-                ]);
+                $product = Product::firstOrNew(
+                    ['code' => $data['code']],
+                    ['name' => $data['name'], 'is_active' => true]
+                );
 
                 $product->fill([
                     'code' => $data['code'],
@@ -1956,12 +1966,15 @@ class ProductController extends Controller
 
                 $product->save();
 
-                // Handle variants
+                // Handle variants and ensure product_warehouse links exist so products appear in POS
                 $warehouse_ids = Warehouse::where('is_active', true)->pluck('id');
-                if (!empty($data['variantvalue']) && !empty($data['variantname'])) {
+                $variantValueRaw = $data['variantvalue'] ?? null;
+                $variantNameRaw = $data['variantname'] ?? null;
+
+                if (!empty($variantValueRaw) && !empty($variantNameRaw)) {
                     $variant_option = [];
                     $variant_value = [];
-                    $variantInfo = explode(",", $data['variantvalue']);
+                    $variantInfo = explode(",", $variantValueRaw);
 
                     foreach ($variantInfo as $key => $info) {
                         if (!strpos($info, "[")) {
@@ -1977,51 +1990,56 @@ class ProductController extends Controller
                     $product->is_variant = true;
                     $product->save();
 
-                    $variant_names = explode(",", $data['variantname']);
-                    $item_codes = explode(",", $data['itemcode']);
-                    $additional_costs = explode(",", $data['additionalcost']);
-                    $additional_prices = explode(",", $data['additionalprice']);
-
-                    $productVariants = [];
-                    $productWarehouses = [];
+                    $variant_names = explode(",", $variantNameRaw);
+                    $item_codes = isset($data['itemcode']) ? explode(",", $data['itemcode']) : [];
+                    $additional_costs = isset($data['additionalcost']) ? explode(",", $data['additionalcost']) : [];
+                    $additional_prices = isset($data['additionalprice']) ? explode(",", $data['additionalprice']) : [];
 
                     foreach ($variant_names as $key => $variant_name) {
                         $variant = Variant::firstOrCreate(['name' => $variant_name]);
 
-                        $productVariants[] = [
-                            'product_id' => $product->id,
-                            'variant_id' => $variant->id,
-                            'position' => $key + 1,
-                            'item_code' => $item_codes[$key] ?? $variant_name . '-' . $data['code'],
-                            'additional_cost' => $additional_costs[$key] ?? 0,
-                            'additional_price' => $additional_prices[$key] ?? 0,
-                            'qty' => 0,
-                        ];
-
-                        foreach ($warehouse_ids as $warehouse_id) {
-                            $productWarehouses[] = [
+                        // Create or update product variant
+                        ProductVariant::updateOrCreate(
+                            [
                                 'product_id' => $product->id,
                                 'variant_id' => $variant->id,
-                                'warehouse_id' => $warehouse_id,
+                            ],
+                            [
+                                'position' => $key + 1,
+                                'item_code' => $item_codes[$key] ?? ($variant_name . '-' . $data['code']),
+                                'additional_cost' => $additional_costs[$key] ?? 0,
+                                'additional_price' => $additional_prices[$key] ?? 0,
                                 'qty' => 0,
-                            ];
+                            ]
+                        );
+
+                        // Ensure product_warehouse rows exist for each variant × warehouse
+                        foreach ($warehouse_ids as $warehouse_id) {
+                            Product_Warehouse::firstOrCreate(
+                                [
+                                    'product_id' => $product->id,
+                                    'variant_id' => $variant->id,
+                                    'warehouse_id' => $warehouse_id,
+                                ],
+                                [
+                                    'qty' => 0,
+                                ]
+                            );
                         }
                     }
-
-                    ProductVariant::insert($productVariants);
-                    if (config('without_stock') === 'yes') {
-                        Product_Warehouse::insert($productWarehouses);
-                    }
-                } elseif (config('without_stock') === 'yes') {
-                    $productWarehouses = [];
+                } else {
+                    // Non-variant products: ensure product_warehouse rows exist for all active warehouses
                     foreach ($warehouse_ids as $warehouse_id) {
-                        $productWarehouses[] = [
-                            'product_id' => $product->id,
-                            'warehouse_id' => $warehouse_id,
-                            'qty' => 0,
-                        ];
+                        Product_Warehouse::firstOrCreate(
+                            [
+                                'product_id' => $product->id,
+                                'warehouse_id' => $warehouse_id,
+                            ],
+                            [
+                                'qty' => 0,
+                            ]
+                        );
                     }
-                    Product_Warehouse::insert($productWarehouses);
                 }
             }
 

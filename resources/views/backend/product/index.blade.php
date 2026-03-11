@@ -789,7 +789,7 @@
           <div class="product-import-instructions-section">
             <h6 class="product-import-instructions-title">File formatting instructions</h6>
             <ul class="product-import-instructions-list">
-              <li>The correct column order is (image, name*, code*, type*, brand, category*, unit_code*, cost*, price*, product_details, variant_name, item_code, additional_price) {{__('db.and you must follow this')}}.</li>
+              <li>The correct column order is (image, name*, code*, type*, brand, category*, unit_code*, cost*, price*, product_details, variant_value, variant_name, item_code, additional_cost, additional_price) {{__('db.and you must follow this')}}.</li>
               <li>{{__('db.To display Image it must be stored in')}} images/product {{__('db.directory')}}. {{__('db.Image name must be same as product name')}}</li>
               <li>Download and modify the sample file below to make sure the .CSV file meet the requirements</li>
             </ul>
