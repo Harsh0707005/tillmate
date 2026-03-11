@@ -99,6 +99,8 @@ return [
 	"From" => "From",
 	"To" => "To",
 	"Created By" => "Created By",
+	"Added By" => "Added By",
+	"Cashier" => "Cashier",
 	"Amount" => "Amount",
 	"Staff" => "Staff",
 	"Quotation" => "Quotation",

@@ -410,6 +410,7 @@
                     <th>{{__('db.reference')}}</th>
                     <th>{{__('db.Biller')}}</th>
                     <th>{{__('db.customer')}}</th>
+                    <th>{{ __('file.Cashier') }}</th>
                     <th>{{__('db.Warehouse')}}</th>
                     <th>{{__('db.Sale Status')}}</th>
                     <th>{{__('db.Payment Status')}}</th>
@@ -429,6 +430,8 @@
             <tfoot class="tfoot active">
                 <th></th>
                 <th>{{__('db.Total')}}</th>
+                <th></th>
+                <th></th>
                 <th></th>
                 <th></th>
                 <th></th>
@@ -5415,7 +5418,7 @@
     @endif
 
 
-    var columns = [{"data": "key"}, {"data": "date"}, {"data": "reference_no"}, {"data": "biller"}, {"data": "customer"}, {"data": "warehouse_name"}, {"data": "sale_status"}, {"data": "payment_status"},{"data": "payment_method"},{"data": "delivery_status"}, {"data": "grand_total"}, {"data": "returned_amount"}, {"data": "paid_amount"}, {"data": "due"}];
+    var columns = [{"data": "key"}, {"data": "date"}, {"data": "reference_no"}, {"data": "biller"}, {"data": "customer"}, {"data": "cashier"}, {"data": "warehouse_name"}, {"data": "sale_status"}, {"data": "payment_status"},{"data": "payment_method"},{"data": "delivery_status"}, {"data": "grand_total"}, {"data": "returned_amount"}, {"data": "paid_amount"}, {"data": "due"}];
     var field_name = <?php echo json_encode($field_name) ?>;
     for(i = 0; i < field_name.length; i++) {
         columns.push({"data": field_name[i]});

@@ -26,6 +26,11 @@ class Purchase extends Model
         return $this->belongsTo(Currency::class);
     }
 
+    public function user()
+    {
+        return $this->belongsTo(\App\Models\User::class);
+    }
+
     public function returns()
     {
         return $this->hasMany(ReturnPurchase::class,'purchase_id');

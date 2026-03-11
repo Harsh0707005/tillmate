@@ -261,6 +261,7 @@ class WholesaleController extends Controller
             $supplier = Supplier::where('name', 'Wholesale Marketplace')->where('is_active', true)->first();
             if (!$supplier) {
                 $supplier = Supplier::create([
+                    'user_id' => auth()->id(),
                     'name' => 'Wholesale Marketplace',
                     'company_name' => 'Wholesale Marketplace',
                     'email' => 'wholesale@marketplace.com',

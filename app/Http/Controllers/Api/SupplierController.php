@@ -123,6 +123,7 @@ class SupplierController extends Controller
         try {
             $lims_supplier_data = $request->except('image');
             $lims_supplier_data['is_active'] = true;
+            $lims_supplier_data['user_id'] = $request->user()->id ?? null;
 
             // Handle image upload if present
             if ($request->hasFile('image')) {

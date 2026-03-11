@@ -119,7 +119,7 @@ class ProductController extends Controller
             $field_names[] = str_replace(" ", "_", strtolower($fieldName));
         }
         if(empty($request->input('search.value'))){
-            $products = Product::with('category', 'brand', 'unit')->offset($start)
+            $products = Product::with('category', 'brand', 'unit', 'user')->offset($start)
                         ->where('is_active', true)
                         ->limit($limit)
                         ->orderBy($order,$dir)
@@ -129,7 +129,7 @@ class ProductController extends Controller
         {
             $search = $request->input('search.value');
             $q = Product::select('products.*')
-                ->with('category', 'brand', 'unit')
+                ->with('category', 'brand', 'unit', 'user')
                 ->join('categories', 'products.category_id', '=', 'categories.id')
                 ->leftjoin('product_purchases','product_purchases.product_id','=', 'products.id')
                 ->leftjoin('brands', 'products.brand_id', '=', 'brands.id')
@@ -242,6 +242,8 @@ class ProductController extends Controller
 
                 $nestedData['price'] = $product->price;
                 $nestedData['cost'] = $product->cost;
+
+                $nestedData['user_name'] = $product->user ? $product->user->name : '—';
 
                 if(config('currency_position') == 'prefix')
                     $nestedData['stock_worth'] = config('currency').' '.($nestedData['qty'] * $product->price).' / '.config('currency').' '.($nestedData['qty'] * $product->cost);
@@ -534,6 +536,7 @@ class ProductController extends Controller
         }
         if(!isset($data['is_sync_disable']) && \Schema::hasColumn('products', 'is_sync_disable'))
                 $data['is_sync_disable'] = null;
+        $data['user_id'] = Auth::id();
         //return $data;
         $lims_product_data = Product::create($data);
         
@@ -1902,6 +1905,7 @@ class ProductController extends Controller
                 );
 
                 $product->fill([
+                    'user_id' => auth()->id(),
                     'code' => $data['code'],
                     'type' => strtolower($data['type']),
                     'barcode_symbology' => 'C128',

@@ -467,7 +467,9 @@ class CustomerController extends Controller
         }
         $customer_data['name'] = $customer_data['customer_name'];
         if(isset($request->both)) {
-            Supplier::create($customer_data);
+            $supplier_data = $customer_data;
+            $supplier_data['user_id'] = Auth::id();
+            Supplier::create($supplier_data);
             $prefixMessage .= ' and Supplier';
         }
 

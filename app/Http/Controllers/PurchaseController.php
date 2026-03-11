@@ -651,7 +651,7 @@ class PurchaseController extends Controller
             $field_names[] = str_replace(" ", "_", strtolower($fieldName));
         }
         if(empty($request->input('search.value'))) {
-            $q = Purchase::with('supplier', 'warehouse')
+            $q = Purchase::with('supplier', 'warehouse', 'user')
                 ->whereDate('created_at', '>=' ,$request->input('starting_date'))
                 ->whereDate('created_at', '<=' ,$request->input('ending_date'))
                 ->offset($start)
@@ -677,7 +677,7 @@ class PurchaseController extends Controller
                 ->limit($limit)
                 ->orderBy($order,$dir);
             if(Auth::user()->role_id > 2 && config('staff_access') == 'own') {
-                $q =  $q->with('supplier', 'warehouse')
+                $q =  $q->with('supplier', 'warehouse', 'user')
                         ->where('purchases.user_id', Auth::id())
                         ->orwhere([
                             ['purchases.reference_no', 'LIKE', "%{$search}%"],
@@ -699,7 +699,7 @@ class PurchaseController extends Controller
                 }
             }
             elseif(Auth::user()->role_id > 2 && config('staff_access') == 'warehouse') {
-                $q =  $q->with('supplier', 'warehouse')
+                $q =  $q->with('supplier', 'warehouse', 'user')
                 ->where('purchases.user_id', Auth::id())
                 ->orwhere([
                     ['purchases.reference_no', 'LIKE', "%{$search}%"],
@@ -721,7 +721,7 @@ class PurchaseController extends Controller
                 }
             }
             else {
-                $q = $q->with('supplier', 'warehouse')
+                $q = $q->with('supplier', 'warehouse', 'user')
                     ->orwhere('purchases.reference_no', 'LIKE', "%{$search}%")
                     ->orwhere('suppliers.name', 'LIKE', "%{$search}%")
                     ->orwhere('product_purchases.imei_number', 'LIKE', "%{$search}%");
@@ -776,6 +776,7 @@ class PurchaseController extends Controller
                 $nestedData['returned_amount'] = number_format($returned_amount, config('decimal'));
                 $nestedData['paid_amount'] = number_format($purchase->paid_amount, config('decimal'));
                 $nestedData['due'] = number_format($purchase->grand_total- $returned_amount  - $purchase->paid_amount, config('decimal'));
+                $nestedData['user_name'] = $purchase->user ? $purchase->user->name : '—';
                 //fetching custom fields data
                 foreach($field_names as $field_name) {
                     $nestedData[$field_name] = $purchase->$field_name;
@@ -815,7 +816,7 @@ class PurchaseController extends Controller
                     </div>';
 
                 // data for purchase details by one click
-                $user = User::find($purchase->user_id);
+                $user = $purchase->user;
                 if($purchase->currency_id) {
                     $currency = Currency::select('code')->find($purchase->currency_id);
                     if($currency)
@@ -824,7 +825,7 @@ class PurchaseController extends Controller
                 else
                     $currency_code = 'N/A';
 
-                $nestedData['purchase'] = array( '[ "'.date(config('date_format'), strtotime($purchase->created_at->toDateString())).'"', ' "'.$purchase->reference_no.'"', ' "'.$purchase_status.'"',  ' "'.$purchase->id.'"', ' "'.$purchase->warehouse->name.'"', ' "'.$purchase->warehouse->phone.'"', ' "'.preg_replace('/\s+/S', " ", $purchase->warehouse->address).'"', ' "'.$supplier->name.'"', ' "'.$supplier->company_name.'"', ' "'.$supplier->email.'"', ' "'.$supplier->phone_number.'"', ' "'.preg_replace('/\s+/S', " ", $supplier->address).'"', ' "'.$supplier->city.'"', ' "'.$purchase->total_tax.'"', ' "'.$purchase->total_discount.'"', ' "'.$purchase->total_cost.'"', ' "'.$purchase->order_tax.'"', ' "'.$purchase->order_tax_rate.'"', ' "'.$purchase->order_discount.'"', ' "'.$purchase->shipping_cost.'"', ' "'.$purchase->grand_total.'"', ' "'.$purchase->paid_amount.'"', ' "'.preg_replace('/\s+/S', " ", $purchase->note).'"', ' "'.$user->name.'"', ' "'.$user->email.'"', ' "'.$purchase->document.'"', ' "'.$currency_code.'"', ' "'.$purchase->exchange_rate.'"]'
+                $nestedData['purchase'] = array( '[ "'.date(config('date_format'), strtotime($purchase->created_at->toDateString())).'"', ' "'.$purchase->reference_no.'"', ' "'.$purchase_status.'"',  ' "'.$purchase->id.'"', ' "'.$purchase->warehouse->name.'"', ' "'.$purchase->warehouse->phone.'"', ' "'.preg_replace('/\s+/S', " ", $purchase->warehouse->address).'"', ' "'.$supplier->name.'"', ' "'.$supplier->company_name.'"', ' "'.$supplier->email.'"', ' "'.$supplier->phone_number.'"', ' "'.preg_replace('/\s+/S', " ", $supplier->address).'"', ' "'.$supplier->city.'"', ' "'.$purchase->total_tax.'"', ' "'.$purchase->total_discount.'"', ' "'.$purchase->total_cost.'"', ' "'.$purchase->order_tax.'"', ' "'.$purchase->order_tax_rate.'"', ' "'.$purchase->order_discount.'"', ' "'.$purchase->shipping_cost.'"', ' "'.$purchase->grand_total.'"', ' "'.$purchase->paid_amount.'"', ' "'.preg_replace('/\s+/S', " ", $purchase->note).'"', ' "'.optional($user)->name.'"', ' "'.optional($user)->email.'"', ' "'.$purchase->document.'"', ' "'.$currency_code.'"', ' "'.$purchase->exchange_rate.'"]'
                 );
                 $data[] = $nestedData;
             }

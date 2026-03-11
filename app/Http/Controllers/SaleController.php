@@ -365,6 +365,7 @@ class SaleController extends Controller
                 $nestedData['reference_no'] = $sale->reference_no;
                 $nestedData['biller'] = $sale->biller->name;
                 $nestedData['customer'] = $sale->customer->name.'<br>'.$sale->customer->phone_number.'<input type="hidden" class="deposit" value="'.($sale->customer->deposit - $sale->customer->expense).'" />'.'<input type="hidden" class="points" value="'.$sale->customer->points.'" />';
+                $nestedData['cashier'] = $sale->user ? $sale->user->name : '—';
                 // new column warehouse added in sale list. [09.02.2025]
                 $warehouse = Warehouse::select('name')->where('id', $sale->warehouse_id)->first();
                 $nestedData['warehouse_name'] = $warehouse->name;

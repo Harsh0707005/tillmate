@@ -226,6 +226,7 @@
                                     <th>{{__('db.Image')}}</th>
                                     <th>{{__('db.Supplier Details')}}</th>
                                     <th>{{__('db.Total Due')}}</th>
+                                    <th>{{ __('file.Added By') }}</th>
                                     <th class="not-exported">{{__('db.action')}}</th>
                                 </tr>
                             </thead>
@@ -269,6 +270,7 @@
                             @if($supplier->country){{','.$supplier->country}}@endif
                     </td>
                     <td>{{number_format($purchaseData->grand_total - $returned_amount - $purchaseData->paid_amount, 2)}}</td>
+                    <td>{{ $supplier->user ? $supplier->user->name : '—' }}</td>
                     <td>
                         <div class="supplier-action-menu-container" style="position: relative;">
                             <button type="button" class="supplier-action-menu-btn" data-supplier-id="{{$supplier->id}}">

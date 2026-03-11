@@ -216,6 +216,14 @@
                             </span>
                             <span class="product-show-row-text">{{ __('file.Stock Worth') }}</span>
                         </div>
+                        <div class="product-show-row-option" data-column="user_name">
+                            <span class="product-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="product-show-row-text">{{ __('file.Added By') }}</span>
+                        </div>
                         <div class="product-show-row-option" data-column="actions">
                             <span class="product-show-row-checkmark">
                                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -434,6 +442,7 @@
                     <th>{{__('db.Price')}}</th>
                     <th>{{__('db.Cost')}}</th>
                     <th>{{__('db.Stock Worth') . '(' . __('db.Price') . '/' . __('db.Cost') . ')'}}</th>
+                    <th>{{ __('file.Added By') }}</th>
                     @foreach($custom_fields as $fieldName)
                         <th>{{$fieldName}}</th>
                     @endforeach
@@ -625,6 +634,14 @@
                     </svg>
                 </span>
                 <span class="mobile-bottom-sheet-option-text">Stock Worth</span>
+            </div>
+            <div class="mobile-bottom-sheet-option" data-column="user_name">
+                <span class="mobile-bottom-sheet-checkmark">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="mobile-bottom-sheet-option-text">Added By</span>
             </div>
             <div class="mobile-bottom-sheet-option" data-column="actions">
                 <span class="mobile-bottom-sheet-checkmark">
@@ -2363,13 +2380,13 @@
         return false;
     }
 
-    var columns = [{"data": "key"},{"data": "name"},{"data": "code"},{"data": "brand"},{"data": "category"},{"data": "qty"},{"data": "unit"},{"data": "price"},{"data": "cost"},{"data": "stock_worth"}];
+    var columns = [{"data": "key"},{"data": "name"},{"data": "code"},{"data": "brand"},{"data": "category"},{"data": "qty"},{"data": "unit"},{"data": "price"},{"data": "cost"},{"data": "stock_worth"},{"data": "user_name"}];
     var field_name = <?php echo json_encode($field_name) ?>;
     for(i = 0; i < field_name.length; i++) {
         columns.push({"data": field_name[i]});
     }
     // Calculate last column index for columnDefs
-    var lastColumnIndex = 10 + field_name.length;
+    var lastColumnIndex = 11 + field_name.length;
     columns.push({
         "data": "options",
         "render": function(data, type, row, meta) {
@@ -2642,6 +2659,7 @@
                 'price': 7,
                 'cost': 8,
                 'stock_worth': 9,
+                'user_name': 10,
                 'actions': -1 // Will be calculated dynamically
             };
             
@@ -5054,6 +5072,7 @@
             'price': 7,
             'cost': 8,
             'stock_worth': 9,
+            'user_name': 10,
             'actions': -1
         };
         

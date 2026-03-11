@@ -33,7 +33,7 @@ class SupplierController extends Controller
                 $all_permission[] = $permission->name;
             if(empty($all_permission))
                 $all_permission[] = 'dummy text';
-            $lims_supplier_all = Supplier::where('is_active', true)->get();
+            $lims_supplier_all = Supplier::with('user')->where('is_active', true)->get();
             return view('backend.supplier.index',compact('lims_supplier_all', 'all_permission'));
         }
         else
@@ -133,6 +133,7 @@ class SupplierController extends Controller
 
         $lims_supplier_data = $request->except('image');
         $lims_supplier_data['is_active'] = true;
+        $lims_supplier_data['user_id'] = Auth::id();
         $image = $request->image;
         if ($image) {
             $ext = pathinfo($image->getClientOriginalName(), PATHINFO_EXTENSION);
@@ -262,6 +263,7 @@ class SupplierController extends Controller
            $data= array_combine($escapedHeader, $columns);
 
            $supplier = Supplier::firstOrNew(['company_name'=>$data['companyname']]);
+           $supplier->user_id = Auth::id();
            $supplier->name = $data['name'];
            $supplier->image = $data['image'];
            $supplier->vat_number = $data['vatnumber'];

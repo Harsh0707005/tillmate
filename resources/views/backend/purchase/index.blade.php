@@ -379,6 +379,7 @@
                     <th>{{__('db.Paid')}}</th>
                     <th>{{__('db.Due')}}</th>
                     <th>{{__('db.Payment Status')}}</th>
+                    <th>{{ __('file.Added By') }}</th>
                     @foreach($custom_fields as $fieldName)
                     <th>{{$fieldName}}</th>
                     @endforeach
@@ -389,6 +390,7 @@
             <tfoot class="tfoot active">
                 <th></th>
                 <th>{{__('db.Total')}}</th>
+                <th></th>
                 <th></th>
                 <th></th>
                 <th></th>
@@ -1483,7 +1485,8 @@
         {"data": "returned_amount"},
         {"data": "paid_amount"},
         {"data": "due"},
-        {"data": "payment_status"}
+        {"data": "payment_status"},
+        {"data": "user_name"}
     ];
 
     var field_name = <?php echo json_encode($field_name) ?>;
