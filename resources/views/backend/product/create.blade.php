@@ -202,7 +202,7 @@
                                 <div id="alert-qty" class="col-md-4">
                                     <div class="form-group">
                                         <label>{{__('db.Alert Quantity')}}</strong> </label>
-                                        <input type="number" name="alert_quantity" class="form-control" step="any">
+                                        <input type="number" name="alert_quantity" class="form-control" step="any" value="10">
                                     </div>
                                 </div>
                                 <div class="col-md-4">

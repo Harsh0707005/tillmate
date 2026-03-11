@@ -2966,15 +2966,18 @@
                                         style="align-self: stretch; justify-content: space-between; align-items: center; display: inline-flex">
                                         <div
                                             style="flex: 1 1 0; color: #161924; font-size: 14px; font-family: 'Public Sans', sans-serif; font-weight: 500; word-wrap: break-word">
-                                            Low Stock SKUs</div>
+                                            Stock Alerts</div>
                                     </div>
                                     <div
                                         style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex">
                                         <div
                                             style="flex: 1 1 0; color: #030712; font-size: 24px; font-family: 'Geist', sans-serif; font-weight: 500; line-height: 28.80px; word-wrap: break-word">
-                                            {{number_format((float) ($low_stock_count ?? 0), 0, '.', ',')}} SKUs</div>
+                                            {{number_format((float) (($low_stock_count ?? 0) + ($out_of_stock_count ?? 0)), 0, '.', ',')}} alerts</div>
                                         <div
                                             style="height: 32px; padding-left: 12px; padding-right: 12px; background: white; box-shadow: 0px 1.5px 0.5px rgba(255, 255, 255, 0.30) inset; overflow: hidden; border-radius: 8px; outline: 1px #E5E7EB solid; outline-offset: -1px; justify-content: center; align-items: center; gap: 8px; display: flex">
+                                            <a href="{{ route('report.qtyAlert') }}" style="font-size: 12px; color: #2563EB; text-decoration: none;">
+                                                View alerts
+                                            </a>
                                         </div>
                                     </div>
                                 </div>

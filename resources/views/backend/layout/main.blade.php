@@ -1350,7 +1350,6 @@
                 $total_notification_count += ($alert_product + $dso_alert_product_no);
             }
           @endphp
-          @if($total_notification_count > 0)
           <li class="nav-item" id="notification-icon">
             <a rel="nofollow" data-toggle="tooltip" title="{{__('Notifications') }}">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1381,7 +1380,6 @@
               @endforeach
             </ul>
           </li>
-          @endif
           @if($sale_add_permission_active)
           <li class="nav-item">
             <a class="btn-pos btn-sm" href="{{route('sale.pos') }}">

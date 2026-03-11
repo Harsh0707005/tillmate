@@ -449,7 +449,7 @@ class ProductController extends Controller
             ['name' => 'wholesale_price', 'type' => 'number', 'label' => 'Wholesale Price', 'value' => '', 'keyboard_type' => 'number'],
             ['name' => 'daily_sale_objective', 'type' => 'number', 'label' => 'Daily Sale Objective', 'value' => '', 'keyboard_type' => 'number'],
             ['name' => 'qty', 'type' => 'number', 'label' => 'Quantity', 'value' => '0', 'keyboard_type' => 'number', 'required' => true],
-            ['name' => 'alert_quantity', 'type' => 'number', 'label' => 'Alert Quantity', 'value' => '0', 'keyboard_type' => 'number'],
+            ['name' => 'alert_quantity', 'type' => 'number', 'label' => 'Alert Quantity', 'value' => '10', 'keyboard_type' => 'number'],
             ['name' => 'tax_id', 'type' => 'select', 'label' => 'Tax', 'value' => null, 'options' => $taxOptions],
             ['name' => 'tax_method', 'type' => 'select', 'label' => 'Tax Method', 'value' => '1', 'options' => [
                 ['value' => '1', 'label' => 'Exclusive'],
@@ -589,7 +589,7 @@ class ProductController extends Controller
             $data['qty'] = 0;
         }
         if (!isset($data['alert_quantity'])) {
-            $data['alert_quantity'] = 0;
+            $data['alert_quantity'] = 10;
         }
 
         try {

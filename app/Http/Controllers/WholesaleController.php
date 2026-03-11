@@ -339,7 +339,7 @@ class WholesaleController extends Controller
                         'cost' => $item['unit_price'],
                         'price' => $item['unit_price'],
                         'qty' => 0,
-                        'alert_quantity' => 0,
+                        'alert_quantity' => 10,
                         'tax_id' => null,
                         'tax_method' => 1,
                         'is_variant' => false,
