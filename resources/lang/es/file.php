@@ -252,6 +252,8 @@ return [
 	"Add Sale" => "Añadir venta",
 	"Import Sale By CSV" => "Venta de Importación por CSV",
 	"Filter" => "Filtrar",
+    "filter" => "Filtrar",
+    "import_csv" => "Importar CSV",
 	"Filter by Date" => "Filtrar por fecha",
 	"Filter by Location" => "Filtrar por ubicación",
 	"Filter by Status" => "Filtrar por estado",
