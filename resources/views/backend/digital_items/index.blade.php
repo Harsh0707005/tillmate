@@ -2366,10 +2366,15 @@ input#giftcard-recipient-name[autocomplete="new-password"] {
                     <!-- Tab Switcher and Search -->
                     <div class="figma-filter-bar">
                         <div class="figma-tab-container">
-                            <a class="figma-tab-item {{ $activeTab === 'gift-cards' ? 'active' : '' }}" 
+                            {{-- Temporarily hide Gift Cards tab (keep code for future use) --}}
+                            <a class="figma-tab-item d-none {{ $activeTab === 'gift-cards' ? 'active' : '' }}" 
                                href="{{ route('digital-items.index', ['tab' => 'gift-cards']) }}">
                                 Gift Cards
                             </a>
+                            @php
+                                // Force Mobile Top-ups as the only active tab for now
+                                $activeTab = 'topups';
+                            @endphp
                             <a class="figma-tab-item {{ $activeTab === 'topups' ? 'active' : '' }}" 
                                href="{{ route('digital-items.index', ['tab' => 'topups']) }}">
                                 Mobile Top-ups
@@ -2402,7 +2407,7 @@ input#giftcard-recipient-name[autocomplete="new-password"] {
                     </div>
 
                     @if($activeTab === 'gift-cards')
-                    <!-- Gift Cards Tab -->
+                    <!-- Gift Cards Tab (hidden by forcing activeTab to topups) -->
                     <div class="gift-cards-section">
 
                         @if(count($giftCards) > 0)
@@ -2588,7 +2593,6 @@ input#giftcard-recipient-name[autocomplete="new-password"] {
                         </div>
                         @endif
                     </div>
-                    @endif
                 </div>
             </div>
         </div>
