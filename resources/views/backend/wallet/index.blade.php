@@ -106,7 +106,6 @@
     .fund-business-modal .modal-title {
         flex: 1 0 0;
         color: #030712;
-        font-family: Geist;
         font-size: 18px;
         font-style: normal;
         font-weight: 500;
@@ -173,7 +172,6 @@
         opacity: 0.8;
         background: #f3f3f3;
         color: #030712;
-        font-family: Geist;
         font-size: 14px;
         font-style: normal;
         font-weight: 400;
@@ -206,7 +204,6 @@
         background: #f3f3f3;
         flex: 1 0 0;
         color: #434343;
-        font-family: Geist;
         font-size: 14px;
         font-style: normal;
         font-weight: 500;
@@ -229,7 +226,6 @@
         justify-content: center;
         align-self: stretch;
         color: #030712;
-        font-family: "Public Sans";
         font-size: 14px;
         font-style: normal;
         font-weight: 500;
@@ -250,7 +246,6 @@
         background: #fff;
         box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
         color: #6a7282;
-        font-family: Geist;
         font-size: 16px;
         font-style: normal;
         font-weight: 400;
@@ -282,7 +277,6 @@
         box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
         color: #030712;
         text-align: center;
-        font-family: Geist;
         font-size: 16px;
         font-style: normal;
         font-weight: 500;
@@ -313,7 +307,6 @@
         background: #2d71f8;
         color: #fff;
         text-align: center;
-        font-family: Geist;
         font-size: 16px;
         font-style: normal;
         font-weight: 500;
