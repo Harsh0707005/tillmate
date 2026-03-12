@@ -20,8 +20,8 @@
             <h1 class="purchase-page-title">{{ __('file.Purchase List') }}</h1>
             <div class="purchase-header-buttons">
                 @if(in_array("purchases-add", $all_permission))
-                    <button type="button" class="btn purchase-add-btn" data-toggle="modal" data-target="#add-purchase-modal">+ {{ __('file.add_purchase') }}</button>
-                    <button type="button" class="btn purchase-import-btn" data-toggle="modal" data-target="#import-purchase-modal">+ {{ __('file.import_purchase') }}</button>
+                    <button type="button" class="btn purchase-add-btn" data-toggle="modal" data-target="#add-purchase-modal">+ {{ __('file.Add Purchase') }}</button>
+                    <button type="button" class="btn purchase-import-btn" data-toggle="modal" data-target="#import-purchase-modal">+ {{ __('file.Import Purchase') }}</button>
                 @endif
             </div>
         </div>
