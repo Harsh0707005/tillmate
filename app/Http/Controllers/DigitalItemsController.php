@@ -211,6 +211,7 @@ class DigitalItemsController extends Controller
         $countryCode = $request->get('countryCode', '');
         $page = max(1, (int) $request->get('page', 1));
         $limit = max(1, min(100, (int) $request->get('limit', 20)));
+        $enrich = filter_var($request->get('enrich', '1'), FILTER_VALIDATE_BOOLEAN);
 
         Log::info('[DigitalItems] getTopupProducts called', [
             'search' => $search,
@@ -224,20 +225,35 @@ class DigitalItemsController extends Controller
 
         try {
             $all = $this->loadTopupProductsFromPpn($search, $countryCode);
+            $total = count($all);
             $offset = ($page - 1) * $limit;
             $topupProducts = array_values(array_slice($all, $offset, $limit));
 
-            // Enrich only the current page of products with price data
-            $topupProducts = $this->enrichTopupProductsWithPrices($topupProducts);
+            // Optionally enrich only the current page of products with price data.
+            // This is expensive (extra external API calls), so allow callers to disable it.
+            if ($enrich) {
+                $topupProducts = $this->enrichTopupProductsWithPrices($topupProducts);
+            }
+
+            $hasNextPage = ($offset + $limit) < $total;
 
             Log::info('[DigitalItems] getTopupProducts success', [
                 'count' => count($topupProducts),
-                'total' => count($all),
+                'total' => $total,
+                'page' => $page,
+                'limit' => $limit,
+                'enrich' => $enrich,
             ]);
 
             return response()->json([
                 'success' => true,
                 'topupProducts' => $topupProducts,
+                'pagination' => [
+                    'page' => $page,
+                    'limit' => $limit,
+                    'total' => $total,
+                    'hasNextPage' => $hasNextPage,
+                ],
             ]);
         } catch (\Exception $e) {
             Log::error('[DigitalItems] Failed to get topup products', [

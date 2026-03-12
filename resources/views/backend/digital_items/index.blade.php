@@ -3754,8 +3754,19 @@ document.addEventListener('DOMContentLoaded', function() {
         var params = new URLSearchParams(window.location.search);
         var search = params.get('search') || '';
         var countryCode = params.get('countryCode') || '';
-        if (search) url += '?search=' + encodeURIComponent(search);
-        if (countryCode) url += (search ? '&' : '?') + 'countryCode=' + encodeURIComponent(countryCode);
+
+        // Always request a small first page of results for the web UI.
+        // We allow enrichment so that accurate min/max pricing is available,
+        // but still keep the limit low (20) to avoid huge delays.
+        var query = new URLSearchParams();
+        if (search) query.set('search', search);
+        if (countryCode) query.set('countryCode', countryCode);
+        query.set('page', '1');
+        query.set('limit', '20');
+        // Let the backend use its default enrichment behavior (no explicit flag needed)
+
+        url += '?' + query.toString();
+
         fetch(url)
             .then(function(r) { return r.json(); })
             .then(function(data) {
