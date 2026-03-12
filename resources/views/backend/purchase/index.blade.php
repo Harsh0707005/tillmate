@@ -3503,8 +3503,26 @@
     // ==================== IMPORT PURCHASE MODAL FUNCTIONALITY ====================
     
     function closeImportPurchaseModal() {
+        try {
+            // Try to close via Bootstrap modal API if initialized as a modal
+            $('#import-purchase-modal').modal('hide');
+        } catch (e) {}
+
+        // Fallback: hide the custom overlay
         $('#import-purchase-modal').hide();
-        $('#import-purchase-form')[0].reset();
+
+        // Reset form fields
+        if ($('#import-purchase-form').length) {
+            $('#import-purchase-form')[0].reset();
+        }
+
+        // Ensure any open bootstrap-select dropdowns inside the import modal are closed/reset
+        $('#import-purchase-modal .bootstrap-select').removeClass('open show');
+        $('#import-purchase-modal .add-purchase-select.selectpicker').each(function () {
+            try {
+                $(this).selectpicker('refresh');
+            } catch (e) {}
+        });
     }
     
     // Close import modal handlers
@@ -3518,10 +3536,42 @@
             closeImportPurchaseModal();
         }
     });
-    
-    // Prevent closing when clicking inside modal content
-    $(document).on('click', '.import-purchase-modal-content', function(e) {
-        e.stopPropagation();
+
+    // Mirror import sale modal behaviour for dropdowns/backdrop
+    $('#import-purchase-modal').on('shown.bs.modal', function() {
+        // Match blurred backdrop style used on sale import modal
+        $('.modal-backdrop').css({
+            'background': 'rgba(10, 10, 10, 0.20)',
+            'backdrop-filter': 'blur(4px)',
+            '-webkit-backdrop-filter': 'blur(4px)'
+        });
+
+        // Initialize/refresh selectpicker instances within the import purchase modal
+        $('#import-purchase-modal .add-purchase-select.selectpicker').selectpicker({
+            liveSearch: true,
+            liveSearchStyle: 'begins',
+            style: 'btn-link',
+            width: '100%'
+        });
+    });
+
+    $('#import-purchase-modal').on('hidden.bs.modal', function() {
+        // Reset backdrop styling
+        $('.modal-backdrop').css({
+            'background': '',
+            'backdrop-filter': '',
+            '-webkit-backdrop-filter': ''
+        });
+
+        // Reset form and dropdowns similar to sale import modal
+        if ($('#import-purchase-form').length) {
+            $('#import-purchase-form')[0].reset();
+        }
+        $('#import-purchase-modal .add-purchase-select.selectpicker').each(function () {
+            try {
+                $(this).selectpicker('refresh');
+            } catch (e) {}
+        });
     });
     
     // Submit import purchase form
@@ -5188,6 +5238,10 @@
         font-weight: 500;
         line-height: normal;
         letter-spacing: -0.14px;
+    }
+
+    .add-purchase-select{
+        padding: 0 !important;
     }
 
     .add-purchase-input,
