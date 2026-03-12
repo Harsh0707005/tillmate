@@ -59,7 +59,7 @@ return [
     // Dashboard welcome
     'Welcome back,'                     => 'Bienvenido de nuevo,',
     'Let\'s take a moment to assess the current state of your business' => 'Tomemos un momento para evaluar el estado actual de tu negocio',
-    'Join our Whatsapp Community'       => 'Únete a nuestra comunidad de WhatsApp',
+    'Join our Whatsapp Community'       => 'WhatsApp',
 
     // Dashboard metric cards
     'Today\'s Sales'        => 'Ventas de Hoy',

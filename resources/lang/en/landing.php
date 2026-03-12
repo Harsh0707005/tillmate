@@ -12,9 +12,9 @@ return [
     'hero_badge' => 'Secure • Fast setup • Cancel anytime',
     'hero_title' => 'Run Your Shop Smarter',
     'hero_description' => 'Tillmate unifies POS, payments, inventory, digital products, and AI support into one operating system for small and growing businesses across the Caribbean + Central America.',
-    'hero_start_trial' => 'Start Your Free Trial',
+    'hero_start_trial' => 'Free Trial',
     'try_now' => 'Try Now',
-    'hero_whatsapp' => 'Join our WhatsApp Community',
+    'hero_whatsapp' => 'WhatsApp',
 
     // Features Section
     'features_badge' => 'Features',
@@ -181,7 +181,7 @@ return [
     'pricing_email_meeting_chat_phone' => 'Email, Book Meeting, Live Chat, Phone',
 
     'ai_coach_operations' => 'Live Support',
-    'meet_tilly_ai' => 'Join Our WhatsApp Community',
+    'meet_tilly_ai' => 'WhatsApp',
     'tilly_ai_desc' => 'Join our WhatsApp community to get live support across various channels from our expert support team—including our CEO and Founder.',
     'meet_tilly_ai_community_insights' => 'Community Insights',
     'meet_tilly_ai_pricing_advice' => 'Pricing advice',
@@ -223,6 +223,6 @@ return [
     'mobile_app_badge' => 'Mobile app',
     'mobile_app_title' => 'Run Tillmate from your phone',
     'mobile_app_subtitle' => 'Download the Tillmate app to manage sales, inventory, and staff from anywhere.',
-    'mobile_app_play_label' => 'Get it on Google Play',
+    'mobile_app_play_label' => 'Google Play',
     'mobile_app_play_url' => 'https://play.google.com/store/apps/details?id=com.tillmate.app&pcampaignid=web_share',
 ];

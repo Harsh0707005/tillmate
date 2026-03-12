@@ -3430,7 +3430,7 @@
                                         d="M362.8 152.4L76.4 310.5C58.2 300.3 42.8 301.5 33.8 311.4L276.6 552.6L362.8 466.4V152.4Z"
                                         fill="#FF3A44" />
                                 </svg>
-                                <span>Get it on Google Play</span>
+                                <span>Google Play</span>
                             </a>
                         </div>
                     </div>

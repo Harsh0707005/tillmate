@@ -12,9 +12,9 @@ return [
     'hero_badge' => 'Seguro • Configuración rápida • Cancela cuando quieras',
     'hero_title' => 'Gestiona Tu Negocio de Forma Inteligente',
     'hero_description' => 'Tillmate unifica POS, pagos, inventario, productos digitales y soporte con IA en un solo sistema operativo para pequeñas y medianas empresas en el Caribe y Centroamérica.',
-    'hero_start_trial' => 'Comienza Tu Prueba Gratis',
+    'hero_start_trial' => 'Prueba Gratis',
     'try_now' => 'Pruébalo ahora',
-    'hero_whatsapp' => 'Únete a nuestra comunidad de WhatsApp',
+    'hero_whatsapp' => 'WhatsApp',
 
     // Features Section
     'features_badge' => 'Funcionalidades',
@@ -181,7 +181,7 @@ return [
     'pricing_email_meeting_chat_phone' => 'Correo, Llamada, Chat en Vivo, Teléfono',
 
     'ai_coach_operations' => 'Soporte en vivo',
-    'meet_tilly_ai' => 'Únete a nuestra comunidad de WhatsApp',
+    'meet_tilly_ai' => 'WhatsApp',
     'tilly_ai_desc' => 'Únete a nuestra comunidad de WhatsApp para recibir soporte en vivo a través de varios canales de nuestro equipo de soporte experto, incluido nuestro CEO y Fundador.',
     'meet_tilly_ai_community_insights' => 'Insights de la comunidad',
     'meet_tilly_ai_pricing_advice' => 'Consejos de precios',
