@@ -2393,23 +2393,40 @@ input#giftcard-recipient-name[autocomplete="new-password"] {
                                 </div>
                                 <div class="figma-country-select">
                                     <img src="/landlord/images/globe_icon.svg" alt="Globe" class="globe-icon">
-                                    <select name="countryCode" onchange="this.form.submit()" style="padding-left: 44px !important; padding-right: 40px !important;">
+                                    <select name="countryCode" id="country-filter-select" onchange="this.form.submit()" style="padding-left: 44px !important; padding-right: 40px !important;">
                                         <option value="">All Countries</option>
-                                        @foreach($countries as $country)
-                                        <option value="{{ $country['code'] }}" {{ ($countryCode === $country['code'] || ($countryCode === '' && $country['code'] === 'JM' && $activeTab === 'topups')) ? 'selected' : '' }}>
-                                            {{ $country['name'] }}
-                                        </option>
-                                        @endforeach
                                     </select>
                                 </div>
                             </div>
                         </form>
                     </div>
 
-                    @if($activeTab === 'gift-cards')
-                    <!-- Gift Cards Tab (hidden by forcing activeTab to topups) -->
-                    <div class="gift-cards-section">
-
+                    <!-- Gift Cards Tab (AJAX loaded) -->
+                    <div class="gift-cards-section" id="gift-cards-section" style="{{ $activeTab !== 'gift-cards' ? 'display:none' : '' }}">
+                        <div id="gift-cards-loading" class="text-center py-5">
+                            <i class="fa fa-spinner fa-spin fa-3x text-muted"></i>
+                            <p class="text-muted mt-2">Loading gift cards...</p>
+                        </div>
+                        <div class="figma-gift-cards-grid" id="gift-cards-grid" style="display:none"></div>
+                        <div id="gift-cards-empty" class="text-center py-5" style="display:none">
+                            <i class="fa fa-gift fa-4x text-muted mb-3"></i>
+                            <p class="text-muted">No gift cards found.</p>
+                        </div>
+                    </div>
+                    <!-- Topups Tab (AJAX loaded) -->
+                    <div class="topups-section" id="topups-section" style="{{ $activeTab !== 'topups' ? 'display:none' : '' }}">
+                        <div id="topups-loading" class="text-center py-5">
+                            <i class="fa fa-spinner fa-spin fa-3x text-muted"></i>
+                            <p class="text-muted mt-2">Loading top-ups...</p>
+                        </div>
+                        <div class="figma-topups-grid" id="topups-grid" style="display:none"></div>
+                        <div id="topups-empty" class="text-center py-5" style="display:none">
+                            <i class="fa fa-mobile fa-4x text-muted mb-3"></i>
+                            <p class="text-muted">No topup products available.</p>
+                        </div>
+                    </div>
+                    @if(false)
+                    <div class="gift-cards-section-legacy" style="display:none">
                         @if(count($giftCards) > 0)
                         @php
                             // Define excluded items for page 1 only
@@ -2532,67 +2549,7 @@ input#giftcard-recipient-name[autocomplete="new-password"] {
                         </div>
                         @endif
                     </div>
-                    @elseif($activeTab === 'topups')
-                    <!-- Mobile Topups Tab -->
-                    <div class="topups-section">
-                        @if(!empty($topupProducts) && count($topupProducts) > 0)
-                        <div class="figma-topups-grid" id="topups-grid">
-                            @foreach($topupProducts as $product)
-                            @php
-                                $productCountryCode = strtoupper($product['countryCode'] ?? '');
-                                $countryName = $product['countryName'] ?? ($countryNameMap[$productCountryCode] ?? $productCountryCode ?? 'N/A');
-                            @endphp
-                            <div class="figma-topup-card">
-                                <div class="figma-topup-content">
-                                    <h6 class="figma-topup-operator">
-                                        {{ $product['productName'] ?? $product['operatorName'] ?? 'Topup Product' }}
-                                    </h6>
-                                    <p class="figma-topup-country">
-                                        {{ $countryName }}
-                                    </p>
-                                    <p class="figma-topup-price">
-                                        @php
-                                            $minAmount = $product['minAmount'] ?? null;
-                                            $maxAmount = $product['maxAmount'] ?? null;
-                                            
-                                            if ($minAmount !== null && $maxAmount !== null) {
-                                                if ($maxAmount > 0 && $minAmount !== $maxAmount) {
-                                                    // Show range
-                                                    echo '$' . number_format($minAmount, 2) . ' - $' . number_format($maxAmount, 2);
-                                                } else {
-                                                    // Show single price
-                                                    echo '$' . number_format($minAmount, 2);
-                                                }
-                                            } elseif ($minAmount !== null) {
-                                                // Only min available
-                                                echo '$' . number_format($minAmount, 2);
-                                            } elseif ($maxAmount !== null) {
-                                                // Only max available
-                                                echo '$' . number_format($maxAmount, 2);
-                                            } else {
-                                                // Fallback if no price data
-                                                echo '$2.00 - $40.00';
-                                            }
-                                        @endphp
-                                    </p>
-                                    <div class="figma-topup-btn-wrapper">
-                                        <button class="figma-topup-btn btn-send-topup" data-product='@json($product)'>
-                                            Send Top Up
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                            @endforeach
-                        </div>
-                        @else
-                        <div class="text-center py-5">
-                            <i class="fa fa-mobile fa-4x text-muted mb-3"></i>
-                            <p class="text-muted">
-                                {{ $search ? 'No topup products found matching your search.' : 'No topup products available.' }}
-                            </p>
-                        </div>
-                        @endif
-                    </div>
+                    @endif {{-- end @if(false) legacy section --}}
                 </div>
             </div>
         </div>
@@ -2944,7 +2901,7 @@ input#giftcard-recipient-name[autocomplete="new-password"] {
                         <h6 class="figma-topup-info-operator" id="topup-product-name">Viva</h6>
                         <p class="figma-topup-info-country" id="topup-operator-info">Bolivia</p>
                     </div>
-                    <p class="figma-topup-info-price" id="topup-price-range">$2.00 - $40.00</p>
+                    <p class="figma-topup-info-price" id="topup-price-range"></p>
                 </div>
 
                 <!-- Mobile Number Input -->
@@ -3668,6 +3625,178 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Load balance on page load
     loadWalletBalance();
+
+    // ========== AJAX Data Loading ==========
+    var activeTab = '{{ $activeTab }}';
+
+    function renderGiftCards(giftCards) {
+        var grid = document.getElementById('gift-cards-grid');
+        var loading = document.getElementById('gift-cards-loading');
+        var empty = document.getElementById('gift-cards-empty');
+        if (!grid) return;
+        if (!giftCards || giftCards.length === 0) {
+            loading.style.display = 'none';
+            empty.style.display = 'block';
+            return;
+        }
+        var html = '';
+        giftCards.forEach(function(group) {
+            var productName = group.productName || '';
+            var localImg = getGiftCardImagePathJS(productName);
+            var remoteImg = (group.imageUrl && isValidImageUrlJS(group.imageUrl)) ? group.imageUrl : null;
+            var imgSrc = localImg || remoteImg;
+            var groupJson = JSON.stringify(group).replace(/'/g, '&#39;');
+            var imgHtml = imgSrc
+                ? '<img src="' + imgSrc + '" class="figma-gift-card-image" alt="' + productName.replace(/"/g,'&quot;') + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">' +
+                  '<div class="figma-gift-card-placeholder" style="display:none"><i class="fa fa-gift"></i></div>'
+                : '<div class="figma-gift-card-placeholder"><i class="fa fa-gift"></i></div>';
+            var region = group.countryCode ? group.countryCode : 'All Regions';
+            html += '<div class="figma-gift-card-item" data-group=\'' + groupJson + '\'>' +
+                '<div class="figma-gift-card-image-container">' + imgHtml + '</div>' +
+                '<div class="figma-gift-card-content">' +
+                '<p class="figma-gift-card-name">' + productName + '</p>' +
+                '<p class="figma-gift-card-region">' + region + '</p>' +
+                '</div></div>';
+        });
+        grid.innerHTML = html;
+        loading.style.display = 'none';
+        grid.style.display = '';
+        setupGiftCardClickHandlers();
+    }
+
+    function renderTopups(topupProducts) {
+        var grid = document.getElementById('topups-grid');
+        var loading = document.getElementById('topups-loading');
+        var empty = document.getElementById('topups-empty');
+        if (!grid) return;
+        if (!topupProducts || topupProducts.length === 0) {
+            loading.style.display = 'none';
+            empty.style.display = 'block';
+            return;
+        }
+        var html = '';
+        topupProducts.forEach(function(product) {
+            // Prefer normalized minAmount/maxAmount from backend enrichment,
+            // but gracefully fall back to raw PPN min/max face values if needed.
+            var min = product.minAmount;
+            var max = product.maxAmount;
+
+            if ((min === null || min === undefined || max === null || max === undefined) && product.min) {
+                var rawMin = product.min.faceValueInWalletCurrency != null
+                    ? product.min.faceValueInWalletCurrency
+                    : product.min.faceValue;
+                var rawMax = product.max && (product.max.faceValueInWalletCurrency != null
+                        ? product.max.faceValueInWalletCurrency
+                        : product.max.faceValue);
+
+                if (min === null || min === undefined) {
+                    min = rawMin;
+                }
+                if (max === null || max === undefined) {
+                    max = rawMax != null ? rawMax : rawMin;
+                }
+            }
+
+            var price = '';
+            if (min !== null && min !== undefined && max !== null && max !== undefined) {
+                price = (max > 0 && min !== max)
+                    ? '$' + parseFloat(min).toFixed(2) + ' - $' + parseFloat(max).toFixed(2)
+                    : '$' + parseFloat(min).toFixed(2);
+            } else if (min !== null && min !== undefined) {
+                price = '$' + parseFloat(min).toFixed(2);
+            } else if (max !== null && max !== undefined) {
+                price = '$' + parseFloat(max).toFixed(2);
+            } else {
+                // If we still don't have any pricing info, avoid showing a hardcoded amount
+                price = 'Price varies';
+            }
+            var productName = product.productName || product.operatorName || 'Topup Product';
+            var country = product.countryName || product.countryCode || 'N/A';
+            var productJson = JSON.stringify(product).replace(/'/g, '&#39;');
+            html += '<div class="figma-topup-card">' +
+                '<div class="figma-topup-content">' +
+                '<h6 class="figma-topup-operator">' + productName + '</h6>' +
+                '<p class="figma-topup-country">' + country + '</p>' +
+                '<p class="figma-topup-price">' + price + '</p>' +
+                '<div class="figma-topup-btn-wrapper">' +
+                '<button class="figma-topup-btn btn-send-topup" data-product=\'' + productJson + '\' data-price="' + price + '">Send Top Up</button>' +
+                '</div></div></div>';
+        });
+        grid.innerHTML = html;
+        loading.style.display = 'none';
+        grid.style.display = '';
+    }
+
+    function loadGiftCardsAjax() {
+        var url = '{{ route("digital-items.gift-cards") }}';
+        var params = new URLSearchParams(window.location.search);
+        var search = params.get('search') || '';
+        var countryCode = params.get('countryCode') || '';
+        if (search) url += '?search=' + encodeURIComponent(search);
+        if (countryCode) url += (search ? '&' : '?') + 'countryCode=' + encodeURIComponent(countryCode);
+        fetch(url)
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                if (data.success) renderGiftCards(data.giftCards);
+                else {
+                    document.getElementById('gift-cards-loading').style.display = 'none';
+                    document.getElementById('gift-cards-empty').style.display = 'block';
+                }
+            })
+            .catch(function() {
+                document.getElementById('gift-cards-loading').style.display = 'none';
+                document.getElementById('gift-cards-empty').style.display = 'block';
+            });
+    }
+
+    function loadTopupsAjax() {
+        var url = '{{ route("digital-items.topups") }}';
+        var params = new URLSearchParams(window.location.search);
+        var search = params.get('search') || '';
+        var countryCode = params.get('countryCode') || '';
+        if (search) url += '?search=' + encodeURIComponent(search);
+        if (countryCode) url += (search ? '&' : '?') + 'countryCode=' + encodeURIComponent(countryCode);
+        fetch(url)
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                if (data.success) renderTopups(data.topupProducts);
+                else {
+                    document.getElementById('topups-loading').style.display = 'none';
+                    document.getElementById('topups-empty').style.display = 'block';
+                }
+            })
+            .catch(function() {
+                document.getElementById('topups-loading').style.display = 'none';
+                document.getElementById('topups-empty').style.display = 'block';
+            });
+    }
+
+    // Load countries into dropdown
+    var selectedCountry = '{{ $countryCode }}';
+    fetch('{{ route("digital-items.countries") }}')
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            if (data.success && data.countries) {
+                var select = document.getElementById('country-filter-select');
+                if (!select) return;
+                data.countries.forEach(function(c) {
+                    var opt = document.createElement('option');
+                    opt.value = c.code;
+                    opt.textContent = c.name;
+                    if (c.code === selectedCountry || (!selectedCountry && c.code === 'JM')) {
+                        opt.selected = true;
+                    }
+                    select.appendChild(opt);
+                });
+            }
+        });
+
+    // Auto-load data for the active tab
+    if (activeTab === 'gift-cards') {
+        loadGiftCardsAjax();
+    } else if (activeTab === 'topups') {
+        loadTopupsAjax();
+    }
     
     // Also update gift card modal balance
     function updateGiftCardModalBalance() {
@@ -4385,10 +4514,21 @@ document.addEventListener('DOMContentLoaded', function() {
     // Mobile Topups Integration
     // =========================
 
-    // Handle topup send button clicks
-    document.querySelectorAll('.btn-send-topup').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-            currentTopupProduct = JSON.parse(this.getAttribute('data-product'));
+    // Handle topup send button clicks (use event delegation so it works for dynamically loaded items)
+    document.addEventListener('click', function(event) {
+        var target = event.target.closest('.btn-send-topup');
+        if (!target) {
+            return;
+        }
+
+        currentTopupProduct = JSON.parse(target.getAttribute('data-product'));
+
+        // Set initial price range in modal from the card the user clicked
+        var initialPrice = target.getAttribute('data-price');
+        var priceRangeElInitial = document.getElementById('topup-price-range');
+        if (priceRangeElInitial) {
+            priceRangeElInitial.textContent = initialPrice || '';
+        }
 
             // Reset state
             currentTopupSku = null;
@@ -4592,7 +4732,6 @@ document.addEventListener('DOMContentLoaded', function() {
             
             // Initialize button state
             updateTopupButtonState();
-        });
     });
 
     // Close modal handlers

@@ -27,139 +27,26 @@ class DigitalItemsController extends Controller
     public function index(Request $request)
     {
         $activeTab = $request->get('tab', 'gift-cards');
-        $page = (int) $request->get('page', 1);
-        $limit = 20;
         $search = $request->get('search') ?? '';
         $countryCode = $request->get('countryCode') ?? '';
-
-        // Initialize data
-        $giftCards = [];
-        $countries = [];
-        $hasNextPage = false;
-        $totalCards = 0;
-        $error = null;
-        $topupProducts = [];
-        $countryNameMap = [];
-
-        try {
-            // Fetch gift cards if on gift-cards tab
-            if ($activeTab === 'gift-cards') {
-                // Try to get gift cards from cache or API
-                $cacheKey = 'ppn_giftcards_all';
-                $allGiftCards = Cache::remember($cacheKey, 3600, function () {
-                    try {
-                        $response = $this->ppnClient->listGiftcardSkus();
-                        if ($response['status'] === 200 && isset($response['data']['payLoad'])) {
-                            return $response['data']['payLoad'];
-                        }
-                        return [];
-                    } catch (\Exception $e) {
-                        Log::error('Failed to fetch gift cards', ['error' => $e->getMessage()]);
-                        return [];
-                    }
-                });
-
-                // Filter by search query
-                if ($search) {
-                    $allGiftCards = array_filter($allGiftCards, function ($card) use ($search) {
-                        $searchLower = strtolower($search);
-                        return stripos(strtolower($card['productName'] ?? ''), $searchLower) !== false ||
-                            stripos(strtolower($card['subCategory'] ?? ''), $searchLower) !== false;
-                    });
-                    $allGiftCards = array_values($allGiftCards);
-                }
-
-                // Filter by country code
-                if ($countryCode) {
-                    $allGiftCards = array_filter($allGiftCards, function ($card) use ($countryCode) {
-                        return strtoupper($card['countryCode'] ?? '') === strtoupper($countryCode);
-                    });
-                    $allGiftCards = array_values($allGiftCards);
-                }
-
-                // Filter out Visa and MasterCard giftcards (same as API)
-                $allGiftCards = array_filter($allGiftCards, function ($card) {
-                    $productName = strtolower($card['productName'] ?? '');
-                    return stripos($productName, 'visa') === false &&
-                        stripos($productName, 'mastercard') === false &&
-                        stripos($productName, 'master card') === false;
-                });
-                $allGiftCards = array_values($allGiftCards);
-
-                // Group by productName
-                $groupedCards = [];
-                foreach ($allGiftCards as $card) {
-                    $productName = $card['productName'] ?? 'Unknown';
-                    if (!isset($groupedCards[$productName])) {
-                        $groupedCards[$productName] = [];
-                    }
-                    $groupedCards[$productName][] = $card;
-                }
-
-            // Convert to array of groups (each group has productName and variants)
-            $giftCardGroups = [];
-            foreach ($groupedCards as $productName => $variants) {
-                $originalImageUrl = $variants[0]['imageUrl'] ?? null;
-                // Apply image URL transformation (same as web)
-                $transformedImageUrl = $this->transformGiftCardImageUrl($productName, $originalImageUrl);
-                
-                // Transform variants to match mobile app structure
-                $transformedVariants = array_map(function ($variant) {
-                    return $this->transformGiftCardVariant($variant);
-                }, $variants);
-                
-                $giftCardGroups[] = [
-                    'productName' => $productName,
-                    'imageUrl' => $transformedImageUrl,
-                    'countryCode' => $variants[0]['countryCode'] ?? null,
-                    'subCategory' => $variants[0]['subCategory'] ?? null,
-                    'variants' => $transformedVariants,
-                ];
-            }
-
-            // Sort gift cards by priority order (same as web)
-            $giftCardGroups = $this->sortGiftCardsByPriority($giftCardGroups);
-
-                // Return all gift cards (no pagination)
-                $totalCards = count($giftCardGroups);
-                $giftCards = $giftCardGroups;
-                $hasNextPage = false;
-
-                // Load countries from PPN /catalog/countries (same as Node marketplace)
-                $countries = $this->loadCountriesFromPpn();
-            } elseif ($activeTab === 'topups') {
-                // Load mobile topup products (similar to Node /api/topups/products)
-                $topupProducts = $this->loadTopupProductsFromPpn($search, $countryCode);
-
-                // Load countries from PPN for topups as well
-                $countries = $this->loadCountriesFromPpn();
-            }
-
-            // Create country code to name mapping for topup products
-            foreach ($countries as $country) {
-                $countryNameMap[strtoupper($country['code'])] = $country['name'];
-            }
-        } catch (\Exception $e) {
-            Log::error('Digital Items Controller Error', ['error' => $e->getMessage()]);
-            $error = 'Unable to load digital items. Please try again later.';
-        }
 
         // Load customers for recipient autocomplete (same as POS)
         $lims_customer_list = Customer::where('is_active', true)->get();
         $lims_customer_group_all = \App\Models\CustomerGroup::where('is_active', true)->get();
 
+        // All gift card / topup data is loaded via AJAX after page render to avoid slow initial load
         return view('backend.digital_items.index', [
             'activeTab' => $activeTab,
-            'giftCards' => $giftCards,
-            'countries' => $countries,
-            'topupProducts' => $topupProducts,
-            'countryNameMap' => $countryNameMap,
-            'page' => $page,
-            'hasNextPage' => $hasNextPage,
-            'totalCards' => $totalCards,
+            'giftCards' => [],
+            'countries' => [],
+            'topupProducts' => [],
+            'countryNameMap' => [],
+            'page' => 1,
+            'hasNextPage' => false,
+            'totalCards' => 0,
             'search' => $search,
             'countryCode' => $countryCode,
-            'error' => $error,
+            'error' => null,
             'lims_customer_list' => $lims_customer_list,
             'lims_customer_group_all' => $lims_customer_group_all,
         ]);
@@ -340,6 +227,9 @@ class DigitalItemsController extends Controller
             $offset = ($page - 1) * $limit;
             $topupProducts = array_values(array_slice($all, $offset, $limit));
 
+            // Enrich only the current page of products with price data
+            $topupProducts = $this->enrichTopupProductsWithPrices($topupProducts);
+
             Log::info('[DigitalItems] getTopupProducts success', [
                 'count' => count($topupProducts),
                 'total' => count($all),
@@ -478,9 +368,6 @@ class DigitalItemsController extends Controller
                     || str_contains($productCountryCode, $searchLower);
             }));
         }
-
-        // Enrich products with SKU price data
-        $products = $this->enrichTopupProductsWithPrices($products);
 
         return $products;
     }
