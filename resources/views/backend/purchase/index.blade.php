@@ -1217,8 +1217,8 @@
             
             <!-- Modal Footer -->
             <div class="import-purchase-modal-footer">
-                <button type="button" class="add-purchase-back-btn import-purchase-cancel-btn">Cancel</button>
-                <button type="submit" form="import-purchase-form" class="add-purchase-continue-btn">Import Purchase</button>
+                <button type="button" class="add-purchase-back-btn import-purchase-cancel-btn">{{ __('file.Cancel') }}</button>
+                <button type="submit" form="import-purchase-form" class="add-purchase-continue-btn">{{ __('file.Import Purchase') }}</button>
             </div>
         </div>
     </div>
@@ -3614,7 +3614,7 @@
                     .show();
             },
             complete: function() {
-                submitBtn.prop('disabled', false).text('Import Purchase');
+                submitBtn.prop('disabled', false).text('{{ __("file.Import Purchase") }}');
             }
         });
     });
