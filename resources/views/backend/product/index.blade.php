@@ -2135,6 +2135,25 @@
                         }
                     });
                     
+                    // Restyle product code field to match add-product modal (wrapper + generate button)
+                    var $codeGroup = $('#edit-product-modal .add-product-form-group:has(input[name="code"])');
+                    if ($codeGroup.length) {
+                        var $inputGroup = $codeGroup.find('.input-group');
+                        if ($inputGroup.length) {
+                            $inputGroup.addClass('add-product-code-wrapper').removeClass('input-group');
+                            var $codeInput = $inputGroup.find('input[name="code"]');
+                            $codeInput.addClass('add-product-input');
+                            var $appendDiv = $inputGroup.find('.input-group-append');
+                            var $genBtn = $appendDiv.length ? $appendDiv.find('button') : $inputGroup.find('button[type="button"]');
+                            if ($genBtn.length) {
+                                $genBtn.addClass('add-product-generate-btn').removeClass('btn btn-sm btn-default').attr('title', <?php echo json_encode(__('db.Generate')); ?>);
+                                if ($appendDiv.length) {
+                                    $genBtn.unwrap();
+                                }
+                            }
+                        }
+                    }
+
                     // Reinitialize selectpicker
                     $('#edit-product-modal .selectpicker').selectpicker('refresh');
                     $('#edit-product-modal .selectpicker').selectpicker('render');
@@ -2854,10 +2873,17 @@
             $bootstrapSelect.find('.dropdown-toggle').attr('aria-expanded', 'false').blur();
         });
 
-        // Generate code button in modal (same logic as create page)
+        // Generate code button in add-product modal (same logic as create page)
         $('#genbutton-modal').on('click', function() {
             $.get('products/gencode', function(data) {
                 $('#add-product-modal input[name="code"]').val(data);
+            });
+        });
+
+        // Generate code button in edit-product modal (delegated - content loaded via AJAX)
+        $(document).on('click', '#edit-product-modal .add-product-generate-btn, #edit-product-modal .add-product-code-wrapper button[type="button"], #edit-product-modal .add-product-form-group:has(input[name="code"]) button[type="button"]', function() {
+            $.get('products/gencode', function(data) {
+                $('#edit-product-modal input[name="code"]').val(data);
             });
         });
 
