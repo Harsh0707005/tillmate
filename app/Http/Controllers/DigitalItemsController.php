@@ -28,17 +28,20 @@ class DigitalItemsController extends Controller
     {
         $activeTab = $request->get('tab', 'gift-cards');
         $search = $request->get('search') ?? '';
-        $countryCode = $request->get('countryCode') ?? '';
+        $countryCode = $request->get('countryCode', 'JM');
 
         // Load customers for recipient autocomplete (same as POS)
         $lims_customer_list = Customer::where('is_active', true)->get();
         $lims_customer_group_all = \App\Models\CustomerGroup::where('is_active', true)->get();
 
+        // Load countries for the country dropdown (cached)
+        $countries = $this->loadCountriesFromPpn();
+
         // All gift card / topup data is loaded via AJAX after page render to avoid slow initial load
         return view('backend.digital_items.index', [
             'activeTab' => $activeTab,
             'giftCards' => [],
-            'countries' => [],
+            'countries' => $countries,
             'topupProducts' => [],
             'countryNameMap' => [],
             'page' => 1,

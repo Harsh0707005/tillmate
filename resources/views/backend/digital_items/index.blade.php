@@ -2344,7 +2344,7 @@ input#giftcard-recipient-name[autocomplete="new-password"] {
                 <div class="card-header figma-header-container">
                     <div class="figma-header-left">
                         <h3 class="figma-header-title">Digital Products</h3>
-                        <p class="figma-header-subtitle">Sell gift cards and top-ups from our inventory</p>
+                        <p class="figma-header-subtitle">Sell top-ups from our inventory</p>
                     </div>
                     <div class="figma-wallet-balance">
                         <div class="figma-wallet-info">
@@ -2395,6 +2395,9 @@ input#giftcard-recipient-name[autocomplete="new-password"] {
                                     <img src="/landlord/images/globe_icon.svg" alt="Globe" class="globe-icon">
                                     <select name="countryCode" id="country-filter-select" onchange="this.form.submit()" style="padding-left: 44px !important; padding-right: 40px !important;">
                                         <option value="">All Countries</option>
+                                        @foreach($countries as $c)
+                                            <option value="{{ $c['code'] }}" @if(($countryCode ?: 'JM') === $c['code']) selected @endif>{{ $c['name'] }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
@@ -3731,7 +3734,7 @@ document.addEventListener('DOMContentLoaded', function() {
         var url = '{{ route("digital-items.gift-cards") }}';
         var params = new URLSearchParams(window.location.search);
         var search = params.get('search') || '';
-        var countryCode = params.get('countryCode') || '';
+        var countryCode = params.get('countryCode') || '{{ $countryCode }}';
         if (search) url += '?search=' + encodeURIComponent(search);
         if (countryCode) url += (search ? '&' : '?') + 'countryCode=' + encodeURIComponent(countryCode);
         fetch(url)
@@ -3753,7 +3756,7 @@ document.addEventListener('DOMContentLoaded', function() {
         var url = '{{ route("digital-items.topups") }}';
         var params = new URLSearchParams(window.location.search);
         var search = params.get('search') || '';
-        var countryCode = params.get('countryCode') || '';
+        var countryCode = params.get('countryCode') || '{{ $countryCode }}';
 
         // Always request a small first page of results for the web UI.
         // We allow enrichment so that accurate min/max pricing is available,
@@ -3782,25 +3785,7 @@ document.addEventListener('DOMContentLoaded', function() {
             });
     }
 
-    // Load countries into dropdown
-    var selectedCountry = '{{ $countryCode }}';
-    fetch('{{ route("digital-items.countries") }}')
-        .then(function(r) { return r.json(); })
-        .then(function(data) {
-            if (data.success && data.countries) {
-                var select = document.getElementById('country-filter-select');
-                if (!select) return;
-                data.countries.forEach(function(c) {
-                    var opt = document.createElement('option');
-                    opt.value = c.code;
-                    opt.textContent = c.name;
-                    if (c.code === selectedCountry || (!selectedCountry && c.code === 'JM')) {
-                        opt.selected = true;
-                    }
-                    select.appendChild(opt);
-                });
-            }
-        });
+    // Country dropdown is populated server-side with Jamaica selected by default
 
     // Auto-load data for the active tab
     if (activeTab === 'gift-cards') {
