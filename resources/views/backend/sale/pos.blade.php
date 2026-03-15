@@ -14519,25 +14519,20 @@ $(document).ready(function() {
         }
     }
 
-    $(document).on('click', '.pos-qty-btn.minus-btn', function(e) {
+    function handleMinusBtn(e) {
         e.preventDefault();
         e.stopPropagation();
-
         var $row = findCartRow(this);
         if (!$row) return;
-
         var $qtyInput = $row.find('.qty');
         if ($qtyInput.length === 0) return;
         var currentQty = parseFloat($qtyInput.val()) || 1;
-
         if (currentQty <= 1) {
             deleteCartRow($row);
             return;
         }
-
         var ri = $row.index();
         if (typeof rowindex !== 'undefined') rowindex = ri;
-
         var newQty = currentQty - 1;
         $qtyInput.val(newQty);
         if (typeof requestAnimationFrame !== 'undefined') {
@@ -14557,9 +14552,10 @@ $(document).ready(function() {
                 });
             }
         }
-    });
+    }
+    $(document).on('mousedown touchstart', '.pos-qty-btn.minus-btn', handleMinusBtn);
 
-    $(document).on('click', '.pos-qty-btn.plus-btn', function(e) {
+    function handlePlusBtn(e) {
         e.preventDefault();
         e.stopPropagation();
 
@@ -14592,7 +14588,8 @@ $(document).ready(function() {
                 });
             }
         }
-    });
+    }
+    $(document).on('mousedown touchstart', '.pos-qty-btn.plus-btn', handlePlusBtn);
 
     // ========== Remove Item ==========
     $(document).on('mousedown', '.pos-cart-item-remove, .remove-btn', function(e) {
