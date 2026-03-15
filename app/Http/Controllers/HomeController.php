@@ -211,7 +211,10 @@ class HomeController extends Controller
             $revenue = $revenue - $return;
             $payroll = Payroll::whereDate('created_at', '>=', $start_date)->where('user_id', Auth::id())->whereDate('created_at', '<=', $end_date)->sum('amount');
             $profit = $revenue + $income - $product_cost - $expense - $payroll;
-            $stock_count = Product_Warehouse::sum('qty');
+            $stock_count = DB::table('product_warehouse')
+                ->join('products', 'product_warehouse.product_id', '=', 'products.id')
+                ->where('products.is_active', true)
+                ->sum('product_warehouse.qty');
         }
         else
         {
@@ -242,7 +245,10 @@ class HomeController extends Controller
             $revenue = $revenue - $return;
             $payroll = Payroll::whereDate('created_at', '>=', $start_date)->whereDate('created_at', '<=', $end_date)->sum('amount');
             $profit = $revenue + $income - $product_cost - $expense - $payroll;
-            $stock_count = Product_Warehouse::sum('qty');
+            $stock_count = DB::table('product_warehouse')
+                ->join('products', 'product_warehouse.product_id', '=', 'products.id')
+                ->where('products.is_active', true)
+                ->sum('product_warehouse.qty');
         }
 
         //cash flow of last 6 months
@@ -1167,7 +1173,11 @@ class HomeController extends Controller
                     ->where('products.is_active', true)
                     ->where('product_warehouse.warehouse_id', $warehouse_id)
                     ->sum(DB::raw('product_warehouse.qty * products.cost'));
-                $stock_count = Product_Warehouse::where('warehouse_id', $warehouse_id)->sum('qty');
+                $stock_count = DB::table('product_warehouse')
+                    ->join('products', 'product_warehouse.product_id', '=', 'products.id')
+                    ->where('products.is_active', true)
+                    ->where('product_warehouse.warehouse_id', $warehouse_id)
+                    ->sum('product_warehouse.qty');
                 $out_of_stock_count = Product_Warehouse::join('products', 'product_warehouse.product_id', '=', 'products.id')
                     ->where('products.is_active', true)->where('product_warehouse.warehouse_id', $warehouse_id)
                     ->where('product_warehouse.qty', '<=', 0)->distinct('products.id')->count('products.id');
@@ -1176,7 +1186,10 @@ class HomeController extends Controller
                     ->join('products', 'product_warehouse.product_id', '=', 'products.id')
                     ->where('products.is_active', true)
                     ->sum(DB::raw('product_warehouse.qty * products.cost'));
-                $stock_count = Product_Warehouse::sum('qty');
+                $stock_count = DB::table('product_warehouse')
+                    ->join('products', 'product_warehouse.product_id', '=', 'products.id')
+                    ->where('products.is_active', true)
+                    ->sum('product_warehouse.qty');
                 $out_of_stock_count = Product_Warehouse::join('products', 'product_warehouse.product_id', '=', 'products.id')
                     ->where('products.is_active', true)->where('product_warehouse.qty', '<=', 0)
                     ->distinct('products.id')->count('products.id');
@@ -1228,7 +1241,10 @@ class HomeController extends Controller
                 $purchase = $purchase - $purchase_return;
                 $payroll = Payroll::whereDate('created_at', '>=', $start_date)->whereDate('created_at', '<=', $end_date)->sum('amount');
                 \Log::info('Dashboard Payroll Value: ' . $payroll);
-                $stock_count = Product_Warehouse::sum('qty');
+                $stock_count = DB::table('product_warehouse')
+                    ->join('products', 'product_warehouse.product_id', '=', 'products.id')
+                    ->where('products.is_active', true)
+                    ->sum('product_warehouse.qty');
             }
 
             else {
@@ -1260,7 +1276,11 @@ class HomeController extends Controller
                     ->sum('amount');
                 \Log::info('Dashboard Payroll Value: ' . $payroll);
 
-                $stock_count = Product_Warehouse::where('warehouse_id', $warehouse_id)->sum('qty');
+                $stock_count = DB::table('product_warehouse')
+                    ->join('products', 'product_warehouse.product_id', '=', 'products.id')
+                    ->where('products.is_active', true)
+                    ->where('product_warehouse.warehouse_id', $warehouse_id)
+                    ->sum('product_warehouse.qty');
             }
 
             $expense = Expense::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum('amount');
@@ -1314,7 +1334,11 @@ class HomeController extends Controller
                     ->where('products.is_active', true)
                     ->where('product_warehouse.warehouse_id', $warehouse_id)
                     ->sum(DB::raw('product_warehouse.qty * products.cost'));
-                $stock_count = Product_Warehouse::where('warehouse_id', $warehouse_id)->sum('qty');
+                $stock_count = DB::table('product_warehouse')
+                    ->join('products', 'product_warehouse.product_id', '=', 'products.id')
+                    ->where('products.is_active', true)
+                    ->where('product_warehouse.warehouse_id', $warehouse_id)
+                    ->sum('product_warehouse.qty');
                 $out_of_stock_count = Product_Warehouse::join('products', 'product_warehouse.product_id', '=', 'products.id')
                     ->where('products.is_active', true)->where('product_warehouse.warehouse_id', $warehouse_id)
                     ->where('product_warehouse.qty', '<=', 0)->distinct('products.id')->count('products.id');
@@ -1323,7 +1347,10 @@ class HomeController extends Controller
                     ->join('products', 'product_warehouse.product_id', '=', 'products.id')
                     ->where('products.is_active', true)
                     ->sum(DB::raw('product_warehouse.qty * products.cost'));
-                $stock_count = Product_Warehouse::sum('qty');
+                $stock_count = DB::table('product_warehouse')
+                    ->join('products', 'product_warehouse.product_id', '=', 'products.id')
+                    ->where('products.is_active', true)
+                    ->sum('product_warehouse.qty');
                 $out_of_stock_count = Product_Warehouse::join('products', 'product_warehouse.product_id', '=', 'products.id')
                     ->where('products.is_active', true)->where('product_warehouse.qty', '<=', 0)
                     ->distinct('products.id')->count('products.id');
