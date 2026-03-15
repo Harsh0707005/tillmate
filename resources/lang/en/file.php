@@ -152,6 +152,8 @@ return [
 	"Daily Purchase Report" => "Daily Purchase Report",
 	"Monthly Purchase" => "Monthly Purchase",
 	"Monthly Purchase Report" => "Monthly Purchase Report",
+	"Month" => "Month",
+	"Year" => "Year",
 	"Purchase Reports" => "Purchase Reports",
 	"Manage your store purchases and inventory" => "Manage your store purchases and inventory",
 	"Purchase" => "Purchase",

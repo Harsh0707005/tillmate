@@ -7,21 +7,21 @@
     <div class="container-fluid">
         <!-- Purchase Reports Header -->
         <div class="purchase-reports-header">
-            <h1 class="purchase-reports-title">{{__('db.Purchase Report')}}</h1>
-            <p class="purchase-reports-subtitle">Manage your store purchases and inventory</p>
+            <h1 class="purchase-reports-title">{{ __('file.Purchase Report') }}</h1>
+            <p class="purchase-reports-subtitle">{{ __('file.Manage your store purchases and inventory') }}</p>
         </div>
 
         <!-- Tab Navigation -->
         <div class="purchase-reports-tabs-container">
             <div class="purchase-reports-tabs">
                 <button class="purchase-reports-tab purchase-reports-tab-active" data-tab="daily-purchase">
-                    {{__('db.Daily Purchase')}}
+                    {{ __('file.Daily Purchase') }}
                 </button>
                 <button class="purchase-reports-tab" data-tab="monthly-purchase">
-                    {{__('db.Monthly Purchase')}}
+                    {{ __('file.Monthly Purchase') }}
                 </button>
                 <button class="purchase-reports-tab" data-tab="purchase-report">
-                    {{__('db.Purchase Report')}}
+                    {{ __('file.Purchase Report') }}
                 </button>
             </div>
         </div>
@@ -37,16 +37,16 @@
                         <div class="purchase-reports-filters">
                             <div class="purchase-reports-filter-row">
                                 <div class="purchase-reports-filter-item">
-                                    <label class="purchase-reports-filter-label">{{__('db.Warehouse')}}</label>
+                                    <label class="purchase-reports-filter-label">{{ __('file.Warehouse') }}</label>
                                     <select class="selectpicker form-control" id="daily-purchase-warehouse-id" name="warehouse_id" data-live-search="true">
-                                        <option value="0">All Locations</option>
+                                        <option value="0">{{ __('file.All Locations') }}</option>
                                         @foreach($lims_warehouse_list as $warehouse)
                                         <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
                                         @endforeach
                                     </select>
                                 </div>
                                 <div class="purchase-reports-filter-item">
-                                    <label class="purchase-reports-filter-label">Year</label>
+                                    <label class="purchase-reports-filter-label">{{ __('file.Year') }}</label>
                                     <select class="form-control" id="daily-purchase-year">
                                         @for($i = date('Y'); $i >= date('Y') - 5; $i--)
                                         <option value="{{$i}}" {{ $i == $year ? 'selected' : '' }}>{{$i}}</option>
@@ -74,11 +74,11 @@
                             <table class="table purchase-reports-table" id="daily-purchase-table">
                                 <thead>
                                     <tr>
-                                        <th>{{__('db.Date')}}</th>
-                                        <th>{{__('db.Order Discount')}}</th>
-                                        <th>{{__('db.Product Tax')}}</th>
-                                        <th>{{__('db.Order Tax')}}</th>
-                                        <th>{{__('db.Grand Total')}}</th>
+                                        <th>{{ __('file.Date') }}</th>
+                                        <th>{{ __('file.Order Discount') }}</th>
+                                        <th>{{ __('file.Product Tax') }}</th>
+                                        <th>{{ __('file.Order Tax') }}</th>
+                                        <th>{{ __('file.grand total') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody id="daily-purchase-tbody">
@@ -106,9 +106,9 @@
                         <div class="purchase-reports-filters">
                             <div class="purchase-reports-filter-row">
                                 <div class="purchase-reports-filter-item">
-                                    <label class="purchase-reports-filter-label">{{__('db.Warehouse')}}</label>
+                                    <label class="purchase-reports-filter-label">{{ __('file.Warehouse') }}</label>
                                     <select class="selectpicker form-control" id="monthly-purchase-warehouse-id" name="warehouse_id" data-live-search="true">
-                                        <option value="0">All Locations</option>
+                                        <option value="0">{{ __('file.All Locations') }}</option>
                                         @foreach($lims_warehouse_list as $warehouse)
                                         <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
                                         @endforeach
@@ -123,7 +123,7 @@
                                 <i class="fa fa-arrow-left"></i> {{$year - 1}}
                             </button>
                             <h3 class="purchase-reports-month-title" id="monthly-purchase-current-year">
-                                {{$year}} {{__('db.Purchase')}}
+                                {{ $year }} {{ __('file.Purchase') }}
                             </h3>
                             <button class="purchase-reports-nav-btn" id="monthly-purchase-next-year">
                                 {{$year + 1}} <i class="fa fa-arrow-right"></i>
@@ -135,11 +135,11 @@
                             <table class="table purchase-reports-table" id="monthly-purchase-table">
                                 <thead>
                                     <tr>
-                                        <th>{{__('db.Month')}}</th>
-                                        <th>{{__('db.Order Discount')}}</th>
-                                        <th>{{__('db.Product Tax')}}</th>
-                                        <th>{{__('db.Order Tax')}}</th>
-                                        <th>{{__('db.Grand Total')}}</th>
+                                        <th>{{ __('file.Month') }}</th>
+                                        <th>{{ __('file.Order Discount') }}</th>
+                                        <th>{{ __('file.Product Tax') }}</th>
+                                        <th>{{ __('file.Order Tax') }}</th>
+                                        <th>{{ __('file.grand total') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody id="monthly-purchase-tbody">
@@ -171,22 +171,22 @@
                         <div class="purchase-reports-filters">
                             <div class="purchase-reports-filter-row">
                                 <div class="purchase-reports-filter-item">
-                                    <label class="purchase-reports-filter-label">{{__('db.Choose Your Date')}}</label>
+                                    <label class="purchase-reports-filter-label">{{ __('file.Choose Your Date') }}</label>
                                     <input type="text" class="daterangepicker-field form-control" id="purchase-report-date" value="{{$start_date}} To {{$end_date}}" required />
                                     <input type="hidden" name="start_date" id="purchase-report-start-date" value="{{$start_date}}" />
                                     <input type="hidden" name="end_date" id="purchase-report-end-date" value="{{$end_date}}" />
                                 </div>
                                 <div class="purchase-reports-filter-item">
-                                    <label class="purchase-reports-filter-label">{{__('db.Choose Warehouse')}}</label>
+                                    <label class="purchase-reports-filter-label">{{ __('file.Choose Warehouse') }}</label>
                                     <select name="warehouse_id" id="purchase-report-warehouse" class="selectpicker form-control" data-live-search="true">
-                                        <option value="0">{{__('db.All Warehouse')}}</option>
+                                        <option value="0">{{ __('file.All Warehouse') }}</option>
                                         @foreach($lims_warehouse_list as $warehouse)
                                         <option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
                                         @endforeach
                                     </select>
                                 </div>
                                 <div class="purchase-reports-filter-item purchase-reports-filter-btn-container">
-                                    <button class="btn btn-primary purchase-reports-submit-btn" type="button" id="purchase-report-submit-btn">Submit</button>
+                                    <button class="btn btn-primary purchase-reports-submit-btn" type="button" id="purchase-report-submit-btn">{{ __('file.Submit') }}</button>
                                 </div>
                             </div>
                         </div>
@@ -198,16 +198,16 @@
                                 <thead>
                                     <tr>
                                         <th class="not-exported"></th>
-                                        <th>{{__('db.Product Name')}}</th>
-                                        <th>{{__('db.category')}}</th>
-                                        <th>{{__('db.Purchased Amount')}}</th>
-                                        <th>{{__('db.Purchased')}} {{__('db.qty')}}</th>
-                                        <th>{{__('db.In Stock')}}</th>
+                                        <th>{{ __('file.Product Name') }}</th>
+                                        <th>{{ __('file.category') }}</th>
+                                        <th>{{ __('file.Purchased Amount') }}</th>
+                                        <th>{{ __('file.Purchased') }} {{ __('file.qty') }}</th>
+                                        <th>{{ __('file.In Stock') }}</th>
                                     </tr>
                                 </thead>
                                 <tfoot class="tfoot active">
                                     <th></th>
-                                    <th>{{__('db.Total')}}</th>
+                                    <th>{{ __('file.Total') }}</th>
                                     <th></th>
                                     <th></th>
                                     <th></th>
@@ -618,7 +618,7 @@
 
     function updateMonthlyPurchaseNavigation(response) {
         monthlyPurchaseYear = response.year;
-        $('#monthly-purchase-current-year').text(response.year + ' {{__("db.Purchase")}}');
+        $('#monthly-purchase-current-year').text(response.year + ' {{ __("file.Purchase") }}');
         $('#monthly-purchase-prev-year').html('<i class="fa fa-arrow-left"></i> ' + (response.year - 1));
         $('#monthly-purchase-next-year').html((parseInt(response.year) + 1) + ' <i class="fa fa-arrow-right"></i>');
     }
@@ -678,9 +678,9 @@
                 {"data": "in_stock"}
             ],
             'language': {
-                'lengthMenu': '_MENU_ {{__("db.records per page")}}',
-                "info": '<small>{{__("db.Showing")}} _START_ - _END_ (_TOTAL_)</small>',
-                "search": '{{__("db.Search")}}',
+                'lengthMenu': '_MENU_ {{ __("file.records per page") }}',
+                "info": '<small>{{ __("file.Showing") }} _START_ - _END_ (_TOTAL_)</small>',
+                "search": '{{ __("file.Search") }}',
                 'paginate': {
                     'previous': '<i class="dripicons-chevron-left"></i>',
                     'next': '<i class="dripicons-chevron-right"></i>'
