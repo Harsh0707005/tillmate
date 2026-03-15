@@ -28,6 +28,100 @@
     #markup-input-modal .modal-footer button:last-child:hover {
         background: #1D5FE0 !important;
     }
+    /* Edit / Note Modal - match markup modal UI */
+    #editModal {
+        z-index: 1050 !important;
+    }
+    #editModal .modal-dialog {
+        z-index: 1051 !important;
+    }
+    #editModal .modal-content {
+        border-radius: 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: #FFF;
+        overflow: hidden;
+    }
+    #editModal .modal-header {
+        padding: 24px;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    #editModal .modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, sans-serif;
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 120%;
+        margin: 0;
+    }
+    #editModal .modal-header .close {
+        width: 20px;
+        height: 20px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 1;
+    }
+    #editModal .modal-body {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+    #editModal .modal-element .form-group label {
+        color: var(--Greyscale-600, #4B5563);
+        font-size: 14px;
+        font-weight: 400;
+        margin-bottom: 8px;
+    }
+    #editModal .modal-element .form-control {
+        padding: 12px 16px;
+        border-radius: 8px;
+        border: 1px solid var(--Greyscale-200, #E5E7EB);
+        font-size: 16px;
+        color: var(--Greyscale-900, #030712);
+    }
+    #editModal .modal-element .form-control:focus {
+        border-color: #2D71F8;
+        box-shadow: 0 0 0 3px rgba(45, 113, 248, 0.1);
+        outline: none;
+    }
+    #editModal .modal-element #product-cost {
+        color: var(--Greyscale-700, #374151);
+        font-size: 14px;
+        margin: 0;
+    }
+    #editModal .modal-footer {
+        padding: 16px 24px 24px;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+    }
+    #editModal .modal-footer .btn-secondary {
+        padding: 10px 20px;
+        border-radius: 8px;
+        border: 1px solid var(--Greyscale-200, #E5E7EB);
+        background: #FFF;
+        color: var(--Greyscale-700, #374151);
+        font-size: 14px;
+        font-weight: 500;
+    }
+    #editModal .modal-footer .btn-primary {
+        padding: 10px 20px;
+        border-radius: 8px;
+        border: none;
+        background: #2D71F8;
+        color: #FFF;
+        font-size: 14px;
+        font-weight: 500;
+    }
     #cash-register-modal .modal-dialog,
     #register-details-modal .modal-dialog-custom,
     #close-register-confirm-modal .modal-dialog {
@@ -6181,37 +6275,42 @@ body, html {
                 </div>
                 {{-- invoice modal end --}}
 
-                <!-- product edit modal -->
-                <div id="editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
-                    <div role="document" class="modal-dialog">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 id="modal_header" class="modal-title"></h5>
-                                <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+                <!-- product edit modal (styled like Add Markup modal) -->
+                <div id="editModal" tabindex="-1" role="dialog" aria-labelledby="editModalLabel" aria-hidden="true" class="modal fade text-left">
+                    <div role="document" class="modal-dialog" style="max-width: 450px;">
+                        <div class="modal-content" style="display: flex; flex-direction: column; align-items: flex-start; flex-shrink: 0; border-radius: 16px; border: 1px solid var(--Greyscale-100, #E5E7EB); background: var(--Greyscale-0, #FFF); overflow: hidden;">
+                            <div class="modal-header align-items-center" style="display: flex; padding: 24px; justify-content: space-between; align-items: center; align-self: stretch; border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                <h5 id="modal_header" class="modal-title" style="flex: 1 0 0; color: var(--Greyscale-900, #030712); font-family: Geist, sans-serif; font-size: 18px; font-style: normal; font-weight: 500; line-height: 120%; letter-spacing: -0.36px; margin: 0;"></h5>
+                                <button type="button" data-dismiss="modal" aria-label="Close" class="close" style="width: 20px; height: 20px; background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; opacity: 1;">
+                                    <span aria-hidden="true">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                            <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                </button>
                             </div>
-                            <div class="modal-body">
-                                <form>
-                                    <div class="row modal-element">
-                                        <div class="col-md-4 form-group">
-                                            <label>{{__('db.Quantity')}}</label>
-                                            <input type="text" name="edit_qty" class="form-control numkey">
+                            <div class="modal-body" style="display: flex; padding: 24px; flex-direction: column; align-items: flex-start; gap: 16px; align-self: stretch;">
+                                <form style="width: 100%;">
+                                    <div class="modal-element" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; width: 100%; align-items: start;">
+                                        <div class="form-group" style="display: flex; flex-direction: column; gap: 8px; width: fit-content; min-width: 120px;">
+                                            <label style="color: var(--Greyscale-600, #4B5563); font-size: 14px; margin: 0;">{{__('db.Quantity')}}</label>
+                                            <input type="text" name="edit_qty" class="form-control numkey" style="width: 100%; min-width: 100px; padding: 12px 16px; border-radius: 8px; border: 1px solid var(--Greyscale-200, #E5E7EB); font-size: 16px;">
                                         </div>
-                                        <div class="col-md-4 form-group">
-                                            <label>{{__('db.Unit Discount')}}</label>
-                                            <input type="text" name="edit_discount" class="form-control numkey">
+                                        <div class="form-group" style="display: flex; flex-direction: column; gap: 8px; width: fit-content; min-width: 120px;">
+                                            <label style="color: var(--Greyscale-600, #4B5563); font-size: 14px; margin: 0;">{{__('db.Unit Discount')}}</label>
+                                            <input type="text" name="edit_discount" class="form-control numkey" style="width: 100%; min-width: 100px; padding: 12px 16px; border-radius: 8px; border: 1px solid var(--Greyscale-200, #E5E7EB); font-size: 16px;">
                                         </div>
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label>{{__('db.Price Option')}}</strong> </label>
-                                                <div class="input-group">
-                                                    <select class="form-control selectpicker" name="price_option" class="price-option">
-                                                    </select>
-                                                </div>
+                                        <div class="form-group" style="display: flex; flex-direction: column; gap: 8px; width: fit-content; min-width: 120px;">
+                                            <label style="color: var(--Greyscale-600, #4B5563); font-size: 14px; margin: 0;">{{__('db.Price Option')}}</label>
+                                            <div class="input-group">
+                                                <select class="form-control selectpicker price-option" name="price_option" style="width: 100%; min-width: 100px; padding: 12px 16px; border-radius: 8px; border: 1px solid var(--Greyscale-200, #E5E7EB); font-size: 16px;">
+                                                </select>
                                             </div>
                                         </div>
-                                        <div class="col-md-4 form-group">
-                                            <label>{{__('db.Unit Price')}}</label>
-                                            <input type="text" name="edit_unit_price" class="form-control numkey" step="any">
+                                        <div class="form-group" style="display: flex; flex-direction: column; gap: 8px; width: fit-content; min-width: 120px;">
+                                            <label style="color: var(--Greyscale-600, #4B5563); font-size: 14px; margin: 0;">{{__('db.Unit Price')}}</label>
+                                            <input type="text" name="edit_unit_price" class="form-control numkey" step="any" style="width: 100%; min-width: 100px; padding: 12px 16px; border-radius: 8px; border: 1px solid var(--Greyscale-200, #E5E7EB); font-size: 16px;">
                                         </div>
                                         <?php
                                         $tax_name_all[] = 'No Tax';
@@ -6221,26 +6320,29 @@ body, html {
                                             $tax_rate_all[] = $tax->rate;
                                         }
                                         ?>
-                                        <div class="col-md-4 form-group">
-                                            <label>{{__('db.Tax Rate')}}</label>
-                                            <select name="edit_tax_rate" class="form-control selectpicker">
+                                        <div class="form-group" style="display: flex; flex-direction: column; gap: 8px; width: fit-content; min-width: 120px;">
+                                            <label style="color: var(--Greyscale-600, #4B5563); font-size: 14px; margin: 0;">{{__('db.Tax Rate')}}</label>
+                                            <select name="edit_tax_rate" class="form-control selectpicker" style="width: 100%; min-width: 100px; padding: 12px 16px; border-radius: 8px; border: 1px solid var(--Greyscale-200, #E5E7EB); font-size: 16px;">
                                                 @foreach($tax_name_all as $key => $name)
                                                 <option value="{{$key}}">{{$name}}</option>
                                                 @endforeach
                                             </select>
                                         </div>
-                                        <div id="edit_unit" class="col-md-4 form-group">
-                                            <label>{{__('db.Product Unit')}}</label>
-                                            <select name="edit_unit" class="form-control selectpicker">
+                                        <div id="edit_unit" class="form-group" style="display: flex; flex-direction: column; gap: 8px; width: fit-content; min-width: 120px;">
+                                            <label style="color: var(--Greyscale-600, #4B5563); font-size: 14px; margin: 0;">{{__('db.Product Unit')}}</label>
+                                            <select name="edit_unit" class="form-control selectpicker" style="width: 100%; min-width: 100px; padding: 12px 16px; border-radius: 8px; border: 1px solid var(--Greyscale-200, #E5E7EB); font-size: 16px;">
                                             </select>
                                         </div>
-                                        <div class="col-md-4 form-group">
-                                            <label>{{__('db.Cost')}}</label>
-                                            <p id="product-cost"></p>
+                                        <div class="form-group" style="display: flex; flex-direction: column; gap: 8px; width: fit-content; min-width: 120px;">
+                                            <label style="color: var(--Greyscale-600, #4B5563); font-size: 14px; margin: 0;">{{__('db.Cost')}}</label>
+                                            <p id="product-cost" style="color: var(--Greyscale-700, #374151); font-size: 14px; margin: 0; padding: 0;"></p>
                                         </div>
                                     </div>
-                                    <button type="button" name="update_btn" class="btn btn-primary">{{__('db.update')}}</button>
                                 </form>
+                            </div>
+                            <div class="modal-footer" style="display: flex; padding: 16px 24px 24px 24px; justify-content: flex-end; align-items: center; gap: 12px; align-self: stretch; border-top: 1px solid var(--Greyscale-100, #E5E7EB);">
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal" style="padding: 10px 20px; border-radius: 8px; border: 1px solid var(--Greyscale-200, #E5E7EB); background: var(--Greyscale-0, #FFF); color: var(--Greyscale-700, #374151); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer;">{{__('db.Cancel')}}</button>
+                                <button type="button" name="update_btn" class="btn btn-primary" style="padding: 10px 20px; border-radius: 8px; border: none; background: var(--Primary-500---Base, #2D71F8); color: var(--Greyscale-0, #FFF); font-family: Geist, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer;">{{__('db.update')}}</button>
                             </div>
                         </div>
                     </div>
@@ -14502,6 +14604,18 @@ $(document).ready(function() {
         if (!$row) return;
 
         deleteCartRow($row);
+    });
+
+    // ========== Add Note (opens edit modal for this line) ==========
+    $(document).on('mousedown', '.pos-cart-item-note', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof cancelPendingCartDisplayUpdate === 'function') cancelPendingCartDisplayUpdate();
+
+        var $row = findCartRow(this);
+        if (!$row) return;
+
+        $row.find('.edit-product').trigger('click');
     });
 
     // ========== Markup Functionality ==========
