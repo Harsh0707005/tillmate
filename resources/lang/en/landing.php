@@ -149,7 +149,7 @@ return [
     
     'pricing_starter_desc' => 'The perfect setup for single-location shops and boutiques ready to modernize their checkout and inventory.',
     'pricing_growth_desc' => 'The ideal choice for expanding retailers looking to manage multiple branches and a growing team with ease.',
-    'pricing_scale_desc' => 'The perfect setup for single-location shops and boutiques ready to modernize their checkout and inventory.',
+    'pricing_scale_desc' => 'The ultimate solution for high-volume operations requiring advanced analytics, custom API integrations, and dedicated enterprise support.',
     'pricing_growth_desc_badge' => 'Most Popular',
     
     'pricing_free_trial' => 'Free Trial',

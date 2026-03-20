@@ -149,7 +149,7 @@ return [
     
     'pricing_starter_desc' => 'La configuración perfecta para tiendas de una ubicación y boutiques listas para modernizar su punto de venta e inventario.',
     'pricing_growth_desc' => 'La opción ideal para minoristas en expansión que buscan manejar múltiples sucursales y un equipo en crecimiento con facilidad.',
-    'pricing_scale_desc' => 'La configuración perfecta para tiendas de una sola ubicación y boutiques listas para modernizar su punto de venta e inventario.',
+    'pricing_scale_desc' => 'La solución definitiva para operaciones de alto volumen que requieren análisis avanzados, integraciones de API personalizadas y soporte empresarial especializado.',
     'pricing_growth_desc_badge' => 'Más popular',
     
     'pricing_free_trial' => 'Prueba Gratis',

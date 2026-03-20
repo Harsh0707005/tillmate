@@ -6480,7 +6480,7 @@
                                                 <?php 
                                                 $package_features = json_decode($package->features, true) ?: [];
                             $is_plus = stripos(strtolower($package->name), 'plus') !== false || stripos(strtolower($package->name), 'pro') !== false;
-                            $is_premium = stripos(strtolower($package->name), 'premium') !== false || stripos(strtolower($package->name), 'max') !== false;
+                            $is_premium = stripos(strtolower($package->name), 'premium') !== false || stripos(strtolower($package->name), 'max') !== false || stripos(strtolower($package->name), 'scale') !== false;
                                             ?>
                                                 <div class="pricing-plan-container"
                                                     style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px; flex-shrink: 0;">
