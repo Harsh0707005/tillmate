@@ -298,3 +298,72 @@ Example: 3× Samsung S21 128GB Black → one product with `qty = 3` and matching
 - Product creation: `app/Http/Controllers/ProductController.php` (store method)
 - POS product loading: `app/Http/Controllers/SaleController.php` (getProducts)
 - API product list: `app/Http/Controllers/Api/ProductController.php` (joins `product_warehouse`)
+
+---
+
+## 12. New POS CSV Import (Separate from legacy import)
+
+A new dedicated importer has been added and does **not** replace the existing product CSV import flow.
+
+- Route: `POST importproduct-pos`
+- Controller method: `ProductController::importProductPos`
+- UI: Product list page now has an additional button **Import POS CSV**
+- Sample file: `public/sample_file/sample_products_pos.csv`
+
+### 12.1 Why this import exists
+
+The legacy import is kept unchanged for backward compatibility. The new POS import focuses on:
+
+1. Covering a broader set of `products` table fields
+2. Explicitly handling warehouse stock mapping (`product_warehouse`)
+3. Making imported products immediately usable/visible in POS
+
+### 12.2 Required columns
+
+The new CSV requires:
+
+- `name`
+- `code`
+- `type`
+- `category`
+- `unit_code`
+- `cost`
+- `price`
+
+### 12.3 Supported optional columns
+
+- `image`
+- `brand`
+- `wholesale_price`
+- `qty`
+- `alert_quantity`
+- `tax_name` (must already exist in `taxes`)
+- `tax_method` (`1` exclusive, `0` inclusive)
+- `barcode_symbology` (default `C128`)
+- `promotion` (`1/0`, `yes/no`, `true/false`)
+- `promotion_price`
+- `starting_date`, `last_date` (any strtotime-compatible date)
+- `product_details`
+- `featured`, `is_active`
+- `slug`
+- `daily_sale_objective`
+- `warranty`, `guarantee`, `warranty_type`, `guarantee_type`
+
+### 12.4 POS visibility behavior
+
+For each imported product, the new importer:
+
+1. Creates/updates the `products` row
+2. Ensures `product_warehouse` rows exist for **all active warehouses**
+3. Writes the same `qty` value to `product_warehouse` for all active warehouses
+4. Sets `products.qty` to sum of warehouse quantities
+
+This ensures the product is linked to warehouses used by POS and can be shown there under normal POS stock rules.
+
+### 12.5 Tenant schema compatibility
+
+Tenant databases can be on different migration levels.  
+The POS importer now checks actual `products` table columns and only writes fields that exist in that tenant schema.
+
+- If a CSV includes a non-existent column (for example `short_description`), the importer ignores it.
+- Core required product fields still apply and must be valid.

@@ -23,13 +23,13 @@
                     <h1 class="product-page-title">{{ __('file.product_list') }}</h1>
                 </div>
                 @if(in_array("products-add", $all_permission))
-                    <a href="#" data-toggle="modal" data-target="#importProduct" class="btn product-import-btn" style="color: black;">
+                    <a href="#" data-toggle="modal" data-target="#importProductPos" class="btn product-import-btn" style="color: black;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                             <path d="M9.99967 16.667V11.667" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             <path d="M11.6663 13.3337L9.99967 11.667L8.33301 13.3337" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             <path d="M13.3333 16.6663H15.8333C16.2754 16.6665 16.6994 16.4909 17.012 16.1783C17.3246 15.8657 17.5001 15.4417 17.5 14.9997V7.44967C17.5 6.52922 16.7538 5.78305 15.8333 5.78301H10.4408C10.1648 5.783 9.90675 5.64631 9.75167 5.41801L8.58083 3.69717C8.42574 3.46941 8.16805 3.33308 7.8925 3.33301H4.16667C3.7246 3.33289 3.30061 3.50844 2.98802 3.82103C2.67543 4.13362 2.49988 4.55761 2.5 4.99967V14.9997C2.49988 15.4417 2.67543 15.8657 2.98802 16.1783C3.30061 16.4909 3.7246 16.6665 4.16667 16.6663H6.66667" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
-                        {{ __('file.import_csv') }}
+                        Import CSV
                     </a>
                     <button type="button" class="btn product-add-btn" data-toggle="modal" data-target="#add-product-modal" style="color: black;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -826,6 +826,67 @@
 
           <!-- Hidden Submit Button -->
           <input type="submit" value="submit" class="product-import-submit-btn" id="product-submit-button" style="display: none;">
+        </div>
+        {!! Form::close() !!}
+      </div>
+    </div>
+</div>
+
+<div id="importProductPos" tabindex="-1" role="dialog" aria-labelledby="importProductPosLabel" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog">
+      <div class="modal-content">
+        {!! Form::open(['route' => 'product.import.pos', 'method' => 'post', 'files' => true]) !!}
+        <div class="modal-header product-import-modal-header">
+          <h5 id="importProductPosLabel" class="modal-title product-import-modal-title">Import POS Product</h5>
+          <button type="button" data-dismiss="modal" aria-label="Close" class="close product-import-close-btn">
+            <span aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5 5L15 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+        <div class="modal-body product-import-modal-body">
+          <div class="product-import-upload-card">
+            <div class="product-import-upload-content">
+              <div class="product-import-upload-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                  <path d="M28 6H4C3.73478 6 3.48043 6.10536 3.29289 6.29289C3.10536 6.48043 3 6.73478 3 7V24C3 24.5304 3.21071 25.0391 3.58579 25.4142C3.96086 25.7893 4.46957 26 5 26H27C27.5304 26 28.0391 25.7893 28.4142 25.4142C28.7893 25.0391 29 24.5304 29 24V7C29 6.73478 28.8946 6.48043 28.7071 6.29289C28.5196 6.10536 28.2652 6 28 6ZM5 14H10V18H5V14ZM12 14H27V18H12V14ZM27 8V12H5V8H27ZM5 20H10V24H5V20ZM27 24H12V20H27V24Z" fill="#707070"/>
+                </svg>
+              </div>
+              <div class="product-import-upload-info">
+                <h6 class="product-import-upload-title">Upload CSV file</h6>
+                <ul class="product-import-upload-instructions">
+                  <li>Formats allowed is .CSV</li>
+                  <li>Use POS sample header format</li>
+                </ul>
+              </div>
+            </div>
+            <label for="product-pos-csv-file-input" class="product-import-upload-btn">
+              <span class="product-pos-import-upload-btn-text">Upload</span>
+              {{Form::file('file', array('id' => 'product-pos-csv-file-input', 'name' => 'file', 'class' => 'product-import-file-input','required', 'accept' => '.csv'))}}
+            </label>
+          </div>
+          <div class="product-import-instructions-section">
+            <h6 class="product-import-instructions-title">POS import instructions</h6>
+            <ul class="product-import-instructions-list">
+              <li>Required columns: name, code, type, category, unit_code, cost, price.</li>
+              <li>To ensure visibility in POS, include qty.</li>
+              <li>The same qty value is applied to all active warehouses.</li>
+            </ul>
+          </div>
+          <div class="product-import-download-card">
+            <a href="sample_file/sample_products_pos.csv" class="product-import-download-btn" download>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M9.99967 14.1667V2.5" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16.6663 17.5002H3.33301" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14.1662 10L9.9987 14.1675L5.83203 10" stroke="black" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Download POS Sample CSV</span>
+            </a>
+          </div>
+          <input type="submit" value="submit" class="product-import-submit-btn" id="product-pos-submit-button" style="display: none;">
         </div>
         {!! Form::close() !!}
       </div>
@@ -5209,6 +5270,70 @@
     // Handle form submission errors
     $('#importProduct form').on('submit', function(e) {
         var fileInput = $('#product-csv-file-input')[0];
+        if (!fileInput.files || !fileInput.files[0]) {
+            e.preventDefault();
+            alert('Please select a CSV file to upload.');
+            return false;
+        }
+    });
+
+    // Import POS Product Modal - Handle backdrop and centering
+    $('#importProductPos').on('shown.bs.modal', function() {
+        $('body').addClass('product-import-modal-open');
+        var $modal = $(this);
+        var $dialog = $modal.find('.modal-dialog');
+        $dialog.css({
+            'margin-top': '0',
+            'margin-bottom': '0'
+        });
+
+        $('.modal-backdrop').css({
+            'background': 'rgba(10, 10, 10, 0.20)',
+            'backdrop-filter': 'blur(4px)',
+            '-webkit-backdrop-filter': 'blur(4px)'
+        });
+    });
+
+    $('#importProductPos').on('hidden.bs.modal', function() {
+        $('body').removeClass('product-import-modal-open');
+        $('.modal-backdrop').css({
+            'background': '',
+            'backdrop-filter': '',
+            '-webkit-backdrop-filter': ''
+        });
+    });
+
+    $('#product-pos-csv-file-input').on('change', function() {
+        var fileInput = this;
+        var fileName = fileInput.files[0]?.name;
+        if (fileName) {
+            var fileExtension = fileName.split('.').pop().toLowerCase();
+            if (fileExtension !== 'csv') {
+                alert('Please select a CSV file. Selected file: ' + fileName);
+                $(fileInput).val('');
+                return;
+            }
+
+            $('.product-pos-import-upload-btn-text').text(fileName.length > 20 ? fileName.substring(0, 20) + '...' : fileName);
+
+            setTimeout(function() {
+                var form = $('#importProductPos form')[0];
+                if (form.checkValidity()) {
+                    form.submit();
+                } else {
+                    form.reportValidity();
+                }
+            }, 100);
+        }
+    });
+
+    $('#importProductPos').on('hidden.bs.modal', function() {
+        $('#product-pos-csv-file-input').val('');
+        $('.product-pos-import-upload-btn-text').text("Upload");
+    });
+
+    $('#importProductPos form').on('submit', function(e) {
+        var fileInput = $('#product-pos-csv-file-input')[0];
         if (!fileInput.files || !fileInput.files[0]) {
             e.preventDefault();
             alert('Please select a CSV file to upload.');
@@ -10357,11 +10482,13 @@
         }
 
     /* Product Import Modal Styles */
-    #importProduct.modal {
+    #importProduct.modal,
+    #importProductPos.modal {
         display: none;
     }
 
-    #importProduct.modal.show {
+    #importProduct.modal.show,
+    #importProductPos.modal.show {
         display: flex !important;
         width: 100vw;
         height: 100vh;
@@ -10375,11 +10502,13 @@
         z-index: 1050;
     }
 
-    #importProduct.modal.fade:not(.show) {
+    #importProduct.modal.fade:not(.show),
+    #importProductPos.modal.fade:not(.show) {
         display: none !important;
     }
 
-    #importProduct .modal-dialog {
+    #importProduct .modal-dialog,
+    #importProductPos .modal-dialog {
         max-width: 656px;
         margin: 0;
         display: flex;
@@ -10388,7 +10517,8 @@
         position: relative;
     }
 
-    #importProduct .modal-content {
+    #importProduct .modal-content,
+    #importProductPos .modal-content {
         display: flex;
         width: 656px;
         flex-direction: column;
@@ -10677,7 +10807,8 @@
     }
 
     /* Import Product Modal Backdrop - Only apply when import modal is open */
-    body:has(#importProduct.show) .modal-backdrop.show {
+    body:has(#importProduct.show) .modal-backdrop.show,
+    body:has(#importProductPos.show) .modal-backdrop.show {
         background: var(--Overlay, rgba(10, 10, 10, 0.20)) !important;
         backdrop-filter: blur(4px);
         -webkit-backdrop-filter: blur(4px);

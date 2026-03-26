@@ -2057,6 +2057,250 @@ class ProductController extends Controller
         }
     }
 
+    public function importProductPos(Request $request)
+    {
+        $upload = $request->file('file');
+        if (!$upload) {
+            return redirect()->back()->with('message', __('db.Please upload a valid CSV file'));
+        }
+        $ext = strtolower(pathinfo($upload->getClientOriginalName(), PATHINFO_EXTENSION));
+        if ($ext !== 'csv') {
+            return redirect()->back()->with('message', __('db.Please upload a valid CSV file'));
+        }
+
+        $file = fopen($upload->getRealPath(), 'r');
+        $header = fgetcsv($file);
+        if (!$header) {
+            fclose($file);
+            return redirect()->back()->with('message', __('db.CSV file is empty or invalid'));
+        }
+
+        $normalizedHeader = [];
+        foreach ($header as $column) {
+            $normalizedHeader[] = preg_replace('/[^a-z]/', '', strtolower(trim((string) $column)));
+        }
+
+        $requiredFields = ['name', 'code', 'type', 'category', 'unitcode', 'cost', 'price'];
+        foreach ($requiredFields as $field) {
+            if (!in_array($field, $normalizedHeader, true)) {
+                fclose($file);
+                return redirect()->back()->with('message', 'CSV file missing required column: ' . $field);
+            }
+        }
+
+        $rowNo = 1;
+        $productColumns = $this->getProductsTableColumns();
+        try {
+            while (($columns = fgetcsv($file)) !== false) {
+                $rowNo++;
+                if (count($columns) === 1 && trim((string) $columns[0]) === '') {
+                    continue;
+                }
+
+                if (count($normalizedHeader) !== count($columns)) {
+                    fclose($file);
+                    return redirect()->back()->with('message', "CSV file format is incorrect at row {$rowNo}");
+                }
+
+                $data = array_combine($normalizedHeader, $columns);
+                $code = trim((string) ($data['code'] ?? ''));
+                $name = trim((string) ($data['name'] ?? ''));
+                if ($code === '') {
+                    $code = $this->generateRandomProductCode();
+                }
+                if ($name === '') {
+                    fclose($file);
+                    return redirect()->back()->with('message', "Name is required at row {$rowNo}");
+                }
+
+                $lims_unit_data = Unit::where('unit_code', trim((string) ($data['unitcode'] ?? '')))->first();
+                if (!$lims_unit_data) {
+                    fclose($file);
+                    return redirect()->back()->with('message', "Unit code does not exist at row {$rowNo}");
+                }
+
+                $categoryName = trim((string) ($data['category'] ?? ''));
+                $lims_category_data = Category::firstOrCreate(
+                    ['name' => $categoryName],
+                    ['is_active' => true]
+                );
+                if (!$lims_category_data->is_active) {
+                    $lims_category_data->is_active = true;
+                    $lims_category_data->save();
+                }
+
+                $brand_id = null;
+                $brandName = trim((string) ($data['brand'] ?? ''));
+                if ($brandName !== '' && strtoupper($brandName) !== 'N/A') {
+                    $lims_brand_data = Brand::firstOrCreate(
+                        ['title' => $brandName],
+                        ['is_active' => true]
+                    );
+                    if (!$lims_brand_data->is_active) {
+                        $lims_brand_data->is_active = true;
+                        $lims_brand_data->save();
+                    }
+                    $brand_id = $lims_brand_data->id;
+                }
+
+                $tax_id = null;
+                $taxName = trim((string) ($data['taxname'] ?? ''));
+                if ($taxName !== '' && strtoupper($taxName) !== 'N/A') {
+                    $lims_tax_data = Tax::where('name', $taxName)->first();
+                    if (!$lims_tax_data) {
+                        fclose($file);
+                        return redirect()->back()->with('message', "Tax not found for '{$taxName}' at row {$rowNo}");
+                    }
+                    $tax_id = $lims_tax_data->id;
+                }
+
+                $defaultQty = $this->importPosToFloat($data['qty'] ?? 0);
+                $activeWarehouses = Warehouse::where('is_active', true)->get(['id', 'name']);
+                $totalQty = $defaultQty * $activeWarehouses->count();
+
+                $product = Product::firstOrNew(['code' => $code]);
+                if (!$product->exists) {
+                    $product->is_active = true;
+                }
+
+                $type = strtolower(trim((string) ($data['type'] ?? 'standard')));
+                if (!in_array($type, ['standard', 'combo', 'digital', 'service'], true)) {
+                    $type = 'standard';
+                }
+
+                $alertQty = $this->importPosNullableFloat($data['alertquantity'] ?? null);
+                $promotionPrice = $this->importPosNullableFloat($data['promotionprice'] ?? null);
+
+                $productPayload = [
+                    'user_id' => auth()->id(),
+                    'name' => $name,
+                    'code' => $code,
+                    'type' => $type,
+                    'barcode_symbology' => trim((string) ($data['barcodesymbology'] ?? '')) ?: 'C128',
+                    'brand_id' => $brand_id,
+                    'category_id' => $lims_category_data->id,
+                    'unit_id' => $lims_unit_data->id,
+                    'purchase_unit_id' => $lims_unit_data->id,
+                    'sale_unit_id' => $lims_unit_data->id,
+                    'cost' => $this->importPosToFloat($data['cost'] ?? 0),
+                    'price' => $this->importPosToFloat($data['price'] ?? 0),
+                    'wholesale_price' => $this->importPosNullableFloat($data['wholesaleprice'] ?? null),
+                    'qty' => $totalQty,
+                    'alert_quantity' => $alertQty ?? 0,
+                    'promotion' => $this->importPosToBoolInt($data['promotion'] ?? 0),
+                    'promotion_price' => $promotionPrice,
+                    'starting_date' => $this->importPosToDate($data['startingdate'] ?? null),
+                    'last_date' => $this->importPosToDate($data['lastdate'] ?? null),
+                    'tax_id' => $tax_id,
+                    'tax_method' => $this->importPosToBoolInt($data['taxmethod'] ?? 1),
+                    'image' => trim((string) ($data['image'] ?? '')) ?: 'zummXD2dvAtI.png',
+                    'product_details' => trim((string) ($data['productdetails'] ?? '')),
+                    'daily_sale_objective' => $this->importPosNullableFloat($data['dailysaleobjective'] ?? null),
+                    'featured' => $this->importPosToBoolInt($data['featured'] ?? 0),
+                    'is_active' => $this->importPosToBoolInt($data['isactive'] ?? 1),
+                    'warranty' => $this->importPosNullableFloat($data['warranty'] ?? null),
+                    'guarantee' => $this->importPosNullableFloat($data['guarantee'] ?? null),
+                    'warranty_type' => trim((string) ($data['warrantytype'] ?? '')) ?: null,
+                    'guarantee_type' => trim((string) ($data['guaranteetype'] ?? '')) ?: null,
+                ];
+
+                if (in_array('ecommerce', explode(',', config('addons')))) {
+                    $slugSource = trim((string) ($data['slug'] ?? '')) ?: $name;
+                    $productPayload['slug'] = preg_replace('/[^A-Za-z0-9\-]/', '', Str::slug($slugSource, '-'));
+                }
+
+                // Guard against tenant schema drift: only write columns that exist in this tenant DB.
+                foreach ($productPayload as $column => $value) {
+                    if (in_array($column, $productColumns, true)) {
+                        $product->{$column} = $value;
+                    }
+                }
+                $product->save();
+
+                foreach ($activeWarehouses as $warehouse) {
+                    Product_Warehouse::updateOrCreate(
+                        [
+                            'product_id' => $product->id,
+                            'warehouse_id' => $warehouse->id,
+                            'variant_id' => null,
+                            'product_batch_id' => null,
+                        ],
+                        [
+                            'qty' => $defaultQty,
+                        ]
+                    );
+                }
+            }
+
+            fclose($file);
+            $this->cacheForget('product_list');
+            $this->cacheForget('product_list_with_variant');
+
+            return redirect('products')->with('import_message', __('db.Products imported successfully!'));
+        } catch (\Exception $e) {
+            fclose($file);
+            return redirect()->back()->with('message', 'Error: ' . $e->getMessage());
+        }
+    }
+
+    private function getProductsTableColumns(): array
+    {
+        static $columns = null;
+        if ($columns !== null) {
+            return $columns;
+        }
+        if (!Schema::hasTable('products')) {
+            $columns = [];
+            return $columns;
+        }
+        $columns = Schema::getColumnListing('products');
+        return $columns;
+    }
+
+    private function generateRandomProductCode(): string
+    {
+        do {
+            $generatedCode = 'PRD' . strtoupper(Str::random(8));
+        } while (Product::where('code', $generatedCode)->exists());
+
+        return $generatedCode;
+    }
+
+    private function importPosToBoolInt($value): int
+    {
+        $normalized = strtolower(trim((string) $value));
+        return in_array($normalized, ['1', 'true', 'yes', 'y'], true) ? 1 : 0;
+    }
+
+    private function importPosToFloat($value): float
+    {
+        $normalized = str_replace(',', '', trim((string) $value));
+        return is_numeric($normalized) ? (float) $normalized : 0.0;
+    }
+
+    private function importPosNullableFloat($value): ?float
+    {
+        $normalized = trim((string) $value);
+        if ($normalized === '') {
+            return null;
+        }
+
+        return $this->importPosToFloat($normalized);
+    }
+
+    private function importPosToDate($value): ?string
+    {
+        $normalized = trim((string) $value);
+        if ($normalized === '') {
+            return null;
+        }
+        $timestamp = strtotime($normalized);
+        if ($timestamp === false) {
+            return null;
+        }
+        return date('Y-m-d', $timestamp);
+    }
+
     public function allProductInStock()
     {
         if(!in_array('ecommerce',explode(',', config('addons'))))

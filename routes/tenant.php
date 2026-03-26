@@ -249,6 +249,7 @@ Route::group(['middleware' => ['web', InitializeTenancyByDomain::class, PreventA
             Route::post('products/purchase-return-history-data', 'purchaseReturnHistoryData');
 
             Route::post('importproduct', 'importProduct')->name('product.import');
+            Route::post('importproduct-pos', 'importProductPos')->name('product.import.pos');
             Route::post('exportproduct', 'exportProduct')->name('product.export');
             Route::get('products/all-product-in-stock', 'allProductInStock')->name('product.allProductInStock');
             Route::get('products/show-all-product-online', 'showAllProductOnline')->name('product.showAllProductOnline');
