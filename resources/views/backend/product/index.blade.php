@@ -10482,3 +10482,336 @@
         }
 
     /* Product Import Modal Styles */
+    #importProduct.modal,
+    #importProductPos.modal {
+        display: none;
+    }
+
+    #importProduct.modal.show,
+    #importProductPos.modal.show {
+        display: flex !important;
+        width: 100vw;
+        height: 100vh;
+        padding: 12px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1050;
+    }
+
+    #importProduct.modal.fade:not(.show),
+    #importProductPos.modal.fade:not(.show) {
+        display: none !important;
+    }
+
+    #importProduct .modal-dialog,
+    #importProductPos .modal-dialog {
+        max-width: 656px;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+
+    #importProduct .modal-content,
+    #importProductPos .modal-content {
+        display: flex;
+        width: 656px;
+        flex-direction: column;
+        align-items: flex-start;
+        flex-shrink: 0;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: none;
+    }
+
+    .product-import-modal-header {
+        display: flex;
+        padding: 24px;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .product-import-modal-title {
+        color: var(--Greyscale-900, #030712);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.36px;
+        margin: 0;
+    }
+
+    .product-import-close-btn {
+        width: 20px;
+        height: 20px;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        opacity: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    .product-import-close-btn:hover {
+        opacity: 0.7;
+    }
+
+    .product-import-modal-body {
+        display: flex;
+        padding: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        align-self: stretch;
+    }
+
+    /* Upload CSV File Card */
+    .product-import-upload-card {
+        display: flex;
+        padding: 16px 24px 16px 16px;
+        align-items: center;
+        gap: 16px;
+        align-self: stretch;
+        border-radius: 16px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1px 1.5px 0 rgba(44, 54, 53, 0.03);
+    }
+
+    .product-import-upload-content {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex: 1 0 0;
+    }
+
+    .product-import-upload-icon {
+        display: flex;
+        width: 64px;
+        padding: 16px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        align-self: stretch;
+        aspect-ratio: 1/1;
+        border-radius: 8px;
+        background: var(--Greyscale-50, #F3F4F6);
+    }
+
+    .product-import-upload-icon svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .product-import-upload-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        flex: 1 0 0;
+    }
+
+    .product-import-upload-title {
+        color: var(--Greyscale-800, #161924);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.16px;
+        margin: 0;
+    }
+
+    .product-import-upload-instructions {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 233px;
+    }
+
+    .product-import-upload-instructions li {
+        color: var(--Greyscale-600, #5A5C66);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: -0.12px;
+        position: relative;
+        padding-left: 16px;
+    }
+
+    .product-import-upload-instructions li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: var(--Greyscale-600, #5A5C66);
+    }
+
+    .product-import-upload-btn {
+        display: flex;
+        height: 36px;
+        padding: 0 16px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 9px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.12px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+        text-decoration: none;
+        position: relative;
+    }
+
+    .product-import-upload-btn:hover {
+        background: var(--Greyscale-50, #F3F4F6);
+        border-color: var(--Greyscale-300, #9CA3AF);
+        text-decoration: none;
+        color: var(--Greyscale-900, #030712);
+    }
+
+    .product-import-file-input {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+    }
+
+    /* File Formatting Instructions Section */
+    .product-import-instructions-section {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        align-self: stretch;
+    }
+
+    .product-import-instructions-title {
+        display: flex;
+        width: 584px;
+        height: 21px;
+        flex-direction: column;
+        justify-content: center;
+        color: var(--Greyscale-70, #434343);
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 120%;
+        letter-spacing: -0.32px;
+        margin: 0;
+    }
+
+    .product-import-instructions-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-self: stretch;
+    }
+
+    .product-import-instructions-list li {
+        color: var(--Greyscale-400, #6A7282);
+        font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 150%;
+        position: relative;
+        padding-left: 16px;
+    }
+
+    .product-import-instructions-list li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: var(--Greyscale-400, #6A7282);
+    }
+
+    /* Download Sample CSV Card */
+    .product-import-download-card {
+        display: flex;
+        padding: 24px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 24px;
+        align-self: stretch;
+        border-top: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .product-import-download-btn {
+        display: flex;
+        height: 48px;
+        padding: 0 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 12px;
+        border: 1px solid var(--Greyscale-100, #E5E7EB);
+        background: var(--Greyscale-0, #FFF);
+        box-shadow: 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30) inset;
+        color: var(--Greyscale-900, #030712);
+        text-align: center;
+        font-family: Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: -0.16px;
+        text-decoration: none;
+        transition: opacity 0.2s ease;
+    }
+
+    .product-import-download-btn:hover {
+        opacity: 0.7;
+        text-decoration: none;
+        color: var(--Greyscale-900, #030712);
+    }
+
+    .product-import-download-btn svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+
+    /* Import Product Modal Backdrop - Only apply when import modal is open */
+    body:has(#importProduct.show) .modal-backdrop.show,
+    body:has(#importProductPos.show) .modal-backdrop.show {
+        background: var(--Overlay, rgba(10, 10, 10, 0.20)) !important;
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+    }
+</style>
+@endpush
