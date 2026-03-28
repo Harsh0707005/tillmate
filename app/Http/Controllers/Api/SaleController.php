@@ -1613,4 +1613,14 @@ class SaleController extends Controller
             return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
         }
     }
+
+    /**
+     * Email sale receipt — delegates to web SaleController (same as POS web `sales/sendmail`).
+     */
+    public function sendMail(Request $request)
+    {
+        $webController = app(WebSaleController::class);
+
+        return $webController->sendMail($request);
+    }
 }

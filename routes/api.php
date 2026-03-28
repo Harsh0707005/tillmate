@@ -233,6 +233,8 @@ Route::group(['middleware' => $middleware], function () {
             Route::get('sales/export', 'export');
             // Import sale by CSV (mobile app) — mirrors web `sale.import` flow, returns JSON
             Route::post('sales/import', 'importSale');
+            // Email receipt (mobile POS) — same handler as web `sales/sendmail`
+            Route::post('sales/sendmail', 'sendMail');
         });
         Route::apiResource('sales', SaleController::class);
         Route::get('generate-code', [ProductController::class, 'generateCode']);
