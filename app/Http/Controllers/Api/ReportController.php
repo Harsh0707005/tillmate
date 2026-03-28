@@ -10,6 +10,7 @@ use App\Models\ReturnPurchase;
 use App\Models\Expense;
 use App\Models\Income;
 use App\Models\Payroll;
+use App\Models\Product;
 use App\Models\Product_Sale;
 use App\Models\ProductPurchase;
 use App\Models\ProductReturn;
@@ -708,5 +709,66 @@ class ReportController extends Controller
         $nestedData['stock_worth'] = $in_stock * (float) $product->price;
 
         return $nestedData;
+    }
+
+    public function saleReportChart(Request $request)
+    {
+        try {
+            $start_date  = $request->input('start_date', date('Y-01-01'));
+            $end_date_ts = strtotime($request->input('end_date', date('Y-m-d')));
+            $warehouse_id = (int) $request->input('warehouse_id', 0);
+            $time_period  = $request->input('time_period', 'weekly');
+            $product_list = $request->input('product_list');
+
+            $date_points = [];
+
+            if ($time_period === 'monthly') {
+                for ($i = strtotime($start_date); $i <= $end_date_ts; $i = strtotime('+1 month', $i)) {
+                    $date_points[] = date('Y-m-d', $i);
+                }
+            } else {
+                // weekly – anchor on next Saturday from start_date
+                for ($i = strtotime('Saturday', strtotime($start_date)); $i <= $end_date_ts; $i = strtotime('+1 week', $i)) {
+                    $date_points[] = date('Y-m-d', $i);
+                }
+            }
+            $date_points[] = $request->input('end_date', date('Y-m-d'));
+
+            $sold_qty   = [];
+            $loop_start = $start_date;
+
+            // Resolve product IDs from comma-separated codes if provided
+            $product_ids = [];
+            if ($product_list) {
+                $codes = array_map('trim', explode(',', $product_list));
+                $product_ids = Product::whereIn('code', $codes)->pluck('id')->toArray();
+            }
+
+            foreach ($date_points as $key => $date_point) {
+                $q = DB::table('sales')
+                    ->join('product_sales', 'sales.id', '=', 'product_sales.sale_id')
+                    ->whereDate('sales.created_at', '>=', $loop_start)
+                    ->whereDate('sales.created_at', '<',  $date_point);
+
+                if ($warehouse_id) {
+                    $q->where('sales.warehouse_id', $warehouse_id);
+                }
+                if (!empty($product_ids)) {
+                    $q->whereIn('product_sales.product_id', $product_ids);
+                }
+
+                $sold_qty[$key] = (float) $q->sum('product_sales.qty');
+                $loop_start = $date_point;
+            }
+
+            return response()->json([
+                'success'     => true,
+                'sold_qty'    => array_values($sold_qty),
+                'date_points' => array_values($date_points),
+                'total'       => array_sum($sold_qty),
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        }
     }
 }
