@@ -734,8 +734,9 @@ class ReportController extends Controller
             }
             $date_points[] = $request->input('end_date', date('Y-m-d'));
 
-            $sold_qty   = [];
-            $loop_start = $start_date;
+            $sold_qty    = [];
+            $grand_total = [];
+            $loop_start  = $start_date;
 
             // Resolve product IDs from comma-separated codes if provided
             $product_ids = [];
@@ -758,12 +759,24 @@ class ReportController extends Controller
                 }
 
                 $sold_qty[$key] = (float) $q->sum('product_sales.qty');
+
+                // Grand total: sum sales.grand_total for matching sales in this interval
+                $grand_total[$key] = (float) DB::table('sales')
+                    ->whereDate('created_at', '>=', $loop_start)
+                    ->whereDate('created_at', '<',  $date_point)
+                    ->when($warehouse_id, fn($sq) => $sq->where('warehouse_id', $warehouse_id))
+                    ->when(!empty($product_ids), fn($sq) => $sq->whereIn('id', function ($sub) use ($product_ids) {
+                        $sub->select('sale_id')->from('product_sales')->whereIn('product_id', $product_ids);
+                    }))
+                    ->sum('grand_total');
+
                 $loop_start = $date_point;
             }
 
             return response()->json([
                 'success'     => true,
                 'sold_qty'    => array_values($sold_qty),
+                'grand_total' => array_values($grand_total),
                 'date_points' => array_values($date_points),
                 'total'       => array_sum($sold_qty),
             ]);
