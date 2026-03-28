@@ -788,6 +788,159 @@ class ReportController extends Controller
         }
     }
 
+    public function purchaseReportData(Request $request)
+    {
+        try {
+            $start_date   = $request->input('start_date', date('Y-01-01'));
+            $end_date     = $request->input('end_date', date('Y-m-d'));
+            $warehouse_id = (int) $request->input('warehouse_id', 0);
+
+            $columns = [1 => 'name'];
+            $limit   = $request->input('length', 500);
+            if ($limit == -1) $limit = 10000;
+            $start   = (int) $request->input('start', 0);
+            $col     = $columns[$request->input('order.0.column', 1)] ?? 'name';
+            $dir     = $request->input('order.0.dir', 'asc');
+            $search  = $request->input('search.value', '');
+
+            $query = Product::with('category')
+                ->select('id', 'name', 'code', 'category_id', 'qty', 'is_variant', 'price', 'cost')
+                ->where('is_active', true);
+
+            if ($search) {
+                $query->where('name', 'LIKE', "%{$search}%");
+            }
+
+            $totalData     = $query->count();
+            $totalFiltered = $totalData;
+            $products      = $query->offset($start)->limit($limit)->orderBy($col, $dir)->get();
+
+            $data = [];
+            foreach ($products as $product) {
+                if ($product->is_variant) {
+                    $variants = ProductVariant::where('product_id', $product->id)->pluck('variant_id', 'item_code');
+                    foreach ($variants as $item_code => $variant_id) {
+                        $vName = optional(Variant::select('name')->find($variant_id))->name ?? '';
+                        $row   = [];
+                        $row['name']     = $product->name . ' [' . $vName . '] — ' . $item_code;
+                        $row['category'] = optional($product->category)->name ?? '';
+
+                        if ($warehouse_id == 0) {
+                            $row['purchased_amount'] = ProductPurchase::where('product_id', $product->id)
+                                ->where('variant_id', $variant_id)
+                                ->whereDate('created_at', '>=', $start_date)
+                                ->whereDate('created_at', '<=', $end_date)
+                                ->sum('total');
+                            $purchase_rows = ProductPurchase::select('purchase_unit_id', 'qty')
+                                ->where('product_id', $product->id)
+                                ->where('variant_id', $variant_id)
+                                ->whereDate('created_at', '>=', $start_date)
+                                ->whereDate('created_at', '<=', $end_date)
+                                ->get();
+                            $row['in_stock'] = optional(ProductVariant::where('product_id', $product->id)->where('variant_id', $variant_id)->select('qty')->first())->qty ?? 0;
+                        } else {
+                            $row['purchased_amount'] = DB::table('purchases')
+                                ->join('product_purchases', 'purchases.id', '=', 'product_purchases.purchase_id')
+                                ->where('product_purchases.product_id', $product->id)
+                                ->where('product_purchases.variant_id', $variant_id)
+                                ->where('purchases.warehouse_id', $warehouse_id)
+                                ->whereDate('purchases.created_at', '>=', $start_date)
+                                ->whereDate('purchases.created_at', '<=', $end_date)
+                                ->sum('product_purchases.total');
+                            $purchase_rows = DB::table('purchases')
+                                ->join('product_purchases', 'purchases.id', '=', 'product_purchases.purchase_id')
+                                ->where('product_purchases.product_id', $product->id)
+                                ->where('product_purchases.variant_id', $variant_id)
+                                ->where('purchases.warehouse_id', $warehouse_id)
+                                ->whereDate('purchases.created_at', '>=', $start_date)
+                                ->whereDate('purchases.created_at', '<=', $end_date)
+                                ->select('product_purchases.purchase_unit_id', 'product_purchases.qty')
+                                ->get();
+                            $pw = Product_Warehouse::where('product_id', $product->id)->where('variant_id', $variant_id)->where('warehouse_id', $warehouse_id)->select('qty')->first();
+                            $row['in_stock'] = $pw ? $pw->qty : 0;
+                        }
+
+                        $purchased_qty = 0;
+                        foreach ($purchase_rows as $pp) {
+                            $unit = DB::table('units')->find($pp->purchase_unit_id);
+                            if ($unit) {
+                                $purchased_qty += $unit->operator === '*'
+                                    ? $pp->qty * $unit->operation_value
+                                    : $pp->qty / $unit->operation_value;
+                            } else {
+                                $purchased_qty += $pp->qty;
+                            }
+                        }
+                        $row['purchased_qty'] = $purchased_qty;
+                        $data[] = $row;
+                    }
+                } else {
+                    $row = [];
+                    $row['name']     = $product->name . ' — ' . $product->code;
+                    $row['category'] = optional($product->category)->name ?? '';
+
+                    if ($warehouse_id == 0) {
+                        $row['purchased_amount'] = ProductPurchase::where('product_id', $product->id)
+                            ->whereDate('created_at', '>=', $start_date)
+                            ->whereDate('created_at', '<=', $end_date)
+                            ->sum('total');
+                        $purchase_rows = ProductPurchase::select('purchase_unit_id', 'qty')
+                            ->where('product_id', $product->id)
+                            ->whereDate('created_at', '>=', $start_date)
+                            ->whereDate('created_at', '<=', $end_date)
+                            ->get();
+                        $row['in_stock'] = $product->qty;
+                    } else {
+                        $row['purchased_amount'] = DB::table('purchases')
+                            ->join('product_purchases', 'purchases.id', '=', 'product_purchases.purchase_id')
+                            ->where('product_purchases.product_id', $product->id)
+                            ->where('purchases.warehouse_id', $warehouse_id)
+                            ->whereDate('purchases.created_at', '>=', $start_date)
+                            ->whereDate('purchases.created_at', '<=', $end_date)
+                            ->sum('product_purchases.total');
+                        $purchase_rows = DB::table('purchases')
+                            ->join('product_purchases', 'purchases.id', '=', 'product_purchases.purchase_id')
+                            ->where('product_purchases.product_id', $product->id)
+                            ->where('purchases.warehouse_id', $warehouse_id)
+                            ->whereDate('purchases.created_at', '>=', $start_date)
+                            ->whereDate('purchases.created_at', '<=', $end_date)
+                            ->select('product_purchases.purchase_unit_id', 'product_purchases.qty')
+                            ->get();
+                        $pw = Product_Warehouse::where('product_id', $product->id)->where('warehouse_id', $warehouse_id)->select('qty')->first();
+                        $row['in_stock'] = $pw ? $pw->qty : 0;
+                    }
+
+                    $purchased_qty = 0;
+                    foreach ($purchase_rows as $pp) {
+                        if ($pp->purchase_unit_id) {
+                            $unit = DB::table('units')->find($pp->purchase_unit_id);
+                            if ($unit) {
+                                $purchased_qty += $unit->operator === '*'
+                                    ? $pp->qty * $unit->operation_value
+                                    : $pp->qty / $unit->operation_value;
+                            } else {
+                                $purchased_qty += $pp->qty;
+                            }
+                        } else {
+                            $purchased_qty += $pp->qty;
+                        }
+                    }
+                    $row['purchased_qty'] = $purchased_qty;
+                    $data[] = $row;
+                }
+            }
+
+            return response()->json([
+                'draw'            => intval($request->input('draw', 1)),
+                'recordsTotal'    => $totalData,
+                'recordsFiltered' => $totalFiltered,
+                'data'            => $data,
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        }
+    }
+
     public function saleReportData(Request $request)
     {
         try {
