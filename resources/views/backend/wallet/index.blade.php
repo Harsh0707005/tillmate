@@ -2056,11 +2056,11 @@
 
 <!-- Breadcrumbs - Full Width -->
 <div class="breadcrumb-section" style="width: 100%; margin: 0; margin-top: 0;">
-    <a href="{{ url('/dashboard') }}">MENU</a>
+    <a href="{{ url('/dashboard') }}">{{ __('custom.Core Modules') }}</a>
     <span style="color: #6a7282;">›</span>
-    <a href="{{ route('wallet.index') }}">DIGITAL WALLET</a>
+    <a href="{{ route('wallet.index') }}">{{ __('custom.Digital Wallet') }}</a>
     <span style="color: #6a7282;">›</span>
-    <span class="active">Wallet Overview</span>
+    <span class="active">{{ __('custom.Wallet Overview') }}</span>
 </div>
 
 <div class="container-fluid">
@@ -2069,11 +2069,11 @@
         <div class="page-header">
             <div class="page-title-section">
                 <i class="dripicons-wallet" style="font-size: 20px;"></i>
-                <h1 class="page-title">Wallet Overview</h1>
+                <h1 class="page-title">{{ __('custom.Wallet Overview') }}</h1>
                             </div>
             <div class="action-buttons">
-                <button class="btn-fund-business">Fund My Business</button>
-                <button class="btn-add-balance" id="btn-add-to-wallet">Add Balance</button>
+                <button class="btn-fund-business">{{ __('custom.Fund My Business') }}</button>
+                <button class="btn-add-balance" id="btn-add-to-wallet">{{ __('custom.Add Balance') }}</button>
                             </div>
                         </div>
         
@@ -2086,34 +2086,34 @@
                     <path d="M12 11.9999V16.9999" stroke="#707070" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
             </div>
-            <p class="info-banner-text">Top-ups clear in 24–48 hours for digital products. Store Credit is available immediately for other Tillmate purchases.</p>
+            <p class="info-banner-text">{{ __('custom.Top-ups clear in 24-48 hours for digital products. Store Credit is available immediately for other Tillmate purchases.') }}</p>
         </div>
         
         <!-- Summary Cards -->
         <div class="summary-cards">
             <div class="summary-card">
-                <p class="summary-card-title">Available Store Credits</p>
+                <p class="summary-card-title">{{ __('custom.Available Store Credits') }}</p>
                 <div class="summary-card-amount">
                     <span class="summary-card-currency">{{ $wallet->currency ?? 'USD' }}</span>
                     <span class="summary-card-value">{{ number_format((float) ($wallet->balance ?? 0), 2) }}</span>
                 </div>
             </div>
             <div class="summary-card">
-                <p class="summary-card-title">Digital Product Spend Limit</p>
+                <p class="summary-card-title">{{ __('custom.Digital Product Spend Limit') }}</p>
                 <div class="summary-card-amount">
                     <span class="summary-card-currency">{{ $wallet->currency ?? 'USD' }}</span>
                     <span class="summary-card-value">{{ number_format((float) ($digitalProductSpendLimit ?? 20000), 2) }}</span>
                 </div>
                     </div>
             <div class="summary-card">
-                <p class="summary-card-title">Clearing (24-48 hours)</p>
+                <p class="summary-card-title">{{ __('custom.Clearing (24-48 hours)') }}</p>
                 <div class="summary-card-amount">
                     <span class="summary-card-currency">{{ $wallet->currency ?? 'USD' }}</span>
                     <span class="summary-card-value">{{ number_format((float) ($clearingAmount ?? 0), 2) }}</span>
                 </div>
                 </div>
             <div class="summary-card">
-                <p class="summary-card-title">Reserved Balance</p>
+                <p class="summary-card-title">{{ __('custom.Reserved Balance') }}</p>
                 <div class="summary-card-amount">
                     <span class="summary-card-currency">{{ $wallet->currency ?? 'USD' }}</span>
                     <span class="summary-card-value">{{ number_format((float) ($reservedBalance ?? 0), 2) }}</span>
@@ -2125,10 +2125,10 @@
         <div class="summary-sections">
             <!-- Funding Request Summary -->
             <div class="summary-section-card">
-                <h3 class="section-title">Funding Request Summary</h3>
+                <h3 class="section-title">{{ __('custom.Funding Request Summary') }}</h3>
                 <div class="progress-container">
                     <div class="progress-header">
-                        <span class="progress-label">Request Sent</span>
+                        <span class="progress-label">{{ __('custom.Request Sent') }}</span>
                         <span class="progress-amount">{{ $fundingRequestTotal }}</span>
                     </div>
                     <div class="progress-bar-container">
@@ -2150,14 +2150,14 @@
                         <div class="status-card-bar completed-bar"></div>
                         <div class="status-card-content">
                             <p class="status-card-amount">{{ $fundingRequestCompleted }}</p>
-                            <p class="status-card-label">Completed</p>
+                            <p class="status-card-label">{{ __('custom.Completed') }}</p>
                         </div>
                     </div>
                     <div class="status-card">
                         <div class="status-card-bar pending-bar"></div>
                         <div class="status-card-content">
                             <p class="status-card-amount">{{ $fundingRequestPending }}</p>
-                            <p class="status-card-label">Pending</p>
+                            <p class="status-card-label">{{ __('db.Pending') }}</p>
                         </div>
                     </div>
 			</div>
@@ -2166,22 +2166,22 @@
             <!-- Recent Transactions -->
             <div class="summary-section-card">
                 <h3 class="section-title">
-                    Recent Transactions
+                    {{ __('custom.Recent Transactions') }}
                     <!-- <a href="{{ route('wallet.transactions') }}" class="section-link">See Wallet Transactions</a> -->
                 </h3>
                 <div style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
                 <table class="recent-transactions-table">
 						<thead>
 							<tr>
-                            <th>Product</th>
-								<th>Status</th>
-								<th>Amount</th>
+                            <th>{{ __('db.Product') }}</th>
+								<th>{{ __('db.Status') }}</th>
+								<th>{{ __('db.Amount') }}</th>
 							</tr>
 						</thead>
 						<tbody>
                         @forelse($recentTransactions as $transaction)
                         <tr>
-                            <td>{{ $transaction->description ?? 'Wallet Top-up' }}</td>
+                            <td>{{ $transaction->description ?? __('custom.Wallet Top-up') }}</td>
                             <td>
                                 <span class="status-badge {{ strtolower($transaction->status) }}">
                                     @if($transaction->status == 'completed')
@@ -2191,7 +2191,7 @@
                                     @elseif($transaction->status == 'processing')
                                         <i class="dripicons-media-play"></i>
 										@endif
-                                    {{ ucfirst($transaction->status) }}
+                                    {{ $transaction->status == 'completed' ? __('custom.Completed') : ($transaction->status == 'pending' ? __('db.Pending') : ($transaction->status == 'processing' ? __('db.Processing') : ucfirst($transaction->status))) }}
                                 </span>
 									</td>
                             <td>{{ $transaction->currency }} {{ number_format((float) abs($transaction->amount), 2) }}</td>
@@ -2199,7 +2199,7 @@
                         @empty
                         <tr>
                             <td colspan="3" style="text-align: center; padding: 20px; color: #6b7280;">
-                                No recent transactions
+                                {{ __('custom.No recent transactions') }}
 									</td>
 								</tr>
                         @endforelse
@@ -2212,7 +2212,7 @@
         <!-- Funding Request Table -->
         <div class="table-section">
             <div class="table-header">
-                <h3 class="table-title">Funding Request</h3>
+                <h3 class="table-title">{{ __('custom.Funding Request') }}</h3>
                 <div class="search-filter-section" style="position: relative;">
                     <form method="GET" action="{{ route('wallet.index') }}" class="search-filter-form">
                         <div class="search-input-wrapper">
@@ -2220,7 +2220,7 @@
                                 <circle cx="7.37495" cy="7.37569" r="4.70796" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                                 <path d="M13.3385 13.339L10.7041 10.7046" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
-                            <input type="text" name="search" class="search-input" placeholder="Search data" value="{{ $search }}" onkeypress="if(event.key === 'Enter') this.form.submit();">
+                            <input type="text" name="search" class="search-input" placeholder="{{ __('custom.Search data') }}" value="{{ $search }}" onkeypress="if(event.key === 'Enter') this.form.submit();">
                         </div>
                         @if($status)
                             <input type="hidden" name="status" value="{{ $status }}">
@@ -2238,19 +2238,19 @@
                                     <path d="M6.27614 7.05727C6.79684 7.57797 6.79684 8.42219 6.27614 8.94289C5.75545 9.46359 4.91122 9.46359 4.39052 8.94289C3.86983 8.42219 3.86983 7.57797 4.39052 7.05727C4.91122 6.53657 5.75544 6.53657 6.27614 7.05727" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                                     <path d="M11.6101 11.724C12.1308 12.2447 12.1308 13.0889 11.6101 13.6096C11.0894 14.1303 10.2452 14.1303 9.72451 13.6096C9.20381 13.0889 9.20381 12.2447 9.72451 11.724C10.2452 11.2033 11.0894 11.2033 11.6101 11.724" stroke="#030712" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
-                                Filter
+                                {{ __('custom.Filter') }}
                             </button>
                             <div id="status-filter" style="display: none; position: absolute; top: 100%; right: 0; margin-top: 8px; background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; z-index: 1000; box-shadow: 0 4px 6px rgba(0,0,0,0.1); min-width: 180px;">
-                                <label style="display: block; margin-bottom: 8px; font-size: 12px; font-weight: 600; color: #6b7280;">Status</label>
+                                <label style="display: block; margin-bottom: 8px; font-size: 12px; font-weight: 600; color: #6b7280;">{{ __('db.Status') }}</label>
                                 <select name="status" id="status-select" style="width: 100%; height: 32px; padding: 0 8px; border: 1px solid #e5e7eb; border-radius: 6px; margin-bottom: 8px;">
-                                    <option value="">All Status</option>
-                                    <option value="pending" {{ $status == 'pending' ? 'selected' : '' }}>Pending</option>
-                                    <option value="processing" {{ $status == 'processing' ? 'selected' : '' }}>Processing</option>
-                                    <option value="completed" {{ $status == 'completed' ? 'selected' : '' }}>Completed</option>
+                                    <option value="">{{ __('custom.All Status') }}</option>
+                                    <option value="pending" {{ $status == 'pending' ? 'selected' : '' }}>{{ __('db.Pending') }}</option>
+                                    <option value="processing" {{ $status == 'processing' ? 'selected' : '' }}>{{ __('db.Processing') }}</option>
+                                    <option value="completed" {{ $status == 'completed' ? 'selected' : '' }}>{{ __('custom.Completed') }}</option>
                                 </select>
                                 <div style="display: flex; gap: 8px;">
-                                    <button type="submit" style="flex: 1; padding: 8px; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px;">Apply</button>
-                                    <button type="button" onclick="clearFilter()" style="flex: 1; padding: 8px; background: #f3f4f6; color: #000; border: 1px solid #e5e7eb; border-radius: 6px; cursor: pointer; font-size: 14px;">Clear</button>
+                                    <button type="submit" style="flex: 1; padding: 8px; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px;">{{ __('custom.Apply') }}</button>
+                                    <button type="button" onclick="clearFilter()" style="flex: 1; padding: 8px; background: #f3f4f6; color: #000; border: 1px solid #e5e7eb; border-radius: 6px; cursor: pointer; font-size: 14px;">{{ __('db.Clear') }}</button>
 											</div>
 												</div>
 												</div>
@@ -2475,7 +2475,7 @@
     <div role="document" class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 id="walletTopupLabel" class="modal-title">Add Balance</h5>
+                <h5 id="walletTopupLabel" class="modal-title">{{ __('custom.Add Balance') }}</h5>
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close">
                     <i class="dripicons-cross"></i>
                 </button>
@@ -2511,7 +2511,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="modal-btn-cancel" data-dismiss="modal">Cancel</button>
-                <button type="button" class="modal-btn-submit" id="btn-topup-start">Add Balance</button>
+                <button type="button" class="modal-btn-submit" id="btn-topup-start">{{ __('custom.Add Balance') }}</button>
             </div>
         </div>
     </div>
@@ -2522,7 +2522,7 @@
     <div class="mobile-bottom-sheet-overlay"></div>
     <div class="mobile-bottom-sheet-content">
         <div class="mobile-bottom-sheet-header">
-            <h3 class="mobile-bottom-sheet-title">Add Balance</h3>
+            <h3 class="mobile-bottom-sheet-title">{{ __('custom.Add Balance') }}</h3>
             <button type="button" class="mobile-bottom-sheet-close" aria-label="Close">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2560,7 +2560,7 @@
         </div>
         <div class="mobile-bottom-sheet-footer">
             <button type="button" class="mobile-bottom-sheet-btn-secondary" id="btn-topup-cancel-mobile">Cancel</button>
-            <button type="button" class="mobile-bottom-sheet-btn-primary" id="btn-topup-start-mobile">Add Balance</button>
+            <button type="button" class="mobile-bottom-sheet-btn-primary" id="btn-topup-start-mobile">{{ __('custom.Add Balance') }}</button>
         </div>
     </div>
 </div>
@@ -2611,7 +2611,7 @@
     <div role="document" class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 id="fundBusinessLabel" class="modal-title">Fund My Business</h5>
+                <h5 id="fundBusinessLabel" class="modal-title">{{ __('custom.Fund My Business') }}</h5>
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                         <path d="M15 5L5 15" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2695,7 +2695,7 @@
     <div class="mobile-bottom-sheet-overlay"></div>
     <div class="mobile-bottom-sheet-content">
         <div class="mobile-bottom-sheet-header">
-            <h3 class="mobile-bottom-sheet-title">Fund My Business</h3>
+            <h3 class="mobile-bottom-sheet-title">{{ __('custom.Fund My Business') }}</h3>
             <button type="button" class="mobile-bottom-sheet-close" aria-label="Close">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2775,7 +2775,7 @@
     <div role="document" class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 id="fundingRequestDetailsLabel" class="modal-title">Funding Request Details</h5>
+                <h5 id="fundingRequestDetailsLabel" class="modal-title">{{ __('custom.Funding Request Details') }}</h5>
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close">
                     <i class="dripicons-cross"></i>
                 </button>
@@ -2817,7 +2817,7 @@
     <div class="mobile-bottom-sheet-overlay"></div>
     <div class="mobile-bottom-sheet-content">
         <div class="mobile-bottom-sheet-header">
-            <h3 class="mobile-bottom-sheet-title">Funding Request Details</h3>
+            <h3 class="mobile-bottom-sheet-title">{{ __('custom.Funding Request Details') }}</h3>
             <button type="button" class="mobile-bottom-sheet-close" aria-label="Close">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path d="M18 6L6 18M6 6L18 18" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3105,7 +3105,7 @@ function downloadReceipt(requestId) {
     })
     .catch(error => {
         console.error('Download error:', error);
-        alert(error.message || 'Failed to download receipt. Please try again or contact support.');
+        alert(error.message || @json(__('custom.Failed to download receipt. Please try again or contact support.')));
     });
 }
 
@@ -3150,7 +3150,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 // For wallet alert modal, check if it's a success message and reload
                 if (modal.id === 'wallet-alert-mobile') {
                     const title = document.getElementById('wallet-alert-title-mobile');
-                    if (title && title.textContent === 'Payment Successful') {
+                    if (title && title.textContent === @json(__('custom.Payment Successful'))) {
                         closeMobileBottomSheet(modal.id);
                         window.location.reload();
                         return;
@@ -3237,8 +3237,8 @@ document.addEventListener('DOMContentLoaded', function() {
         currentTxRef = null;
         
         // Reset button text
-        $('#btn-topup-start').text('Add Balance');
-        $('#btn-topup-start-mobile').text('Add Balance');
+        $('#btn-topup-start').text(@json(__('custom.Add Balance')));
+        $('#btn-topup-start-mobile').text(@json(__('custom.Add Balance')));
         
         // Unmount Stripe elements if they exist
         if (card) {
@@ -3259,10 +3259,10 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Check if mobile
         if (window.innerWidth <= 768) {
-            $('#btn-topup-start-mobile').text('Add Balance').prop('disabled', false);
+            $('#btn-topup-start-mobile').text(@json(__('custom.Add Balance'))).prop('disabled', false);
             openMobileBottomSheet('wallet-topup-mobile');
         } else {
-            $('#btn-topup-start').text('Add Balance').prop('disabled', false);
+            $('#btn-topup-start').text(@json(__('custom.Add Balance'))).prop('disabled', false);
             $('#wallet-topup-modal').modal('show');
         }
     });
@@ -3343,7 +3343,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Get tenant ID from PHP
         const tenantId = '{{ tenant()->id ?? "" }}';
         if (!tenantId) {
-            alert('Unable to generate link: Tenant not found');
+            alert(@json(__('custom.Unable to generate link: Tenant not found')));
             return null;
         }
         
@@ -3353,7 +3353,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (activeTab === 'fixed') {
             // Fixed amount: require amount to be entered
             if (!amount || parseFloat(amount) < 0.5) {
-                alert('Please enter a valid amount (minimum 0.50) before copying the link.');
+                alert(@json(__('custom.Please enter a valid amount (minimum 0.50) before copying the link.')));
                 amountInput.focus();
                 return null;
             }
@@ -3381,7 +3381,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         navigator.clipboard.writeText(fundingLink).then(function() {
             // Show success feedback
-            btn.html('Copied!').prop('disabled', true);
+            btn.html(@json(__('custom.Copied!'))).prop('disabled', true);
             setTimeout(function() {
                 btn.html(originalText).prop('disabled', false);
             }, 2000);
@@ -3396,7 +3396,7 @@ document.addEventListener('DOMContentLoaded', function() {
             document.body.removeChild(textArea);
 
             // Show success feedback
-            btn.html('Copied!').prop('disabled', true);
+            btn.html(@json(__('custom.Copied!'))).prop('disabled', true);
             setTimeout(function() {
                 btn.html(originalText).prop('disabled', false);
             }, 2000);
@@ -3482,10 +3482,10 @@ document.addEventListener('DOMContentLoaded', function() {
             // Step 1: Validate and create payment intent
             const amt = parseFloat(amountInput.val());
             if(isNaN(amt) || amt < 0.5){
-                errorElement.removeClass('d-none').text('Please enter a valid amount (minimum 0.50).');
+                errorElement.removeClass('d-none').text(@json(__('custom.Please enter a valid amount (minimum 0.50).')));
                 return;
             }
-            submitBtn.prop('disabled', true).text('Initializing...');
+            submitBtn.prop('disabled', true).text(@json(__('custom.Initializing...')));
             try{
                 const resp = await fetch(@json(route('wallet.createPaymentIntent')), {
                     method: 'POST',
@@ -3506,12 +3506,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Initialize Stripe and show card fields
                 initStripe(isMobile);
                 cardContainer.removeClass('d-none');
-                submitBtn.text('Confirm Payment');
+                submitBtn.text(@json(__('custom.Confirm Payment')));
                 
                 // Scroll to card fields
                 cardContainer[0].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }catch(err){
-                errorElement.removeClass('d-none').text('Error: ' + err.message);
+                errorElement.removeClass('d-none').text(@json(__('custom.Error:')) + ' ' + err.message);
                 // Reset clientSecret on error so user can edit amount
                 clientSecret = null;
                 currentTxRef = null;
@@ -3524,9 +3524,9 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         
         // Step 2: Confirm payment with card details
-        submitBtn.prop('disabled', true).text('Confirming...');
+        submitBtn.prop('disabled', true).text(@json(__('custom.Confirming...')));
         await confirmCardPayment(isMobile);
-        submitBtn.prop('disabled', false).text('Confirm Payment');
+        submitBtn.prop('disabled', false).text(@json(__('custom.Confirm Payment')));
     }
     
     $(document).on('click', '#btn-topup-start', async function(){
@@ -3556,7 +3556,7 @@ document.addEventListener('DOMContentLoaded', function() {
         handleTopupPayment(true).catch(function(err) {
             console.error('Error in mobile pay button:', err);
             const errorElement = $('#wallet-topup-error-mobile');
-            errorElement.removeClass('d-none').text('An error occurred. Please try again.');
+            errorElement.removeClass('d-none').text(@json(__('custom.An error occurred. Please try again.')));
             btn.prop('disabled', false);
         });
     }
@@ -3596,21 +3596,21 @@ document.addEventListener('DOMContentLoaded', function() {
                     <div class="alert-icon-container success">
                         <i class="dripicons-checkmark"></i>
                     </div>
-                    <h3 class="alert-title">Payment Successful!</h3>
-                    <p class="alert-message">Your payment has been processed successfully.</p>
+                    <h3 class="alert-title">{{ __('custom.Payment Successful!') }}</h3>
+                    <p class="alert-message">{{ __('custom.Your payment has been processed successfully.') }}</p>
                     <div class="alert-reference">
-                        <p class="alert-reference-label">Transaction Reference</p>
+                        <p class="alert-reference-label">{{ __('custom.Transaction Reference') }}</p>
                         <p class="alert-reference-value">${currentTxRef}</p>
                     </div>
                     <p class="alert-note">
                         <i class="dripicons-information" style="margin-right: 6px;"></i>
-                        Your balance will be updated once the transaction is verified. This usually takes 24-48 hours for digital products.
+                        {{ __('custom.Your balance will be updated once the transaction is verified. This usually takes 24-48 hours for digital products.') }}
                     </p>
                 `;
                 
                 if(isMobile) {
                     // Show mobile bottom sheet
-                    $('#wallet-alert-title-mobile').text('Payment Successful');
+                    $('#wallet-alert-title-mobile').text(@json(__('custom.Payment Successful')));
                     $('#wallet-alert-body-mobile').html(successHtml);
                     openMobileBottomSheet('wallet-alert-mobile');
                     
@@ -3627,7 +3627,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     });
                 } else {
                     // Show desktop modal
-                    $('#walletAlertLabel').text('Payment Successful');
+                    $('#walletAlertLabel').text(@json(__('custom.Payment Successful')));
                     $('#wallet-alert-body').html(successHtml);
                     $('#wallet-alert-modal').modal('show');
                     $('#wallet-alert-modal').on('hidden.bs.modal', function(){ 
@@ -3639,20 +3639,20 @@ document.addEventListener('DOMContentLoaded', function() {
                     <div class="alert-icon-container error">
                         <i class="dripicons-cross"></i>
                     </div>
-                    <h3 class="alert-title">Payment Incomplete</h3>
-                    <p class="alert-message">Your payment could not be completed.</p>
+                    <h3 class="alert-title">{{ __('custom.Payment Incomplete') }}</h3>
+                    <p class="alert-message">{{ __('custom.Your payment could not be completed.') }}</p>
                     <div class="alert-reference">
-                        <p class="alert-reference-label">Status</p>
-                        <p class="alert-reference-value">${paymentIntent ? paymentIntent.status : 'Unknown'}</p>
+                        <p class="alert-reference-label">{{ __('db.Status') }}</p>
+                        <p class="alert-reference-value">${paymentIntent ? paymentIntent.status : @json(__('custom.Unknown'))}</p>
                     </div>
                     <p class="alert-note">
-                        Please try again or contact support if the problem persists.
+                        {{ __('custom.Please try again or contact support if the problem persists.') }}
                     </p>
                 `;
                 
                 if(isMobile) {
                     // Show mobile bottom sheet for error
-                    $('#wallet-alert-title-mobile').text('Payment Failed');
+                    $('#wallet-alert-title-mobile').text(@json(__('custom.Payment Failed')));
                     $('#wallet-alert-body-mobile').html(errorHtml);
                     openMobileBottomSheet('wallet-alert-mobile');
                     
@@ -3667,14 +3667,14 @@ document.addEventListener('DOMContentLoaded', function() {
                     });
                 } else {
                     // Show desktop modal
-                    $('#walletAlertLabel').text('Payment Failed');
+                    $('#walletAlertLabel').text(@json(__('custom.Payment Failed')));
                     $('#wallet-alert-body').html(errorHtml);
                     $('#wallet-alert-modal').modal('show');
                 }
             }
         } catch(err) {
             const errorElement = isMobile ? $('#wallet-topup-error-mobile') : $('#wallet-topup-error');
-            errorElement.removeClass('d-none').text('Error processing payment: ' + err.message);
+            errorElement.removeClass('d-none').text(@json(__('custom.Error processing payment:')) + ' ' + err.message);
         }
     }
     

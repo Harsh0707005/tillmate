@@ -374,11 +374,11 @@
 
 <!-- Breadcrumbs - Full Width -->
 <div class="breadcrumb-section" style="width: 100%; margin: 0; margin-top: 0;">
-    <a href="{{ url('/dashboard') }}">MENU</a>
+    <a href="{{ url('/dashboard') }}">{{ __('custom.Core Modules') }}</a>
     <span style="color: #6a7282;">›</span>
-    <a href="{{ route('wallet.index') }}">DIGITAL WALLET</a>
+    <a href="{{ route('wallet.index') }}">{{ __('custom.Digital Wallet') }}</a>
     <span style="color: #6a7282;">›</span>
-    <span class="active">WALLET TRANSACTIONS</span>
+    <span class="active">{{ __('custom.Wallet Transactions') }}</span>
 </div>
 
 <div class="container-fluid">
@@ -387,17 +387,17 @@
         <div class="page-header">
             <div class="page-title-section">
                 <i class="dripicons-wallet" style="font-size: 20px;"></i>
-                <h1 class="page-title">Wallet Transactions</h1>
+                <h1 class="page-title">{{ __('custom.Wallet Transactions') }}</h1>
             </div>
             <button class="add-balance-btn" id="btn-add-to-wallet">
-                <i class="dripicons-plus"></i> Add Balance
+                <i class="dripicons-plus"></i> {{ __('custom.Add Balance') }}
             </button>
         </div>
         
         <!-- Summary Card -->
         <div class="summary-card">
             <div class="summary-header">
-                <p class="summary-title">{{ $totalTransactions }} transactions</p>
+                <p class="summary-title">{{ $totalTransactions }} {{ __('custom.Transactions') }}</p>
                 <h2 class="summary-amount">{{ $wallet->currency ?? 'USD' }} {{ number_format((float) abs($totalAmount), 2) }}</h2>
             </div>
             
@@ -423,17 +423,17 @@
                 <div class="status-card {{ $status == 'pending' ? 'active' : '' }}" onclick="window.location.href='{{ route('wallet.transactions', ['status' => 'pending']) }}'">
                     <p class="status-card-title">{{ $wallet->currency ?? 'USD' }} {{ number_format((float) abs($pendingAmount), 2) }}</p>
                     <p class="status-card-amount">{{ $pendingCount }}</p>
-                    <p class="status-card-label">Pending</p>
+                    <p class="status-card-label">{{ __('db.Pending') }}</p>
                 </div>
                 <div class="status-card {{ $status == 'processing' ? 'active' : '' }}" onclick="window.location.href='{{ route('wallet.transactions', ['status' => 'processing']) }}'">
                     <p class="status-card-title">{{ $wallet->currency ?? 'USD' }} {{ number_format((float) abs($processingAmount), 2) }}</p>
                     <p class="status-card-amount">{{ $processingCount }}</p>
-                    <p class="status-card-label">Processing</p>
+                    <p class="status-card-label">{{ __('db.Processing') }}</p>
                 </div>
                 <div class="status-card {{ $status == 'completed' ? 'active' : '' }}" onclick="window.location.href='{{ route('wallet.transactions', ['status' => 'completed']) }}'">
                     <p class="status-card-title">{{ $wallet->currency ?? 'USD' }} {{ number_format((float) abs($completedAmount), 2) }}</p>
                     <p class="status-card-amount">{{ $completedCount }}</p>
-                    <p class="status-card-label">Completed</p>
+                    <p class="status-card-label">{{ __('custom.Completed') }}</p>
                 </div>
             </div>
         </div>
@@ -441,34 +441,34 @@
         <!-- Table Section -->
         <div class="table-section">
             <div class="table-header">
-                <h3 class="table-title">Transactions</h3>
+                <h3 class="table-title">{{ __('custom.Transactions') }}</h3>
                 <div class="search-filter-section" style="position: relative;">
                     <form method="GET" action="{{ route('wallet.transactions') }}" style="display: flex; gap: 12px; align-items: center;">
-                        <input type="text" name="search" class="search-input" placeholder="Search data" value="{{ $search }}" onkeypress="if(event.key === 'Enter') this.form.submit();">
+                        <input type="text" name="search" class="search-input" placeholder="{{ __('custom.Search data') }}" value="{{ $search }}" onkeypress="if(event.key === 'Enter') this.form.submit();">
                         @if($status)
                             <input type="hidden" name="status" value="{{ $status }}">
                         @endif
                         <div style="position: relative;">
                             <button type="button" class="filter-btn" onclick="toggleFilter()">
-                                <i class="dripicons-filter"></i> Filter
+                                <i class="dripicons-filter"></i> {{ __('custom.Filter') }}
                             </button>
                             <div id="status-filter" style="display: none; position: absolute; top: 100%; right: 0; margin-top: 8px; background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; z-index: 1000; box-shadow: 0 4px 6px rgba(0,0,0,0.1); min-width: 180px;">
-                                <label style="display: block; margin-bottom: 8px; font-size: 12px; font-weight: 600; color: #6b7280;">Status</label>
+                                <label style="display: block; margin-bottom: 8px; font-size: 12px; font-weight: 600; color: #6b7280;">{{ __('db.Status') }}</label>
                                 <select name="status" id="status-select" style="width: 100%; height: 32px; padding: 0 8px; border: 1px solid #e5e7eb; border-radius: 6px; margin-bottom: 8px;">
-                                    <option value="">All Status</option>
-                                    <option value="pending" {{ $status == 'pending' ? 'selected' : '' }}>Pending</option>
-                                    <option value="processing" {{ $status == 'processing' ? 'selected' : '' }}>Processing</option>
-                                    <option value="completed" {{ $status == 'completed' ? 'selected' : '' }}>Completed</option>
+                                    <option value="">{{ __('custom.All Status') }}</option>
+                                    <option value="pending" {{ $status == 'pending' ? 'selected' : '' }}>{{ __('db.Pending') }}</option>
+                                    <option value="processing" {{ $status == 'processing' ? 'selected' : '' }}>{{ __('db.Processing') }}</option>
+                                    <option value="completed" {{ $status == 'completed' ? 'selected' : '' }}>{{ __('custom.Completed') }}</option>
                                 </select>
                                 <div style="display: flex; gap: 8px;">
-                                    <button type="submit" style="flex: 1; padding: 8px; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px;">Apply</button>
-                                    <button type="button" onclick="clearFilter()" style="flex: 1; padding: 8px; background: #f3f4f6; color: #000; border: 1px solid #e5e7eb; border-radius: 6px; cursor: pointer; font-size: 14px;">Clear</button>
+                                    <button type="submit" style="flex: 1; padding: 8px; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px;">{{ __('custom.Apply') }}</button>
+                                    <button type="button" onclick="clearFilter()" style="flex: 1; padding: 8px; background: #f3f4f6; color: #000; border: 1px solid #e5e7eb; border-radius: 6px; cursor: pointer; font-size: 14px;">{{ __('db.Clear') }}</button>
                                 </div>
                             </div>
                         </div>
                     </form>
                     <button class="export-btn" onclick="exportToCSV()">
-                        <i class="dripicons-download"></i> Export CSV
+                        <i class="dripicons-download"></i> {{ __('custom.Export CSV') }}
                     </button>
                 </div>
             </div>
@@ -477,31 +477,31 @@
                 <thead>
                     <tr>
                         <th>
-                            Order ID
+                            {{ __('custom.Order ID') }}
                             <i class="dripicons-arrow-up-down" style="margin-left: 4px;"></i>
                         </th>
                         <th>
-                            Date
+                            {{ __('db.date') }}
                             <i class="dripicons-arrow-up-down" style="margin-left: 4px;"></i>
                         </th>
                         <th>
-                            Product/Item
+                            {{ __('custom.Product/Item') }}
                             <i class="dripicons-arrow-up-down" style="margin-left: 4px;"></i>
                         </th>
                         <th>
-                            Amount
+                            {{ __('db.Amount') }}
                             <i class="dripicons-arrow-up-down" style="margin-left: 4px;"></i>
                         </th>
                         <th>
-                            Status
+                            {{ __('db.Status') }}
                             <i class="dripicons-arrow-up-down" style="margin-left: 4px;"></i>
                         </th>
                         <th>
-                            Currency
+                            {{ __('db.Currency') }}
                             <i class="dripicons-arrow-up-down" style="margin-left: 4px;"></i>
                         </th>
                         <th>
-                            Batch
+                            {{ __('custom.Batch') }}
                             <i class="dripicons-arrow-up-down" style="margin-left: 4px;"></i>
                         </th>
                     </tr>
@@ -521,7 +521,7 @@
                                     @endif
                                 </div>
                             @else
-                                <div style="font-weight: 500;">{{ $transaction->description ?? 'Wallet Top-up' }}</div>
+                                <div style="font-weight: 500;">{{ $transaction->description ?? __('custom.Wallet Top-up') }}</div>
                                 @if($transaction->type)
                                     <div style="font-size: 12px; color: #6b7280;">{{ ucfirst($transaction->type) }}</div>
                                 @endif
@@ -537,13 +537,13 @@
                                 @elseif($transaction->status == 'processing')
                                     <i class="dripicons-media-play"></i>
                                 @endif
-                                {{ ucfirst($transaction->status) }}
+                                {{ $transaction->status == 'completed' ? __('custom.Completed') : ($transaction->status == 'pending' ? __('db.Pending') : ($transaction->status == 'processing' ? __('db.Processing') : ucfirst($transaction->status))) }}
                             </span>
                         </td>
                         <td>{{ $transaction->currency }}</td>
                         <td>
                             @if(isset($transaction->meta['batch_id']))
-                                Batch #{{ $transaction->meta['batch_id'] }}
+                                {{ __('custom.Batch') }} #{{ $transaction->meta['batch_id'] }}
                             @else
                                 -
                             @endif
@@ -552,7 +552,7 @@
                     @empty
                     <tr>
                         <td colspan="7" style="text-align: center; padding: 40px; color: #6b7280;">
-                            No transactions found
+                            {{ __('custom.No transactions found') }}
                         </td>
                     </tr>
                     @endforelse
@@ -602,7 +602,7 @@
                             @if($status)
                                 <input type="hidden" name="status" value="{{ $status }}">
                             @endif
-                            <span style="font-size: 14px; color: #6b7280;">Rows per page:</span>
+                            <span style="font-size: 14px; color: #6b7280;">{{ __('custom.Rows per page:') }}</span>
                             <select name="per_page" onchange="this.form.submit()" style="height: 32px; padding: 0 12px; border: 1px solid #e5e7eb; border-radius: 6px; font-size: 14px;">
                                 <option value="10" {{ $transactions->perPage() == 10 ? 'selected' : '' }}>10</option>
                                 <option value="25" {{ $transactions->perPage() == 25 ? 'selected' : '' }}>25</option>
@@ -679,7 +679,7 @@ function exportToCSV() {
     <div role="document" class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 id="walletTopupLabel" class="modal-title">Add Balance</h5>
+                <h5 id="walletTopupLabel" class="modal-title">{{ __('custom.Add Balance') }}</h5>
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close">
                     <i class="dripicons-cross"></i>
                 </button>
@@ -748,7 +748,7 @@ function exportToCSV() {
             </div>
             <div class="modal-footer">
                 <button type="button" class="modal-btn-cancel" data-dismiss="modal">Cancel</button>
-                <button type="button" class="modal-btn-submit" id="btn-topup-start">Add Balance</button>
+                <button type="button" class="modal-btn-submit" id="btn-topup-start">{{ __('custom.Add Balance') }}</button>
             </div>
         </div>
     </div>
@@ -1239,7 +1239,7 @@ function exportToCSV() {
         stripe = null;
         elements = null;
         
-        $('#btn-topup-start').text('Add Balance').prop('disabled', false);
+        $('#btn-topup-start').text(@json(__('custom.Add Balance'))).prop('disabled', false);
         $('#wallet-topup-modal').modal('show');
     });
 
@@ -1269,7 +1269,7 @@ function exportToCSV() {
                 // Initialize Stripe and show card fields
                 initStripe();
                 $('#stripe-card-container').removeClass('d-none');
-                $('#btn-topup-start').text('Add Balance');
+                $('#btn-topup-start').text(@json(__('custom.Add Balance')));
                 
                 // Scroll to card fields
                 $('#stripe-card-container')[0].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1282,9 +1282,9 @@ function exportToCSV() {
         }
         
         // Step 2: Confirm payment with card details
-        $(this).prop('disabled', true).text('Processing...');
+        $(this).prop('disabled', true).text(@json(__('db.Processing')));
         await confirmCardPayment();
-        $(this).prop('disabled', false).text('Add Balance');
+        $(this).prop('disabled', false).text(@json(__('custom.Add Balance')));
     });
 
     async function confirmCardPayment(){
@@ -1322,18 +1322,18 @@ function exportToCSV() {
                     <div class="alert-icon-container success">
                         <i class="dripicons-checkmark"></i>
                     </div>
-                    <h3 class="alert-title">Payment Successful!</h3>
-                    <p class="alert-message">Your payment has been processed successfully.</p>
+                    <h3 class="alert-title">{{ __('custom.Payment Successful!') }}</h3>
+                    <p class="alert-message">{{ __('custom.Your payment has been processed successfully.') }}</p>
                     <div class="alert-reference">
-                        <p class="alert-reference-label">Transaction Reference</p>
+                        <p class="alert-reference-label">{{ __('custom.Transaction Reference') }}</p>
                         <p class="alert-reference-value">${currentTxRef}</p>
                     </div>
                     <p class="alert-note">
                         <i class="dripicons-information" style="margin-right: 6px;"></i>
-                        Your balance will be updated once the transaction is verified. This usually takes 24-48 hours for digital products.
+                        {{ __('custom.Your balance will be updated once the transaction is verified. This usually takes 24-48 hours for digital products.') }}
                     </p>
                 `;
-                $('#walletAlertLabel').text('Payment Successful');
+                $('#walletAlertLabel').text(@json(__('custom.Payment Successful')));
                 $('#wallet-alert-body').html(successHtml);
                 $('#wallet-alert-modal').modal('show');
                 $('#wallet-alert-modal').on('hidden.bs.modal', function(){ 
@@ -1344,22 +1344,22 @@ function exportToCSV() {
                     <div class="alert-icon-container error">
                         <i class="dripicons-cross"></i>
                     </div>
-                    <h3 class="alert-title">Payment Incomplete</h3>
-                    <p class="alert-message">Your payment could not be completed.</p>
+                    <h3 class="alert-title">{{ __('custom.Payment Incomplete') }}</h3>
+                    <p class="alert-message">{{ __('custom.Your payment could not be completed.') }}</p>
                     <div class="alert-reference">
-                        <p class="alert-reference-label">Status</p>
-                        <p class="alert-reference-value">${paymentIntent ? paymentIntent.status : 'Unknown'}</p>
+                        <p class="alert-reference-label">{{ __('db.Status') }}</p>
+                        <p class="alert-reference-value">${paymentIntent ? paymentIntent.status : @json(__('custom.Unknown'))}</p>
                     </div>
                     <p class="alert-note">
-                        Please try again or contact support if the problem persists.
+                        {{ __('custom.Please try again or contact support if the problem persists.') }}
                     </p>
                 `;
-                $('#walletAlertLabel').text('Payment Failed');
+                $('#walletAlertLabel').text(@json(__('custom.Payment Failed')));
                 $('#wallet-alert-body').html(errorHtml);
                 $('#wallet-alert-modal').modal('show');
             }
         } catch(err) {
-            $('#wallet-topup-error').removeClass('d-none').text('Error processing payment: ' + err.message);
+            $('#wallet-topup-error').removeClass('d-none').text(@json(__('custom.Error processing payment:')) + ' ' + err.message);
         }
     }
     
@@ -1386,4 +1386,3 @@ function exportToCSV() {
 </script>
 @endpush
 @endsection
-
