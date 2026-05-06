@@ -1,1 +1,15 @@
 [07-Aug-2025 19:26:48 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.2.0". You are running 8.1.33. in /home/tillmatepos/public_html/vendor/composer/platform_check.php on line 28
+[08-Apr-2026 22:05:16 UTC] QR Code Generation - Amount: 3.50, Order ID: POS-1775685914576, Description: Card Payment, Subdomain: zenplace
+[11-Apr-2026 15:15:23 UTC] QR Code Generation - Amount: 1298.88, Order ID: POS-1775920522991, Description: Card Payment, Subdomain: freshvalu
+[11-Apr-2026 15:16:35 UTC] QR Code Generation - Amount: 1305.60, Order ID: POS-1775920595010, Description: Card Payment, Subdomain: freshvalu
+[13-Apr-2026 13:10:08 UTC] QR Code Generation - Amount: 1183.68, Order ID: POS-1776085807061, Description: Card Payment, Subdomain: freshvalu
+[13-Apr-2026 13:28:21 UTC] QR Code Generation - Amount: 1375.68, Order ID: POS-1776086900199, Description: Card Payment, Subdomain: freshvalu
+[13-Apr-2026 13:45:02 UTC] QR Code Generation - Amount: 1267.20, Order ID: POS-1776087901435, Description: Card Payment, Subdomain: freshvalu
+[14-Apr-2026 14:33:19 UTC] QR Code Generation - Amount: 1183.68, Order ID: POS-1776177198037, Description: Card Payment, Subdomain: freshvalu
+[14-Apr-2026 15:59:16 UTC] QR Code Generation - Amount: 1183.68, Order ID: POS-1776182354991, Description: Card Payment, Subdomain: freshvalu
+[14-Apr-2026 16:05:55 UTC] QR Code Generation - Amount: 1183.68, Order ID: POS-1776182754371, Description: Card Payment, Subdomain: freshvalu
+[14-Apr-2026 16:06:56 UTC] QR Code Generation - Amount: 1183.68, Order ID: POS-1776182815164, Description: Card Payment, Subdomain: freshvalu
+[14-Apr-2026 16:09:15 UTC] QR Code Generation - Amount: 1183.68, Order ID: POS-1776182954427, Description: Card Payment, Subdomain: freshvalu
+[15-Apr-2026 18:08:54 UTC] QR Code Generation - Amount: 1185.60, Order ID: POS-1776276532355, Description: Card Payment, Subdomain: freshvalu
+[22-Apr-2026 17:15:42 UTC] QR Code Generation - Amount: 1183.68, Order ID: POS-1776878141355, Description: Card Payment, Subdomain: freshvalu
+[30-Apr-2026 18:05:51 UTC] QR Code Generation - Amount: 1183.68, Order ID: POS-1777572351218, Description: Card Payment, Subdomain: freshvalu

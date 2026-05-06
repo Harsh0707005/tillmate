@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php /home/tillmatepos/public_html/artisan route:list:*)",
+      "Bash(grep:*)",
+      "Bash(ls:*)",
+      "Bash(tr:*)",
+      "Bash(php artisan route:list --path=pos)"
+    ]
+  }
+}
