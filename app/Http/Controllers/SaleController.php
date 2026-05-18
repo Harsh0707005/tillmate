@@ -628,8 +628,8 @@ class SaleController extends Controller
 
             if (!isset($data['paid_amount'])) {
                 $data['paid_amount'] = 0;
-            } elseif (is_array($data['paid_amount'])) {
-                $data['paid_amount'] = array_sum($data['paid_amount']);
+            } else {
+                $data['paid_amount'] = $this->parseMoneyInput($data['paid_amount']);
             }
 
             if($data['pos']) {
@@ -638,19 +638,16 @@ class SaleController extends Controller
                 // invoice implement new (27-04-25)
                 $data['reference_no'] = $this->generateInvoiceName('posr-');
 
-                // foreach($new_data['paid_amount'] as $paid_amount)
-                // {
-                //     $balance = $data['grand_total'] - $paid_amount;
-                // }
-                $balance = $data['grand_total'] - $data['paid_amount'];
+                $grandTotal = $this->parseMoneyInput($data['grand_total'] ?? 0);
+                $data['grand_total'] = $grandTotal;
+                $balance = round($grandTotal - $data['paid_amount'], 4);
 
-                if (is_array($data['paid_amount'])) {
-                    $data['paid_amount'] = array_sum($data['paid_amount']);
-                }
-                if($balance > 0 || $balance < 0)
+                if (abs($balance) > 0.0001) {
                     $data['payment_status'] = 2;
-                else
+                } else {
                     $data['payment_status'] = 4;
+                    $data['paid_amount'] = $grandTotal;
+                }
 
                 if($data['draft']) {
                     $lims_sale_data = Sale::find($data['sale_id']);
@@ -713,8 +710,33 @@ class SaleController extends Controller
             $lims_sale_data = Sale::create($data);
 
 
-            // add the $new_data variable value to $data['paid_amount'] variable
+            // Restore line-item payment inputs for Payment records (sanitize currency-formatted values)
             $data['paid_amount'] = $new_data['paid_amount'];
+            if (is_array($data['paid_amount'])) {
+                $data['paid_amount'] = array_map([$this, 'parseMoneyInput'], $data['paid_amount']);
+            } else {
+                $data['paid_amount'] = [$this->parseMoneyInput($data['paid_amount'])];
+            }
+
+            if (!empty($data['pos']) && (int) $lims_sale_data->payment_status === 4) {
+                $paidTotal = $this->parseMoneyInput($lims_sale_data->paid_amount);
+                if ($paidTotal > 0 && array_sum($data['paid_amount']) < 0.0001) {
+                    $data['paid_amount'] = [$paidTotal];
+                }
+                if (empty($data['paid_by_id']) || !is_array($data['paid_by_id']) || !array_filter($data['paid_by_id'])) {
+                    $data['paid_by_id'] = [1];
+                }
+            }
+
+            if (isset($data['paying_amount'])) {
+                if (is_array($data['paying_amount'])) {
+                    $data['paying_amount'] = array_map([$this, 'parseMoneyInput'], $data['paying_amount']);
+                } else {
+                    $data['paying_amount'] = [$this->parseMoneyInput($data['paying_amount'])];
+                }
+            } else {
+                $data['paying_amount'] = $data['paid_amount'];
+            }
 
             //inserting data for custom fields
             $custom_field_data = [];
@@ -1132,6 +1154,20 @@ class SaleController extends Controller
 
     }
 
+
+    private function parseMoneyInput($value): float
+    {
+        if (is_array($value)) {
+            return array_sum(array_map([$this, 'parseMoneyInput'], $value));
+        }
+
+        $normalized = preg_replace('/[^0-9.\-]/', '', (string) $value);
+        if ($normalized === '' || $normalized === '-' || $normalized === '.') {
+            return 0.0;
+        }
+
+        return (float) $normalized;
+    }
 
     private function generateInvoiceName($default){
         $invoice_settings = InvoiceSetting::active_setting();

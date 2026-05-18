@@ -11211,8 +11211,7 @@ $(document).ready(function(){
     $(".payment-btn").on("click", function() {
         var audio = $("#mysoundclip2")[0];
         audio.play();
-        $('.paid_amount').val($("#grand-total").text());
-        $('.paying_amount').val($("#grand-total").text());
+        setPosPaymentAmounts(getPosGrandTotalAmount());
         $('.qc').data('initial', 1);
     });
 
@@ -12215,6 +12214,33 @@ $(document).ready(function(){
         }
     }
 
+    function parsePosMoneyAmount(value) {
+        if (value === null || value === undefined) {
+            return 0;
+        }
+        var cleaned = String(value).replace(/[^0-9.\-]+/g, '');
+        if (cleaned === '' || cleaned === '-' || cleaned === '.') {
+            return 0;
+        }
+        var num = parseFloat(cleaned);
+        return isNaN(num) ? 0 : num;
+    }
+
+    function getPosGrandTotalAmount() {
+        var hidden = $('input[name="grand_total"]').val();
+        if (hidden !== undefined && hidden !== null && String(hidden).trim() !== '') {
+            return parsePosMoneyAmount(hidden);
+        }
+        return parsePosMoneyAmount($('#grand-total').text() || $('#grand-total-m').text() || '0');
+    }
+
+    function setPosPaymentAmounts(amount) {
+        var numeric = parsePosMoneyAmount(amount);
+        var formatted = numeric.toFixed({{ $general_setting->decimal }});
+        $('.paid_amount').val(formatted);
+        $('.paying_amount, .cash_paying_amount').val(formatted);
+    }
+
 
 
     function cancel(rownumber) {
@@ -12345,11 +12371,22 @@ $(document).ready(function(){
             e.preventDefault();
             return false;
         }
-        else if( parseFloat( $('input[name="paying_amount[]"]').val() ) < parseFloat( $('input[name="paid_amount[]"]').val() ) ){
+        else if( parsePosMoneyAmount($('input[name="paying_amount[]"]').first().val()) < parsePosMoneyAmount($('input[name="paid_amount[]"]').first().val()) ){
             alert('Paying amount cannot be bigger than recieved amount');
             e.preventDefault();
             return false;
         }
+
+        var grandTotalNum = getPosGrandTotalAmount();
+        $('.paid_amount').each(function() {
+            var parsed = parsePosMoneyAmount($(this).val());
+            $(this).val((parsed > 0 ? parsed : grandTotalNum).toFixed({{ $general_setting->decimal }}));
+        });
+        $('.paying_amount, .cash_paying_amount').each(function() {
+            var parsed = parsePosMoneyAmount($(this).val());
+            var paidVal = parsePosMoneyAmount($('.paid_amount').first().val()) || grandTotalNum;
+            $(this).val((parsed > 0 ? parsed : paidVal).toFixed({{ $general_setting->decimal }}));
+        });
         
         // Mark as submitting
         isPaymentFormSubmitting = true;
@@ -12720,8 +12757,7 @@ $(document).ready(function(){
     $('#card-qr-btn').on('click', function() {
         var audio = $("#mysoundclip2")[0];
         audio.play();
-        $('.paid_amount').val($("#grand-total").text());
-        $('.paying_amount').val($("#grand-total").text());
+        setPosPaymentAmounts(getPosGrandTotalAmount());
         $('.qc').data('initial', 1);
         $('#card-qr-modal').modal('show');
     });
@@ -13345,9 +13381,7 @@ $(document).ready(function() {
         $btn.removeClass('inactive').addClass('active cash');
         
         // Set payment amounts (like original .payment-btn handler)
-        var grandTotal = $("#grand-total").text();
-        $('.paid_amount').val(grandTotal);
-        $('.paying_amount').val(grandTotal);
+        setPosPaymentAmounts(getPosGrandTotalAmount());
         if ($('.qc').length) {
             $('.qc').data('initial', 1);
         }
@@ -13388,9 +13422,7 @@ $(document).ready(function() {
         if (audio) audio.play();
         
         // Set payment amounts
-        var grandTotal = $("#grand-total").text();
-        $('.paid_amount').val(grandTotal);
-        $('.paying_amount').val(grandTotal);
+        setPosPaymentAmounts(getPosGrandTotalAmount());
         if ($('.qc').length) {
             $('.qc').data('initial', 1);
         }
