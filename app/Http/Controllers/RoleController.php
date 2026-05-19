@@ -52,12 +52,25 @@ class RoleController extends Controller
 
     public function edit($id)
     {
-        if(Auth::user()->role_id <= 2) {
-            $lims_role_data = Roles::find($id);
-            return $lims_role_data;
-        }
-        else
+        if (Auth::user()->role_id > 2) {
+            if (request()->ajax() || request()->wantsJson()) {
+                return response()->json(['message' => __('db.Sorry! You are not allowed to access this module')], 403);
+            }
+
             return redirect()->back()->with('not_permitted', __('db.Sorry! You are not allowed to access this module'));
+        }
+
+        $lims_role_data = Roles::find($id);
+        if (!$lims_role_data) {
+            return response()->json(['message' => __('db.Role not found')], 404);
+        }
+
+        return response()->json($lims_role_data);
+    }
+
+    public function show($id)
+    {
+        return redirect('role');
     }
 
     public function update(Request $request, $id)
@@ -73,15 +86,58 @@ class RoleController extends Controller
 
         $input = $request->all();
         $lims_role_data = Roles::where('id', $input['role_id'])->first();
-        $lims_role_data->update($input);
+        if (!$lims_role_data) {
+            return redirect('role')->with('not_permitted', __('db.Role not found'));
+        }
+
+        $oldName = $lims_role_data->name;
+        $guardName = $lims_role_data->guard_name ?? 'web';
+
+        $lims_role_data->update([
+            'name' => $input['name'],
+            'description' => $input['description'] ?? null,
+        ]);
+
+        try {
+            $spatieRole = Role::findByName($oldName, $guardName);
+            if ($spatieRole->name !== $input['name']) {
+                $spatieRole->update(['name' => $input['name']]);
+            }
+        } catch (\Throwable $e) {
+            $this->ensureSpatieRole($lims_role_data);
+        }
+
+        cache()->forget('permissions');
+        cache()->forget('role_has_permissions');
+        cache()->forget('role_has_permissions_list');
+
         return redirect('role')->with('message', __('db.Data updated successfully'));
+    }
+
+    protected function ensureSpatieRole(Roles $lims_role_data): Role
+    {
+        $guardName = $lims_role_data->guard_name ?? 'web';
+
+        return Role::firstOrCreate(
+            ['name' => $lims_role_data->name, 'guard_name' => $guardName],
+            ['name' => $lims_role_data->name, 'guard_name' => $guardName]
+        );
     }
 
     public function permission(Request $request, $id)
     {
         if(Auth::user()->role_id <= 2) {
             $lims_role_data = Roles::find($id);
-            $permissions = Role::findByName($lims_role_data->name)->permissions;
+            if (!$lims_role_data) {
+                if ($request->ajax() || $request->wantsJson()) {
+                    return response()->json(['message' => __('db.Role not found')], 404);
+                }
+
+                return redirect()->back()->with('not_permitted', __('db.Role not found'));
+            }
+
+            $role = $this->ensureSpatieRole($lims_role_data);
+            $permissions = $role->permissions;
             foreach ($permissions as $permission)
                 $all_permission[] = $permission->name;
             if(empty($all_permission))
@@ -129,19 +185,7 @@ class RoleController extends Controller
 
         \Log::info('Found role:', ['id' => $lims_role_data->id, 'name' => $lims_role_data->name]);
 
-        // Find the Spatie role by name
-        try {
-            $role = Role::findByName($lims_role_data->name);
-        } catch (\Exception $e) {
-            \Log::error('Spatie role not found with name: ' . $lims_role_data->name . ' - Error: ' . $e->getMessage());
-            if ($request->ajax() || $request->wantsJson()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Role not found in permission system'
-                ], 404);
-            }
-            return redirect()->back()->with('not_permitted', 'Role not found in permission system');
-        }
+        $role = $this->ensureSpatieRole($lims_role_data);
 
         if($request->has('revenue_profit_summary')){
             $permission = Permission::firstOrCreate(['name' => 'revenue_profit_summary']);

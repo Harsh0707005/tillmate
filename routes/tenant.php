@@ -260,11 +260,11 @@ Route::group(['middleware' => ['web', InitializeTenancyByDomain::class, PreventA
         Route::get('language_switch/{id}', [LanguageController::class, 'switchLanguage']);
         Route::get('language_switch_locale/{locale}', [LanguageController::class, 'switchLanguageByLocale']);
 
-        Route::resource('role', RoleController::class);
         Route::controller(RoleController::class)->group(function () {
             Route::get('role/permission/{id}', 'permission')->name('role.permission');
             Route::post('role/set_permission', 'setPermission')->name('role.setPermission');
         });
+        Route::resource('role', RoleController::class);
 
         //Sms Template
         Route::resource('smstemplates', SmsTemplateController::class);

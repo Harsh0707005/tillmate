@@ -200,7 +200,7 @@
                                 </svg>
                             </button>
                             <div class="role-action-menu-dropdown">
-                                <div class="role-action-menu-option role-action-edit" data-role-id="{{$role->id}}" data-toggle="modal" data-target="#editModal">
+                                <div class="role-action-menu-option role-action-edit" data-role-id="{{$role->id}}" >
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                                         <path d="M14.0057 8.0025V10.6703C14.0057 12.512 12.5127 14.005 10.671 14.005H5.33545C3.49374 14.005 2.00073 12.512 2.00073 10.6703V5.33472C2.00073 3.49301 3.49374 2 5.33545 2H8.00323" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
                                         <path fill-rule="evenodd" clip-rule="evenodd" d="M11.5911 2.41368C11.8565 2.14849 12.2164 1.99967 12.5916 2C12.9668 2.00034 13.3264 2.1498 13.5913 2.41547V2.41547C13.8567 2.68077 14.0057 3.04064 14.0057 3.41588C14.0057 3.79111 13.8565 4.15095 13.5911 4.41618C13.5907 4.41575 10.8059 7.20042 9.84285 8.16338C9.63305 8.37317 9.35904 8.50667 9.06453 8.54261L8.07892 8.66433C7.87451 8.68958 7.67 8.61815 7.52575 8.47114C7.38149 8.32412 7.31396 8.1183 7.34307 7.9144L7.48889 6.89331C7.5286 6.60885 7.65992 6.34507 7.86294 6.14191C8.5369 5.46766 10.1839 3.82062 11.5911 2.41368Z" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1719,19 +1719,19 @@
         });
 
         // Edit Role Handler
-        $(document).on('click', '.role-action-edit', function() {
+        $(document).on('click', '.role-action-edit', function(e) {
+            e.preventDefault();
             var roleId = $(this).data('role-id');
-            var url = "role/" + roleId + "/edit";
+            var url = "{{ url('role') }}/" + roleId + "/edit";
 
             $.get(url, function(data) {
                 // Update form action URL
                 var form = $('#edit-role-form');
-                var baseUrl = form.data('base-url') || "{{ url('role') }}/";
-                form.attr('action', baseUrl + data['id']);
+                form.attr('action', "{{ url('role') }}/" + data['id']);
                 
                 // Update form fields
                 $("#editModal input[name='name']").val(data['name']);
-                $("#editModal textarea[name='description']").val(data['description']);
+                $("#editModal textarea[name='description']").val(data['description'] || '');
                 $("#editModal input[name='role_id']").val(data['id']);
                 
                 // Close action menu
@@ -1742,6 +1742,12 @@
                 
                 // Open modal
                 $('#editModal').modal('show');
+            }).fail(function(xhr) {
+                var message = 'Unable to load role details.';
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    message = xhr.responseJSON.message;
+                }
+                alert(message);
             });
         });
 
