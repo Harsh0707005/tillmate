@@ -211,7 +211,7 @@
                                     <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="sale-show-row-text">{{ trans('file.Biller') }}</span>
+                            <span class="sale-show-row-text">{{ trans('file.Cashier') }}</span>
                         </div>
                         <div class="sale-show-row-option" data-column="customer">
                             <span class="sale-show-row-checkmark">
@@ -408,9 +408,8 @@
                     <th class="not-exported"></th>
                     <th>{{__('db.date')}}</th>
                     <th>{{__('db.reference')}}</th>
-                    <th>{{__('db.Biller')}}</th>
-                    <th>{{__('db.customer')}}</th>
                     <th>{{ __('file.Cashier') }}</th>
+                    <th>{{__('db.customer')}}</th>
                     <th>{{__('db.Warehouse')}}</th>
                     <th>{{__('db.Sale Status')}}</th>
                     <th>{{__('db.Payment Status')}}</th>
@@ -430,7 +429,6 @@
             <tfoot class="tfoot active">
                 <th></th>
                 <th>{{__('db.Total')}}</th>
-                <th></th>
                 <th></th>
                 <th></th>
                 <th></th>
@@ -534,7 +532,8 @@
                                 <th>{{__('db.Delivered')}}</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="sale-details-products-tbody">
+                            <tr><td colspan="10" class="text-center text-muted">Select a sale to view products.</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -4962,7 +4961,7 @@
         
         $.each(data, function(index, row) {
             var sale = row.sale || [];
-            var saleId = sale[13] || '';
+            var saleId = row.id || '';
             var reference = row.reference_no || '';
             var date = row.date || '';
             var customer = row.customer || '';
@@ -5000,7 +4999,7 @@
             cardHtml += '<div class="sale-card-data-row"><span class="sale-card-label">{{__("db.Paid")}}</span><span class="sale-card-data">' + paidAmount + '</span></div>';
             cardHtml += '<div class="sale-card-data-row"><span class="sale-card-label">{{__("db.Due")}}</span><span class="sale-card-data">' + due + '</span></div>';
             cardHtml += '<div class="sale-card-actions-row">';
-            cardHtml += '<button type="button" class="sale-card-action-btn sale-card-view-btn" onclick="saleDetails([' + (sale.map(s => typeof s === 'string' ? JSON.stringify(s) : s).join(',')) + '])">';
+            cardHtml += '<button type="button" class="sale-card-action-btn sale-card-view-btn" onclick="openSaleDetailsById(' + saleId + ')">';
             cardHtml += '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 3.33334C4.66667 3.33334 2 8 2 8C2 8 4.66667 12.6667 8 12.6667C11.3333 12.6667 14 8 14 8C14 8 11.3333 3.33334 8 3.33334Z" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10C9.10457 10 10 9.10457 10 8C10 6.89543 9.10457 6 8 6C6.89543 6 6 6.89543 6 8C6 9.10457 6.89543 10 8 10Z" stroke="#030712" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
             cardHtml += '{{__("db.View")}}';
             cardHtml += '</button>';
@@ -5418,7 +5417,7 @@
     @endif
 
 
-    var columns = [{"data": "key"}, {"data": "date"}, {"data": "reference_no"}, {"data": "biller"}, {"data": "customer"}, {"data": "cashier"}, {"data": "warehouse_name"}, {"data": "sale_status"}, {"data": "payment_status"},{"data": "payment_method"},{"data": "delivery_status"}, {"data": "grand_total"}, {"data": "returned_amount"}, {"data": "paid_amount"}, {"data": "due"}];
+    var columns = [{"data": "key"}, {"data": "date"}, {"data": "reference_no"}, {"data": "biller"}, {"data": "customer"}, {"data": "warehouse_name"}, {"data": "sale_status"}, {"data": "payment_status"},{"data": "payment_method"},{"data": "delivery_status"}, {"data": "grand_total"}, {"data": "returned_amount"}, {"data": "paid_amount"}, {"data": "due"}];
     var field_name = <?php echo json_encode($field_name) ?>;
     for(i = 0; i < field_name.length; i++) {
         columns.push({"data": field_name[i]});
@@ -5486,16 +5485,36 @@
 
     $('.selectpicker').selectpicker('refresh');
 
+    function openSaleDetailsById(saleId) {
+        if (!saleId) {
+            return;
+        }
+        $('#sale-details-products-tbody').html(
+            '<tr><td colspan="10" class="text-center">Loading products...</td></tr>'
+        );
+        $.ajax({
+            url: 'sales/get-sale/' + saleId,
+            type: 'GET',
+            dataType: 'json'
+        }).done(function(sale) {
+            saleDetails(sale, saleId);
+        }).fail(function() {
+            alert('Unable to load sale details.');
+        });
+    }
+
     $(document).on("click", "tr.sale-link td:not(:first-child, :last-child)", function() {
-        var sale = $(this).parent().data('sale');
-        // console.log(sale, '671');
-        saleDetails(sale);
+        var rowData = $('#sale-table').DataTable().row($(this).closest('tr')).data();
+        if (rowData && rowData.id) {
+            openSaleDetailsById(rowData.id);
+        }
     });
 
     $(document).on("click", ".view", function(){
-        var sale = $(this).parent().parent().parent().parent().parent().data('sale');
-        // console.log('Sale: '+ sale);
-        saleDetails(sale);
+        var rowData = $('#sale-table').DataTable().row($(this).closest('tr')).data();
+        if (rowData && rowData.id) {
+            openSaleDetailsById(rowData.id);
+        }
     });
 
     $(document).on("click", ".create-packing-slip-btn", function (e) {
@@ -5908,7 +5927,7 @@
         },*/
         "createdRow": function( row, data, dataIndex ) {
             $(row).addClass('sale-link');
-            $(row).attr('data-sale', data['sale']);
+            $(row).attr('data-sale-id', data['id']);
         },
         "columns": columns,
         'language': {
@@ -6041,9 +6060,9 @@
                         sale_id.length = 0;
                         $(':checkbox:checked').each(function(i){
                             if(i){
-                                var sale = $(this).closest('tr').data('sale');
-                                if(sale)
-                                    sale_id[i-1] = sale[13];
+                                var rowData = $('#sale-table').DataTable().row($(this).closest('tr')).data();
+                                if(rowData && rowData.id)
+                                    sale_id[i-1] = rowData.id;
                             }
                         });
                         if(sale_id.length && confirm("Are you sure want to delete?")) {
@@ -6147,7 +6166,7 @@
             $( dt_selector.column( 10 ).footer() ).html(dt_selector.cells( rows, 10, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
             $( dt_selector.column( 11 ).footer() ).html(dt_selector.cells( rows, 11, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
             $( dt_selector.column( 12 ).footer() ).html(dt_selector.cells( rows, 12, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
-            $( dt_selector.column( 13 ).footer() ).html(dt_selector.cells( rows, 12, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
+            $( dt_selector.column( 13 ).footer() ).html(dt_selector.cells( rows, 13, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
         }
         else {
             var rows = dt_selector.rows().indexes();
@@ -6158,8 +6177,135 @@
         }
     }
 
-    function saleDetails(sale){
-        currentSaleIdForEmail = sale[13];
+    function asProductLineArray(value) {
+        if (value == null) {
+            return [];
+        }
+        if (Array.isArray(value)) {
+            return value;
+        }
+        if (typeof value === 'object') {
+            return Object.keys(value).sort(function(a, b) {
+                return Number(a) - Number(b);
+            }).map(function(key) {
+                return value[key];
+            });
+        }
+        return [];
+    }
+
+    function productLineCount(data) {
+        return asProductLineArray(data && data[0]).length;
+    }
+
+    function getSaleField(sale, index) {
+        if (!sale) {
+            return '';
+        }
+        if (sale[index] !== undefined && sale[index] !== null) {
+            return sale[index];
+        }
+        if (sale[String(index)] !== undefined && sale[String(index)] !== null) {
+            return sale[String(index)];
+        }
+        return '';
+    }
+
+    function renderSaleProductsIntoTable(productData, sale) {
+        var $tbody = $('#sale-details-products-tbody');
+        var decimalPlaces = {{ (int) $general_setting->decimal }};
+
+        if (!productLineCount(productData)) {
+            $tbody.html('<tr><td colspan="10" class="text-center">No products in this sale.</td></tr>');
+            return;
+        }
+
+        var name_code = asProductLineArray(productData[0]);
+        var qty = asProductLineArray(productData[1]);
+        var unit_code = asProductLineArray(productData[2]);
+        var tax = asProductLineArray(productData[3]);
+        var tax_rate = asProductLineArray(productData[4]);
+        var discount = asProductLineArray(productData[5]);
+        var subtotal = asProductLineArray(productData[6]);
+        var batch_no = asProductLineArray(productData[7]);
+        var return_qty = asProductLineArray(productData[8]);
+        var is_delivered = asProductLineArray(productData[9]);
+        var toppings = asProductLineArray(productData[10]);
+        var rowsHtml = '';
+        var total_qty = 0;
+
+        for (var index = 0; index < name_code.length; index++) {
+            var productLabel = name_code[index] || '';
+            if (toppings[index]) {
+                try {
+                    var toppingData = JSON.parse(toppings[index]);
+                    var toppingNames = toppingData.map(function(topping) { return topping.name; }).join(', ');
+                    productLabel += ' (' + toppingNames + ')';
+                } catch (error) {}
+            }
+
+            var lineQty = parseFloat(qty[index]) || 0;
+            var lineSubtotal = parseFloat(subtotal[index]) || 0;
+            var unitPrice = lineQty > 0
+                ? (lineSubtotal / lineQty).toFixed(decimalPlaces)
+                : lineSubtotal.toFixed(decimalPlaces);
+
+            rowsHtml += '<tr>';
+            rowsHtml += '<td><strong>' + (index + 1) + '</strong></td>';
+            rowsHtml += '<td>' + productLabel + '</td>';
+            rowsHtml += '<td>' + (batch_no[index] || 'N/A') + '</td>';
+            rowsHtml += '<td>' + qty[index] + ' ' + (unit_code[index] || '') + '</td>';
+            rowsHtml += '<td>' + (return_qty[index] != null ? return_qty[index] : 0) + '</td>';
+            rowsHtml += '<td>' + unitPrice + '</td>';
+            rowsHtml += '<td>' + (tax[index] || 0) + ' (' + (tax_rate[index] || 0) + '%)</td>';
+            rowsHtml += '<td>' + (discount[index] || 0) + '</td>';
+            rowsHtml += '<td>' + lineSubtotal.toFixed(decimalPlaces) + '</td>';
+            rowsHtml += '<td>' + (is_delivered[index] || '') + '</td>';
+            rowsHtml += '</tr>';
+
+            total_qty += lineQty;
+        }
+
+        rowsHtml += '<tr><td colspan="3"><strong>{{__("db.Total")}}:</strong></td>';
+        rowsHtml += '<td>' + total_qty + '</td><td colspan="2"></td>';
+        rowsHtml += '<td>' + getSaleField(sale, 14) + '</td>';
+        rowsHtml += '<td>' + getSaleField(sale, 15) + '</td>';
+        rowsHtml += '<td>' + getSaleField(sale, 16) + '</td><td></td></tr>';
+
+        rowsHtml += '<tr><td colspan="9"><strong>{{__("db.Order Tax")}}:</strong></td>';
+        rowsHtml += '<td>' + getSaleField(sale, 17) + ' (' + getSaleField(sale, 18) + '%)</td></tr>';
+
+        rowsHtml += '<tr><td colspan="9"><strong>{{__("db.Order Discount")}}:</strong></td>';
+        rowsHtml += '<td>' + getSaleField(sale, 19) + '</td></tr>';
+
+        if (getSaleField(sale, 28)) {
+            rowsHtml += '<tr><td colspan="9"><strong>{{__("db.Coupon Discount")}} [' + getSaleField(sale, 28) + ']:</strong></td>';
+            rowsHtml += '<td>' + getSaleField(sale, 29) + '</td></tr>';
+        }
+
+        rowsHtml += '<tr><td colspan="9"><strong>{{__("db.Shipping Cost")}}:</strong></td>';
+        rowsHtml += '<td>' + getSaleField(sale, 20) + '</td></tr>';
+
+        rowsHtml += '<tr><td colspan="9"><strong>{{__("db.grand total")}}:</strong></td>';
+        rowsHtml += '<td>' + getSaleField(sale, 21) + '</td></tr>';
+
+        rowsHtml += '<tr><td colspan="9"><strong>{{__("db.Paid Amount")}}:</strong></td>';
+        rowsHtml += '<td>' + getSaleField(sale, 22) + '</td></tr>';
+
+        var grandTotal = parseFloat(getSaleField(sale, 21)) || 0;
+        var paidAmount = parseFloat(getSaleField(sale, 22)) || 0;
+        rowsHtml += '<tr><td colspan="9"><strong>{{__("db.Due")}}:</strong></td>';
+        rowsHtml += '<td>' + (grandTotal - paidAmount).toFixed(decimalPlaces) + '</td></tr>';
+
+        $tbody.html(rowsHtml);
+    }
+
+    function saleDetails(sale, saleId){
+        saleId = saleId || sale.id || getSaleField(sale, 13);
+        if (typeof saleId === 'string') {
+            saleId = saleId.replace(/"/g, '').trim();
+        }
+        currentSaleIdForEmail = saleId;
         
         var htmltext = '<div class="sale-details-info-grid">';
         htmltext += '<div class="sale-details-info-item"><strong>{{__("db.date")}}:</strong> <span>'+sale[0]+'</span></div>';
@@ -6183,153 +6329,27 @@
         htmltext += '<div class="sale-details-address-block"><strong>{{__("db.To")}}:</strong><br>'+sale[9]+'<br>'+sale[10]+'<br>'+sale[11]+'<br>'+sale[12]+'</div>';
         htmltext += '</div>';
 
-        $.get('sales/product_sale/' + sale[13], function(data){
-            // console.log(data);
-            $(".sale-details-products-table tbody").empty();
-            var name_code = data[0];
-            var qty = data[1];
-            var unit_code = data[2];
-            var tax = data[3];
-            var tax_rate = data[4];
-            var discount = data[5];
-            var subtotal = data[6];
-            var batch_no = data[7];
-            var return_qty = data[8];
-            var is_delivered = data[9];
-            // Check if data[10] exists
-            var toppings = data[10] ? data[10] : [];
-            var total_qty = 0;
-            var newBody = $("<tbody>");
-
-            $.each(name_code, function(index) {
-                var newRow = $("<tr>");
-                var cols = '';
-                cols += '<td><strong>' + (index + 1) + '</strong></td>';
-                cols += '<td>' + name_code[index];
-
-                // Append topping names if toppings[index] exists
-                if (toppings[index]) {
-                    try {
-                        // Parse and extract topping names
-                        var toppingData = JSON.parse(toppings[index]);
-                        var toppingNames = toppingData.map(topping => topping.name).join(', ');
-                        cols += ' (' + toppingNames + ')';
-                    } catch (error) {
-                        console.error('Error parsing toppings for index', index, toppings[index], error);
-                    }
-                }
-
-                cols += '</td>';
-                cols += '<td>' + batch_no[index] + '</td>';
-                cols += '<td>' + qty[index] + ' ' + unit_code[index] + '</td>';
-                cols += '<td>' + return_qty[index] + '</td>';
-
-                // Calculate unit price
-                var unitPrice = parseFloat(subtotal[index] / qty[index]).toFixed({{$general_setting->decimal}});
-
-                // Calculate topping prices if toppings[index] exists
-                var toppingPrices = '';
-                if (toppings[index]) {
-                    try {
-                        var toppingData = JSON.parse(toppings[index]); // Parse topping data
-                        toppingPrices = toppingData
-                            .map(topping => parseFloat(topping.price).toFixed({{$general_setting->decimal}})) // Extract and format each topping price
-                            .join(' + '); // Join prices with '+'
-                    } catch (error) {
-                        console.error('Error calculating topping prices for index', index, toppings[index], error);
-                    }
-                }
-
-                cols += '<td>' + unitPrice + ' (' + toppingPrices + ')</td>';
-
-                cols += '<td>' + tax[index] + '(' + tax_rate[index] + '%)' + '</td>';
-                cols += '<td>' + discount[index] + '</td>';
-
-                // Update subtotal to include topping prices
-                var toppingPricesRowTotal = 0;
-                if (toppings[index]) {
-                    try {
-                        var toppingData = JSON.parse(toppings[index]);
-                        toppingPricesRowTotal = toppingData.reduce((sum, topping) => sum + parseFloat(topping.price), 0);
-                    } catch (error) {
-                        console.error('Error calculating topping prices for index', index, toppings[index], error);
-                    }
-                }
-                subtotal[index] = parseFloat(subtotal[index]) + toppingPricesRowTotal;
-
-                cols += '<td>' + subtotal[index].toFixed({{$general_setting->decimal}}) + '</td>';
-                cols += '<td>' + is_delivered[index] + '</td>';
-
-                total_qty += parseFloat(qty[index]);
-                newRow.append(cols);
-                newBody.append(newRow);
+        var productLines = sale.product_lines || null;
+        if (productLines) {
+            renderSaleProductsIntoTable(productLines, sale);
+        } else {
+            $('#sale-details-products-tbody').html(
+                '<tr><td colspan="10" class="text-center">Loading products...</td></tr>'
+            );
+            $.ajax({
+                url: 'sales/product_sale/' + saleId,
+                type: 'GET',
+                dataType: 'json'
+            }).done(function(data) {
+                renderSaleProductsIntoTable(data, sale);
+            }).fail(function() {
+                $('#sale-details-products-tbody').html(
+                    '<tr><td colspan="10" class="text-center">Unable to load products for this sale.</td></tr>'
+                );
             });
+        }
 
-            var newRow = $("<tr>");
-            cols = '';
-            cols += '<td colspan=3><strong>{{__("db.Total")}}:</strong></td>';
-            cols += '<td>' + total_qty + '</td>';
-            cols += '<td colspan=2></td>';
-            cols += '<td>' + sale[14] + '</td>';
-            cols += '<td>' + sale[15] + '</td>';
-            cols += '<td>' + sale[16] + '</td>';
-            cols += '<td></td>';
-            newRow.append(cols);
-            newBody.append(newRow);
-
-            var newRow = $("<tr>");
-            cols = '';
-            cols += '<td colspan=9><strong>{{__("db.Order Tax")}}:</strong></td>';
-            cols += '<td>' + sale[17] + '(' + sale[18] + '%)' + '</td>';
-            newRow.append(cols);
-            newBody.append(newRow);
-
-            var newRow = $("<tr>");
-            cols = '';
-            cols += '<td colspan=9><strong>{{__("db.Order Discount")}}:</strong></td>';
-            cols += '<td>' + sale[19] + '</td>';
-            newRow.append(cols);
-            newBody.append(newRow);
-            if(sale[28]) {
-                var newRow = $("<tr>");
-                cols = '';
-                cols += '<td colspan=9><strong>{{__("db.Coupon Discount")}} ['+sale[28]+']:</strong></td>';
-                cols += '<td>' + sale[29] + '</td>';
-                newRow.append(cols);
-                newBody.append(newRow);
-            }
-
-            var newRow = $("<tr>");
-            cols = '';
-            cols += '<td colspan=9><strong>{{__("db.Shipping Cost")}}:</strong></td>';
-            cols += '<td>' + sale[20] + '</td>';
-            newRow.append(cols);
-            newBody.append(newRow);
-
-            var newRow = $("<tr>");
-            cols = '';
-            cols += '<td colspan=9><strong>{{__("db.grand total")}}:</strong></td>';
-            cols += '<td>' + sale[21] + '</td>';
-            newRow.append(cols);
-            newBody.append(newRow);
-
-            var newRow = $("<tr>");
-            cols = '';
-            cols += '<td colspan=9><strong>{{__("db.Paid Amount")}}:</strong></td>';
-            cols += '<td>' + sale[22] + '</td>';
-            newRow.append(cols);
-            newBody.append(newRow);
-
-            var newRow = $("<tr>");
-            cols = '';
-            cols += '<td colspan=9><strong>{{__("db.Due")}}:</strong></td>';
-            cols += '<td>' + parseFloat(sale[21] - sale[22]).toFixed({{$general_setting->decimal}}) + '</td>';
-            newRow.append(cols);
-            newBody.append(newRow);
-
-            $("table.sale-details-products-table tbody").append(newBody);
-        });
-        var htmlfooter = '<div class="sale-details-footer-info"><p><strong>{{__("db.Sale Note")}}:</strong> '+sale[23]+'</p><p><strong>{{__("db.Staff Note")}}:</strong> '+sale[24]+'</p><p><strong>{{__("db.Created By")}}:</strong> '+sale[25]+'<br>'+sale[26]+'</p></div>';
+        var htmlfooter = '<div class="sale-details-footer-info"><p><strong>{{__("db.Sale Note")}}:</strong> '+getSaleField(sale, 23)+'</p><p><strong>{{__("db.Staff Note")}}:</strong> '+getSaleField(sale, 24)+'</p><p><strong>{{__("db.Created By")}}:</strong> '+getSaleField(sale, 25)+'<br>'+getSaleField(sale, 26)+'</p></div>';
         $('#sale-content').html(htmltext);
         $('#sale-footer').html(htmlfooter);
         

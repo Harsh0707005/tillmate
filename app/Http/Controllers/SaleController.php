@@ -365,7 +365,6 @@ class SaleController extends Controller
                 $nestedData['reference_no'] = $sale->reference_no;
                 $nestedData['biller'] = $sale->biller->name;
                 $nestedData['customer'] = $sale->customer->name.'<br>'.$sale->customer->phone_number.'<input type="hidden" class="deposit" value="'.($sale->customer->deposit - $sale->customer->expense).'" />'.'<input type="hidden" class="points" value="'.$sale->customer->points.'" />';
-                $nestedData['cashier'] = $sale->user ? $sale->user->name : '—';
                 // new column warehouse added in sale list. [09.02.2025]
                 $warehouse = Warehouse::select('name')->where('id', $sale->warehouse_id)->first();
                 $nestedData['warehouse_name'] = $warehouse->name;
@@ -2500,65 +2499,102 @@ class SaleController extends Controller
         return response()->json($results);
     }
 
-    public function productSaleData($id)
+    protected function buildProductSalePayload($id)
     {
+        $product_sale = [];
         $lims_product_sale_data = Product_Sale::where('sale_id', $id)->get();
+        $general_setting = DB::table('general_settings')->select('modules')->first();
+        $restaurantEnabled = $general_setting
+            && !empty($general_setting->modules)
+            && in_array('restaurant', explode(',', $general_setting->modules));
+
         foreach ($lims_product_sale_data as $key => $product_sale_data) {
             $product = Product::find($product_sale_data->product_id);
-            if($product_sale_data->variant_id) {
-                $lims_product_variant_data = ProductVariant::select('item_code')->FindExactProduct($product_sale_data->product_id, $product_sale_data->variant_id)->first();
-                $product->code = $lims_product_variant_data->item_code;
-            }
-            $unit_data = Unit::find($product_sale_data->sale_unit_id);
-            if($unit_data){
-                $unit = $unit_data->unit_code;
-            }
-            else
-                $unit = '';
-            if($product_sale_data->product_batch_id) {
-                $product_batch_data = ProductBatch::select('batch_no')->find($product_sale_data->product_batch_id);
-                $product_sale[7][$key] = $product_batch_data->batch_no;
-            }
-            else
+            if (!$product) {
+                $label = $product_sale_data->imei_number ?: __('db.Product');
+                $product_sale[0][$key] = $label;
+                $product_sale[1][$key] = $product_sale_data->qty;
+                $product_sale[2][$key] = '';
+                $product_sale[3][$key] = $product_sale_data->tax;
+                $product_sale[4][$key] = $product_sale_data->tax_rate;
+                $product_sale[5][$key] = $product_sale_data->discount;
+                $product_sale[6][$key] = $product_sale_data->total;
                 $product_sale[7][$key] = 'N/A';
-            $product_sale[0][$key] = $product->name . ' [' . $product->code . ']';
-            $returned_imei_number_data ='';
-            if( $product_sale_data->imei_number && !str_contains($product_sale_data->imei_number, "null") ) {
+                $product_sale[8][$key] = $product_sale_data->return_qty ?? 0;
+                $product_sale[9][$key] = $product_sale_data->is_delivered ? __('db.Yes') : __('db.No');
+                continue;
+            }
+
+            if ($product_sale_data->variant_id) {
+                $lims_product_variant_data = ProductVariant::select('item_code')
+                    ->FindExactProduct($product_sale_data->product_id, $product_sale_data->variant_id)
+                    ->first();
+                if ($lims_product_variant_data) {
+                    $product->code = $lims_product_variant_data->item_code;
+                }
+            }
+
+            $unit_data = Unit::find($product_sale_data->sale_unit_id);
+            $unit = $unit_data ? $unit_data->unit_code : '';
+
+            if ($product_sale_data->product_batch_id) {
+                $product_batch_data = ProductBatch::select('batch_no')->find($product_sale_data->product_batch_id);
+                $product_sale[7][$key] = $product_batch_data ? $product_batch_data->batch_no : 'N/A';
+            } else {
+                $product_sale[7][$key] = 'N/A';
+            }
+
+            $product_sale[0][$key] = $product->name . ' [' . ($product->code ?? '') . ']';
+            $returned_imei_number_data = null;
+
+            if ($product_sale_data->imei_number && !str_contains($product_sale_data->imei_number, 'null')) {
                 $imeis = array_unique(explode(',', $product_sale_data->imei_number));
                 $imeis = implode(',', $imeis);
-                $product_sale[0][$key] .= '<br>IMEI or Serial Number: '. $imeis;
+                $product_sale[0][$key] .= '<br>IMEI or Serial Number: ' . $imeis;
                 $returned_imei_number_data = DB::table('returns')
-                                    ->join('product_returns', 'returns.id', '=', 'product_returns.return_id')
-                                    ->where([
-                                        ['returns.sale_id', $id],
-                                        ['product_returns.product_id', $product_sale_data->product_id]
-                                    ])->select('product_returns.imei_number')
-                                    ->first();
+                    ->join('product_returns', 'returns.id', '=', 'product_returns.return_id')
+                    ->where([
+                        ['returns.sale_id', $id],
+                        ['product_returns.product_id', $product_sale_data->product_id],
+                    ])
+                    ->select('product_returns.imei_number')
+                    ->first();
             }
+
             $product_sale[1][$key] = $product_sale_data->qty;
             $product_sale[2][$key] = $unit;
             $product_sale[3][$key] = $product_sale_data->tax;
             $product_sale[4][$key] = $product_sale_data->tax_rate;
             $product_sale[5][$key] = $product_sale_data->discount;
             $product_sale[6][$key] = $product_sale_data->total;
-            if($returned_imei_number_data) {
+
+            if ($returned_imei_number_data) {
                 $imeis = array_unique(explode(',', $returned_imei_number_data->imei_number));
                 $imeis = implode(',', $imeis);
-                $product_sale[8][$key] = $product_sale_data->return_qty.'<br>IMEI or Serial Number: '. $imeis;
+                $product_sale[8][$key] = $product_sale_data->return_qty . '<br>IMEI or Serial Number: ' . $imeis;
+            } else {
+                $product_sale[8][$key] = $product_sale_data->return_qty ?? 0;
             }
-            else
-                $product_sale[8][$key] = $product_sale_data->return_qty;
-            if($product_sale_data->is_delivered)
-                $product_sale[9][$key] = __('db.Yes');
-            else
-                $product_sale[9][$key] = __('db.No');
 
-            $general_setting = DB::table('general_settings')->select('modules')->first();
-            if(in_array('restaurant',explode(',',$general_setting->modules))){
+            $product_sale[9][$key] = $product_sale_data->is_delivered ? __('db.Yes') : __('db.No');
+
+            if ($restaurantEnabled) {
                 $product_sale[10][$key] = $product_sale_data->topping_id;
             }
         }
+
+        foreach ($product_sale as $index => $values) {
+            if (is_array($values)) {
+                $product_sale[$index] = array_values($values);
+            }
+        }
+
         return $product_sale;
+    }
+
+    public function productSaleData($id)
+    {
+        return response()->json($this->buildProductSalePayload($id));
     }
 
     public function getSale($id)
@@ -2584,9 +2620,14 @@ class SaleController extends Controller
         $sale[22] = $lims_product_sale_data->paid_amount;
         $sale[23] = $lims_product_sale_data->sale_note ;
         $sale[24] = $lims_product_sale_data->staff_note;
-        $sale[25] = Auth::user()->name;
-        $sale[26] = Auth::user()->email;
+        $saleUser = User::find($lims_product_sale_data->user_id);
+        $sale[25] = $saleUser ? $saleUser->name : '';
+        $sale[26] = $saleUser ? $saleUser->email : '';
         $sale[27] = $warehouse->name;
+
+        $coupon = Coupon::find($lims_product_sale_data->coupon_id);
+        $sale[28] = $coupon ? $coupon->code : null;
+        $sale[29] = $lims_product_sale_data->coupon_discount;
 
         if($lims_product_sale_data->sale_status == 1){
             $sale[2] = __('db.Completed');
@@ -2610,8 +2651,12 @@ class SaleController extends Controller
             $sale[2] = __('db.Served');
         }
 
-        $currency = Currency::findOrFail($lims_product_sale_data->currency_id);
-        $sale[31] = $currency->code;
+        if ($lims_product_sale_data->currency_id) {
+            $currency = Currency::find($lims_product_sale_data->currency_id);
+            $sale[31] = $currency ? $currency->code : 'N/A';
+        } else {
+            $sale[31] = 'N/A';
+        }
         $sale[32] = $lims_product_sale_data->exchange_rate;
         $sale[30] = $lims_product_sale_data->document;
 
@@ -2629,16 +2674,17 @@ class SaleController extends Controller
         $sale[11] = $customer->address;
         $sale[12] = $customer->city;
 
-        //table
-        if(!empty($lims_product_sale_data->table_id)){
-            $table = Table::findOrFail($lims_product_sale_data->table_id);
-            $sale[28] = $table->name;
+        if (!empty($lims_product_sale_data->table_id)) {
+            $table = Table::find($lims_product_sale_data->table_id);
+            $sale[33] = $table ? $table->name : '';
+        } else {
+            $sale[33] = '';
         }
-        else
-            $sale[28] = '';
 
+        $sale['id'] = (int) $id;
+        $sale['product_lines'] = $this->buildProductSalePayload($id);
 
-        return $sale;
+        return response()->json($sale);
     }
 
     public function saleByCsv()
