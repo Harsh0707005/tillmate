@@ -11333,6 +11333,7 @@ $(document).ready(function(){
 
             $payingAmountInput.prop('readonly', true).prop('required', false);
             $modal.addClass('offline-terminal-mode');
+            $('.payment-modal-title').text('Complete Payment - Offline Terminal');
         } else {
             $payingAmountInput.prop('readonly', false).prop('required', true);
             $modal.removeClass('offline-terminal-mode');
@@ -11405,8 +11406,6 @@ $(document).ready(function(){
         $('#submit-btn').prop('disabled',false);
         updateChange();
 
-        // Default header and label for cash
-        $('.payment-modal-title').text('Complete Payment - Cash');
         $("#received-paying").text("Cash Received");
         if (payOption) {
             $("#received-paying").text("Paying Amount");
@@ -11423,6 +11422,7 @@ $(document).ready(function(){
 
         var appendElement = '';
         if (className == 'cash') {
+            $('.payment-modal-title').text('Complete Payment - Cash');
             $('select[name="paid_by_id_select[]"]').val(1);
             $('.paying_amount').parent().addClass('col-md-12').removeClass('col-md-3 d-none');
             $('.paying_amount').addClass('cash_paying_amount');
@@ -11452,8 +11452,12 @@ $(document).ready(function(){
         }
         else if (className == 'credit-card') {
             $('select[name="paid_by_id_select[]"]').val(3);
-            if (!window.isOfflineTerminalPaymentMode) {
+            if (window.isOfflineTerminalPaymentMode) {
+                setOfflineTerminalPaymentMode(true);
+                $('.payment-modal-title').text('Complete Payment - Offline Terminal');
+            } else {
                 setOfflineTerminalPaymentMode(false);
+                $('.payment-modal-title').text('Complete Payment - Card');
             }
             if (window.isOfflineTerminalPaymentMode) {
                 appendElement = `<div class="form-group col-md-12 credit-card remove-element">
