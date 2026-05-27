@@ -16,3 +16,4 @@ Stack trace:
 [28-Apr-2026 09:11:03 UTC] PHP Deprecated:  urldecode(): Passing null to parameter #1 ($string) of type string is deprecated in /home/tillmatepos/public_html/server.php on line 10
 [08-May-2026 05:06:41 UTC] PHP Deprecated:  urldecode(): Passing null to parameter #1 ($string) of type string is deprecated in /home/tillmatepos/public_html/server.php on line 10
 [12-May-2026 10:20:06 UTC] PHP Deprecated:  urldecode(): Passing null to parameter #1 ($string) of type string is deprecated in /home/tillmatepos/public_html/server.php on line 10
+[25-May-2026 15:40:32 UTC] PHP Deprecated:  urldecode(): Passing null to parameter #1 ($string) of type string is deprecated in /home/tillmatepos/public_html/server.php on line 10
