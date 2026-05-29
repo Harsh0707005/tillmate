@@ -2568,6 +2568,9 @@
         line-height: 150%;
         letter-spacing: -0.12px;
         cursor: pointer;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
     }
     .pos-cart-item-note svg {
         width: 16px;
@@ -14644,7 +14647,7 @@ $(document).ready(function() {
     });
 
     // ========== Add Note (opens edit modal for this line) ==========
-    $(document).on('mousedown', '.pos-cart-item-note', function(e) {
+    $(document).on('mousedown touchstart', '.pos-cart-item-note', function(e) {
         e.preventDefault();
         e.stopPropagation();
         if (typeof cancelPendingCartDisplayUpdate === 'function') cancelPendingCartDisplayUpdate();
