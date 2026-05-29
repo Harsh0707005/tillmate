@@ -785,6 +785,7 @@ class SaleController extends Controller
             $tax_rate = $data['tax_rate'];
             $tax = $data['tax'];
             $total = $data['subtotal'];
+            $product_note = $data['product_note'] ?? [];
             $product_sale = [];
 
             foreach ($product_id as $i => $id) {
@@ -933,6 +934,10 @@ class SaleController extends Controller
                 $product_sale['tax_rate'] = $tax_rate[$i];
                 $product_sale['tax'] = $tax[$i];
                 $product_sale['total'] = $mail_data['total'][$i] = $total[$i];
+                $product_sale['note'] = isset($product_note[$i]) ? trim((string) $product_note[$i]) : null;
+                if ($product_sale['note'] === '') {
+                    $product_sale['note'] = null;
+                }
 
                 $general_setting = DB::table('general_settings')->select('modules')->first();
 
@@ -2525,6 +2530,7 @@ class SaleController extends Controller
                 $product_sale[7][$key] = 'N/A';
                 $product_sale[8][$key] = $product_sale_data->return_qty ?? 0;
                 $product_sale[9][$key] = $product_sale_data->is_delivered ? __('db.Yes') : __('db.No');
+                $product_sale[11][$key] = $product_sale_data->note ?? '';
                 continue;
             }
 
@@ -2580,6 +2586,7 @@ class SaleController extends Controller
             }
 
             $product_sale[9][$key] = $product_sale_data->is_delivered ? __('db.Yes') : __('db.No');
+            $product_sale[11][$key] = $product_sale_data->note ?? '';
 
             if ($restaurantEnabled) {
                 $product_sale[10][$key] = $product_sale_data->topping_id;

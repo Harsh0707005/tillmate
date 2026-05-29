@@ -62,142 +62,128 @@ class EmployeeController extends Controller
     {
         $data = $request->except('image');
         $message = 'Employee created successfully';
-        $user = null;
+        $plainPassword = $data['password'];
 
-        // Index page modal uses "create_account", create page uses "user"
-        $createUserAccount = !empty($data['user']) || !empty($data['create_account']);
+        $employeeName = $this->resolveEmployeeName($data);
+        $loginName = $this->resolveLoginUsername($data);
 
-        if ($createUserAccount) {
-            // Login username: index modal sends "username", create page sends "name"
-            $loginName = trim((string) ($data['username'] ?? $data['name'] ?? ''));
-
-            $this->validate($request, [
-                'email' => [
-                    'required',
-                    'email',
-                    'max:255',
-                    Rule::unique('users')->where(function ($query) {
-                        return $query->where('is_deleted', false);
-                    }),
-                ],
-                'password' => 'required|min:6',
-            ]);
-
-            if ($loginName === '') {
-                throw \Illuminate\Validation\ValidationException::withMessages([
-                    'username' => ['Please enter a username when creating an account.'],
-                ]);
-            }
-            $existing = User::where('name', $loginName)->where('is_deleted', false)->first();
-            if ($existing) {
-                throw \Illuminate\Validation\ValidationException::withMessages([
-                    'username' => ['This username has already been taken.'],
-                ]);
-            }
-
-            // Prepare user data - only include User model fillable fields
-            $userData = [
-                'name' => $loginName,
-                'email' => $data['email'],
-                'password' => bcrypt($data['password']),
-                'phone' => $data['phone_number'] ?? null,
-                'role_id' => $data['role_id'] ?? null,
-                'biller_id' => $data['biller_id'] ?? null,
-                'warehouse_id' => $data['warehouse_id'] ?? null,
-                'is_active' => true,
-                'is_deleted' => false,
-                'onboarding_completed' => false,
-            ];
-
-            // Create user and get the created instance directly
-            $user = User::create($userData);
-            $data['user_id'] = $user->id;
-            
-            // Send email notification with credentials using superadmin mail settings
-            if($user->email) {
-                // Get superadmin mail settings from landlord database
-                $mail_setting = null;
-                if(config('database.connections.saleprosaas_landlord')) {
-                    $mail_setting_data = DB::connection('saleprosaas_landlord')
-                        ->table('mail_settings')
-                        ->latest()
-                        ->first();
-                    
-                    if($mail_setting_data) {
-                        // Create MailSetting object from superadmin settings
-                        $mail_setting_array = [
-                            'driver' => $mail_setting_data->driver,
-                            'host' => $mail_setting_data->host,
-                            'port' => $mail_setting_data->port,
-                            'from_address' => $mail_setting_data->from_address,
-                            'from_name' => $mail_setting_data->from_name,
-                            'username' => $mail_setting_data->username,
-                            'password' => $mail_setting_data->password,
-                            'encryption' => $mail_setting_data->encryption,
-                        ];
-                        $mail_setting = new MailSetting();
-                        foreach ($mail_setting_array as $key => $value) {
-                            $mail_setting->$key = $value;
-                        }
-                    }
-                }
-                
-                if($mail_setting) {
-                    $this->setMailInfo($mail_setting);
-                    try {
-                        // Prepare email data with password (plain text for email) and login URL
-                        $emailData = [
-                            'name' => $user->name,
-                            'email' => $user->email,
-                            'password' => $data['password'], // Plain password for email
-                            'phone' => $user->phone,
-                            'login_url' => url('/login'),
-                        ];
-                        Mail::to($user->email)->send(new UserDetails($emailData));
-                        $message = 'Employee created successfully and added to user list. Credentials have been sent via email.';
-                    }
-                    catch(\Exception $e){
-                        Log::error('Employee user creation email error: ' . $e->getMessage());
-                        $message = 'Employee created successfully and added to user list. Email could not be sent. Please check superadmin mail settings.';
-                    }
-                } else {
-                    Log::warning('Employee user creation email not sent: Superadmin mail settings not configured');
-                    $message = 'Employee created successfully and added to user list. Email could not be sent. Please configure superadmin mail settings.';
-                }
-            }
-        }
-        
-        //validation in employee table
         $this->validate($request, [
             'email' => [
                 'required',
                 'email',
                 'max:255',
-                    Rule::unique('employees')->where(function ($query) {
+                Rule::unique('users')->where(function ($query) {
+                    return $query->where('is_deleted', false);
+                }),
+                Rule::unique('employees')->where(function ($query) {
                     return $query->where('is_active', true);
                 }),
             ],
+            'password' => 'required|min:6',
+            'role_id' => 'required|integer|exists:roles,id',
+            'department_id' => 'required|integer',
+            'phone_number' => 'required|string|max:255',
             'image' => 'image|mimes:jpg,jpeg,png,gif|max:100000',
         ]);
+
+        if ($employeeName === '') {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'name' => ['Employee name is required.'],
+            ]);
+        }
+
+        if ($loginName === '') {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'username' => ['Username is required for login.'],
+            ]);
+        }
+
+        if (User::where('name', $loginName)->where('is_deleted', false)->exists()) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'username' => ['This username has already been taken.'],
+            ]);
+        }
+
+        if ((int) $data['role_id'] > 2) {
+            if (empty($data['warehouse_id'])) {
+                $data['warehouse_id'] = Warehouse::where('is_active', true)->value('id');
+            }
+            if (empty($data['biller_id'])) {
+                $data['biller_id'] = Biller::where('is_active', true)->value('id');
+            }
+        }
+
+        $userData = [
+            'name' => $loginName,
+            'email' => $data['email'],
+            'password' => bcrypt($plainPassword),
+            'phone' => $data['phone_number'] ?? null,
+            'role_id' => $data['role_id'],
+            'biller_id' => $data['biller_id'] ?? null,
+            'warehouse_id' => $data['warehouse_id'] ?? null,
+            'is_active' => true,
+            'is_deleted' => false,
+            'onboarding_completed' => true,
+        ];
+
+        $user = User::create($userData);
+        $data['user_id'] = $user->id;
+
+        if ($user->email) {
+            $mail_setting = null;
+            if (config('database.connections.saleprosaas_landlord')) {
+                $mail_setting_data = DB::connection('saleprosaas_landlord')
+                    ->table('mail_settings')
+                    ->latest()
+                    ->first();
+
+                if ($mail_setting_data) {
+                    $mail_setting = new MailSetting();
+                    foreach ([
+                        'driver', 'host', 'port', 'from_address', 'from_name', 'username', 'password', 'encryption',
+                    ] as $key) {
+                        $mail_setting->$key = $mail_setting_data->$key;
+                    }
+                }
+            }
+
+            if ($mail_setting) {
+                $this->setMailInfo($mail_setting);
+                try {
+                    Mail::to($user->email)->send(new UserDetails([
+                        'name' => $user->name,
+                        'email' => $user->email,
+                        'password' => $plainPassword,
+                        'phone' => $user->phone,
+                        'login_url' => url('/login'),
+                    ]));
+                    $message = 'Employee created successfully and added to user list. Credentials have been sent via email.';
+                } catch (\Exception $e) {
+                    Log::error('Employee user creation email error: ' . $e->getMessage());
+                    $message = 'Employee created successfully and added to user list. Email could not be sent. Please check superadmin mail settings.';
+                }
+            } else {
+                Log::warning('Employee user creation email not sent: Superadmin mail settings not configured');
+                $message = 'Employee created successfully and added to user list. Email could not be sent. Please configure superadmin mail settings.';
+            }
+        }
 
         $image = $request->image;
         if ($image) {
             $ext = pathinfo($image->getClientOriginalName(), PATHINFO_EXTENSION);
-            $imageName = date("Ymdhis");
-            if(!config('database.connections.saleprosaas_landlord')) {
+            $imageName = date('Ymdhis');
+            if (!config('database.connections.saleprosaas_landlord')) {
                 $imageName = $imageName . '.' . $ext;
                 $image->move(public_path('images/employee'), $imageName);
-            }
-            else {
+            } else {
                 $imageName = $this->getTenantId() . '_' . $imageName . '.' . $ext;
                 $image->move(public_path('images/employee'), $imageName);
             }
             $data['image'] = $imageName;
         }
-        
-        // Prepare employee data - exclude user account fields
-        $employeeData = [
-            'name' => $data['employee_name'] ?? $data['name'] ?? '',
+
+        Employee::create([
+            'name' => $employeeName,
             'email' => $data['email'],
             'phone_number' => $data['phone_number'] ?? null,
             'department_id' => $data['department_id'] ?? null,
@@ -205,17 +191,15 @@ class EmployeeController extends Controller
             'city' => $data['city'] ?? null,
             'country' => $data['country'] ?? null,
             'staff_id' => $data['staff_id'] ?? null,
-            'user_id' => $data['user_id'] ?? null,
+            'user_id' => $data['user_id'],
             'image' => $data['image'] ?? null,
             'is_active' => true,
-        ];
-        
-        Employee::create($employeeData);
+        ]);
 
         if ($request->ajax() || $request->expectsJson()) {
             return response()->json([
                 'success' => true,
-                'message' => $message
+                'message' => $message,
             ]);
         }
 
@@ -242,7 +226,6 @@ class EmployeeController extends Controller
                 ],
             ]);
         }
-        //validation in employee table
         $this->validate($request, [
             'email' => [
                 'email',
@@ -259,7 +242,7 @@ class EmployeeController extends Controller
         if ($image) {
             $this->fileDelete(public_path('images/employee/'), $lims_employee_data->image);
             $ext = pathinfo($image->getClientOriginalName(), PATHINFO_EXTENSION);
-            $imageName = date("Ymdhis");
+            $imageName = date('Ymdhis');
             if(!config('database.connections.saleprosaas_landlord')) {
                 $imageName = $imageName . '.' . $ext;
                 $image->move(public_path('images/employee'), $imageName);
@@ -279,41 +262,62 @@ class EmployeeController extends Controller
         $employee_id = $request['employeeIdArray'];
         foreach ($employee_id as $id) {
             $lims_employee_data = Employee::find($id);
-            if($lims_employee_data->user_id){
-                $lims_user_data = User::find($lims_employee_data->user_id);
-                $lims_user_data->is_deleted = true;
-                $lims_user_data->save();
+            if ($lims_employee_data) {
+                $this->permanentlyDeleteEmployee($lims_employee_data);
             }
-            $lims_employee_data->is_active = false;
-            $lims_employee_data->save();
-
-            $this->fileDelete(public_path('images/employee/'), $lims_employee_data->image);
         }
 
         return 'Employee deleted successfully!';
     }
 
-
     public function destroy($id)
     {
         $lims_employee_data = Employee::find($id);
-        if($lims_employee_data->user_id){
-            $lims_user_data = User::find($lims_employee_data->user_id);
-            $lims_user_data->is_deleted = true;
-            $lims_user_data->save();
+        if (!$lims_employee_data) {
+            return redirect('employees')->with('not_permitted', __('db.Employee not found'));
         }
 
-        $this->fileDelete(public_path('images/employee/'), $lims_employee_data->image);
+        $this->permanentlyDeleteEmployee($lims_employee_data);
 
-        // if($lims_employee_data->image && !config('database.connections.saleprosaas_landlord')) {
-        //     unlink('images/employee/'.$lims_employee_data->image);
-        // }
-        // elseif($lims_employee_data->image) {
-        //     unlink('images/employee/'.$lims_employee_data->image);
-        // }
+        return redirect('employees')->with('message', __('db.Employee deleted successfully'));
+    }
 
-        $lims_employee_data->is_active = false;
-        $lims_employee_data->save();
-        return redirect('employees')->with('not_permitted', __('db.Employee deleted successfully'));
+    /**
+     * Remove employee row and linked login user from the database (no soft-delete).
+     */
+    protected function permanentlyDeleteEmployee(Employee $employee): void
+    {
+        if ($employee->user_id) {
+            User::where('id', $employee->user_id)->delete();
+        }
+
+        $this->fileDelete(public_path('images/employee/'), $employee->image);
+        $employee->delete();
+    }
+
+    protected function resolveEmployeeName(array $data): string
+    {
+        if (!empty($data['employee_name'])) {
+            return trim((string) $data['employee_name']);
+        }
+
+        if (!empty($data['username'])) {
+            return trim((string) ($data['name'] ?? ''));
+        }
+
+        return trim((string) ($data['employee_name'] ?? $data['name'] ?? ''));
+    }
+
+    protected function resolveLoginUsername(array $data): string
+    {
+        if (!empty($data['username'])) {
+            return trim((string) $data['username']);
+        }
+
+        if (!empty($data['employee_name']) && !empty($data['name'])) {
+            return trim((string) $data['name']);
+        }
+
+        return trim((string) ($data['name'] ?? ''));
     }
 }

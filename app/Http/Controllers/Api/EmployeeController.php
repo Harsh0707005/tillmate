@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Employee;
+use App\Models\User;
 use App\Models\Department;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -419,10 +420,17 @@ class EmployeeController extends Controller
                 ], 403);
             }
 
-            $employee = Employee::where('is_active', true)->findOrFail($id);
+            $employee = Employee::findOrFail($id);
 
-            // Soft delete by setting is_active to false
-            $employee->update(['is_active' => false]);
+            if ($employee->user_id) {
+                User::where('id', $employee->user_id)->delete();
+            }
+
+            if ($employee->image && File::exists(public_path('images/employee/' . $employee->image))) {
+                File::delete(public_path('images/employee/' . $employee->image));
+            }
+
+            $employee->delete();
 
             return response()->json([
                 'success' => true,

@@ -6231,11 +6231,15 @@
         var return_qty = asProductLineArray(productData[8]);
         var is_delivered = asProductLineArray(productData[9]);
         var toppings = asProductLineArray(productData[10]);
+        var line_notes = asProductLineArray(productData[11]);
         var rowsHtml = '';
         var total_qty = 0;
 
         for (var index = 0; index < name_code.length; index++) {
             var productLabel = name_code[index] || '';
+            if (line_notes[index]) {
+                productLabel += '<br><span class="text-muted"><strong>{{ __("db.Note") }}:</strong> ' + $('<div>').text(line_notes[index]).html() + '</span>';
+            }
             if (toppings[index]) {
                 try {
                     var toppingData = JSON.parse(toppings[index]);

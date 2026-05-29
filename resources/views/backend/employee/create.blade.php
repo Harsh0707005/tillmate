@@ -64,11 +64,15 @@
                                 </div>
                             </div>
                             <div class="col-md-6">
+                                {{-- Login account is always created for new employees
                                 <div class="form-group mt-4">
                                     <label>{{__('db.Add User')}}</label>
                                     <input type="checkbox" name="user" checked value="1" />
                                 </div>
+                                --}}
+                                <input type="hidden" name="user" value="1">
                                 <div id="user-input" class="mt-4">
+                                    <h5 class="mb-3">Login account *</h5>
                                     <div class="form-group">
                                         <label>Username *</label>
                                         <input type="text" name="name" required class="form-control">
@@ -84,7 +88,7 @@
                                     </div>
                                     <div class="form-group">
                                         <label>{{__('db.Role')}} *</label>
-                                        <select name="role_id" class="selectpicker form-control">
+                                        <select name="role_id" class="selectpicker form-control" required>
                                             @foreach($lims_role_list as $role)
                                             <option value="{{$role->id}}">{{$role->name}}</option>
                                             @endforeach
@@ -153,22 +157,11 @@
     $('#warehouse').hide();
     $('#biller').hide();
 
-    $('input[name="user"]').on('change', function() {
-        if ($(this).is(':checked')) {
-            $('#user-input').show(400);
-            $('input[name="name"]').prop('required',true);
-            $('input[name="password"]').prop('required',true);
-            $('select[name="role_id"]').prop('required',true);
-        }
-        else{
-            $('#user-input').hide(400);
-            $('input[name="name"]').prop('required',false);
-            $('input[name="password"]').prop('required',false);
-            $('select[name="role_id"]').prop('required',false);
-            $('select[name="warehouse_id"]').prop('required',false);
-            $('select[name="biller_id"]').prop('required',false);
-        }
-    });
+    // Login account fields are always required
+    $('#user-input').show();
+    $('input[name="name"]').prop('required', true);
+    $('input[name="password"]').prop('required', true);
+    $('select[name="role_id"]').prop('required', true);
 
     $('select[name="role_id"]').on('change', function() {
         if($(this).val() > 2){

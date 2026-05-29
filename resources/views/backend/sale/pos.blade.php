@@ -2577,6 +2577,18 @@
         height: 16px;
         flex-shrink: 0;
     }
+    .pos-cart-item-note-display {
+        align-self: stretch;
+        color: var(--Greyscale-600, #4B5563);
+        font-family: Geist, sans-serif;
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: -0.11px;
+        margin-top: 2px;
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
     .pos-cart-item-price {
         display: flex;
         padding: 12px 16px;
@@ -6299,7 +6311,14 @@ body, html {
                             </div>
                             <div class="modal-body" style="display: flex; padding: 24px; flex-direction: column; align-items: flex-start; gap: 16px; align-self: stretch;">
                                 <form style="width: 100%;">
-                                    <div class="modal-element" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; width: 100%; align-items: start;">
+                                    <div id="edit-modal-note-fields" style="width: 100%; display: none;">
+                                        <div class="form-group" style="display: flex; flex-direction: column; gap: 8px; width: 100%; margin: 0;">
+                                            <label style="color: var(--Greyscale-600, #4B5563); font-size: 14px; margin: 0;">{{ __('db.Note') }}</label>
+                                            <textarea name="edit_product_note" id="edit_product_note" rows="5" class="form-control" placeholder="Add a note for this item..." style="width: 100%; padding: 12px 16px; border-radius: 8px; border: 1px solid var(--Greyscale-200, #E5E7EB); font-size: 14px; resize: vertical; min-height: 120px;"></textarea>
+                                        </div>
+                                    </div>
+                                    {{-- Price/qty/discount fields (hidden when adding item note from cart) --}}
+                                    <div id="edit-modal-price-fields" class="modal-element" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; width: 100%; align-items: start;">
                                         <div class="form-group" style="display: flex; flex-direction: column; gap: 8px; width: fit-content; min-width: 120px;">
                                             <label style="color: var(--Greyscale-600, #4B5563); font-size: 14px; margin: 0;">{{__('db.Quantity')}}</label>
                                             <input type="text" name="edit_qty" class="form-control numkey" style="width: 100%; min-width: 100px; padding: 12px 16px; border-radius: 8px; border: 1px solid var(--Greyscale-200, #E5E7EB); font-size: 16px;">
@@ -6345,6 +6364,7 @@ body, html {
                                             <p id="product-cost" style="color: var(--Greyscale-700, #374151); font-size: 14px; margin: 0; padding: 0;"></p>
                                         </div>
                                     </div>
+                                    {{-- end edit-modal-price-fields --}}
                                 </form>
                             </div>
                             <div class="modal-footer" style="display: flex; padding: 16px 24px 24px 24px; justify-content: flex-end; align-items: center; gap: 12px; align-self: stretch; border-top: 1px solid var(--Greyscale-100, #E5E7EB);">
@@ -9657,6 +9677,7 @@ $(document).ready(function(){
         cols += '<input type="hidden" class="sale-unit-operator" value="'+data[7]+'" />';
         cols += '<input type="hidden" class="sale-unit-operation-value" value="'+data[8]+'" />';
         cols += '<input type="hidden" class="subtotal-value" name="subtotal[]" />';
+        cols += '<input type="hidden" class="product-line-note" name="product_note[]" value="" />';
         if(data[18])
             cols += '<input type="hidden" class="imei-number" name="imei_number[]" value="'+data[18]+'" />';
         else
@@ -10732,11 +10753,23 @@ $(document).ready(function(){
             var total_qty = 0;
             var newBody = $("<tbody>");
 
+            var line_notes = data[11] || [];
+            if (line_notes && typeof line_notes === 'object' && !Array.isArray(line_notes)) {
+                line_notes = Object.keys(line_notes).sort(function(a, b) {
+                    return Number(a) - Number(b);
+                }).map(function(key) {
+                    return line_notes[key];
+                });
+            }
+
             $.each(name_code, function(index){
                 var newRow = $("<tr>");
                 var cols = '';
                 cols += '<td><strong>' + (index+1) + '</strong></td>';
                 cols += '<td>' + name_code[index];
+                if (line_notes[index]) {
+                    cols += '<br><span class="text-muted"><strong>{{ __("db.Note") }}:</strong> ' + $('<div>').text(line_notes[index]).html() + '</span>';
+                }
 
                 // Append topping names if toppings[index] exists
                 if (toppings[index]) {
@@ -11125,14 +11158,42 @@ $(document).ready(function(){
         });
     });
 
-    //Edit product
+    window.posItemNoteOnly = false;
+
+    function setEditModalMode(noteOnly) {
+        window.posItemNoteOnly = !!noteOnly;
+        if (noteOnly) {
+            $('#edit-modal-price-fields').hide();
+            $('#edit-modal-note-fields').show();
+            $('#editModal .modal-footer button[name="update_btn"]').text('{{ __('db.Save') }}');
+        } else {
+            $('#edit-modal-price-fields').show();
+            $('#edit-modal-note-fields').hide();
+            $('#editModal .modal-footer button[name="update_btn"]').text('{{ __('db.update') }}');
+        }
+    }
+
+    //Edit product (full edit: qty, price, discount, etc.)
     $("table.order-list").on("click", ".edit-product", function() {
         rowindex = $(this).closest('tr').index();
+        setEditModalMode(false);
         edit();
     });
 
     //Update product
     $('button[name="update_btn"]').on("click", function() {
+        if (window.posItemNoteOnly) {
+            var note = ($('textarea[name="edit_product_note"]').val() || '').trim();
+            $('table.order-list tbody tr:nth-child(' + (rowindex + 1) + ')').find('.product-line-note').val(note);
+            window.posItemNoteOnly = false;
+            setEditModalMode(false);
+            $('#editModal').modal('hide');
+            if (typeof updateModernCartDisplay === 'function') {
+                updateModernCartDisplay();
+            }
+            return;
+        }
+
         // console.log('hi');
         if(is_imei[rowindex]) {
             var imeiNumbers = '';
@@ -11823,6 +11884,17 @@ $(document).ready(function(){
     }
 
     function edit(){
+        if (window.posItemNoteOnly) {
+            $(".imei-section").remove();
+            var row_product_name_code = $('table.order-list tbody tr:nth-child(' + (rowindex + 1) + ')').find('td:nth-child(1) > strong:nth-child(1)').text().replace(/\s*$/,'').trim();
+            $('#modal_header').text(row_product_name_code ? ('{{ __('db.Note') }} — ' + row_product_name_code) : '{{ __('db.Note') }}');
+            var note = $('table.order-list tbody tr:nth-child(' + (rowindex + 1) + ')').find('.product-line-note').val() || '';
+            $('textarea[name="edit_product_note"]').val(note);
+            setEditModalMode(true);
+            return;
+        }
+
+        setEditModalMode(false);
         $(".imei-section").remove();
         if(is_imei[rowindex]) {
 
@@ -14328,17 +14400,23 @@ $(document).ready(function() {
             var itemMarkup = (window.item_markups && window.item_markups[rowIndex]) || 0;
             var markupClass = itemMarkup > 0 ? 'pos-cart-item-markup add-markup-btn has-markup' : 'pos-cart-item-markup add-markup-btn';
             var markupText = itemMarkup > 0 ? 'Markup: $' + itemMarkup.toFixed(2) : 'Add Markup';
+            var lineNote = ($row.find('.product-line-note').val() || '').trim();
+            var noteLabel = lineNote ? 'Edit Note' : 'Add Note';
+            var noteBlock = lineNote
+                ? '<div class="pos-cart-item-note-display">' + escapeHtml(lineNote) + '</div>'
+                : '';
 
             var cartItemHtml = '<div class="pos-cart-item pos-cart-item-modern">' +
                 '<div class="pos-cart-item-info">' +
                     '<div class="pos-cart-item-name">' + escapeHtml(productName) + '</div>' +
                     (stock ? '<div class="pos-cart-item-stock">Stock: ' + escapeHtml(stock) + '</div>' : '') +
+                    noteBlock +
                     '<div class="pos-cart-item-note" data-row="' + rowIndex + '">' +
                         '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">' +
                             '<path d="M3.33337 8H12.6667" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
                             '<path d="M8.00012 3.3335V12.6668" stroke="#2D71F8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
                         '</svg>' +
-                        '<span>Add Note</span>' +
+                        '<span>' + noteLabel + '</span>' +
                     '</div>' +
                 '</div>' +
                 '<div style="display: flex; align-items: center; flex: 0 0 auto;">' +
@@ -14646,7 +14724,7 @@ $(document).ready(function() {
         deleteCartRow($row);
     });
 
-    // ========== Add Note (opens edit modal for this line) ==========
+    // ========== Add Note (note-only modal for this line) ==========
     $(document).on('mousedown touchstart', '.pos-cart-item-note', function(e) {
         e.preventDefault();
         e.stopPropagation();
@@ -14655,7 +14733,15 @@ $(document).ready(function() {
         var $row = findCartRow(this);
         if (!$row) return;
 
-        $row.find('.edit-product').trigger('click');
+        rowindex = $row.index();
+        setEditModalMode(true);
+        edit();
+        $('#editModal').modal('show');
+    });
+
+    $('#editModal').on('hidden.bs.modal', function() {
+        window.posItemNoteOnly = false;
+        setEditModalMode(false);
     });
 
     // ========== Markup Functionality ==========

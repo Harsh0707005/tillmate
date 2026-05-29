@@ -602,7 +602,7 @@
                     </div>
                 </div>
                 
-                <!-- Create Account Toggle Section -->
+                {{-- Create account is always required for new employees (toggle hidden)
                 <div class="employee-create-account-section">
                     <div class="employee-create-account-toggle-container">
                         <label class="employee-create-account-toggle">
@@ -614,22 +614,24 @@
                         </div>
                     </div>
                 </div>
-                
-                <!-- Account Creation Fields Section -->
-                <div class="employee-account-fields-section" id="employee-account-fields" style="display: none;">
+                --}}
+                <input type="hidden" name="create_account" value="1">
+
+                <!-- Login account (required) -->
+                <div class="employee-account-fields-section" id="employee-account-fields">
                     <div class="edit-modal-form-row">
                         <div class="col-md-4 form-group">
                             <label class="employee-username-label">Username *</label>
-                            <input type="text" name="username" id="employee-username" class="form-control employee-username-input" placeholder="Enter username">
+                            <input type="text" name="username" id="employee-username" class="form-control employee-username-input" placeholder="Enter username" required>
                         </div>
                         <div class="col-md-4 form-group">
                             <label class="employee-password-label">Password *</label>
-                            <input type="password" name="password" id="employee-password" class="form-control employee-password-input" placeholder="Enter password">
+                            <input type="password" name="password" id="employee-password" class="form-control employee-password-input" placeholder="Enter password" required minlength="6">
                         </div>
                         <div class="col-md-4 form-group">
                             <label class="employee-role-label">Role *</label>
                             <div class="employee-role-wrapper">
-                                <select class="form-control selectpicker employee-role-select" name="role_id" id="employee-role" data-live-search="true" data-live-search-style="begins" title="Select role">
+                                <select class="form-control selectpicker employee-role-select" name="role_id" id="employee-role" required data-live-search="true" data-live-search-style="begins" title="Select role">
                                     @if(isset($lims_role_list))
                                         @foreach($lims_role_list as $role)
                                         <option value="{{$role->id}}">{{$role->name}}</option>
@@ -778,30 +780,24 @@
                 </div>
             </div>
 
-            <!-- Create Account Toggle Section -->
+            {{-- Create account is always required (toggle hidden)
             <div class="employee-form-section employee-create-account-section-mobile">
-                <div class="employee-create-account-toggle-mobile">
-                    <label class="employee-create-account-switch-mobile">
-                        <input type="checkbox" name="create_account" id="employee-create-account-checkbox-mobile" class="employee-create-account-checkbox">
-                        <span class="employee-create-account-slider-mobile"></span>
-                    </label>
-                    <div class="employee-create-account-text-mobile">
-                        <span class="employee-create-account-label-mobile">Create Account</span>
-                        <span class="employee-create-account-desc-mobile">Allow employee to access the system</span>
-                    </div>
-                </div>
+                ...
             </div>
+            --}}
+            <input type="hidden" name="create_account" value="1">
 
-            <!-- Account Fields (Hidden by default) -->
-            <div id="employee-account-fields-mobile" class="employee-account-fields-mobile" style="display: none;">
+            <!-- Login account (required) -->
+            <div id="employee-account-fields-mobile" class="employee-account-fields-mobile">
+                <div class="employee-form-section-title">Login account</div>
                 <div class="employee-form-group">
                     <label for="employee-username-mobile">Username <span class="text-danger">*</span></label>
-                    <input type="text" name="username" class="form-control employee-username-input" id="employee-username-mobile" placeholder="Enter username">
+                    <input type="text" name="username" class="form-control employee-username-input" id="employee-username-mobile" placeholder="Enter username" required>
                 </div>
 
                 <div class="employee-form-group">
                     <label for="employee-password-mobile">Password <span class="text-danger">*</span></label>
-                    <input type="password" name="password" class="form-control employee-password-input" id="employee-password-mobile" placeholder="Enter password">
+                    <input type="password" name="password" class="form-control employee-password-input" id="employee-password-mobile" placeholder="Enter password" required minlength="6">
                 </div>
             </div>
         </div>
@@ -4273,46 +4269,28 @@
             $('#employee-modal-mobile').removeClass('show');
             $('body').removeClass('mobile-drawer-open');
             // Reset form
-            $('#employee-mobile-form')[0].reset();
-            $('#employee-create-account-checkbox-mobile').prop('checked', false);
-            $('#employee-account-fields-mobile').hide();
-            $('#employee-username-mobile').prop('required', false).val('');
-            $('#employee-password-mobile').prop('required', false).val('');
-            // Reset selectpickers
-            $('#employee-modal-mobile .employee-department-select, #employee-modal-mobile .employee-country-select, #employee-modal-mobile .employee-state-select, #employee-modal-mobile .employee-city-select, #employee-modal-mobile .employee-role-select').selectpicker('val', '');
+            resetEmployeeMobileForm();
         });
 
         // Close drawer when clicking overlay
         $('#employee-modal-mobile .mobile-bottom-sheet-overlay').on('click', function() {
             $('#employee-modal-mobile').removeClass('show');
             $('body').removeClass('mobile-drawer-open');
-            // Reset form
+            resetEmployeeMobileForm();
+        });
+
+        function resetEmployeeMobileForm() {
             $('#employee-mobile-form')[0].reset();
-            $('#employee-create-account-checkbox-mobile').prop('checked', false);
-            $('#employee-account-fields-mobile').hide();
-            $('#employee-username-mobile').prop('required', false).val('');
-            $('#employee-password-mobile').prop('required', false).val('');
-            // Reset selectpickers
+            $('#employee-account-fields-mobile').show();
+            $('#employee-username-mobile, #employee-password-mobile').prop('required', true);
             $('#employee-modal-mobile .employee-department-select, #employee-modal-mobile .employee-country-select, #employee-modal-mobile .employee-state-select, #employee-modal-mobile .employee-city-select, #employee-modal-mobile .employee-role-select').selectpicker('val', '');
-        });
+        }
 
-        // Create Account Toggle functionality for Mobile Drawer
-        $('#employee-create-account-checkbox-mobile').on('change', function() {
-            var isChecked = $(this).is(':checked');
-            var $accountFields = $('#employee-account-fields-mobile');
-            var $username = $('#employee-username-mobile');
-            var $password = $('#employee-password-mobile');
-
-            if (isChecked) {
-                $accountFields.slideDown(300);
-                $username.prop('required', true);
-                $password.prop('required', true);
-            } else {
-                $accountFields.slideUp(300);
-                $username.prop('required', false).val('');
-                $password.prop('required', false).val('');
-            }
-        });
+        function requireEmployeeAccountFields() {
+            $('#employee-account-fields, #employee-account-fields-mobile').show();
+            $('#employee-username, #employee-password, #employee-username-mobile, #employee-password-mobile').prop('required', true);
+            $('#employee-role').prop('required', true);
+        }
 
         // Mobile drawer form submission
         $('#employee-mobile-form').on('submit', function(e) {
@@ -4334,13 +4312,7 @@
                         $('#employee-modal-mobile').removeClass('show');
                         $('body').removeClass('mobile-drawer-open');
                         // Reset form
-                        $('#employee-mobile-form')[0].reset();
-                        $('#employee-create-account-checkbox-mobile').prop('checked', false);
-                        $('#employee-account-fields-mobile').hide();
-                        $('#employee-username-mobile').prop('required', false).val('');
-                        $('#employee-password-mobile').prop('required', false).val('');
-                        // Reset selectpickers
-                        $('#employee-modal-mobile .employee-department-select, #employee-modal-mobile .employee-country-select, #employee-modal-mobile .employee-state-select, #employee-modal-mobile .employee-city-select, #employee-modal-mobile .employee-role-select').selectpicker('val', '');
+                        resetEmployeeMobileForm();
                         // Refresh page to show new employee
                         location.reload();
                     }
@@ -4494,12 +4466,17 @@
         // Remove blur backdrop class when employee modal closes
         $('#employee-modal').on('hidden.bs.modal', function() {
             $('.modal-backdrop').removeClass('employee-modal-backdrop');
-            // Reset create account toggle
-            $('#employee-create-account-checkbox').prop('checked', false);
-            $('#employee-account-fields').hide();
-            $('#employee-username').prop('required', false).val('');
-            $('#employee-password').prop('required', false).val('');
-            $('#employee-role').prop('required', false).val('').selectpicker('refresh');
+            requireEmployeeAccountFields();
+        });
+
+        $('#employee-modal').on('shown.bs.modal', function() {
+            requireEmployeeAccountFields();
+        });
+
+        $('#employee-modal-mobile').on('transitionend', function() {
+            if ($(this).hasClass('show')) {
+                requireEmployeeAccountFields();
+            }
         });
 
         // Edit Modal backdrop blur
@@ -4567,26 +4544,7 @@
             }
         });
 
-        // Create Account Toggle functionality for Add Employee Modal
-        $('#employee-create-account-checkbox').on('change', function() {
-            var isChecked = $(this).is(':checked');
-            var $accountFields = $('#employee-account-fields');
-            var $username = $('#employee-username');
-            var $password = $('#employee-password');
-            var $role = $('#employee-role');
-            
-            if (isChecked) {
-                $accountFields.slideDown(300);
-                $username.prop('required', true);
-                $password.prop('required', true);
-                $role.prop('required', true);
-            } else {
-                $accountFields.slideUp(300);
-                $username.prop('required', false).val('');
-                $password.prop('required', false).val('');
-                $role.prop('required', false).val('').selectpicker('refresh');
-            }
-        });
+        requireEmployeeAccountFields();
 
         // Create Account Toggle functionality for Edit Employee Modal
         $('#edit-employee-create-account-checkbox').on('change', function() {
