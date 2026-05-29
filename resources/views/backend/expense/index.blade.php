@@ -3659,40 +3659,6 @@
             }
         });
 
-        // Action Menu Dropdown Toggle
-        $(document).on('click', '.expense-action-menu-btn', function(e) {
-            e.stopPropagation();
-            var $btn = $(this);
-            var $menu = $btn.siblings('.expense-action-menu-dropdown');
-            var $container = $btn.closest('.expense-action-menu-container');
-            
-            // Close all other menus
-            $('.expense-action-menu-dropdown').not($menu).removeClass('show');
-            
-            // Calculate position for fixed positioning
-            var btnOffset = $btn.offset();
-            var btnHeight = $btn.outerHeight();
-            
-            // Position dropdown absolutely relative to viewport
-            $menu.css({
-                'position': 'fixed',
-                'top': (btnOffset.top + btnHeight + 4) + 'px',
-                'right': ($(window).width() - btnOffset.left - $btn.outerWidth()) + 'px',
-                'left': 'auto',
-                'bottom': 'auto'
-            });
-            
-            // Toggle current menu
-            $menu.toggleClass('show');
-        });
-
-        // Close action menu when clicking outside
-        $(document).on('click', function(e) {
-            if (!$(e.target).closest('.expense-action-menu-container').length) {
-                $('.expense-action-menu-dropdown').removeClass('show');
-            }
-        });
-
         // Edit Expense Action
         $(document).on('click', '.expense-action-edit', function(e) {
             e.stopPropagation();
@@ -3811,38 +3777,6 @@
                 
                 $('#editModal').modal('show');
             });
-        });
-
-        // Expense Category Action Menu Dropdown Toggle
-        $(document).on('click', '.expense-category-action-btn', function(e) {
-            e.stopPropagation();
-            var $btn = $(this);
-            var $menu = $btn.siblings('.expense-category-action-dropdown');
-            
-            // Close all other menus
-            $('.expense-category-action-dropdown').not($menu).removeClass('show');
-            
-            // Calculate position for fixed positioning
-            var btnOffset = $btn.offset();
-            var btnHeight = $btn.outerHeight();
-            
-            // Position dropdown absolutely relative to viewport
-            $menu.css({
-                'position': 'fixed',
-                'top': (btnOffset.top + btnHeight + 8) + 'px',
-                'left': (btnOffset.left - 170) + 'px',
-                'z-index': '99999'
-            });
-            
-            // Toggle menu
-            $menu.toggleClass('show');
-        });
-
-        // Close Expense Category menus when clicking outside
-        $(document).on('click', function(e) {
-            if (!$(e.target).closest('.expense-category-action-menu-container').length) {
-                $('.expense-category-action-dropdown').removeClass('show');
-            }
         });
 
         // Edit Expense Category Action

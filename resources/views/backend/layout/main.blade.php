@@ -84,6 +84,7 @@
 
   <link rel="stylesheet" href="<?php echo asset('css/style.default.css') ?>" id="theme-stylesheet" type="text/css">
   <link rel="stylesheet" href="<?php echo asset('css/dropzone.css') ?>">
+  <link rel="stylesheet" href="<?php echo asset('css/table-action-menu.css') ?>">
   <!-- Custom stylesheet - for your changes-->
   <link rel="stylesheet" href="<?php echo asset('css/custom-' . $general_setting->theme) ?>" type="text/css" id="custom-style">
 
@@ -2213,6 +2214,7 @@
   @else
   <script type="text/javascript" src="<?php echo asset('js/front.js') ?>"></script>
   @endif
+  <script type="text/javascript" src="<?php echo asset('js/table-action-menu.js') ?>"></script>
 
   @if(Route::current()->getName() != '/')
   <script type="text/javascript" src="<?php echo asset('vendor/daterange/js/moment.min.js') ?>"></script>
@@ -2269,6 +2271,7 @@
   @else
   <script type="text/javascript" src="<?php echo asset('../../js/front.js') ?>"></script>
   @endif
+  <script type="text/javascript" src="<?php echo asset('../../js/table-action-menu.js') ?>"></script>
 
   @if(Route::current()->getName() != '/')
   <script type="text/javascript" src="<?php echo asset('../../vendor/daterange/js/moment.min.js') ?>"></script>

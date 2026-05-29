@@ -1952,37 +1952,6 @@ $(document).ready(function() {
         $('.modal-backdrop').removeClass('department-modal-backdrop');
     });
 
-    // Action Menu Dropdown Toggle
-    $(document).on('click', '.department-action-menu-btn', function(e) {
-        e.stopPropagation();
-        var $btn = $(this);
-        var $menu = $btn.siblings('.department-action-menu-dropdown');
-        var $card = $btn.closest('.department-card');
-
-        // Close all other menus
-        $('.department-action-menu-dropdown').not($menu).removeClass('show');
-        $('.department-card').not($card).removeClass('active-menu');
-
-        // Toggle current menu
-        $menu.toggleClass('show');
-        
-        if ($menu.hasClass('show')) {
-            $card.addClass('active-menu');
-        } else {
-            $card.removeClass('active-menu');
-        }
-    });
-    
-    // Close action menu when clicking outside
-    $(document).on('click', function(e) {
-        if (!$(e.target).closest('.department-action-menu-container').length) {
-            $('.department-action-menu-dropdown').removeClass('show');
-            $('.department-card').removeClass('active-menu');
-        }
-    });
-    
-
-    
     // Edit Department Action
     $(document).on('click', '.department-action-edit', function(e) {
         e.stopPropagation();
@@ -1990,8 +1959,9 @@ $(document).ready(function() {
         var departmentName = $(this).data('department-name');
 
         // Close menu
-        $(this).closest('.department-action-menu-dropdown').removeClass('show');
-        $('.department-card').removeClass('active-menu');
+        if (window.TableActionMenu) {
+            window.TableActionMenu.closeAll();
+        }
 
         // Check if mobile view
         if ($(window).width() <= 768) {
@@ -2034,8 +2004,9 @@ $(document).ready(function() {
         var employeeCount = $(this).data('employee-count') || 0;
 
         // Close menu
-        $(this).closest('.department-action-menu-dropdown').removeClass('show');
-        $('.department-card').removeClass('active-menu');
+        if (window.TableActionMenu) {
+            window.TableActionMenu.closeAll();
+        }
 
         // Check if mobile view
         if ($(window).width() <= 768) {

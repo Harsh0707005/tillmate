@@ -825,35 +825,6 @@
             }
         });
 
-        // Action Menu Dropdown Toggle
-        $(document).on('click', '.coupon-action-menu-btn', function(e) {
-            e.stopPropagation();
-            var $btn = $(this);
-            var $menu = $btn.siblings('.coupon-action-menu-dropdown');
-            
-            $('.coupon-action-menu-dropdown').not($menu).removeClass('show');
-            
-            var btnOffset = $btn.offset();
-            var btnHeight = $btn.outerHeight();
-            
-            $menu.css({
-                'position': 'fixed',
-                'top': (btnOffset.top + btnHeight + 4) + 'px',
-                'right': ($(window).width() - btnOffset.left - $btn.outerWidth()) + 'px',
-                'left': 'auto',
-                'bottom': 'auto'
-            });
-            
-            $menu.toggleClass('show');
-        });
-
-        // Close action menu when clicking outside
-        $(document).on('click', function(e) {
-            if (!$(e.target).closest('.coupon-action-menu-container').length) {
-                $('.coupon-action-menu-dropdown').removeClass('show');
-            }
-        });
-
         // Edit Coupon Action
         $(document).on('click', '.coupon-action-edit', function(e) {
             e.stopPropagation();

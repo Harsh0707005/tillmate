@@ -3437,35 +3437,6 @@
             $('#payroll-show-row-dropdown').removeClass('show');
             $('#payroll-export-dropdown').removeClass('show');
         }
-        if (!$(e.target).closest('.payroll-action-menu-container').length) {
-            $('.payroll-action-menu-dropdown').removeClass('show');
-        }
-    });
-
-    // Action Menu
-    $(document).on('click', '.payroll-action-menu-btn', function(e) {
-        e.stopPropagation();
-        var $btn = $(this);
-        var $menu = $btn.siblings('.payroll-action-menu-dropdown');
-        
-        // Close all other menus
-        $('.payroll-action-menu-dropdown').not($menu).removeClass('show');
-        
-        // Calculate position for fixed positioning
-        var btnOffset = $btn.offset();
-        var btnHeight = $btn.outerHeight();
-        
-        // Position dropdown absolutely relative to viewport
-        $menu.css({
-            'position': 'fixed',
-            'top': (btnOffset.top + btnHeight + 4) + 'px',
-            'right': ($(window).width() - btnOffset.left - $btn.outerWidth()) + 'px',
-            'left': 'auto',
-            'bottom': 'auto'
-        });
-        
-        // Toggle current menu
-        $menu.toggleClass('show');
     });
 
     // Edit Payroll Action

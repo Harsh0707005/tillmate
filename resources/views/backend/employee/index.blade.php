@@ -1834,13 +1834,6 @@
         accent-color: #2d71f8;
     }
 
-    /* Employee Action Menu Container */
-    .employee-action-menu-container {
-        position: relative;
-        display: inline-block;
-        z-index: 1;
-    }
-
     /* Action Menu Button (Three Dots) */
     .employee-action-menu-btn {
         display: flex;
@@ -1879,7 +1872,7 @@
         border: 1px solid var(--Greyscale-100, #E5E7EB);
         background: var(--Greyscale-0, #FFF);
         box-shadow: 0 8px 24px 0 rgba(149, 157, 165, 0.20);
-        z-index: 99999;
+        z-index: 102;
     }
 
     .employee-action-menu-dropdown.show {
@@ -4847,58 +4840,6 @@
             }
         });
 
-        // Action Menu Dropdown Toggle
-        $(document).on('click', '.employee-action-menu-btn', function(e) {
-            e.stopPropagation();
-            var $btn = $(this);
-            var $menu = $btn.siblings('.employee-action-menu-dropdown');
-            var $container = $btn.closest('.employee-action-menu-container');
-            
-            // Close all other menus
-            $('.employee-action-menu-dropdown').not($menu).removeClass('show');
-            
-            // Calculate position for fixed positioning
-            var btnOffset = $btn.offset();
-            var btnHeight = $btn.outerHeight();
-            var btnWidth = $btn.outerWidth();
-            var menuWidth = 202; // Fixed width from CSS
-            
-            // Position dropdown below the button, aligned to the right edge
-            var leftPos = btnOffset.left + btnWidth - menuWidth;
-            // Ensure dropdown doesn't go off-screen
-            if (leftPos < 10) {
-                leftPos = 10;
-            }
-            
-            // Position dropdown absolutely relative to viewport
-            $menu.css({
-                'position': 'fixed',
-                'top': (btnOffset.top + btnHeight + 4) + 'px',
-                'left': leftPos + 'px',
-                'right': 'auto',
-                'bottom': 'auto'
-            });
-            
-            // Toggle current menu
-            $menu.toggleClass('show');
-        });
-
-        // Close action menu when clicking outside
-        $(document).on('click', function(e) {
-            // Don't close if clicking on an option (handled by option's own click handler)
-            if ($(e.target).closest('.employee-action-menu-option').length) {
-                return;
-            }
-            // Don't close if clicking on the button (handled by button's own click handler)
-            if ($(e.target).closest('.employee-action-menu-btn').length) {
-                return;
-            }
-            // Close if clicking outside the container
-            if (!$(e.target).closest('.employee-action-menu-container').length) {
-                $('.employee-action-menu-dropdown').removeClass('show');
-            }
-        });
-
         // Edit Employee Action
         $(document).on('click', '.employee-action-edit', function(e) {
             e.preventDefault();
@@ -4906,7 +4847,9 @@
             var employeeId = $(this).data('employee-id');
             
             // Close menu
-            $(this).closest('.employee-action-menu-dropdown').removeClass('show');
+            if (window.TableActionMenu) {
+                window.TableActionMenu.closeAll();
+            }
             
             // Check if mobile view
             if ($(window).width() <= 768) {
@@ -4982,7 +4925,9 @@
             var employeeDepartment = $(this).data('employee-department');
             
             // Close menu
-            $(this).closest('.employee-action-menu-dropdown').removeClass('show');
+            if (window.TableActionMenu) {
+                window.TableActionMenu.closeAll();
+            }
             
             // Check if mobile view
             if ($(window).width() <= 768) {

@@ -1,0 +1,29 @@
+[class*="-action-menu-container"],
+[class*="-category-action-menu-container"] {
+    position: relative;
+    display: inline-block;
+    z-index: 1;
+}
+
+[class*="-action-menu-container"].is-open,
+[class*="-category-action-menu-container"].is-open {
+    z-index: 101;
+}
+
+[class*="-action-menu-dropdown"],
+[class*="-category-action-dropdown"] {
+    z-index: 102;
+}
+
+table tbody tr,
+.modern-table tbody tr {
+    position: relative;
+    z-index: 0;
+}
+
+table tbody tr.action-menu-open,
+.modern-table tbody tr.action-menu-open,
+.department-card.action-menu-open,
+.invoice-template-card.action-menu-open {
+    z-index: 100;
+}

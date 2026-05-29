@@ -4013,35 +4013,6 @@
             }
         });
         
-        // Action Menu Dropdown Toggle
-        $(document).on('click', '.supplier-action-menu-btn', function(e) {
-            e.stopPropagation();
-            var $btn = $(this);
-            var $menu = $btn.siblings('.supplier-action-menu-dropdown');
-            
-            $('.supplier-action-menu-dropdown').not($menu).removeClass('show');
-            
-            var btnOffset = $btn.offset();
-            var btnHeight = $btn.outerHeight();
-            
-            $menu.css({
-                'position': 'fixed',
-                'top': (btnOffset.top + btnHeight + 4) + 'px',
-                'right': ($(window).width() - btnOffset.left - $btn.outerWidth()) + 'px',
-                'left': 'auto',
-                'bottom': 'auto'
-            });
-            
-            $menu.toggleClass('show');
-        });
-        
-        // Close action menu when clicking outside
-        $(document).on('click', function(e) {
-            if (!$(e.target).closest('.supplier-action-menu-container').length) {
-                $('.supplier-action-menu-dropdown').removeClass('show');
-            }
-        });
-        
         // Edit Supplier Action
         $(document).on('click', '.supplier-action-edit', function(e) {
             e.stopPropagation();

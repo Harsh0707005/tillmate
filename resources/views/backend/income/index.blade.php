@@ -1218,40 +1218,6 @@
             }
         });
 
-        // Action Menu Dropdown Toggle
-        $(document).on('click', '.income-action-menu-btn', function(e) {
-            e.stopPropagation();
-            var $btn = $(this);
-            var $menu = $btn.siblings('.income-action-menu-dropdown');
-            var $container = $btn.closest('.income-action-menu-container');
-            
-            // Close all other menus
-            $('.income-action-menu-dropdown').not($menu).removeClass('show');
-            
-            // Calculate position for fixed positioning
-            var btnOffset = $btn.offset();
-            var btnHeight = $btn.outerHeight();
-            
-            // Position dropdown absolutely relative to viewport
-            $menu.css({
-                'position': 'fixed',
-                'top': (btnOffset.top + btnHeight + 4) + 'px',
-                'right': ($(window).width() - btnOffset.left - $btn.outerWidth()) + 'px',
-                'left': 'auto',
-                'bottom': 'auto'
-            });
-            
-            // Toggle current menu
-            $menu.toggleClass('show');
-        });
-
-        // Close action menu when clicking outside
-        $(document).on('click', function(e) {
-            if (!$(e.target).closest('.income-action-menu-container').length) {
-                $('.income-action-menu-dropdown').removeClass('show');
-            }
-        });
-
         // Edit Income Action
         $(document).on('click', '.income-action-edit', function(e) {
             e.stopPropagation();
@@ -1360,38 +1326,6 @@
                 $("#editModal textarea[name='note']").val(data['note']);
                 $('#editModal .selectpicker').selectpicker('refresh');
             });
-        });
-
-        // Income Category Action Menu Dropdown Toggle
-        $(document).on('click', '.income-category-action-btn', function(e) {
-            e.stopPropagation();
-            var $btn = $(this);
-            var $menu = $btn.siblings('.income-category-action-dropdown');
-            
-            // Close all other menus
-            $('.income-category-action-dropdown').not($menu).removeClass('show');
-            
-            // Calculate position for fixed positioning
-            var btnOffset = $btn.offset();
-            var btnHeight = $btn.outerHeight();
-            
-            // Position dropdown absolutely relative to viewport
-            $menu.css({
-                'position': 'fixed',
-                'top': (btnOffset.top + btnHeight + 8) + 'px',
-                'left': (btnOffset.left - 170) + 'px',
-                'z-index': '99999'
-            });
-            
-            // Toggle menu
-            $menu.toggleClass('show');
-        });
-
-        // Close Income Category menus when clicking outside
-        $(document).on('click', function(e) {
-            if (!$(e.target).closest('.income-category-action-menu-container').length) {
-                $('.income-category-action-dropdown').removeClass('show');
-            }
         });
 
         // Edit Income Category Action

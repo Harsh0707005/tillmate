@@ -3006,59 +3006,6 @@
         }
 
         $(document).ready(function() {
-            // Action Menu Dropdown Toggle
-            $(document).on('click', '.invoice-template-action-menu-btn', function(e) {
-                e.stopPropagation();
-                var $btn = $(this);
-                var $menu = $btn.siblings('.invoice-template-action-menu-dropdown');
-                var $card = $btn.closest('.invoice-template-card');
-                
-                // Close all other menus
-                $('.invoice-template-action-menu-dropdown').not($menu).removeClass('show');
-                
-                // Calculate position for fixed positioning
-                var btnOffset = $btn.offset();
-                var btnWidth = $btn.outerWidth();
-                var btnHeight = $btn.outerHeight();
-                var menuWidth = 202; // Fixed width from CSS
-                var scrollTop = $(window).scrollTop();
-                var scrollLeft = $(window).scrollLeft();
-                
-                // Align dropdown's right edge with button's right edge
-                // Calculate left position: button right edge - menu width
-                var leftPosition = btnOffset.left + btnWidth - menuWidth;
-                
-                // Ensure menu doesn't go off-screen on the left
-                var minLeft = scrollLeft + 10;
-                if (leftPosition < minLeft) {
-                    leftPosition = minLeft;
-                }
-                
-                // Position dropdown fixed relative to viewport, aligned with button
-                $menu.css({
-                    'position': 'fixed',
-                    'top': (btnOffset.top - scrollTop + btnHeight + 4) + 'px',
-                    'left': (leftPosition - scrollLeft) + 'px',
-                    'right': 'auto',
-                    'bottom': 'auto'
-                });
-                
-                // Toggle current menu
-                $menu.toggleClass('show');
-            });
-            
-            // Close action menu when clicking outside
-            $(document).on('click', function(e) {
-                if (!$(e.target).closest('.invoice-template-card').length) {
-                    $('.invoice-template-action-menu-dropdown').removeClass('show');
-                }
-            });
-            
-            // Close dropdown on scroll to prevent positioning issues
-            $(window).on('scroll', function() {
-                $('.invoice-template-action-menu-dropdown').removeClass('show');
-            });
-
             // Set Default Action
             $(document).on('click', '.invoice-template-action-set-default', function(e) {
                 e.stopPropagation();

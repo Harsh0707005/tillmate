@@ -935,36 +935,6 @@
         if (!$(e.target).closest('.category-export-container').length) {
             $('#category-export-dropdown').removeClass('show');
         }
-        if (!$(e.target).closest('.category-action-menu-container').length) {
-            $('.category-action-menu-dropdown').removeClass('show');
-        }
-    });
-
-    // Category Action Menu Dropdown Toggle
-    $(document).on('click', '.category-action-menu-btn', function(e) {
-        e.stopPropagation();
-        var $btn = $(this);
-        var $menu = $btn.siblings('.category-action-menu-dropdown');
-        var $container = $btn.closest('.category-action-menu-container');
-        
-        // Close all other menus
-        $('.category-action-menu-dropdown').not($menu).removeClass('show');
-        
-        // Calculate position for fixed positioning
-        var btnOffset = $btn.offset();
-        var btnHeight = $btn.outerHeight();
-        
-        // Position dropdown absolutely relative to viewport
-        $menu.css({
-            'position': 'fixed',
-            'top': (btnOffset.top + btnHeight + 4) + 'px',
-            'right': ($(window).width() - btnOffset.left - $btn.outerWidth()) + 'px',
-            'left': 'auto',
-            'bottom': 'auto'
-        });
-        
-        // Toggle current menu
-        $menu.toggleClass('show');
     });
 
     $(document).on('click', '.category-action-edit', function(e) {

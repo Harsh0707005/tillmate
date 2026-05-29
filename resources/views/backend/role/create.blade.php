@@ -1681,43 +1681,6 @@
             }
         });
 
-        // Action Menu Toggle
-        $(document).on('click', '.role-action-menu-btn', function(e) {
-            e.stopPropagation();
-            var $menu = $(this).siblings('.role-action-menu-dropdown');
-            $('.role-action-menu-dropdown').not($menu).removeClass('show').css({
-                'top': '',
-                'left': ''
-            });
-
-            if ($menu.hasClass('show')) {
-                $menu.removeClass('show');
-            } else {
-                // Position the dropdown relative to the button
-                var $btn = $(this);
-                var btnOffset = $btn.offset();
-                var btnHeight = $btn.outerHeight();
-                var btnWidth = $btn.outerWidth();
-
-                $menu.css({
-                    'top': (btnOffset.top + btnHeight + 4) + 'px',
-                    'left': (btnOffset.left + btnWidth - $menu.outerWidth()) + 'px'
-                });
-
-                $menu.addClass('show');
-            }
-        });
-
-        // Close action menu when clicking outside
-        $(document).on('click', function(e) {
-            if (!$(e.target).closest('.role-action-menu-container').length) {
-                $('.role-action-menu-dropdown').removeClass('show').css({
-                    'top': '',
-                    'left': ''
-                });
-            }
-        });
-
         // Edit Role Handler
         $(document).on('click', '.role-action-edit', function(e) {
             e.preventDefault();
@@ -1735,10 +1698,9 @@
                 $("#editModal input[name='role_id']").val(data['id']);
                 
                 // Close action menu
-                $('.role-action-menu-dropdown').removeClass('show').css({
-                    'top': '',
-                    'left': ''
-                });
+                if (window.TableActionMenu) {
+                    window.TableActionMenu.closeAll();
+                }
                 
                 // Open modal
                 $('#editModal').modal('show');
@@ -1790,10 +1752,9 @@
             $('.permission-modal-footer').hide();
 
             // Close action menu
-            $('.role-action-menu-dropdown').removeClass('show').css({
-                'top': '',
-                'left': ''
-            });
+            if (window.TableActionMenu) {
+                window.TableActionMenu.closeAll();
+            }
 
             // Open modal
             $('#permissionModal').modal('show');

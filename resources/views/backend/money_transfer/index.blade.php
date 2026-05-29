@@ -1236,7 +1236,9 @@
             e.stopPropagation();
             $('#money-transfer-show-row-dropdown').toggleClass('show');
             $('#money-transfer-export-dropdown').removeClass('show');
-            $('.money-transfer-action-menu-dropdown').removeClass('show');
+            if (window.TableActionMenu) {
+                window.TableActionMenu.closeAll();
+            }
         });
 
         // Export Dropdown Toggle
@@ -1244,24 +1246,18 @@
             e.stopPropagation();
             $('#money-transfer-export-dropdown').toggleClass('show');
             $('#money-transfer-show-row-dropdown').removeClass('show');
-            $('.money-transfer-action-menu-dropdown').removeClass('show');
-        });
-
-        // Action Menu Dropdown Toggle
-        $(document).on('click', '.money-transfer-action-menu-btn', function(e) {
-            e.stopPropagation();
-            const dropdown = $(this).next('.money-transfer-action-menu-dropdown');
-            $('.money-transfer-action-menu-dropdown').not(dropdown).removeClass('show');
-            dropdown.toggleClass('show');
-            $('#money-transfer-show-row-dropdown').removeClass('show');
-            $('#money-transfer-export-dropdown').removeClass('show');
+            if (window.TableActionMenu) {
+                window.TableActionMenu.closeAll();
+            }
         });
 
         // Close all dropdowns when clicking outside
         $(document).on('click', function() {
             $('#money-transfer-show-row-dropdown').removeClass('show');
             $('#money-transfer-export-dropdown').removeClass('show');
-            $('.money-transfer-action-menu-dropdown').removeClass('show');
+            if (window.TableActionMenu) {
+                window.TableActionMenu.closeAll();
+            }
         });
 
         // Prevent closing when clicking inside specific dropdowns
