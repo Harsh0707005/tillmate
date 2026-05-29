@@ -180,8 +180,8 @@ class SaleController extends Controller
         $columns = array(
             1 => 'created_at',
             2 => 'reference_no',
-            7 => 'grand_total',
-            8 => 'paid_amount',
+            11 => 'grand_total',
+            13 => 'paid_amount',
         );
 
         $warehouse_id = $request->input('warehouse_id');
@@ -424,6 +424,24 @@ class SaleController extends Controller
                 }
                 else
                     $nestedData['delivery_status'] = 'N/A';
+
+                $lineNotesSummary = '—';
+                if (\Illuminate\Support\Facades\Schema::hasColumn('product_sales', 'note')) {
+                    $lineNotes = Product_Sale::where('sale_id', $sale->id)
+                        ->whereNotNull('note')
+                        ->where('note', '!=', '')
+                        ->pluck('note')
+                        ->map(function ($note) {
+                            return trim((string) $note);
+                        })
+                        ->filter()
+                        ->unique()
+                        ->values();
+                    if ($lineNotes->isNotEmpty()) {
+                        $lineNotesSummary = e($lineNotes->implode('; '));
+                    }
+                }
+                $nestedData['line_notes'] = $lineNotesSummary;
 
                 $nestedData['grand_total'] = number_format($sale->grand_total, config('decimal'));
                 //$nestedData['grand_total'] = \Illuminate\Support\Number::format($sale->grand_total, locale: 'id');
@@ -2598,6 +2616,8 @@ class SaleController extends Controller
                 $product_sale[$index] = array_values($values);
             }
         }
+
+        ksort($product_sale);
 
         return $product_sale;
     }

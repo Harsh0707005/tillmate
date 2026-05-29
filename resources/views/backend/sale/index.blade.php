@@ -261,6 +261,14 @@
                             </span>
                             <span class="sale-show-row-text">Delivery Status</span>
                         </div>
+                        <div class="sale-show-row-option" data-column="line_notes">
+                            <span class="sale-show-row-checkmark">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="sale-show-row-text">{{ __('db.Note') }}</span>
+                        </div>
                         <div class="sale-show-row-option" data-column="grand_total">
                             <span class="sale-show-row-checkmark">
                                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -415,6 +423,7 @@
                     <th>{{__('db.Payment Status')}}</th>
                     <th>{{__('db.Payment Method')}}</th>
                     <th>{{__('db.Delivery Status')}}</th>
+                    <th>{{__('db.Note')}}</th>
                     <th>{{__('db.grand total')}}</th>
                     <th>{{__('db.Returned Amount')}}</th>
                     <th>{{__('db.Paid')}}</th>
@@ -429,6 +438,7 @@
             <tfoot class="tfoot active">
                 <th></th>
                 <th>{{__('db.Total')}}</th>
+                <th></th>
                 <th></th>
                 <th></th>
                 <th></th>
@@ -516,12 +526,14 @@
                 </div>
                 
                 <!-- Products Table -->
+                <h6 class="sale-details-products-heading">{{ __('db.product') }}</h6>
                 <div class="sale-details-table-wrapper">
                     <table class="sale-details-products-table">
                         <thead>
                             <tr>
                                 <th>#</th>
                                 <th>{{__('db.product')}}</th>
+                                <th>{{__('db.Note')}}</th>
                                 <th>{{__('db.Batch No')}}</th>
                                 <th>{{__('db.Qty')}}</th>
                                 <th>{{__('db.Returned')}}</th>
@@ -533,7 +545,7 @@
                             </tr>
                         </thead>
                         <tbody id="sale-details-products-tbody">
-                            <tr><td colspan="10" class="text-center text-muted">Select a sale to view products.</td></tr>
+                            <tr><td colspan="11" class="text-center text-muted">Select a sale to view products.</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -4119,12 +4131,29 @@
         font-weight: 600;
     }
 
+    .sale-details-products-heading {
+        width: 100%;
+        flex-shrink: 0;
+        margin: 0;
+        color: var(--Greyscale-900, #030712);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
     .sale-details-table-wrapper {
         width: 100%;
+        flex-shrink: 0;
+        min-height: 120px;
         overflow-x: auto;
         overflow-y: visible;
         border-radius: 10px;
         border: 1px solid var(--Greyscale-100, #E5E7EB);
+    }
+
+    .sale-details-content,
+    .sale-details-footer-content {
+        flex-shrink: 0;
     }
 
     .sale-details-products-table {
@@ -4969,6 +4998,7 @@
             var saleStatus = row.sale_status || '';
             var paymentStatus = row.payment_status || '';
             var paymentMethod = row.payment_method || '';
+            var lineNotes = row.line_notes || '';
             var grandTotal = row.grand_total || '';
             var paidAmount = row.paid_amount || '';
             var due = row.due || '';
@@ -4995,6 +5025,9 @@
             cardHtml += '<div class="sale-card-data-row"><span class="sale-card-label">{{__("db.Sale Status")}}</span><span class="sale-card-data">' + saleStatus + '</span></div>';
             cardHtml += '<div class="sale-card-data-row"><span class="sale-card-label">{{__("db.Payment Status")}}</span><span class="sale-card-data">' + paymentStatus + '</span></div>';
             cardHtml += '<div class="sale-card-data-row"><span class="sale-card-label">{{__("db.Payment Method")}}</span><span class="sale-card-data">' + paymentMethod + '</span></div>';
+            if (lineNotes && lineNotes !== '—') {
+                cardHtml += '<div class="sale-card-data-row"><span class="sale-card-label">{{__("db.Note")}}</span><span class="sale-card-data">' + lineNotes + '</span></div>';
+            }
             cardHtml += '<div class="sale-card-data-row"><span class="sale-card-label">{{__("db.grand total")}}</span><span class="sale-card-data">' + grandTotal + '</span></div>';
             cardHtml += '<div class="sale-card-data-row"><span class="sale-card-label">{{__("db.Paid")}}</span><span class="sale-card-data">' + paidAmount + '</span></div>';
             cardHtml += '<div class="sale-card-data-row"><span class="sale-card-label">{{__("db.Due")}}</span><span class="sale-card-data">' + due + '</span></div>';
@@ -5081,10 +5114,11 @@
             'payment_status': 7,
             'payment_method': 8,
             'delivery_status': 9,
-            'grand_total': 10,
-            'returned_amount': 11,
-            'paid_amount': 12,
-            'due': 13
+            'line_notes': 10,
+            'grand_total': 11,
+            'returned_amount': 12,
+            'paid_amount': 13,
+            'due': 14
         };
         
         if (columnName === 'actions') {
@@ -5175,10 +5209,11 @@
             7: 'payment_status',
             8: 'payment_method',
             9: 'delivery_status',
-            10: 'grand_total',
-            11: 'returned_amount',
-            12: 'paid_amount',
-            13: 'due'
+            10: 'line_notes',
+            11: 'grand_total',
+            12: 'returned_amount',
+            13: 'paid_amount',
+            14: 'due'
         };
         
         var totalCols = table.columns().count();
@@ -5417,7 +5452,7 @@
     @endif
 
 
-    var columns = [{"data": "key"}, {"data": "date"}, {"data": "reference_no"}, {"data": "biller"}, {"data": "customer"}, {"data": "warehouse_name"}, {"data": "sale_status"}, {"data": "payment_status"},{"data": "payment_method"},{"data": "delivery_status"}, {"data": "grand_total"}, {"data": "returned_amount"}, {"data": "paid_amount"}, {"data": "due"}];
+    var columns = [{"data": "key"}, {"data": "date"}, {"data": "reference_no"}, {"data": "biller"}, {"data": "customer"}, {"data": "warehouse_name"}, {"data": "sale_status"}, {"data": "payment_status"},{"data": "payment_method"},{"data": "delivery_status"}, {"data": "line_notes"}, {"data": "grand_total"}, {"data": "returned_amount"}, {"data": "paid_amount"}, {"data": "due"}];
     var field_name = <?php echo json_encode($field_name) ?>;
     for(i = 0; i < field_name.length; i++) {
         columns.push({"data": field_name[i]});
@@ -5490,7 +5525,7 @@
             return;
         }
         $('#sale-details-products-tbody').html(
-            '<tr><td colspan="10" class="text-center">Loading products...</td></tr>'
+            '<tr><td colspan="11" class="text-center">Loading products...</td></tr>'
         );
         $.ajax({
             url: 'sales/get-sale/' + saleId,
@@ -5974,7 +6009,7 @@
         'columnDefs': [
             {
                 "orderable": false,
-                'targets': [0, 3, 4, 5, 6, 7, 10, 11, 12]
+                'targets': [0, 3, 4, 5, 6, 7, 10, 11, 12, 13, 14]
             },
             {
                 'render': function(data, type, row, meta){
@@ -6163,17 +6198,17 @@
         if (dt_selector.rows( '.selected' ).any() && is_calling_first) {
             var rows = dt_selector.rows( '.selected' ).indexes();
 
-            $( dt_selector.column( 10 ).footer() ).html(dt_selector.cells( rows, 10, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
             $( dt_selector.column( 11 ).footer() ).html(dt_selector.cells( rows, 11, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
             $( dt_selector.column( 12 ).footer() ).html(dt_selector.cells( rows, 12, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
             $( dt_selector.column( 13 ).footer() ).html(dt_selector.cells( rows, 13, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
+            $( dt_selector.column( 14 ).footer() ).html(dt_selector.cells( rows, 14, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
         }
         else {
             var rows = dt_selector.rows().indexes();
-            $( dt_selector.column( 10).footer() ).html(dt_selector.cells( rows, 10, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
-            $( dt_selector.column( 11 ).footer() ).html(dt_selector.cells( rows, 11, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
+            $( dt_selector.column( 11).footer() ).html(dt_selector.cells( rows, 11, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
             $( dt_selector.column( 12 ).footer() ).html(dt_selector.cells( rows, 12, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
             $( dt_selector.column( 13 ).footer() ).html(dt_selector.cells( rows, 13, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
+            $( dt_selector.column( 14 ).footer() ).html(dt_selector.cells( rows, 14, { page: 'current' } ).data().sum().toFixed({{$general_setting->decimal}}));
         }
     }
 
@@ -6198,6 +6233,35 @@
         return asProductLineArray(data && data[0]).length;
     }
 
+    function normalizeProductSalePayload(data) {
+        if (!data || typeof data !== 'object') {
+            return null;
+        }
+        return data;
+    }
+
+    function loadSaleProductLines(saleId, sale, productLines) {
+        var $tbody = $('#sale-details-products-tbody');
+        var payload = normalizeProductSalePayload(productLines);
+
+        if (payload && productLineCount(payload)) {
+            renderSaleProductsIntoTable(payload, sale);
+            return;
+        }
+
+        $.ajax({
+            url: 'sales/product_sale/' + saleId,
+            type: 'GET',
+            dataType: 'json'
+        }).done(function(data) {
+            renderSaleProductsIntoTable(normalizeProductSalePayload(data) || data, sale);
+        }).fail(function() {
+            $tbody.html(
+                '<tr><td colspan="11" class="text-center">Unable to load products for this sale.</td></tr>'
+            );
+        });
+    }
+
     function getSaleField(sale, index) {
         if (!sale) {
             return '';
@@ -6216,7 +6280,7 @@
         var decimalPlaces = {{ (int) $general_setting->decimal }};
 
         if (!productLineCount(productData)) {
-            $tbody.html('<tr><td colspan="10" class="text-center">No products in this sale.</td></tr>');
+            $tbody.html('<tr><td colspan="11" class="text-center">No products in this sale.</td></tr>');
             return;
         }
 
@@ -6254,9 +6318,14 @@
                 ? (lineSubtotal / lineQty).toFixed(decimalPlaces)
                 : lineSubtotal.toFixed(decimalPlaces);
 
+            var noteCell = line_notes[index]
+                ? $('<div>').text(line_notes[index]).html()
+                : '—';
+
             rowsHtml += '<tr>';
             rowsHtml += '<td><strong>' + (index + 1) + '</strong></td>';
             rowsHtml += '<td>' + productLabel + '</td>';
+            rowsHtml += '<td>' + noteCell + '</td>';
             rowsHtml += '<td>' + (batch_no[index] || 'N/A') + '</td>';
             rowsHtml += '<td>' + qty[index] + ' ' + (unit_code[index] || '') + '</td>';
             rowsHtml += '<td>' + (return_qty[index] != null ? return_qty[index] : 0) + '</td>';
@@ -6270,35 +6339,35 @@
             total_qty += lineQty;
         }
 
-        rowsHtml += '<tr><td colspan="3"><strong>{{__("db.Total")}}:</strong></td>';
+        rowsHtml += '<tr><td colspan="4"><strong>{{__("db.Total")}}:</strong></td>';
         rowsHtml += '<td>' + total_qty + '</td><td colspan="2"></td>';
         rowsHtml += '<td>' + getSaleField(sale, 14) + '</td>';
         rowsHtml += '<td>' + getSaleField(sale, 15) + '</td>';
         rowsHtml += '<td>' + getSaleField(sale, 16) + '</td><td></td></tr>';
 
-        rowsHtml += '<tr><td colspan="9"><strong>{{__("db.Order Tax")}}:</strong></td>';
+        rowsHtml += '<tr><td colspan="10"><strong>{{__("db.Order Tax")}}:</strong></td>';
         rowsHtml += '<td>' + getSaleField(sale, 17) + ' (' + getSaleField(sale, 18) + '%)</td></tr>';
 
-        rowsHtml += '<tr><td colspan="9"><strong>{{__("db.Order Discount")}}:</strong></td>';
+        rowsHtml += '<tr><td colspan="10"><strong>{{__("db.Order Discount")}}:</strong></td>';
         rowsHtml += '<td>' + getSaleField(sale, 19) + '</td></tr>';
 
         if (getSaleField(sale, 28)) {
-            rowsHtml += '<tr><td colspan="9"><strong>{{__("db.Coupon Discount")}} [' + getSaleField(sale, 28) + ']:</strong></td>';
+            rowsHtml += '<tr><td colspan="10"><strong>{{__("db.Coupon Discount")}} [' + getSaleField(sale, 28) + ']:</strong></td>';
             rowsHtml += '<td>' + getSaleField(sale, 29) + '</td></tr>';
         }
 
-        rowsHtml += '<tr><td colspan="9"><strong>{{__("db.Shipping Cost")}}:</strong></td>';
+        rowsHtml += '<tr><td colspan="10"><strong>{{__("db.Shipping Cost")}}:</strong></td>';
         rowsHtml += '<td>' + getSaleField(sale, 20) + '</td></tr>';
 
-        rowsHtml += '<tr><td colspan="9"><strong>{{__("db.grand total")}}:</strong></td>';
+        rowsHtml += '<tr><td colspan="10"><strong>{{__("db.grand total")}}:</strong></td>';
         rowsHtml += '<td>' + getSaleField(sale, 21) + '</td></tr>';
 
-        rowsHtml += '<tr><td colspan="9"><strong>{{__("db.Paid Amount")}}:</strong></td>';
+        rowsHtml += '<tr><td colspan="10"><strong>{{__("db.Paid Amount")}}:</strong></td>';
         rowsHtml += '<td>' + getSaleField(sale, 22) + '</td></tr>';
 
         var grandTotal = parseFloat(getSaleField(sale, 21)) || 0;
         var paidAmount = parseFloat(getSaleField(sale, 22)) || 0;
-        rowsHtml += '<tr><td colspan="9"><strong>{{__("db.Due")}}:</strong></td>';
+        rowsHtml += '<tr><td colspan="10"><strong>{{__("db.Due")}}:</strong></td>';
         rowsHtml += '<td>' + (grandTotal - paidAmount).toFixed(decimalPlaces) + '</td></tr>';
 
         $tbody.html(rowsHtml);
@@ -6312,46 +6381,28 @@
         currentSaleIdForEmail = saleId;
         
         var htmltext = '<div class="sale-details-info-grid">';
-        htmltext += '<div class="sale-details-info-item"><strong>{{__("db.date")}}:</strong> <span>'+sale[0]+'</span></div>';
-        htmltext += '<div class="sale-details-info-item"><strong>{{__("db.reference")}}:</strong> <span>'+sale[1]+'</span></div>';
-        htmltext += '<div class="sale-details-info-item"><strong>{{__("db.Warehouse")}}:</strong> <span>'+sale[27]+'</span></div>';
-        htmltext += '<div class="sale-details-info-item"><strong>{{__("db.Sale Status")}}:</strong> <span>'+sale[2]+'</span></div>';
-        htmltext += '<div class="sale-details-info-item"><strong>{{__("db.Currency")}}:</strong> <span>'+sale[31]+'</span></div>';
+        htmltext += '<div class="sale-details-info-item"><strong>{{__("db.date")}}:</strong> <span>'+getSaleField(sale, 0)+'</span></div>';
+        htmltext += '<div class="sale-details-info-item"><strong>{{__("db.reference")}}:</strong> <span>'+getSaleField(sale, 1)+'</span></div>';
+        htmltext += '<div class="sale-details-info-item"><strong>{{__("db.Warehouse")}}:</strong> <span>'+getSaleField(sale, 27)+'</span></div>';
+        htmltext += '<div class="sale-details-info-item"><strong>{{__("db.Sale Status")}}:</strong> <span>'+getSaleField(sale, 2)+'</span></div>';
+        htmltext += '<div class="sale-details-info-item"><strong>{{__("db.Currency")}}:</strong> <span>'+getSaleField(sale, 31)+'</span></div>';
 
-        if(sale[32])
-            htmltext += '<div class="sale-details-info-item"><strong>{{__("db.Exchange Rate")}}:</strong> <span>'+sale[32]+'</span></div>';
+        if(getSaleField(sale, 32))
+            htmltext += '<div class="sale-details-info-item"><strong>{{__("db.Exchange Rate")}}:</strong> <span>'+getSaleField(sale, 32)+'</span></div>';
         else
             htmltext += '<div class="sale-details-info-item"><strong>{{__("db.Exchange Rate")}}:</strong> <span>N/A</span></div>';
-        if(sale[33])
-            htmltext += '<div class="sale-details-info-item"><strong>{{__("db.Table")}}:</strong> <span>'+sale[33]+'</span></div>';
-        if(sale[30])
-            htmltext += '<div class="sale-details-info-item"><strong>{{__("db.Attach Document")}}:</strong> <span><a href="documents/sale/'+sale[30]+'" target="_blank">Download</a></span></div>';
+        if(getSaleField(sale, 33))
+            htmltext += '<div class="sale-details-info-item"><strong>{{__("db.Table")}}:</strong> <span>'+getSaleField(sale, 33)+'</span></div>';
+        if(getSaleField(sale, 30))
+            htmltext += '<div class="sale-details-info-item"><strong>{{__("db.Attach Document")}}:</strong> <span><a href="documents/sale/'+getSaleField(sale, 30)+'" target="_blank">Download</a></span></div>';
         
         htmltext += '</div>';
         htmltext += '<div class="sale-details-addresses">';
-        htmltext += '<div class="sale-details-address-block"><strong>{{__("db.From")}}:</strong><br>'+sale[3]+'<br>'+sale[4]+'<br>'+sale[5]+'<br>'+sale[6]+'<br>'+sale[7]+'<br>'+sale[8]+'</div>';
-        htmltext += '<div class="sale-details-address-block"><strong>{{__("db.To")}}:</strong><br>'+sale[9]+'<br>'+sale[10]+'<br>'+sale[11]+'<br>'+sale[12]+'</div>';
+        htmltext += '<div class="sale-details-address-block"><strong>{{__("db.From")}}:</strong><br>'+getSaleField(sale, 3)+'<br>'+getSaleField(sale, 4)+'<br>'+getSaleField(sale, 5)+'<br>'+getSaleField(sale, 6)+'<br>'+getSaleField(sale, 7)+'<br>'+getSaleField(sale, 8)+'</div>';
+        htmltext += '<div class="sale-details-address-block"><strong>{{__("db.To")}}:</strong><br>'+getSaleField(sale, 9)+'<br>'+getSaleField(sale, 10)+'<br>'+getSaleField(sale, 11)+'<br>'+getSaleField(sale, 12)+'</div>';
         htmltext += '</div>';
 
-        var productLines = sale.product_lines || null;
-        if (productLines) {
-            renderSaleProductsIntoTable(productLines, sale);
-        } else {
-            $('#sale-details-products-tbody').html(
-                '<tr><td colspan="10" class="text-center">Loading products...</td></tr>'
-            );
-            $.ajax({
-                url: 'sales/product_sale/' + saleId,
-                type: 'GET',
-                dataType: 'json'
-            }).done(function(data) {
-                renderSaleProductsIntoTable(data, sale);
-            }).fail(function() {
-                $('#sale-details-products-tbody').html(
-                    '<tr><td colspan="10" class="text-center">Unable to load products for this sale.</td></tr>'
-                );
-            });
-        }
+        loadSaleProductLines(saleId, sale, sale.product_lines || null);
 
         var htmlfooter = '<div class="sale-details-footer-info"><p><strong>{{__("db.Sale Note")}}:</strong> '+getSaleField(sale, 23)+'</p><p><strong>{{__("db.Staff Note")}}:</strong> '+getSaleField(sale, 24)+'</p><p><strong>{{__("db.Created By")}}:</strong> '+getSaleField(sale, 25)+'<br>'+getSaleField(sale, 26)+'</p></div>';
         $('#sale-content').html(htmltext);
