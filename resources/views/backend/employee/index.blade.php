@@ -6,9 +6,6 @@
 <x-success-message key="message" />
 <x-error-message key="not_permitted" />
 
-<x-success-message key="message" />
-<x-error-message key="not_permitted" />
-
 <section style="padding:0;">
     <!-- Breadcrumbs - Full Width -->
     <div class="breadcrumb-section" style="background: #f3f4f6; padding: 6px 20px; border-bottom: 1px solid #e5e7eb; font-size: 12px; display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; margin-top: 0;">
@@ -4308,12 +4305,12 @@
                 },
                 success: function(response) {
                     if (response.success) {
-                        // Close drawer
                         $('#employee-modal-mobile').removeClass('show');
                         $('body').removeClass('mobile-drawer-open');
-                        // Reset form
                         resetEmployeeMobileForm();
-                        // Refresh page to show new employee
+                        if (response.message) {
+                            alert(response.message);
+                        }
                         location.reload();
                     }
                 },

@@ -61,7 +61,6 @@ class EmployeeController extends Controller
     public function store(Request $request)
     {
         $data = $request->except('image');
-        $message = 'Employee created successfully';
         $plainPassword = $data['password'];
 
         $employeeName = $this->resolveEmployeeName($data);
@@ -126,47 +125,17 @@ class EmployeeController extends Controller
             'onboarding_completed' => true,
         ];
 
-        $user = User::create($userData);
-        $data['user_id'] = $user->id;
-
-        if ($user->email) {
-            $mail_setting = null;
-            if (config('database.connections.saleprosaas_landlord')) {
-                $mail_setting_data = DB::connection('saleprosaas_landlord')
-                    ->table('mail_settings')
-                    ->latest()
-                    ->first();
-
-                if ($mail_setting_data) {
-                    $mail_setting = new MailSetting();
-                    foreach ([
-                        'driver', 'host', 'port', 'from_address', 'from_name', 'username', 'password', 'encryption',
-                    ] as $key) {
-                        $mail_setting->$key = $mail_setting_data->$key;
-                    }
-                }
-            }
-
-            if ($mail_setting) {
-                $this->setMailInfo($mail_setting);
-                try {
-                    Mail::to($user->email)->send(new UserDetails([
-                        'name' => $user->name,
-                        'email' => $user->email,
-                        'password' => $plainPassword,
-                        'phone' => $user->phone,
-                        'login_url' => url('/login'),
-                    ]));
-                    $message = 'Employee created successfully and added to user list. Credentials have been sent via email.';
-                } catch (\Exception $e) {
-                    Log::error('Employee user creation email error: ' . $e->getMessage());
-                    $message = 'Employee created successfully and added to user list. Email could not be sent. Please check superadmin mail settings.';
-                }
-            } else {
-                Log::warning('Employee user creation email not sent: Superadmin mail settings not configured');
-                $message = 'Employee created successfully and added to user list. Email could not be sent. Please configure superadmin mail settings.';
-            }
-        }
+        $employeePayload = [
+            'name' => $employeeName,
+            'email' => $data['email'],
+            'phone_number' => $data['phone_number'] ?? null,
+            'department_id' => $data['department_id'] ?? null,
+            'address' => $data['address'] ?? null,
+            'city' => $data['city'] ?? null,
+            'country' => $data['country'] ?? null,
+            'staff_id' => $data['staff_id'] ?? null,
+            'is_active' => true,
+        ];
 
         $image = $request->image;
         if ($image) {
@@ -179,27 +148,47 @@ class EmployeeController extends Controller
                 $imageName = $this->getTenantId() . '_' . $imageName . '.' . $ext;
                 $image->move(public_path('images/employee'), $imageName);
             }
-            $data['image'] = $imageName;
+            $employeePayload['image'] = $imageName;
         }
 
-        Employee::create([
-            'name' => $employeeName,
-            'email' => $data['email'],
-            'phone_number' => $data['phone_number'] ?? null,
-            'department_id' => $data['department_id'] ?? null,
-            'address' => $data['address'] ?? null,
-            'city' => $data['city'] ?? null,
-            'country' => $data['country'] ?? null,
-            'staff_id' => $data['staff_id'] ?? null,
-            'user_id' => $data['user_id'],
-            'image' => $data['image'] ?? null,
-            'is_active' => true,
-        ]);
+        $user = null;
+        try {
+            DB::transaction(function () use ($userData, $employeePayload, &$user) {
+                $user = $this->resolveEmployeeUserAccount($userData);
+                $employeePayload['user_id'] = $user->id;
+                Employee::create($employeePayload);
+            });
+        } catch (\Throwable $e) {
+            Log::error('Employee creation failed: ' . $e->getMessage());
+
+            if ($request->ajax() || $request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Could not create employee account. If this person was employed before, try a different username or contact support.',
+                ], 422);
+            }
+
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'email' => ['Could not create employee account. If this person was employed before, try a different username or contact support.'],
+            ]);
+        }
+
+        $emailResult = $this->sendEmployeeCredentialEmail($user, $plainPassword);
+        if ($emailResult['sent']) {
+            $message = 'Employee created successfully and added to user list. Credentials have been sent via email.';
+        } elseif ($emailResult['reason'] === 'no_settings') {
+            Log::warning('Employee user creation email not sent: mail settings not configured');
+            $message = 'Employee created successfully and added to user list. Email could not be sent. Please configure superadmin mail settings.';
+        } else {
+            Log::error('Employee user creation email error: ' . $emailResult['error']);
+            $message = 'Employee created successfully and added to user list. Email could not be sent. Please check superadmin mail settings.';
+        }
 
         if ($request->ajax() || $request->expectsJson()) {
             return response()->json([
                 'success' => true,
                 'message' => $message,
+                'email_sent' => $emailResult['sent'],
             ]);
         }
 
@@ -319,5 +308,70 @@ class EmployeeController extends Controller
         }
 
         return trim((string) ($data['name'] ?? ''));
+    }
+
+    /**
+     * Create or reactivate a login user for a new employee hire.
+     * Clears stale soft-deleted rows so re-hires with the same email/username work.
+     */
+    protected function resolveEmployeeUserAccount(array $userData): User
+    {
+        $email = $userData['email'];
+        $loginName = $userData['name'];
+
+        User::where('is_deleted', true)
+            ->where(function ($query) use ($email, $loginName) {
+                $query->where('email', $email)
+                    ->orWhere('name', $loginName);
+            })
+            ->delete();
+
+        Employee::where('is_active', false)
+            ->where('email', $email)
+            ->delete();
+
+        $existingUser = User::where('email', $email)->first();
+        if ($existingUser) {
+            if (!$existingUser->is_deleted) {
+                throw new \RuntimeException('An active user already exists for this email.');
+            }
+
+            $existingUser->fill($userData);
+            $existingUser->is_deleted = false;
+            $existingUser->is_active = true;
+            $existingUser->save();
+
+            return $existingUser;
+        }
+
+        return User::create($userData);
+    }
+
+    protected function sendEmployeeCredentialEmail(User $user, string $plainPassword): array
+    {
+        if (!$user->email) {
+            return ['sent' => false, 'reason' => 'no_email', 'error' => null];
+        }
+
+        $mail_setting = $this->resolveMailSetting();
+        if (!$mail_setting) {
+            return ['sent' => false, 'reason' => 'no_settings', 'error' => null];
+        }
+
+        $this->setMailInfo($mail_setting);
+
+        try {
+            Mail::to($user->email)->send(new UserDetails([
+                'name' => $user->name,
+                'email' => $user->email,
+                'password' => $plainPassword,
+                'phone' => $user->phone,
+                'login_url' => url('/login'),
+            ]));
+
+            return ['sent' => true, 'reason' => null, 'error' => null];
+        } catch (\Exception $e) {
+            return ['sent' => false, 'reason' => 'send_failed', 'error' => $e->getMessage()];
+        }
     }
 }
