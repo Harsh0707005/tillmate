@@ -291,6 +291,9 @@
       background: #fff;
       border-bottom: 1px solid #e8e8e9;
       box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      position: relative;
+      z-index: 1030;
+      overflow: visible;
     }
     
     nav.navbar {
@@ -299,6 +302,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      overflow: visible;
+    }
+
+    nav.navbar .nav-menu {
+      overflow: visible;
     }
 
     /* Mobile sidebar - auto-hide below 1210px (tablet size) */
@@ -537,13 +545,20 @@
     .nav-menu .nav-item {
       position: relative;
     }
-    
+
+    /* Language / profile / Add New menus: above page content, below modals (1050+) */
+    nav.navbar .nav-menu .nav-item.dropdown,
+    nav.navbar .nav-menu > .dropdown {
+      position: relative;
+    }
+
     nav.navbar .dropdown-menu {
       border: 1px solid #e8e8e9;
       border-radius: 12px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.1);
       padding: 8px;
       margin-top: 8px;
+      z-index: 1035;
     }
     
     nav.navbar .dropdown-menu li {
@@ -614,7 +629,7 @@
     #notification-icon {
       position: relative;
       cursor: pointer;
-      z-index: 10;
+      z-index: 1035;
     }
     
     #notification-icon > a {
@@ -682,7 +697,7 @@
       box-shadow: 0 10px 30px rgba(0,0,0,0.15);
       padding: 0;
       margin-top: 8px;
-      z-index: 100;
+      z-index: 1035;
       list-style: none;
       overflow: visible !important;
     }
@@ -939,7 +954,7 @@
             left: auto;
             margin-top: 8px;
             min-width: 180px;
-            z-index: 1000;
+            z-index: 1035;
         }
         
         /* Breadcrumb Section - Mobile */
@@ -961,11 +976,6 @@
         section {
             margin-top: 0 !important;
             padding-top: 0 !important;
-        }
-        
-        header.container-fluid {
-            position: relative;
-            z-index: 100;
         }
         
         /* Prevent any overflow issues */
