@@ -100,8 +100,8 @@ Route::group(['middleware' => ['web', InitializeTenancyByDomain::class, PreventA
 
     Route::get('update-coupon', [CouponController::class, 'updateCoupon']);
 
-    // Onboarding routes (accessible before auth, but will check auth in controller)
-    Route::controller(OnboardingController::class)->group(function () {
+    // Onboarding routes (auth checked in controller; cashiers are sent to POS)
+    Route::middleware(['auth', 'restrict.cashier'])->controller(OnboardingController::class)->group(function () {
         Route::get('onboarding', 'welcome')->name('onboarding.welcome');
         Route::get('onboarding/step/{step}', 'step')->name('onboarding.step');
         Route::post('onboarding/step/{step}', 'updateStep')->name('onboarding.update');
@@ -133,7 +133,7 @@ Route::group(['middleware' => ['web', InitializeTenancyByDomain::class, PreventA
     Route::get('payment/qr-stripe/{order_id}', [HomeController::class, 'qrStripePaymentPage'])->name('payment.qr_stripe');
     Route::post('payment/qr-stripe/create-intent', [HomeController::class, 'createQrStripePaymentIntent'])->name('payment.qr_stripe.create_intent');
 
-    Route::group(['middleware' => 'auth'], function () {
+    Route::group(['middleware' => ['auth', 'restrict.cashier']], function () {
         Route::controller(HomeController::class)->group(function () {
             Route::get('home', 'home');
         });

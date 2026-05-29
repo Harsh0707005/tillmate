@@ -63,6 +63,10 @@ class HomeController extends Controller
 
     public function index()
     {
+        if (\App\Support\CashierAccess::isPosOnlyCashier()) {
+            return redirect('/pos');
+        }
+
         return redirect('dashboard');
     }
 
@@ -116,12 +120,8 @@ class HomeController extends Controller
             $timeframe_end_date = date('Y-m-d');
         }
         
-        // Redirect cashiers (role_id = 4) with sales-add permission to POS
-        if(Auth::user()->role_id == 4) {
-            $role = Role::find(Auth::user()->role_id);
-            if($role && $role->hasPermissionTo('sales-add')) {
-                return redirect('/pos');
-            }
+        if (\App\Support\CashierAccess::isPosOnlyCashier()) {
+            return redirect('/pos');
         }
 
         // Write your translatable strings in JSON format below

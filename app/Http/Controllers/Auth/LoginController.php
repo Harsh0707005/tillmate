@@ -80,22 +80,16 @@ class LoginController extends Controller
             setcookie('login_now', 1, time() + (86400 * 1), "/");
             
             $user = auth()->user();
-            
+
+            if (\App\Support\CashierAccess::isPosOnlyCashier($user)) {
+                return redirect('/pos');
+            }
+
             // Only show onboarding to new users who haven't completed or skipped it
-            // If onboarding_completed is true, they've either completed it or skipped it - never show again
             if ($user->onboarding_completed == false || $user->onboarding_completed === null) {
                 return redirect()->route('onboarding.welcome');
             }
-            
-            // Check if user is a cashier (role_id = 4) with sales-add permission, redirect to POS
-            if($user->role_id == 4) {
-                $role = \Spatie\Permission\Models\Role::find($user->role_id);
-                if($role && $role->hasPermissionTo('sales-add')) {
-                    return redirect('/pos');
-                }
-            }
-            
-            //return redirect('/dashboard');
+
             return redirect()->intended('/dashboard');
         }
         else {

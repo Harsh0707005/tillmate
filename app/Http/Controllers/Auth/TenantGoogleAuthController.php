@@ -87,10 +87,12 @@ class TenantGoogleAuthController extends Controller
                 return redirect()->route('login')->with('error', 'No account found with this email (' . $email . '). Please contact your administrator or sign up to create an account.');
             }
             
-            // Log the user in
             Auth::login($user, true);
-            
-            // Redirect to dashboard
+
+            if (\App\Support\CashierAccess::isPosOnlyCashier($user)) {
+                return redirect('/pos');
+            }
+
             return redirect()->intended('/dashboard');
 
         } catch (\Exception $e) {

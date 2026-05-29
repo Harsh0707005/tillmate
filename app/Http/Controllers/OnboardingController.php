@@ -20,8 +20,11 @@ class OnboardingController extends Controller
         }
         
         $user = Auth::user();
-        
-        // Check if already completed or skipped - if so, never show onboarding again
+
+        if (\App\Support\CashierAccess::isPosOnlyCashier($user)) {
+            return redirect(\App\Support\CashierAccess::posUrl());
+        }
+
         if ($user->onboarding_completed == true) {
             return redirect('/dashboard');
         }
@@ -42,8 +45,11 @@ class OnboardingController extends Controller
         }
         
         $user = Auth::user();
-        
-        // Check if already completed or skipped - if so, redirect to dashboard
+
+        if (\App\Support\CashierAccess::isPosOnlyCashier($user)) {
+            return redirect(\App\Support\CashierAccess::posUrl());
+        }
+
         if ($user->onboarding_completed == true) {
             return redirect('/dashboard');
         }
@@ -204,6 +210,10 @@ class OnboardingController extends Controller
         
         session(['onboarding_completed' => true]);
         
+        if (\App\Support\CashierAccess::isPosOnlyCashier($user)) {
+            return redirect(\App\Support\CashierAccess::posUrl());
+        }
+
         return redirect('/dashboard');
     }
 }

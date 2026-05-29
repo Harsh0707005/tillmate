@@ -1,6 +1,10 @@
 
 @extends('backend.layout.top-head')
 
+@php
+    $posHomeUrl = \App\Support\CashierAccess::isPosOnlyCashier() ? url('/pos') : url('/dashboard');
+@endphp
+
 @push('css')
 <style type="text/css">
     /* Cash Register Modals - ensure they appear on top */
@@ -4283,7 +4287,7 @@ body, html {
             </a>
         </div>
         <div class="mobile-sidebar-footer">
-            <button class="mobile-exit-btn" onclick="window.location.href='{{url('/dashboard')}}'">
+            <button class="mobile-exit-btn" onclick="window.location.href='{{ $posHomeUrl }}'">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                     <path d="M15 5L5 15" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                     <path d="M5 5L15 15" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -4531,7 +4535,7 @@ body, html {
                 </div>
                 @endif
                 <!-- Exit POS Mode Button -->
-                <button type="button" class="pos-exit-btn" onclick="window.location.href='{{url('/dashboard')}}'">
+                <button type="button" class="pos-exit-btn" onclick="window.location.href='{{ $posHomeUrl }}'">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="width: 20px; height: 20px;">
                         <path d="M16.0668 15.1827C16.1249 15.2407 16.1709 15.3097 16.2024 15.3855C16.2338 15.4614 16.25 15.5427 16.25 15.6249C16.25 15.707 16.2338 15.7883 16.2024 15.8642C16.1709 15.94 16.1249 16.009 16.0668 16.067C16.0087 16.1251 15.9398 16.1712 15.8639 16.2026C15.7881 16.234 15.7067 16.2502 15.6246 16.2502C15.5425 16.2502 15.4612 16.234 15.3853 16.2026C15.3094 16.1712 15.2405 16.1251 15.1824 16.067L9.99962 10.8835L4.8168 16.067C4.69953 16.1843 4.54047 16.2502 4.37462 16.2502C4.20876 16.2502 4.0497 16.1843 3.93243 16.067C3.81515 15.9498 3.74927 15.7907 3.74927 15.6249C3.74927 15.459 3.81515 15.2999 3.93243 15.1827L9.11602 9.99986L3.93243 4.81705C3.81515 4.69977 3.74927 4.54071 3.74927 4.37486C3.74927 4.20901 3.81515 4.04995 3.93243 3.93267C4.0497 3.8154 4.20876 3.74951 4.37462 3.74951C4.54047 3.74951 4.69953 3.8154 4.8168 3.93267L9.99962 9.11627L15.1824 3.93267C15.2997 3.8154 15.4588 3.74951 15.6246 3.74951C15.7905 3.74951 15.9495 3.8154 16.0668 3.93267C16.1841 4.04995 16.25 4.20901 16.25 4.37486C16.25 4.54071 16.1841 4.69977 16.0668 4.81705L10.8832 9.99986L16.0668 15.1827Z" fill="white"/>
                     </svg>
@@ -4555,7 +4559,7 @@ body, html {
                 <header style="display: none;">
                     <nav class="navbar">
 
-                        <a class="menu-btn" href="{{url('/dashboard')}}"><i class="dripicons-home"></i></a>
+                        <a class="menu-btn" href="{{ $posHomeUrl }}"><i class="dripicons-home"></i></a>
                         <ul class="nav-menu list-unstyled d-flex flex-md-row align-items-md-center">
                             <li class="nav-item ml-4 d-md-none"><a  data-toggle="collapse" href="#collapseProducts" role="button" aria-expanded="false" aria-controls="collapseProducts"><i class="fa fa-cubes"></i></a></li>
                             <li class="nav-item ml-4 d-none d-lg-block"><a id="btnFullscreen" data-toggle="tooltip" title="Full Screen"><i class="dripicons-expand"></i></a></li>

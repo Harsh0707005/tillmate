@@ -1769,8 +1769,11 @@ class SaleController extends Controller
 
     public function posSale($id='')
     {
+        $isPosOnlyCashier = \App\Support\CashierAccess::isPosOnlyCashier();
         $role = Role::find(Auth::user()->role_id);
-        if($role->hasPermissionTo('sales-add')) {
+        $canAccessPos = $isPosOnlyCashier || ($role && $role->hasPermissionTo('sales-add'));
+
+        if ($canAccessPos) {
             $permissions = Role::findByName($role->name)->permissions;
             foreach ($permissions as $permission)
                 $all_permission[] = $permission->name;
@@ -1892,8 +1895,8 @@ class SaleController extends Controller
             }
             return view('backend.sale.pos', compact(...$variables));
         }
-        else
-            return redirect()->back()->with('not_permitted', __('db.Sorry! You are not allowed to access this module'));
+
+        return redirect()->back()->with('not_permitted', __('db.Sorry! You are not allowed to access this module'));
     }
 
     public function recentSale()
