@@ -7385,6 +7385,116 @@ function isMobileDevice() {
     return window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 }
 
+function isIosSafari() {
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
+// Load full invoice in a hidden iframe and print after content is rendered (iOS-safe).
+function printPosReceipt(url, onComplete) {
+    var existing = document.getElementById('pos-print-iframe');
+    if (existing && existing.parentNode) {
+        existing.parentNode.removeChild(existing);
+    }
+
+    var iframe = document.createElement('iframe');
+    iframe.id = 'pos-print-iframe';
+    iframe.setAttribute('aria-hidden', 'true');
+    iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+    document.body.appendChild(iframe);
+
+    var cleanedUp = false;
+    var cleanup = function() {
+        if (cleanedUp) return;
+        cleanedUp = true;
+        if (iframe.parentNode) {
+            iframe.parentNode.removeChild(iframe);
+        }
+        if (typeof onComplete === 'function') {
+            onComplete();
+        }
+    };
+
+    var triggerPrint = function() {
+        var delay = isIosSafari() ? 750 : 250;
+        setTimeout(function() {
+            try {
+                iframe.contentWindow.focus();
+                iframe.contentWindow.print();
+            } catch (e) {
+                console.error('POS receipt print failed, opening invoice page:', e);
+                window.open(url, '_blank');
+                cleanup();
+                return;
+            }
+
+            try {
+                iframe.contentWindow.onafterprint = cleanup;
+            } catch (e) {}
+
+            setTimeout(cleanup, isIosSafari() ? 120000 : 30000);
+        }, delay);
+    };
+
+    var waitForImages = function(doc) {
+        if (!doc) {
+            triggerPrint();
+            return;
+        }
+
+        var images = doc.querySelectorAll('img');
+        if (!images.length) {
+            triggerPrint();
+            return;
+        }
+
+        var pending = 0;
+        var finished = false;
+        var finish = function() {
+            if (finished) return;
+            finished = true;
+            triggerPrint();
+        };
+
+        Array.prototype.forEach.call(images, function(img) {
+            if (img.complete) {
+                return;
+            }
+            pending++;
+            img.addEventListener('load', function() {
+                pending--;
+                if (pending <= 0) {
+                    finish();
+                }
+            });
+            img.addEventListener('error', function() {
+                pending--;
+                if (pending <= 0) {
+                    finish();
+                }
+            });
+        });
+
+        if (pending === 0) {
+            finish();
+        } else {
+            setTimeout(finish, 3000);
+        }
+    };
+
+    iframe.onload = function() {
+        var doc = iframe.contentDocument || iframe.contentWindow.document;
+        waitForImages(doc);
+    };
+
+    iframe.onerror = function() {
+        window.open(url, '_blank');
+        cleanup();
+    };
+
+    iframe.src = url;
+}
+
 // Initialize mobile POS
 function initMobilePOS() {
     if (isMobileDevice()) {
@@ -13676,32 +13786,16 @@ $(document).ready(function() {
 
     // Print Receipt from Success Modal
     $(document).on('click', '#print-receipt-btn', function() {
-        if (window.lastSaleId) {
-            let link = "{{url('sales/gen_invoice/')}}" + '/' + window.lastSaleId;
-            
-            $('#order-success-modal').modal('hide');
-            $('#pos-layout').css('display', 'none');
-            var head = $('head').html();
-            $('head').html('');
-
-            $('#print-layout').load(link, function() {
-                setTimeout(function() {
-                    window.print();
-                }, 50);
-            });
-
-            setTimeout(function() {
-                window.onafterprint = (event) => {
-                    if(isMobile == false){
-                        $('#pos-layout').css('display', 'block');
-                        $('#print-layout').html('');
-                        $('head').html(head);
-                        // Show success modal again after printing
-                        $('#order-success-modal').modal('show');
-                    }
-                };
-            }, 100);
+        if (!window.lastSaleId) {
+            return;
         }
+
+        var link = "{{url('sales/gen_invoice/')}}" + '/' + window.lastSaleId;
+        $('#order-success-modal').modal('hide');
+
+        printPosReceipt(link, function() {
+            $('#order-success-modal').modal('show');
+        });
     });
 
     // New Order from Success Modal
